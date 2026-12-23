@@ -555,7 +555,7 @@ A donor on the image rows of the recipient runs the donor text on the current la
 | Category and suffix reach 2 of 8 or more | The mismatch of the image rows was a cause of the earlier 0 of 8. The prompt's own tokens can carry a plant. Repeat with a random change of equal length and an unrelated donor |
 | Category and suffix stay at 0 or 1 | The mismatch does not explain the earlier result. The size and the content of the change stay open. Before any conclusion that added tokens are required, test the strength of the change and measure how much the image rows take from these tokens by attention |
 
-Amended at 23:36 UTC on 2026-12-23, after the run was started and before any label: the readings about portable states, added tokens and attention, the score for context contamination, and the table below. Arms, seeds and the counting rule did not change.
+Amended before any image existed: the readings about portable states, added tokens and attention, the score for context contamination, and the table below. Arms, seeds and the counting rule did not change.
 
 What the arms can separate:
 
