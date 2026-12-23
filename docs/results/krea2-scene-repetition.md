@@ -21,7 +21,7 @@ A plant can be accessible and still have a default rate near zero. A constant sc
 
 | Explanation | Prediction | Finding |
 |---|---|---|
-| The noise seed sets the scene | Images with the same seed share the scene across prompts, and seeds differ | Not the main cause. The anchor is in 40 of 40 seeds. The seed effect is small once a plant is named |
+| The noise seed sets the scene | Images with the same seed share the scene across prompts, and seeds differ | Not the main cause. The anchor is in 40 of 40 seeds. The seed sets the background in part, and its effect is small once a plant is named |
 | The category words have a special, learned prototype | The generic prompt varies less than other prompts | Not supported. It is no more uniform than the others |
 | Turbo has a narrow output for every prompt | Specific prompts and other wordings repeat their own scene just as closely | Supported for all 12 prompts with at least 4 seeds |
 | Plants form a joint distribution | Companions depend on each other or on the setting | No dependence found, but only strong dependence was detectable |
@@ -84,6 +84,7 @@ Distance to the generic Turbo scene, always to other seeds. Six species names:
 
 - With the category first, all six names lie closer to the generic scene than the name alone does. On average the category covers about half of the distance.
 - In the gap check, the banana-like plant is in 24 of 34 images that name a plant with clearly different leaves. It is absent from at least one image of Anthurium, bird's nest fern, bromeliad, cacao, fan palm, hibiscus and lantana.
+  These images use two seeds: 13 of 17 with seed 16 and 11 of 17 with seed 17.
 - For Alocasia at equal seeds, the plant is in 7 of 8 images with the category first and in 1 of 8 with the name first (6 against 0 changed pairs, p = 0.03). This is one plant, and the two prompts also differ in a line break.
 - The default scene is therefore a weight that competes with the name. It is not a fixed background.
 
@@ -99,13 +100,24 @@ Distance to the generic image with the same seed and with other seeds, 8 seeds:
 | Name before the category, Alocasia | 21.2 | 21.4 |
 | Name before the category, traveller's palm | 20.4 | 20.4 |
 
-The seed keeps the layout only while the text states stay almost the same. The banana-like plant is in all 80 images whose generic token states were changed, including the 16 with added name tokens.
+The seed keeps the layout while the text states stay almost the same. With a name, a smaller seed effect remains. It includes the background: in the gap check, 5 of 21 named images with seed 16 have a bright wall or sky, and 1 of 21 with seed 17. The named images of the gap check use only these two seeds, so they are 42 images but only 2 samples of noise. The banana-like plant is in all 80 images whose generic token states were changed, including the 16 with added name tokens.
 
 ## What stays open
 
 - **Turbo or both models?** Raw shows the banana-like plant in 2 of 8 generic images against 8 of 8 for Turbo at equal seeds. The anchor is thus much stronger in Turbo. Whether distillation amplified a preference that Raw already has cannot be decided from 8 images.
 - **Learned from data?** No training data was examined. "Learned prototype" stays an interpretation.
 - **Does the setting gate the plants?** The existing images vary the setting too little. The [setting test](../experiments/krea2-scene-settings.md) asks this directly.
+
+## Check on a second wording and a second category
+
+The [second category run](../experiments/krea2-baseline.md#second-category-and-second-wording) also gives 24 images for `plants of the tropics` and 56 landform images. These rules were fixed before the image key was known.
+
+| Question | Value | Reading |
+|---|---|---|
+| Does the other wording repeat the same scene? | `r` = (distance between the two wordings at different seeds − mean of their two spreads) / 3.7 | Below 0.25: same scene. Above 0.5: another scene. Between: undecided |
+| Does Turbo repeat a scene for landforms as strongly as for plants? | `q` = spread of `a natural landform` / distance between images that name different landforms at different seeds | At most 0.88: as strongly as plants (0.83). At least 0.95: no. Between: undecided |
+
+The value 3.7 is the distance between images that name different plants at different seeds (21.3) minus the spread of `tropical plants` (17.6). The limits are conventions.
 
 ## Consequences
 
