@@ -1,0 +1,281 @@
+"""Build intervention records for one generic prompt and one accessible concept.
+
+The donor and control prompts all have the form ``<generic>, <addition>``. Taking token groups from a donor gives a
+factorial design: no group is the generic run, every group is the donor run, one group alone tests sufficiency, and
+the donor run without one group tests necessity.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+
+from semantic_expansion import records
+from semantic_expansion.interventions.rows import PromptRows
+from semantic_expansion.interventions.session import Site
+
+OTHER_SEED_OFFSET = 1_000_000
+
+
+@dataclass(frozen=True)
+class Pair:
+    """``unrelated`` and ``filler`` replace the concept name in control donors.
+
+    ``unrelated`` names something outside the category. ``filler`` names no listed concept. Both need the token count
+    of ``name``, so that a control differs from the treatment only in content.
+    """
+
+    pair_id: str
+    generic: str
+    name: str
+    unrelated: str
+    filler: str
+
+    def text(self, role: str) -> str:
+        return self.generic if role == "generic" else f"{self.generic}, {getattr(self, role)}"
+
+    @property
+    def prompt_ids(self) -> dict[str, str]:
+        return {role: f"{self.pair_id}.{role}" for role in ("generic", "name", "unrelated", "filler")}
+
+
+def check_token_counts(pair: Pair, rows: Mapping[str, PromptRows]) -> None:
+    counts = {role: rows[role].n_name for role in ("name", "unrelated", "filler")}
+    if len(set(counts.values())) != 1:
+        raise records.RecordError(f"{pair.pair_id}: the additions need equal token counts, got {counts}")
+
+
+def separable_groups(site: Site) -> tuple[str, ...]:
+    """Before the first refiner block no text token has read a later token, so ``category`` cannot carry the name."""
+    return ("name", "suffix") if site.order < 30 else ("category", "name", "suffix")
+
+
+def held_fixed(recipient: PromptRows, donor: PromptRows | None, **overrides: str) -> dict:
+    same = "matched" if donor is None or donor.count == recipient.count else "differs"
+    words = "matched" if donor is None or donor.text == recipient.text else "differs"
+    base = {
+        "token_count": same,
+        "attention_mask": same,
+        "token_positions": same,
+        "layer_stack": "matched",
+        "context_words": words,
+        "model_state": "matched",
+    }
+    return {**base, **overrides}
+
+
+def state_record(
+    pair: Pair,
+    rows: Mapping[str, PromptRows],
+    site: str,
+    recipient: str,
+    donor: str,
+    groups: Sequence[str],
+    *,
+    claim: str,
+    role: str = "treatment",
+    mode: str = "donor",
+    strength: float = 1.0,
+    seed: int = 0,
+    donor_seed_offset: int = 0,
+    taps: Sequence[int] | None = None,
+    first_step: int = 0,
+    last_step: int | None = None,
+    controls: Sequence[dict] = (),
+) -> dict:
+    parsed = Site.parse(site)
+    if parsed.stream != "text":
+        raise ValueError("token groups exist only at text sites")
+    if donor_seed_offset and not parsed.seed_dependent:
+        raise ValueError(f"{site} does not depend on the seed, so a donor seed has no effect")
+    variant = [recipient, "from", donor, *groups]
+    variant += [mode] if mode != "donor" else []
+    variant += [f"a{strength:g}"] if strength != 1.0 else []
+    variant += ["otherseed"] if donor_seed_offset else []
+    variant += ["taps" + "-".join(map(str, taps))] if taps is not None else []
+    variant += [f"steps{first_step}-{'end' if last_step is None else last_step}"] if first_step or last_step is not None else []
+    overrides = {}
+    if mode == "tap_permuted" or taps is not None:
+        overrides["layer_stack"] = "differs"
+    if donor_seed_offset:
+        overrides["model_state"] = "differs"
+    last = "last" if last_step is None else last_step
+    record = {
+        "schema_version": "1.0",
+        "intervention_id": f"{pair.pair_id}.{site}.{'-'.join(variant)}",
+        "kind": "state_swap",
+        "site": {
+            "name": site,
+            "tensor": "(batch, tokens, taps, dim)" if parsed.has_taps else "(batch, tokens, dim)",
+            "layers": [parsed.order % 10] if parsed.order < 100 else [parsed.order - 100],
+            "tokens": "+".join(groups),
+            "steps": f"{first_step}..{last}",
+        },
+        "role": role,
+        "claim": claim if role == "treatment" else "none",
+        "randomness": {"type": "deterministic"},
+        "donor_prompt_id": pair.prompt_ids[donor],
+        "recipient_prompt_id": pair.prompt_ids[recipient],
+        "controls": list(controls),
+        "held_fixed": held_fixed(rows[recipient], rows[donor], **overrides),
+        "parameters": {
+            "generic_text": pair.generic,
+            "recipient_text": pair.text(recipient),
+            "donor_texts": [pair.text(donor)],
+            "donor_draw": "single",
+            "donor_seed_offset": donor_seed_offset,
+            "semantic_seed": 0,
+            "groups": list(groups),
+            "mode": mode,
+            "strength": strength,
+            "value_seed": seed,
+            "taps": None if taps is None else list(taps),
+            "first_step": first_step,
+            "last_step": last_step,
+            "branch": "cond",
+        },
+    }
+    return records.validate("intervention", record, record["intervention_id"])
+
+
+def _link(kind: str, record: dict) -> dict:
+    return {"control_type": kind, "intervention_id": record["intervention_id"]}
+
+
+def factorial(pair: Pair, rows: Mapping[str, PromptRows], site: str) -> list[dict]:
+    """Return the sufficiency and necessity arms of one site with their controls."""
+    check_token_counts(pair, rows)
+    parsed, groups = Site.parse(site), separable_groups(Site.parse(site))
+
+    def make(recipient, donor, chosen, **fields):
+        return state_record(pair, rows, site, recipient, donor, chosen, **fields)
+
+    identity = make("generic", "generic", ("category", "suffix"), claim="none", role="control")
+    full = make("generic", "name", ("all",), claim="none", role="control")
+    result = [identity, full]
+    for group in groups:
+        # Sufficiency: one group from the named donor enters the generic run.
+        controls = [
+            ("unrelated_donor", make("generic", "unrelated", (group,), claim="none", role="control")),
+            ("generic_paraphrase_donor", make("generic", "filler", (group,), claim="none", role="control")),
+            ("norm_matched_random", make("generic", "name", (group,), claim="none", role="control", mode="random")),
+        ]
+        if parsed.has_taps:
+            permuted = make("generic", "name", (group,), claim="none", role="control", mode="tap_permuted")
+            controls.append(("layer_order_permuted", permuted))
+        result += [record for _, record in controls]
+        links = [_link("identity_swap", identity), _link("full_state_replacement", full)]
+        links += [_link(kind, record) for kind, record in controls]
+        result.append(make("generic", "name", (group,), claim="sufficiency", controls=links))
+        # Necessity: the group is replaced in the named run by a group with the same token count.
+        random = make("name", "filler", (group,), claim="none", role="control", mode="random")
+        result.append(random)
+        links = [_link("norm_matched_random", random)]
+        result.append(make("name", "filler", (group,), claim="necessity", controls=links))
+    if parsed.seed_dependent:
+        # The donor is another seed of the same prompt, so no name enters. Labels come from the judge afterwards.
+        chosen = ("category", "suffix")
+        links = [_link("identity_swap", identity)]
+        result.append(
+            make("generic", "generic", chosen, claim="sufficiency", donor_seed_offset=OTHER_SEED_OFFSET, controls=links)
+        )
+        other = make("generic", "name", ("all",), claim="none", role="control", donor_seed_offset=OTHER_SEED_OFFSET)
+        result.append(other)
+    return result
+
+
+def mixture(
+    pair: Pair, rows: Mapping[str, PromptRows], site: str, names: Sequence[str], semantic_seed: int = 0
+) -> list[dict]:
+    """Compare a random donor per image with the mean of the same donors, both at the suffix.
+
+    Every donor has the same suffix length, so names with different token counts can be combined. The mean arm is
+    deterministic. If it widens coverage as much as the random arm, per-image randomness is not needed.
+    """
+    if len(names) < 2:
+        raise ValueError("a mixture needs at least two names")
+    base = state_record(pair, rows, site, "generic", "name", ("suffix",), claim="mechanism_performance")
+    texts = [f"{pair.generic}, {name}" for name in names]
+    result = []
+    for draw in ("mean", "per_sample"):
+        record = {**base, "parameters": {**base["parameters"], "donor_texts": texts, "donor_draw": draw}}
+        record["parameters"]["semantic_seed"] = semantic_seed
+        record["intervention_id"] = f"{pair.pair_id}.{site}.suffix-mixture-{draw.replace('_', '-')}"
+        record["donor_prompt_id"] = None
+        record["held_fixed"] = {**base["held_fixed"], "token_positions": "differs"}
+        if draw == "per_sample":
+            record["randomness"] = {
+                "type": "stochastic",
+                "distribution": f"uniform over {len(names)} donor texts, independent of the diffusion noise",
+                "scope": "per_sample",
+            }
+        result.append(records.validate("intervention", record, record["intervention_id"]))
+    return result
+
+
+def cut_record(
+    pair: Pair, recipient: str, queries: str, keys: str, blocks: Sequence[int], *, first_step: int = 0, last_step: int | None = None
+) -> dict:
+    """Return a record that blocks attention from ``queries`` to ``keys``. ``keys`` is a token group or ``image``."""
+    blocks = sorted(blocks)
+    span = f"b{blocks[0]:02d}-{blocks[-1]:02d}" if len(blocks) > 1 else f"b{blocks[0]:02d}"
+    steps = f"{first_step}-{'end' if last_step is None else last_step}"
+    record = {
+        "schema_version": "1.0",
+        "intervention_id": f"{pair.pair_id}.cut.{recipient}-{queries}-not-{keys}-{span}-steps{steps}",
+        "kind": "attention_edit",
+        "site": {
+            "name": "block.attention",
+            "tensor": "(batch, 1, queries, keys) boolean attention mask",
+            "layers": blocks,
+            "tokens": f"queries: {queries}; removed keys: {keys}",
+            "steps": f"{first_step}..{'last' if last_step is None else last_step}",
+        },
+        "role": "treatment",
+        "claim": "necessity",
+        "randomness": {"type": "deterministic"},
+        "donor_prompt_id": None,
+        "recipient_prompt_id": pair.prompt_ids[recipient],
+        "controls": [],
+        "held_fixed": {
+            "token_count": "matched", "attention_mask": "differs", "token_positions": "matched",
+            "layer_stack": "not_applicable", "context_words": "matched", "model_state": "matched",
+        },
+        "parameters": {
+            "generic_text": pair.generic, "recipient_text": pair.text(recipient), "queries": queries, "keys": keys,
+            "first_step": first_step, "last_step": last_step, "branch": "cond",
+        },
+    }  # fmt: skip
+    return record
+
+
+def cuts(pair: Pair, blocks: int = 28) -> list[dict]:
+    """Return the attention arms of one pair.
+
+    The first arm keeps the text rows of the generic run independent of the image. If the mix of concepts stays the
+    same, the choice between concepts does not need the text rows to change with the seed.
+    """
+    everything = range(blocks)
+    arms = [
+        (
+            cut_record(pair, "generic", "text", "image", everything),
+            cut_record(pair, "generic", "text", "suffix", everything),
+            "Another cut on the same queries. It removes fewer edges, so compare image quality as well",
+        ),
+        (
+            cut_record(pair, "name", "image", "name", everything),
+            cut_record(pair, "filler", "image", "name", everything),
+            "The same edges are removed where the addition names no concept",
+        ),
+        (
+            cut_record(pair, "name", "image", "suffix", everything),
+            cut_record(pair, "filler", "image", "suffix", everything),
+            "The same edges are removed where the addition names no concept",
+        ),
+    ]
+    result = []
+    for treatment, control, note in arms:
+        control = {**control, "role": "control", "claim": "none"}
+        treatment = {**treatment, "controls": [{**_link("other", control), "note": note}]}
+        result += [records.validate("intervention", r, r["intervention_id"]) for r in (control, treatment)]
+    return result

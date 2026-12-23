@@ -1,0 +1,20 @@
+{
+  "pairs": [
+    {
+      "hierarchy_id": "tropical-plants",
+      "concept_id": "tropical-plants.heliconia",
+      "unrelated": "a rusty old metal bicycle",
+      "filler": "a small leafy plant"
+    },
+    {
+      "hierarchy_id": "tropical-plants",
+      "concept_id": "tropical-plants.monstera",
+      "unrelated": "a rusty old metal bicycle",
+      "filler": "a small leafy plant"
+    }
+  ],
+  "sites": ["taps"],
+  "cuts": true,
+  "seeds": 16,
+  "evidence": []
+}

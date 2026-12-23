@@ -1,0 +1,456 @@
+"""Contract tests on tiny randomly initialised models. They show that the tools do what they claim, not that Krea 2
+responds in any particular way."""
+
+import json
+from dataclasses import replace
+
+import numpy as np
+import pytest
+import torch
+
+from semantic_expansion import records
+from semantic_expansion.backends import krea2 as k2
+from semantic_expansion.interventions import checks, compile, design, probe, run
+from semantic_expansion.interventions.rows import PromptRows, plan_rows, stack_plans
+from semantic_expansion.interventions.session import AttentionCut, Capture, Session, Site, StateEdit
+from semantic_expansion.interventions.values import row_writer, tap_permutation
+from tests.test_krea2_backend import TINY
+
+PAIR = design.Pair("plants.heliconia", "tropical plants", "a heliconia", "a bicycle", "a plant")
+CONFIG = k2.SamplingConfig(steps=3, guidance=0.0, mu=1.15, width=64, height=64)
+GUIDED = replace(CONFIG, guidance=2.0)
+VOCAB: dict[str, int] = {}
+
+
+class Tokenizer:
+    """One token for each word or comma."""
+
+    def __call__(self, text):
+        ids = [VOCAB.setdefault(w, len(VOCAB)) for w in text.replace(",", " ,").split()]
+        return type("Encoding", (), {"input_ids": ids})
+
+
+@pytest.fixture(scope="module")
+def transformer():
+    from diffusers import Krea2Transformer2DModel
+
+    torch.manual_seed(0)
+    model = Krea2Transformer2DModel(**{**TINY, "num_layers": 4}).eval()
+    # The modulation tables start at zero, which would make every block nearly inactive.
+    for parameter in model.parameters():
+        if parameter.abs().max() == 0:
+            torch.nn.init.normal_(parameter, std=0.5)
+    return model
+
+
+rows_of = run.token_reader(Tokenizer())
+
+
+def encode(texts):
+    """A causal encoder: the state of a token depends on it and on earlier tokens."""
+    table = torch.randn(200, 3, 8, generator=torch.Generator().manual_seed(9))
+    embeds, masks = torch.zeros(len(texts), 512, 3, 8), []
+    for i, text in enumerate(texts):
+        rows = rows_of(PAIR.generic, text)
+        ids = [*Tokenizer()(text).input_ids, 190, 191, 192, 193, 194]
+        state = torch.zeros(3, 8)
+        for row, token in zip([*rows.rows("category"), *rows.rows("name"), *rows.rows("suffix")], ids):
+            state = torch.tanh(0.7 * state + table[token])
+            embeds[i, row] = state
+        embeds[i, ~rows.mask()] = 7.0
+        masks.append(rows.mask())
+    return k2.TextConditioning(embeds, torch.stack(masks))
+
+
+UNCOND = encode([PAIR.generic + ", x"])
+ROWS = {role: rows_of(PAIR.generic, PAIR.text(role)) for role in PAIR.prompt_ids}
+
+
+def sample(transformer, text, seeds=(1, 2), config=CONFIG):
+    noise = k2.initial_noise(seeds, config, torch.float32, "cpu")
+    return k2.denoise(transformer, noise, config.sigmas(), config, encode([text] * len(seeds)), UNCOND)
+
+
+def edited(transformer, record, seeds=(1, 2), config=CONFIG):
+    texts = [record["parameters"]["recipient_text"]] * len(seeds)
+    return compile.denoise_with(
+        record, transformer, encode, rows_of, texts, list(seeds), config, UNCOND, torch.float32, "cpu"
+    )
+
+
+def swap(site, recipient, donor, groups, **fields):
+    return design.state_record(PAIR, ROWS, site, recipient, donor, groups, claim="none", role="control", **fields)
+
+
+ALL_SITES = ["taps", "fusion.layerwise.0", "fusion.layerwise.1", "fusion.projector", "fusion.refiner.0",
+             "fusion.refiner.1", "text_in", "block.00.text", "block.03.text"]  # fmt: skip
+
+
+@pytest.mark.parametrize("config", [CONFIG, GUIDED], ids=["unguided", "guided"])
+@pytest.mark.parametrize("site", ALL_SITES)
+def test_identity_swap_is_exact_at_every_site(transformer, site, config):
+    record = swap(site, "generic", "generic", ("category", "suffix"))
+    assert torch.equal(edited(transformer, record, config=config), sample(transformer, PAIR.generic, config=config))
+
+
+@pytest.mark.parametrize("site", ["taps", "fusion.layerwise.1", "fusion.projector", "fusion.refiner.0", "text_in"])
+def test_full_replacement_before_block_0_reproduces_the_donor(transformer, site):
+    record = swap(site, "generic", "name", ("all",))
+    expected = sample(transformer, PAIR.text("name"), config=GUIDED)
+    torch.testing.assert_close(edited(transformer, record, config=GUIDED), expected)
+    assert not torch.allclose(expected, sample(transformer, PAIR.generic, config=GUIDED), atol=1e-4)
+
+
+@pytest.mark.parametrize("site", ["taps", "fusion.refiner.0", "text_in", "block.01.text"])
+def test_all_groups_together_equal_full_replacement(transformer, site):
+    parts = edited(transformer, swap(site, "generic", "name", ("category", "name", "suffix")))
+    torch.testing.assert_close(parts, edited(transformer, swap(site, "generic", "name", ("all",))))
+
+
+def test_sufficiency_and_necessity_are_the_same_cell_seen_from_both_runs(transformer):
+    add_name = edited(transformer, swap("taps", "generic", "name", ("name",)))
+    lose_suffix = edited(transformer, swap("taps", "name", "generic", ("suffix",)))
+    torch.testing.assert_close(add_name, lose_suffix)
+    add_suffix = edited(transformer, swap("taps", "generic", "name", ("suffix",)))
+    torch.testing.assert_close(add_suffix, edited(transformer, swap("taps", "name", "generic", ("name",))))
+    assert not torch.allclose(add_name, add_suffix, atol=1e-4)
+
+
+def test_category_swap_is_a_null_only_before_text_tokens_mix(transformer):
+    generic = sample(transformer, PAIR.generic)
+    for site in ("taps", "fusion.projector"):
+        assert torch.equal(edited(transformer, swap(site, "generic", "name", ("category",))), generic)
+    assert not torch.allclose(edited(transformer, swap("text_in", "generic", "name", ("category",))), generic, atol=1e-4)
+
+
+def test_swaps_are_equal_at_sites_that_treat_tokens_separately(transformer):
+    for sites in (["taps", "fusion.layerwise.0", "fusion.layerwise.1", "fusion.projector"], ["fusion.refiner.1", "text_in"]):
+        first, *others = [edited(transformer, swap(s, "generic", "name", ("suffix",))) for s in sites]
+        for other in others:
+            torch.testing.assert_close(first, other)
+
+
+def test_text_order_and_padding_do_not_matter_after_the_encoder(transformer):
+    cond = encode([PAIR.text("name")])
+    noise = k2.initial_noise([1], CONFIG, torch.float32, "cpu")
+    order = torch.randperm(512, generator=torch.Generator().manual_seed(3))
+    trimmed = k2.TextConditioning(cond.embeds[:, cond.mask[0]], cond.mask[:, cond.mask[0]])
+    shuffled = k2.TextConditioning(cond.embeds[:, order], cond.mask[:, order])
+    expected = k2.denoise(transformer, noise, CONFIG.sigmas(), CONFIG, cond)
+    for other in (trimmed, shuffled):
+        torch.testing.assert_close(k2.denoise(transformer, noise, CONFIG.sigmas(), CONFIG, other), expected, rtol=1e-4, atol=1e-5)
+
+
+def test_text_states_depend_on_the_seed_only_after_block_0(transformer):
+    cond = encode([PAIR.generic] * 2)
+    names = ["taps", "text_in", "block.00.text"]
+    with Session(transformer, cond, captures=[Capture(n) for n in names]) as session:
+        k2.denoise(session, k2.initial_noise([1, 2], CONFIG, torch.float32, "cpu"), CONFIG.sigmas(), CONFIG, cond)
+    valid = cond.mask[0]
+    for name in names:
+        first, second = session.states[name, "cond", 0][:, valid]
+        assert torch.allclose(first, second, atol=1e-6) == (name != "block.00.text")
+        steps_equal = torch.equal(session.states[name, "cond", 0][:, valid], session.states[name, "cond", 2][:, valid])
+        assert steps_equal == (name != "block.00.text")
+
+
+def test_edit_changes_only_its_steps_and_branch(transformer):
+    cond, seen = encode([PAIR.generic]), []
+
+    def change(state, context):
+        seen.append((context.branch, context.step))
+        return state + 1
+
+    noise = k2.initial_noise([1], GUIDED, torch.float32, "cpu")
+    with Session(transformer, cond, UNCOND, edits=[StateEdit("text_in", change, steps=frozenset({1}))]) as session:
+        k2.denoise(session, noise, GUIDED.sigmas(), GUIDED, cond, UNCOND)
+    assert seen == [("cond", 1)]
+
+
+def test_hooks_are_removed_and_do_not_affect_other_callers(transformer):
+    def hooks():
+        return sum(len(m._forward_hooks) + len(m._forward_pre_hooks) for m in transformer.modules())
+
+    cond = encode([PAIR.generic])
+    noise = k2.initial_noise([1], CONFIG, torch.float32, "cpu")
+    plain = k2.denoise(transformer, noise, CONFIG.sigmas(), CONFIG, cond)
+    edit = StateEdit("block.01.text", lambda s, c: s + 1, mask=cond.mask)
+    with Session(transformer, cond, edits=[edit]) as outer:
+        assert hooks() > 0
+        assert torch.equal(k2.denoise(transformer, noise, CONFIG.sigmas(), CONFIG, cond), plain)
+        with Session(transformer, cond) as inner:
+            assert torch.equal(k2.denoise(inner, noise, CONFIG.sigmas(), CONFIG, cond), plain)
+        assert not torch.allclose(k2.denoise(outer, noise, CONFIG.sigmas(), CONFIG, cond), plain)
+    assert hooks() == 0
+
+    def fail(state, context):
+        raise RuntimeError("edit failed")
+
+    with pytest.raises(RuntimeError, match="edit failed"), Session(transformer, cond, edits=[StateEdit("taps", fail)]) as s:
+        k2.denoise(s, noise, CONFIG.sigmas(), CONFIG, cond)
+    with pytest.raises(ValueError, match="no transformer blocks"):
+        Session(transformer, cond, edits=[edit], cuts=[AttentionCut((9,), "text", "image")]).__enter__()
+    assert hooks() == 0
+    assert torch.equal(k2.denoise(transformer, noise, CONFIG.sigmas(), CONFIG, cond), plain)
+
+
+def test_session_rejects_misuse(transformer):
+    cond, other = encode([PAIR.generic]), encode([PAIR.generic])
+    noise = k2.initial_noise([1], CONFIG, torch.float32, "cpu")
+    with Session(transformer, cond) as session:
+        with pytest.raises(RuntimeError, match="neither"):
+            k2.denoise(session, noise, CONFIG.sigmas(), CONFIG, other)
+        k2.denoise(session, noise, CONFIG.sigmas(), CONFIG, cond)
+        with pytest.raises(RuntimeError, match="new trajectory"):
+            k2.denoise(session, noise, CONFIG.sigmas(), CONFIG, cond)
+    with pytest.raises(RuntimeError, match="with block"):
+        session(encoder_hidden_states=cond.embeds, timestep=torch.ones(1))
+    with pytest.raises(RuntimeError, match="only once"):
+        session.__enter__()
+    bad = StateEdit("text_in", lambda s, c: s.double())
+    with pytest.raises(ValueError, match="float64"), Session(transformer, cond, edits=[bad]) as session:
+        k2.denoise(session, noise, CONFIG.sigmas(), CONFIG, cond)
+
+
+def test_cut_of_text_from_image_keeps_text_independent_of_the_seed(transformer):
+    cond = encode([PAIR.generic] * 2)
+    noise = k2.initial_noise([1, 2], CONFIG, torch.float32, "cpu")
+    site = "block.03.text"
+    cut = AttentionCut((0, 1, 2, 3), "text", "image")
+    with Session(transformer, cond, cuts=[cut], captures=[Capture(site)]) as session:
+        latents = k2.denoise(session, noise, CONFIG.sigmas(), CONFIG, cond)
+    first, second = session.states[site, "cond", 0][:, cond.mask[0]]
+    torch.testing.assert_close(first, second)
+    assert latents.isfinite().all()
+    assert not torch.allclose(latents, sample(transformer, PAIR.generic), atol=1e-4)
+
+
+def test_cut_of_every_text_key_removes_the_prompt_from_the_image(transformer):
+    def output(text):
+        cond = encode([text])
+        cut = AttentionCut((0, 1, 2, 3), "image", cond.mask)
+        with Session(transformer, cond, cuts=[cut]) as session:
+            return k2.denoise(session, k2.initial_noise([1], CONFIG, torch.float32, "cpu"), CONFIG.sigmas(), CONFIG, cond)
+
+    torch.testing.assert_close(output(PAIR.generic), output(PAIR.text("name")))
+
+
+def test_same_prompt_donor_moves_states_between_seeds(transformer):
+    record = swap("block.01.text", "generic", "generic", ("category", "suffix"), donor_seed_offset=5)
+    changed, plain = edited(transformer, record), sample(transformer, PAIR.generic)
+    assert not torch.allclose(changed, plain, atol=1e-5)
+    assert record["held_fixed"]["model_state"] == "differs" and record["held_fixed"]["token_count"] == "matched"
+    with pytest.raises(ValueError, match="does not depend on the seed"):
+        swap("text_in", "generic", "generic", ("suffix",), donor_seed_offset=5)
+
+
+def test_row_plan_handles_unequal_counts():
+    generic, long, short = PromptRows("g", 2, 0), PromptRows("g, a b c", 2, 4), PromptRows("g, a", 2, 2)
+    added = plan_rows(generic, long, ("name",))
+    assert added.select.nonzero().flatten().tolist() == [2, 3, 4, 5] == added.added.nonzero().flatten().tolist()
+    assert added.mask.sum() == long.count
+    replaced = plan_rows(long, short, ("name",))
+    assert replaced.select.nonzero().flatten().tolist() == [2, 3] and replaced.mask.sum() == short.count
+    assert not replaced.added.any()
+    removed = plan_rows(long, generic, ("name",))
+    assert not removed.select.any() and torch.equal(removed.mask, generic.mask())
+    with pytest.raises(ValueError, match="category"):
+        plan_rows(generic, PromptRows("h", 3, 0), ("category",))
+    with pytest.raises(ValueError, match="does not fit"):
+        PromptRows("g", 500, 20)
+
+
+def test_values(transformer):
+    plan = stack_plans([plan_rows(ROWS["generic"], ROWS["name"], ("suffix",))] * 2)
+    state, donor = torch.randn(2, 512, 3, 8), torch.randn(2, 512, 3, 8)
+    context = None
+
+    def write(**options):
+        return row_writer(plan, lambda _: donor, **options)(state, context)
+
+    keep = ~plan.select[0]
+    for options in ({}, {"strength": 0.3}, {"mode": "random"}, {"mode": "tap_permuted"}, {"taps": [1]}):
+        assert torch.equal(write(**options)[:, keep], state[:, keep])
+    assert torch.equal(write()[:, -5:], donor[:, -5:])
+    torch.testing.assert_close(write(strength=0.3)[:, -5:], state[:, -5:] + 0.3 * (donor - state)[:, -5:])
+    noise = (write(mode="random") - state)[:, -5:]
+    torch.testing.assert_close(noise.norm(dim=-1), (donor - state)[:, -5:].norm(dim=-1))
+    assert torch.equal(write(taps=[1])[:, -5:, [0, 2]], state[:, -5:, [0, 2]])
+    assert sorted(tap_permutation(12, 0).tolist()) == list(range(12))
+    assert not (tap_permutation(12, 0) == torch.arange(12)).any()
+    adding = stack_plans([plan_rows(ROWS["generic"], ROWS["name"], ("name",))] * 2)
+    for options in ({"strength": 0.5}, {"taps": [0]}):
+        with pytest.raises(ValueError, match="no recipient state"):
+            row_writer(adding, lambda _: donor, **options)
+    filled = row_writer(adding, lambda _: donor, mode="random")(state, context)
+    torch.testing.assert_close(filled[:, 2:5].norm(dim=-1), donor[:, 2:5].norm(dim=-1))
+
+
+def test_bfloat16_swap_copies_the_donor_exactly():
+    plan = stack_plans([plan_rows(ROWS["generic"], ROWS["name"], ("suffix",))])
+    state, donor = (torch.randn(1, 512, 8).to(torch.bfloat16) for _ in range(2))
+    out = row_writer(plan, lambda _: donor)(state, None)
+    assert out.dtype == torch.bfloat16 and torch.equal(out[:, -5:], donor[:, -5:])
+
+
+def test_random_donor_draw_is_separate_from_noise_and_batching(transformer):
+    names = ["a heliconia", "a banana tree", "a fern"]
+    mean, random = design.mixture(PAIR, ROWS, "taps", names, semantic_seed=4)
+    assert mean["randomness"]["type"] == "deterministic" and random["randomness"]["type"] == "stochastic"
+    seeds = [1, 2, 3, 4]
+    together = edited(transformer, random, seeds)
+    for i, seed in enumerate(seeds):
+        name = names[compile.donor_index(4, seed, 3)]
+        single = {**random, "parameters": {**random["parameters"], "donor_texts": [f"{PAIR.generic}, {name}"], "donor_draw": "single"}}
+        torch.testing.assert_close(together[i : i + 1], edited(transformer, single, [seed]), rtol=1e-4, atol=1e-5)
+    assert len({compile.donor_index(4, s, 3) for s in range(20)}) == 3
+    assert edited(transformer, mean, seeds).isfinite().all()
+
+
+@pytest.mark.parametrize("site", ["taps", "text_in", "block.01.text"])
+def test_factorial_records_are_complete_and_runnable(transformer, site):
+    found = design.factorial(PAIR, ROWS, site)
+    ids = {r["intervention_id"] for r in found}
+    assert len(ids) == len(found)
+    for record in found:
+        assert all(c["intervention_id"] in ids for c in record["controls"])
+        assert (record["role"] == "treatment") == (record["claim"] != "none")
+        assert edited(transformer, record, [1]).isfinite().all()
+    claims = [r["claim"] for r in found if r["role"] == "treatment"]
+    groups = len(design.separable_groups(Site.parse(site)))
+    assert claims.count("necessity") == groups
+    assert claims.count("sufficiency") == groups + (site.startswith("block"))
+
+
+def test_cut_records_run(transformer):
+    for record in design.cuts(PAIR, blocks=4):
+        assert edited(transformer, record, [1]).isfinite().all()
+
+
+def test_unequal_control_tokens_are_rejected():
+    rows = {**ROWS, "filler": rows_of(PAIR.generic, PAIR.generic + ", a lush green plant")}
+    with pytest.raises(records.RecordError, match="equal token counts"):
+        design.factorial(PAIR, rows, "taps")
+
+
+def test_prompt_rows_reject_other_forms():
+    with pytest.raises(ValueError, match="start with"):
+        rows_of(PAIR.generic, "a heliconia, tropical plants")
+
+
+def test_checks_pass_on_a_working_model_and_find_a_broken_one(transformer):
+    result = checks.run_checks(transformer, encode, rows_of, PAIR, CONFIG, torch.float32, "cpu")
+    assert checks.failures(result) == []
+
+    def bidirectional(texts):
+        cond = encode(texts)
+        return k2.TextConditioning(cond.embeds + 0.1 * cond.embeds[:, -5:].mean(1, keepdim=True), cond.mask)
+
+    failed = checks.failures(checks.run_checks(transformer, bidirectional, rows_of, PAIR, CONFIG, torch.float32, "cpu"))
+    assert "encoder_category_rows" in failed and "name_and_suffix.taps" in failed
+
+
+def test_probe_finds_signal_and_accepts_noise():
+    rng = np.random.default_rng(0)
+    labels = np.repeat(["a", "b", "c"], 20)
+    noise = rng.normal(size=(60, 300))
+    signal = noise + 1.5 * np.eye(3)[np.repeat([0, 1, 2], 20)] @ rng.normal(size=(3, 300))
+    found = probe.predict(signal, labels, permutations=200)
+    assert found["balanced_accuracy"] > 0.9 and found["p_value"] < 0.01
+    assert probe.predict(noise, labels, permutations=200)["p_value"] > 0.05
+    few = probe.predict(signal[:23], labels[:23])
+    assert few["balanced_accuracy"] is None and few["dropped"] == {"b": 3}
+    assert probe.predict(signal, labels, groups=np.arange(60) // 4)["p_value"] is None
+
+
+def test_probe_left_out_prediction_matches_refitting():
+    rng = np.random.default_rng(1)
+    x, y, groups = rng.normal(size=(12, 5)), rng.normal(size=(12, 1)), np.arange(12) // 3
+    actual = probe._held_out_scores(x, y, groups, 1.0)(y)
+    z = (x - x.mean(0)) / x.std(0)
+    kernel = z @ z.T
+    kernel = kernel / (np.trace(kernel) / 12) + 100.0
+    for g in range(4):
+        out, rest = groups == g, groups != g
+        weights = np.linalg.solve(kernel[np.ix_(rest, rest)] + np.eye(rest.sum()), y[rest])
+        np.testing.assert_allclose(actual[out], kernel[np.ix_(out, rest)] @ weights, atol=1e-6)
+
+
+def test_probe_storage_keeps_large_values(tmp_path):
+    states = {("block.00.text", "cond", 0): torch.tensor([[[1.0, 2.0]], [[1e6, 2.0]]])}
+    for index, dtype in ((0, np.float16), (1, np.float32)):
+        probe.save(states, tmp_path / f"{index}.npz", index)
+        stored = np.load(tmp_path / f"{index}.npz")["block.00.text@0"]
+        assert stored.dtype == dtype and np.array_equal(stored, states["block.00.text", "cond", 0][index].numpy())
+
+
+def test_image_pooling_keeps_position():
+    state = torch.zeros(1, 64, 2)
+    state[0, :4] = 1.0
+    pooled = probe.pool_image(state)
+    assert pooled.shape == (1, 16, 2) and pooled[0, :2].min() > 0 and pooled[0, 2:].max() == 0
+
+
+def write_plan(tmp_path, **changes):
+    row = {"hierarchy_id": "tropical-plants", "concept_id": "tropical-plants.heliconia",
+           "unrelated": "a rusty old bicycle", "filler": "a lush green leafy plant"}  # fmt: skip
+    plan = {"pairs": [{**row, **changes}], "sites": ["taps"], "seeds": 2, "evidence": []}
+    path = tmp_path / "plan.json"
+    path.write_text(json.dumps(plan))
+    return path
+
+
+def test_plan_rejects_withheld_and_leaking_names(tmp_path):
+    root = run.Path(run.__file__).resolve().parents[2]
+    hierarchies = run.load_hierarchies(root / "concepts", ["development"])
+    _, pairs = run.load_plan(write_plan(tmp_path), hierarchies)
+    assert pairs[0][0].name == "a Heliconia plant"
+    assert run.prompt_records(*pairs[0])["name"]["named_concepts"] == ["tropical-plants.heliconia"]
+    with pytest.raises(records.RecordError, match="withheld"):
+        run.load_plan(write_plan(tmp_path, concept_id="tropical-plants.caladium"), hierarchies)
+    with pytest.raises(records.RecordError, match="filler text names"):
+        run.load_plan(write_plan(tmp_path, filler="a banana plant"), hierarchies)
+
+
+def test_execute_writes_resumable_run_records(transformer, tmp_path):
+    from types import SimpleNamespace
+
+    from PIL import Image
+
+    hierarchies = run.load_hierarchies(run.Path(run.__file__).resolve().parents[2] / "concepts", ["development"])
+    _, [(pair, hierarchy)] = run.load_plan(write_plan(tmp_path), hierarchies)
+    prompts = run.prompt_records(pair, hierarchy)
+    rows = {role: PromptRows(pair.text(role), 3, 0 if role == "generic" else 6) for role in pair.prompt_ids}
+    component = {"name": "x", "source": "x", "sha256": None, "precision": "f32", "compute_dtype": "float32"}
+    calls = []
+
+    class Sampler:
+        record = design.factorial(pair, rows, "taps")[0]
+
+        def __call__(self, texts, seeds):
+            calls.append((tuple(texts), tuple(seeds)))
+            return [Image.new("RGB", (8, 8)) for _ in seeds]
+
+        def manifest_for(self, experiment_id, run_id, seeds, root):
+            return {
+                "schema_version": "1.0", "run_id": run_id, "experiment_id": experiment_id,
+                "created_at": "2026-01-01T00:00:00+00:00", "code_commit": "0" * 40,
+                "model": {"family": "krea2", "variant": "turbo", "transformer": component, "text_encoder": component,
+                          "vae": component, "adapters": []},
+                "sampling": {"sampler": "euler", "scheduler": "x", "steps": 1, "width": 8, "height": 8,
+                             "guidance": {"value": 0, "convention": "cond_plus_g_diff", "standard_cfg_scale": 1},
+                             "native_config": False, "justification": "test"},
+                "runtime": {"engine": "x", "engine_version": "x", "torch": "x", "device": "cpu", "noise_device": "cpu",
+                            "noise_dtype": "float32"},
+                "seeds": list(seeds), "intervention_id": self.record["intervention_id"],
+            }  # fmt: skip
+
+    args = SimpleNamespace(runs=tmp_path / "runs", results=tmp_path / "results", batch_size=2)
+    sampler = Sampler()
+    for _ in range(2):
+        run.execute(sampler, run.EXPERIMENT_ID, "r", [prompts["generic"]], [0, 1, 2], args, tmp_path)
+    assert calls == [((pair.generic,) * 2, (0, 1)), ((pair.generic,), (2,))]
+    assert records.load("intervention", args.results / run.EXPERIMENT_ID / "r" / "intervention.json") == [sampler.record]
+    sampler.record = design.factorial(pair, rows, "taps")[1]
+    with pytest.raises(records.RecordError, match="different intervention"):
+        run.execute(sampler, run.EXPERIMENT_ID, "r", [prompts["generic"]], [0, 1, 2], args, tmp_path)
