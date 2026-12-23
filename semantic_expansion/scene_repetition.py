@@ -18,6 +18,7 @@ from pathlib import Path
 import numpy as np
 
 GRID = 9
+TALL = {f"tropical-plants.{name}" for name in ("banana", "bird-of-paradise", "travellers-palm", "heliconia")}
 BRIGHT = 150  # smallest channel of a pixel that counts as wall or open sky
 
 
@@ -80,8 +81,8 @@ def co_occurrence(a: Sequence[bool], b: Sequence[bool]) -> dict:
 
 
 def has_anchor(row: dict) -> bool:
-    """The tall banana-like plant. Labels set the flag only when the plant is undecided, so a clear banana counts too."""
-    return bool(row["banana_like_plant"] or "tropical-plants.banana" in row["clear"])
+    """The tall plant of the banana form. The flag covers undecided plants only, so identified ones count as well."""
+    return bool(row["banana_like_plant"] or TALL.intersection(row["clear"]))
 
 
 def measure(index: list[dict], root: Path, checkpoint: Path, batch: int = 6) -> tuple[np.ndarray, list[float]]:
@@ -177,6 +178,12 @@ def analyze(index: list[dict], d: np.ndarray) -> dict:
 
     anchors: dict[str, list[int]] = defaultdict(lambda: [0, 0])
     for row in index:
+        # A prompt that names a plant of this form says nothing about the default scene.
+        concept = (row["concept"] or "").removesuffix("-flower").removesuffix("-rostrata")
+        if row["form"] == "three-names" or (
+            f"tropical-plants.{concept}" in TALL and not row["form"].startswith("generic-from")
+        ):
+            continue
         key = f"{row['arm']}.{row['form']}"
         anchors[key][0] += has_anchor(row)
         anchors[key][1] += 1

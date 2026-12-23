@@ -50,6 +50,7 @@ def test_co_occurrence_cannot_judge_a_constant_feature():
     assert result["p"] == pytest.approx(2 / 252, abs=1e-3)
 
 
-def test_a_clear_banana_is_the_anchor_plant():
+def test_an_identified_tall_plant_is_the_anchor():
     assert sr.has_anchor({"banana_like_plant": False, "clear": ["tropical-plants.banana"]})
+    assert sr.has_anchor({"banana_like_plant": False, "clear": ["tropical-plants.travellers-palm"]})
     assert not sr.has_anchor({"banana_like_plant": False, "clear": ["tropical-plants.monstera"]})

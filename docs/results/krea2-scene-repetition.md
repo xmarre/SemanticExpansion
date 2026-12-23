@@ -34,7 +34,7 @@ These explanations can overlap. A narrow output for every prompt includes a prot
 - 364 different images: [pilot](krea2-pilot.md), [gap check](krea2-gap-check.md), the name-and-suffix and category swap screens, and the second category run. 40 of them are generic Turbo images with seeds 0 to 39.
 - **Scene distance:** mean Euclidean distance between SigLIP 2 patch features at equal positions on a 9×9 grid. Lower means more alike in content and position. Two images of different bare names have a distance of 24.8 on average.
 - The distance measures repetition and says nothing about coverage. It is not calibrated against human judgment. A single object on a plain wall also lowers it, so compare prompts with similar scenes.
-- The *anchor* is the tall banana-like plant. It counts when the labels call it undecided between its lookalikes, and also when they name it as a banana.
+- The *anchor* is the tall banana-like plant. It counts when the labels leave it undecided between its lookalikes, and also when they identify it as banana, bird of paradise, traveller's palm or Heliconia.
 - Plants come from the first blind labels, and for the second category run from the levels confirmed and probable. No person has checked all of them. The pilot and gap-check labels were made in separate sessions, so compare the anchor counts of these two sets with care.
 
 ## Findings

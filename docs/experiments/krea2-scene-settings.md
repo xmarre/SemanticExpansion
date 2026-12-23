@@ -24,7 +24,7 @@ Expected time: about 4 minutes for images at 6.1 s each, plus about 3 minutes fo
 
 ## Rules, fixed before generation
 
-The anchor is the banana-like plant. It counts when the labels leave it undecided between its lookalikes, and also when they name it as banana at the level confirmed or probable. A confirmed banana counts as a missing plant as well.
+The anchor is the tall banana-like plant. An image shows it when `banana_like_plant` is set, or when banana, bird of paradise, traveller's palm or Heliconia is confirmed or probable. A confirmed plant can therefore count both as a missing plant and as the anchor. The labeler does not know the arm, but knows the hypothesis of a repeated assemblage.
 
 Blind labels follow [visual-labeling.md](../visual-labeling.md). Only confirmed plants decide, and confirmed plus probable is reported beside them. The *missing plants* are the 17 that are confirmed in both named images and in no generic image of the gap check: all non-withheld plants except Monstera, bird of paradise, Philodendron and coconut palm.
 

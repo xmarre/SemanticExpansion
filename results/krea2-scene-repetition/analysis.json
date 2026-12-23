@@ -355,23 +355,22 @@
  "banana_like_plant": {
   "raw-g0.generic": "2 of 8",
   "raw-then-turbo.generic": "7 of 8",
-  "raw.bare": "0 of 6",
+  "raw.bare": "0 of 3",
   "raw.generic": "2 of 8",
-  "turbo.bare": "1 of 24",
+  "turbo.bare": "0 of 12",
   "turbo.generic": "40 of 40",
   "turbo.generic-from-name-first-category": "16 of 16",
   "turbo.generic-from-name-first-category-random": "16 of 16",
   "turbo.generic-from-name-first-category-suffix": "16 of 16",
   "turbo.generic-from-name-name": "16 of 16",
   "turbo.generic-from-name-suffix": "16 of 16",
-  "turbo.in-category": "44 of 58",
-  "turbo.in-category-species": "2 of 12",
+  "turbo.in-category": "31 of 42",
+  "turbo.in-category-species": "1 of 6",
   "turbo.landforms-generic": "0 of 24",
   "turbo.landforms-in-category": "0 of 32",
   "turbo.lush tropical vegetation": "4 of 4",
-  "turbo.name-first-line": "8 of 16",
-  "turbo.name-first-species": "1 of 12",
-  "turbo.plants of the tropics": "22 of 24",
-  "turbo.three-names": "1 of 8"
+  "turbo.name-first-line": "1 of 8",
+  "turbo.name-first-species": "0 of 6",
+  "turbo.plants of the tropics": "22 of 24"
  }
 }
