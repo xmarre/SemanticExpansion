@@ -50,6 +50,8 @@ So each phrase selects its own narrow default. This matches the predeclared outc
 
 One model variant, scaled FP8 text encoder, 24 seeds per phrase, labels from one vision model without a human check. Butte is the least certain label: 8 confirmed, 3 probable and 17 ambiguous in the new images. The reading label has no control for false `member` labels. An even spread is a reference and not a target.
 
+The two landforms rest on this one labeler. The [identity judge](krea2-phrase-check-judge.md) supports eroded soft rock, but does not separate badlands from hoodoo, so hoodoo is a rival reading for some badlands images. It names butte in no image, also not where the prompt asked for one, so it is no evidence for or against butte. Hoodoo is a withheld concept without a named test here, and the fixed rule does not count it. If it counted as an accessible concept that the primary phrase shows, the result would be 3 of 14, and still less than half. In an exploratory ranking, chosen after the key was known, only badlands (15) and hoodoo (9) score highest in the 24 images of the primary phrase.
+
 ## Reproduction
 
 ```
