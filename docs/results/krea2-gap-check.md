@@ -50,7 +50,7 @@ A person reviewed overviews of all 66 images. The review found the gap convincin
 - An even distribution is a reference and not a target. Real photos of tropical plants are also uneven. The result shows that Turbo's default is far narrower than its accessible range.
 - Two images per name are weak evidence for one plant. The claim concerns the share of 21.
 - Raw was not tested here, so the result does not say whether distillation causes the gap. In the [pilot](krea2-pilot.md), 8 Raw images were more varied but did not show more listed plants.
-- Other wordings, categories, resolutions and the full-precision encoder are untested. In the pilot, a paraphrase led to coconut palms, so wording can shift which plant dominates.
+- One other wording and one other category are in the [second test](krea2-second-gap-check.md). Other resolutions and the full-precision encoder are untested. In the pilot, a paraphrase led to coconut palms, so wording can shift which plant dominates.
 - The labels come from one model. A person reviewed the overviews but did not label each image.
 - The repeated scene is an observation. Whether it is a learned prototype of the category, and how it relates to access to single plants, needs its own test.
 

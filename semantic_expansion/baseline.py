@@ -65,6 +65,8 @@ PROFILES = {
             ("neutral", "in a photograph"),
         ),
     ),
+    # Two category paraphrases that name no concept: the first and the third of a hierarchy.
+    "phrase-check": Profile(0, 24, 0, 0, 0, first_seed=16, max_concepts=0, paraphrases=(0, 2)),
     # The main measurement at the lowest cost: 8 images per name, split over two wordings.
     "core": Profile(64, 16, 4, 4, 32, name_first_seeds=0),
     "full": Profile(64, 32, 8, 4, 64),
