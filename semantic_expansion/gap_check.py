@@ -18,6 +18,23 @@ from semantic_expansion import records
 MIN_NAMED_SHARE = 2 / 3
 MIN_GENERIC_LABELS = 10
 
+LEVELS = ("confirmed", "probable", "ambiguous")
+# Levels that count as shown: in named images, in generic images. "primary" and "lenient" treat both alike.
+READINGS = {
+    "primary": (("confirmed",), ("confirmed",)),
+    "lenient": (("confirmed", "probable"), ("confirmed", "probable")),
+    "against-gap": (("confirmed",), LEVELS),
+}
+
+
+def read_levels(row: dict, reading: str, named: bool) -> dict:
+    """Turn a four-level row into ``clear`` and ``possible``. A concept without a level is absent."""
+    levels = [set(row[level]) for level in LEVELS]
+    if sum(map(len, levels)) != len(set().union(*levels)):
+        raise ValueError(f"{row['image_id']}: a concept has more than one level")
+    counted = set().union(*(row[level] for level in READINGS[reading][0 if named else 1]))
+    return {"image_id": row["image_id"], "clear": sorted(counted), "possible": sorted(set().union(*levels) - counted)}
+
 
 def even_reference(counts: Sequence[int], concepts: int, draws: int = 100_000, seed: int = 0) -> np.ndarray:
     """Distinct concepts when each image keeps its count, but draws evenly without replacement."""
@@ -96,6 +113,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("labels", type=Path)
     parser.add_argument("--key", type=Path, help="JSON object from image id to blind id")
     parser.add_argument("--hierarchy", type=Path, default=root / "concepts" / "tropical-plants.json")
+    parser.add_argument("--reading", choices=READINGS, help="for labels with the levels " + ", ".join(LEVELS))
     parser.add_argument("--named-from", type=Path, help="analysis with drawn_by_name; tests the paraphrase images")
     args = parser.parse_args(argv)
     hierarchy = records.load("concept_hierarchy", args.hierarchy)[0]
@@ -109,6 +127,9 @@ def main(argv: list[str] | None = None) -> int:
         raise ValueError("an image has more than one label row")
     if args.key:
         labels = {image: labels[blind] for image, blind in json.loads(args.key.read_text("utf-8")).items()}
+    if args.reading:
+        condition = {i["image_id"]: prompts[i["prompt_id"]]["condition"] for i in images}
+        labels = {i: read_levels(labels[i], args.reading, c == "explicit") for i, c in condition.items() if i in labels}
     listed = {c["concept_id"] for c in hierarchy["concepts"]}
     unknown = {c for i in images if i["status"] == "ok" for row in [labels[i["image_id"]]] for c in (*row["clear"], *row["possible"])} - listed
     if unknown:

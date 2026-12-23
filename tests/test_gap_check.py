@@ -55,3 +55,16 @@ def test_even_reference_matches_the_exact_expectation():
     exact = 10 * (1 - 0.9 * 0.8 * 0.7)
     assert reference.mean() == pytest.approx(exact, abs=0.02) and reference.max() <= 6
     assert np.array_equal(reference, gap_check.even_reference([1, 2, 0, 3], 10))
+
+
+def test_readings_use_the_same_levels_for_both_prompt_types_except_the_test_against_the_gap():
+    row = {"image_id": "i", "confirmed": ["a"], "probable": ["b"], "ambiguous": ["c"]}
+
+    def clear(reading, named):
+        return gap_check.read_levels(row, reading, named)["clear"]
+
+    assert clear("primary", True) == clear("primary", False) == ["a"]
+    assert clear("lenient", True) == clear("lenient", False) == ["a", "b"]
+    assert clear("against-gap", True) == ["a"] and clear("against-gap", False) == ["a", "b", "c"]
+    with pytest.raises(ValueError, match="more than one level"):
+        gap_check.read_levels({**row, "probable": ["a"]}, "primary", True)

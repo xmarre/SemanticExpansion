@@ -122,6 +122,22 @@ python -m semantic_expansion.baseline run --label second-gap-check --designs lan
 - Report the wording result alone and the number of distinct plants in both wordings together. If the second wording shows other plants than the first, the wording selects a different narrow default. If it shows at least half of the 19, the gap belongs to the wording `tropical plants` and not to the category.
 - A landform image often holds one subject. Landforms outside the list, such as an ordinary mountain, stay unlabeled. If they leave fewer than 10 clear labels, the result is "not testable", and their share is reported.
 
+### Four label levels
+
+Each listed concept gets one level per image, by the same visual cues whether or not the prompt names it: *confirmed* (cues exclude the listed lookalikes), *probable* (cues favor this concept, a lookalike is not excluded), *ambiguous* (the form fits several concepts equally) or absent. These uses are fixed before the 80 images have labels.
+
+| Reading | Counts in named images | Counts in generic images | Role |
+|---|---|---|---|
+| `primary` | confirmed | confirmed | Decides the result |
+| `lenient` | confirmed, probable | confirmed, probable | Checks that strict labels do not create the gap |
+| `against-gap` | confirmed | confirmed, probable, ambiguous | Hardest test for the gap. One plant can count as several concepts here |
+
+- A result is called *robust* when `primary` and `lenient` agree. A disagreement is reported as such and not resolved by choice.
+- `against-gap` is reported beside them. It cannot refute the gap alone, because it counts one ambiguous plant for every lookalike.
+- The wording test takes the plants drawn by name from the `primary` reading of the relabeled first test.
+- For the first test, four-level labels were requested after its result was known. The original rule and labels stay the reported result, with the revised labels beside them.
+- These levels measure single concepts. Repetition of a whole scene, with the same co-occurring plants and arrangement, is a separate question and does not enter these rules.
+
 | Observation | Consequence |
 |---|---|
 | Named concepts render well, generic images concentrate on a few | Accessible capabilities are not expressed by default. Continue with conditioning swaps |
