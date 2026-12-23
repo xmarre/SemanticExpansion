@@ -63,10 +63,32 @@ The identity judge recognizes a plant that is the subject of an image, but it mi
 
 A concept can be accessible by name and still appear only inside a fixed scene. Report concept presence and the surrounding assemblage as separate outcomes: a new plant in an unchanged scene is a gain in coverage, not in scene variety.
 
+### Scene repetition
+
+Scene distance is the mean image distance between seeds of one prompt. Two forms exist, and they answer different questions:
+
+| Form | Question |
+|---|---|
+| Raw distance between seeds | How different are the images of this prompt? |
+| Normalized concentration: raw distance divided by the distance between images that name different concepts of the category | How narrow is the prompt relative to the spread of its category? |
+
+- Always report both forms together, with sample size, uncertainty, and the numerator and denominator of the normalized form. A category with very different members lowers the normalized value although its raw distance is large, so the two can point in different directions without contradiction.
+- State which form a rule uses, and do not call a prompt "repetitive" from the normalized form alone.
+- Neither form measures concept coverage. They never replace the confirmed labels, never count as a coverage gain and are never the target that a mechanism is tuned on.
+
+### Context effects
+
+A prompt that adds a setting, such as a greenhouse, can show new concepts for two reasons: its words prime the concepts directly, or the changed scene brings them in. A difference between such prompts supports only this claim: prompt context changes coverage. The claim that scene variety causes coverage needs an intervention that changes the scene without adding words that relate to concepts, and one that adds the words while the scene stays fixed.
+
+### Category interpretation
+
+Low coverage of a category prompt has two rival explanations: the model suppresses members of the category, or it reads the category phrase differently than the list does. Before low coverage is called suppression, test paraphrases of the category that name no listed concept, and report three shares of the generic images: a listed concept, a valid member outside the list, and no identifiable member.
+
 ## Acceptance of a mechanism
 
-Conditions 1 and 2 use judge verdicts only when their support is sufficient. For wide generic scenes they use the blind labels.
+Observational results show that a gap exists. They do not select a mechanism. Selection or training of an adapter needs a causal intervention that raises coverage under this protocol.
 
+Conditions 1 and 2 use judge verdicts only when their support is sufficient. For wide generic scenes they use the blind labels.
 
 A mechanism is accepted on a hierarchy only when all conditions hold:
 
