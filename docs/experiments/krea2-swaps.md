@@ -550,11 +550,27 @@ A donor on the image rows of the recipient runs the donor text on the current la
 |---|---|
 | Both library arms transfer at least in part (2 of 8 or more) | A name state works outside the context that it was read in. No dependence on context is shown at this size. Look for the smallest change next: fewer steps and blocks |
 | Library text fails (0 or 1) on its own image and works on the image of the recipient | The image that the name rows have read matters, and not the words before them |
-| Both library arms fail, and `tropical plants` works | The effect depends on what the name rows read from the prompt in blocks 0 to 7. A mechanism that adds rows inside the model has to follow the prompt |
+| Both library arms fail, and `tropical plants` works | With this transplant, the effect depends on what the name rows read before and in blocks 0 to 7. This gives no rule for other ways to add rows |
+| Library text works on the image of the recipient | Name states are portable at this place. Study portable semantic representations as a possible part of a later adapter |
 | Category and suffix reach 2 of 8 or more | The mismatch of the image rows was a cause of the earlier 0 of 8. The prompt's own tokens can carry a plant. Repeat with a random change of equal length and an unrelated donor |
-| Category and suffix stay at 0 or 1 | The mismatch does not explain the earlier result. The size and the content of the change stay open. This does not show that added tokens are required |
+| Category and suffix stay at 0 or 1 | The mismatch does not explain the earlier result. The size and the content of the change stay open. Before any conclusion that added tokens are required, test the strength of the change and measure how much the image rows take from these tokens by attention |
+
+Amended at 23:36 UTC on 2026-12-23, after the run was started and before any label: the readings about portable states, added tokens and attention, the score for context contamination, and the table below. Arms, seeds and the counting rule did not change.
+
+What the arms can separate:
+
+| Factor | In this plan | Separated? |
+|---|---|---|
+| Words before the name | `tropical plants` and `a quiet library` have 3 tokens each | Yes, by the two donor texts. Their length changes with them |
+| Image that the donor rows have read | Own run or the recipient's image | Yes |
+| Number of the written rows | 5 with the comma (6 for lantana), equal for both texts | Constant over the name arms. Its own effect is not measured |
+| Position | The same place in the encoder and the same rows. Text rows have no order in the transformer | Constant over the name arms |
+| Text mask | Opened for the name rows after block 7. Unchanged for category and suffix | Constant over the name arms. Not separated from content between the name rows and the prompt's own tokens |
+| Length of the states | Not controlled. The run records the relative change of the written rows. For name rows its reference is padding, so it is no measure of strength | No |
+| Attention from the image rows | Not recorded in this run | No. It can be measured later at the same seeds without decoding images |
 
 - Arms are compared over 8 pairs with equal plant and seed. Only large differences can be seen: 5 pairs against 0 are needed for p = 0.03.
+- **Context contamination** is a score of its own, blind and for the images of every arm: `none`, `possible` or `clear` library content (shelves, books, reading furniture, an indoor room). The note names it. It is reported beside identity, morphology, hybrids and the scene, and by plant and seed.
 - `a quiet library` names no plant. Before the model, name states from this context gave 15 of 16 ([added tokens](../results/krea2-added-tokens.md)).
 - All states still come from names. No result here shows where the unmodified model chooses a plant.
 
