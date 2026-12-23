@@ -175,7 +175,8 @@ def load_expansions(directory: Path) -> dict[str, list[dict]]:
 class Krea2Sampler:
     """All models of one arm, resident on the GPU."""
 
-    def __init__(self, arm: Arm, weights: dict[str, str], text_encoder: str, vae: str, device: str = "cuda"):
+    def __init__(self, arm: Arm, weights: dict[str, str], text_encoder: str, tokenizer: str | None, vae: str,
+                 allow_download: bool = False, device: str = "cuda"):  # fmt: skip
         import torch
 
         from semantic_expansion.backends import krea2 as k2
@@ -185,17 +186,21 @@ class Krea2Sampler:
         if arm.guidance is not None:
             self.config = replace(self.config, guidance=arm.guidance)
         self.first_config = k2.NATIVE_CONFIGS[arm.first] if arm.first else None
-        te_dir, vae_dir = k2.local_model_dir(text_encoder), k2.local_model_dir(vae, "vae")
+        te_path = k2.local_model(text_encoder, allow_download=allow_download)
+        vae_path = k2.local_model(vae, "vae", allow_download=allow_download)
+        if tokenizer is None and te_path.is_file():
+            raise ValueError("a single text encoder file needs --tokenizer with a Qwen tokenizer folder")
+        te_files, vae_files = (sorted(p.glob("*.safetensors")) if p.is_dir() else [p] for p in (te_path, vae_path))
         self.components = {
             "transformer": self._describe(arm.variant, weights),
-            "text_encoder": k2.component_record("Qwen3-VL-4B-Instruct", text_encoder, sorted(te_dir.glob("*.safetensors")), self.dtype),
-            "vae": k2.component_record("Qwen-Image VAE", vae, sorted(vae_dir.glob("*.safetensors")), self.dtype),
+            "text_encoder": k2.component_record("Qwen3-VL-4B-Instruct", text_encoder, te_files, self.dtype, allow_scaled_fp8=True),
+            "vae": k2.component_record("Qwen-Image VAE", vae, vae_files, self.dtype),
         }  # fmt: skip
         self.first_component = self._describe(arm.first, weights) if arm.first else None
         self.transformer = k2.load_transformer(weights[arm.variant], device, self.dtype)
         self.first_transformer = k2.load_transformer(weights[arm.first], device, self.dtype) if arm.first else None
-        self.text = k2.TextEncoder.load(te_dir, device, self.dtype)
-        self.decoder = k2.Decoder.load(vae_dir, device, self.dtype)
+        self.text = k2.TextEncoder.load(te_path, Path(tokenizer) if tokenizer else te_path, device, self.dtype)
+        self.decoder = k2.Decoder.load(vae_path, device, self.dtype)
         self.uncond = self.text.encode([""])
 
     def _describe(self, variant: str, weights: dict[str, str]) -> dict:
@@ -219,6 +224,7 @@ class Krea2Sampler:
     def manifest(self, run_id: str, seeds: Sequence[int], root: Path) -> dict:
         torch, config = self.torch, self.config
         commit, dirty = generate.code_state(root)
+        quantized_encoder = "f8" in self.components["text_encoder"]["precision"]
         libraries = {n: metadata.version(n) for n in ("diffusers", "transformers", "torch", "safetensors", "numpy")}
         sampling = {
             "sampler": "euler",
@@ -233,8 +239,8 @@ class Krea2Sampler:
             "mu": config.resolved_mu,
             "width": config.width,
             "height": config.height,
-            "native_config": self.arm.native,
-            "justification": self.arm.note,
+            "native_config": self.arm.native and not quantized_encoder,
+            "justification": self.arm.note + ("; deviation: FP8 text encoder expanded to bfloat16" if quantized_encoder else ""),
         }
         if self.first_config:
             head, _ = self.k2.split_sigmas(self.first_config.sigmas(), float(config.sigmas()[1]))
@@ -272,18 +278,21 @@ class Krea2Sampler:
         }
 
 
-def expand(hierarchies: Sequence[dict], output: Path, model_source: str, count: int, device: str = "cuda") -> None:
+def expand(hierarchies: Sequence[dict], output: Path, model_source: str, count: int, allow_download: bool = False,
+           device: str = "cuda") -> None:  # fmt: skip
     """Freeze expansions from Krea's published system prompt. One file per hierarchy; existing files stay unchanged."""
     import urllib.request
 
     import torch
     from transformers import AutoTokenizer, Qwen3VLForConditionalGeneration
 
-    from semantic_expansion.backends.krea2 import local_model_dir
+    from semantic_expansion.backends.krea2 import local_model
 
     with urllib.request.urlopen(EXPANDER_PROMPT_URL, timeout=30) as response:
         instruction = response.read().decode("utf-8")
-    folder = local_model_dir(model_source)
+    folder = local_model(model_source, allow_download=allow_download)
+    if folder.is_file():
+        raise ValueError("expand needs a Hugging Face model folder")
     tokenizer = AutoTokenizer.from_pretrained(folder)
     model = Qwen3VLForConditionalGeneration.from_pretrained(folder, dtype=torch.bfloat16).to(device).eval()
     settings = dict(do_sample=True, temperature=0.7, top_p=0.8, top_k=20, max_new_tokens=1024)
@@ -328,12 +337,15 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--splits", nargs="+", default=["development"], choices=["development", "validation", "heldout"])
         p.add_argument("--hierarchies", nargs="+", help="limit to these hierarchy ids")
         p.add_argument("--profile", choices=PROFILES, default="pilot")
-        p.add_argument("--text-encoder", default="Qwen/Qwen3-VL-4B-Instruct")
+        if name != "plan":
+            p.add_argument("--text-encoder", required=True, help="Qwen3-VL-4B-Instruct: ComfyUI file or model folder")
+            p.add_argument("--allow-download", action="store_true", help="accept Hugging Face ids for missing components")
         if name == "run":
             p.add_argument("--arms", nargs="+", choices=ARMS, required=True)
             p.add_argument("--raw", help="Raw transformer: safetensors file or folder")
             p.add_argument("--turbo", help="Turbo transformer: safetensors file or folder")
-            p.add_argument("--vae", default="Qwen/Qwen-Image")
+            p.add_argument("--tokenizer", help="Qwen tokenizer folder; needed for a single text encoder file")
+            p.add_argument("--vae", required=True, help="Qwen-Image VAE: ComfyUI file or model folder")
             p.add_argument("--batch-size", type=int, default=4)
             p.add_argument("--runs", type=Path, default=root / "runs")
             p.add_argument("--results", type=Path, default=root / "results")
@@ -346,7 +358,7 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("--hierarchies names an id that is absent from the selected splits")
     profile = PROFILES[args.profile]
     if args.command == "expand":
-        expand(hierarchies, args.expansions, args.text_encoder, PROFILES["full"].expanded_seeds)
+        expand(hierarchies, args.expansions, args.text_encoder, PROFILES["full"].expanded_seeds, args.allow_download)
         return 0
     prompts = build_prompts(hierarchies, profile, load_expansions(args.expansions))
     seeds = sorted({s for p in prompts for s in p["seeds"]})
@@ -362,7 +374,7 @@ def main(argv: list[str] | None = None) -> int:
     if needed:
         parser.error(f"these arms need --{' and --'.join(sorted(needed))}")
     for name in args.arms:
-        sampler = Krea2Sampler(ARMS[name], weights, args.text_encoder, args.vae)
+        sampler = Krea2Sampler(ARMS[name], weights, args.text_encoder, args.tokenizer, args.vae, args.allow_download)
         run_id = f"{EXPERIMENT_ID}.{args.profile}.{name}"
         run_dir = args.runs / run_id
         generate.run(run_dir, sampler.manifest(run_id, seeds, root), prompts, sampler, args.batch_size)

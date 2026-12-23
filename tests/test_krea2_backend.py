@@ -185,3 +185,48 @@ def test_denoise_call_order_and_uncopied_conditioning(transformer):
 
     k2.denoise(wrapper, k2.initial_noise([1, 2], config, torch.float32, "cpu"), config.sigmas(), config, cond, uncond)
     assert seen == [c.embeds.untyped_storage().data_ptr() for c in (cond, uncond)] * 2
+
+
+def test_scaled_fp8_text_encoder_file(tmp_path):
+    import json
+
+    from transformers import Qwen3VLConfig, Qwen3VLModel
+
+    text = {**k2.QWEN3_VL_4B_TEXT, "vocab_size": 64, "hidden_size": 16, "intermediate_size": 32, "num_hidden_layers": 2,
+            "num_attention_heads": 2, "num_key_value_heads": 1, "head_dim": 8,
+            "rope_scaling": {"rope_type": "default", "mrope_interleaved": True, "mrope_section": [2, 1, 1]}}  # fmt: skip
+    vision = dict(depth=1, hidden_size=16, intermediate_size=16, num_heads=2, out_hidden_size=16, deepstack_visual_indexes=[0])
+    torch.manual_seed(0)
+    reference = Qwen3VLModel(Qwen3VLConfig(text_config=text, vision_config=vision)).eval()
+    state, scale = {}, 0.01
+    note = json.dumps({"format": "float8_e4m3fn", "full_precision_matrix_mult": False}).encode().ljust(64, b"\0")
+    for key, value in reference.state_dict().items():
+        name = "model." + key.removeprefix("language_model.")
+        if name.endswith("_proj.weight"):
+            small = (value / scale).to(torch.float8_e4m3fn)
+            value.copy_(small.float() * scale)
+            state[name], state[name + "_scale"] = small, torch.tensor(scale)
+            state[name.removesuffix(".weight") + ".comfy_quant"] = torch.tensor(list(note), dtype=torch.uint8)
+        else:
+            state[name] = value.contiguous()
+    file = tmp_path / "te.safetensors"
+    save_file(state, file)
+    with pytest.raises(k2.WeightFormatError, match="quantized"):
+        k2.inspect_weights([file])
+    model = k2.load_text_model(file, "cpu", torch.float32, text).eval()
+    assert model.rotary_emb.inv_freq[1].item() == pytest.approx(5e6 ** (-2 / 8))
+    ids, positions = torch.arange(6)[None], torch.arange(6)[None, None].expand(3, 1, -1)
+    mask = torch.ones(1, 6, dtype=torch.bool)
+    with torch.no_grad():
+        a, b = (m(input_ids=ids, attention_mask=mask, position_ids=positions, output_hidden_states=True).hidden_states
+                for m in (model, reference))  # fmt: skip
+    for x, y in zip(a, b, strict=True):
+        torch.testing.assert_close(x, y)
+    save_file({k: v for k, v in state.items() if ".visual." not in k}, tmp_path / "qwen3.safetensors")
+    with pytest.raises(k2.WeightFormatError, match="not Qwen3-VL"):
+        k2.load_text_model(tmp_path / "qwen3.safetensors", "cpu", torch.float32, text)
+
+
+def test_missing_component_is_not_downloaded():
+    with pytest.raises(FileNotFoundError, match="downloads are disabled"):
+        k2.local_model("Qwen/Qwen-Image", "vae")

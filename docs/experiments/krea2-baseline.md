@@ -27,7 +27,7 @@ Source facts from [krea-ai/krea-2](https://github.com/krea-ai/krea-2) at `db3984
 - Both arms use 1024×1024. It is inside both documented ranges and gives both models 4096 image tokens. Turbo's README example uses 2048×2048, so a conclusion about Turbo at 2K needs its own run.
 - The script defaults of `inference.py` are 28 steps and `g = 4.5`. The README recommends 52 and 3.5 for Raw, and this experiment uses the README values.
 - Krea describes Raw as a base for fine-tuning and does not recommend it for inference. Raw is measured here because it shows the distribution before distillation.
-- Quantized weights are rejected. They can change internal representations, and their effect on this measurement is unknown.
+- Quantized transformers are rejected. They can change internal representations, and their effect on this measurement is unknown. A scaled FP8 text encoder is accepted and expanded to bfloat16, but its rounding error stays in the text conditioning. Such a run is marked `native_config: false`. The main result needs the full-precision encoder, or a measurement that shows equal results.
 - Noise comes from a CPU generator per image in float32 and is then cast. Krea's script draws bfloat16 noise on the GPU. The distribution is the same up to rounding, but a seed gives a different image than in Krea's script or in ComfyUI.
 - The timestep is rounded to bfloat16 before its embedding, as in Krea's script and diffusers. ComfyUI embeds it in float32. ComfyUI also uses `mu = 1.15` for both models by default, so its default Raw schedule at 1024×1024 differs from Krea's.
 
@@ -112,12 +112,12 @@ Time per image is not known yet. The runner prints it and stores it in `wall_tim
 
 ## Reproduction
 
-Install a CUDA build of PyTorch, then `pip install -e ".[krea2]"`. The Raw and Turbo transformer weights need acceptance of Krea's license on Hugging Face. The loader accepts Krea's original files, ComfyUI repackaged files with the same tensors, and diffusers folders, all in BF16 or F32.
+Install a CUDA build of PyTorch, then `pip install -e ".[krea2]"`. The Raw and Turbo transformer weights need acceptance of Krea's license on Hugging Face. The loader accepts Krea's original files, ComfyUI repackaged files with the same tensors, and diffusers folders, all in BF16 or F32. The text encoder and VAE can be ComfyUI files. A single text encoder file needs a Qwen tokenizer folder, such as `comfy/text_encoders/qwen25_tokenizer` in ComfyUI. Nothing is downloaded unless `--allow-download` is given.
 
 ```
 python -m semantic_expansion.baseline plan --profile pilot
-python -m semantic_expansion.baseline expand
-python -m semantic_expansion.baseline run --arms turbo-native raw-native --turbo <file> --raw <file> --profile pilot
+python -m semantic_expansion.baseline expand --text-encoder <model folder>
+python -m semantic_expansion.baseline run --arms turbo-native raw-native --turbo <file> --raw <file> --text-encoder <file> --tokenizer <folder> --vae <file> --profile pilot
 ```
 
 `run` writes images and contact sheets to `runs/`, which Git ignores. It copies the manifest, prompts, image records and a timing summary to `results/krea2-baseline/<run_id>/`. A repeated `run` command continues an interrupted run. It refuses to mix different code commits, weights or settings in one run directory.

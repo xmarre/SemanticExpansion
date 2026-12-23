@@ -98,7 +98,8 @@ def test_all_arms_run_in_one_command(tmp_path, monkeypatch):
     template = make_run(tmp_path / "template")[0]
 
     class FakeSampler:
-        def __init__(self, arm, weights, text_encoder, vae):
+        def __init__(self, arm, weights, text_encoder, tokenizer, vae, allow_download):
+            assert not allow_download
             self.arm = arm
 
         def __call__(self, texts, seeds):
@@ -109,9 +110,9 @@ def test_all_arms_run_in_one_command(tmp_path, monkeypatch):
 
     monkeypatch.setattr(baseline, "Krea2Sampler", FakeSampler)
     monkeypatch.setattr(torch.cuda, "empty_cache", lambda: None)
-    argv = ["run", "--arms", "turbo-native", "raw-native", "--raw", "r", "--turbo", "t"]
+    argv = ["run", "--arms", "turbo-native", "raw-native", "--raw", "r", "--turbo", "t", "--text-encoder", "e", "--vae", "v"]
     argv += [f"--{n}={tmp_path / n}" for n in ("concepts", "expansions", "runs", "results")]
     assert baseline.main(argv) == 0
     assert len(list((tmp_path / "results").glob("*/*/run_summary.json"))) == 2
     with pytest.raises(SystemExit):
-        baseline.main(["run", "--arms", "raw-then-turbo", "--turbo", "t", f"--concepts={concepts}"])
+        baseline.main(["run", "--arms", "raw-then-turbo", "--turbo", "t", "--text-encoder", "e", "--vae", "v", f"--concepts={concepts}"])
