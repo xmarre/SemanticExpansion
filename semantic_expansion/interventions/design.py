@@ -214,14 +214,16 @@ def category_screen(pair: Pair, rows: Mapping[str, PromptRows], site: str) -> li
 
 
 def place_records(pair: Pair, rows: Mapping[str, PromptRows], places: Sequence[Mapping]) -> list[dict]:
-    """Put every row of the named run into the generic run at each place, with the same diffusion seed.
+    """Put rows of the named run into the generic run at each place, with the same diffusion seed.
+
+    ``groups`` of a place selects text tokens. Without it, every row is replaced.
 
     The arms differ only in the place, so each one is a control for the others.
     """
 
     def make(place, **fields):
         steps = {key: place[key] for key in ("first_step", "last_step")}
-        return state_record(pair, rows, place["site"], "generic", "name", ("all",), **steps, **fields)
+        return state_record(pair, rows, place["site"], "generic", "name", tuple(place.get("groups", ("all",))), **steps, **fields)
 
     links = [{**_link("other", make(p, claim="none", role="control")), "note": "The same donor at another place"} for p in places]
     result = []

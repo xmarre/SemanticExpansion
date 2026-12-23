@@ -21,7 +21,7 @@ def _relative(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
 
 
 class Application:
-    """Watch one full replacement by a donor. ``rows`` selects the text tokens of the donor, ``None`` all image rows."""
+    """Watch rows that a donor replaces. ``rows`` selects the written text tokens, ``None`` all image rows."""
 
     def __init__(self, edit: StateEdit, donor: Callable[[Context], torch.Tensor], rows: torch.Tensor | None):
         self.site, self.steps = Site.parse(edit.site), edit.steps

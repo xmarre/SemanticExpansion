@@ -153,7 +153,12 @@ def _state_edit(
     )
     changes_mask = not torch.equal(plan.mask, recipient.mask().expand_as(plan.mask))
     edit = StateEdit(site, writer, plan.mask.to(device) if changes_mask else None, steps)
-    return _watched(edit, donor_lookup(states, site), plan.mask[0], watch) if groups == ("all",) else edit
+    # The monitor compares equal rows, so it needs a donor whose rows go to the same places in every image.
+    same_rows = torch.equal(plan.source, torch.arange(plan.source.shape[1]).expand_as(plan.source))
+    copied = p["donor_draw"] == "single" and (p["mode"], p["strength"], p["taps"]) == ("donor", 1.0, None)
+    if not (same_rows and copied):
+        return edit
+    return _watched(edit, donor_lookup(states, site), plan.select[0] & plan.mask[0], watch)
 
 
 def _watched(edit: StateEdit, donor, rows: torch.Tensor | None, watch: list[Application] | None) -> StateEdit:

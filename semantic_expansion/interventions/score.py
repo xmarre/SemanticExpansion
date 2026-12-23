@@ -275,6 +275,8 @@ def added_report(runs: Path, prefix: str, labels: Path, usual: Sequence[str] = (
         form = parameters.get("donor_form", "")
         if added and not form:
             place = f"{record['site']['name']}.steps{parameters['first_step']}-{parameters['last_step']}"
+            if parameters["groups"] != ["all"]:
+                place += "." + "+".join(parameters["groups"])
             by_plant = places.setdefault(place, {})
             by_plant[added[0]] = (counts.get(added[0], 0), len(images))
             continue

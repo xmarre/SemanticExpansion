@@ -1061,8 +1061,8 @@ def test_amplify_verdict_needs_an_advantage_over_the_random_push():
     assert score.amplify_verdict(nothing, arm, set())["verdict"] == "fails"
 
 
-def place(site, first_step=0, last_step=None):
-    places = [{"site": site, "first_step": first_step, "last_step": last_step}, {"site": "taps", "first_step": 1, "last_step": 1}]
+def place(site, first_step=0, last_step=None, groups=("all",)):
+    places = [{"site": site, "first_step": first_step, "last_step": last_step, "groups": groups}, {"site": "taps", "first_step": 1, "last_step": 1}]
     return design.place_records(PAIR, ROWS, places)[0]
 
 
@@ -1229,3 +1229,14 @@ def test_late_place_plan_measures_the_geometry_first(tmp_path, monkeypatch):
     assert run.main(["place", "--variant", "turbo", *flags, *plan, "--runs", str(tmp_path), "--results", str(tmp_path / "results")]) == 0
     assert len(order) == 21 and len(order[0]) == 5
     assert (tmp_path / "results" / "krea2-place" / "geometry.turbo.json").exists()
+
+
+@pytest.mark.parametrize("groups", [("name",), ("category", "suffix")])
+def test_application_watches_selected_tokens(transformer, groups):
+    found = []
+    record = place("block.01.text", 0, 1, groups)
+    out = compile.denoise_with(
+        record, transformer, encode, rows_of, [PAIR.generic] * 2, [1, 2], CONFIG, None, torch.float32, "cpu", application=found
+    )
+    assert not torch.allclose(out, edited(transformer, place("block.01.text", 0, 1)), atol=1e-4)
+    assert len(found) == 2 and all(row["residual_after"] == [0, 0] and min(row["intended_change"]) > 0.01 for row in found)
