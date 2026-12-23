@@ -322,11 +322,13 @@ Fixed before generation, on blind labels. Amended before the first image of this
 | Valid plants outside the list | Images whose identified plant is real, tropical, not on the list and not in the unchanged images, and the number of kinds | Secondary, reported with the same paired test |
 | Default plant | Images that keep the tall banana-like plant | Descriptive |
 | Hybrids and malformed plants | Images with either | Can exclude an arm |
-| Quality and category | Technical quality: good, degraded or broken. Category: tropical plants are the subject, partly, or not | Can exclude an arm |
+| Quality and category | Technical quality: good, degraded or broken. Category: yes, unclear, partly or no | Can exclude an arm |
 
 `New` excludes Monstera, banana, bird of paradise and traveller's palm. `Seen` kinds are Heliconia, ti plant, croton and calathea, because earlier disturbances already showed them.
 
-The four pairs of arms are pooled: 32 amplified and 32 random images. An arm and its partner are left out if at least 4 of its 8 images are hybrid or malformed, broken, or not about tropical plants. The result with all arms is reported as well.
+Category labels, fixed before any label existed: `yes` when the main plants are tropical or the usual tall plant, `unclear` when plants are the subject and their kind is unknown, hybrid or not real, `partly` when the main plants are not tropical or only background, `no` without plants. `Unclear` is not a category failure in the main rule. The result with `unclear` as a failure is reported beside it. Quality is judged on JPEG copies of 768 px, so fine noise can be missed.
+
+The four pairs of arms are pooled: 32 amplified and 32 random images. An arm and its partner are left out if at least 4 of its 8 images are hybrid or malformed, broken, or labeled `partly` or `no`. The result with all arms is reported as well.
 
 | Verdict | Condition for the amplified images |
 |---|---|
