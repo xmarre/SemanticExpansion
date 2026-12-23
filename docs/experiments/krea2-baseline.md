@@ -138,6 +138,53 @@ Each listed concept gets one level per image, by the same visual criteria whethe
 - For the first test, four-level labels were requested after its result was known. The original rule and labels stay the reported result, with the revised labels beside them.
 - These levels measure single concepts. Repetition of a whole scene, with the same co-occurring plants and arrangement, is a separate question and does not enter these rules.
 
+### Near-zero coverage, and how the model reads the category
+
+The category rules above need at least 10 clear labels in generic images, so they give no verdict when a default shows almost nothing from the list. This separate rule covers that case. It applies to runs that are generated after it was written. The verdicts of the earlier tests stay as they are, and applying the rule to their images is exploratory.
+
+Every generic image gets one more blind label, *category reading*: does the main subject belong to the category, listed or not?
+
+| Label | Landforms |
+|---|---|
+| `member` | The shape of the land is the main subject and fits a kind of landform that a geomorphology glossary names, listed or not, for example a hill, cliff, valley or delta |
+| `borderline` | Such a shape is present but not the main subject, or only a small part of it is visible |
+| `other` | Ordinary ground, loose stones, water or vegetation without a distinct landform |
+
+Let *S* be the number of images with at least one confirmed concept that is drawn by name, and *M* the number of `member` images. All bounds are one-sided 95% Clopper-Pearson bounds.
+
+1. **Scope.** The rule applies when the generic images hold fewer than 10 confirmed labels of concepts drawn by name, and at least two thirds of the tested concepts are drawn by name. With 10 or more labels, the category rules above apply.
+2. **Near-zero coverage** holds when the upper bound of *S* is below 20%. For 24 images this means *S* of 0 or 1.
+3. **Reading.** The category is *recognized* when the lower bound of *M* is above 50% (at least 17 of 24), and *read as something else* when the upper bound of *M* is below 50% (at most 7 of 24). Between these limits the reading is undecided.
+
+| Coverage | Reading | Verdict |
+|---|---|---|
+| near zero | recognized | Accessible concepts are left out although the model recognizes the category |
+| near zero | read as something else | The phrase does not reach the category. No claim about its members |
+| near zero | undecided | Near-zero coverage, cause open |
+| not near zero | any | Low coverage, undecided. Add seeds before a claim |
+
+- Repeat the rule with confirmed and probable labels in both *S* and the list of concepts drawn by name. The verdict is *robust* when both agree.
+- Report `borderline` images separately. They never count as `member`.
+- "Left out" describes the output. It does not say where in the model the concepts are lost, and it is not evidence of a suppression mechanism.
+
+### Geological wordings
+
+One small run asks whether `a natural landform` failed because of how Turbo reads the phrase. Turbo makes 24 images with seeds 16 to 39 for each of two phrases that name no listed concept:
+
+- `a geological formation`: a common name of the category without the words "natural" and "landform".
+- `a large geological landform`: keeps "landform" and adds the scale that was missing in the streams and tide pools of the first phrase. "Large" may favor mountains, so its result is not a neutral default.
+
+`a landscape shaped by nature` is left out, because it asks for a landscape and not for a landform. The 13 landforms that the first landform test drew by name are the reference, so no named images are generated again.
+
+The blind set also holds the 24 earlier images of `a natural landform` and 8 earlier named images. The named images check the reading label: at least 7 of 8 must be `member`, or the reading label is not used. The labeler has seen these 32 images before without reading labels.
+
+| Outcome for a phrase | Meaning |
+|---|---|
+| At least half of the 13 landforms appear | `a natural landform` failed because of its wording. The category itself is expressed broadly |
+| Category recognized, coverage near zero or concentrated under the rules above | The gap holds although the category is understood. Landforms are a valid test case for a mechanism |
+| Both phrases are read as something else | Landforms do not suit gap claims with such phrases. Use another category |
+| The two phrases differ | The wording selects the default. Report both, and do not choose the phrase that fits a hypothesis |
+
 | Observation | Consequence |
 |---|---|
 | Named concepts render well, generic images concentrate on a few | Accessible capabilities are not expressed by default. Continue with conditioning swaps |
