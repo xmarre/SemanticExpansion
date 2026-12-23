@@ -10,8 +10,9 @@ SHA = "0" * 64
 COMP = {"name": "m", "source": "s", "sha256": None, "precision": "bf16", "compute_dtype": "bf16"}
 
 
-def hierarchy(hid="plants", split="development", names=("a", "b", "c", "d"), domain=None):
+def hierarchy(hid="plants", split="development", names=("a", "b", "c", "d"), domain=None, level=None):
     return {
+        "transfer_level": level or ("development" if split == "development" else "unseen_domain"),
         "schema_version": "1.0", "hierarchy_id": hid, "domain": domain or hid, "split": split,
         "generic_prompt": hid, "membership_rule": "any", "groups": [{"group_id": "g", "label": "G"}],
         "concepts": [
@@ -63,9 +64,11 @@ def test_name_leak_between_splits_is_rejected():
         r.check_concepts([hierarchy(), hierarchy("animals", "heldout", "Aefg")])
 
 
-def test_domain_cannot_span_splits():
-    with pytest.raises(r.RecordError, match="domain"):
-        r.check_concepts([hierarchy(domain="bio"), hierarchy("animals", "heldout", "efgh", domain="bio")])
+def test_transfer_level_must_match_domain():
+    same = hierarchy("animals", "heldout", "efgh", domain="bio")
+    with pytest.raises(r.RecordError, match="unseen_category"):
+        r.check_concepts([hierarchy(domain="bio"), same])
+    r.check_concepts([hierarchy(domain="bio"), {**same, "transfer_level": "unseen_category"}])
 
 
 def test_explicit_prompt_needs_concept():

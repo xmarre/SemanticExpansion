@@ -11,6 +11,7 @@ requires-python = ">=3.10"
 dependencies = ["jsonschema>=4.20", "numpy>=1.26"]
 
 [project.optional-dependencies]
+judge = ["torch>=2.4", "pillow>=10", "sentencepiece>=0.2"]
 dev = ["pytest>=8"]
 krea2 = [
     "accelerate>=1.0",

@@ -1,0 +1,430 @@
+{
+  "schema_version": "1.0",
+  "hierarchy_id": "hairstyles",
+  "domain": "hairstyles",
+  "split": "heldout",
+  "transfer_level": "unseen_domain",
+  "generic_prompt": "a portrait of a person with a hairstyle",
+  "generic_paraphrases": [
+    "a photo of a hairstyle",
+    "a person showing their hairstyle"
+  ],
+  "membership_rule": "Any deliberate cut, shape or arrangement of head hair. Hair color alone is not a hairstyle.",
+  "groups": [
+    {
+      "group_id": "textured",
+      "label": "Locs, braids and natural volume"
+    },
+    {
+      "group_id": "gathered",
+      "label": "Tied and pinned"
+    },
+    {
+      "group_id": "short",
+      "label": "Short cuts"
+    },
+    {
+      "group_id": "medium",
+      "label": "Medium-length cuts"
+    },
+    {
+      "group_id": "sculpted",
+      "label": "Raised and sculpted"
+    }
+  ],
+  "concepts": [
+    {
+      "concept_id": "hairstyles.dreadlocks",
+      "prompt_name": "dreadlocks",
+      "aliases": [
+        "locs"
+      ],
+      "group": "textured",
+      "visual_cues": [
+        "rope-like matted strands",
+        "separate locks",
+        "round cross-section"
+      ],
+      "lookalikes": [
+        "hairstyles.cornrows"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/019brn",
+        "scope_note": "dreadlocks"
+      }
+    },
+    {
+      "concept_id": "hairstyles.afro",
+      "prompt_name": "an afro",
+      "group": "textured",
+      "visual_cues": [
+        "round even volume",
+        "tight curls",
+        "stands away from the head"
+      ],
+      "lookalikes": [
+        "hairstyles.jheri-curl"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/03n0sf",
+        "scope_note": "afro"
+      }
+    },
+    {
+      "concept_id": "hairstyles.cornrows",
+      "prompt_name": "cornrows",
+      "group": "textured",
+      "visual_cues": [
+        "braids flat against the scalp",
+        "visible part lines",
+        "parallel rows"
+      ],
+      "lookalikes": [
+        "hairstyles.dreadlocks"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/03_055",
+        "scope_note": "cornrows"
+      }
+    },
+    {
+      "concept_id": "hairstyles.jheri-curl",
+      "prompt_name": "a Jheri curl",
+      "group": "textured",
+      "visual_cues": [
+        "loose glossy curls",
+        "wet look",
+        "medium length"
+      ],
+      "lookalikes": [
+        "hairstyles.afro"
+      ],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "hairstyles.ponytail",
+      "prompt_name": "a ponytail",
+      "group": "gathered",
+      "visual_cues": [
+        "hair tied at one point behind",
+        "free tail",
+        "smooth sides"
+      ],
+      "lookalikes": [
+        "hairstyles.pigtails"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/026_x9",
+        "scope_note": "ponytail"
+      }
+    },
+    {
+      "concept_id": "hairstyles.pigtails",
+      "prompt_name": "pigtails",
+      "aliases": [
+        "bunches"
+      ],
+      "group": "gathered",
+      "visual_cues": [
+        "two tied bunches",
+        "one on each side",
+        "center part"
+      ],
+      "lookalikes": [
+        "hairstyles.ponytail"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/05fw1y",
+        "scope_note": "pigtail"
+      }
+    },
+    {
+      "concept_id": "hairstyles.braid",
+      "prompt_name": "a braid",
+      "aliases": [
+        "plait"
+      ],
+      "group": "gathered",
+      "visual_cues": [
+        "three-strand weave",
+        "hangs free",
+        "tapered end"
+      ],
+      "lookalikes": [
+        "hairstyles.french-braid"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/01hk87",
+        "scope_note": "braid"
+      }
+    },
+    {
+      "concept_id": "hairstyles.french-braid",
+      "prompt_name": "a French braid",
+      "group": "gathered",
+      "visual_cues": [
+        "weave starts at the crown",
+        "hair added from both sides",
+        "lies on the head"
+      ],
+      "lookalikes": [
+        "hairstyles.braid",
+        "hairstyles.cornrows"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/04zlcx",
+        "scope_note": "french braid"
+      }
+    },
+    {
+      "concept_id": "hairstyles.chignon",
+      "prompt_name": "a chignon",
+      "group": "gathered",
+      "visual_cues": [
+        "coil or knot at the nape",
+        "pinned hair",
+        "bare neck"
+      ],
+      "lookalikes": [
+        "hairstyles.topknot"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0cj9q3",
+        "scope_note": "chignon"
+      }
+    },
+    {
+      "concept_id": "hairstyles.topknot",
+      "prompt_name": "a topknot",
+      "group": "gathered",
+      "visual_cues": [
+        "knot on top of the head",
+        "hair pulled up",
+        "bare neck and sides"
+      ],
+      "lookalikes": [
+        "hairstyles.chignon",
+        "hairstyles.beehive"
+      ],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "hairstyles.buzz-cut",
+      "prompt_name": "a buzz cut",
+      "group": "short",
+      "visual_cues": [
+        "very short even length",
+        "visible scalp shape",
+        "no styling"
+      ],
+      "lookalikes": [
+        "hairstyles.crew-cut"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/021swn",
+        "scope_note": "buzz cut"
+      }
+    },
+    {
+      "concept_id": "hairstyles.crew-cut",
+      "prompt_name": "a crew cut",
+      "group": "short",
+      "visual_cues": [
+        "short tapered sides",
+        "slightly longer top",
+        "front brushed up"
+      ],
+      "lookalikes": [
+        "hairstyles.buzz-cut"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/03gj44",
+        "scope_note": "crew cut"
+      }
+    },
+    {
+      "concept_id": "hairstyles.pixie-cut",
+      "prompt_name": "a pixie cut",
+      "group": "short",
+      "visual_cues": [
+        "short all over with soft layers",
+        "wispy fringe",
+        "ears visible"
+      ],
+      "lookalikes": [
+        "hairstyles.crew-cut"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/04jdvkl",
+        "scope_note": "pixie cut"
+      }
+    },
+    {
+      "concept_id": "hairstyles.bob-cut",
+      "prompt_name": "a bob cut",
+      "group": "medium",
+      "visual_cues": [
+        "one length at jaw or chin",
+        "straight lower edge",
+        "covers the ears"
+      ],
+      "lookalikes": [
+        "hairstyles.bowl-cut"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/02fj27",
+        "scope_note": "bob cut"
+      }
+    },
+    {
+      "concept_id": "hairstyles.bowl-cut",
+      "prompt_name": "a bowl cut",
+      "group": "medium",
+      "visual_cues": [
+        "even fringe continues round the head",
+        "short below the line",
+        "helmet outline"
+      ],
+      "lookalikes": [
+        "hairstyles.bob-cut"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/03_03q",
+        "scope_note": "bowl cut"
+      }
+    },
+    {
+      "concept_id": "hairstyles.hime-cut",
+      "prompt_name": "a hime cut",
+      "group": "medium",
+      "visual_cues": [
+        "straight blunt fringe",
+        "cheek-length side locks",
+        "long straight back"
+      ],
+      "lookalikes": [
+        "hairstyles.bob-cut"
+      ],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "hairstyles.mullet",
+      "prompt_name": "a mullet",
+      "group": "medium",
+      "visual_cues": [
+        "short front and sides",
+        "long back",
+        "clear length step"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "hairstyles.mohawk",
+      "prompt_name": "a mohawk",
+      "group": "sculpted",
+      "visual_cues": [
+        "center strip of long hair",
+        "shaved sides",
+        "often raised"
+      ],
+      "lookalikes": [
+        "hairstyles.liberty-spikes",
+        "hairstyles.pompadour"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/03nwjn",
+        "scope_note": "mohawk hairstyle"
+      }
+    },
+    {
+      "concept_id": "hairstyles.liberty-spikes",
+      "prompt_name": "liberty spikes",
+      "group": "sculpted",
+      "visual_cues": [
+        "stiff separate long spikes",
+        "radiate from the head",
+        "often bright color"
+      ],
+      "lookalikes": [
+        "hairstyles.mohawk"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/05w5k3",
+        "scope_note": "liberty spikes"
+      }
+    },
+    {
+      "concept_id": "hairstyles.pompadour",
+      "prompt_name": "a pompadour",
+      "group": "sculpted",
+      "visual_cues": [
+        "large volume swept up and back from the forehead",
+        "short or slick sides",
+        "shine"
+      ],
+      "lookalikes": [
+        "hairstyles.beehive"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/02x2zq4",
+        "scope_note": "pompadour"
+      }
+    },
+    {
+      "concept_id": "hairstyles.beehive",
+      "prompt_name": "a beehive hairstyle",
+      "group": "sculpted",
+      "visual_cues": [
+        "tall rounded cone",
+        "smooth outer surface",
+        "hair up from the neck"
+      ],
+      "lookalikes": [
+        "hairstyles.pompadour"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/05chgz",
+        "scope_note": "beehive (hairstyle)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+# Evaluation protocol
+
+This protocol measures each property separately. No combined score exists, because a gain in one property can hide a loss in another.
+
+## Dimensions
+
+| Dimension | Question | Measured by | Error known? |
+|---|---|---|---|
+| Identity | Which listed concept does the image show? | `siglip2-so400m14-384` | Yes, on real photos |
+| Coverage | How many concepts does the prompt reach? | Identity verdicts, corrected for judge error | Yes, through identity |
+| Rendering fidelity | Are the visible cues of the concept correct? | Questionnaire, cue by cue, with foil cues | No |
+| Context preservation | Does the image meet every other requirement and exclusion? | Questionnaire, one question per constraint | No |
+| Hybrid concepts | Does one object merge two kinds? | Questionnaire | No |
+| Image quality | Are there visible rendering errors? | Questionnaire, 0 to 3 | No |
+| Overhead | Time and memory | Run records | Not applicable |
+
+CLIP distance, LPIPS, FID and Vendi score may describe general variation. They are not evidence of concept coverage, because layout, color and defects also change them.
+
+A result about a dimension with unknown error is exploratory. Before it supports a claim, a judge must answer the questionnaire on labeled photos and on a human-reviewed sample of generated images.
+
+## Identity judge
+
+The judge compares an image with the names of all listed concepts and returns raw match scores. The rule names a concept only when its probability among the listed concepts and its raw score pass two thresholds. Otherwise it returns `ambiguous` with the two or three concepts it cannot tell apart, then the visual group, then the category. Only a named concept counts toward coverage.
+
+- The rule has three parameters. They are fitted on half of the development photos, then frozen for all hierarchies.
+- The fit maximizes correct naming, with at most 10% false naming of concepts that are not on the list. That case is simulated: the true concept is removed from the list, and the rule is applied again.
+- The judge sees only pixels. It does not receive the prompt, condition, intervention or file name.
+- The judge returns one identity per image. In a scene with several kinds it reports the best match or none, so per-image richness is not measured.
+- Identity is measured at the level of the listed concept. Most listed plants are genera, so a wrong species of the right genus counts as the correct identity. When a prompt names a species, test the species with the cue questionnaire, using cues that separate it from other species of the genus.
+- The judge weights are independent of the Krea 2 transformer. Qwen3-VL starts its vision encoder from SigLIP 2 weights ([arXiv 2511.21631](https://arxiv.org/abs/2511.21631)), but Krea 2 uses only the text part for conditioning.
+
+## Coverage statistics
+
+Let `p` be the estimated distribution over listed concepts and `other`.
+
+| Metric | Definition |
+|---|---|
+| `effective_concepts` (primary) | Exponential of the entropy of `p` over listed concepts |
+| `expected_distinct_20` | Expected number of different listed concepts in 20 images |
+| `identified_share` | Probability that an image shows any listed concept |
+
+- `p` is the maximum-likelihood distribution given the verdict counts and the confusion matrix. Without this correction, random judge errors look like coverage.
+- Concepts that the judge names in fewer than 30% of their reference photos count as `other`. Their verdicts look like `other`, so the correction could otherwise invent coverage from unnamed images. List them with every result.
+- Report `identified_share` next to every coverage number. Coverage over few identified images is not comparable.
+- Report verdicts for concepts without reference photos separately. The correction treats them as `other`.
+- Intervals resample seeds, or batches when a method couples samples, and also resample the confusion matrix.
+- Compare arms at equal image counts, because both raw and corrected coverage depend on sample size.
+- Use one primary comparison per experiment. Apply Holm's correction across hierarchies.
+
+## Acceptance of a mechanism
+
+A mechanism is accepted on a hierarchy only when all conditions hold:
+
+1. The interval for the difference in `effective_concepts` against the unchanged model lies above zero.
+2. `identified_share` does not fall by more than 0.05.
+3. Every constraint has a satisfaction rate at most 0.05 below the unchanged model, at the lower end of its interval.
+4. Hybrids and severe artifacts (2 or 3) rise by at most 0.05 each, at the upper end of the interval.
+5. Explicit prompts still give their named concept at the same rate, within 0.05.
+
+It is rejected when condition 1 fails at the planned sample size, or when any other condition is clearly violated. An interval that includes both outcomes is inconclusive. Compare the accepted mechanism with the expanded-prompt baseline and with the strongest known diversity baseline at equal image counts.
+
+## Domain shift
+
+Error on real photos does not transfer automatically to generated images. Before the first coverage claim:
+
+1. Judge the explicit-prompt images. Their confusion matrix combines rendering and judge errors, so it gives a lower bound on judge accuracy.
+2. A person labels a random sample of at least 100 generated images without seeing the prompt, stratified by verdict.
+3. If the judge's error in that sample lies outside the interval from real photos, calibrate on the generated sample and use that matrix.

@@ -1,0 +1,424 @@
+{
+  "schema_version": "1.0",
+  "hierarchy_id": "landforms",
+  "domain": "geology",
+  "split": "development",
+  "transfer_level": "development",
+  "generic_prompt": "a natural landform",
+  "generic_paraphrases": [
+    "a geological formation",
+    "a landscape shaped by nature"
+  ],
+  "membership_rule": "Any natural feature of land, rock, ice or a coastline. Buildings and weather are not members.",
+  "groups": [
+    {
+      "group_id": "rock",
+      "label": "Rock formations"
+    },
+    {
+      "group_id": "volcanic",
+      "label": "Volcanic and geothermal"
+    },
+    {
+      "group_id": "coastal",
+      "label": "Coastal"
+    },
+    {
+      "group_id": "water",
+      "label": "Rivers and falls"
+    },
+    {
+      "group_id": "ice",
+      "label": "Ice"
+    },
+    {
+      "group_id": "cave",
+      "label": "Caves"
+    },
+    {
+      "group_id": "desert",
+      "label": "Desert"
+    }
+  ],
+  "concepts": [
+    {
+      "concept_id": "landforms.natural-arch",
+      "prompt_name": "a natural rock arch",
+      "aliases": [
+        "rock arch"
+      ],
+      "group": "rock",
+      "visual_cues": [
+        "open span of rock",
+        "sky visible through the opening",
+        "layered or weathered rock"
+      ],
+      "lookalikes": [
+        "landforms.sea-cave"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0khdk",
+        "scope_note": "natural arch"
+      }
+    },
+    {
+      "concept_id": "landforms.butte",
+      "prompt_name": "a butte",
+      "aliases": [
+        "mesa"
+      ],
+      "group": "rock",
+      "visual_cues": [
+        "isolated steep-sided hill",
+        "flat top narrower than its height",
+        "debris slope at the base"
+      ],
+      "lookalikes": [
+        "landforms.badlands"
+      ],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "landforms.badlands",
+      "prompt_name": "badlands",
+      "group": "rock",
+      "visual_cues": [
+        "dense gullies and sharp ridges",
+        "colored horizontal bands",
+        "almost no plants"
+      ],
+      "lookalikes": [
+        "landforms.butte"
+      ],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "landforms.hoodoo",
+      "prompt_name": "hoodoos",
+      "group": "rock",
+      "visual_cues": [
+        "tall thin rock spires",
+        "wider cap rock",
+        "many spires in a group"
+      ],
+      "lookalikes": [
+        "landforms.badlands"
+      ],
+      "withheld": true,
+      "reference": null
+    },
+    {
+      "concept_id": "landforms.columnar-basalt",
+      "prompt_name": "columnar basalt",
+      "aliases": [
+        "basalt columns"
+      ],
+      "group": "rock",
+      "visual_cues": [
+        "packed polygonal columns",
+        "stepped column tops",
+        "dark rock"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "landforms.stratovolcano",
+      "prompt_name": "a stratovolcano",
+      "group": "volcanic",
+      "visual_cues": [
+        "steep symmetric cone",
+        "summit crater or snow cap",
+        "stands above the surroundings"
+      ],
+      "lookalikes": [
+        "landforms.crater-lake"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/015kp7",
+        "scope_note": "stratovolcano"
+      }
+    },
+    {
+      "concept_id": "landforms.crater-lake",
+      "prompt_name": "a crater lake",
+      "group": "volcanic",
+      "visual_cues": [
+        "round lake",
+        "steep enclosing rim",
+        "deep blue or turquoise water"
+      ],
+      "lookalikes": [
+        "landforms.atoll",
+        "landforms.stratovolcano"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/02519_",
+        "scope_note": "crater lake"
+      }
+    },
+    {
+      "concept_id": "landforms.geyser",
+      "prompt_name": "a geyser",
+      "group": "volcanic",
+      "visual_cues": [
+        "vertical jet of water and steam",
+        "pale mineral ground",
+        "runoff channels"
+      ],
+      "lookalikes": [
+        "landforms.hot-spring"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/03dtr",
+        "scope_note": "geyser"
+      }
+    },
+    {
+      "concept_id": "landforms.hot-spring",
+      "prompt_name": "a hot spring",
+      "group": "volcanic",
+      "visual_cues": [
+        "steaming pool",
+        "colored mineral or microbial rings",
+        "mineral terraces"
+      ],
+      "lookalikes": [
+        "landforms.geyser",
+        "landforms.crater-lake"
+      ],
+      "withheld": true,
+      "reference": null
+    },
+    {
+      "concept_id": "landforms.sea-stack",
+      "prompt_name": "a sea stack",
+      "group": "coastal",
+      "visual_cues": [
+        "isolated rock pillar in the sea",
+        "steep sides",
+        "close to a cliffed coast"
+      ],
+      "lookalikes": [
+        "landforms.sea-cave"
+      ],
+      "withheld": true,
+      "reference": null
+    },
+    {
+      "concept_id": "landforms.sea-cave",
+      "prompt_name": "a sea cave",
+      "group": "coastal",
+      "visual_cues": [
+        "opening at the base of a coastal cliff",
+        "water at the floor",
+        "wave-cut rock"
+      ],
+      "lookalikes": [
+        "landforms.natural-arch",
+        "landforms.lava-tube"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/027rt1k",
+        "scope_note": "sea cave"
+      }
+    },
+    {
+      "concept_id": "landforms.fjord",
+      "prompt_name": "a fjord",
+      "group": "coastal",
+      "visual_cues": [
+        "long narrow inlet",
+        "steep high walls on both sides",
+        "calm deep water"
+      ],
+      "lookalikes": [
+        "landforms.canyon"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0by0z",
+        "scope_note": "fjord"
+      }
+    },
+    {
+      "concept_id": "landforms.atoll",
+      "prompt_name": "an atoll",
+      "group": "coastal",
+      "visual_cues": [
+        "ring-shaped reef or islands",
+        "pale lagoon inside",
+        "dark ocean outside"
+      ],
+      "lookalikes": [
+        "landforms.crater-lake"
+      ],
+      "withheld": true,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0cs14",
+        "scope_note": "atoll"
+      }
+    },
+    {
+      "concept_id": "landforms.waterfall",
+      "prompt_name": "a waterfall",
+      "group": "water",
+      "visual_cues": [
+        "water falls over a rock edge",
+        "white water",
+        "pool or spray at the base"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0j2kx",
+        "scope_note": "waterfall"
+      }
+    },
+    {
+      "concept_id": "landforms.canyon",
+      "prompt_name": "a canyon",
+      "group": "water",
+      "visual_cues": [
+        "deep valley with steep rock walls",
+        "layered rock",
+        "river or dry floor far below"
+      ],
+      "lookalikes": [
+        "landforms.fjord"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0kh8w",
+        "scope_note": "canyon"
+      }
+    },
+    {
+      "concept_id": "landforms.oxbow-lake",
+      "prompt_name": "an oxbow lake",
+      "group": "water",
+      "visual_cues": [
+        "crescent-shaped lake",
+        "beside a winding river",
+        "flat floodplain"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "landforms.glacier",
+      "prompt_name": "a glacier",
+      "group": "ice",
+      "visual_cues": [
+        "river-like mass of ice",
+        "crevasses",
+        "dark debris lines or an ice cliff"
+      ],
+      "lookalikes": [
+        "landforms.ice-cave"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/038jz",
+        "scope_note": "glacier"
+      }
+    },
+    {
+      "concept_id": "landforms.ice-cave",
+      "prompt_name": "an ice cave",
+      "group": "ice",
+      "visual_cues": [
+        "blue translucent walls",
+        "scalloped ice surface",
+        "enclosed interior"
+      ],
+      "lookalikes": [
+        "landforms.glacier",
+        "landforms.lava-tube"
+      ],
+      "withheld": true,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0dcx_r",
+        "scope_note": "ice cave"
+      }
+    },
+    {
+      "concept_id": "landforms.stalactites",
+      "prompt_name": "stalactites",
+      "aliases": [
+        "stalactite cave"
+      ],
+      "group": "cave",
+      "visual_cues": [
+        "mineral cones that hang from a ceiling",
+        "dripping or wet rock",
+        "dark interior"
+      ],
+      "lookalikes": [
+        "landforms.lava-tube"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/078q0",
+        "scope_note": "stalactite"
+      }
+    },
+    {
+      "concept_id": "landforms.lava-tube",
+      "prompt_name": "a lava tube",
+      "group": "cave",
+      "visual_cues": [
+        "round tunnel section",
+        "smooth dark walls",
+        "flat floor"
+      ],
+      "lookalikes": [
+        "landforms.sea-cave"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/030vk5",
+        "scope_note": "lava tube"
+      }
+    },
+    {
+      "concept_id": "landforms.sand-dunes",
+      "prompt_name": "sand dunes",
+      "group": "desert",
+      "visual_cues": [
+        "smooth curved sand ridges",
+        "sharp crest line",
+        "wind ripples"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/026dd",
+        "scope_note": "dune"
+      }
+    }
+  ]
+}
