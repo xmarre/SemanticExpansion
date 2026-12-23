@@ -49,7 +49,7 @@ The three groups are judged separately. A group passes when all of these hold:
 | Kappa above the baseline | lower limit above 0 |
 | Listed concepts seen in the gray images | none |
 
-In a simulation with independent errors, a labeler that finds 90% of the present cells with 1% false presence passes in at least 96% of draws, in every group. One that finds 50%, or that has 5% false presence, passes in at most 3%. The simulation used 30 draws per case.
+In a simulation with independent errors, a labeler that finds 90% of the present cells with 1% false presence passes in at least 96% of draws, in every group. One that finds 50%, or that has 5% false presence, passes in at most 4%. The simulation used 30 draws per case.
 
 ## Reading the outcome
 

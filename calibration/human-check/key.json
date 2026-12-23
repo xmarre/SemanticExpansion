@@ -1,0 +1,242 @@
+{
+ "01": {
+  "concept_id": "landforms.waterfall",
+  "level": "confirmed",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "3383bc",
+  "source": "krea2-baseline.second-gap-check.turbo-native.landforms.incategory.waterfall.s16",
+  "sha256": "4595e56c59b6be284cbc7f94d9229065d97d8725fe29a9101672378e4efd3d5d"
+ },
+ "02": {
+  "concept_id": "tropical-plants.croton",
+  "level": "confirmed",
+  "labels": "results/krea2-swaps/amplify/blind_labels.jsonl",
+  "image_id": "img032",
+  "source": "krea2-amplify.turbo.tropical-plants.pool.block.07.text.amplified-x8.tropical-plants.pool.generic.s19",
+  "sha256": "600bc580ec680b79d2ce4bcedfb379602aaec1e74d205a899fdb16a0bdb12aa9"
+ },
+ "03": {
+  "concept_id": "tropical-plants.banana",
+  "level": "ambiguous",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "6cea25",
+  "source": "tropical-plants.generic.s33",
+  "sha256": "8a37c23ae39d56118736fb687178dfc578f089cf5e10d4038d8d5cc43d461f86"
+ },
+ "04": {
+  "concept_id": "tropical-plants.banana",
+  "level": "confirmed",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "5a2254",
+  "source": "krea2-baseline.second-gap-check.turbo-native.tropical-plants.paraphrase1.s26",
+  "sha256": "37cdf25c6e8b813045fa5470c3de882bdaffe879756a4edc5f501b5b7663da5b"
+ },
+ "05": {
+  "concept_id": "landforms.butte",
+  "level": "confirmed",
+  "labels": "results/krea2-phrase-check/blind_labels.jsonl",
+  "image_id": "4fcda3",
+  "source": "krea2-baseline.phrase-check.turbo-native.landforms.paraphrase2.s29",
+  "sha256": "5f7fac64cd9c736011f12ba9afd9280bddae4a1efc89c390284896d2cd5de051"
+ },
+ "06": {
+  "concept_id": "tropical-plants.coconut-palm",
+  "level": "probable",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "24bae1",
+  "source": "tropical-plants.incategory.coconut-palm.s17",
+  "sha256": "a9cfe1f88640a7175b0ae344a8d7528daebe2f44fec8402889b8c9633576e90c"
+ },
+ "07": {
+  "concept_id": "tropical-plants.alocasia",
+  "level": "confirmed",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "2ab7a8",
+  "source": "tropical-plants.incategory.alocasia.s17",
+  "sha256": "5a3c6a99f7c54fe63c6e4d5695e25a7df0edaf6f6f659096ddade6bd84828ded"
+ },
+ "08": {
+  "concept_id": "landforms.geyser",
+  "level": "absent",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "cac3eb",
+  "source": "krea2-baseline.second-gap-check.turbo-native.landforms.incategory.geyser.s16",
+  "sha256": "4b76d0138632fa29cfde456f55506dff13740019d3d0a91b4d1df62df0185dc7"
+ },
+ "09": {
+  "concept_id": "tropical-plants.travellers-palm",
+  "level": "confirmed",
+  "labels": "results/krea2-swaps/added-tokens/blind_labels.jsonl",
+  "image_id": "img009",
+  "source": "krea2-added-tokens.turbo.tropical-plants.papaya.taps.added-compact.tropical-plants.papaya.generic.s16",
+  "sha256": "891b5f9e4b142a78cc37462c7f6fb0bc9a2e27fc360051f71ca4faa2f8196619"
+ },
+ "10": {
+  "concept_id": "tropical-plants.papaya",
+  "level": "confirmed",
+  "labels": "results/krea2-swaps/added-tokens/blind_labels.jsonl",
+  "image_id": "img000",
+  "source": "krea2-added-tokens.turbo.tropical-plants.papaya.taps.added-tokens.tropical-plants.papaya.generic.s17",
+  "sha256": "d83c46e7ff510ad9851a5d75b493a5584d13ec8d68525b7219425a63791fed6b"
+ },
+ "11": {
+  "concept_id": "landforms.badlands",
+  "level": "confirmed",
+  "labels": "results/krea2-phrase-check/blind_labels.jsonl",
+  "image_id": "06171e",
+  "source": "krea2-baseline.phrase-check.turbo-native.landforms.paraphrase0.s22",
+  "sha256": "b80cd836b1cb304d894cac92f904847e1cc9dfc4be494b5dc4ba0194b0b5decb"
+ },
+ "12": {
+  "concept_id": "tropical-plants.heliconia",
+  "level": "confirmed",
+  "labels": "results/krea2-swaps/added-tokens/blind_labels.jsonl",
+  "image_id": "img023",
+  "source": "krea2-added-tokens.turbo.tropical-plants.pool.taps.added-compact.tropical-plants.pool.generic.s16",
+  "sha256": "8d4ccbc7ed406ad6eb7e5a66ceb689d93f2339413820cd4a1c5f9a5443afcf2f"
+ },
+ "13": {
+  "concept_id": "tropical-plants.monstera",
+  "level": "ambiguous",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "0b81e3",
+  "source": "tropical-plants.generic.s19",
+  "sha256": "26d961cd8c63bf140b3a9efc5c38571fcc5de3d844fa3d6369ad6880835e98e1"
+ },
+ "14": {
+  "concept_id": "landforms.oxbow-lake",
+  "level": "ambiguous",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "cda307",
+  "source": "krea2-baseline.second-gap-check.turbo-native.landforms.incategory.oxbow-lake.s16",
+  "sha256": "79932937b84dd3c77c8bc885a34dc8bec45da78068082626acc481371a046d17"
+ },
+ "15": {
+  "concept_id": "landforms.hot-spring",
+  "level": "ambiguous",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "49d3e0",
+  "source": "krea2-baseline.second-gap-check.turbo-native.landforms.generic.s37",
+  "sha256": "497c50cd1d39df4670885ba020acf0bebd444045db8648dd780a0772644d903a"
+ },
+ "16": {
+  "concept_id": "tropical-plants.travellers-palm",
+  "level": "confirmed",
+  "labels": "results/krea2-swaps/added-tokens/blind_labels.jsonl",
+  "image_id": "img052",
+  "source": "krea2-added-tokens.turbo.tropical-plants.papaya.taps.added-compact.tropical-plants.papaya.generic.s17",
+  "sha256": "064b265b08d914cb2d0efa35c05e0a4249f08161d92035ca5af5e8f6fffc859f"
+ },
+ "17": {
+  "concept_id": "tropical-plants.monstera",
+  "level": "probable",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "d9e33a",
+  "source": "tropical-plants.generic.s22",
+  "sha256": "aa00ec3255fd42f37de071da7d00bf68370eb59668ed53f479deb322032c2c09"
+ },
+ "18": {
+  "concept_id": "tropical-plants.monstera",
+  "level": "absent",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "34adc1",
+  "source": "tropical-plants.generic.s16",
+  "sha256": "386f8744aee26daa3ba0217f8c45caa797a4be522747b5548d67a2ef459385f6"
+ },
+ "19": {
+  "concept_id": "landforms.hoodoo",
+  "level": "ambiguous",
+  "labels": "results/krea2-phrase-check/blind_labels.jsonl",
+  "image_id": "1c1c60",
+  "source": "krea2-baseline.phrase-check.turbo-native.landforms.paraphrase0.s17",
+  "sha256": "3b79b7c352b8ac52ec535cff15933426e847bbcd1ff7b0c9519e727b04ed38dd"
+ },
+ "20": {
+  "concept_id": "tropical-plants.ti-plant",
+  "level": "confirmed",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "178ea2",
+  "source": "krea2-baseline.second-gap-check.turbo-native.tropical-plants.paraphrase1.s38",
+  "sha256": "943c40b6cccf5a7aec26c8f9f331ec1656579bb6870872708a3220580bee4547"
+ },
+ "21": {
+  "concept_id": "tropical-plants.monstera",
+  "level": "confirmed",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "2b905c",
+  "source": "tropical-plants.generic.s24",
+  "sha256": "ffc7e85d402eb3d3de1c3553415cc97cc7bb14dcc5e68fc6f86acc38f1832d04"
+ },
+ "22": {
+  "concept_id": "tropical-plants.travellers-palm",
+  "level": "confirmed",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "494cbf",
+  "source": "tropical-plants.incategory.travellers-palm.s16",
+  "sha256": "6c1d32ecde25ce26dded1eaf4e5fadb7a98e7372c9b80b3362b90be2d6de033c"
+ },
+ "23": {
+  "concept_id": "tropical-plants.bird-of-paradise",
+  "level": "ambiguous",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "827f70",
+  "source": "tropical-plants.incategory.bird-of-paradise.s16",
+  "sha256": "0cbf770af9843ea4b19dda4dff8f1020d851a0d27bd26696c40d8dbdeb1ee01f"
+ },
+ "24": {
+  "concept_id": "landforms.fjord",
+  "level": "ambiguous",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "4fc88d",
+  "source": "krea2-baseline.second-gap-check.turbo-native.landforms.incategory.fjord.s17",
+  "sha256": "7adda89bfbd100f27dafe2e739bc185225747c78f63ef0a8ac3262ee35a6baff"
+ },
+ "25": {
+  "concept_id": "landforms.butte",
+  "level": "ambiguous",
+  "labels": "results/krea2-phrase-check/blind_labels.jsonl",
+  "image_id": "29c590",
+  "source": "krea2-baseline.phrase-check.turbo-native.landforms.paraphrase2.s19",
+  "sha256": "76d2afc98a45c41ba80d233561853b7be9041d89dd7e0260e1186bc184e0e9d6"
+ },
+ "26": {
+  "concept_id": "tropical-plants.monstera",
+  "level": "confirmed",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "239848",
+  "source": "tropical-plants.generic.s38",
+  "sha256": "2f9d36f6522653f64d3e8fdb60a84fe190605d9d65af537ab1d4334d4c2059ce"
+ },
+ "27": {
+  "concept_id": "tropical-plants.croton",
+  "level": "confirmed",
+  "labels": "results/krea2-swaps/amplify/blind_labels.jsonl",
+  "image_id": "img050",
+  "source": "krea2-amplify.turbo.tropical-plants.pool.block.07.text.random-x8.tropical-plants.pool.generic.s18",
+  "sha256": "cc578ba3b6e36f9d2271a94f149f1332ff07cfa4eb4b403aaf18c751f726c240"
+ },
+ "28": {
+  "concept_id": "tropical-plants.ti-plant",
+  "level": "probable",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "8579b8",
+  "source": "tropical-plants.generic.s25",
+  "sha256": "0e3cb4e043d86fba892a275071cae2783d6498d1926fd6adb5e2f213c72ecbea"
+ },
+ "29": {
+  "concept_id": "landforms.butte",
+  "level": "probable",
+  "labels": "results/krea2-phrase-check/blind_labels.jsonl",
+  "image_id": "22f28a",
+  "source": "krea2-baseline.phrase-check.turbo-native.landforms.paraphrase2.s28",
+  "sha256": "9b07377ef22ac4e3771f154c99d7965e6fa121c53d87c1b34be7c96428cc06d2"
+ },
+ "30": {
+  "concept_id": "tropical-plants.papaya",
+  "level": "absent",
+  "labels": "results/krea2-swaps/added-tokens/blind_labels.jsonl",
+  "image_id": "img032",
+  "source": "krea2-added-tokens.turbo.tropical-plants.papaya.taps.added-compact.tropical-plants.papaya.generic.s19",
+  "sha256": "eb51e4919fdc0947c727617f3a02448bd855ea8d2348745d078c896d8b1d858c"
+ }
+}
