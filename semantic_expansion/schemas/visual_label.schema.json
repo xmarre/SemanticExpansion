@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xmarre/SemanticExpansion/schemas/visual_label.schema.json",
+  "title": "visual_label",
+  "description": "Label levels for one image and one hierarchy, by docs/visual-labeling.md. Stored as JSON Lines. Concepts without an entry are absent.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "image_id",
+    "hierarchy_id",
+    "labeler",
+    "blind",
+    "confirmed",
+    "probable",
+    "ambiguous"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "image_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "hierarchy_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "labeler": {
+      "type": "string",
+      "minLength": 1
+    },
+    "blind": {
+      "type": "boolean",
+      "description": "True when the labeler did not know the prompt, arm and judge scores"
+    },
+    "confirmed": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+      }
+    },
+    "probable": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+      }
+    },
+    "ambiguous": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        }
+      },
+      "description": "One group of candidates per object that cannot be decided"
+    },
+    "note": {
+      "type": "string",
+      "description": "Unlisted kinds and hybrids"
+    },
+    "extra": {
+      "type": "object",
+      "description": "Free-form additions. Fields used by more than one thread must be promoted into the schema."
+    }
+  }
+}
