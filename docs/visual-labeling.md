@@ -102,5 +102,5 @@ For landforms, `note` names the visible landform when no listed concept is confi
 | `other` | Ordinary ground, loose stones, water or vegetation without a distinct relief form |
 
 - Small stream channels, puddles, tide pools and an ordinary shoreline are not a relief form by themselves, although glossaries list some of them. Name them in `note`.
-- This is a narrow definition. For a sensitivity check, count images whose `note` names a stream, tide pool or shore as members too, and report both counts.
+- This is a narrow definition. For a sensitivity check, set `extra.broad_member` to true on an image that is not a `member` but shows a stream, tide pool or shore as its main content. Report the count with and without these images.
 - An image with a confirmed listed landform is a `member`.
