@@ -109,7 +109,9 @@ These rules are fixed before generation.
 | `raw-then-turbo` | both transformers resident, about 57 GiB of weights | sum of the rows above |
 | Transformer evaluations per image | Raw 104, Turbo 8 | steps, doubled when guidance is on |
 
-Time per image is not known yet. The runner prints it and stores it in `wall_time_s`. The pilot gives the estimate for the full profile, and `plan` prints the number of images per arm.
+Measured on an RTX PRO 6000 Blackwell with batch size 4: Turbo takes 6.1 s per image and about 58 GiB of VRAM in total. By the number of transformer evaluations, Raw needs about 80 s per image. This is an estimate.
+
+Raw is therefore too slow for the full profile. Turbo carries the full measurement. Raw answers one narrow question with few images: is the generic distribution already concentrated before distillation? Turbo images with the same seeds are the comparison. Add Raw images only where that question stays open.
 
 ## Reproduction
 

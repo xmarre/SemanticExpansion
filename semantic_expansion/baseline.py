@@ -39,6 +39,8 @@ class Profile:
 PROFILES = {
     # Checks the runner, timing and visual plausibility. Its sample sizes do not support coverage claims.
     "pilot": Profile(16, 4, 4, 2, 8, max_concepts=6),
+    # One image per named concept. A quick look at whether names work in a slow model.
+    "names-only": Profile(0, 0, 1, 0, 0),
     "full": Profile(64, 32, 8, 4, 64),
 }
 
@@ -111,6 +113,8 @@ def build_prompts(hierarchies: Sequence[dict], profile: Profile, expansions: dic
     prompts: list[dict] = []
 
     def add(hierarchy: dict, slug: str, text: str, condition: str, context: str, seeds: Sequence[int], **fields) -> None:
+        if not seeds:
+            return
         record = {
             "schema_version": "1.0",
             "prompt_id": f"{hierarchy['hierarchy_id']}.{slug}",

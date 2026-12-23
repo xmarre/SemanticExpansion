@@ -119,3 +119,8 @@ def test_all_arms_run_in_one_command(tmp_path, monkeypatch):
     assert len(list((tmp_path / "results").glob("*/*/run_summary.json"))) == 2
     with pytest.raises(SystemExit):
         baseline.main(["run", "--arms", "raw-then-turbo", "--turbo", "t", "--text-encoder", "e", "--vae", "v", f"--concepts={concepts}"])
+
+
+def test_names_only_profile_makes_one_image_per_concept():
+    prompts = baseline.build_prompts([hierarchy()], baseline.PROFILES["names-only"], {})
+    assert [(p["condition"], p["context_id"], p["seeds"]) for p in prompts] == [("explicit", "bare", [0])] * 4
