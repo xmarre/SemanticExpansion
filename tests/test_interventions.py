@@ -464,8 +464,18 @@ def test_execute_writes_resumable_run_records(transformer, tmp_path):
 
 def test_run_refuses_a_plan_without_evidence_before_loading_models(tmp_path, capsys):
     with pytest.raises(SystemExit):
-        run.main(["run", "--variant", "turbo", "--weights", "missing", "--plan", str(write_plan(tmp_path))])
+        run.main(["run", "--variant", "turbo", "--weights", "missing", "--text-encoder", "missing", "--vae", "missing",
+                  "--plan", str(write_plan(tmp_path))])  # fmt: skip
     assert "no evidence" in capsys.readouterr().err
+
+
+def test_commands_need_local_files(tmp_path, capsys):
+    with pytest.raises(SystemExit):
+        run.main(["plan", "--tokenizer", "Qwen/Qwen3-VL-4B-Instruct", "--plan", str(write_plan(tmp_path))])
+    assert "not a local folder" in capsys.readouterr().err
+    with pytest.raises(FileNotFoundError, match="downloads are disabled"):
+        run.main(["check", "--variant", "turbo", "--weights", "missing", "--vae", "Qwen/Qwen-Image",
+                  "--text-encoder", "Qwen/Qwen3-VL-4B-Instruct", "--plan", str(write_plan(tmp_path))])  # fmt: skip
 
 
 def test_checks_and_arms_run_in_bfloat16(transformer):

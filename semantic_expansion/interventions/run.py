@@ -3,7 +3,7 @@
 ``check`` tests the tools on the loaded model without a judge. ``plan`` writes and counts the intervention records.
 ``run`` generates every arm of a plan and can be repeated to continue. ``capture`` generates unchanged images and keeps
 their internal states. ``probe`` predicts the judged concept from those states.
-See ``docs/experiments/krea2-swaps.md``.
+All models are local files. No command downloads anything. See ``docs/experiments/krea2-swaps.md``.
 """
 
 from __future__ import annotations
@@ -196,14 +196,15 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("check", "plan", "run", "capture"):
         p = sub.add_parser(name)
-        p.add_argument("--text-encoder", default="Qwen/Qwen3-VL-4B-Instruct")
+        p.add_argument("--tokenizer", type=Path, required=name == "plan", help="local Qwen tokenizer folder")
         p.add_argument("--concepts", type=Path, default=root / "concepts")
         if name in ("check", "plan", "run"):
             p.add_argument("--plan", type=Path, default=root / "experiments" / "swaps-example.json")
         if name != "plan":
             p.add_argument("--variant", choices=("raw", "turbo"), required=True)
             p.add_argument("--weights", required=True, help="transformer: safetensors file or folder")
-            p.add_argument("--vae", default="Qwen/Qwen-Image")
+            p.add_argument("--text-encoder", required=True, help="Qwen3-VL-4B-Instruct: local file or folder")
+            p.add_argument("--vae", required=True, help="Qwen-Image VAE: local file or folder")
             p.add_argument("--batch-size", type=int, default=4)
             p.add_argument("--runs", type=Path, default=root / "runs")
             p.add_argument("--results", type=Path, default=root / "results")
@@ -227,14 +228,14 @@ def main(argv: list[str] | None = None) -> int:
         args.output.write_text(json.dumps(result, indent=2) + "\n", "utf-8")
         return 0
 
+    if args.tokenizer is not None and not args.tokenizer.is_dir():
+        parser.error(f"{args.tokenizer} is not a local folder")
     hierarchies = load_hierarchies(args.concepts, ["development"])
     if args.command == "plan":
         from transformers import AutoTokenizer
 
-        from semantic_expansion.backends.krea2 import local_model_dir
-
         plan, pairs = load_plan(args.plan, hierarchies)
-        rows_of = token_reader(AutoTokenizer.from_pretrained(local_model_dir(args.text_encoder)))
+        rows_of = token_reader(AutoTokenizer.from_pretrained(args.tokenizer))
         for pair, _ in pairs:
             rows = {role: rows_of(pair.generic, pair.text(role)) for role in pair.prompt_ids}
             found = arms(plan, pair, rows)
@@ -246,7 +247,7 @@ def main(argv: list[str] | None = None) -> int:
         plan, pairs = load_plan(args.plan, hierarchies)
     if args.command == "run" and not plan.get("evidence"):
         parser.error("the plan has no evidence: list the baseline runs that show each concept to be accessible by name")
-    sampler = InterventionSampler(ARMS[f"{args.variant}-native"], {args.variant: args.weights}, args.text_encoder, args.vae)
+    sampler = InterventionSampler(ARMS[f"{args.variant}-native"], {args.variant: args.weights}, args.text_encoder, args.tokenizer, args.vae)
     if args.command == "capture":
         steps = args.steps or sorted({round(i * sampler.config.steps / 8) for i in range(4)})
         for h in (h for h in hierarchies if h["hierarchy_id"] in args.hierarchies):

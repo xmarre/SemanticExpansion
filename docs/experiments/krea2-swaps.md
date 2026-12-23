@@ -100,11 +100,13 @@ A treatment supports a claim when its rate of the target concept exceeds the rat
 The plan file `experiments/swaps-example.json` holds the pairs, sites, seeds, evidence and options.
 
 ```
-python -m semantic_expansion.interventions.run check --variant turbo --weights <file>
-python -m semantic_expansion.interventions.run plan --plan <plan.json>
-python -m semantic_expansion.interventions.run run --variant turbo --weights <file> --plan <plan.json>
-python -m semantic_expansion.interventions.run capture --variant turbo --weights <file> --hierarchies tropical-plants
+python -m semantic_expansion.interventions.run plan --tokenizer <folder> --plan <plan.json>
+python -m semantic_expansion.interventions.run check --variant turbo <models> --plan <plan.json>
+python -m semantic_expansion.interventions.run run --variant turbo <models> --plan <plan.json>
+python -m semantic_expansion.interventions.run capture --variant turbo <models> --hierarchies tropical-plants
 python -m semantic_expansion.interventions.run probe runs/<capture run> <judgments.jsonl> --output results/<name>.json
 ```
+
+`<models>` stands for `--weights <file> --text-encoder <file> --tokenizer <folder> --vae <file>`. The files are the same as for the baseline. All models must be local, and no command downloads anything. The transformer must be full precision. With a scaled FP8 text encoder the runs are marked `native_config: false`, because its rounding error is part of the states under test.
 
 The example has 22 arms and 4 unchanged reference prompts. At 16 seeds that is 416 images per concept. Swaps after block 0 also run the donor trajectory, which doubles their transformer cost. Swaps before block 0 add one transformer call per batch. Models stay loaded between arms, and a repeated `run` continues unfinished work. After each concept, `run` writes a comparison sheet to `runs/`, with one row per arm and equal seeds in each column.
