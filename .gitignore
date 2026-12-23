@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+
+# Local data: model weights, papers, reference photos, generated images
+/data/
+/runs/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.gguf
+*.npz
+*.npy
+*.pdf
