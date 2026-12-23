@@ -108,7 +108,7 @@ The seed keeps the layout while the prompt keeps the same scene. With a name, a 
 
 - **Turbo or both models?** Raw shows the banana-like plant in 2 of 8 generic images against 8 of 8 for Turbo at equal seeds. The anchor is thus much stronger in Turbo. Whether distillation amplified a preference that Raw already has cannot be decided from 8 images.
 - **Learned from data?** No training data was examined. "Learned prototype" stays an interpretation.
-- **Does context change the plants?** The existing images vary the setting too little. The [setting test](../experiments/krea2-scene-settings.md) asks whether setting words change coverage. It does not separate the words from the scene.
+- **Does context change the plants?** The later [setting test](krea2-scene-settings.md) is undecided by its fixed rule. It shows that the anchor plant stays in 31 of 32 images when beach, living room, farm or greenhouse replace the scene. The anchor is therefore tied to the category words and not to the default scene.
 
 ### 5. A second wording keeps the scene and changes the companions
 

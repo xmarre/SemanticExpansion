@@ -8,6 +8,10 @@ from collections import Counter, defaultdict
 from collections.abc import Sequence
 from pathlib import Path
 
+import numpy as np
+
+from semantic_expansion import scene_repetition
+
 CONTROL = "neutral"
 # Not accessible by name at the level confirmed, or already present in the generic images of the gap check.
 NOT_MISSING = {"monstera", "bird-of-paradise", "philodendron", "coconut-palm"}
@@ -71,11 +75,33 @@ def _anchor(row: dict, extra: Sequence[str]) -> bool:
     return bool(row["banana_like_plant"] or named.intersection(extra))
 
 
+def scene_report(names: Sequence[str], d: np.ndarray) -> dict:
+    """Raw and normalized scene distance. Names are ``<context>.s<seed>``; ``no-phrase`` is the unchanged prompt."""
+    context, seeds = zip(*((c, int(s)) for c, s in (n.rsplit(".s", 1) for n in names)))
+    seeds = np.array(seeds)
+    groups = {c: [i for i, x in enumerate(context) if x == c] for c in dict.fromkeys(context)}
+    between = scene_repetition.unlike(d, [g for c, g in groups.items() if c not in (CONTROL, "no-phrase")], seeds)
+    out = {}
+    for c, rows in groups.items():
+        mean, error = scene_repetition.spread(d, rows)
+        out[c] = {
+            "images": len(rows),
+            "spread": round(mean, 2),
+            "error": round(error, 2),
+            "spread_over_between_settings": round(mean / between, 2),
+            "distance_to_no_phrase_other_seeds": round(
+                scene_repetition.to_reference(d, rows, groups["no-phrase"], seeds), 2
+            ),
+        }
+    return {"distance_between_different_settings": round(between, 2), "contexts": out}
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("labels", type=Path)
     parser.add_argument("key", type=Path, help="JSON: run and image name to blind id")
+    parser.add_argument("--distances", type=Path, help="scene distances with image names, .npz")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     labels = {r["image_id"]: r for r in map(json.loads, args.labels.read_text("utf-8").splitlines())}
@@ -84,7 +110,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error("labels and key do not hold the same images")
     rows = [{**labels[blind], "context": name.split(".")[-2]} for name, blind in key.items()]
     hierarchy = json.loads((root / "concepts" / "tropical-plants.json").read_text("utf-8"))
-    text = json.dumps(analyze(rows, missing_concepts(hierarchy)), indent=1) + "\n"
+    result = analyze(rows, missing_concepts(hierarchy))
+    if args.distances:
+        with np.load(args.distances) as stored:
+            result["scene_distance"] = scene_report(stored["names"].tolist(), stored["distances"].astype(np.float64))
+    text = json.dumps(result, indent=1) + "\n"
     args.output.write_text(text, "utf-8")
     print(text)
     return 0

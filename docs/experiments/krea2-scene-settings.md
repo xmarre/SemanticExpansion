@@ -1,6 +1,6 @@
 # Does prompt context change plant coverage?
 
-Status: 40 images made, none failed. No labels exist yet.
+Status: done. The result is [undecided](../results/krea2-scene-settings.md).
 
 Turbo repeats [one plant assemblage](../results/krea2-scene-repetition.md) for `tropical plants`. This test asks whether words for a setting bring out plants that no word names. A positive result shows that prompt context changes coverage. It does not show that the visual scene causes the change, because the setting words can raise particular plants directly.
 
