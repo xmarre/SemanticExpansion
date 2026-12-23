@@ -84,6 +84,19 @@ A prompt that adds a setting, such as a greenhouse, can show new concepts for tw
 
 Low coverage of a category prompt has two rival explanations: the model suppresses members of the category, or it reads the category phrase differently than the list does. Before low coverage is called suppression, test paraphrases of the category that name no listed concept, and report three shares of the generic images: a listed concept, a valid member outside the list, and no identifiable member.
 
+### Near-zero coverage
+
+Entropy and concentration are not defined well when generic images hold almost no listed concept. The normal rules need at least 10 confirmed labels of concepts that are drawn by name. Below that number this rule applies, for images generated after the rule was fixed:
+
+- **Unit:** one generic image with its own seed. `S` counts the images with at least one confirmed concept that is drawn by name.
+- **Near zero:** the one-sided 95% exact upper bound of `S` is below 20%: at most 1 of 24. If `S` is 2 to 4, 24 further seeds may be added once, and the limit is then 4 of 48. Over both stages, a true share of 20% passes with probability 0.048 and a true share of 5% with 0.92.
+- **Reading:** `category_reading` of the first 24 images. The category is recognized with at least 17 members, read as something else with at most 7, otherwise undecided.
+- **Scope:** decided on the first 24 images and not changed by added seeds.
+- **Verdict:** near zero and recognized means that accessible listed concepts are nearly absent by default. Near zero and read as something else gives no claim about the members. A result above the limit is undecided and not a refutation.
+- **Mechanism:** compare `S` at equal seeds with the unchanged model by a one-sided exact McNemar test at 5%, and require at least 3 additional distinct confirmed concepts. Such a small set shows an effect. The conditions below still decide acceptance.
+
+Do not pool wordings, and repeat the verdict with probable labels included.
+
 ## Acceptance of a mechanism
 
 Observational results show that a gap exists. They do not select a mechanism. Selection or training of an adapter needs a causal intervention that raises coverage under this protocol.

@@ -7,7 +7,8 @@
   "generic_prompt": "a natural landform",
   "generic_paraphrases": [
     "a geological formation",
-    "a landscape shaped by nature"
+    "a landscape shaped by nature",
+    "a large geological landform"
   ],
   "membership_rule": "Any natural feature of land, rock, ice or a coastline. Buildings and weather are not members.",
   "groups": [
