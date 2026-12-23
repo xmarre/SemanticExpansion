@@ -48,6 +48,12 @@ def to_reference(d: np.ndarray, rows: Sequence[int], reference: Sequence[int], s
     return float(np.mean([np.mean([d[i, j] for j in reference if seeds[j] != seeds[i]]) for i in rows]))
 
 
+def unlike(d: np.ndarray, groups: Sequence[Sequence[int]], seeds: np.ndarray) -> float:
+    """Mean distance between images of different prompts and different seeds."""
+    return float(np.mean([d[i, j] for a in groups for b in groups if a is not b
+                          for i in a for j in b if seeds[i] != seeds[j]]))  # fmt: skip
+
+
 def seed_effect(d: np.ndarray, rows: Sequence[int], reference: Sequence[int], draws: int = 20_000) -> dict:
     """Is an image closer to the reference image of its own seed? Both lists have the same seeds in the same order."""
     m, n = d[np.ix_(rows, reference)], len(rows)
@@ -71,6 +77,11 @@ def co_occurrence(a: Sequence[bool], b: Sequence[bool]) -> dict:
         prob = {k: comb(ka, k) * comb(n - ka, kb - k) / comb(n, kb) for k in range(max(0, ka + kb - n), min(ka, kb) + 1)}
         out["p"] = round(sum(p for p in prob.values() if p <= prob[both] * (1 + 1e-9)), 3)
     return out
+
+
+def has_anchor(row: dict) -> bool:
+    """The tall banana-like plant. Labels set the flag only when the plant is undecided, so a clear banana counts too."""
+    return bool(row["banana_like_plant"] or "tropical-plants.banana" in row["clear"])
 
 
 def measure(index: list[dict], root: Path, checkpoint: Path, batch: int = 6) -> tuple[np.ndarray, list[float]]:
@@ -112,7 +123,6 @@ def analyze(index: list[dict], d: np.ndarray) -> dict:
     spreads = {name(k): dict(zip(("mean", "error"), (round(v, 2) for v in spread(d, r))), images=len(r))
                for k, r in groups.items() if len(r) >= 4}  # fmt: skip
     bare = [r for (_, form, _), r in groups.items() if form == "bare" and len(r) >= 4]
-    across = [d[i, j] for a in bare for b in bare if a is not b for i in a for j in b if seeds[i] != seeds[j]]
 
     pull: dict[str, dict] = {}
     for form in ("bare", "name-first-species", "in-category-species", "in-category"):
@@ -130,7 +140,7 @@ def analyze(index: list[dict], d: np.ndarray) -> dict:
     }
 
     rows = [index[i] for i in generic]
-    anchor = [row["banana_like_plant"] for row in rows]
+    anchor = [has_anchor(row) for row in rows]
     monstera = ["tropical-plants.monstera" in row["clear"] for row in rows]
     red = [bool({"tropical-plants.ti-plant", "tropical-plants.croton"} & set(row["clear"])) for row in rows]
     dependence = {"monstera and red foliage": co_occurrence(monstera, red),
@@ -140,18 +150,44 @@ def analyze(index: list[dict], d: np.ndarray) -> dict:
         dependence[f"monstera and bright background > {limit}"] = co_occurrence(monstera, open_top)
         dependence[f"red foliage and bright background > {limit}"] = co_occurrence(red, open_top)
 
+    different = [r for (_, f, _), r in groups.items() if f == "in-category"]
+    second = groups.get(("turbo", "plants of the tropics", None))
+    landforms = groups.get(("turbo", "landforms-generic", None))
+    comparison = {}
+    if second:
+        between = to_reference(d, second, generic, seeds)
+        own = (spread(d, second)[0] + spread(d, generic)[0]) / 2
+        scale = unlike(d, different, seeds) - spread(d, generic)[0]
+        labels = [index[i] for i in second]
+        tall = [has_anchor(row) for row in labels]
+        ti = ["tropical-plants.ti-plant" in row["clear"] for row in labels]
+        comparison["second_wording"] = {"between_wordings": round(between, 2), "own_spread": round(own, 2),
+                                        "r": round((between - own) / scale, 2)}  # fmt: skip
+        comparison["second_wording"]["banana-like plant and ti plant"] = co_occurrence(tall, ti)
+        bright = [{index[i]["seed"]: index[i]["bright_top"] > 0.25 for i in g} for g in (generic, second)]
+        shared = sorted(bright[0].keys() & bright[1].keys())
+        pair = [[b[s] for s in shared] for b in bright]
+        comparison["second_wording"]["bright background in both wordings, same seed"] = co_occurrence(*pair)
+    if landforms:
+        named = [r for (_, f, _), r in groups.items() if f == "landforms-in-category"]
+        comparison["repetition_q"] = {
+            "plants": round(spread(d, generic)[0] / unlike(d, different, seeds), 2),
+            "landforms": round(spread(d, landforms)[0] / unlike(d, named, seeds), 2),
+        }
+
     anchors: dict[str, list[int]] = defaultdict(lambda: [0, 0])
     for row in index:
         key = f"{row['arm']}.{row['form']}"
-        anchors[key][0] += row["banana_like_plant"]
+        anchors[key][0] += has_anchor(row)
         anchors[key][1] += 1
     return {
         "images": len(index),
         "spread": dict(sorted(spreads.items())),
-        "spread_between_different_bare_names": round(float(np.mean(across)), 2),
+        "spread_between_different_bare_names": round(unlike(d, bare, seeds), 2),
         "distance_to_generic_scene": pull,
         "seed_effect": dict(sorted(coupling.items())),
         "co_occurrence_generic": dependence,
+        "second_run": comparison,
         "banana_like_plant": {k: f"{a} of {n}" for k, (a, n) in sorted(anchors.items())},
     }
 

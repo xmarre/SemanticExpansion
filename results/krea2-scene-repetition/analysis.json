@@ -1,5 +1,5 @@
 {
- "images": 284,
+ "images": 364,
  "spread": {
   "raw-g0.generic": {
    "mean": 23.43,
@@ -111,6 +111,11 @@
    "error": 0.53,
    "images": 10
   },
+  "turbo.landforms-generic": {
+   "mean": 22.74,
+   "error": 0.35,
+   "images": 24
+  },
   "turbo.lush tropical vegetation": {
    "mean": 17.67,
    "error": 1.21,
@@ -125,6 +130,11 @@
    "mean": 13.24,
    "error": 0.41,
    "images": 8
+  },
+  "turbo.plants of the tropics": {
+   "mean": 18.78,
+   "error": 0.35,
+   "images": 24
   },
   "turbo.three-names": {
    "mean": 20.64,
@@ -223,6 +233,11 @@
    "other_seed": 18.38,
    "p": 0.00025
   },
+  "turbo.landforms-generic": {
+   "same_seed": 25.82,
+   "other_seed": 25.91,
+   "p": 0.049
+  },
   "turbo.name-first-line.alocasia": {
    "same_seed": 21.23,
    "other_seed": 21.44,
@@ -232,6 +247,11 @@
    "same_seed": 20.38,
    "other_seed": 20.41,
    "p": 0.26779
+  },
+  "turbo.plants of the tropics": {
+   "same_seed": 16.6,
+   "other_seed": 18.82,
+   "p": 5e-05
   },
   "turbo.three-names": {
    "same_seed": 20.05,
@@ -305,6 +325,33 @@
    "p": 1.0
   }
  },
+ "second_run": {
+  "second_wording": {
+   "between_wordings": 18.8,
+   "own_spread": 18.17,
+   "r": 0.18,
+   "banana-like plant and ti plant": {
+    "images": 24,
+    "first": 22,
+    "second": 14,
+    "both": 14,
+    "expected_both": 12.8,
+    "p": 0.163
+   },
+   "bright background in both wordings, same seed": {
+    "images": 24,
+    "first": 7,
+    "second": 4,
+    "both": 4,
+    "expected_both": 1.2,
+    "p": 0.003
+   }
+  },
+  "repetition_q": {
+   "plants": 0.83,
+   "landforms": 0.84
+  }
+ },
  "banana_like_plant": {
   "raw-g0.generic": "2 of 8",
   "raw-then-turbo.generic": "7 of 8",
@@ -319,9 +366,12 @@
   "turbo.generic-from-name-suffix": "16 of 16",
   "turbo.in-category": "44 of 58",
   "turbo.in-category-species": "2 of 12",
+  "turbo.landforms-generic": "0 of 24",
+  "turbo.landforms-in-category": "0 of 32",
   "turbo.lush tropical vegetation": "4 of 4",
   "turbo.name-first-line": "8 of 16",
   "turbo.name-first-species": "1 of 12",
+  "turbo.plants of the tropics": "22 of 24",
   "turbo.three-names": "1 of 8"
  }
 }

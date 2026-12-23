@@ -4,7 +4,7 @@ Evidence class: exploratory analysis of existing images. The questions came from
 
 Generic Turbo images for `tropical plants` repeat an assemblage: a tall banana-like plant behind, Monstera or red foliage in front, dark forest or a pale wall. This report asks what kind of regularity that is.
 
-**Short answer.** The images fit one fixed anchor plant plus companions that vary about independently. They show no sign of a joint distribution in which plants depend on each other. The repetition is not special to the category words: Turbo draws a narrow scene for every prompt tested. The assemblage is a default that other words displace, not a hard lock.
+**Short answer.** The assemblage behaves like a default scene of the category: a second wording, `plants of the tropics`, gives the same scene. It consists of one nearly constant anchor plant and companions that vary without detectable dependence on each other. The category is not an exception, because other plant prompts repeat their own scenes just as closely. The default competes with other words and is not a hard lock.
 
 ## Terms
 
@@ -21,28 +21,30 @@ A plant can be accessible and still have a default rate near zero. A constant sc
 
 | Explanation | Prediction | Finding |
 |---|---|---|
-| The noise seed sets the scene | Images with the same seed share the scene across prompts, and seeds differ | Not the main cause. The anchor is in 40 of 40 seeds. The seed sets the background in part, and its effect is small once a plant is named |
-| The category words have a special, learned prototype | The generic prompt varies less than other prompts | Not supported. It is no more uniform than the others |
-| Turbo has a narrow output for every prompt | Specific prompts and other wordings repeat their own scene just as closely | Supported for all 12 prompts with at least 4 seeds |
+| The noise seed sets the scene | Images with the same seed share the scene across prompts, and seeds differ | Not the main cause. The anchor is in 40 of 40 seeds of `tropical plants`. The seed sets the background in part, and its effect is small once a plant is named |
+| The category words have a special, learned prototype | The generic prompt varies less than other prompts | Default scene shared by two wordings: supported. More uniform than other prompts: not supported |
+| Turbo has a narrow output for every prompt | Specific prompts and other wordings repeat their own scene just as closely | Supported for the 13 plant prompts with at least 4 seeds. `a natural landform` varies more |
 | Plants form a joint distribution | Companions depend on each other or on the setting | No dependence found, but only strong dependence was detectable |
 | One fixed anchor, independent companions | The anchor is constant, the companions vary independently | Fits all generic Turbo images |
 
-These explanations can overlap. A narrow output for every prompt includes a prototype for each prompt. The finding is that the category prompt is not an exception.
+These explanations can overlap. A narrow output for every prompt includes a prototype for each prompt. The finding is that the category has a default scene, and that this is not special to the category.
 
 ## Images and measure
 
-- 284 different images from three runs: [pilot](krea2-pilot.md), [gap check](krea2-gap-check.md), and the name-and-suffix and category swap screens. 40 of them are generic Turbo images with seeds 0 to 39.
+- 364 different images: [pilot](krea2-pilot.md), [gap check](krea2-gap-check.md), the name-and-suffix and category swap screens, and the second category run. 40 of them are generic Turbo images with seeds 0 to 39.
 - **Scene distance:** mean Euclidean distance between SigLIP 2 patch features at equal positions on a 9×9 grid. Lower means more alike in content and position. Two images of different bare names have a distance of 24.8 on average.
 - The distance measures repetition and says nothing about coverage. It is not calibrated against human judgment. A single object on a plain wall also lowers it, so compare prompts with similar scenes.
-- Plants come from the first blind labels. No person has checked all of them. The pilot and gap-check labels were made in separate sessions, so compare the anchor counts of these two sets with care.
+- The *anchor* is the tall banana-like plant. It counts when the labels call it undecided between its lookalikes, and also when they name it as a banana.
+- Plants come from the first blind labels, and for the second category run from the levels confirmed and probable. No person has checked all of them. The pilot and gap-check labels were made in separate sessions, so compare the anchor counts of these two sets with care.
 
 ## Findings
 
-### 1. Every Turbo prompt repeats its own scene
+### 1. Every plant prompt repeats its own scene on Turbo
 
 | Images of one prompt | Distance between seeds | n |
 |---|---|---|
 | `tropical plants`, Turbo | 17.6 ± 0.2 | 40 |
+| `plants of the tropics`, Turbo | 18.8 ± 0.4 | 24 |
 | `lush tropical vegetation`, Turbo | 17.7 ± 1.2 | 4 |
 | Six bare plant names, Turbo | 15.9 to 18.0 | 4 each |
 | `tropical plants, an Alocasia plant` / `tropical plants, a bird of paradise plant`, Turbo | 16.9 ± 0.3 / 14.6 ± 0.5 | 10 each |
@@ -53,7 +55,7 @@ These explanations can overlap. A narrow output for every prompt includes a prot
 
 - The errors are jackknife errors over seeds.
 - Part of the value for Raw without guidance is lower fidelity to the prompt.
-- `lush tropical vegetation` gives another repeated scene, a valley with palms. The assemblage therefore belongs to the wording and not to tropical vegetation in general. Only 4 seeds support this.
+- `lush tropical vegetation` gives another repeated scene, a valley with palms. The assemblage therefore does not cover every wording about tropical plants. Only 4 seeds support this.
 - Raw named prompts have one image each, so it is unknown whether Raw also repeats a scene for each name.
 
 ### 2. The companions look independent
@@ -100,7 +102,7 @@ Distance to the generic image with the same seed and with other seeds, 8 seeds:
 | Name before the category, Alocasia | 21.2 | 21.4 |
 | Name before the category, traveller's palm | 20.4 | 20.4 |
 
-The seed keeps the layout while the text states stay almost the same. With a name, a smaller seed effect remains. It includes the background: in the gap check, 5 of 21 named images with seed 16 have a bright wall or sky, and 1 of 21 with seed 17. The named images of the gap check use only these two seeds, so they are 42 images but only 2 samples of noise. The banana-like plant is in all 80 images whose generic token states were changed, including the 16 with added name tokens.
+The seed keeps the layout while the prompt keeps the same scene. With a name, a smaller seed effect remains. It includes the background: in the gap check, 5 of 21 named images with seed 16 have a bright wall or sky, and 1 of 21 with seed 17. The named images of the gap check use only these two seeds, so they are 42 images but only 2 samples of noise. The banana-like plant is in all 80 images whose generic token states were changed, including the 16 with added name tokens.
 
 ## What stays open
 
@@ -108,22 +110,34 @@ The seed keeps the layout while the text states stay almost the same. With a nam
 - **Learned from data?** No training data was examined. "Learned prototype" stays an interpretation.
 - **Does the setting gate the plants?** The existing images vary the setting too little. The [setting test](../experiments/krea2-scene-settings.md) asks this directly.
 
-## Check on a second wording and a second category
+### 5. A second wording keeps the scene and changes the companions
 
-The [second category run](../experiments/krea2-baseline.md#second-category-and-second-wording) also gives 24 images for `plants of the tropics` and 56 landform images. These rules were fixed before the image key was known.
+The rules for this check were fixed before the image key was known. `r` is the distance between the two wordings at different seeds, minus the mean of their two spreads, divided by 3.7. The divisor is the distance between images that name different plants (21.3) minus the spread of `tropical plants` (17.6). Below 0.25 means the same scene, above 0.5 another scene. The limits are conventions.
 
-| Question | Value | Reading |
+**Result: the same scene, r = 0.18.** 24 images per wording, seeds 16 to 39:
+
+| | `tropical plants` | `plants of the tropics` |
 |---|---|---|
-| Does the other wording repeat the same scene? | `r` = (distance between the two wordings at different seeds − mean of their two spreads) / 3.7 | Below 0.25: same scene. Above 0.5: another scene. Between: undecided |
-| Does Turbo repeat a scene for landforms as strongly as for plants? | `q` = spread of `a natural landform` / distance between images that name different landforms at different seeds | At most 0.88: as strongly as plants (0.83). At least 0.95: no. Between: undecided |
+| Anchor | 24 | 22 |
+| Monstera, confirmed | 14 | 3 (Fisher p = 0.002) |
+| Ti plant, confirmed or probable | 7 | 14 (p = 0.08) |
 
-The value 3.7 is the distance between images that name different plants at different seeds (21.3) minus the spread of `tropical plants` (17.6). The limits are conventions.
+- The anchor and the arrangement survive the new wording, and the mix of companions shifts. This again separates the anchor from the companions.
+- At the same seed, the two wordings are closer (16.6) than two seeds of one wording (17.6 and 18.8). All 4 images with a bright background for the second wording also have one for the first. The seed therefore sets the layout and background within the default scene, and the text sets the scene.
+- Anchor and ti plant occur together in 14 images, against 12.8 expected (p = 0.16). Again no dependence is shown.
+
+### 6. Landforms: repetition only in a relative sense
+
+`q` is the spread of the generic prompt divided by the distance between images that name different concepts. At most 0.88 was fixed to mean "as strongly as plants", at least 0.95 "no".
+
+**Result: q = 0.84 for landforms and 0.83 for plants, so the rule says as strongly.** Read this with care. The spread of `a natural landform` is 22.7 ± 0.4, much wider than for any plant prompt, and several images change to an illustrated style. `q` is low because images of named landforms differ even more. By eye, the images share a motif of grassy, rocky ground with water, but not one arrangement. A narrow scene is therefore not a general property of every Turbo prompt.
 
 ## Consequences
 
 - Score three things separately for every mechanism: added plants, the anchor plant, and the scene distance between seeds. A mechanism can improve one and leave the others.
 - Less repetition is no evidence for more plants. Raw varies more and does not show more listed plants in the pilot.
-- A mechanism that only removes the category prototype may expose the next narrow scene, because Turbo repeats a scene for each prompt.
+- A mechanism that only removes this default scene may expose the next narrow one, because Turbo repeats a scene for each plant prompt.
+- Rewording changes the companions and not the scene. A larger set of plants and a different scene may need different changes.
 
 ## Reproduction
 
