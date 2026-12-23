@@ -1,0 +1,29 @@
+{
+  "variant": "turbo",
+  "pair": "tropical-plants.cacao",
+  "failed": [],
+  "values": {
+    "effect": 0.2616182863712311,
+    "effect_latents": 0.2616158723831177,
+    "disabled_session": 0.0,
+    "encoder_category_rows": 0.0,
+    "encoder_suffix_rows": 1.2059160470962524,
+    "text_order_reversed": 0.006602592766284943,
+    "identity.taps": 0.0,
+    "full_replacement.taps": 0.0,
+    "identity.fusion.refiner.0": 0.0,
+    "full_replacement.fusion.refiner.0": 0.0,
+    "identity.text_in": 0.0,
+    "full_replacement.text_in": 0.0,
+    "identity.block.00.text": 0.0,
+    "full_replacement.block.00.text": 0.0071403151378035545,
+    "identity.block.07.text": 0.0,
+    "full_replacement.block.07.text": 0.12573809921741486,
+    "identity.block.14.text": 0.0,
+    "full_replacement.block.14.text": 0.1548086553812027,
+    "identity.block.21.text": 0.0,
+    "full_replacement.block.21.text": 0.16780781745910645,
+    "name_and_suffix.taps": 0.0,
+    "after_session": 0.0
+  }
+}

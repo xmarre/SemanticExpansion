@@ -68,6 +68,6 @@ The 8 unchanged images here and the 24 of the [gap check](krea2-gap-check.md) co
 
 Four seeds per plant. The four plants were chosen because Turbo draws them by name. Named concepts were added to one generic prompt in one category. Explicit constraints in the prompt were not tested.
 
-## Next decisive step
+## Follow-up
 
-Test with fixed rules whether states sampled from many plant names, without choosing one, bring out several plants that the generic prompt leaves out. Random states of equal length and states from unrelated names are the controls. Design: [name space](../experiments/krea2-swaps.md#name-space-plant-states-without-a-chosen-plant).
+The [name-space test](krea2-name-space.md) used fixed rules and matched controls. Sampled plant states gave no new listed plant. Heliconia also appeared with random directions and with states of unrelated names, so the unplanned finding above is probably a common reaction to a disturbance.

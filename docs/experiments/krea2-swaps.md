@@ -2,7 +2,7 @@
 
 This experiment tests which internal text states can control the depicted concept, which ones a named concept needs, and whether unchanged generic runs choose the concept through the text rows. The sites and the facts behind the design are in [`krea2-conditioning.md`](../architecture/krea2-conditioning.md).
 
-Status: the tool check and the name-and-suffix screen have run on Turbo. See [the results](../results/krea2-swap-screen.md). The [category screen](../results/krea2-category-screen.md) has run as well. The [added-token test](../results/krea2-added-tokens.md) has run. The name-space test has not run.
+Status: the tool check and the name-and-suffix screen have run on Turbo. See [the results](../results/krea2-swap-screen.md). The [category screen](../results/krea2-category-screen.md) has run as well. The [added-token test](../results/krea2-added-tokens.md) has run. The [name-space test](../results/krea2-name-space.md) has run.
 
 ## Precondition
 
