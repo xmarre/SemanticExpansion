@@ -1369,13 +1369,13 @@ def test_application_watches_stronger_and_moved_changes(transformer, fields, mon
         lengths(**fields)
 
 
-def test_attention_plan_compares_arms_with_the_unchanged_run(transformer):
+def test_attention_plan_compares_arms_with_the_unchanged_run(transformer, monkeypatch):
     sampler = type("Sampler", (), {
         "transformer": transformer, "text": type("Text", (), {"encode": staticmethod(encode)}), "rows_of": staticmethod(rows_of),
         "config": CONFIG, "uncond": None, "dtype": torch.float32, "device": "cpu",
     })  # fmt: skip
     plan = attention.AttentionPlan({"blocks": [0, 2], "steps": [1, 2]})
-    plan.measure_unchanged(sampler, PAIR.generic, [1, 2])
+    assert plan.measure_unchanged(sampler, PAIR.generic, [1, 2])
     plan.measure_arm(sampler, context_place(1, 2, donor_image="recipient"), [1, 2])
     assert [(r["arm"], r["seed"]) for r in plan.records] == [("unchanged", 1), ("unchanged", 2), *((plan.records[2]["arm"], s) for s in (1, 2))]
     assert plan.records[0]["image_change"] == [0, 0] and plan.records[0]["application"] is None
@@ -1386,7 +1386,14 @@ def test_attention_plan_compares_arms_with_the_unchanged_run(transformer):
         for b in range(2):
             for s in range(2):
                 assert sum(g["weight"][b][s] for g in groups.values()) == pytest.approx(1, abs=1e-4)
+    assert all(r["verified"] and max(map(max, r["output_error"])) < 1e-4 for r in plan.records)
+    assert len(changed["application"]["tokens_after"]) == 2 and len(changed["application"]["tokens_after"][0]) == ROWS["name"].n_name
     json.dumps(plan.records)
+    # A part that is computed wrongly must not count as verified.
+    real = attention.split_output
+    monkeypatch.setattr(attention, "split_output", lambda attn, hidden, mask, rotary, *rest: real(attn, hidden, mask, None, *rest))
+    plan.measure_arm(sampler, context_place(1, 2, donor_image="recipient"), [1, 2])
+    assert not any(r["verified"] for r in plan.records[-2:])
 
 
 def test_strength_plan_measures_attention_and_builds_distinct_arms(tmp_path, monkeypatch):
@@ -1403,6 +1410,7 @@ def test_strength_plan_measures_attention_and_builds_distinct_arms(tmp_path, mon
     class Plan(attention.AttentionPlan):
         def measure_unchanged(self, sampler, generic, seeds):
             order.append("unchanged")
+            return True
 
         def measure_arm(self, sampler, record, seeds):
             order.append("measured " + record["intervention_id"])

@@ -40,7 +40,7 @@ class Application:
             before, after = self._pick(state), self._pick(new)
             self.written = (context.step, after)
             self.intended[context.step] = _relative(before, after).cpu()
-            self.lengths[context.step] = tuple(x.float().norm(dim=-1).flatten(1).mean(1).cpu() for x in (before, after))
+            self.lengths[context.step] = tuple(x.float().norm(dim=-1).cpu() for x in (before, after))
             return new
 
         return watched
@@ -67,6 +67,12 @@ class Application:
 
         return module.register_forward_pre_hook(hook)
 
+    def _each(self, which: int, sample: int) -> list | None:
+        """Return the length of each written text token, by step. Image rows give ``None``."""
+        if self.rows is None or self.site.has_taps:
+            return None
+        return [[round(float(v), 3) for v in self.lengths[s][which][sample]] for s in sorted(self.steps)]
+
     def report(self, seeds: Sequence[int]) -> list[dict]:
         """Return one record per image. Raise if a planned step was missed or the next module read another state."""
         if set(self.intended) != self.steps or set(self.residual) != self.steps or any(r.any() for r in self.residual.values()):
@@ -76,8 +82,9 @@ class Application:
                 "seed": seed, "site": self.site.name, "steps": sorted(self.steps),
                 "intended_change": [float(self.intended[s][i]) for s in sorted(self.steps)],
                 "residual_after": [float(self.residual[s][i]) for s in sorted(self.steps)],
-                "token_length_before": [float(self.lengths[s][0][i]) for s in sorted(self.steps)],
-                "token_length_after": [float(self.lengths[s][1][i]) for s in sorted(self.steps)],
+                "token_length_before": [float(self.lengths[s][0][i].mean()) for s in sorted(self.steps)],
+                "token_length_after": [float(self.lengths[s][1][i].mean()) for s in sorted(self.steps)],
+                "tokens_before": self._each(0, i), "tokens_after": self._each(1, i),
             }
             for i, seed in enumerate(seeds)
         ]  # fmt: skip

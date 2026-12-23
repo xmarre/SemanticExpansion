@@ -607,12 +607,18 @@ Fixed before the first image:
 | ×4 or ×8 gives 2 of 8 or more, and random at most 1 | The size of the change was a cause of the zeros. The prompt's own tokens can carry a plant. Look for the smallest sufficient strength, then test other prompts, plants and seeds |
 | ×4 and ×8 stay at 0 or 1, and their `image_change` reaches that of the name rows | The copied direction does not carry a usable plant, although it reaches the image rows. Other directions in these tokens stay open |
 | ×4 and ×8 stay at 0 or 1, and their `image_change` stays below that of the name rows | Strength and attention stay open as causes |
-| ×8 damages the images like the random change | The ×8 arm cannot be read. Only ×4 counts |
-| Name states over suffix rows give 2 of 8 or more | Added rows and an open mask are not required. Existing rows can carry a plant with the right content |
+| ×8 and the random change both damage the images | The ×8 arm cannot be read. ×4 then has no matched control, because random exists only at ×8, and is **undecided** until a random ×4 arm has run |
+| Name states over suffix rows give 2 of 8 or more | Additional active tokens are not strictly necessary for this intervention. Existing rows can carry a plant with the right content |
 | Name states over suffix rows give 0 or 1 | No transfer shown with this replacement. The lost suffix states, the missing comma and the number of rows stay open as causes |
 
+Amended before any image existed: the instrumentation check, the reading of ×4 without a matched control, the natural range, and the limits of the suffix arm. Arms, seeds and the counting rule did not change.
+
+- **Check of the attention values on the real weights.** For every recorded block, step and image, the sum of the parts is compared with the output that the attention module really returned (`output_error`). This covers projections, query and key normalization, rotary positions, mask, gate and output projection. The values of an image are reported only if every relative error is at most 5%. A run with the recorder must also give latents that are bit-identical to a run without it. Otherwise the run stops before the first image.
+- **Natural range.** The record holds the length of each written token. The range over the unchanged states and the copied states ×1 of all plants, seeds and steps is the natural reference. ×4 and ×8 can lie outside it and are treated as possibly out of distribution. A length inside the range does not show that a state is natural.
+- **Lost suffix states.** Name states over suffix rows also remove what 4 or 5 of the 5 suffix tokens held. In earlier arms the suffix rows were kept or replaced by those of the named run, so no run shows what their loss does. If the arm works, the loss does not prevent the transfer. Its other effects on the image are not separated.
+- **Follow-up.** If an arm works, its minimum sufficient change comes next, and no controller before that. If none works, the portable name rows stay the positive reference.
 - Attention weights are descriptive. A low weight does not show that a token has no effect, and a high weight does not show that it carries identity.
-- An enlarged change leaves the range of natural states. A success shows controllability and not that the model uses these states by itself.
+- An enlarged change leaves the range of natural states. A success shows that these tokens can be changed to transmit a plant. It does not show that the generic states already contain it.
 - All states come from names. No result here shows how the unmodified model chooses a plant, and none supports an adapter by itself.
 
 ```

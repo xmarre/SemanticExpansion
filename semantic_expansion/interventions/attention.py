@@ -9,6 +9,11 @@ and step the recorder stores, averaged over the image rows:
 Contributions do not sum to 1, because parts can cancel. ``image_change`` is the distance between the image rows after a
 block and those of the unchanged run at equal seed, relative to the unchanged ones. It is read at the first step only,
 where both runs still have the same latents. The recorder reads states and changes none.
+
+``output_error`` compares the sum of the parts with the output that the module really returns, so it tests projections,
+query and key normalization, rotary positions, mask, gate and output projection on the loaded weights. Values are
+``verified`` only if every error of the image is at most ``TOLERANCE``. The model runs in bfloat16 and the parts in
+float32, so small errors are expected.
 """
 
 from __future__ import annotations
@@ -21,6 +26,7 @@ import torch
 from semantic_expansion.interventions.session import Session
 
 HEADS_AT_ONCE = 8
+TOLERANCE = 0.05
 
 
 @torch.no_grad()
@@ -64,6 +70,8 @@ class AttentionRecorder:
         self.blocks, self.steps = list(blocks), frozenset(steps)
         self.rows: list[dict] = []
         self.images: dict[int, torch.Tensor] = {}
+        self.errors: dict[tuple[int, int], torch.Tensor] = {}
+        self._sum: torch.Tensor | None = None
 
     @contextmanager
     def attached(self, session: Session):
@@ -72,11 +80,22 @@ class AttentionRecorder:
             for block in self.blocks:
                 module = session.transformer.transformer_blocks[block].attn
                 handles.append(module.register_forward_pre_hook(self._hook(session, block), with_kwargs=True))
+                handles.append(module.register_forward_hook(self._compare(session, block)))
                 handles.append(session.transformer.transformer_blocks[block].register_forward_hook(self._keep(session, block)))
             yield self
         finally:
             for handle in handles:
                 handle.remove()
+
+    def _compare(self, session: Session, block: int):
+        def hook(_module, _args, output):
+            if self._sum is None:
+                return
+            context, real = session._here(), output[:, output.shape[1] - self._sum.shape[1] :].float()
+            error = (self._sum - real).flatten(1).norm(dim=1) / real.flatten(1).norm(dim=1)
+            self.errors[block, context.step], self._sum = error.cpu(), None
+
+        return hook
 
     def _keep(self, session: Session, block: int):
         def hook(_module, _args, output):
@@ -100,7 +119,11 @@ class AttentionRecorder:
             if unchanged is not None:
                 pairs = [(self.images[b][i].float(), unchanged[seed, b].float()) for b in self.blocks]
                 change = [round(float((new - old).norm() / old.norm()), 6) for new, old in pairs]
-            result.append({"seed": seed, "blocks": self.blocks, "steps": steps, "groups": groups, "image_change": change})
+            errors = [[round(float(self.errors[b, s][i]), 6) for s in steps] for b in self.blocks]
+            result.append({
+                "seed": seed, "blocks": self.blocks, "steps": steps, "groups": groups, "image_change": change,
+                "output_error": errors, "verified": all(e <= TOLERANCE for row in errors for e in row),
+            })  # fmt: skip
         return result
 
     def _hook(self, session: Session, block: int):
@@ -113,7 +136,8 @@ class AttentionRecorder:
             n = context.text_len
             groups = {**self.groups, "image": list(range(n, hidden.shape[1]))}
             weights, parts = split_output(attn, hidden, kwargs.get("attention_mask"), kwargs.get("image_rotary_emb"), groups, n)
-            whole = sum(p.float() for p in parts.values()).norm(dim=-1).clamp_min(1e-12)
+            self._sum = sum(p.float() for p in parts.values())
+            whole = self._sum.norm(dim=-1).clamp_min(1e-12)
             for name, part in parts.items():
                 ratio = (part.float().norm(dim=-1) / whole).mean(1)
                 self.rows += [
@@ -139,16 +163,20 @@ class AttentionPlan:
     def recorder(self, rows) -> AttentionRecorder:
         return AttentionRecorder({g: rows.rows(g) for g in ("category", "name", "suffix")}, self.blocks, self.steps)
 
-    def measure_unchanged(self, sampler, generic: str, seeds: Sequence[int]) -> None:
+    def measure_unchanged(self, sampler, generic: str, seeds: Sequence[int]) -> bool:
+        """Measure the unchanged run. Return whether its latents equal those of a run without any recorder or session."""
         from semantic_expansion.backends import krea2 as k2
 
         recorder, cond = self.recorder(sampler.rows_of(generic, generic)), sampler.text.encode([generic] * len(seeds))
         uncond = sampler.uncond if sampler.config.guidance else None
         noise = k2.initial_noise(seeds, sampler.config, sampler.dtype, sampler.device)
         with torch.no_grad(), Session(sampler.transformer, cond, uncond) as session, recorder.attached(session):
-            k2.denoise(session, noise, sampler.config.sigmas(), sampler.config, cond, uncond)
+            recorded = k2.denoise(session, noise, sampler.config.sigmas(), sampler.config, cond, uncond)
+        with torch.no_grad():
+            plain = k2.denoise(sampler.transformer, noise, sampler.config.sigmas(), sampler.config, cond, uncond)
         self.unchanged = {(seed, b): recorder.images[b][i] for i, seed in enumerate(seeds) for b in self.blocks}
         self.keep("unchanged", recorder, seeds)
+        return torch.equal(recorded, plain)
 
     def measure_arm(self, sampler, record: dict, seeds: Sequence[int]) -> None:
         """Run one arm without decoding an image."""

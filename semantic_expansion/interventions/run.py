@@ -469,7 +469,12 @@ def run_place(args, root: Path, parser: argparse.ArgumentParser) -> int:
 
     if plan.get("attention"):
         measured = AttentionPlan(plan["attention"])
-        measured.measure_unchanged(sampler, h["generic_prompt"], seeds)
+        same = measured.measure_unchanged(sampler, h["generic_prompt"], seeds)
+        verified = all(row["verified"] for row in measured.records)
+        print(json.dumps({"recorded_run_equals_plain_run": same, "attention_output_verified": verified}), flush=True)
+        if not same:
+            print("stopped before the first image: the recorder changes the run", flush=True)
+            return 1
         for pair in pairs:
             rows = {role: sampler.rows_of(pair.generic, pair.text(role)) for role in ("generic", "name")}
             for record in design.place_records(pair, rows, plan["attention"]["measured_only"]):
