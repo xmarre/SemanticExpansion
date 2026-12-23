@@ -70,7 +70,7 @@ Moth orchid after block 7 is an exception: 2 of 2, while the complete swap gives
 
 ## Interpretation
 
-- **Composition first, plant later.** In the first two steps the text sets the scene, the size and the position of the main objects. The kind of plant follows mainly from the text in the later steps. This is shown for four plants in one category, with names, on Turbo.
+- **Composition first, plant later, for the two windows tested.** In the first two steps the text sets the scene, the size and the position of the main objects. The kind of plant follows mainly from the text in the later steps. This is shown for four plants in one category, with names, on Turbo.
 - **The amplification test used the wrong steps for the choice of plant.** It changed the layout and not the kinds, which fits this order. The seed-dependent hypothesis is therefore not refuted. It has not been tested in steps 2 to 7.
 - **Size of the push.** The named change after blocks 7 and 14 is 43% to 76% of the state. The natural difference between seeds is 3% to 10%, and gain 8 made it 18% to 70%. The length of the push was therefore close to that of a named change. Its direction was not compared with that of a name, because the states of this run were not stored.
 - **A slot can be filled in several ways (hypothesis).** Generic text placed palms, a bird of paradise and flowering plants where early named text had left a position. If a varied composition in the first steps makes the generic text choose more kinds, no name would be needed later. Here the composition came from names, so this run does not show it. Refuted if varied compositions without names keep the same few kinds.
@@ -80,7 +80,7 @@ Sufficiency under these conditions does not show that the unchanged model makes 
 ## Limits
 
 - 8 images per arm are 4 plants with 2 seeds, not 8 independent samples.
-- Steps 2 to 7 are six steps and steps 0 to 1 are two, so the number of steps differs as well as their position.
+- Steps 2 to 7 are six steps and steps 0 to 1 are two, so "later" and "more steps" are not separated. The follow-up has an arm with only steps 2 to 3 for this.
 - From step 1 on, a swap of one stream meets latents that differ from those of the donor run.
 - One category, Turbo only. Raw has 52 steps and can divide them differently.
 

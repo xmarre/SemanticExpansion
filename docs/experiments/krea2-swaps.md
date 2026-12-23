@@ -449,6 +449,8 @@ Same plants, seeds, readings, application record and content comparison: **40 im
 | Text after block 7 or 14 transfers the plant | The place of the amplification test can carry named identity, at other steps than those tested. Compare the named change with the natural difference between seeds in these steps, and then repeat amplification with its random control there |
 | Only `block.14.image` does | Analyze the image rows first. Note that the donor's image rows also hold its picture so far, so check that the scene of the generic run survives |
 | None does | The text has to change before block 8 for this method. Act on the text before the transformer, or in the first blocks |
+| `taps` in steps 2 to 3 reaches 6 of 8 | Position matters and not only the number of steps, because the same number of steps from step 0 gives 1 of 8 |
+| `taps` in steps 2 to 3 reaches at most 1 of 8 | The earlier difference between steps 0 to 1 and 2 to 7 can come from the number of steps |
 | `taps` in steps 2 to 3 does, steps 4 to 7 do not | The plant is set in a short window after the composition |
 | Steps 4 to 7 do | The plant can still change after half of the steps |
 
