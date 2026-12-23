@@ -2,7 +2,7 @@
 
 This experiment measures what the unchanged Krea 2 Raw and Turbo models show for generic, explicit and expanded prompts. It decides whether there are capabilities that an explicit name reaches and a generic prompt does not express.
 
-Status: a pilot has run on both models. See [pilot results](../results/krea2-pilot.md). The [category test](../results/krea2-gap-check.md) supports the gap for Turbo and `tropical plants`. The larger profiles have not run.
+Status: a pilot has run on both models. See [pilot results](../results/krea2-pilot.md). The [category test](../results/krea2-gap-check.md) supports the gap for Turbo and `tropical plants`. A [second test](../results/krea2-second-gap-check.md) covers landforms and another wording. The larger profiles have not run.
 
 ## Questions
 

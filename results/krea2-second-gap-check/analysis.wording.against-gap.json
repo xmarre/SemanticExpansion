@@ -1,0 +1,59 @@
+{
+  "concepts": 21,
+  "drawn_by_name": [
+    "tropical-plants.monstera",
+    "tropical-plants.alocasia",
+    "tropical-plants.anthurium",
+    "tropical-plants.heliconia",
+    "tropical-plants.banana",
+    "tropical-plants.calathea",
+    "tropical-plants.travellers-palm",
+    "tropical-plants.fan-palm",
+    "tropical-plants.tree-fern",
+    "tropical-plants.birds-nest-fern",
+    "tropical-plants.bougainvillea",
+    "tropical-plants.hibiscus",
+    "tropical-plants.lantana",
+    "tropical-plants.croton",
+    "tropical-plants.bromeliad",
+    "tropical-plants.moth-orchid",
+    "tropical-plants.papaya",
+    "tropical-plants.cacao"
+  ],
+  "not_drawn_by_name": {},
+  "generic_images": 24,
+  "generic_clear": {
+    "tropical-plants.banana": 22,
+    "tropical-plants.bird-of-paradise": 20,
+    "tropical-plants.heliconia": 20,
+    "tropical-plants.travellers-palm": 20,
+    "tropical-plants.ti-plant": 17,
+    "tropical-plants.calathea": 13,
+    "tropical-plants.croton": 12,
+    "tropical-plants.coconut-palm": 11,
+    "tropical-plants.monstera": 8,
+    "tropical-plants.philodendron": 3,
+    "tropical-plants.pandanus": 2,
+    "tropical-plants.alocasia": 1,
+    "tropical-plants.fan-palm": 1
+  },
+  "generic_possible_only": {},
+  "generic_labels_of_drawn_concepts": 97,
+  "shown_by_default": [
+    "tropical-plants.monstera",
+    "tropical-plants.alocasia",
+    "tropical-plants.heliconia",
+    "tropical-plants.banana",
+    "tropical-plants.calathea",
+    "tropical-plants.travellers-palm",
+    "tropical-plants.fan-palm",
+    "tropical-plants.croton"
+  ],
+  "never_shown_upper_95": 0.117,
+  "even_reference": {
+    "mean": 18.0,
+    "lower_2.5_percent": 17.0,
+    "share_at_or_below_observed": 0.0
+  },
+  "decision": "none: upper limit for the plants shown by default"
+}
