@@ -186,7 +186,8 @@
       ],
       "lookalikes": [
         "tropical-plants.heliconia",
-        "tropical-plants.travellers-palm"
+        "tropical-plants.travellers-palm",
+        "tropical-plants.banana"
       ],
       "withheld": false,
       "reference": {
@@ -229,7 +230,8 @@
       ],
       "lookalikes": [
         "tropical-plants.travellers-palm",
-        "tropical-plants.heliconia"
+        "tropical-plants.heliconia",
+        "tropical-plants.bird-of-paradise"
       ],
       "withheld": false,
       "reference": {

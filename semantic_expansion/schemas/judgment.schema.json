@@ -72,12 +72,13 @@
                   "resolution": {
                     "enum": [
                       "concept",
+                      "ambiguous",
                       "group",
                       "category_only",
                       "unlisted_member",
                       "non_member"
                     ],
-                    "description": "Finest level the judge can support. category_only: a member of the category with no identifiable kind."
+                    "description": "Finest level the judge can support. category_only: a member of the category with no identifiable kind. ambiguous: the judge cannot decide between the concepts in candidates."
                   },
                   "concept_id": {
                     "oneOf": [
@@ -118,6 +119,16 @@
                       "primary",
                       "secondary"
                     ]
+                  },
+                  "candidates": {
+                    "type": "array",
+                    "minItems": 2,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                    },
+                    "description": "Concepts that an ambiguous verdict cannot tell apart, most probable first"
                   }
                 },
                 "allOf": [
@@ -152,6 +163,32 @@
                           "type": "string",
                           "pattern": "^[a-z0-9][a-z0-9._-]*$"
                         }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "resolution": {
+                          "const": "ambiguous"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "candidates"
+                      ],
+                      "properties": {
+                        "concept_id": {
+                          "type": "null"
+                        }
+                      }
+                    },
+                    "else": {
+                      "not": {
+                        "required": [
+                          "candidates"
+                        ]
                       }
                     }
                   }

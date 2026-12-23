@@ -20,12 +20,13 @@ A result about a dimension with unknown error is exploratory. Before it supports
 
 ## Identity judge
 
-The judge compares an image with the names of all listed concepts and returns raw match scores. The rule names a concept only when its probability among the listed concepts and its raw score pass two thresholds. Otherwise it returns the visual group or the category.
+The judge compares an image with the names of all listed concepts and returns raw match scores. The rule names a concept only when its probability among the listed concepts and its raw score pass two thresholds. Otherwise it returns `ambiguous` with the two or three concepts it cannot tell apart, then the visual group, then the category. Only a named concept counts toward coverage.
 
 - The rule has three parameters. They are fitted on half of the development photos, then frozen for all hierarchies.
 - The fit maximizes correct naming, with at most 10% false naming of concepts that are not on the list. That case is simulated: the true concept is removed from the list, and the rule is applied again.
 - The judge sees only pixels. It does not receive the prompt, condition, intervention or file name.
 - The judge returns one identity per image. In a scene with several kinds it reports the best match or none, so per-image richness is not measured.
+- Identity is measured at the level of the listed concept. Most listed plants are genera, so a wrong species of the right genus counts as the correct identity. When a prompt names a species, test the species with the cue questionnaire, using cues that separate it from other species of the genus.
 - The judge weights are independent of the Krea 2 transformer. Qwen3-VL starts its vision encoder from SigLIP 2 weights ([arXiv 2511.21631](https://arxiv.org/abs/2511.21631)), but Krea 2 uses only the text part for conditioning.
 
 ## Coverage statistics

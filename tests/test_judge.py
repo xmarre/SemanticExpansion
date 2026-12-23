@@ -1,8 +1,9 @@
 import numpy as np
 import pytest
 
-from semantic_expansion import metrics as m
+from semantic_expansion import metrics as m, records
 from semantic_expansion.judge import decision as d
+from semantic_expansion.judge.calibrate import load_hierarchies
 
 
 def noisy(k, error):
@@ -85,3 +86,21 @@ def test_siglip_module_matches_flax_layout():
     text = model.encode_tokens(torch.ones(3, siglip2.TEXT_LEN, dtype=torch.long))
     assert model.logits(image, text).shape == (2, 3)
     assert torch.allclose(image.norm(dim=-1), torch.ones(2))
+
+
+def test_two_close_concepts_give_an_ambiguous_verdict():
+    hierarchy = load_hierarchies("concepts")["tropical-plants"]
+    ids = [c["concept_id"].split(".")[1] for c in hierarchy["concepts"]]
+    logits = np.full((2, len(ids)), -20.0)
+    logits[0, [ids.index("banana"), ids.index("bird-of-paradise")]] = 2.0, 1.9
+    logits[1, ids.index("banana")] = 2.0
+    first, second = d.identity_verdicts(hierarchy, logits, d.Rule(1.0, 0.9, 0.0))
+    entity = first["entities"][0]
+    assert entity["resolution"] == "ambiguous" and entity["concept_id"] is None
+    assert entity["candidates"] == ["tropical-plants.banana", "tropical-plants.bird-of-paradise"]
+    assert entity["group_id"] == "ginger-relative"
+    assert second["entities"][0]["resolution"] == "concept" and "candidates" not in second["entities"][0]
+    for identity in (first, second):
+        records.validate("judgment", {
+            "schema_version": "1.0", "image_id": "x", "judge_id": "j", "judge_version": "1", "hierarchy_id": "tropical-plants",
+            "blinded": True, "abstained": False, "identity": identity, "fidelity": None, "context": None, "hybrid": None, "quality": None})
