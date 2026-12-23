@@ -58,11 +58,14 @@ A Raw–Turbo difference combines weights, step count and guidance. `raw-native`
 
 ## Measurements
 
-The judge scores each dimension separately and its error comes from calibration on real photos.
+Two instruments share the work, because the identity judge finds a named plant that is the subject but misses most plants in wide generic scenes ([validation on pilot images](../results/krea2-pilot-judge.md)):
+
+- **Explicit prompts:** the identity judge.
+- **Generic, paraphrase and expansion prompts:** blind visual labels, following the [evaluation protocol](../evaluation-protocol.md#wide-generic-scenes). Judge verdicts are not a coverage result here.
 
 - **Explicit success** per concept: identity rate under explicit prompts, corrected for judge error.
-- **Default rate** per concept: share of generic images that show the concept.
-- **Concentration**: effective number of concepts and of visual groups, and the share of the most frequent group.
+- **Default rate** per concept: share of generic images in which the blind labels call the concept clear. Report the share that is only possible separately.
+- **Concentration**: effective number of concepts and of visual groups, and the share of the most frequent group, from the blind labels.
 - **Hybrids, unidentifiable subjects and valid members outside the list**, each as its own share.
 - **Quality and constraints**, so that broken images do not count as variety.
 
@@ -97,7 +100,8 @@ These rules are fixed before generation.
 - A bare species name changes subject scale, background and photographic style as well as identity. The `in-category` context reduces this difference but does not remove it.
 - The judge may name a familiar concept when an image is ambiguous. That inflates common concepts.
 - Listed concepts were chosen by people. Coverage of the list is not coverage of the model's knowledge.
-- The judge is calibrated on real photos. Its error on generated images can differ, so a sample of the generated images needs human review.
+- On 106 pilot images the judge found 53 of 59 clear plants when one was named, but 3 of 24 in generic scenes. Comparing judge verdicts between the two conditions would therefore create a false gap.
+- The blind labels come from a vision model. No person has checked them, and small or occluded plants can be missed.
 - Batch composition can change GPU rounding. The image records keep batch id and size. The baseline does not couple samples.
 
 ## Resources
