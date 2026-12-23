@@ -47,6 +47,18 @@ def test_gap_check_uses_new_seeds_and_leaves_out_withheld_concepts():
     assert not used & set(range(16, 40))
 
 
+def test_designs_give_each_hierarchy_its_own_profile(capsys):
+    import json
+
+    argv = ["plan", "--label", "replication", "--designs", "landforms=gap-check", "tropical-plants=gap-wording"]
+    assert baseline.main(argv) == 0
+    counts = {"generic/bare": 24, "explicit/in-category": 32, "generic_paraphrase/bare": 24}
+    assert json.loads(capsys.readouterr().out)["by_condition"] == counts
+    for wrong in (argv[:1] + argv[3:], argv[:-1] + ["birds=gap-check"], argv[:-1] + ["landforms=pilot"]):
+        with pytest.raises(SystemExit):
+            baseline.main(wrong)
+
+
 def test_generic_prompt_must_not_name_a_concept():
     h = hierarchy(names=("fern", "palm", "banana", "orchid"))
     h["generic_paraphrases"] = ["palms and other plants"]

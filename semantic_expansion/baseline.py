@@ -37,6 +37,7 @@ class Profile:
     name_first_seeds: int | None = None  # None: same as in_category_seeds
     first_seed: int = 0
     include_withheld: bool = True
+    paraphrases: tuple[int, ...] | None = None  # None: every paraphrase of the hierarchy
 
 
 PROFILES = {
@@ -48,6 +49,8 @@ PROFILES = {
     "generic-only": Profile(8, 0, 0, 0, 0),
     # Smallest test of a gap for a whole category: seeds that the pilot did not use, and two images per named concept.
     "gap-check": Profile(24, 0, 0, 2, 0, name_first_seeds=0, first_seed=16, include_withheld=False),
+    # The same test for the second paraphrase of a hierarchy whose named concepts `gap-check` already measured.
+    "gap-wording": Profile(0, 24, 0, 0, 0, first_seed=16, max_concepts=0, paraphrases=(1,)),
     # The main measurement at the lowest cost: 8 images per name, split over two wordings.
     "core": Profile(64, 16, 4, 4, 32, name_first_seeds=0),
     "full": Profile(64, 32, 8, 4, 64),
@@ -149,6 +152,8 @@ def build_prompts(hierarchies: Sequence[dict], profile: Profile, expansions: dic
             raise records.RecordError(f"generic prompts name listed concepts: {leaked}")
         add(h, "generic", generic, "generic", "bare", seeds_of(profile.generic_seeds))
         for i, text in enumerate(h.get("generic_paraphrases", [])):
+            if profile.paraphrases is not None and i not in profile.paraphrases:
+                continue
             add(h, f"paraphrase{i}", text, "generic_paraphrase", "bare", seeds_of(profile.paraphrase_seeds))
         for concept in pick_concepts(h, profile.max_concepts, profile.include_withheld):
             cid, name = concept["concept_id"], concept["prompt_name"]
@@ -357,6 +362,8 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--splits", nargs="+", default=["development"], choices=["development", "validation", "heldout"])
         p.add_argument("--hierarchies", nargs="+", help="limit to these hierarchy ids")
         p.add_argument("--profile", choices=PROFILES, default="pilot")
+        p.add_argument("--designs", nargs="+", metavar="HIERARCHY=PROFILE", help="one profile per hierarchy, in one run")
+        p.add_argument("--label", help="run name; needed with --designs, replaces the profile name")
         if name != "plan":
             p.add_argument("--text-encoder", required=True, help="Qwen3-VL-4B-Instruct: ComfyUI file or model folder")
             p.add_argument("--allow-download", action="store_true", help="accept Hugging Face ids for missing components")
@@ -376,11 +383,24 @@ def main(argv: list[str] | None = None) -> int:
         hierarchies = [h for h in hierarchies if h["hierarchy_id"] in args.hierarchies]
         if len(hierarchies) != len(set(args.hierarchies)):
             parser.error("--hierarchies names an id that is absent from the selected splits")
-    profile = PROFILES[args.profile]
+    designs = [(h, args.profile) for h in hierarchies]
+    if args.designs:
+        if args.hierarchies or not args.label:
+            parser.error("--designs needs --label and replaces --hierarchies")
+        by_id = {h["hierarchy_id"]: h for h in hierarchies}
+        pairs = [d.partition("=")[::2] for d in args.designs]
+        if len(dict(pairs)) != len(pairs) or any(h not in by_id or p not in PROFILES for h, p in pairs):
+            parser.error("--designs needs one known profile for each hierarchy of the selected splits that it names")
+        designs = [(by_id[h], p) for h, p in pairs]
+        hierarchies = [h for h, _ in designs]
+    label = args.label or args.profile
+    if not re.fullmatch(r"[a-z0-9-]+", label):
+        parser.error("--label may hold only a-z, 0-9 and hyphens")
     if args.command == "expand":
         expand(hierarchies, args.expansions, args.text_encoder, PROFILES["full"].expanded_seeds, args.allow_download)
         return 0
-    prompts = build_prompts(hierarchies, profile, load_expansions(args.expansions))
+    expansions = load_expansions(args.expansions)
+    prompts = [p for h, name in designs for p in build_prompts([h], PROFILES[name], expansions)]
     seeds = sorted({s for p in prompts for s in p["seeds"]})
     if args.command == "plan":
         counts: dict[str, int] = {}
@@ -395,7 +415,7 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(f"these arms need --{' and --'.join(sorted(needed))}")
     total = sum(len(p["seeds"]) for p in prompts)
     for name in args.arms:
-        run_id = f"{EXPERIMENT_ID}.{args.profile}.{name}"
+        run_id = f"{EXPERIMENT_ID}.{label}.{name}"
         run_dir = args.runs / run_id
         run_dir.mkdir(parents=True, exist_ok=True)
         generate.write_progress(run_dir, run_id, 0, total, [], "loading models", args.batch_size)

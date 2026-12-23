@@ -40,6 +40,16 @@ def test_concepts_that_fail_by_name_do_not_count_as_shown():
     assert result["not_drawn_by_name"] == {"c0": "1 of 2"}
 
 
+def test_a_paraphrase_uses_the_concepts_of_an_earlier_run():
+    prompts = {"p": {"condition": "generic_paraphrase", "concept_id": None}}
+    images = [{"image_id": f"i{n}", "prompt_id": "p", "status": "ok"} for n in range(24)]
+    labels = {i["image_id"]: {"clear": ["c0", "c20"], "possible": []} for i in images}
+    result = gap_check.analyze(NAMES, prompts, images, labels, drawn=NAMES[:19])
+    assert result["shown_by_default"] == ["c0"] and result["decision"] == "gap supported"
+    with pytest.raises(ValueError, match="another set"):
+        gap_check.analyze(NAMES[1:], prompts, images, labels, drawn=NAMES[:19])
+
+
 def test_even_reference_matches_the_exact_expectation():
     reference = gap_check.even_reference([1, 2, 0, 3], 10)
     exact = 10 * (1 - 0.9 * 0.8 * 0.7)
