@@ -1,12 +1,11 @@
-"""Measure whether a donor swap reached the model.
+"""Measure whether a change of rows reached the model.
 
-The distance between recipient and donor before the write is the intended change. The next module then reads the state
-back. A swap that was not applied stops the run, so an image without the donor's plant is never a failed write.
+The distance between the state and the written rows is the intended change. The next module then reads the state back. A swap that was not applied stops the run, so an image without the donor's plant is never a failed write.
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable, Sequence
+from collections.abc import Sequence
 from dataclasses import replace
 
 import torch
@@ -21,11 +20,13 @@ def _relative(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
 
 
 class Application:
-    """Watch rows that a donor replaces. ``rows`` selects the written text tokens, ``None`` all image rows."""
+    """Watch rows that an edit writes. ``rows`` selects the written text tokens, ``None`` all image rows."""
 
-    def __init__(self, edit: StateEdit, donor: Callable[[Context], torch.Tensor], rows: torch.Tensor | None):
+    def __init__(self, edit: StateEdit, rows: torch.Tensor | None):
         self.site, self.steps = Site.parse(edit.site), edit.steps
-        self.donor, self.rows = donor, rows
+        self.rows = rows
+        self.written: tuple[int, torch.Tensor] | None = None
+        self.lengths: dict[int, tuple[torch.Tensor, torch.Tensor]] = {}
         self.intended: dict[int, torch.Tensor] = {}
         self.residual: dict[int, torch.Tensor] = {}
         self.edit = replace(edit, change=self._watched(edit.change))
@@ -35,9 +36,12 @@ class Application:
 
     def _watched(self, change):
         def watched(state: torch.Tensor, context: Context) -> torch.Tensor:
-            donor = self.donor(context).to(state)
-            self.intended[context.step] = _relative(self._pick(state), self._pick(donor)).cpu()
-            return change(state, context)
+            new = change(state, context)
+            before, after = self._pick(state), self._pick(new)
+            self.written = (context.step, after)
+            self.intended[context.step] = _relative(before, after).cpu()
+            self.lengths[context.step] = tuple(x.float().norm(dim=-1).flatten(1).mean(1).cpu() for x in (before, after))
+            return new
 
         return watched
 
@@ -55,14 +59,16 @@ class Application:
             context = session._here()
             if context is None or context.branch != "cond" or context.step not in self.steps:
                 return
-            donor = self.donor(context).to(args[0])
+            step, written = self.written or (None, None)
+            if step != context.step:
+                raise RuntimeError(f"{self.site.name}: no state was written in step {context.step}")
             seen = args[0].unflatten(0, (context.batch, context.text_len)) if self.site.name == "taps" else self.site.read(args[0], context)
-            self.residual[context.step] = _relative(self._pick(seen), self._pick(donor)).cpu()
+            self.residual[context.step] = _relative(self._pick(seen), written).cpu()
 
         return module.register_forward_pre_hook(hook)
 
     def report(self, seeds: Sequence[int]) -> list[dict]:
-        """Return one record per image. Raise if a planned step was missed or a state differs from the donor."""
+        """Return one record per image. Raise if a planned step was missed or the next module read another state."""
         if set(self.intended) != self.steps or set(self.residual) != self.steps or any(r.any() for r in self.residual.values()):
             raise RuntimeError(f"{self.site.name}: the swap was not applied in every step of {sorted(self.steps)}")
         return [
@@ -70,6 +76,8 @@ class Application:
                 "seed": seed, "site": self.site.name, "steps": sorted(self.steps),
                 "intended_change": [float(self.intended[s][i]) for s in sorted(self.steps)],
                 "residual_after": [float(self.residual[s][i]) for s in sorted(self.steps)],
+                "token_length_before": [float(self.lengths[s][0][i]) for s in sorted(self.steps)],
+                "token_length_after": [float(self.lengths[s][1][i]) for s in sorted(self.steps)],
             }
             for i, seed in enumerate(seeds)
         ]  # fmt: skip

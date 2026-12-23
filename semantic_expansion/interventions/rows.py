@@ -93,10 +93,11 @@ class RowPlan:
     mask: torch.Tensor
 
 
-def plan_rows(recipient: PromptRows, donor: PromptRows, groups: Sequence[str]) -> RowPlan:
+def plan_rows(recipient: PromptRows, donor: PromptRows, groups: Sequence[str], into: str | None = None) -> RowPlan:
     """Take ``groups`` from the donor. ``("all",)`` takes every row and the donor mask.
 
-    The transformer has no text order, so name tokens can use any free row.
+    The transformer has no text order, so name tokens can use any free row. With ``into`` they replace the first rows of
+    that recipient group instead, without their comma. Then the token count and the mask stay.
     """
     if recipient.text_len != donor.text_len:
         raise ValueError("both prompts must have the same padded length")
@@ -107,6 +108,13 @@ def plan_rows(recipient: PromptRows, donor: PromptRows, groups: Sequence[str]) -
     if not groups or not set(groups) <= set(GROUPS):
         raise ValueError(f"groups must be ('all',) or a selection of {GROUPS}, got {tuple(groups)}")
     select, mask = torch.zeros_like(before), before.clone()
+    if into is not None:
+        slots, new = recipient.rows(into), donor.rows("name")[1:]
+        if tuple(groups) != ("name",) or not 0 < len(new) <= len(slots):
+            raise ValueError(f"only name tokens can replace {into} tokens, and {len(new)} must fit in {len(slots)}")
+        select[slots[: len(new)]] = True
+        source[slots[: len(new)]] = torch.tensor(new, dtype=torch.long)
+        return RowPlan(select, source, select & ~before, mask)
     for group in groups:
         old, new = recipient.rows(group), donor.rows(group)
         if group == "name":

@@ -1337,3 +1337,90 @@ def test_recorder_reads_only_the_changed_run(transformer, image_rows):
     # The name rows are padding before the swap, which acts after block 1 from step 1 on.
     assert name[0, 0] == name[0, 1] == name[2, 0] == 0 < name[2, 1]
     assert not any(m._forward_pre_hooks or m._forward_hooks for m in transformer.modules())
+
+
+def test_name_tokens_replace_suffix_tokens():
+    plan = plan_rows(ROWS["generic"], ROWS["name"], ("name",), "suffix")
+    count = ROWS["name"].n_name - 1
+    assert torch.equal(plan.mask, ROWS["generic"].mask()) and not plan.added.any()
+    assert plan.select.nonzero().flatten().tolist() == ROWS["generic"].rows("suffix")[:count]
+    assert plan.source[plan.select].tolist() == ROWS["name"].rows("name")[1:]
+    with pytest.raises(ValueError, match="only name tokens"):
+        plan_rows(ROWS["generic"], ROWS["name"], ("suffix",), "suffix")
+
+
+@pytest.mark.parametrize("fields", [
+    {"strength": 4}, {"strength": 4, "mode": "random"}, {"groups": ("name",), "into": "suffix"},
+])  # fmt: skip
+def test_application_watches_stronger_and_moved_changes(transformer, fields, monkeypatch):
+    def lengths(**extra):
+        found, record = [], context_place(0, 1, **{"groups": ("category", "suffix"), "donor_image": "recipient", **extra})
+        compile.denoise_with(
+            record, transformer, encode, rows_of, [PAIR.generic] * 2, [1, 2], CONFIG, None, torch.float32, "cpu", application=found
+        )
+        assert all(row["residual_after"] == [0, 0] and min(row["token_length_after"]) > 0 for row in found)
+        return [row["intended_change"][0] for row in found]
+
+    changed = lengths(**fields)
+    if "strength" in fields:
+        assert min(changed) > 1.5 * max(lengths())
+    monkeypatch.setattr(Site, "write", lambda self, raw, state, context: raw)
+    with pytest.raises(RuntimeError, match="not applied"):
+        lengths(**fields)
+
+
+def test_attention_plan_compares_arms_with_the_unchanged_run(transformer):
+    sampler = type("Sampler", (), {
+        "transformer": transformer, "text": type("Text", (), {"encode": staticmethod(encode)}), "rows_of": staticmethod(rows_of),
+        "config": CONFIG, "uncond": None, "dtype": torch.float32, "device": "cpu",
+    })  # fmt: skip
+    plan = attention.AttentionPlan({"blocks": [0, 2], "steps": [1, 2]})
+    plan.measure_unchanged(sampler, PAIR.generic, [1, 2])
+    plan.measure_arm(sampler, context_place(1, 2, donor_image="recipient"), [1, 2])
+    assert [(r["arm"], r["seed"]) for r in plan.records] == [("unchanged", 1), ("unchanged", 2), *((plan.records[2]["arm"], s) for s in (1, 2))]
+    assert plan.records[0]["image_change"] == [0, 0] and plan.records[0]["application"] is None
+    changed = plan.records[2]
+    # The swap acts after block 1, so block 0 cannot differ at the first step.
+    assert changed["image_change"][0] == 0 < changed["image_change"][1] and changed["application"]["seed"] == 1
+    for groups in (r["groups"] for r in plan.records):
+        for b in range(2):
+            for s in range(2):
+                assert sum(g["weight"][b][s] for g in groups.values()) == pytest.approx(1, abs=1e-4)
+    json.dumps(plan.records)
+
+
+def test_strength_plan_measures_attention_and_builds_distinct_arms(tmp_path, monkeypatch):
+    order = []
+
+    class Sampler:
+        config, record, attention = CONFIG, None, None
+
+        def __init__(self, *args):
+            pass
+
+        rows_of = staticmethod(rows_of)
+
+    class Plan(attention.AttentionPlan):
+        def measure_unchanged(self, sampler, generic, seeds):
+            order.append("unchanged")
+
+        def measure_arm(self, sampler, record, seeds):
+            order.append("measured " + record["intervention_id"])
+
+    def execute(sampler, experiment, run_id, prompts, seeds, args, root):
+        assert sampler.attention is not None
+        order.append(run_id)
+        (args.runs / run_id).mkdir()
+        sampler.application_file.write_text("{}\n", "utf-8")
+        (args.results / experiment / run_id).mkdir(parents=True)
+
+    monkeypatch.setattr(run, "InterventionSampler", Sampler)
+    monkeypatch.setattr(run, "AttentionPlan", Plan)
+    monkeypatch.setattr(run, "check_pair", lambda *args: [])
+    monkeypatch.setattr(run, "write_total_progress", lambda *args: None)
+    monkeypatch.setattr(run, "execute", execute)
+    flags = [f for name in ("weights", "text-encoder", "vae") for f in (f"--{name}", "x")]
+    plan = ["--plan", str(run.Path(run.__file__).parents[2] / "experiments" / "place-strength.json")]
+    assert run.main(["place", "--variant", "turbo", *flags, *plan, "--runs", str(tmp_path), "--results", str(tmp_path / "results")]) == 0
+    assert len(order) == len(set(order)) == 1 + 8 + 16
+    assert (tmp_path / "results" / "krea2-place" / "attention.turbo.json").read_text("utf-8") == "[]\n"

@@ -6,7 +6,9 @@ and step the recorder stores, averaged over the image rows:
 * ``weight``: the attention weight on the rows of the group, averaged over the heads. The weights of all groups sum to 1.
 * ``contribution``: the length of the group's part of the module output, relative to the length of the whole output.
 
-Contributions do not sum to 1, because parts can cancel. The recorder reads states and changes none.
+Contributions do not sum to 1, because parts can cancel. ``image_change`` is the distance between the image rows after a
+block and those of the unchanged run at equal seed, relative to the unchanged ones. It is read at the first step only,
+where both runs still have the same latents. The recorder reads states and changes none.
 """
 
 from __future__ import annotations
@@ -61,6 +63,7 @@ class AttentionRecorder:
         self.groups = {name: list(rows) for name, rows in groups.items() if len(rows)}
         self.blocks, self.steps = list(blocks), frozenset(steps)
         self.rows: list[dict] = []
+        self.images: dict[int, torch.Tensor] = {}
 
     @contextmanager
     def attached(self, session: Session):
@@ -69,10 +72,36 @@ class AttentionRecorder:
             for block in self.blocks:
                 module = session.transformer.transformer_blocks[block].attn
                 handles.append(module.register_forward_pre_hook(self._hook(session, block), with_kwargs=True))
+                handles.append(session.transformer.transformer_blocks[block].register_forward_hook(self._keep(session, block)))
             yield self
         finally:
             for handle in handles:
                 handle.remove()
+
+    def _keep(self, session: Session, block: int):
+        def hook(_module, _args, output):
+            context = session._here()
+            if context is not None and context.branch == "cond" and context.step == min(self.steps):
+                self.images[block] = output[:, context.text_len :].detach().to("cpu", copy=True)
+
+        return hook
+
+    def report(self, seeds: Sequence[int], unchanged: Mapping[tuple[int, int], torch.Tensor] | None = None) -> list[dict]:
+        """Return one record per image. Lists are ordered by block, then by step."""
+        steps = sorted(self.steps)
+        values = {(r["sample"], r["group"], r["block"], r["step"]): r for r in self.rows}
+        result = []
+        for i, seed in enumerate(seeds):
+            groups = {
+                g: {k: [[round(values[i, g, b, s][k], 6) for s in steps] for b in self.blocks] for k in ("weight", "contribution")}
+                for g in (*self.groups, "image")
+            }
+            change = None
+            if unchanged is not None:
+                pairs = [(self.images[b][i].float(), unchanged[seed, b].float()) for b in self.blocks]
+                change = [round(float((new - old).norm() / old.norm()), 6) for new, old in pairs]
+            result.append({"seed": seed, "blocks": self.blocks, "steps": steps, "groups": groups, "image_change": change})
+        return result
 
     def _hook(self, session: Session, block: int):
         def hook(attn, args, kwargs):
@@ -94,3 +123,51 @@ class AttentionRecorder:
                 ]  # fmt: skip
 
         return hook
+
+
+class AttentionPlan:
+    """Record the attention in every arm of a plan and compare the arms with the unchanged run.
+
+    ``plan`` holds the ``blocks``, the ``steps`` and ``measured_only``: places that run without an image.
+    """
+
+    def __init__(self, plan: Mapping):
+        self.blocks, self.steps = plan["blocks"], plan["steps"]
+        self.unchanged: dict[tuple[int, int], torch.Tensor] = {}
+        self.records: list[dict] = []
+
+    def recorder(self, rows) -> AttentionRecorder:
+        return AttentionRecorder({g: rows.rows(g) for g in ("category", "name", "suffix")}, self.blocks, self.steps)
+
+    def measure_unchanged(self, sampler, generic: str, seeds: Sequence[int]) -> None:
+        from semantic_expansion.backends import krea2 as k2
+
+        recorder, cond = self.recorder(sampler.rows_of(generic, generic)), sampler.text.encode([generic] * len(seeds))
+        uncond = sampler.uncond if sampler.config.guidance else None
+        noise = k2.initial_noise(seeds, sampler.config, sampler.dtype, sampler.device)
+        with torch.no_grad(), Session(sampler.transformer, cond, uncond) as session, recorder.attached(session):
+            k2.denoise(session, noise, sampler.config.sigmas(), sampler.config, cond, uncond)
+        self.unchanged = {(seed, b): recorder.images[b][i] for i, seed in enumerate(seeds) for b in self.blocks}
+        self.keep("unchanged", recorder, seeds)
+
+    def measure_arm(self, sampler, record: dict, seeds: Sequence[int]) -> None:
+        """Run one arm without decoding an image."""
+        from semantic_expansion.interventions.compile import denoise_with
+
+        applied: list[dict] = []
+        p = record["parameters"]
+        recorder = self.for_record(sampler, record)
+        denoise_with(
+            record, sampler.transformer, sampler.text.encode, sampler.rows_of, [p["recipient_text"]] * len(seeds), seeds,
+            sampler.config, sampler.uncond, sampler.dtype, sampler.device, application=applied, recorder=recorder,
+        )  # fmt: skip
+        self.keep(record["intervention_id"], recorder, seeds, applied)
+
+    def for_record(self, sampler, record: dict) -> AttentionRecorder:
+        p = record["parameters"]
+        return self.recorder(sampler.rows_of(p.get("donor_context") or p["generic_text"], p["donor_texts"][0]))
+
+    def keep(self, name: str, recorder: AttentionRecorder, seeds: Sequence[int], applied: Sequence[dict] | None = None) -> None:
+        rows = recorder.report(seeds, self.unchanged)
+        for i, row in enumerate(rows):
+            self.records.append({"arm": name, **row, "application": applied[i] if applied else None})

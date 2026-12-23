@@ -149,7 +149,7 @@ def _state_edit(
     record, transformer, encode, rows_of: RowsOf, seeds, config, uncond, dtype, device, watch: list[Application] | None = None,
     live: list[LiveDonor] | None = None,
 ) -> StateEdit:  # fmt: skip
-    """Build the edit. ``watch`` receives a monitor for a full replacement by one donor, ``live`` a donor to attach."""
+    """Build the edit. ``watch`` receives a monitor for a change with one donor, ``live`` a donor to attach."""
     p, site = record["parameters"], record["site"]["name"]
     steps, groups, texts = active_steps(p, config.steps), tuple(p["groups"]), p["donor_texts"]
     donor_seeds = [s + p["donor_seed_offset"] for s in seeds]
@@ -179,7 +179,7 @@ def _state_edit(
         if p["donor_draw"] == "single" and len(texts) != 1:
             raise ValueError("a single donor needs exactly one donor text")
         chosen = [texts[donor_index(p["semantic_seed"], s, len(texts))] for s in seeds]
-        plans = [plan_rows(recipient, rows_of(context, t), groups) for t in chosen]
+        plans = [plan_rows(recipient, rows_of(context, t), groups, p.get("into")) for t in chosen]
         if reads == "recipient":
             live.append(LiveDonor(transformer, encode([texts[0]]), site, steps))
         else:
@@ -190,7 +190,7 @@ def _state_edit(
         if groups != ("all",) or (p["mode"], p["strength"]) != ("donor", 1.0):
             raise ValueError("image rows support only a full replacement by the donor")
         lookup = donor_lookup(states, site)
-        return _watched(StateEdit(site, lambda state, context: lookup(context).to(state), None, steps), lookup, None, watch)
+        return _watched(StateEdit(site, lambda state, context: lookup(context).to(state), None, steps), None, watch)
 
     def donor(context) -> torch.Tensor:
         return donor_lookup(live[-1].states if reads == "recipient" else states, site)(context)
@@ -202,21 +202,15 @@ def _state_edit(
     changes_mask = not torch.equal(plan.mask, recipient.mask().expand_as(plan.mask))
     edit = StateEdit(site, writer, plan.mask.to(device) if changes_mask else None, steps)
     # The monitor compares one set of rows, so it needs a donor whose rows go to the same places in every image.
-    if (p["donor_draw"], p["mode"], p["strength"], p["taps"]) != ("single", "donor", 1.0, None):
+    if p["donor_draw"] != "single":
         return edit
-    source = plan.source[0]
-
-    def placed(context) -> torch.Tensor:
-        state = donor(context)
-        return state[:, source.to(state.device)]
-
-    return _watched(edit, placed, plan.select[0] & plan.mask[0], watch)
+    return _watched(edit, plan.select[0] & plan.mask[0], watch)
 
 
-def _watched(edit: StateEdit, donor, rows: torch.Tensor | None, watch: list[Application] | None) -> StateEdit:
+def _watched(edit: StateEdit, rows: torch.Tensor | None, watch: list[Application] | None) -> StateEdit:
     if watch is None:
         return edit
-    watch.append(Application(edit, donor, rows))
+    watch.append(Application(edit, rows))
     return watch[-1].edit
 
 
@@ -241,7 +235,7 @@ def denoise_with(
 ) -> torch.Tensor:  # fmt: skip
     """Sample latents under one intervention. All samples use the recipient text of the record.
 
-    ``application`` receives one record per image that shows that a full donor swap reached the model. ``recorder``
+    ``application`` receives one record per image that shows that the change reached the model. ``recorder``
     measures the attention of the changed run.
     """
     p = record["parameters"]

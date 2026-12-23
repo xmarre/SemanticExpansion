@@ -277,6 +277,9 @@ def added_report(runs: Path, prefix: str, labels: Path, usual: Sequence[str] = (
             place = f"{record['site']['name']}.steps{parameters['first_step']}-{parameters['last_step']}"
             if parameters["groups"] != ["all"]:
                 place += "." + "+".join(parameters["groups"])
+            place += f".into-{parameters['into']}" if parameters.get("into") else ""
+            place += f".{parameters['mode']}" if parameters.get("mode", "donor") != "donor" else ""
+            place += f".x{parameters['strength']:g}" if parameters.get("strength", 1.0) != 1.0 else ""
             place += ".other-context" if parameters.get("donor_context") else ""
             place += ".recipient-image" if parameters.get("donor_image") == "recipient" else ""
             by_plant = places.setdefault(place, {})

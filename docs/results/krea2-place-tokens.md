@@ -77,4 +77,4 @@ One-sided exact tests over 8 pairs with equal plant and seed, not corrected for 
 
 ## Next decisive step
 
-The name rows have read the generic words and the image of their own run in blocks 0 to 7. The [context test](../experiments/krea2-swaps.md#context-of-the-name-rows) asks whether their effect depends on that, and whether the mismatch of the image rows explains the zeros for the prompt's own tokens: 32 images.
+The name rows have read the generic words and the image of their own run in blocks 0 to 7. The [context test](krea2-place-context.md) shows no such dependence for the transfer, and no effect of the mismatch of the image rows on the zeros for the prompt's own tokens.

@@ -578,6 +578,47 @@ What the arms can separate:
 python -m semantic_expansion.interventions.run place --variant turbo <models> --plan experiments/place-context.json
 ```
 
+### Strength and content of the prompt's own tokens
+
+[Copied states](../results/krea2-place-context.md) of the category and suffix tokens give 0 of 8, also with a donor on the image of the recipient. The copied change is 5% to 12% of the state. Name rows give 5 of 8, but they add rows and open the text mask. This plan tests strength, content and attention apart. All arms act after block 7 in steps 2 to 7, the donor text is `tropical plants, <name>`, and the donor reads the image of the recipient.
+
+| Arm | Change | Question |
+|---|---|---|
+| Category and suffix, ×4 | Four times the copied change `d - x`, added to `x` | Is the copied change too small? |
+| Category and suffix, ×8 | Eight times | The same |
+| Category and suffix, ×8, random | A random direction with the length of the ×8 change for each token | What does a disturbance of this size do? |
+| Name states over suffix rows | The name states without the comma replace 4 suffix rows (5 for lantana). Token count and text mask stay | Are added rows needed, or only the content? |
+
+4 arms × 4 plants × 2 seeds = **32 images** (`experiments/place-strength.json`). Controls from earlier runs: name rows (5 of 8) and the copied change ×1 (0 of 8). The counting rule, both label levels, morphology, contamination, scene and the application record are those of the context test.
+
+**Attention, without extra images.** For the unchanged run, the two earlier controls and all four arms, after blocks 8, 10, 12, 16, 20 and 27 in steps 2 to 7:
+
+| Value | Meaning |
+|---|---|
+| `weight` | Share of the attention of the image rows that goes to category, name, suffix and image rows |
+| `contribution` | Length of the part of the attention output that comes from each group, relative to the whole output |
+| `image_change` | How far the image rows move from the unchanged run in step 2, where both have the same latents. This is a causal value |
+| `token_length_before`, `token_length_after` | Mean length of the written rows |
+
+Fixed before the first image:
+
+| Pattern | Consequence |
+|---|---|
+| ×4 or ×8 gives 2 of 8 or more, and random at most 1 | The size of the change was a cause of the zeros. The prompt's own tokens can carry a plant. Look for the smallest sufficient strength, then test other prompts, plants and seeds |
+| ×4 and ×8 stay at 0 or 1, and their `image_change` reaches that of the name rows | The copied direction does not carry a usable plant, although it reaches the image rows. Other directions in these tokens stay open |
+| ×4 and ×8 stay at 0 or 1, and their `image_change` stays below that of the name rows | Strength and attention stay open as causes |
+| ×8 damages the images like the random change | The ×8 arm cannot be read. Only ×4 counts |
+| Name states over suffix rows give 2 of 8 or more | Added rows and an open mask are not required. Existing rows can carry a plant with the right content |
+| Name states over suffix rows give 0 or 1 | No transfer shown with this replacement. The lost suffix states, the missing comma and the number of rows stay open as causes |
+
+- Attention weights are descriptive. A low weight does not show that a token has no effect, and a high weight does not show that it carries identity.
+- An enlarged change leaves the range of natural states. A success shows controllability and not that the model uses these states by itself.
+- All states come from names. No result here shows how the unmodified model chooses a plant, and none supports an adapter by itself.
+
+```
+python -m semantic_expansion.interventions.run place --variant turbo <models> --plan experiments/place-strength.json
+```
+
 ## Layout and identity
 
 Scene layout and concept identity can have different causes, so `score` reports them separately. A swap can change the plant while the layout of the generic image stays.

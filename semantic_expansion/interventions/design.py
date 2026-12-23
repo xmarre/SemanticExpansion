@@ -218,14 +218,20 @@ def place_records(pair: Pair, rows: Mapping[str, PromptRows], places: Sequence[M
 
     ``groups`` of a place selects text tokens. Without it, every row is replaced. With ``donor_context`` the donor reads
     the name after that context instead of the generic words. With ``donor_image`` = ``recipient`` it reads the name on
-    the image rows of the generic run and not on those of its own run.
+    the image rows of the generic run and not on those of its own run. ``strength`` and ``mode`` are those of
+    ``row_writer``. ``into`` writes the name tokens over the tokens of a group of the generic prompt.
 
     The arms differ only in the place, so each one is a control for the others.
     """
 
     def make(place, **fields):
         steps = {key: place[key] for key in ("first_step", "last_step")}
+        fields |= {key: place[key] for key in ("mode", "strength") if key in place}
         record = state_record(pair, rows, place["site"], "generic", "name", tuple(place.get("groups", ("all",))), **steps, **fields)
+        if place.get("into"):
+            record["intervention_id"] += f"-into-{place['into']}"
+            record["parameters"]["into"] = place["into"]
+            record["held_fixed"] |= {"token_count": "matched", "attention_mask": "matched"}
         context, image = place.get("donor_context"), place.get("donor_image", "own")
         if context:
             record["intervention_id"] += "-othercontext"

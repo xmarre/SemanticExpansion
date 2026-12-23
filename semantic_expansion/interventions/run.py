@@ -22,6 +22,7 @@ from pathlib import Path
 from semantic_expansion import generate, records
 from semantic_expansion.baseline import ARMS, Krea2Sampler, load_hierarchies, named_concepts
 from semantic_expansion.interventions import amplify, design, namespace, probe, score
+from semantic_expansion.interventions.attention import AttentionPlan
 from semantic_expansion.interventions.checks import blocking
 from semantic_expansion.interventions.rows import PromptRows
 
@@ -154,6 +155,7 @@ class InterventionSampler(Krea2Sampler):
     name_space: namespace.NameSpace | None = None
     references: amplify.References | None = None
     application_file: Path | None = None
+    attention: AttentionPlan | None = None
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -166,11 +168,14 @@ class InterventionSampler(Krea2Sampler):
             from semantic_expansion.interventions.compile import denoise_with
 
             applied = [] if self.application_file else None
+            recorder = self.attention.for_record(self, self.record) if self.attention else None
             latents = denoise_with(
                 self.record, self.transformer, self.text.encode, self.rows_of, texts, seeds, self.config, self.uncond,
                 self.dtype, self.device, self.name_space.added if self.name_space else None,
-                self.references, applied,
+                self.references, applied, recorder,
             )  # fmt: skip
+            if recorder:
+                self.attention.keep(self.record["intervention_id"], recorder, seeds, applied)
             if applied:
                 with self.application_file.open("a", encoding="utf-8") as file:
                     file.writelines(json.dumps(row) + "\n" for row in applied)
@@ -454,6 +459,24 @@ def run_place(args, root: Path, parser: argparse.ArgumentParser) -> int:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(found, indent=2) + "\n", "utf-8")
         print("geometry written", flush=True)
+    attention_path = args.results / PLACE_ID / f"attention.{args.variant}.json"
+
+    measured = None
+
+    def save_attention() -> None:
+        attention_path.parent.mkdir(parents=True, exist_ok=True)
+        attention_path.write_text(json.dumps(measured.records) + "\n", "utf-8")
+
+    if plan.get("attention"):
+        measured = AttentionPlan(plan["attention"])
+        measured.measure_unchanged(sampler, h["generic_prompt"], seeds)
+        for pair in pairs:
+            rows = {role: sampler.rows_of(pair.generic, pair.text(role)) for role in ("generic", "name")}
+            for record in design.place_records(pair, rows, plan["attention"]["measured_only"]):
+                measured.measure_arm(sampler, record, seeds)
+        sampler.attention = measured
+        save_attention()
+        print("attention of the measured arms written", flush=True)
     progress, finished = args.runs / f"{prefix}.progress.txt", []
     write_total_progress(progress, args.runs, finished, total)
     for record, prompt in jobs:
@@ -461,6 +484,8 @@ def run_place(args, root: Path, parser: argparse.ArgumentParser) -> int:
         sampler.application_file = args.runs / run_id / "application.jsonl"
         execute(sampler, PLACE_ID, run_id, [prompt], seeds, args, root)
         (args.results / PLACE_ID / run_id / "application.jsonl").write_text(sampler.application_file.read_text("utf-8"), "utf-8")
+        if measured:
+            save_attention()
         finished.append(run_id)
         write_total_progress(progress, args.runs, finished, total)
     return 0
