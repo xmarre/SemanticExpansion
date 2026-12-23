@@ -78,6 +78,7 @@ General diversity metrics such as CLIP distance or LPIPS are not evidence of con
 
 These rules are fixed before generation.
 
+- The `core` profile makes 8 explicit images per concept: 4 with the name alone and 4 with the category words. Report both wordings, and pool them for this rule.
 - With 8 explicit images, a concept is *accessible* when the lower end of its 95% Wilson interval exceeds 0.5. This requires at least 7 of 8 correct before correction for judge error. A concept that misses the rule is *not shown to be accessible*. That is not proof of absence.
 - With 64 generic images, zero occurrences give a one-sided 95% upper bound of 4.6% for the default rate.
 - Zero occurrences alone do not show a gap. In a category with 100 valid members, an even distribution also gives most of them zero in 64 images. The gap claim therefore needs concentration: the generic distribution must be more concentrated than the `oracle-list` reference at an equal number of images, and accessible concepts must be among the missing ones.
@@ -109,7 +110,9 @@ These rules are fixed before generation.
 | `raw-then-turbo` | both transformers resident, about 57 GiB of weights | sum of the rows above |
 | Transformer evaluations per image | Raw 104, Turbo 8 | steps, doubled when guidance is on |
 
-Time per image is not known yet. The runner prints it and stores it in `wall_time_s`. The pilot gives the estimate for the full profile, and `plan` prints the number of images per arm.
+Measured on an RTX PRO 6000 Blackwell with batch size 4: Turbo takes 6.1 s per image and about 58 GiB of VRAM in total. By the number of transformer evaluations, Raw needs about 80 s per image. This is an estimate.
+
+Raw is therefore too slow for the full profile. Turbo carries the full measurement. Raw answers one narrow question with few images: is the generic distribution already concentrated before distillation? Turbo images with the same seeds are the comparison. Add Raw images only where that question stays open.
 
 ## Reproduction
 

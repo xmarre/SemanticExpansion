@@ -34,11 +34,16 @@ class Profile:
     in_category_seeds: int
     expanded_seeds: int
     max_concepts: int | None = None
+    name_first_seeds: int | None = None  # None: same as in_category_seeds
 
 
 PROFILES = {
     # Checks the runner, timing and visual plausibility. Its sample sizes do not support coverage claims.
     "pilot": Profile(16, 4, 4, 2, 8, max_concepts=6),
+    # One image per named concept. A quick look at whether names work in a slow model.
+    "names-only": Profile(0, 0, 1, 0, 0),
+    # The main measurement at the lowest cost: 8 images per name, split over two wordings.
+    "core": Profile(64, 16, 4, 4, 32, name_first_seeds=0),
     "full": Profile(64, 32, 8, 4, 64),
 }
 
@@ -111,6 +116,8 @@ def build_prompts(hierarchies: Sequence[dict], profile: Profile, expansions: dic
     prompts: list[dict] = []
 
     def add(hierarchy: dict, slug: str, text: str, condition: str, context: str, seeds: Sequence[int], **fields) -> None:
+        if not seeds:
+            return
         record = {
             "schema_version": "1.0",
             "prompt_id": f"{hierarchy['hierarchy_id']}.{slug}",
@@ -139,9 +146,13 @@ def build_prompts(hierarchies: Sequence[dict], profile: Profile, expansions: dic
             slug = cid.removeprefix(h["hierarchy_id"] + ".")
             add(h, f"explicit.{slug}", name, "explicit", "bare", range(profile.explicit_seeds), concept_id=cid)
             # The text encoder is causal, so the category tokens see the name only when the name comes first.
-            for context, text in (("in-category", f"{generic}, {name}"), ("name-first", f"{name}, {generic}")):
+            first = profile.in_category_seeds if profile.name_first_seeds is None else profile.name_first_seeds
+            for context, text, count in (
+                ("in-category", f"{generic}, {name}", profile.in_category_seeds),
+                ("name-first", f"{name}, {generic}", first),
+            ):
                 add(h, f"{context.replace('-', '')}.{slug}", text, "explicit", context,
-                    range(profile.in_category_seeds), concept_id=cid)  # fmt: skip
+                    range(count), concept_id=cid)  # fmt: skip
         for seed in range(profile.expanded_seeds):
             add(h, f"oracle.{seed}", oracle_list_text(h, seed), "expanded", "oracle-list", [seed],
                 expansion_source="rule: three listed concepts drawn uniformly without replacement, SHA-256 seeded")  # fmt: skip
@@ -373,10 +384,13 @@ def main(argv: list[str] | None = None) -> int:
     needed = {v for name in args.arms for v in (ARMS[name].variant, ARMS[name].first) if v} - weights.keys()
     if needed:
         parser.error(f"these arms need --{' and --'.join(sorted(needed))}")
+    total = sum(len(p["seeds"]) for p in prompts)
     for name in args.arms:
-        sampler = Krea2Sampler(ARMS[name], weights, args.text_encoder, args.tokenizer, args.vae, args.allow_download)
         run_id = f"{EXPERIMENT_ID}.{args.profile}.{name}"
         run_dir = args.runs / run_id
+        run_dir.mkdir(parents=True, exist_ok=True)
+        generate.write_progress(run_dir, run_id, 0, total, [], "loading models", args.batch_size)
+        sampler = Krea2Sampler(ARMS[name], weights, args.text_encoder, args.tokenizer, args.vae, args.allow_download)
         generate.run(run_dir, sampler.manifest(run_id, seeds, root), prompts, sampler, args.batch_size)
         generate.contact_sheet(run_dir, run_dir / "sheets")
         print(json.dumps(generate.collect(run_dir, args.results), indent=2))
