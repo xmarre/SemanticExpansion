@@ -53,16 +53,29 @@
     },
     "ambiguous": {
       "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+      },
+      "description": "All concepts at the ambiguous level"
+    },
+    "ambiguous_groups": {
+      "type": "array",
       "items": {
         "type": "array",
-        "minItems": 2,
+        "minItems": 1,
         "uniqueItems": true,
         "items": {
           "type": "string",
           "pattern": "^[a-z0-9][a-z0-9._-]*$"
         }
       },
-      "description": "One group of candidates per object that cannot be decided"
+      "description": "Candidates per undecided object, higher levels included. One entry: the lookalike is not a listed concept."
+    },
+    "banana_like_plant": {
+      "type": "boolean",
+      "description": "Plants only: a banana-like plant is visible, decided or not"
     },
     "note": {
       "type": "string",

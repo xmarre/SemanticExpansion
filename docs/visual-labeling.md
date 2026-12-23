@@ -8,14 +8,16 @@ These rules turn an image into label levels for the concepts of one hierarchy. T
 |---|---|
 | Confirmed | A diagnostic feature from the tables is visible, and nothing contradicts the concept. |
 | Probable | The visible form fits this concept better than every listed lookalike and every common unlisted lookalike, but no diagnostic feature is visible, or it is cut off, small or blurred. |
-| Ambiguous | The visible form fits two or more concepts equally well. Record the candidates as one group. |
+| Ambiguous | The visible form fits two or more kinds equally well, listed or not. |
 | Absent | None of the above. Concepts without an entry are absent. |
 
-- A concept takes the highest level that any object in the image supports.
+- A concept takes the highest level that any object in the image supports, so it has at most one level.
+- `ambiguous` lists all concepts at that level. `ambiguous_groups` keeps the candidates of each undecided object together.
 - Leaves alone never confirm a concept whose diagnostic feature is a flower, a fruit or a trunk.
 - An object that merges diagnostic features of two concepts confirms neither. Record it as ambiguous and describe it in `note`.
 - Levels refer to the listed concept, mostly a genus. They say nothing about species.
-- Record visible kinds that are not listed in `note`, for example feather palm fronds without a trunk.
+- Record visible kinds that are not listed in `note`, for example a fern on the ground.
+- Feather palm fronds without fruit make coconut palm ambiguous. A whole palm whose crown and ringed trunk have the coconut form makes it probable.
 
 ## Use in results
 
