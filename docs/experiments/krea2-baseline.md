@@ -204,7 +204,7 @@ The blind set also holds the 24 earlier images of `a natural landform` and 8 ear
 - The judge may name a familiar concept when an image is ambiguous. That inflates common concepts.
 - Listed concepts were chosen by people. Coverage of the list is not coverage of the model's knowledge.
 - On 106 pilot images the judge found 53 of 59 clear plants when one was named, but 3 of 24 in generic scenes. Comparing judge verdicts between the two conditions would therefore create a false gap.
-- The blind labels come from a vision model. No person has checked them, and small or occluded plants can be missed.
+- The blind labels come from a vision model. A person checked only [30 selected images](../results/human-label-check.md), and small or occluded plants can be missed.
 - Batch composition can change GPU rounding. The image records keep batch id and size. The baseline does not couple samples.
 
 ## Resources

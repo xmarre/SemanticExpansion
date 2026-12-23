@@ -2,7 +2,7 @@
 
 Evidence class: empirical result, two further wordings for one category on Krea 2 Turbo. Prompts, rules and label levels were fixed before the images existed ([protocol](../experiments/krea2-baseline.md#geological-wordings)). The verdicts of the [earlier landform test](krea2-second-gap-check.md) are unchanged.
 
-**Result.** Both new phrases make Turbo draw landforms in 24 of 24 images, but only two of the 13 landforms that it draws by name appear: badlands and butte. For the primary phrase `a geological formation` the fixed category rule gives *gap supported*. For the secondary phrase the verdict depends on the label level.
+**Result.** Both new phrases make Turbo draw landforms in 24 of 24 images, but only two of the 13 landforms that it draws by name appear: badlands and butte. For the primary phrase `a geological formation` the fixed category rule gives *gap supported*. For the secondary phrase the verdict depends on the label level. The confirmed reading and the reading with probable labels have equal rank ([human check](human-label-check.md)).
 
 ## Setup
 
@@ -20,6 +20,7 @@ The control for the reading label passed: 8 of 8 named images are `member`.
 | | Confirmed or probable | 24 of 24 | 8 | 2 | 7.2, at least 5 | Gap supported, with exactly 10 labels |
 
 - The two distinct landforms are the same at every row: badlands and butte. If every ambiguous form counts, the primary phrase still shows 2 of 13 and the secondary phrase 3, with columnar basalt.
+- **The secondary phrase is one of the two weakest gap results.** One reading has too few labels for the category rule, and the other has exactly the minimum.
 - **The near-zero rule gives no near-zero verdict here.** The primary phrase holds 21 confirmed labels, so the category rule applies. The secondary phrase shows a listed landform in 5 images, above the limit for near zero.
 - **Badlands and butte can come from one motif.** In 5 of the 48 new images both are confirmed for the same hill. Two is therefore the upper end of the count of different scenes.
 
@@ -48,9 +49,9 @@ So each phrase selects its own narrow default. This matches the predeclared outc
 
 ## Limits
 
-One model variant, scaled FP8 text encoder, 24 seeds per phrase, labels from one vision model without a human check. Butte is the least certain label: 8 confirmed, 3 probable and 17 ambiguous in the new images. The reading label has no control for false `member` labels. An even spread is a reference and not a target.
+One model variant, scaled FP8 text encoder, 24 seeds per phrase, labels from one vision model. A person checked 30 selected images ([human check](human-label-check.md)): all 15 confirmed and all 3 absent labels agree, and the person also saw the concept in 4 of 4 probable and 3 of 8 ambiguous cases. These images cover all tests together and are too few for an error rate. Butte is the least certain label: 8 confirmed, 3 probable and 17 ambiguous in the new images. The person read one image of each of these three levels as butte, so the label may be too strict. The reading label has no control for false `member` labels. An even spread is a reference and not a target.
 
-The two landforms rest on this one labeler. The [identity judge](krea2-phrase-check-judge.md) supports eroded soft rock, but does not separate badlands from hoodoo, so hoodoo is a rival reading for some badlands images. It names butte in no image, also not where the prompt asked for one, so it is no evidence for or against butte. Hoodoo is a withheld concept without a named test here, and the fixed rule does not count it. If it counted as an accessible concept that the primary phrase shows, the result would be 3 of 14, and still less than half. In an exploratory ranking, chosen after the key was known, only badlands (15) and hoodoo (9) score highest in the 24 images of the primary phrase.
+The two landforms rest on this one labeler. The [identity judge](krea2-phrase-check-judge.md) supports eroded soft rock, but does not separate badlands from hoodoo, so hoodoo is a rival reading for some badlands images. In the one image of the primary phrase that the person was asked about (seed 17), they saw no hoodoo, which favors badlands there only. It names butte in no image, also not where the prompt asked for one, so it is no evidence for or against butte. Hoodoo is a withheld concept without a named test here, and the fixed rule does not count it. If it counted as an accessible concept that the primary phrase shows, the result would be 3 of 14, and still less than half. In an exploratory ranking, chosen after the key was known, only badlands (15) and hoodoo (9) score highest in the 24 images of the primary phrase.
 
 ## Reproduction
 

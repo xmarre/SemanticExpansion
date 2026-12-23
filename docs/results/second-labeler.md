@@ -23,12 +23,12 @@ Ranges are 95% bootstrap intervals over images. Every group is better than the b
 
 ## Consequences
 
-- The coverage results still rest on one labeler. A check by a person is the remaining independent evidence.
+- The coverage results still rest on one labeler. The independent evidence is a [check by a person](human-label-check.md) on 30 images.
 - No count from this model is reported next to the existing labels, and no earlier verdict changes.
 
 ## Limits
 
-The existing labels are the reference here, and they are themselves unchecked. Krea 2 is conditioned by the text part of the same model, so the two are only partly independent. The text part ran from FP8 weights, which can cost accuracy. This was not tested. The model saw 60 images from one generator and two categories.
+The existing labels are the reference here, and a person checked only 30 images of the project. Krea 2 is conditioned by the text part of the same model, so the two are only partly independent. The text part ran from FP8 weights, which can cost accuracy. This was not tested. The model saw 60 images from one generator and two categories.
 
 ## Run
 
