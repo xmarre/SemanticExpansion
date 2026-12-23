@@ -73,12 +73,17 @@ The `mixture` option builds two arms from the same donor states at the suffix:
 
 ## Order and decision rules
 
-1. `check` on Raw and Turbo. Stop if it reports a failure.
-2. `run` at `taps` with `cuts` for two or three accessible concepts, on Turbo. This is the smallest set that separates name tokens, suffix tokens and the seed-dependent path.
-3. `capture` and `probe` on the generic runs. This does not depend on step 2.
-4. Repeat step 2 at `text_in` and at one or two blocks, and on Raw, only where step 2 leaves a question open.
+Turbo comes first, because a Raw image takes about 13 times as long. In the [pilot](../results/krea2-pilot.md) the name Alocasia rendered on Turbo and not in the single Raw image, so it is a donor for Turbo only until Raw evidence exists.
 
-| Result of step 2 | Next step |
+1. `check` on Turbo. Stop if it reports a failure.
+2. **Screen**: `run` with `experiments/swaps-screen.json`. For two concepts and 8 seeds it generates four cells: the unchanged generic and named prompts, and the generic prompt with the name tokens or the suffix tokens of the named prompt. This is 64 images, about 7 minutes at 6.1 s per image plus loading. It decides which token group to study. The unchanged named prompt is its positive control: a concept that does not appear there gives no information.
+3. **Controls**: only for a group that produced the concept in the screen. Run the full arms at `taps` with new seeds (`first_seed`).
+4. **Seed-dependent path**: `cuts`, `capture` and `probe`. These compare the concept mix, so they need a generic prompt with several judged concepts and more seeds than the screen.
+5. Repeat at `text_in`, at one or two blocks, or on Raw only where a question stays open. `check` on Raw precedes any Raw run.
+
+The screen supports no claim, because it has no content or perturbation controls. In this table the first three rows can follow from the screen as a direction for step 3. The last two need the full arms.
+
+| Result | Next step |
 |---|---|
 | Suffix alone gives the concept, controls do not | The 5 suffix tokens are a small, fixed-size target present in every prompt. Test partial strength and mixtures there |
 | Only the name tokens give the concept | A mechanism must add or rewrite content tokens. Test category tokens at `text_in` |
@@ -94,6 +99,26 @@ The `mixture` option builds two arms from the same donor states at the suffix:
 
 The arms share seeds, so the intervals are for paired rates. They are not corrected for judge error. Equal misses in both arms shrink a difference. An intervention that changes how recognizable a plant is could also create one, so inspect the comparison sheet. The judge's error on generated images must be measured before a claim. With 16 seeds only large differences are detectable: treat 16 as screening and confirm with new seeds.
 
+## Layout and identity
+
+Scene layout and concept identity can have different causes, so `score` reports them separately. A swap can change the plant while the layout of the generic image stays.
+
+The `layout` part correlates 16×16 luminance maps:
+
+| Value | Comparison |
+|---|---|
+| `to_recipient`, `to_donor` | The arm with the unchanged recipient or donor prompt, at equal seeds |
+| `generic_to_name` | The two unchanged prompts at equal seeds. Without a clear distance here, the two values above cannot separate recipient and donor |
+| `between_seeds` | The images of one arm with each other. A high value means a uniform layout |
+
+| Identity | Layout | Reading |
+|---|---|---|
+| Changes to the donor concept | Stays near the recipient | The group carries identity without the layout |
+| Changes to the donor concept | Moves to the donor | The group carries both, or the plant itself sets the layout |
+| Stays | Moves to the donor | The group carries layout, scale or framing |
+
+The measure is descriptive and not calibrated. It also reacts to lighting and to a large plant in the foreground, and it is never evidence for concept coverage. Confirm a layout reading on the comparison sheet.
+
 ## Limits
 
 - Bird of paradise and traveller's palm are confusable for the judge. Do not use one as a control for the other.
@@ -104,7 +129,7 @@ The arms share seeds, so the intervals are for paired rates. They are not correc
 
 ## Reproduction
 
-The plan file `experiments/swaps-example.json` holds the pairs, sites, seeds, evidence and options.
+A plan file holds the pairs, sites, seeds, evidence and options. `experiments/swaps-screen.json` is the screen and `experiments/swaps-example.json` is a full plan.
 
 ```
 python -m semantic_expansion.interventions.run plan --tokenizer <folder> --plan <plan.json>
@@ -112,9 +137,11 @@ python -m semantic_expansion.interventions.run check --variant turbo <models> --
 python -m semantic_expansion.interventions.run run --variant turbo <models> --plan <plan.json>
 python -m semantic_expansion.interventions.run capture --variant turbo <models> --hierarchies tropical-plants
 python -m semantic_expansion.interventions.run probe runs/<capture run> <judgments.jsonl> --output results/<name>.json
-python -m semantic_expansion.interventions.run score --variant turbo --concept-ids tropical-plants.alocasia --output results/<name>.json
+python -m semantic_expansion.interventions.run score --variant turbo --screen --concept-ids tropical-plants.alocasia --output results/<name>.json
 ```
 
 `<models>` stands for `--weights <file> --text-encoder <file> --tokenizer <folder> --vae <file>`. The files are the same as for the baseline. All models must be local, and no command downloads anything. The transformer must be full precision. With a scaled FP8 text encoder the runs are marked `native_config: false`, because its rounding error is part of the states under test.
 
-The example has 22 arms and 4 unchanged reference prompts. At 16 seeds that is 416 images per concept. Swaps after block 0 also run the donor trajectory, which doubles their transformer cost. Swaps before block 0 add one transformer call per batch. Models stay loaded between arms, and a repeated `run` continues unfinished work. After each concept, `run` writes a comparison sheet to `runs/`, with one row per arm and equal seeds in each column.
+Omit `--screen` to score a full plan. `--judge-id none` reports only the layout and needs no judgments.
+
+The full example has 22 arms and 4 unchanged reference prompts. At 16 seeds that is 416 images per concept. Swaps after block 0 also run the donor trajectory, which doubles their transformer cost. Swaps before block 0 add one transformer call per batch. Models stay loaded between arms, and a repeated `run` continues unfinished work. `runs/<experiment>.<variant>.progress.txt` shows the images done and the time left over all arms. After each concept, `run` writes a comparison sheet to `runs/`, with one row per arm and equal seeds in each column.

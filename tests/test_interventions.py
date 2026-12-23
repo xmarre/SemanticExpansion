@@ -452,10 +452,10 @@ def test_execute_writes_resumable_run_records(transformer, tmp_path):
     assert calls == [((pair.generic,) * 2, (0, 1)), ((pair.generic,), (2,))]
     assert records.load("intervention", args.results / run.EXPERIMENT_ID / "r" / "intervention.json") == [sampler.record]
     identity = sampler.record["intervention_id"]
-    stem = f"{run.EXPERIMENT_ID}.turbo.{pair.pair_id}"
-    for run_id in (f"{stem}.reference", f"{run.EXPERIMENT_ID}.turbo.{identity}"):
+    prefix = run.run_prefix({}, "turbo")
+    for run_id in (f"{prefix}.{pair.pair_id}.reference", f"{prefix}.{identity}"):
         run.execute(sampler, run.EXPERIMENT_ID, run_id, [prompts["generic"]], [0, 1], args, tmp_path)
-    with Image.open(run.comparison_sheet(args.runs, stem, [identity], "turbo", columns=2, thumb=8)) as sheet:
+    with Image.open(run.comparison_sheet(args.runs, prefix, pair.pair_id, [identity], columns=2, thumb=8)) as sheet:
         assert sheet.size == (16, 56)
     sampler.record = design.factorial(pair, rows, "taps")[1]
     with pytest.raises(records.RecordError, match="different intervention"):
@@ -559,6 +559,85 @@ def test_score_uses_crops_and_keeps_failures(tmp_path):
     (tmp_path / f"p.{control['intervention_id']}" / "judgments" / "j.jsonl").write_text("")
     with pytest.raises(records.RecordError, match="no judgment"):
         score.score_pair(tmp_path, "p", pair_id, "j")
+
+
+def test_screen_keeps_the_unchanged_cells_and_the_sufficiency_arms(tmp_path):
+    full = {r["intervention_id"]: r for r in run.arms({"sites": ["taps"]}, PAIR, ROWS)}
+    screen = run.arms({"sites": ["taps"], "screen": True}, PAIR, ROWS)
+    assert [r["parameters"]["groups"] for r in screen] == [["name"], ["suffix"]]
+    assert all(full[r["intervention_id"]] == r for r in screen)
+    assert run.run_prefix({"screen": True}, "turbo") != run.run_prefix({}, "turbo")
+    root = run.Path(run.__file__).resolve().parents[2]
+    path = tmp_path / "plan.json"
+    path.write_text(json.dumps({"pairs": [], "sites": ["taps"], "seeds": 2, "screen": True, "cuts": True}))
+    with pytest.raises(records.RecordError, match="no cuts"):
+        run.load_plan(path, [])
+    plan, pairs = run.load_plan(root / "experiments" / "swaps-screen.json", run.load_hierarchies(root / "concepts", ["development"]))
+    assert plan["screen"] and len(pairs) == 2
+
+
+def test_run_command_executes_a_screen_and_reports_total_progress(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    calls = []
+
+    class Sampler:
+        def __init__(self, *args):
+            self.transformer = SimpleNamespace(transformer_blocks=range(28))
+
+        def rows_of(self, generic, text):
+            return PromptRows(text, 3, 0 if text == generic else 6)
+
+    def execute(sampler, experiment, run_id, prompts, seeds, args, root):
+        calls.append((experiment, run_id, sampler.record, [p["prompt_id"] for p in prompts], seeds))
+        rows = [{**image(run_id, p["prompt_id"], s), "wall_time_s": 6.0, "batch_size": 2} for p in prompts for s in seeds]
+        records.append("image", args.runs / run_id / "images.jsonl", rows)
+
+    monkeypatch.setattr(run, "InterventionSampler", Sampler)
+    monkeypatch.setattr(run, "execute", execute)
+    monkeypatch.setattr(run, "comparison_sheet", lambda *a: None)
+    plan = write_plan(tmp_path)
+    plan.write_text(json.dumps({**json.loads(plan.read_text()), "screen": True, "first_seed": 100, "evidence": ["r"]}))
+    (tmp_path / "tokenizer").mkdir()
+    assert run.main(["run", "--variant", "turbo", "--weights", "w", "--text-encoder", "t", "--vae", "v", "--tokenizer",
+                     str(tmp_path / "tokenizer"), "--plan", str(plan), "--runs", str(tmp_path / "runs")]) == 0  # fmt: skip
+    pair_id = "tropical-plants.heliconia"
+    assert calls[0][1:] == (f"{run.SCREEN_ID}.turbo.{pair_id}.reference", None, [f"{pair_id}.generic", f"{pair_id}.name"], [100, 101])
+    assert [c[1] for c in calls[1:]] == [f"{run.SCREEN_ID}.turbo.{c[2]['intervention_id']}" for c in calls[1:]] and len(calls) == 3
+    text = (tmp_path / "runs" / f"{run.SCREEN_ID}.turbo.progress.txt").read_text()
+    assert "images: 8 of 8" in text and "speed: 3.00 s" in text and "time left: 0:00:00" in text
+
+
+def test_layout_is_compared_with_the_recipient_and_the_donor(tmp_path):
+    from PIL import Image
+
+    pair_id = PAIR.pair_id
+    record = next(r for r in design.factorial(PAIR, ROWS, "taps") if r["claim"] == "sufficiency")
+    rng = np.random.default_rng(0)
+    pictures = {role: [rng.integers(0, 256, (32, 32), dtype=np.uint8) for _ in range(3)] for role in ("generic", "name")}
+
+    def write(run_id, by_prompt):
+        folder = tmp_path / run_id
+        folder.mkdir()
+        rows = []
+        for prompt_id, images in by_prompt.items():
+            for seed, picture in enumerate(images):
+                name = f"{prompt_id}.{seed}.png"
+                Image.fromarray(picture).save(folder / name)
+                rows.append({**image(run_id, prompt_id, seed), "image_id": f"{run_id}.{prompt_id}.s{seed}", "path": name})
+        records.append("image", folder / "images.jsonl", rows)
+        return folder
+
+    write(f"p.{pair_id}.reference", {f"{pair_id}.{role}": images for role, images in pictures.items()})
+    # The arm keeps the recipient's layout at half the contrast.
+    arm = write(f"p.{record['intervention_id']}", {f"{pair_id}.generic": [p // 2 for p in pictures["generic"]]})
+    (arm / "intervention.json").write_text(json.dumps(record))
+    result = score.layout_pair(tmp_path, "p", pair_id)
+    found = result["arms"][record["intervention_id"]]
+    assert found["to_recipient"] > 0.99 and abs(found["to_donor"]) < 0.3 and abs(found["between_seeds"]) < 0.3
+    assert abs(result["generic_to_name"]) < 0.3
+    Image.new("L", (32, 32), 7).save(tmp_path / "flat.png")
+    assert not score.layout_vector(tmp_path / "flat.png").any()
 
 
 def test_probe_report_asks_one_question_per_unit(tmp_path):

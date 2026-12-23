@@ -2,13 +2,18 @@
 
 An image counts as showing the target concept when the judge names it in the whole image or in any crop. A missed name
 is possible, so a rate is a lower estimate. Failed images stay in the denominator.
+
+``layout_pair`` describes the coarse layout separately. It needs no judge and says nothing about concepts.
 """
 
 from __future__ import annotations
 
 import math
 from collections.abc import Sequence
+from itertools import combinations
 from pathlib import Path
+
+import numpy as np
 
 from semantic_expansion import records
 
@@ -100,3 +105,56 @@ def score_pair(runs: Path, prefix: str, pair_id: str, judge_id: str) -> dict:
         "unchanged": {prompt: summary(by_seed) for prompt, by_seed in reference.items()},
         "arms": result,
     }
+
+
+def layout_vector(path: Path, size: int = 16) -> np.ndarray:
+    """Return a coarse luminance map with zero mean and unit length. A flat image gives zeros."""
+    from PIL import Image
+
+    with Image.open(path) as image:
+        grey = np.asarray(image.convert("L").resize((size, size), Image.Resampling.BOX), dtype=np.float64).ravel()
+    grey = grey - grey.mean()
+    norm = float(np.linalg.norm(grey))
+    return grey / norm if norm > 0 else grey
+
+
+def layout_pair(runs: Path, prefix: str, pair_id: str) -> dict:
+    """Correlate coarse luminance maps, for each arm of ``pair_id`` and each unchanged prompt.
+
+    ``to_recipient`` and ``to_donor`` compare images of the same seed. ``between_seeds`` compares the images of one arm
+    with each other: a high value means a uniform layout. The measure also reacts to lighting and to a large plant.
+    """
+
+    def load(run_dir: Path) -> dict[str, dict[int, np.ndarray]]:
+        result: dict[str, dict[int, np.ndarray]] = {}
+        for image in records.load("image", run_dir / "images.jsonl"):
+            if image["path"]:
+                result.setdefault(image["prompt_id"], {})[image["seed"]] = layout_vector(run_dir / image["path"])
+        return result
+
+    def same_seed(first: dict, second: dict) -> float | None:
+        values = [float(first[s] @ second[s]) for s in sorted(first.keys() & second.keys())]
+        return sum(values) / len(values) if values else None
+
+    def between_seeds(vectors: dict) -> float | None:
+        values = [float(a @ b) for a, b in combinations(vectors.values(), 2)]
+        return sum(values) / len(values) if values else None
+
+    reference = load(runs / f"{prefix}.{pair_id}.reference")
+    generic, name = (reference.get(f"{pair_id}.{role}", {}) for role in ("generic", "name"))
+    result = {
+        "unchanged": {prompt: {"between_seeds": between_seeds(v)} for prompt, v in reference.items()},
+        "generic_to_name": same_seed(generic, name),
+        "arms": {},
+    }
+    for path in sorted(runs.glob(f"{prefix}.{pair_id}.*/intervention.json")):
+        record = records.load("intervention", path)[0]
+        found = load(path.parent).get(record["recipient_prompt_id"], {})
+        entry = {
+            "to_recipient": same_seed(found, reference.get(record["recipient_prompt_id"], {})),
+            "between_seeds": between_seeds(found),
+        }
+        if record["donor_prompt_id"] in reference and not record["parameters"].get("donor_seed_offset"):
+            entry["to_donor"] = same_seed(found, reference[record["donor_prompt_id"]])
+        result["arms"][record["intervention_id"]] = entry
+    return result

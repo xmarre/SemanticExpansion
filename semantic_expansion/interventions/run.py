@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections.abc import Sequence
+from datetime import datetime, timedelta
 from functools import lru_cache
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from semantic_expansion.interventions import design, probe, score
 from semantic_expansion.interventions.rows import PromptRows
 
 EXPERIMENT_ID = "krea2-swaps"
+SCREEN_ID = "krea2-swaps-screen"
 CAPTURE_ID = "krea2-natural-flow"
 
 
@@ -30,10 +32,14 @@ def load_plan(path: Path, hierarchies: Sequence[dict]) -> tuple[dict, list[tuple
     A plan has ``pairs``, ``sites``, ``seeds`` and ``evidence``. ``evidence`` lists the baseline run ids that show each
     concept to be accessible by name. An arm without that evidence cannot separate a failed swap from a concept that
     the model does not render. ``cuts`` adds the attention arms. ``mixture`` has ``site`` and ``concept_ids``.
+    ``screen`` keeps only the unchanged generic and named prompts and the sufficiency arms. ``first_seed`` moves the
+    seed range, so that a confirmation can use new seeds.
     """
     plan = json.loads(path.read_text("utf-8"))
-    if unknown := plan.keys() - {"pairs", "sites", "seeds", "evidence", "mixture", "cuts"}:
+    if unknown := plan.keys() - {"pairs", "sites", "seeds", "evidence", "mixture", "cuts", "screen", "first_seed"}:
         raise records.RecordError(f"unknown plan fields {sorted(unknown)}")
+    if plan.get("screen") and (plan.get("cuts") or plan.get("mixture")):
+        raise records.RecordError("a screen has no cuts and no mixture")
     by_id = {h["hierarchy_id"]: h for h in hierarchies}
     pairs = []
     for row in plan["pairs"]:
@@ -82,6 +88,8 @@ def prompt_records(pair: design.Pair, hierarchy: dict) -> dict[str, dict]:
 
 def arms(plan: dict, pair: design.Pair, rows: dict[str, PromptRows], blocks: int = 28) -> list[dict]:
     result = [r for site in plan["sites"] for r in design.factorial(pair, rows, site)]
+    if plan.get("screen"):
+        result = [r for r in result if r["claim"] == "sufficiency"]
     if plan.get("mixture"):
         site, names = plan["mixture"]["site"], plan["mixture"]["names"]
         result += design.mixture(pair, rows, site, names, plan["mixture"].get("semantic_seed", 0))
@@ -91,6 +99,28 @@ def arms(plan: dict, pair: design.Pair, rows: dict[str, PromptRows], blocks: int
     if len(set(ids)) != len(ids):
         raise records.RecordError("two arms have the same id")
     return result
+
+
+def reference_roles(plan: dict) -> tuple[str, ...]:
+    return ("generic", "name") if plan.get("screen") else ("generic", "name", "unrelated", "filler")
+
+
+def run_prefix(plan: dict, variant: str) -> str:
+    """A screen has its own run ids, because its reference run holds fewer prompts than that of a full plan."""
+    return f"{SCREEN_ID if plan.get('screen') else EXPERIMENT_ID}.{variant}"
+
+
+def write_total_progress(path: Path, runs: Path, finished: Sequence[str], total: int) -> None:
+    """Write the progress over all arms. Each run folder also has a ``progress.txt`` for its own images."""
+    images = [i for run_id in finished for i in records.load("image", runs / run_id / "images.jsonl")]
+    lines = [f"images: {len(images)} of {total}"]
+    if images:
+        speed = sum(i["wall_time_s"] / i["batch_size"] for i in images) / len(images)
+        lines += [f"speed: {speed:.2f} s per image", f"time left: {timedelta(seconds=round(speed * (total - len(images))))}"]
+    lines.append(f"updated: {datetime.now():%Y-%m-%d %H:%M:%S}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", "utf-8")
+    print("all arms | " + " | ".join(lines), flush=True)
 
 
 def token_reader(tokenizer):
@@ -165,12 +195,14 @@ def execute(sampler, experiment: str, run_id: str, prompts: list[dict], seeds, a
         (args.results / experiment / run_id / "intervention.json").write_text(text, "utf-8")
 
 
-def comparison_sheet(runs: Path, stem: str, intervention_ids: Sequence[str], variant: str, columns: int = 8, thumb: int = 192) -> Path:
+def comparison_sheet(
+    runs: Path, prefix: str, pair_id: str, intervention_ids: Sequence[str], columns: int = 8, thumb: int = 192
+) -> Path:
     """Write one image with a labelled row per unchanged prompt and per arm. Columns are equal seeds."""
     from PIL import Image, ImageDraw
 
     rows: dict[str, list[tuple[int, Path]]] = {}
-    for run_id in (f"{stem}.reference", *(f"{EXPERIMENT_ID}.{variant}.{i}" for i in intervention_ids)):
+    for run_id in (f"{prefix}.{pair_id}.reference", *(f"{prefix}.{i}" for i in intervention_ids)):
         for image in records.load("image", runs / run_id / "images.jsonl"):
             label = f"unchanged: {image['prompt_id']}" if run_id.endswith(".reference") else run_id
             if image["path"]:
@@ -186,7 +218,7 @@ def comparison_sheet(runs: Path, stem: str, intervention_ids: Sequence[str], var
             if seed in seeds:
                 with Image.open(path) as picture:
                     sheet.paste(picture.convert("RGB").resize((thumb, thumb)), (seeds.index(seed) * thumb, top + label_height))
-    target = runs / f"{stem}.sheet.jpg"
+    target = runs / f"{prefix}.{pair_id}.sheet.jpg"
     sheet.save(target, quality=88)
     return target
 
@@ -223,7 +255,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("score")
     p.add_argument("--variant", choices=("raw", "turbo"), required=True)
     p.add_argument("--concept-ids", nargs="+", required=True)
-    p.add_argument("--judge-id", default="siglip2-so400m14-384")
+    p.add_argument("--screen", action="store_true", help="score the runs of a plan with the screen option")
+    p.add_argument("--judge-id", help="default: siglip2-so400m14-384; none compares only the layout", default="siglip2-so400m14-384")
     p.add_argument("--runs", type=Path, default=root / "runs")
     p.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
@@ -236,8 +269,11 @@ def main(argv: list[str] | None = None) -> int:
             images = records.load("image", args.run_dir / "images.jsonl")
             result = probe.report(args.run_dir / "features", shown, images, units)
         else:
-            prefix = f"{EXPERIMENT_ID}.{args.variant}"
-            result = [score.score_pair(args.runs, prefix, c, args.judge_id) for c in args.concept_ids]
+            prefix = run_prefix({"screen": args.screen}, args.variant)
+            result = []
+            for concept in args.concept_ids:
+                judged = {} if args.judge_id == "none" else score.score_pair(args.runs, prefix, concept, args.judge_id)
+                result.append({"target": concept, **judged, "layout": score.layout_pair(args.runs, prefix, concept)})
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, indent=2) + "\n", "utf-8")
         return 0
@@ -253,7 +289,7 @@ def main(argv: list[str] | None = None) -> int:
         for pair, _ in pairs:
             rows = {role: rows_of(pair.generic, pair.text(role)) for role in pair.prompt_ids}
             found = arms(plan, pair, rows)
-            print(json.dumps({"pair": pair.pair_id, "arms": len(found), "images": (len(found) + 4) * plan["seeds"]}))
+            print(json.dumps({"pair": pair.pair_id, "arms": len(found), "images": (len(found) + len(reference_roles(plan))) * plan["seeds"]}))
             print("\n".join(f"  {r['role']:9} {r['claim']:11} {r['intervention_id']}" for r in found))
         return 0
 
@@ -293,19 +329,26 @@ def main(argv: list[str] | None = None) -> int:
             exit_code |= bool(failed)
         return exit_code
 
-    seeds = list(range(plan["seeds"]))
+    first = plan.get("first_seed", 0)
+    seeds, prefix = list(range(first, first + plan["seeds"])), run_prefix(plan, args.variant)
+    work = []
+    # Build and validate every arm before the first image.
     for pair, h in pairs:
         prompts = prompt_records(pair, h)
         rows = {role: sampler.rows_of(pair.generic, pair.text(role)) for role in pair.prompt_ids}
-        # Validate every arm before the first image.
-        found = arms(plan, pair, rows, len(sampler.transformer.transformer_blocks))
-        sampler.record = None
-        execute(sampler, EXPERIMENT_ID, f"{EXPERIMENT_ID}.{args.variant}.{pair.pair_id}.reference", list(prompts.values()), seeds, args, root)  # fmt: skip
-        for record in found:
-            sampler.record = record
-            recipient = next(p for p in prompts.values() if p["prompt_id"] == record["recipient_prompt_id"])
-            execute(sampler, EXPERIMENT_ID, f"{EXPERIMENT_ID}.{args.variant}.{record['intervention_id']}", [recipient], seeds, args, root)  # fmt: skip
-        comparison_sheet(args.runs, f"{EXPERIMENT_ID}.{args.variant}.{pair.pair_id}", [r["intervention_id"] for r in found], args.variant)
+        work.append((pair, prompts, arms(plan, pair, rows, len(sampler.transformer.transformer_blocks))))
+    total = sum(len(reference_roles(plan)) + len(found) for *_, found in work) * len(seeds)
+    progress, finished = args.runs / f"{prefix}.progress.txt", []
+    write_total_progress(progress, args.runs, finished, total)
+    for pair, prompts, found in work:
+        by_id = {p["prompt_id"]: p for p in prompts.values()}
+        jobs = [(f"{prefix}.{pair.pair_id}.reference", None, [prompts[role] for role in reference_roles(plan)])]
+        jobs += [(f"{prefix}.{r['intervention_id']}", r, [by_id[r["recipient_prompt_id"]]]) for r in found]
+        for run_id, sampler.record, chosen in jobs:
+            execute(sampler, prefix.split(".")[0], run_id, chosen, seeds, args, root)
+            finished.append(run_id)
+            write_total_progress(progress, args.runs, finished, total)
+        comparison_sheet(args.runs, prefix, pair.pair_id, [r["intervention_id"] for r in found])
     return 0
 
 
