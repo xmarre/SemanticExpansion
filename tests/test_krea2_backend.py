@@ -1,0 +1,175 @@
+"""Contract tests on a tiny randomly initialised transformer. They do not measure Krea 2 output quality."""
+
+import math
+
+import numpy as np
+import pytest
+import torch
+from safetensors.torch import save_file
+
+from semantic_expansion.backends import krea2 as k2
+
+TINY = dict(
+    in_channels=64, num_layers=2, attention_head_dim=16, num_attention_heads=2, num_key_value_heads=1,
+    intermediate_size=32, timestep_embed_dim=16, text_hidden_dim=8, num_text_layers=3, text_num_attention_heads=2,
+    text_num_key_value_heads=2, text_intermediate_size=16, axes_dims_rope=(4, 6, 6),
+)  # fmt: skip
+
+
+@pytest.fixture
+def transformer():
+    from diffusers import Krea2Transformer2DModel
+
+    torch.manual_seed(0)
+    return Krea2Transformer2DModel(**TINY).eval()
+
+
+def conditioning(seed, valid, batch=1):
+    g = torch.Generator().manual_seed(seed)
+    mask = torch.zeros(batch, 10, dtype=torch.bool)
+    mask[:, :valid] = True
+    return k2.TextConditioning(torch.randn(batch, 10, 3, 8, generator=g), mask)
+
+
+def pipeline(transformer, distilled):
+    from diffusers import FlowMatchEulerDiscreteScheduler, Krea2Pipeline
+
+    scheduler = FlowMatchEulerDiscreteScheduler(
+        use_dynamic_shifting=True, base_shift=0.5, max_shift=1.15, base_image_seq_len=256, max_image_seq_len=6400
+    )
+    return Krea2Pipeline(scheduler, None, None, None, transformer, is_distilled=distilled)
+
+
+def test_native_settings():
+    raw, turbo = k2.NATIVE_CONFIGS["raw"], k2.NATIVE_CONFIGS["turbo"]
+    assert (raw.steps, raw.guidance, raw.standard_cfg_scale) == (52, 3.5, 4.5)
+    assert raw.resolved_mu == pytest.approx(0.90625)
+    assert (turbo.steps, turbo.guidance, turbo.resolved_mu) == (8, 0.0, 1.15)
+
+
+@pytest.mark.parametrize("variant", ["raw", "turbo"])
+def test_sigmas_match_official_formula(variant):
+    config = k2.NATIVE_CONFIGS[variant]
+    t = np.linspace(1, 0, config.steps + 1)[:-1]
+    e = math.exp(config.resolved_mu)
+    expected = [*(e / (e + (1 / t - 1))), 0.0]
+    np.testing.assert_allclose(config.sigmas().numpy(), expected, atol=1e-6)
+
+
+@pytest.mark.parametrize(("distilled", "guidance", "mu"), [(False, 3.5, None), (True, 0.0, 1.15)])
+def test_loop_matches_diffusers_pipeline(transformer, distilled, guidance, mu):
+    config = k2.SamplingConfig(steps=6, guidance=guidance, mu=mu, width=64, height=96)
+    cond, uncond = conditioning(1, 7, 2), conditioning(2, 4, 2)
+    noise = k2.initial_noise([3, 4], config, torch.float32, "cpu")
+    pipe = pipeline(transformer, distilled)
+    pipe.set_progress_bar_config(disable=True)
+    negative = {"negative_prompt_embeds": uncond.embeds, "negative_prompt_embeds_mask": uncond.mask}
+    expected = pipe(
+        prompt_embeds=cond.embeds, prompt_embeds_mask=cond.mask, height=96, width=64, num_inference_steps=6,
+        guidance_scale=guidance, latents=noise, output_type="latent", **(negative if guidance else {}),
+    ).images  # fmt: skip
+    actual = k2.denoise(transformer, noise, config.sigmas(), config, cond, uncond if guidance else None)
+    torch.testing.assert_close(actual, expected, rtol=1e-4, atol=1e-5)
+
+
+def test_split_schedule_reproduces_full_run_at_existing_sigma(transformer):
+    config = k2.SamplingConfig(steps=6, guidance=0.0, mu=1.15, width=64, height=64)
+    sigmas, cond = config.sigmas(), conditioning(1, 7)
+    noise = k2.initial_noise([5], config, torch.float32, "cpu")
+    first, second = k2.split_sigmas(sigmas, float(sigmas[2]))
+    assert len(first) == 3 and len(second) == 5
+    middle = k2.denoise(transformer, noise, first, config, cond)
+    torch.testing.assert_close(
+        k2.denoise(transformer, middle, second, config, cond), k2.denoise(transformer, noise, sigmas, config, cond)
+    )
+
+
+def test_split_rejects_endpoints():
+    with pytest.raises(ValueError):
+        k2.split_sigmas(k2.NATIVE_CONFIGS["raw"].sigmas(), 1.0)
+
+
+def test_masked_text_tokens_do_not_affect_output(transformer):
+    config = k2.SamplingConfig(steps=2, guidance=0.0, mu=1.15, width=64, height=64)
+    noise = k2.initial_noise([5], config, torch.float32, "cpu")
+    cond = conditioning(1, 7)
+    changed = cond.embeds.clone()
+    changed[:, 7:] = 100.0
+    a = k2.denoise(transformer, noise, config.sigmas(), config, cond)
+    b = k2.denoise(transformer, noise, config.sigmas(), config, k2.TextConditioning(changed, cond.mask))
+    torch.testing.assert_close(a, b)
+
+
+def test_noise_depends_on_seed_and_not_on_batch():
+    config = k2.SamplingConfig(steps=1, guidance=0.0, mu=1.15, width=64, height=64)
+    pair = k2.initial_noise([7, 8], config, torch.float32, "cpu")
+    assert torch.equal(pair[1:], k2.initial_noise([8], config, torch.float32, "cpu"))
+    assert not torch.equal(pair[0], pair[1])
+    assert k2.unpack_latents(pair, config).shape == (2, 16, 8, 8)
+    assert torch.equal(k2.pack_latents(k2.unpack_latents(pair, config)), pair)
+
+
+def test_guidance_requires_unconditional_text(transformer):
+    config = k2.SamplingConfig(steps=1, guidance=1.0, mu=1.15, width=64, height=64)
+    noise = k2.initial_noise([1], config, torch.float32, "cpu")
+    with pytest.raises(ValueError, match="unconditional"):
+        k2.denoise(transformer, noise, config.sigmas(), config, conditioning(1, 7))
+
+
+def test_load_transformer_round_trip_and_rejection(transformer, tmp_path):
+    good = tmp_path / "good.safetensors"
+    state = {k: v.contiguous() for k, v in transformer.state_dict().items()}
+    save_file(state, good)
+    loaded = k2.load_transformer(good, device="cpu", dtype=torch.float32, model_config=TINY)
+    assert all(torch.equal(v, loaded.state_dict()[k]) for k, v in state.items())
+
+    partial = tmp_path / "partial.safetensors"
+    save_file(dict(list(state.items())[1:]), partial)
+    with pytest.raises(k2.WeightFormatError, match="1 missing"):
+        k2.load_transformer(partial, device="cpu", dtype=torch.float32, model_config=TINY)
+
+    for name, tensor in {"img_in.scale_weight": torch.ones(1), "x.weight": torch.ones(2, dtype=torch.int8)}.items():
+        bad = tmp_path / "bad.safetensors"
+        save_file({**state, name: tensor}, bad)
+        with pytest.raises(k2.WeightFormatError):
+            k2.inspect_weights([bad])
+
+
+def test_text_encoder_taps_follow_layer_outputs_with_padding_inside_the_template():
+    from transformers import Qwen3VLConfig, Qwen3VLModel
+
+    text = dict(vocab_size=64, hidden_size=16, intermediate_size=32, num_hidden_layers=36, num_attention_heads=2,
+                num_key_value_heads=1, head_dim=8, rope_scaling={"rope_type": "default", "mrope_section": [2, 1, 1]})  # fmt: skip
+    vision = dict(depth=1, hidden_size=16, intermediate_size=16, num_heads=2, out_hidden_size=16, deepstack_visual_indexes=[0])
+    torch.manual_seed(0)
+    model = Qwen3VLModel(Qwen3VLConfig(text_config=text, vision_config=vision)).eval()
+
+    class Tokenizer:
+        def __call__(self, text, truncation=False, padding=None, max_length=None, return_tensors=None):
+            from transformers import BatchFeature
+
+            if isinstance(text, str):
+                return BatchFeature({"input_ids": [1] * (34 if text == k2.TextEncoder.PREFIX else 5)})
+            rows = [[2] * 5 if t == k2.TextEncoder.SUFFIX else [1] * 34 + [ord(c) % 60 for c in t[len(k2.TextEncoder.PREFIX):]] for t in text]
+            width = max_length or max(map(len, rows))
+            mask = [[1] * len(r) + [0] * (width - len(r)) for r in rows]
+            ids = [r + [0] * (width - len(r)) for r in rows]
+            return BatchFeature({"input_ids": torch.tensor(ids), "attention_mask": torch.tensor(mask)})
+
+    encoder = k2.TextEncoder(Tokenizer(), model)
+    outputs = {}
+    hooks = [layer.register_forward_hook(lambda m, a, o, i=i: outputs.__setitem__(i, o[0] if isinstance(o, tuple) else o))
+             for i, layer in enumerate(model.language_model.layers)]  # fmt: skip
+    text_cond = encoder.encode(["palm"])
+    for hook in hooks:
+        hook.remove()
+    assert text_cond.embeds.shape == (1, 512, 12, 16)
+    assert text_cond.mask[0].nonzero().flatten().tolist() == [0, 1, 2, 3, *range(507, 512)]
+    for slot, tap in enumerate(k2.TAP_LAYERS):
+        torch.testing.assert_close(text_cond.embeds[:, :, slot], outputs[tap - 1][:, 34:])
+
+    # Padding must not change valid tokens: compare with an unpadded sequence of 34 + 4 + 5 tokens.
+    ids = torch.tensor([[1] * 34 + [ord(c) % 60 for c in "palm"] + [2] * 5])
+    plain = model(input_ids=ids, output_hidden_states=True).hidden_states
+    expected = torch.stack([plain[i] for i in k2.TAP_LAYERS], dim=2)[0, 34:]
+    torch.testing.assert_close(text_cond.embeds[0][text_cond.mask[0]], expected, rtol=1e-3, atol=1e-4)

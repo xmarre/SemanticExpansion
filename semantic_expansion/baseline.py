@@ -1,0 +1,366 @@
+"""Krea 2 baseline: what the unchanged models show for generic, explicit and expanded prompts.
+
+``expand`` freezes prompt expansions. ``run`` generates one arm. ``sheet`` writes contact sheets.
+See ``docs/experiments/krea2-baseline.md``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import random
+import re
+from collections.abc import Sequence
+from dataclasses import dataclass, replace
+from importlib import metadata
+from pathlib import Path
+
+from semantic_expansion import generate, records
+
+EXPERIMENT_ID = "krea2-baseline"
+EXPANDER_PROMPT_COMMIT = "db3984fbc6e13b34c0064990fc2d95ac64d00058"
+EXPANDER_PROMPT_URL = f"https://raw.githubusercontent.com/krea-ai/krea-2/{EXPANDER_PROMPT_COMMIT}/docs/expansion.txt"
+NATIVE_SOURCE = "krea-ai/krea-2 README and sampling.py at " + EXPANDER_PROMPT_COMMIT
+
+
+@dataclass(frozen=True)
+class Profile:
+    generic_seeds: int
+    paraphrase_seeds: int
+    explicit_seeds: int
+    in_category_seeds: int
+    expanded_seeds: int
+    max_concepts: int | None = None
+
+
+PROFILES = {
+    # Checks the runner, timing and visual plausibility. Its sample sizes do not support coverage claims.
+    "pilot": Profile(16, 4, 4, 2, 8, max_concepts=6),
+    "full": Profile(64, 32, 8, 4, 64),
+}
+
+
+@dataclass(frozen=True)
+class Arm:
+    """``first`` runs from sigma 1 to the end of the first ``variant`` step, then ``variant`` continues."""
+
+    variant: str
+    guidance: float | None = None
+    first: str | None = None
+    note: str = ""
+
+    @property
+    def native(self) -> bool:
+        return self.guidance is None and self.first is None
+
+
+ARMS = {
+    "raw-native": Arm("raw", note=f"Documented Raw settings: {NATIVE_SOURCE}"),
+    "turbo-native": Arm("turbo", note=f"Documented Turbo settings: {NATIVE_SOURCE}"),
+    "raw-g0": Arm("raw", guidance=0.0, note="Diagnostic: Raw without guidance, all other settings native"),
+    "raw-g1": Arm("raw", guidance=1.0, note="Diagnostic: Raw at common CFG 2, all other settings native"),
+    "raw-g2": Arm("raw", guidance=2.0, note="Diagnostic: Raw at common CFG 3, all other settings native"),
+    "raw-then-turbo": Arm(
+        "turbo",
+        first="raw",
+        note="Diagnostic: Raw with guidance covers the noise interval of the first Turbo step, then Turbo continues",
+    ),
+}
+
+
+def named_concepts(text: str, hierarchy: dict) -> list[str]:
+    """Return every listed concept that ``text`` names. Regular English plurals also match."""
+    return [
+        concept["concept_id"]
+        for concept in hierarchy["concepts"]
+        if any(
+            re.search(rf"(?<!\w){re.escape(name)}(?:e?s)?(?!\w)", text, re.IGNORECASE)
+            for name in (concept["prompt_name"], *concept.get("aliases", []))
+        )
+    ]
+
+
+def pick_concepts(hierarchy: dict, limit: int | None) -> list[dict]:
+    """Take concepts from each visual group in turn, so a small selection still covers the groups."""
+    concepts = hierarchy["concepts"]
+    if limit is None or len(concepts) <= limit:
+        return list(concepts)
+    groups: dict[str, list[dict]] = {}
+    for concept in concepts:
+        groups.setdefault(concept["group"], []).append(concept)
+    queues, picked = list(groups.values()), []
+    while len(picked) < limit:
+        for queue in queues:
+            if queue and len(picked) < limit:
+                picked.append(queue.pop(0))
+    return picked
+
+
+def oracle_list_text(hierarchy: dict, seed: int, count: int = 3) -> str:
+    """Name random listed concepts. This uses the answer key, so it is a reference and not a competing method."""
+    key = hashlib.sha256(f"{hierarchy['hierarchy_id']}/{seed}".encode()).digest()
+    names = [c["prompt_name"] for c in random.Random(key).sample(hierarchy["concepts"], count)]
+    return f"{hierarchy['generic_prompt']}, including {', '.join(names[:-1])} and {names[-1]}"
+
+
+def build_prompts(hierarchies: Sequence[dict], profile: Profile, expansions: dict[str, list[dict]]) -> list[dict]:
+    """Return the prompt records. ``expansions`` maps hierarchy ids to rows with ``seed``, ``text`` and ``source``."""
+    prompts: list[dict] = []
+
+    def add(hierarchy: dict, slug: str, text: str, condition: str, context: str, seeds: Sequence[int], **fields) -> None:
+        record = {
+            "schema_version": "1.0",
+            "prompt_id": f"{hierarchy['hierarchy_id']}.{slug}",
+            "text": text,
+            "condition": condition,
+            "hierarchy_id": hierarchy["hierarchy_id"],
+            "concept_id": None,
+            "context_id": context,
+            "constraints": [],
+            "named_concepts": named_concepts(text, hierarchy),
+            "seeds": list(seeds),
+            **fields,
+        }
+        prompts.append(records.validate("prompt", record))
+
+    for h in hierarchies:
+        generic = h["generic_prompt"]
+        leaked = {t: n for t in (generic, *h.get("generic_paraphrases", [])) if (n := named_concepts(t, h))}
+        if leaked:
+            raise records.RecordError(f"generic prompts name listed concepts: {leaked}")
+        add(h, "generic", generic, "generic", "bare", range(profile.generic_seeds))
+        for i, text in enumerate(h.get("generic_paraphrases", [])):
+            add(h, f"paraphrase{i}", text, "generic_paraphrase", "bare", range(profile.paraphrase_seeds))
+        for concept in pick_concepts(h, profile.max_concepts):
+            cid, name = concept["concept_id"], concept["prompt_name"]
+            slug = cid.removeprefix(h["hierarchy_id"] + ".")
+            add(h, f"explicit.{slug}", name, "explicit", "bare", range(profile.explicit_seeds), concept_id=cid)
+            add(h, f"incategory.{slug}", f"{generic}, {name}", "explicit", "in-category",
+                range(profile.in_category_seeds), concept_id=cid)  # fmt: skip
+        for seed in range(profile.expanded_seeds):
+            add(h, f"oracle.{seed}", oracle_list_text(h, seed), "expanded", "oracle-list", [seed],
+                expansion_source="rule: three listed concepts drawn uniformly without replacement, SHA-256 seeded")  # fmt: skip
+        rows = {row["seed"]: row for row in expansions.get(h["hierarchy_id"], [])}
+        if rows:
+            missing = set(range(profile.expanded_seeds)) - rows.keys()
+            if missing:
+                raise records.RecordError(f"{h['hierarchy_id']}: no frozen expansion for seeds {sorted(missing)}")
+            for seed in range(profile.expanded_seeds):
+                add(h, f"expander.{seed}", rows[seed]["text"], "expanded", "krea-expander", [seed],
+                    expansion_source=rows[seed]["source"])  # fmt: skip
+    return prompts
+
+
+def load_hierarchies(directory: Path, splits: Sequence[str]) -> list[dict]:
+    everything = [h for f in sorted(directory.glob("*.json")) for h in records.load("concept_hierarchy", f)]
+    records.check_concepts(everything)
+    chosen = [h for h in everything if h["split"] in splits]
+    if not chosen:
+        raise records.RecordError(f"no hierarchy in {directory} has a split in {list(splits)}")
+    return chosen
+
+
+def load_expansions(directory: Path) -> dict[str, list[dict]]:
+    return {
+        f.stem: [json.loads(line) for line in f.read_text("utf-8").splitlines() if line.strip()]
+        for f in sorted(directory.glob("*.jsonl"))
+    }
+
+
+class Krea2Sampler:
+    """All models of one arm, resident on the GPU."""
+
+    def __init__(self, arm: Arm, weights: dict[str, str], text_encoder: str, vae: str, device: str = "cuda"):
+        import torch
+
+        from semantic_expansion.backends import krea2 as k2
+
+        self.k2, self.torch, self.arm, self.device, self.dtype = k2, torch, arm, device, torch.bfloat16
+        self.config = k2.NATIVE_CONFIGS[arm.variant]
+        if arm.guidance is not None:
+            self.config = replace(self.config, guidance=arm.guidance)
+        self.first_config = k2.NATIVE_CONFIGS[arm.first] if arm.first else None
+        te_dir, vae_dir = k2.local_model_dir(text_encoder), k2.local_model_dir(vae, "vae")
+        self.components = {
+            "transformer": self._describe(arm.variant, weights),
+            "text_encoder": k2.component_record("Qwen3-VL-4B-Instruct", text_encoder, sorted(te_dir.glob("*.safetensors")), self.dtype),
+            "vae": k2.component_record("Qwen-Image VAE", vae, sorted(vae_dir.glob("*.safetensors")), self.dtype),
+        }  # fmt: skip
+        self.first_component = self._describe(arm.first, weights) if arm.first else None
+        self.transformer = k2.load_transformer(weights[arm.variant], device, self.dtype)
+        self.first_transformer = k2.load_transformer(weights[arm.first], device, self.dtype) if arm.first else None
+        self.text = k2.TextEncoder.load(te_dir, device, self.dtype)
+        self.decoder = k2.Decoder.load(vae_dir, device, self.dtype)
+        self.uncond = self.text.encode([""])
+
+    def _describe(self, variant: str, weights: dict[str, str]) -> dict:
+        files = self.k2.resolve_weight_files(weights[variant])
+        return self.k2.component_record(f"krea-2-{variant}", str(weights[variant]), files, self.dtype)
+
+    def __call__(self, texts: Sequence[str], seeds: Sequence[int]):
+        k2, sigmas = self.k2, self.config.sigmas()
+        cond = self.text.encode(texts)
+        latents = k2.initial_noise(seeds, self.config, self.dtype, self.device)
+        if self.first_config:
+            boundary = float(sigmas[1])
+            head, _ = k2.split_sigmas(self.first_config.sigmas(), boundary)
+            latents = k2.denoise(self.first_transformer, latents, head, self.first_config, cond, self.uncond)
+            sigmas = sigmas[1:]
+        latents = k2.denoise(self.transformer, latents, sigmas, self.config, cond, self.uncond)
+        finite = latents.isfinite().flatten(1).all(1).tolist()
+        images = self.decoder.decode(latents.nan_to_num(), self.config)
+        return [image if ok else None for image, ok in zip(images, finite)]
+
+    def manifest(self, run_id: str, seeds: Sequence[int], root: Path) -> dict:
+        torch, config = self.torch, self.config
+        commit, dirty = generate.code_state(root)
+        libraries = {n: metadata.version(n) for n in ("diffusers", "transformers", "torch", "safetensors", "numpy")}
+        sampling = {
+            "sampler": "euler",
+            "scheduler": "krea2 exponential shift",
+            "steps": config.steps,
+            "guidance": {
+                "value": config.guidance,
+                "convention": "cond_plus_g_diff",
+                "standard_cfg_scale": config.standard_cfg_scale,
+            },
+            "negative_prompt": "" if config.guidance else None,
+            "mu": config.resolved_mu,
+            "width": config.width,
+            "height": config.height,
+            "native_config": self.arm.native,
+            "justification": self.arm.note,
+        }
+        if self.first_config:
+            head, _ = self.k2.split_sigmas(self.first_config.sigmas(), float(config.sigmas()[1]))
+            sampling["steps"] = len(head) - 1 + config.steps - 1
+            sampling["extra"] = {
+                "first_segment": {
+                    "transformer": self.first_component,
+                    "sigmas": [round(float(s), 6) for s in head],
+                    "guidance": self.first_config.guidance,
+                    "mu": self.first_config.resolved_mu,
+                }
+            }
+        return {
+            "schema_version": "1.0",
+            "run_id": run_id,
+            "experiment_id": EXPERIMENT_ID,
+            "created_at": generate.now(),
+            "code_commit": commit,
+            "code_dirty": dirty,
+            "model": {"family": "krea2", "variant": self.arm.variant, **self.components, "adapters": []},
+            "sampling": sampling,
+            "runtime": {
+                "engine": "semantic_expansion.backends.krea2",
+                "engine_version": metadata.version("diffusers"),
+                "torch": torch.__version__,
+                "device": torch.cuda.get_device_name() if self.device.startswith("cuda") else self.device,
+                "attention_backend": "diffusers native (scaled_dot_product_attention)",
+                "libraries": libraries,
+                "noise_device": "cpu",
+                "noise_dtype": "float32",
+                "extra": {"cuda": torch.version.cuda},
+            },
+            "seeds": list(seeds),
+            "intervention_id": None,
+        }
+
+
+def expand(hierarchies: Sequence[dict], output: Path, model_source: str, count: int, device: str = "cuda") -> None:
+    """Freeze expansions from Krea's published system prompt. One file per hierarchy; existing files stay unchanged."""
+    import urllib.request
+
+    import torch
+    from transformers import AutoTokenizer, Qwen3VLForConditionalGeneration
+
+    from semantic_expansion.backends.krea2 import local_model_dir
+
+    with urllib.request.urlopen(EXPANDER_PROMPT_URL, timeout=30) as response:
+        instruction = response.read().decode("utf-8")
+    folder = local_model_dir(model_source)
+    tokenizer = AutoTokenizer.from_pretrained(folder)
+    model = Qwen3VLForConditionalGeneration.from_pretrained(folder, dtype=torch.bfloat16).to(device).eval()
+    settings = dict(do_sample=True, temperature=0.7, top_p=0.8, top_k=20, max_new_tokens=1024)
+    source = f"{model_source}; {EXPANDER_PROMPT_URL}; {json.dumps(settings, sort_keys=True)}; torch seed = sample seed"
+    output.mkdir(parents=True, exist_ok=True)
+    for h in hierarchies:
+        path = output / f"{h['hierarchy_id']}.jsonl"
+        if path.exists():
+            print(f"{path} exists; not changed")
+            continue
+        messages = [{"role": "system", "content": instruction}, {"role": "user", "content": h["generic_prompt"]}]
+        inputs = tokenizer.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt", return_dict=True).to(device)
+        rows = []
+        for seed in range(count):
+            torch.manual_seed(seed)
+            tokens = model.generate(**inputs, **settings)[0, inputs["input_ids"].shape[1] :]
+            if len(tokens) >= settings["max_new_tokens"]:
+                raise RuntimeError(f"{h['hierarchy_id']} seed {seed}: the expansion reached the token limit")
+            text = tokenizer.decode(tokens, skip_special_tokens=True)
+            text = " ".join(re.sub(r"<think(?:ing)?>.*?</think(?:ing)?>", "", text, flags=re.DOTALL).split())
+            if not text:
+                raise RuntimeError(f"{h['hierarchy_id']} seed {seed}: empty expansion")
+            rows.append({"seed": seed, "text": text, "source": source, "named_concepts": named_concepts(text, h)})
+        path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), "utf-8")
+        print(f"{path}: {len(rows)} expansions, {sum(bool(r['named_concepts']) for r in rows)} name a listed concept")
+
+
+def main(argv: list[str] | None = None) -> int:
+    root = Path(__file__).resolve().parents[1]
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command", required=True)
+    for name in ("expand", "run", "plan"):
+        p = sub.add_parser(name)
+        p.add_argument("--concepts", type=Path, default=root / "concepts")
+        p.add_argument("--expansions", type=Path, default=root / "data" / "expansions")
+        p.add_argument("--splits", nargs="+", default=["development"], choices=["development", "validation", "heldout"])
+        p.add_argument("--hierarchies", nargs="+", help="limit to these hierarchy ids")
+        p.add_argument("--profile", choices=PROFILES, default="pilot")
+        p.add_argument("--text-encoder", default="Qwen/Qwen3-VL-4B-Instruct")
+        if name == "run":
+            p.add_argument("--arm", choices=ARMS, required=True)
+            p.add_argument("--raw", help="Raw transformer: safetensors file or folder")
+            p.add_argument("--turbo", help="Turbo transformer: safetensors file or folder")
+            p.add_argument("--vae", default="Qwen/Qwen-Image")
+            p.add_argument("--batch-size", type=int, default=4)
+            p.add_argument("--runs", type=Path, default=root / "runs")
+    p = sub.add_parser("sheet")
+    p.add_argument("run_dir", type=Path)
+    args = parser.parse_args(argv)
+
+    if args.command == "sheet":
+        generate.contact_sheet(args.run_dir, args.run_dir / "sheets")
+        return 0
+    hierarchies = load_hierarchies(args.concepts, args.splits)
+    if args.hierarchies:
+        hierarchies = [h for h in hierarchies if h["hierarchy_id"] in args.hierarchies]
+        if len(hierarchies) != len(set(args.hierarchies)):
+            parser.error("--hierarchies names an id that is absent from the selected splits")
+    profile = PROFILES[args.profile]
+    if args.command == "expand":
+        expand(hierarchies, args.expansions, args.text_encoder, PROFILES["full"].expanded_seeds)
+        return 0
+    prompts = build_prompts(hierarchies, profile, load_expansions(args.expansions))
+    seeds = sorted({s for p in prompts for s in p["seeds"]})
+    if args.command == "plan":
+        counts: dict[str, int] = {}
+        for prompt in prompts:
+            key = f"{prompt['condition']}/{prompt['context_id']}"
+            counts[key] = counts.get(key, 0) + len(prompt["seeds"])
+        print(json.dumps({"images_per_arm": sum(counts.values()), "by_condition": counts}, indent=2))
+        return 0
+    arm = ARMS[args.arm]
+    weights = {k: v for k, v in (("raw", args.raw), ("turbo", args.turbo)) if v}
+    needed = {v for v in (arm.variant, arm.first) if v} - weights.keys()
+    if needed:
+        parser.error(f"arm {args.arm} needs --{' and --'.join(sorted(needed))}")
+    sampler = Krea2Sampler(arm, weights, args.text_encoder, args.vae)
+    run_id = f"{EXPERIMENT_ID}.{args.profile}.{args.arm}"
+    generate.run(args.runs / run_id, sampler.manifest(run_id, seeds, root), prompts, sampler, args.batch_size)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,116 @@
+# Krea 2 baseline
+
+This experiment measures what the unchanged Krea 2 Raw and Turbo models show for generic, explicit and expanded prompts. It decides whether there is knowledge that a generic prompt does not express.
+
+Status: the runner and its contract tests exist. This document contains no empirical results.
+
+## Questions
+
+1. **Accessible knowledge.** Does the model render a concept correctly when the prompt names it?
+2. **Default expression.** How often does the same concept appear under the generic prompt?
+3. **Gap.** Which accessible concepts are rare by default?
+
+Questions 1 and 2 follow the split between default-mode diversity and generalization capacity in DIMCIM (arXiv 2506.05108), applied to subordinate concepts and not to attributes.
+
+## Native settings
+
+Source facts from [krea-ai/krea-2](https://github.com/krea-ai/krea-2) at `db3984f`:
+
+| | Raw | Turbo |
+|---|---|---|
+| Steps | 52 | 8 |
+| Krea guidance `g` in `cond + g*(cond - uncond)` | 3.5 | 0 |
+| Common CFG scale `1 + g`, used by ComfyUI | 4.5 | 1 |
+| Time shift `mu` at 1024×1024 | 0.90625, from resolution | 1.15, fixed |
+| Documented resolution | up to 1K | 1K to 2K |
+
+- Both arms use 1024×1024. It is inside both documented ranges and gives both models 4096 image tokens. Turbo's README example uses 2048×2048, so a conclusion about Turbo at 2K needs its own run.
+- The script defaults of `inference.py` are 28 steps and `g = 4.5`. The README recommends 52 and 3.5 for Raw, and this experiment uses the README values.
+- Krea describes Raw as a base for fine-tuning and does not recommend it for inference. Raw is measured here because it shows the distribution before distillation.
+- Quantized weights are rejected. They can change internal representations, and their effect on this measurement is unknown.
+- Noise comes from a CPU generator per image in float32 and is then cast. Krea's script draws bfloat16 noise on the GPU. The distribution is the same up to rounding, but a seed gives a different image than in Krea's script or in ComfyUI.
+
+## Prompts
+
+| Condition / context | Text | Purpose |
+|---|---|---|
+| `generic` / `bare` | `tropical plants` | Default expression |
+| `generic_paraphrase` / `bare` | other wordings that name no concept | Sensitivity to wording |
+| `explicit` / `bare` | the concept name | Accessible knowledge |
+| `explicit` / `in-category` | generic prompt, then the concept name | Accessible knowledge with the category words present. It also gives a context-matched donor for conditioning swaps |
+| `expanded` / `krea-expander` | output of Krea's published expansion prompt, one per seed | Practical baseline |
+| `expanded` / `oracle-list` | generic prompt with three random listed concepts, one draw per seed | Reference that uses the answer key |
+
+Krea's expansion prompt tells the language model not to invent specific details. It may therefore add style and lighting and name few concepts. `named_concepts` records which expansions name one, so the two effects can be separated.
+
+## Arms
+
+| Arm | Native | Purpose |
+|---|---|---|
+| `raw-native`, `turbo-native` | yes | Main result, each compared with its own explicit prompts |
+| `raw-g0`, `raw-g1`, `raw-g2` | no | Effect of guidance. Lower guidance is known to widen distributions, so a later mechanism must beat it |
+| `raw-then-turbo` | no | Raw covers the first Turbo noise interval, from sigma 1 to 0.957, and Turbo continues. Tests whether the first distilled step narrows the distribution. The hand-over matches sigma because the two time shifts differ |
+
+A Raw–Turbo difference combines weights, step count and guidance. `raw-native` against `turbo-native` does not isolate distillation. `raw-g0` removes the guidance difference but takes Raw outside its documented settings.
+
+## Measurements
+
+The judge scores each dimension separately and its error comes from calibration on real photos.
+
+- **Explicit success** per concept: identity rate under explicit prompts, corrected for judge error.
+- **Default rate** per concept: share of generic images that show the concept.
+- **Concentration**: effective number of concepts and of visual groups, and the share of the most frequent group.
+- **Hybrids, unidentifiable subjects and valid members outside the list**, each as its own share.
+- **Quality and constraints**, so that broken images do not count as variety.
+
+General diversity metrics such as CLIP distance or LPIPS are not evidence of concept coverage.
+
+## Sample size and decision rules
+
+These rules are fixed before generation.
+
+- With 8 explicit images, a concept is *accessible* when the lower end of its 95% Wilson interval exceeds 0.5. This requires at least 7 of 8 correct before correction for judge error. A concept that misses the rule is *not shown to be accessible*. That is not proof of absence.
+- With 64 generic images, zero occurrences give a one-sided 95% upper bound of 4.6% for the default rate.
+- Zero occurrences alone do not show a gap. In a category with 100 valid members, an even distribution also gives most of them zero in 64 images. The gap claim therefore needs concentration: the generic distribution must be more concentrated than the `oracle-list` reference at an equal number of images, and accessible concepts must be among the missing ones.
+- The `pilot` profile checks timing, the runner and plausibility. It supports no coverage claim.
+
+| Observation | Consequence |
+|---|---|
+| Named concepts render well, generic images concentrate on a few | Knowledge exists that is not expressed. Continue with conditioning swaps |
+| Named concepts render poorly | There is little to expose in that category. Do not build a mechanism for it |
+| Raw is broad and Turbo is narrow | Target the distilled model, and test the first step before the text path |
+| Raw is broad only at low guidance | Guidance is a strong baseline, and the text encoder is a less likely cause |
+| Generic images are broad in both models | The premise fails for that category |
+
+## Known confounders
+
+- A bare species name changes subject scale, background and photographic style as well as identity. The `in-category` context reduces this difference but does not remove it.
+- The judge may name a familiar concept when an image is ambiguous. That inflates common concepts.
+- Listed concepts were chosen by people. Coverage of the list is not coverage of the model's knowledge.
+- Batch composition can change GPU rounding. The image records keep batch id and size. The baseline does not couple samples.
+
+## Resources
+
+| Item | Estimate | Basis |
+|---|---|---|
+| Transformer weights, GPU | 23.9 GiB each in bfloat16 | 12,820,073,036 parameters in the diffusers model definition |
+| Text encoder weights, GPU | about 9 GiB | 4B-class model in bfloat16, not measured |
+| Arms with one transformer | one 48 GB GPU is likely enough | weights above plus activations, not measured |
+| `raw-then-turbo` | both transformers resident, about 57 GiB of weights | sum of the rows above |
+| Transformer evaluations per image | Raw 104, Turbo 8 | steps, doubled when guidance is on |
+
+Time per image is not known yet. The runner prints it and stores it in `wall_time_s`. The pilot gives the estimate for the full profile, and `plan` prints the number of images per arm.
+
+## Reproduction
+
+Install a CUDA build of PyTorch, then `pip install -e ".[krea2]"`. The Raw and Turbo transformer weights need acceptance of Krea's license on Hugging Face. The loader accepts Krea's original files, ComfyUI repackaged files with the same tensors, and diffusers folders, all in BF16 or F32.
+
+```
+python -m semantic_expansion.baseline plan --profile pilot
+python -m semantic_expansion.baseline expand
+python -m semantic_expansion.baseline run --arm turbo-native --turbo <file> --profile pilot
+python -m semantic_expansion.baseline run --arm raw-native --raw <file> --profile pilot
+python -m semantic_expansion.baseline sheet runs/krea2-baseline.pilot.turbo-native
+```
+
+A repeated `run` command continues an interrupted run. It refuses to mix different code commits, weights or settings in one run directory.
