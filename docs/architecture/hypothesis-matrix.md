@@ -1,6 +1,6 @@
 # Architectural hypothesis matrix
 
-Which explanation of the coverage gap, and which place for a mechanism, the evidence supports so far. All results are for Krea 2 Turbo, mostly for `tropical plants`, with blind labels by one vision model and a scaled FP8 text encoder. They are exploratory. A status never means proof.
+Which explanation of the coverage gap, and which place for a mechanism, the evidence supports so far. All results are for Krea 2 Turbo, mostly for `tropical plants`, with blind labels by one vision model and a scaled FP8 text encoder. They are exploratory. Counts are confirmed plants unless noted. A status never means proof.
 
 | Status | Meaning |
 |---|---|
@@ -18,7 +18,7 @@ Which explanation of the coverage gap, and which place for a mechanism, the evid
 | One averaged token per name is sufficient | Not shown | 0 of 16 | – |
 | Text in steps 0 and 1 sets the plant | Not shown | 1 of 8 with complete named text. These steps change the scene instead ([place test](../results/krea2-place.md)) | – |
 | Text in steps 2 to 7 can still set the plant | Supported | 7 of 8, and the plain scene mostly stays | Other categories, Raw |
-| The position of the steps matters, and not only their number | Open for identity | 2 of 8 in steps 2 to 3 against 1 of 8 in steps 0 to 1 ([late steps](../results/krea2-place-late.md)) | More plants and seeds |
+| The position of the steps matters, and not only their number | Open for identity | 2 of 8 in steps 2 to 3 against 1 of 8 in steps 0 to 1, or 4 against 1 with probable plants ([late steps](../results/krea2-place-late.md)) | More plants and seeds |
 | Text rows after block 7 can set the plant | Partial | 5 of 8 in steps 2 to 7 | Block 3 and block 10, single token groups |
 | Text rows after block 14 can set the plant | Not shown | 0 of 8 in steps 2 to 7 | – |
 | Image rows after block 14 can set the plant | Supported, but not separated from the picture | 8 of 8 in steps 2 to 7, with the scene of the donor | A change of image rows that keeps the plain scene |
@@ -29,7 +29,7 @@ Which explanation of the coverage gap, and which place for a mechanism, the evid
 | Hypothesis | Status | Evidence | Next observation that would change it |
 |---|---|---|---|
 | A linear or Gaussian space of plant names holds usable new points | Not shown | A missing listed plant in 0 of 16. Blends and unreal plants ([name space](../results/krea2-name-space.md)) | A nonlinear generator that keeps identity |
-| Differences between seeds in the text rows hold a choice that is only too weak | Not shown for blocks 7 and 14, steps 0 and 1. Weaker for later steps | 2 of 32 against 4 of 32 with a random push ([amplification](../results/krea2-amplify.md)). In later steps, natural differences overlap with an unrelated object as much as with plant names (descriptive) | Amplification after block 7 in steps 2 to 7 that beats a random push |
+| Differences between seeds in the text rows hold a choice that is only too weak | Not shown for blocks 7 and 14, steps 0 and 1. Weaker for later steps | 2 of 32 against 4 of 32 with a random push. With probable plants, 7 of 32 in both forms for kinds that unchanged images do not show ([amplification](../results/krea2-amplify.md)). In later steps, natural differences overlap with an unrelated object as much as with plant names (descriptive) | Amplification after block 7 in steps 2 to 7 that beats a random push |
 | Differences between seeds in the image rows hold a choice | Open | – | Image rows that predict or transfer identity |
 | Removing the default plant frees other known plants | Not shown | 18 images lose the tall plant in the two plant arms, and none shows a new listed plant | – |
 | A varied composition in the first steps lets the generic text choose more kinds | Open | Generic text filled positions left by early named text with other plants (place test). The compositions came from names | Compositions varied without names |

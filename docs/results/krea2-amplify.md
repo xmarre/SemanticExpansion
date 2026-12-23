@@ -14,7 +14,7 @@ At most 1 of 32 would have been `fails`, so the count is one image above that li
 - torch 2.16.0+cu132, diffusers 0.43.0, transformers 5.27.1, NVIDIA RTX PRO 6000 Blackwell. 5.67 s per image (median).
 - The tool check passed, with exact identity swaps at both sites.
 
-One vision model labeled 72 shuffled 768 px copies, 64 new and 8 unchanged, without arms, prompts or key. The hash of the key was sent before labeling. The labeler knew the folder name `amplify` and part of the earlier swap outcomes. No person has checked the labels. Data: `results/krea2-swaps/amplify/`, `results/krea2-amplify/`.
+One vision model labeled 72 shuffled 768 px copies, 64 new and 8 unchanged, without arms, prompts or key. The hash of the key was sent before labeling. The labeler knew the folder name `amplify` and part of the earlier swap outcomes. A person has checked only a few of the labels ([human check](human-label-check.md)). Data: `results/krea2-swaps/amplify/`, `results/krea2-amplify/`.
 
 ## Natural differences between seeds
 
@@ -46,11 +46,28 @@ Paired test for missing concepts: 2 pairs with only the amplified image, 4 with 
 | Block 14, gain 3 | 1 of 8 | 0 of 8 |
 | Block 14, gain 8 | 0 of 8 | 1 of 8 |
 
-### Looser counts
+### Second main count: confirmed or probable
 
-These counts were chosen after the labels were known, or are weaker than the rule. They do not change the verdict.
+A [human check of 30 labels](human-label-check.md) contradicts no confirmed label and reads all 4 checked probable labels as present. Counts with probable plants therefore stand beside the confirmed counts. The fixed rule uses confirmed plants, so its verdict stays.
 
-- **Confirmed or probable:** 20 amplified and 15 random images show a listed plant other than the usual ones (7 against 2 pairs, p = 0.09). The difference comes from ti plant: 16 against 11 (6 against 1 pairs, p = 0.06), all at the probable level. Unchanged images show it in 3 of 8. More of a plant that is already there is not a new concept.
+| Listed plants other than the usual ones | Amplified | Random | Unchanged |
+|---|---|---|---|
+| Images with any | 20 of 32 | 15 of 32 | 4 of 8 |
+| Ti plant | 16 | 11 | 3 |
+| Calathea | 6 | 6 | 0 |
+| Croton | 2 | 4 | 2 |
+| Heliconia | 1 | 1 | 0 |
+| Bromeliad | 1 | 0 | 0 |
+| Images with a kind that unchanged images do not show | **7 of 32** | **7 of 32** | |
+
+- Any such plant: 7 against 2 pairs, one-sided p = 0.09. Ti plant drives the difference (6 against 1 pairs, p = 0.06). It is already in 3 of 8 unchanged images, so more of it is no new coverage. At this level croton is not new either.
+- Kinds that the unchanged images do not show: 5 against 5 pairs, p = 0.62. Amplification has no advantage in this reading.
+- The formula of the rule, applied to these counts, gives `mode replacement` for both forms.
+
+### Other counts
+
+These counts were chosen after the labels were known. They do not change the verdict.
+
 - **Red foliage as one group** (croton or ti plant, which are hard to separate): 17 against 14 (5 against 2 pairs, p = 0.23).
 - **Bromeliad** is probable once, with amplification after block 14 at gain 8. It is the only plant in the set that no earlier disturbance showed, and it is one image.
 - **Dieffenbachia**, off the list, is probable in 6 amplified, 1 random and 2 of 8 unchanged images.

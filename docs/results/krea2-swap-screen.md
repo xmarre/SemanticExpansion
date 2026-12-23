@@ -25,7 +25,7 @@ The check passed for both plants. Records: `results/krea2-swaps/checks/`.
 
 ## Observations
 
-Labels: one vision model labeled 768 px copies of both swap tests, 120 distinct images shuffled under random names, without arms, prompts or key. The hash of the key was sent before labeling. During part of the work the labeler could see a summary of the expected outcome, so the labels are blind to the arm and not to the general claim. Only confirmed plants count. No person has checked the labels. Labels, key and verdicts: `results/krea2-swaps/labels/`.
+Labels: one vision model labeled 768 px copies of both swap tests, 120 distinct images shuffled under random names, without arms, prompts or key. The hash of the key was sent before labeling. During part of the work the labeler could see a summary of the expected outcome, so the labels are blind to the arm and not to the general claim. Only confirmed plants count. A person has checked only a few labels of this project ([human check](human-label-check.md)). Labels, key and verdicts: `results/krea2-swaps/labels/`.
 
 Images of 8 in which the plant is confirmed:
 

@@ -14,7 +14,7 @@ Evidence class: exploratory, four plants, labels blind to the arm. The question,
 
 ## Observations
 
-One vision model labeled shuffled 768 px copies without arms, prompts or key. The hash of the key was sent before labeling. The labeler knew the name of the test and the outcomes of the earlier swap tests, but no outcome of this one. No person has checked the labels. Labels, key and verdicts: `results/krea2-swaps/added-tokens/`.
+One vision model labeled shuffled 768 px copies without arms, prompts or key. The hash of the key was sent before labeling. The labeler knew the name of the test and the outcomes of the earlier swap tests, but no outcome of this one. A person has checked only a few labels of this project ([human check](human-label-check.md)). Labels, key and verdicts: `results/krea2-swaps/added-tokens/`.
 
 | Added states | Images | Added plant confirmed | Banana-like plant |
 |---|---|---|---|
@@ -26,6 +26,8 @@ One vision model labeled shuffled 768 px copies without arms, prompts or key. Th
 | One averaged token, four plants × 4 images | 16 | 0 | 14 |
 | The four averaged tokens together | 8 | 0 | 5 |
 | One average of all four plants | 8 | 0 | 8 |
+
+With probable plants counted, all name tokens give 16 of 16 and one averaged token stays at 0 of 16. A [human check of 30 labels](human-label-check.md) contradicts no confirmed label and reads all 4 checked probable labels as present. Both verdicts are the same in both counts.
 
 By the fixed rules, `tokens` works and `compact` fails. The average over plants is **not read**, because its rule needs working single tokens.
 
@@ -45,7 +47,7 @@ By the fixed rules, `tokens` works and `compact` fails. The average over plants 
 
 Heliconia is unmistakable in these images, and the calibrated judge names it in all 5. The two traveller's palms rest on the label alone: they look like the tall banana-like plant of the default scene with a clearer stalk base, so they are the weaker cases. Without them, 6 of 24 remain.
 
-The 8 unchanged images here and the 24 of the [gap check](krea2-gap-check.md) confirm only Monstera. The same kind recurs over seeds, so each token acts more like a new fixed preference than like variety.
+The 8 unchanged images here and the 24 of the [gap check](krea2-gap-check.md) confirm only Monstera. With probable plants, ti plant is in 4 of these 8 unchanged images and philodendron in 1, so ti plant is not a new kind at that level. Heliconia stays new. The same kind recurs over seeds, so each token acts more like a new fixed preference than like variety.
 
 ## Interpretation
 

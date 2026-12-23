@@ -14,7 +14,7 @@ Evidence class: exploratory, two plants, 8 seeds, labels blind to the arm. The q
 
 ## Observations
 
-Labels: one vision model labeled 768 px copies of both swap tests, 120 distinct images shuffled under random names, without arms, prompts or key. The hash of the key was sent before labeling. During part of the work the labeler could see a summary of the expected outcome, so the labels are blind to the arm and not to the general claim. Only confirmed plants count. No person has checked the labels. Labels, key and verdicts: `results/krea2-swaps/labels/`.
+Labels: one vision model labeled 768 px copies of both swap tests, 120 distinct images shuffled under random names, without arms, prompts or key. The hash of the key was sent before labeling. During part of the work the labeler could see a summary of the expected outcome, so the labels are blind to the arm and not to the general claim. Only confirmed plants count. A person has checked only a few labels of this project ([human check](human-label-check.md)). Labels, key and verdicts: `results/krea2-swaps/labels/`.
 
 Images of 8 in which the target plant is confirmed. No other arm contains even a probable case:
 
@@ -26,7 +26,7 @@ Images of 8 in which the target plant is confirmed. No other arm contains even a
 | Generic, category and suffix tokens from the name-first prompt | 0 | 0 |
 | Generic, category tokens changed at random by the same length | 0 | 0 |
 
-- Neither plant is confirmed or probable in the arms of the other plant.
+- Neither plant is confirmed or probable in the arms of the other plant, so the target counts are the same with probable plants. Monstera in the generic images rises from 4 to 5 of 8.
 - **Default scene:** the banana-like plant is in 8 of 8 images of every rewriting arm and of the generic prompt. With the name first it is in 1 of 8 images for Alocasia and in 7 of 8 for traveller's palm.
 - **Monstera** is confirmed in 4 of 8 generic images and in 2 to 5 of 8 in the rewriting arms. These differences are within chance at this sample size.
 - **Layout, by eye by a reader who knew the arms:** the category swap changed the scene clearly in 4 of 8 Alocasia seeds and less for traveller's palm. The random change and the combined swap mostly kept it.

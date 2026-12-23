@@ -12,7 +12,7 @@ Evidence class: exploratory, four plants, two seeds, labels blind to the place a
 - torch 2.16.0+cu132, diffusers 0.43.0, transformers 5.27.1, NVIDIA RTX PRO 6000 Blackwell. 6.89 s per image (median).
 - Noise levels: steps 0 and 1 go from 1.00 to 0.90, steps 2 to 7 from 0.90 to 0.
 
-One vision model labeled 50 shuffled 768 px copies: 40 new images, 8 images of the named prompts and 2 of the plain prompt. A second blind pass compared 48 images with the plain image of their seed. The hashes of both keys were sent before the labels. The labeler knew the general question of the test, but no arm, protocol or outcome. No person has checked the labels. Data: `results/krea2-swaps/place/`, `results/krea2-place/`.
+One vision model labeled 50 shuffled 768 px copies: 40 new images, 8 images of the named prompts and 2 of the plain prompt. A second blind pass compared 48 images with the plain image of their seed. The hashes of both keys were sent before the labels. The labeler knew the general question of the test, but no arm, protocol or outcome. A person has checked only a few labels of this project ([human check](human-label-check.md)). Data: `results/krea2-swaps/place/`, `results/krea2-place/`.
 
 ## The writes were applied
 
@@ -27,7 +27,7 @@ Every planned step is present for every image. The tool check passed, with an ex
 
 ## Named identity
 
-`C` is a confirmed target plant, `–` an absent one. No target is probable or ambiguous. The plain image shows none of the four plants. The named image shows its plant in 8 of 8.
+`C` is a confirmed target plant, `–` an absent one. No target is probable or ambiguous, so the count with probable plants is the same. The plain image shows none of the four plants. The named image shows its plant in 8 of 8.
 
 | Place, steps | Cacao 16 | 17 | Papaya 16 | 17 | Moth orchid 16 | 17 | Lantana 16 | 17 | Sum | Reading |
 |---|---|---|---|---|---|---|---|---|---|---|

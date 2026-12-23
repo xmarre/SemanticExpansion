@@ -5,7 +5,7 @@ Evidence class: exploratory, four plants, two seeds, labels blind to the place, 
 **Results:**
 
 1. **Text rows inside the model can carry a named plant, but only in part.** Named text rows after block 7 in steps 2 to 7 give the plant in 5 of 8 images and mostly keep the plain scene. The limit for a transfer was 6. After block 14 they give 0 of 8.
-2. **Position and number of steps are not separated.** Named text in steps 2 to 3 gives the plant in 2 of 8 images, in steps 0 to 1 in 1 of 8. The 7 of 8 for steps 2 to 7 needs more than either short window.
+2. **Position and number of steps are not separated.** Named text in steps 2 to 3 gives the plant in 2 of 8 images (4 with probable ones), in steps 0 to 1 in 1 of 8. The 7 of 8 for steps 2 to 7 needs more than either short window.
 3. **Image rows after block 14 give 8 of 8, but with the whole named image.** This moves a picture and does not isolate a plant.
 4. **Natural differences between seeds do not point to plants in particular in the later steps.** An unrelated object overlaps with them as much as plant names do.
 
@@ -14,7 +14,7 @@ Evidence class: exploratory, four plants, two seeds, labels blind to the place, 
 - Plan `experiments/place-late.json`, code at `fb8f3be`: 40 images, seeds 16 and 17, batch size 2, no failed samples. Model, settings and donor are those of the first place test.
 - 11.0 s per image (median), because swaps inside the model also run the donor. The measurement of states took 4 minutes.
 - Every swap was applied: the next module read exactly the donor state in every planned step.
-- One vision model labeled 66 shuffled images: the 40 new ones, 8 of the named prompts, 2 of the plain prompt, and the 16 images with named text in steps 0 to 1 and 2 to 7. A second pass compared 64 pairs with the plain image. The hashes of all keys were sent first. The labeler recognized many repeated images. All 26 repeated images got the same confirmed plants, and all 24 repeated pairs the same levels. This agreement is therefore not independent. No person has checked the labels.
+- One vision model labeled 66 shuffled images: the 40 new ones, 8 of the named prompts, 2 of the plain prompt, and the 16 images with named text in steps 0 to 1 and 2 to 7. A second pass compared 64 pairs with the plain image. The hashes of all keys were sent first. The labeler recognized many repeated images. All 26 repeated images got the same confirmed plants, and all 24 repeated pairs the same levels. This agreement is therefore not independent. A person has checked only a few labels of this project ([human check](human-label-check.md)).
 - Data: `results/krea2-swaps/place-late/`, `results/krea2-place/`.
 
 ## Identity
@@ -32,7 +32,9 @@ Evidence class: exploratory, four plants, two seeds, labels blind to the place, 
 | `block.14.text`, 2 to 7 | – | – | – | – | – | – | – | – | **0 of 8** | No transfer shown |
 | `block.14.image`, 2 to 7 | C | C | C | C | C | C | C | C | **8 of 8** | Transfer, with the donor's picture |
 
-Steps 2 to 3 against 0 to 1, over 8 pairs of plant and seed: 2 pairs only in the later window, 1 only in the earlier one, one-sided p = 0.50.
+Confirmed or probable targets, as the second main count: `taps` in steps 2 to 3 gives **4 of 8**, in steps 4 to 7 **2 of 8**. All other arms stay the same. A [human check of 30 labels](human-label-check.md) contradicts no confirmed label and reads all 4 checked probable labels as present.
+
+Steps 2 to 3 against 0 to 1, over 8 pairs of plant and seed: confirmed, 2 pairs only in the later window and 1 only in the earlier one, one-sided p = 0.50. With probable targets, 3 against 0, p = 0.13. Position is not shown to matter in either count.
 
 ## Morphology, hybrids and scene
 

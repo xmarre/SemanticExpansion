@@ -13,7 +13,7 @@ Evidence class: exploratory, one category, 16 seeds per constructed arm, labels 
 - The tool check passed, with exact identity swaps and exact full replacement at `taps`.
 - Unchanged images for seeds 16 to 31 come from the [gap check](krea2-gap-check.md), with labels from an earlier session of the same model under the same criteria.
 
-One vision model labeled shuffled 768 px copies without arms, prompts or key. The hash of the key was sent before labeling. The labeler knew the name of the test and earlier swap outcomes, but not its design or outcome. No person has checked the labels. Data: `results/krea2-swaps/name-space/`, `results/krea2-name-space/`.
+One vision model labeled shuffled 768 px copies without arms, prompts or key. The hash of the key was sent before labeling. The labeler knew the name of the test and earlier swap outcomes, but not its design or outcome. A person has checked only a few labels of this project ([human check](human-label-check.md)). Data: `results/krea2-swaps/name-space/`, `results/krea2-name-space/`.
 
 ## States that are tied to a target
 
@@ -60,6 +60,20 @@ A second pass counted every plant that can be identified, on or off the list, in
 - Currant, Astilbe and horse chestnut also appear once each. They are not tropical, so they leave the category of the prompt.
 - The tall plant of the default scene is counted as not identified, because its family is undecided.
 - Sampled plants leave the default scene most often of the three arms with 16 constructed images. Most images that leave it show a plant without a clear kind, a hybrid or an unreal plant.
+
+## Second main count: confirmed or probable
+
+A [human check of 30 labels](human-label-check.md) contradicts no confirmed label and reads all 4 checked probable labels as present. The fixed rules use confirmed plants, so the verdicts above stay.
+
+| Arm | Images | New, confirmed | New, with probable | Kinds that no unchanged image shows at the same level |
+|---|---|---|---|---|
+| Rebuilt from other plants | 16 | 3 (target) | 5 (target) | |
+| Sampled plants | 16 | 0 | 2 | Alocasia 1 |
+| Sampled random | 16 | 3 | 4 | Heliconia 1 |
+| Sampled other | 16 | 4 | 10 | Heliconia 3, bromeliad 2, croton 2, fan palm 1 |
+| Mean of plants | 8 | 0 | 0 | none |
+
+The unchanged images for these seeds show ti plant 5 times, and calathea and philodendron once each. With this count the formula of the rule gives `undecided` for the rebuilt states and for sampled plants, in place of `fails`. States sampled from plant names still give the fewest new kinds of the three sampled arms. States of animals and objects give the most, beside an unchanged default scene, so more kinds here do not come from plant directions.
 
 ## Encoder report
 
