@@ -121,4 +121,4 @@ python -m semantic_expansion.baseline expand --text-encoder <model folder>
 python -m semantic_expansion.baseline run --arms turbo-native raw-native --turbo <file> --raw <file> --text-encoder <file> --tokenizer <folder> --vae <file> --profile pilot
 ```
 
-`run` writes images and contact sheets to `runs/`, which Git ignores. It copies the manifest, prompts, image records and a timing summary to `results/krea2-baseline/<run_id>/`. A repeated `run` command continues an interrupted run. It refuses to mix different code commits, weights or settings in one run directory.
+`run` writes images and contact sheets to `runs/`, which Git ignores. It copies the manifest, prompts, image records and a timing summary to `results/krea2-baseline/<run_id>/`. `runs/<run_id>/progress.txt` shows the image count, speed and time left after each batch. A repeated `run` command continues an interrupted run. It refuses to mix different code commits, weights or settings in one run directory.
