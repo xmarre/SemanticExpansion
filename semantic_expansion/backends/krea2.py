@@ -25,8 +25,6 @@ import torch
 from PIL import Image
 
 TAP_LAYERS = (2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35)
-TEXT_ENCODER_ID = "Qwen/Qwen3-VL-4B-Instruct"
-VAE_ID = "Qwen/Qwen-Image"
 VAE_SCALE = 8
 PATCH = 2
 PIXELS_PER_TOKEN = VAE_SCALE * PATCH
@@ -221,23 +219,48 @@ def resolve_weight_files(source: str | Path) -> list[Path]:
     raise FileNotFoundError(f"no safetensors files found at {path}")
 
 
-def inspect_weights(files: Sequence[Path]) -> dict[str, int]:
-    """Read only the headers. Return the parameter count for each storage dtype and reject quantized files."""
+QUANTIZATION_MARKERS = ("scale_weight", "scaled_fp8", "comfy_quant", "weight_scale", "SCB", "quant_state")
+
+
+def inspect_weights(files: Sequence[Path], allow_scaled_fp8: bool = False) -> dict[str, int]:
+    """Read only the headers. Return the parameter count for each storage dtype and reject quantized files.
+
+    ``allow_scaled_fp8`` accepts ComfyUI's scaled FP8 layout, which ``expand_scaled_fp8`` can read.
+    """
     from safetensors import safe_open
 
     counts: dict[str, int] = {}
-    markers = ("scale_weight", "scaled_fp8", "comfy_quant", "weight_scale", "SCB", "quant_state")
+    allowed = {"BF16", "F16", "F32"}
     for file in files:
         with safe_open(file, framework="pt") as handle:
             for key in handle.keys():
-                if key.endswith(markers):
+                if key.endswith(QUANTIZATION_MARKERS):
+                    if allow_scaled_fp8 and key.endswith((".weight_scale", ".comfy_quant")):
+                        allowed |= {"F8_E4M3"}
+                        continue
                     raise WeightFormatError(f"{file.name} is quantized: found {key}")
                 view = handle.get_slice(key)
                 counts[view.get_dtype()] = counts.get(view.get_dtype(), 0) + math.prod(view.get_shape())
-    unsupported = set(counts) - {"BF16", "F16", "F32"}
+    unsupported = set(counts) - allowed
     if unsupported:
         raise WeightFormatError(f"unsupported storage dtypes {sorted(unsupported)}; use BF16 or F32 weights")
     return counts
+
+
+def expand_scaled_fp8(state: dict[str, torch.Tensor], dtype: torch.dtype) -> dict[str, torch.Tensor]:
+    """Expand ComfyUI scaled FP8 weights with ``weight * weight_scale``. The FP8 rounding error remains."""
+    result = {}
+    for key, value in state.items():
+        if key.endswith((".weight_scale", ".comfy_quant")):
+            continue
+        if value.dtype == torch.float8_e4m3fn:
+            settings = state.get(f"{key.removesuffix('.weight')}.comfy_quant")
+            layout = json.loads(bytes(settings.cpu().tolist()).rstrip(b"\0 ")) if settings is not None else {}
+            if layout.get("format") != "float8_e4m3fn" or f"{key}_scale" not in state:
+                raise WeightFormatError(f"{key} does not use the supported scaled FP8 layout: {layout}")
+            value = value.to(torch.float32) * state[f"{key}_scale"].to(torch.float32)
+        result[key] = value.to(dtype)
+    return result
 
 
 def sha256_file(path: Path, use_cache: bool = True) -> str:
@@ -259,13 +282,15 @@ def sha256_file(path: Path, use_cache: bool = True) -> str:
     return digest
 
 
-def component_record(name: str, source: str, files: Sequence[Path], compute_dtype: torch.dtype) -> dict:
+def component_record(
+    name: str, source: str, files: Sequence[Path], compute_dtype: torch.dtype, allow_scaled_fp8: bool = False
+) -> dict:
     """Describe one model component for the run manifest.
 
     One file is identified by its SHA-256. Several files are identified by the SHA-256 of their sorted
     ``name digest`` lines.
     """
-    precision = "+".join(sorted(inspect_weights(files))).lower()
+    precision = "+".join(sorted(inspect_weights(files, allow_scaled_fp8))).lower()
     digests = [f"{file.name} {sha256_file(file)}\n" for file in sorted(files)]
     combined = digests[0].split()[1] if len(digests) == 1 else hashlib.sha256("".join(digests).encode()).hexdigest()
     return {
@@ -277,10 +302,14 @@ def component_record(name: str, source: str, files: Sequence[Path], compute_dtyp
     }
 
 
-def local_model_dir(source: str, subfolder: str | None = None) -> Path:
-    """Return a local folder for a path or a Hugging Face repository id. Download only the files that are needed."""
+def local_model(source: str, subfolder: str | None = None, allow_download: bool = False) -> Path:
+    """Return a local file or folder. Fetch a Hugging Face repository id only when ``allow_download`` is set."""
     path = Path(source).expanduser()
+    if path.is_file():
+        return path
     if not path.is_dir():
+        if not allow_download:
+            raise FileNotFoundError(f"{source} is not a local file or folder, and downloads are disabled")
         from huggingface_hub import snapshot_download
 
         prefix = f"{subfolder}/" if subfolder else ""
@@ -316,6 +345,44 @@ def load_transformer(source: str | Path, device="cuda", dtype=torch.bfloat16, mo
     return model.eval().requires_grad_(False)
 
 
+# The text settings of Qwen/Qwen3-VL-4B-Instruct. A single weight file does not contain them.
+QWEN3_VL_4B_TEXT = {
+    "vocab_size": 151936,
+    "hidden_size": 2560,
+    "intermediate_size": 9728,
+    "num_hidden_layers": 36,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "max_position_embeddings": 262144,
+    "rms_norm_eps": 1e-6,
+    "rope_theta": 5_000_000,
+    "rope_scaling": {"rope_type": "default", "mrope_interleaved": True, "mrope_section": [24, 20, 20]},
+}
+
+
+def load_text_model(file: Path, device="cuda", dtype=torch.bfloat16, text_config: dict | None = None):
+    """Load the language model from one ComfyUI Qwen3-VL file, full precision or scaled FP8."""
+    from safetensors.torch import load_file
+    from transformers import Qwen3VLTextModel
+    from transformers.models.qwen3_vl.configuration_qwen3_vl import Qwen3VLTextConfig
+
+    inspect_weights([file], allow_scaled_fp8=True)
+    raw = load_file(file, device=str(device))
+    if not any(key.startswith("model.visual.") for key in raw):
+        raise WeightFormatError(f"{file.name} has no vision tensors, so it is a Qwen3 text model and not Qwen3-VL")
+    text = {
+        key.removeprefix("model.").removeprefix("language_model."): raw[key]
+        for key in raw
+        if key.startswith("model.") and not key.startswith("model.visual.")
+    }
+    config = Qwen3VLTextConfig(**(text_config or QWEN3_VL_4B_TEXT))
+    with torch.device(device):
+        model = Qwen3VLTextModel(config).to(dtype)
+    model.load_state_dict(expand_scaled_fp8(text, dtype), strict=True)
+    return model
+
+
 class TextEncoder:
     """Qwen3-VL-4B with Krea 2's template, padding layout and 12 hidden-state taps."""
 
@@ -337,11 +404,15 @@ class TextEncoder:
             raise ValueError(f"the tokenizer gives template lengths {lengths}; Krea 2 requires [34, 5]")
 
     @classmethod
-    def load(cls, folder: Path, device="cuda", dtype=torch.bfloat16) -> TextEncoder:
+    def load(cls, source: Path, tokenizer: Path, device="cuda", dtype=torch.bfloat16) -> TextEncoder:
+        """Load a Hugging Face model folder or one ComfyUI file. Only the language model is used."""
         from transformers import AutoTokenizer, Qwen3VLModel
 
-        model = Qwen3VLModel.from_pretrained(folder, dtype=dtype).to(device).eval().requires_grad_(False)
-        return cls(AutoTokenizer.from_pretrained(folder), model)
+        if source.is_dir():
+            model = Qwen3VLModel.from_pretrained(source, dtype=dtype).to(device)
+        else:
+            model = load_text_model(source, device, dtype)
+        return cls(AutoTokenizer.from_pretrained(tokenizer), model.eval().requires_grad_(False))
 
     @torch.no_grad()
     def encode(self, prompts: Sequence[str]) -> TextConditioning:
@@ -357,10 +428,19 @@ class Decoder:
         self.vae = vae
 
     @classmethod
-    def load(cls, folder: Path, device="cuda", dtype=torch.bfloat16) -> Decoder:
+    def load(cls, source: Path, device="cuda", dtype=torch.bfloat16) -> Decoder:
+        """Load a diffusers folder or one file with the original tensor names."""
         from diffusers import AutoencoderKLQwenImage
+        from diffusers.loaders.single_file_utils import convert_wan_vae_to_diffusers
+        from safetensors.torch import load_file
 
-        vae = AutoencoderKLQwenImage.from_pretrained(folder, torch_dtype=dtype)
+        if source.is_dir():
+            vae = AutoencoderKLQwenImage.from_pretrained(source, torch_dtype=dtype)
+        else:
+            inspect_weights([source])
+            vae = AutoencoderKLQwenImage()
+            vae.load_state_dict(convert_wan_vae_to_diffusers(load_file(source)), strict=True)
+            vae = vae.to(dtype)
         return cls(vae.to(device).eval().requires_grad_(False))
 
     @torch.no_grad()
