@@ -64,6 +64,12 @@ Interpretation limits:
 - For a fixed prompt, the encoder output and the fused text are constant across diffusion seeds, up to the input of the first transformer block. Differences between seeds then come from noise that interacts with this constant state, so states before block 0 cannot predict them. From the output of block 0 on, text tokens have attended to the noisy image and can differ between seeds. Test natural flow there.
 - A constant conditioning state can still give a multimodal image distribution, and a deterministic change can move probability between its modes. Test deterministic and stochastic interventions separately. Per-sample semantic randomness is a hypothesis, not a requirement.
 
+Facts about the Krea 2 text path that constrain the controls (source and commits: `docs/architecture/krea2-conditioning.md`):
+
+- The text encoder is causal. In `tropical plants, monstera`, the states of the `tropical plants` tokens equal those of the generic prompt. A swap of that span from that donor is an identity swap, not a failed treatment. A category-span donor must put the name before the category.
+- After the encoder, text tokens have no order. Token positions matter only inside the encoder. Token count and mask still matter after it.
+- `same_prompt_donor` uses the same prompt with another seed, and separates the donor concept from the donor layout. `full_state_replacement` is a positive control: replacing all text rows and the mask before block 0 must reproduce the donor-prompt image. If it does not, the tooling is wrong.
+
 Each intervention declares whether token count, attention mask, token positions, layer stack, context words and model state are matched. `differs` is allowed, but the text of the result must name it as a possible explanation.
 
 ## Raw and Turbo
