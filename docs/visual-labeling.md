@@ -45,7 +45,7 @@ These two fields in `extra` are separate from the label levels. They never raise
 
 ## Use in results
 
-- Confirmed labels are the primary count. Confirmed plus probable is a sensitivity result. Ambiguous groups are reported and never counted as a presence.
+- Report the confirmed count and the confirmed-plus-probable count side by side as main results, and state it when they lead to different verdicts. A [human check](results/human-label-check.md) found the confirmed level stricter than a person's reading. A protocol that fixed one of them as primary before its images existed keeps that rule for its verdict. Ambiguous groups are reported and never counted as a presence.
 - "Accessible by name" and "present under the generic prompt" use the same level. A comparison of confirmed named images with probable generic images is not valid.
 - Records use the `visual_label` schema.
 
