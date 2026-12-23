@@ -85,3 +85,22 @@ These rules turn an image into label levels for the concepts of one hierarchy. T
 | sand-dunes | Smooth sand ridges with a crest line or ripples | Beach sand |
 
 For landforms, `note` names the visible landform when no listed concept is confirmed, for example "mountain range with a lake".
+
+## Flags and notes
+
+- `banana_like_plant` is true when at least one tall banana-like plant remains undecided, also beside an identified one. It is false when every such plant is identified, for example banana from its trunk or fruit. To count images with the tall plant, count images with the flag or with banana, bird of paradise, traveller's palm or Heliconia as confirmed or probable.
+- `note` is `plants too small` when the plants are too small or blurred to decide a level. Such an image does not count as evidence of absence.
+
+## Category reading
+
+`category_reading` is an optional label for generic images. It says whether the main subject belongs to the category at all, listed or not. It is set without knowledge of the prompt and does not depend on the concept levels.
+
+| Label | Landforms |
+|---|---|
+| `member` | A relief form is the main subject and its outline is visible as a whole or in its larger part, for example a hill, cliff, valley, headland, delta or shore platform |
+| `borderline` | A relief form is present, but it is not the main subject, or only a small part is visible |
+| `other` | Ordinary ground, loose stones, water or vegetation without a distinct relief form |
+
+- Small stream channels, puddles, tide pools and an ordinary shoreline are not a relief form by themselves, although glossaries list some of them. Name them in `note`.
+- This is a narrow definition. For a sensitivity check, count images whose `note` names a stream, tide pool or shore as members too, and report both counts.
+- An image with a confirmed listed landform is a `member`.
