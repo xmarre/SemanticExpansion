@@ -12,6 +12,7 @@ from typing import Sequence
 import numpy as np
 
 MIN_SENSITIVITY = 0.3
+MIN_NAMED_UNITS = 10
 
 
 def rates(counts: np.ndarray) -> np.ndarray:
@@ -133,6 +134,9 @@ def compare_arms(
     names count as 'other'.
 
     Each draw also resamples the calibration matrix, so intervals include judge uncertainty.
+
+    ``support`` counts the units with at least one named concept. Below ``MIN_NAMED_UNITS`` the coverage
+    estimate rests on almost no evidence, and ``sufficient`` is false: do not report it as a result.
     """
     calibration_counts, index = merge_undetectable(calibration_counts)
     size = len(calibration_counts)
@@ -175,4 +179,6 @@ def compare_arms(
             if k != reference:
                 row["difference"] = summary(point[k][name] - point[reference][name], [s[k][name] - s[reference][name] for s in samples])
             result[k][name] = row
+        named = int((per_unit[k][:, :-1].sum(1) > 0).sum())
+        result[k]["support"] = {"units": len(units), "named_units": named, "sufficient": named >= MIN_NAMED_UNITS}
     return result
