@@ -18,6 +18,7 @@ from semantic_expansion import records
 
 MIN_NAMED_SHARE = 2 / 3
 MIN_GENERIC_LABELS = 10
+FIRST_STAGE = 24
 
 LEVELS = ("confirmed", "probable", "ambiguous")
 # Levels that count as shown: in named images, in generic images. "primary" and "lenient" treat both alike.
@@ -59,11 +60,15 @@ def upper_bound(successes: int, images: int) -> float:
 
 
 def near_zero(rows: Sequence[dict], drawn: Sequence[str], concepts: int) -> dict:
-    """The rule for defaults that show almost nothing from the list. Rows need ``category_reading``."""
-    n = len(rows)
+    """The rule for defaults that show almost nothing from the list. Rows need ``category_reading``.
+
+    Rows are in seed order. The first 24 decide the scope and the reading, and later ones only add to the coverage.
+    ``extra.broad_member`` marks an image that is a member only under a wider definition of the category.
+    """
+    n, first = len(rows), rows[:FIRST_STAGE]
     clear = [set(row["clear"]) & set(drawn) for row in rows]
     shown = sum(map(bool, clear))
-    readings = Counter(row["category_reading"] for row in rows)
+    readings = Counter(row["category_reading"] for row in first)
     if set(readings) - {"member", "borderline", "other"}:
         raise ValueError(f"unknown category readings: {sorted(readings)}")
     members = readings["member"]
@@ -74,19 +79,23 @@ def near_zero(rows: Sequence[dict], drawn: Sequence[str], concepts: int) -> dict
         "shown": sorted(set().union(*clear)),
         "category_reading": dict(sorted(readings.items())),
     }
-    if 1 - upper_bound(n - members, n) > 0.5:
-        reading = "recognized"
-    elif upper_bound(members, n) < 0.5:
-        reading = "read as something else"
-    else:
-        reading = "undecided"
-    if sum(map(len, clear)) >= MIN_GENERIC_LABELS or len(drawn) < MIN_NAMED_SHARE * concepts:
+    broad = members + sum(
+        row["category_reading"] != "member" and bool(row.get("extra", {}).get("broad_member")) for row in first
+    )
+    result["broad_members"] = broad
+
+    def read(count: int) -> str:
+        if 1 - upper_bound(len(first) - count, len(first)) > 0.5:
+            return "recognized"
+        return "read as something else" if upper_bound(count, len(first)) < 0.5 else "undecided"
+
+    if sum(map(len, clear[:FIRST_STAGE])) >= MIN_GENERIC_LABELS or len(drawn) < MIN_NAMED_SHARE * concepts:
         verdict = "outside the scope of this rule"
     elif upper_bound(shown, n) < 0.2:
         verdict = "near-zero coverage"
     else:
         verdict = "low coverage, undecided"
-    return {**result, "reading": reading, "verdict": verdict}
+    return {**result, "reading": read(members), "broad_reading": read(broad), "verdict": verdict}
 
 
 def analyze(concepts: Sequence[str], prompts: dict[str, dict], images: Sequence[dict], labels: dict[str, dict],
@@ -183,7 +192,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.prompt:
         if drawn is None or args.prompt not in prompts:
             parser.error("--prompt needs --named-from and a prompt id of this run and hierarchy")
-        rows = [labels[i["image_id"]] for i in images if i["prompt_id"] == args.prompt and i["status"] == "ok"]
+        rows = [labels[i["image_id"]] for i in sorted(images, key=lambda i: i["seed"])
+                if i["prompt_id"] == args.prompt and i["status"] == "ok"]  # fmt: skip
         print(json.dumps(near_zero(rows, drawn, len(concepts)), indent=2))
         return 0
     result = analyze(concepts, prompts, images, labels, drawn)

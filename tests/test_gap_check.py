@@ -82,5 +82,10 @@ def test_near_zero_rule_separates_coverage_from_category_reading():
     assert verdict(1, 16) == verdict(0, 8) == ("near-zero coverage", "undecided")
     assert verdict(2, 24)[0] == "low coverage, undecided"
     assert verdict(4, 48, n=48)[0] == "near-zero coverage" and verdict(5, 48, n=48)[0] == "low coverage, undecided"
+    late = [{"clear": [], "category_reading": "member"}] * 24 + [{"clear": [], "category_reading": "other"}] * 24
+    assert gap_check.near_zero(late, NAMES[:19], 21)["reading"] == "recognized"
+    broad = [{"clear": [], "category_reading": "other", "extra": {"broad_member": True}}] * 24
+    result = gap_check.near_zero(broad, NAMES[:19], 21)
+    assert (result["reading"], result["broad_reading"]) == ("read as something else", "recognized")
     assert verdict(5, 24, labels=2)[0] == "outside the scope of this rule"
     assert gap_check.upper_bound(0, 24) == pytest.approx(1 - 0.05 ** (1 / 24))

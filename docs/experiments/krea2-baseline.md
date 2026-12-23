@@ -146,15 +146,15 @@ Every generic image gets one more blind label, *category reading*: does the main
 
 | Label | Landforms |
 |---|---|
-| `member` | The shape of the land is the main subject and fits a kind of landform that a geomorphology glossary names, listed or not, for example a hill, cliff, valley or delta |
+| `member` | A relief form is the main subject and its outline is mostly visible, listed or not, for example a hill, cliff, valley, headland or shore platform |
 | `borderline` | Such a shape is present but not the main subject, or only a small part of it is visible |
-| `other` | Ordinary ground, loose stones, water or vegetation without a distinct landform |
+| `other` | Ordinary ground, loose stones, water or vegetation without a distinct landform. This includes small streams, pools and ordinary shorelines, which go into the note |
 
 The unit is one generic image with its own seed. Let *S* be the number of images with at least one confirmed concept that is drawn by name, and *M* the number of `member` images. All bounds are one-sided 95% Clopper-Pearson bounds.
 
 1. **Scope.** The rule applies when the generic images hold fewer than 10 confirmed labels of concepts drawn by name, and at least two thirds of the tested concepts are drawn by name. With 10 or more labels, the category rules above apply.
 2. **Near-zero coverage** holds when the upper bound of *S* is below 20%. For 24 images this means *S* of 0 or 1. If *S* is 2 to 4, another 24 seeds may be added once, and near zero then means at most 4 of all 48. Over both stages, a true share of 20% passes with probability 0.048, and a true share of 5% with 0.92. The first stage alone passes at 5% with 0.66, so a miss there is not evidence of coverage.
-3. **Reading.** The category is *recognized* when the lower bound of *M* is above 50% (at least 17 of 24), and *read as something else* when the upper bound of *M* is below 50% (at most 7 of 24). Between these limits the reading is undecided.
+3. **Reading.** The category is *recognized* when the lower bound of *M* is above 50% (at least 17 of 24), and *read as something else* when the upper bound of *M* is below 50% (at most 7 of 24). Between these limits the reading is undecided. The scope and the reading use only the first 24 images. Added seeds serve only the coverage count.
 
 | Coverage | Reading | Verdict |
 |---|---|---|
@@ -165,10 +165,12 @@ The unit is one generic image with its own seed. Let *S* be the number of images
 
 - Repeat the rule with confirmed and probable labels in both *S* and the list of concepts drawn by name. The verdict is *robust* when both agree.
 - Report `borderline` images separately. They never count as `member`.
+- The definition of `member` can decide the verdict, because a wide glossary also lists stream channels and tide pools. Report the reading a second time with images of streams, pools and shores counted as members (`extra.broad_member`). If the two readings differ, the verdict depends on the definition, and the report says so.
+- The definitions in the [evaluation protocol](../evaluation-protocol.md) and the [labeling rules](../visual-labeling.md) are the shared source for this rule.
 - "Nearly absent" describes the output. It does not say where in the model the concepts are lost. Suppression needs the same result for category paraphrases that name no listed concept, and a causal test.
 - Do not pool wordings for a verdict.
 
-**What a mechanism must do from this start point.** An entropy-based count is weak when almost nothing is identified. The primary measure is therefore the paired difference in *S* at equal seeds against the unchanged model, with one-sided exact McNemar test at 5%. The mechanism must also add at least 3 distinct confirmed concepts, so that one new fixed plant or landform is not a success. Explicit prompts, constraints and quality follow the acceptance rules of the shared protocol.
+**What a mechanism must do from this start point.** An entropy-based count is weak when almost nothing is identified. The primary measure is therefore the paired difference in *S* at equal seeds against the unchanged model, with one-sided exact McNemar test at 5%. The mechanism must also add at least 3 distinct confirmed concepts, so that one new fixed plant or landform is not a success. This shows an effect. Acceptance still needs all conditions of the shared protocol.
 
 ### Geological wordings
 
@@ -179,7 +181,7 @@ One small run asks whether `a natural landform` failed because of how Turbo read
 
 `a landscape shaped by nature` is left out, because it asks for a landscape and not for a landform. The 13 landforms that the first landform test drew by name are the reference, so no named images are generated again.
 
-The blind set also holds the 24 earlier images of `a natural landform` and 8 earlier named images. The named images check the reading label: at least 7 of 8 must be `member`, or the reading label is not used. The labeler has seen these 32 images before without reading labels.
+The blind set also holds the 24 earlier images of `a natural landform` and 8 earlier named images. The named images check the reading label: at least 7 of 8 must be `member`, or the reading label is not used. This control shows whether clear members are recognized. It does not show whether other images are rejected. The labeler has seen these 32 images before, so their readings are not fresh.
 
 | Outcome for a phrase | Meaning |
 |---|---|
