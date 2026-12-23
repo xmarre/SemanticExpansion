@@ -24,6 +24,7 @@ RECORD_TYPES = (
     "image",
     "intervention",
     "judgment",
+    "visual_label",
     "calibration",
     "measurement",
 )
