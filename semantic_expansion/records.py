@@ -82,15 +82,19 @@ def _unique(items: Iterable[str], what: str) -> set[str]:
 
 
 def check_concepts(hierarchies: list[dict]) -> None:
-    """Check ids, groups and lookalikes, and that no name or domain leaks between splits."""
+    """Check ids, groups and lookalikes, transfer levels, and that no name leaks between splits."""
     _unique((h["hierarchy_id"] for h in hierarchies), "hierarchy_id")
     _unique((c["concept_id"] for h in hierarchies for c in h["concepts"]), "concept_id")
     name_split: dict[str, str] = {}
-    domain_split: dict[str, str] = {}
+    dev_domains = {h["domain"] for h in hierarchies if h["split"] == "development"}
     for h in hierarchies:
         hid, split = h["hierarchy_id"], h["split"]
-        if domain_split.setdefault(h["domain"], split) != split:
-            raise RecordError(f"domain {h['domain']} is in splits {domain_split[h['domain']]} and {split}")
+        if split == "development":
+            level = "development"
+        else:
+            level = "unseen_category" if h["domain"] in dev_domains else "unseen_domain"
+        if h["transfer_level"] != level:
+            raise RecordError(f"{hid}: transfer_level must be {level}, because of its split and domain {h['domain']}")
         groups = {g["group_id"] for g in h.get("groups", [])}
         ids = {c["concept_id"] for c in h["concepts"]}
         for c in h["concepts"]:

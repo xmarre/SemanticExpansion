@@ -1,0 +1,417 @@
+{
+  "schema_version": "1.0",
+  "hierarchy_id": "fabrics",
+  "domain": "textiles",
+  "split": "validation",
+  "transfer_level": "unseen_domain",
+  "generic_prompt": "a piece of fabric",
+  "generic_paraphrases": [
+    "a textile",
+    "cloth"
+  ],
+  "membership_rule": "Any textile or textile-like sheet, told apart by weave, finish, pattern or decoration. An image can show one material with one pattern, so two labels can both be correct.",
+  "groups": [
+    {
+      "group_id": "pattern",
+      "label": "Woven or printed patterns"
+    },
+    {
+      "group_id": "surface",
+      "label": "Surface and finish"
+    },
+    {
+      "group_id": "openwork",
+      "label": "Openwork and loops"
+    },
+    {
+      "group_id": "decorated",
+      "label": "Decorated and pieced"
+    }
+  ],
+  "concepts": [
+    {
+      "concept_id": "fabrics.tartan",
+      "prompt_name": "tartan fabric",
+      "aliases": [
+        "plaid"
+      ],
+      "group": "pattern",
+      "visual_cues": [
+        "crossed bands in several colors",
+        "repeat grid",
+        "visible color overlap"
+      ],
+      "lookalikes": [
+        "fabrics.gingham",
+        "fabrics.houndstooth"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/01z1sv",
+        "scope_note": "tartan"
+      }
+    },
+    {
+      "concept_id": "fabrics.gingham",
+      "prompt_name": "gingham fabric",
+      "group": "pattern",
+      "visual_cues": [
+        "even checks in one color and white",
+        "half-tone overlaps",
+        "plain weave"
+      ],
+      "lookalikes": [
+        "fabrics.tartan"
+      ],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "fabrics.houndstooth",
+      "prompt_name": "houndstooth fabric",
+      "group": "pattern",
+      "visual_cues": [
+        "broken four-point checks",
+        "two tones",
+        "tooth-like edges"
+      ],
+      "lookalikes": [
+        "fabrics.gingham"
+      ],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "fabrics.polka-dot",
+      "prompt_name": "polka dot fabric",
+      "group": "pattern",
+      "visual_cues": [
+        "round dots of equal size",
+        "regular spacing",
+        "plain ground"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/04vtz0",
+        "scope_note": "polka dot"
+      }
+    },
+    {
+      "concept_id": "fabrics.paisley",
+      "prompt_name": "paisley fabric",
+      "group": "pattern",
+      "visual_cues": [
+        "curved teardrop motifs",
+        "dense small ornament inside",
+        "swirling layout"
+      ],
+      "lookalikes": [
+        "fabrics.batik"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/01b_cr",
+        "scope_note": "paisley (pattern)"
+      }
+    },
+    {
+      "concept_id": "fabrics.camouflage",
+      "prompt_name": "camouflage fabric",
+      "group": "pattern",
+      "visual_cues": [
+        "irregular blotches",
+        "three or more muted tones",
+        "no regular repeat"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/09l63h",
+        "scope_note": "military camouflage"
+      }
+    },
+    {
+      "concept_id": "fabrics.batik",
+      "prompt_name": "batik fabric",
+      "group": "pattern",
+      "visual_cues": [
+        "fine crackle lines",
+        "layered dye colors",
+        "soft-edged motifs"
+      ],
+      "lookalikes": [
+        "fabrics.paisley",
+        "fabrics.ikat"
+      ],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "fabrics.ikat",
+      "prompt_name": "ikat fabric",
+      "group": "pattern",
+      "visual_cues": [
+        "feathered, blurred pattern edges",
+        "geometric repeat",
+        "yarn-dyed look"
+      ],
+      "lookalikes": [
+        "fabrics.batik"
+      ],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "fabrics.denim",
+      "prompt_name": "denim fabric",
+      "group": "surface",
+      "visual_cues": [
+        "diagonal weave",
+        "blue face with white yarns",
+        "contrast stitching"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0hgr6",
+        "scope_note": "denim"
+      }
+    },
+    {
+      "concept_id": "fabrics.velvet",
+      "prompt_name": "velvet fabric",
+      "group": "surface",
+      "visual_cues": [
+        "dense short pile",
+        "strong light and dark folds",
+        "soft sheen"
+      ],
+      "lookalikes": [
+        "fabrics.satin",
+        "fabrics.suede"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/011ljn",
+        "scope_note": "velvet"
+      }
+    },
+    {
+      "concept_id": "fabrics.satin",
+      "prompt_name": "satin fabric",
+      "group": "surface",
+      "visual_cues": [
+        "smooth glossy face",
+        "bright flowing highlights",
+        "soft folds"
+      ],
+      "lookalikes": [
+        "fabrics.velvet"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/02xhmrh",
+        "scope_note": "satin"
+      }
+    },
+    {
+      "concept_id": "fabrics.suede",
+      "prompt_name": "suede",
+      "group": "surface",
+      "visual_cues": [
+        "matte brushed nap",
+        "finger marks",
+        "no weave"
+      ],
+      "lookalikes": [
+        "fabrics.velvet"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/016qdn",
+        "scope_note": "suede"
+      }
+    },
+    {
+      "concept_id": "fabrics.linen",
+      "prompt_name": "linen fabric",
+      "group": "surface",
+      "visual_cues": [
+        "visible plain weave",
+        "uneven thread thickness",
+        "sharp creases"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0fkqd",
+        "scope_note": "linen"
+      }
+    },
+    {
+      "concept_id": "fabrics.corduroy",
+      "prompt_name": "corduroy fabric",
+      "group": "surface",
+      "visual_cues": [
+        "parallel raised cords",
+        "soft pile",
+        "regular grooves"
+      ],
+      "lookalikes": [
+        "fabrics.velvet"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/046v6z",
+        "scope_note": "corduroy"
+      }
+    },
+    {
+      "concept_id": "fabrics.lace",
+      "prompt_name": "lace fabric",
+      "group": "openwork",
+      "visual_cues": [
+        "open net ground",
+        "floral thread motifs",
+        "scalloped edge"
+      ],
+      "lookalikes": [
+        "fabrics.crochet"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0m95s",
+        "scope_note": "lace"
+      }
+    },
+    {
+      "concept_id": "fabrics.crochet",
+      "prompt_name": "crochet fabric",
+      "group": "openwork",
+      "visual_cues": [
+        "thick looped yarn",
+        "visible holes",
+        "rounded or square motifs"
+      ],
+      "lookalikes": [
+        "fabrics.lace",
+        "fabrics.knitted"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0230w",
+        "scope_note": "crochet"
+      }
+    },
+    {
+      "concept_id": "fabrics.knitted",
+      "prompt_name": "knitted fabric",
+      "aliases": [
+        "knit fabric"
+      ],
+      "group": "openwork",
+      "visual_cues": [
+        "rows of V-shaped stitches",
+        "cables or ribs",
+        "stretchy look"
+      ],
+      "lookalikes": [
+        "fabrics.crochet"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/047fr",
+        "scope_note": "knitting"
+      }
+    },
+    {
+      "concept_id": "fabrics.quilt",
+      "prompt_name": "a patchwork quilt",
+      "group": "decorated",
+      "visual_cues": [
+        "pieced fabric blocks",
+        "stitched quilting lines",
+        "padded surface"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0m8q5",
+        "scope_note": "quilt"
+      }
+    },
+    {
+      "concept_id": "fabrics.embroidery",
+      "prompt_name": "embroidered fabric",
+      "group": "decorated",
+      "visual_cues": [
+        "raised thread motifs",
+        "satin or chain stitches",
+        "plain ground cloth"
+      ],
+      "lookalikes": [
+        "fabrics.cross-stitch",
+        "fabrics.tapestry"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/02qfx",
+        "scope_note": "embroidery"
+      }
+    },
+    {
+      "concept_id": "fabrics.cross-stitch",
+      "prompt_name": "cross-stitch fabric",
+      "group": "decorated",
+      "visual_cues": [
+        "small X-shaped stitches",
+        "pixel-like image",
+        "even-weave ground"
+      ],
+      "lookalikes": [
+        "fabrics.embroidery"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/01mv9",
+        "scope_note": "cross-stitch"
+      }
+    },
+    {
+      "concept_id": "fabrics.tapestry",
+      "prompt_name": "a woven tapestry",
+      "group": "decorated",
+      "visual_cues": [
+        "pictorial woven scene",
+        "ribbed surface",
+        "wall hanging"
+      ],
+      "lookalikes": [
+        "fabrics.embroidery"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0lym8",
+        "scope_note": "tapestry"
+      }
+    }
+  ]
+}

@@ -61,7 +61,7 @@ Interpretation limits:
 
 - A successful named-concept swap shows sufficiency. It does not show that the generic representation lacks the concept, or that the site is the original bottleneck.
 - Failure after ablation does not localize the concept. Damage to general function gives the same result, so check image quality and unrelated concepts.
-- Text conditioning for a fixed prompt is constant across diffusion seeds. Outcome differences between seeds therefore come from noise that interacts with constant conditioning. They cannot be predicted from text states alone.
+- For a fixed prompt, the encoder output and the fused text are constant across diffusion seeds, up to the input of the first transformer block. Differences between seeds then come from noise that interacts with this constant state, so states before block 0 cannot predict them. From the output of block 0 on, text tokens have attended to the noisy image and can differ between seeds. Test natural flow there.
 - A constant conditioning state can still give a multimodal image distribution, and a deterministic change can move probability between its modes. Test deterministic and stochastic interventions separately. Per-sample semantic randomness is a hypothesis, not a requirement.
 
 Each intervention declares whether token count, attention mask, token positions, layer stack, context words and model state are matched. `differs` is allowed, but the text of the result must name it as a possible explanation.
@@ -72,11 +72,25 @@ Each intervention declares whether token count, attention mask, token positions,
 - Compare each variant's distribution with its own explicit-prompt reference. A direct Raw–Turbo difference combines weights, step count and guidance, so it does not isolate distillation.
 - A shared non-native configuration is a separate, labeled experiment.
 
-## Splits
+## Splits and generalization levels
 
-- Splits separate whole domains. Development domains may shape interventions, thresholds and prompts. Validation domains select between finished candidates. Held-out domains are used once per frozen candidate.
-- `withheld` concepts inside a development domain test transfer to unseen concepts. Do not use their names, images or states to build or tune an intervention.
-- Judge calibration may use real photos of every domain, because it does not touch the generator. Judge thresholds are fixed before any generated image of a held-out domain is judged.
+Development hierarchies may shape interventions, thresholds and prompts. Validation hierarchies select between finished candidates. Held-out hierarchies are used once per frozen candidate.
+
+Report each level separately. A gain at one level is not evidence for the next.
+
+| Level | Evidence |
+|---|---|
+| Memorized mapping | Non-withheld concepts of a development hierarchy |
+| Unseen concept, known category | `withheld` concepts of a development hierarchy |
+| Unseen category, known domain | `transfer_level: unseen_category` |
+| Unseen domain | `transfer_level: unseen_domain` |
+| Other checkpoint, precision or architecture | Same prompts and seeds, different `model` in the manifest |
+
+Do not use the names, images or states of withheld concepts to build or tune an intervention.
+
+The judge is also a leakage path. Its decision rule is fitted on real photos of development hierarchies only, then frozen. Photos of the other hierarchies only measure its error. Do not refit the rule after generated images of a validation or held-out hierarchy have been judged.
+
+Keep these five sets apart in every report: concepts known to exist, concepts that explicit prompts render, concepts that generic prompts express, concepts that an intervention reaches, and concepts that training added. The explicit-prompt set is a lower bound on what the model knows.
 
 ## Gate before adapter training
 
