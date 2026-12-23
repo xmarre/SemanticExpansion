@@ -11,6 +11,8 @@ from typing import Sequence
 
 import numpy as np
 
+MIN_SENSITIVITY = 0.3
+
 
 def rates(counts: np.ndarray) -> np.ndarray:
     """Row-normalized confusion matrix. Every row needs at least one image."""
@@ -35,6 +37,28 @@ def estimate_distribution(verdicts: np.ndarray, confusion_rates: np.ndarray, ite
             return new
         p = new
     return p
+
+
+def merge_undetectable(counts: np.ndarray, min_sensitivity: float = MIN_SENSITIVITY) -> tuple[np.ndarray, np.ndarray]:
+    """Move concepts that the judge rarely names into 'other'.
+
+    Such a concept gives nearly the same verdicts as 'other', so the data cannot tell the two
+    apart, and the correction could invent coverage from unnamed images. Returns the reduced
+    counts and a map from old to new verdict indices.
+    """
+    counts = np.asarray(counts)
+    size = len(counts)
+    sensitivity = np.diag(rates(counts))[:-1]
+    keep = np.flatnonzero(sensitivity >= min_sensitivity)
+    if not len(keep):
+        raise ValueError("the judge names no concept reliably enough")
+    index = np.full(size, len(keep))
+    index[keep] = np.arange(len(keep))
+    rows = np.append(keep, size - 1)
+    reduced = np.zeros((len(rows), len(rows)), dtype=counts.dtype)
+    for new, old in enumerate(rows):
+        np.add.at(reduced[new], index, counts[old])
+    return reduced, index
 
 
 def effective_concepts(p: np.ndarray) -> float:
@@ -81,13 +105,16 @@ def compare_arms(
     the batch when samples are coupled, and the seed otherwise. Units with equal names in
     several arms are resampled together, which keeps seed pairing.
 
+    Verdict indices refer to the labels of the calibration record. Concepts that the judge rarely
+    names count as 'other'.
+
     Each draw also resamples the calibration matrix, so intervals include judge uncertainty.
     """
-    calibration_counts = np.asarray(calibration_counts)
+    calibration_counts, index = merge_undetectable(calibration_counts)
     size = len(calibration_counts)
     base = rates(calibration_counts)
     rng = np.random.default_rng(seed)
-    data = {k: (np.asarray(v, int), np.asarray(u)) for k, (v, u) in arms.items()}
+    data = {k: (index[np.asarray(v, int)], np.asarray(u)) for k, (v, u) in arms.items()}
     sizes = {len(v) for v, _ in data.values()}
     if len(sizes) != 1:
         raise ValueError(f"arms need equal image counts, got {sorted(sizes)}: coverage depends on sample size")
