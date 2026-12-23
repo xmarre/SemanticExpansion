@@ -150,29 +150,32 @@ Every generic image gets one more blind label, *category reading*: does the main
 | `borderline` | Such a shape is present but not the main subject, or only a small part of it is visible |
 | `other` | Ordinary ground, loose stones, water or vegetation without a distinct landform |
 
-Let *S* be the number of images with at least one confirmed concept that is drawn by name, and *M* the number of `member` images. All bounds are one-sided 95% Clopper-Pearson bounds.
+The unit is one generic image with its own seed. Let *S* be the number of images with at least one confirmed concept that is drawn by name, and *M* the number of `member` images. All bounds are one-sided 95% Clopper-Pearson bounds.
 
 1. **Scope.** The rule applies when the generic images hold fewer than 10 confirmed labels of concepts drawn by name, and at least two thirds of the tested concepts are drawn by name. With 10 or more labels, the category rules above apply.
-2. **Near-zero coverage** holds when the upper bound of *S* is below 20%. For 24 images this means *S* of 0 or 1.
+2. **Near-zero coverage** holds when the upper bound of *S* is below 20%. For 24 images this means *S* of 0 or 1. If *S* is 2 to 4, another 24 seeds may be added once, and near zero then means at most 4 of all 48. Over both stages, a true share of 20% passes with probability 0.048, and a true share of 5% with 0.92. The first stage alone passes at 5% with 0.66, so a miss there is not evidence of coverage.
 3. **Reading.** The category is *recognized* when the lower bound of *M* is above 50% (at least 17 of 24), and *read as something else* when the upper bound of *M* is below 50% (at most 7 of 24). Between these limits the reading is undecided.
 
 | Coverage | Reading | Verdict |
 |---|---|---|
-| near zero | recognized | Accessible concepts are left out although the model recognizes the category |
+| near zero | recognized | Accessible listed concepts are nearly absent by default, although the model recognizes the category |
 | near zero | read as something else | The phrase does not reach the category. No claim about its members |
 | near zero | undecided | Near-zero coverage, cause open |
-| not near zero | any | Low coverage, undecided. Add seeds before a claim |
+| not near zero | any | Low coverage, undecided. This is not a refutation of the gap |
 
 - Repeat the rule with confirmed and probable labels in both *S* and the list of concepts drawn by name. The verdict is *robust* when both agree.
 - Report `borderline` images separately. They never count as `member`.
-- "Left out" describes the output. It does not say where in the model the concepts are lost, and it is not evidence of a suppression mechanism.
+- "Nearly absent" describes the output. It does not say where in the model the concepts are lost. Suppression needs the same result for category paraphrases that name no listed concept, and a causal test.
+- Do not pool wordings for a verdict.
+
+**What a mechanism must do from this start point.** An entropy-based count is weak when almost nothing is identified. The primary measure is therefore the paired difference in *S* at equal seeds against the unchanged model, with one-sided exact McNemar test at 5%. The mechanism must also add at least 3 distinct confirmed concepts, so that one new fixed plant or landform is not a success. Explicit prompts, constraints and quality follow the acceptance rules of the shared protocol.
 
 ### Geological wordings
 
 One small run asks whether `a natural landform` failed because of how Turbo reads the phrase. Turbo makes 24 images with seeds 16 to 39 for each of two phrases that name no listed concept:
 
-- `a geological formation`: a common name of the category without the words "natural" and "landform".
-- `a large geological landform`: keeps "landform" and adds the scale that was missing in the streams and tide pools of the first phrase. "Large" may favor mountains, so its result is not a neutral default.
+- **Primary:** `a geological formation`, a common name of the category without the words "natural" and "landform".
+- **Secondary:** `a large geological landform`, which keeps "landform" and adds the scale that was missing in the streams and tide pools of the first phrase. "Large" may favor mountains, so its result is not a neutral default. It is reported with its own numbers and does not change the verdict of the primary phrase.
 
 `a landscape shaped by nature` is left out, because it asks for a landscape and not for a landform. The 13 landforms that the first landform test drew by name are the reference, so no named images are generated again.
 
