@@ -32,9 +32,20 @@ Images of 8 in which the target plant is confirmed. No other arm contains even a
 - **Layout, by eye by a reader who knew the arms:** the category swap changed the scene clearly in 4 of 8 Alocasia seeds and less for traveller's palm. The random change and the combined swap mostly kept it.
 - By the same reader, two images may be hybrids, both in the category arms. The blind labels mark none, but did not check for hybrids systematically: a bird of paradise flower on a plant with patterned leaves, and a red flower head on a bare stem.
 
+**Raw judge scores** of the target plant, as supporting evidence ([data](krea2-swap-labels.md)). The table gives the median change against the generic image with the same seed, and the number of seeds with a higher score:
+
+| Arm | Alocasia | Traveller's palm |
+|---|---|---|
+| Name-first prompt | +7.1, 8 of 8 | +7.1, 8 of 8 |
+| Category tokens | −1.3, 2 of 8 | +0.2, 5 of 8 |
+| Category and suffix tokens | −0.8, 2 of 8 | +0.9, 7 of 8 |
+| Random change | −0.4, 3 of 8 | +0.2, 6 of 8 |
+
+The scores agree with the labels. The small rise for traveller's palm in the combined arm is about 12% of the effect of the name and does not pass the test used here (two-sided p = 0.07). A weak trace of that name in the later tokens is possible. Alocasia shows none.
+
 ## Interpretation
 
-- **The plant enters through the name tokens.** The combined arm contains every token of the name-first prompt except the name tokens. Removing those rows removed the plant in all images, although the remaining tokens had read the name. For these prompts and this site, the name tokens are therefore necessary, and the encoder does not pass a usable plant identity on to the later tokens.
+- **The plant enters through the name tokens.** The combined arm contains every token of the name-first prompt except the name tokens. Removing those rows removed the plant in all images, although the remaining tokens had read the name. For these prompts and this site, the name tokens are therefore necessary, and the encoder does not pass enough plant identity on to the later tokens to make the plant appear.
 - **The rows themselves are not excluded as carriers.** The failure can come from the donor states, which may hold little of the name, and not from the rows. States of the name tokens, or a learned change, were not written into the category rows.
 - The changed scenes show that these tokens influence the image, but not with the name's identity.
 - Zero of 8 still allows a rate of up to 31% per plant (one-sided 95% bound).
