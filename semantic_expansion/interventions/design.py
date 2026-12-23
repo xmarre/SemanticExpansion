@@ -88,7 +88,7 @@ def state_record(
     controls: Sequence[dict] = (),
 ) -> dict:
     parsed = Site.parse(site)
-    if parsed.stream != "text":
+    if parsed.stream != "text" and tuple(groups) != ("all",):
         raise ValueError("token groups exist only at text sites")
     if donor_seed_offset and not parsed.seed_dependent:
         raise ValueError(f"{site} does not depend on the seed, so a donor seed has no effect")
@@ -106,6 +106,9 @@ def state_record(
     if donor == "name_first" and "name" not in groups and tuple(groups) != ("all",):
         # The edit keeps the recipient's tokens. The donor states come from later positions of the encoder.
         overrides |= {"token_count": "matched", "attention_mask": "matched", "token_positions": "differs"}
+    if parsed.stream == "image":
+        # The recipient keeps its own text. Only image rows, which every run has, come from the donor.
+        overrides |= dict.fromkeys(("token_count", "attention_mask", "token_positions"), "matched")
     last = "last" if last_step is None else last_step
     record = {
         "schema_version": "1.0",
@@ -115,7 +118,7 @@ def state_record(
             "name": site,
             "tensor": "(batch, tokens, taps, dim)" if parsed.has_taps else "(batch, tokens, dim)",
             "layers": [parsed.order % 10] if parsed.order < 100 else [parsed.order - 100],
-            "tokens": "+".join(groups),
+            "tokens": "all image" if parsed.stream == "image" else "+".join(groups),
             "steps": f"{first_step}..{last}",
         },
         "role": role,
@@ -208,6 +211,25 @@ def category_screen(pair: Pair, rows: Mapping[str, PromptRows], site: str) -> li
         make(("category",), claim="sufficiency", controls=links),
         make(("category", "suffix"), claim="sufficiency", controls=links),
     ]
+
+
+def place_records(pair: Pair, rows: Mapping[str, PromptRows], places: Sequence[Mapping]) -> list[dict]:
+    """Put every row of the named run into the generic run at each place, with the same diffusion seed.
+
+    The arms differ only in the place, so each one is a control for the others.
+    """
+
+    def make(place, **fields):
+        steps = {key: place[key] for key in ("first_step", "last_step")}
+        return state_record(pair, rows, place["site"], "generic", "name", ("all",), **steps, **fields)
+
+    links = [{**_link("other", make(p, claim="none", role="control")), "note": "The same donor at another place"} for p in places]
+    result = []
+    for i, place in enumerate(places):
+        record = make(place, claim="sufficiency", controls=links[:i] + links[i + 1 :])
+        record["parameters"]["donor_concept_ids"] = [pair.pair_id]
+        result.append(records.validate("intervention", record, record["intervention_id"]))
+    return result
 
 
 def added_id(group_id: str, site: str, form: str) -> str:

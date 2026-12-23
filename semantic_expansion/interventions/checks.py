@@ -16,6 +16,7 @@ from semantic_expansion.interventions.compile import denoise_with
 from semantic_expansion.interventions.session import Session
 
 EXACT = ("disabled_session", "after_session")
+IMAGE = "image_replacement"
 
 
 def depth_sites(blocks: int) -> list[str]:
@@ -70,6 +71,9 @@ def run_checks(transformer, encode, rows_of, pair: design.Pair, config: k2.Sampl
         result[f"identity.{site}"] = change(swapped(site, "generic", ("category", "suffix")), base_latents)
         result[f"full_replacement.{site}"] = change(swapped(site, "name", ("all",)), name_latents)
     result["name_and_suffix.taps"] = change(swapped("taps", "name", ("name", "suffix")), name_latents)
+    # After the last block only image rows reach the output, so donor image rows must give the donor's result.
+    last = f"block.{len(transformer.transformer_blocks) - 1:02d}.image"
+    result[IMAGE] = change(swapped(last, "name", ("all",)), name_latents)
     result["after_session"] = change(velocity(generic), plain)
     return result
 
@@ -88,7 +92,7 @@ def failures(result: dict, tolerance: float = 0.02, order_tolerance: float = 0.2
     limits = {"text_order_reversed": "effect", "encoder_category_rows": "encoder_suffix_rows"}
     for key, value in result.items():
         early = key.startswith("full_replacement.") and ".block." not in key
-        if key.startswith("identity.") or early or key == "name_and_suffix.taps":
+        if key.startswith("identity.") or early or key in ("name_and_suffix.taps", IMAGE):
             limits[key] = "effect_latents"
         limit = order_tolerance if key == "text_order_reversed" else tolerance
         if key in limits and not value <= limit * result[limits[key]]:
@@ -98,5 +102,5 @@ def failures(result: dict, tolerance: float = 0.02, order_tolerance: float = 0.2
 
 def blocking(failed: list[str], sites: list[str]) -> list[str]:
     """Return the failed checks that make a run at ``sites`` meaningless: the tool itself, not a claim about the model."""
-    needed = {*EXACT, "effect", *(f"{kind}.{site}" for site in sites for kind in ("identity", "full_replacement"))}
+    needed = {*EXACT, "effect", *([IMAGE] if any(s.endswith(".image") for s in sites) else []), *(f"{kind}.{site}" for site in sites for kind in ("identity", "full_replacement"))}
     return [key for key in failed if key in needed]

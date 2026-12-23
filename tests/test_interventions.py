@@ -1059,3 +1059,76 @@ def test_amplify_verdict_needs_an_advantage_over_the_random_push():
     assert score.amplify_verdict(arm, nothing, set())["verdict"] == "works"
     assert score.amplify_verdict(arm, arm, set())["verdict"] == "unspecific"
     assert score.amplify_verdict(nothing, arm, set())["verdict"] == "fails"
+
+
+def place(site, first_step=0, last_step=None):
+    places = [{"site": site, "first_step": first_step, "last_step": last_step}, {"site": "taps", "first_step": 1, "last_step": 1}]
+    return design.place_records(PAIR, ROWS, places)[0]
+
+
+def test_place_swaps_move_the_named_run_into_the_generic_run(transformer):
+    generic, named = (sample(transformer, PAIR.text(role)) for role in ("generic", "name"))
+    # After the last block, only image rows reach the output.
+    torch.testing.assert_close(edited(transformer, place("block.03.image")), named)
+    assert torch.equal(edited(transformer, place("block.03.text")), generic)
+    early = edited(transformer, place("block.01.image", 0, 1))
+    for whole in (generic, named):
+        assert not torch.allclose(early, whole, atol=1e-4)
+    # The donor uses the seed of each image, so the batch does not matter.
+    torch.testing.assert_close(edited(transformer, place("block.01.image", 0, 1), seeds=(2,)), early[1:])
+    with pytest.raises(ValueError, match="token groups"):
+        swap("block.01.image", "generic", "name", ("name",))
+
+
+def test_place_steps_split_the_run(transformer):
+    """Named text in the first steps and generic text afterwards equals a run whose prompt changes at that step."""
+    noise, sigmas = k2.initial_noise([1, 2], CONFIG, torch.float32, "cpu"), CONFIG.sigmas()
+    first, second = (encode([PAIR.text(role)] * 2) for role in ("name", "generic"))
+    halfway = k2.denoise(transformer, noise, sigmas[:3], CONFIG, first)
+    expected = k2.denoise(transformer, halfway, sigmas[2:], CONFIG, second)
+    torch.testing.assert_close(edited(transformer, place("taps", 0, 1)), expected)
+
+
+def test_place_command_and_score(tmp_path, monkeypatch):
+    done = {}
+
+    class Sampler:
+        config, record = CONFIG, None
+
+        def __init__(self, *args):
+            pass
+
+        def rows_of(self, generic, text):
+            return rows_of(generic, text)
+
+    def execute(sampler, experiment, run_id, prompts, seeds, args, root):
+        done[run_id] = sampler.record
+        folder = tmp_path / run_id
+        folder.mkdir()
+        images = [image(run_id, prompts[0]["prompt_id"], s) for s in seeds]
+        (folder / "images.jsonl").write_text("".join(json.dumps(i) + "\n" for i in images), "utf-8")
+        (folder / "intervention.json").write_text(json.dumps(sampler.record), "utf-8")
+
+    monkeypatch.setattr(run, "InterventionSampler", Sampler)
+    monkeypatch.setattr(run, "check_pair", lambda *args: ["full_replacement.block.07.text"])
+    monkeypatch.setattr(run, "write_total_progress", lambda *args: None)
+    monkeypatch.setattr(run, "execute", execute)
+    flags = [f for name in ("weights", "text-encoder", "vae") for f in (f"--{name}", "x")]
+    command = ["place", "--variant", "turbo", *flags, "--runs", str(tmp_path)]
+    assert run.main(command) == 0 and len(done) == 20
+    rows = []
+    for run_id, record in done.items():
+        (target,) = record["parameters"]["donor_concept_ids"]
+        hit = ".taps." in run_id and "steps0-1" in run_id or ("block.07" in run_id and "cacao" in run_id)
+        for line in (tmp_path / run_id / "images.jsonl").read_text("utf-8").splitlines():
+            rows.append({"image_id": json.loads(line)["image_id"], "clear": [target] if hit else [], "banana_like_plant": True})
+    (tmp_path / "labels.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
+    rule = score.added_report(tmp_path, "krea2-place.turbo", tmp_path / "labels.jsonl")["rule"]
+    assert {key: (r["shown"], r["n"], r["verdict"]) for key, r in rule.items()} == {
+        "taps.steps0-1": (8, 8, "can set the plant"), "taps.steps2-7": (0, 8, "cannot alone"),
+        "block.07.text.steps0-1": (2, 8, "partial"), "block.14.text.steps0-1": (0, 8, "cannot alone"),
+        "block.14.image.steps0-1": (0, 8, "cannot alone"),
+    }  # fmt: skip
+    monkeypatch.setattr(run, "check_pair", lambda *args: ["image_replacement"])
+    done.clear()
+    assert run.main(command) == 1 and not done

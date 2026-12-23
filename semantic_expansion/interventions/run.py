@@ -31,6 +31,7 @@ SCREENS = {"name-and-suffix": "krea2-swaps-screen", "category": "krea2-category-
 ADDED_ID = "krea2-added-tokens"
 NAME_SPACE_ID = "krea2-name-space"
 AMPLIFY_ID = "krea2-amplify"
+PLACE_ID = "krea2-place"
 CAPTURE_ID = "krea2-natural-flow"
 
 
@@ -416,11 +417,43 @@ def run_amplify(args, root: Path, parser: argparse.ArgumentParser) -> int:
     return 0
 
 
+def run_place(args, root: Path, parser: argparse.ArgumentParser) -> int:
+    """Put states of named runs into generic runs at each place of a plan."""
+    if args.tokenizer is not None and not args.tokenizer.is_dir():
+        parser.error(f"{args.tokenizer} is not a local folder")
+    plan = json.loads(args.plan.read_text("utf-8"))
+    h = planned_hierarchy({"context": "", **plan}, load_hierarchies(args.concepts, ["development"]))
+    names = {c["concept_id"]: c["prompt_name"] for c in h["concepts"]}
+    seeds, prefix = list(range(plan["first_seed"], plan["first_seed"] + plan["seeds"])), f"{PLACE_ID}.{args.variant}"
+    sampler = InterventionSampler(ARMS[f"{args.variant}-native"], {args.variant: args.weights}, args.text_encoder, args.tokenizer, args.vae)
+    # No arm uses a control text, so the name stands in for them.
+    pairs = [design.Pair(c, h["generic_prompt"], names[c], names[c], names[c]) for c in plan["concept_ids"]]
+    jobs = []
+    for pair in pairs:
+        rows = {role: sampler.rows_of(pair.generic, pair.text(role)) for role in ("generic", "name")}
+        jobs += [(record, generic_prompt(h, pair.pair_id)) for record in design.place_records(pair, rows, plan["places"])]
+    total = len(jobs) * len(seeds)
+    print(json.dumps({"images": total, "runs": [[r["intervention_id"], len(seeds)] for r, _ in jobs]}, indent=2), flush=True)
+    failed = blocking(check_pair(sampler, pairs[0], args), [place["site"] for place in plan["places"]])
+    # A full replacement of text rows is not exact after block 0.
+    if stop := [k for k in failed if not k.startswith("full_replacement.block.")]:
+        print(f"stopped before the first image: {pairs[0].pair_id} failed {stop}", flush=True)
+        return 1
+    progress, finished = args.runs / f"{prefix}.progress.txt", []
+    write_total_progress(progress, args.runs, finished, total)
+    for record, prompt in jobs:
+        sampler.record, run_id = record, f"{prefix}.{record['intervention_id']}"
+        execute(sampler, PLACE_ID, run_id, [prompt], seeds, args, root)
+        finished.append(run_id)
+        write_total_progress(progress, args.runs, finished, total)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("check", "plan", "run", "capture", "added", "name-space", "amplify"):
+    for name in ("check", "plan", "run", "capture", "added", "name-space", "amplify", "place"):
         p = sub.add_parser(name)
         p.add_argument("--tokenizer", type=Path, required=name == "plan", help="local Qwen tokenizer folder")
         p.add_argument("--concepts", type=Path, default=root / "concepts")
@@ -434,7 +467,7 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--batch-size", type=int, default=4)
             p.add_argument("--runs", type=Path, default=root / "runs")
             p.add_argument("--results", type=Path, default=root / "results")
-        if name in ("added", "name-space", "amplify"):
+        if name in ("added", "name-space", "amplify", "place"):
             default = "added-tokens.json" if name == "added" else f"{name}.json"
             p.add_argument("--plan", type=Path, default=root / "experiments" / default)
         if name == "capture":
@@ -448,8 +481,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--concepts", type=Path, default=root / "concepts")
     p.add_argument("--level", choices=("concept_id", "group"), default="concept_id")
     p.add_argument("--output", type=Path, required=True)
-    p = sub.add_parser("score-added", help="count blind labels for the runs of an added-token, name-space or amplification plan")
-    p.add_argument("--experiment", choices=(ADDED_ID, NAME_SPACE_ID, AMPLIFY_ID), default=ADDED_ID)
+    p = sub.add_parser("score-added", help="count blind labels for the runs of an added-token, name-space, amplification or place plan")
+    p.add_argument("--experiment", choices=(ADDED_ID, NAME_SPACE_ID, AMPLIFY_ID, PLACE_ID), default=ADDED_ID)
     p.add_argument("--usual", nargs="*", default=[], help="concept ids that the unchanged prompt already shows")
     p.add_argument("--seen", nargs="*", default=[], help="concept ids that earlier interventions already brought out")
     p.add_argument("--variant", choices=("raw", "turbo"), required=True)
@@ -502,6 +535,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "amplify":
         return run_amplify(args, root, parser)
+    if args.command == "place":
+        return run_place(args, root, parser)
     if args.command in ("added", "name-space"):
         return run_added(args, root, parser)
     if args.tokenizer is not None and not args.tokenizer.is_dir():

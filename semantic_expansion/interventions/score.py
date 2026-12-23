@@ -244,6 +244,7 @@ def added_report(runs: Path, prefix: str, labels: Path, usual: Sequence[str] = (
     rows = {row["image_id"]: row for line in labels.read_text("utf-8").splitlines() if line.strip() for row in [json.loads(line)]}
     result: dict[str, dict] = {"runs": {}, "rule": {}}
     forms: dict[str, dict[str, tuple[int, int]]] = {}
+    places: dict[str, dict[str, tuple[int, int]]] = {}
     pushed: dict[str, dict[tuple[str, int], set[str]]] = {}
     for folder in sorted(runs.glob(f"{prefix}.*/images.jsonl")):
         path = folder.parent / "intervention.json"
@@ -272,6 +273,11 @@ def added_report(runs: Path, prefix: str, labels: Path, usual: Sequence[str] = (
             by_seed = {i["seed"]: set(shown) & new for i, shown in zip(images, clear)}
             pushed.setdefault(parameters["form"], {}).update({(place, seed): kinds for seed, kinds in by_seed.items()})
         form = parameters.get("donor_form", "")
+        if added and not form:
+            place = f"{record['site']['name']}.steps{parameters['first_step']}-{parameters['last_step']}"
+            by_plant = places.setdefault(place, {})
+            by_plant[added[0]] = (counts.get(added[0], 0), len(images))
+            continue
         if form in UNNAMED:
             result["rule"][form] = coverage_verdict([set(shown) & new for shown in clear], set(seen))
             tall = [bool(row.get("banana_like_plant")) for row in found]
@@ -286,6 +292,10 @@ def added_report(runs: Path, prefix: str, labels: Path, usual: Sequence[str] = (
         else:
             verdict = "fails" if shown <= 0.25 * total else "undecided"
         result["rule"][form] = {"shown": shown, "n": total, "plants_in_half_of_their_images": plants, "verdict": verdict}
+    for place, by_plant in places.items():
+        shown, total = (sum(v[i] for v in by_plant.values()) for i in (0, 1))
+        verdict = "can set the plant" if shown >= 0.75 * total else "cannot alone" if shown <= total / 8 else "partial"
+        result["rule"][place] = {"shown": shown, "n": total, "by_plant": {c: v[0] for c, v in by_plant.items()}, "verdict": verdict}
     if pushed:
         result["rule"] |= amplify_verdict(pushed["amplified"], pushed["random"], set(seen))
     return result

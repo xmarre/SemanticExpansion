@@ -138,6 +138,11 @@ def _state_edit(record, transformer, encode, rows_of: RowsOf, seeds, config, unc
         states = run(chosen)
     else:
         raise ValueError(f"unknown donor_draw {p['donor_draw']!r}")
+    if Site.parse(site).stream == "image":
+        if groups != ("all",) or (p["mode"], p["strength"]) != ("donor", 1.0):
+            raise ValueError("image rows support only a full replacement by the donor")
+        lookup = donor_lookup(states, site)
+        return StateEdit(site, lambda state, context: lookup(context).to(state), None, steps)
     plan = stack_plans(plans)
     writer = row_writer(
         plan, donor_lookup(states, site), mode=p["mode"], strength=p["strength"], seed=p["value_seed"], taps=p["taps"]
