@@ -180,11 +180,11 @@ Donors read the plant name after an unrelated context, `a quiet library, <name>`
 
 Means keep the average vector length per layer tap, so an average does not fail only because it is shorter. Each plant is the control for the other three. All changes are deterministic. The expected time is about 7 minutes for images plus about 3 minutes for loading and the tool check.
 
-Rules, fixed before generation, on blind labels with only clear plants counted:
+Rules, fixed before generation, on blind labels with the levels of [visual-labeling.md](../visual-labeling.md). Only confirmed plants count, and probable ones are reported beside them:
 
 | Verdict for tokens and for compact | Condition |
 |---|---|
-| Works | The added plant is clear in at least 12 of 16 images, and in at least 2 of 4 for at least 3 plants |
+| Works | The added plant is confirmed in at least 12 of 16 images, and in at least 2 of 4 for at least 3 plants |
 | Fails | At most 4 of 16 |
 | Undecided | Everything else |
 

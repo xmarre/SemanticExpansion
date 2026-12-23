@@ -1,8 +1,8 @@
 # Krea 2 Turbo: rewriting existing prompt tokens
 
-Evidence class: exploratory, two plants, 8 seeds. The counts below were made by eye by one reader who knew the arms. Blind labels are not included yet. The question, arms and decision rule were fixed before generation ([protocol](../experiments/krea2-swaps.md#category-screen-rewriting-existing-tokens)).
+Evidence class: exploratory, two plants, 8 seeds, labels blind to the arm. The question, arms and decision rule were fixed before generation ([protocol](../experiments/krea2-swaps.md#category-screen-rewriting-existing-tokens)).
 
-**Result: not shown.** States copied from a prompt that names the plant first, written into the existing tokens of `tropical plants`, did not bring out Alocasia or traveller's palm.
+**Result: `not_shown` for both plants and both rewriting arms.** States copied from a prompt that names the plant first, written into the existing tokens of `tropical plants`, did not bring out Alocasia or traveller's palm.
 
 ## Setup
 
@@ -14,7 +14,9 @@ Evidence class: exploratory, two plants, 8 seeds. The counts below were made by 
 
 ## Observations
 
-Images of 8 that show the target plant:
+Labels: one vision model labeled 768 px copies of both swap tests, 120 distinct images shuffled under random names, without arms, prompts or key. The hash of the key was sent before labeling. During part of the work the labeler could see a summary of the expected outcome, so the labels are blind to the arm and not to the general claim. Only confirmed plants count. No person has checked the labels. Labels, key and verdicts: `results/krea2-swaps/labels/`.
+
+Images of 8 in which the target plant is confirmed. No other arm contains even a probable case:
 
 | Text states | Alocasia | Traveller's palm |
 |---|---|---|
@@ -24,9 +26,11 @@ Images of 8 that show the target plant:
 | Generic, category and suffix tokens from the name-first prompt | 0 | 0 |
 | Generic, category tokens changed at random by the same length | 0 | 0 |
 
-- Neither plant is recognizable in the arms of the other plant.
-- **Layout:** the category swap changed the scene clearly in 4 of 8 Alocasia seeds and less for traveller's palm. The random change and the combined swap mostly kept it.
-- Two images may be hybrids, both in the category arms: a bird of paradise flower on a plant with patterned leaves, and a red flower head on a bare stem.
+- Neither plant is confirmed or probable in the arms of the other plant.
+- **Default scene:** the banana-like plant is in 8 of 8 images of every rewriting arm and of the generic prompt. With the name first it is in 1 of 8 images for Alocasia and in 7 of 8 for traveller's palm.
+- **Monstera** is confirmed in 4 of 8 generic images and in 2 to 5 of 8 in the rewriting arms. These differences are within chance at this sample size.
+- **Layout, by eye by a reader who knew the arms:** the category swap changed the scene clearly in 4 of 8 Alocasia seeds and less for traveller's palm. The random change and the combined swap mostly kept it.
+- By the same reader, two images may be hybrids, both in the category arms. The blind labels mark none, but did not check for hybrids systematically: a bird of paradise flower on a plant with patterned leaves, and a red flower head on a bare stem.
 
 ## Interpretation
 

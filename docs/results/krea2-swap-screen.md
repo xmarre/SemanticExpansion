@@ -1,6 +1,6 @@
 # Krea 2 Turbo: screen of name and suffix tokens
 
-Evidence class: exploratory. One reader counted the plants by eye and knew the arms. Blind labels and judge scores are not included. The design and the decision rule are in [krea2-swaps.md](../experiments/krea2-swaps.md).
+Evidence class: exploratory, one informative plant, 8 seeds, labels blind to the arm. The design and the decision rule are in [krea2-swaps.md](../experiments/krea2-swaps.md).
 
 ## Setup
 
@@ -25,18 +25,21 @@ The check passed for both plants. Records: `results/krea2-swaps/checks/`.
 
 ## Observations
 
-Images of 8 that show the plant:
+Labels: one vision model labeled 768 px copies of both swap tests, 120 distinct images shuffled under random names, without arms, prompts or key. The hash of the key was sent before labeling. During part of the work the labeler could see a summary of the expected outcome, so the labels are blind to the arm and not to the general claim. Only confirmed plants count. No person has checked the labels. Labels, key and verdicts: `results/krea2-swaps/labels/`.
 
-| Text states | Alocasia | Bird of paradise, leaves only |
+Images of 8 in which the plant is confirmed:
+
+| Text states | Alocasia | Bird of paradise |
 |---|---|---|
-| Generic prompt, unchanged | 0 | 8 |
-| Named prompt, unchanged | 8 | 8 |
-| Generic prompt with the name tokens of the named prompt | 8 | 8 |
-| Generic prompt with the 5 suffix tokens of the named prompt | 0 | 8 |
+| Generic prompt, unchanged | 0 | 0 |
+| Named prompt, unchanged | 8 | 0 |
+| Generic prompt with the name tokens of the named prompt | 8 | 0 |
+| Generic prompt with the 5 suffix tokens of the named prompt | 0 | 0 |
 
 - **Alocasia:** the name tokens gave the plant in every image, and the suffix tokens in none. In the arms with the states of bird of paradise, Alocasia appeared in 0 of 8.
-- **Bird of paradise:** no information. No image shows a flower, and the leaves cannot be told from the banana-like plant that is in every generic image.
-- **Layout:** the name swap replaced the main plant by one central plant, close to the named prompt, and kept the setting only in part. The suffix swap mostly kept the layout, but 3 of 8 seeds changed from a forest to a wall.
+- **Bird of paradise:** `not_tested`, because the unchanged named prompt never shows it beyond doubt. No image shows a flower, and the leaves cannot be told from the banana-like plant that is in every generic image.
+- **Default scene:** the banana-like plant is in 7 of 8 named images and in 8 of 8 images of every other cell. The name adds Alocasia to the default scene and does not replace all of it.
+- **Layout, by eye by a reader who knew the arms:** the name swap replaced the main plant by one central plant, close to the named prompt, and kept the setting only in part. The suffix swap mostly kept the layout, but 3 of 8 seeds changed from a forest to a wall.
 
 ## Interpretation
 
