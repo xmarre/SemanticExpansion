@@ -1,0 +1,60 @@
+# Krea 2 pilot
+
+This pilot checked the runner, speed and plausibility of images. One reader inspected the images by eye and knew the prompts. No calibrated judge was used. The counts are impressions from small samples, not measurements.
+
+## Setup
+
+- Native sampling settings of each model, 1024×1024, BF16 transformers, batch size 4, code at `a8f7c9f`.
+- Deviation: the text encoder was scaled FP8, expanded to bfloat16.
+- Provisional list of six plants, named mostly by species. It is not the list in `concepts/`.
+- Turbo: 76 images. Raw: 14 images, reduced because of its generation time. No sample failed.
+- The Raw run used a local profile with 8 generic and 6 explicit images. It equals `generic-only` plus `names-only` in the current code.
+- Records and images are kept locally and are not published yet.
+
+| File | SHA-256 |
+|---|---|
+| Raw transformer | `f99bb0ff8e362b77342bc4994e0c50906fe7ef7074864b181b7d48d2fa6d03d7` |
+| Turbo transformer | `78bbf8f4165eda19cea3cb06c78089221932a39e2eed8af9da741f942c47ffb3` |
+| Text encoder, scaled FP8 | `54bd5144df0bbc25dd6ccadfcb826b521445a1b06ae5a42570bdd2974ca87094` |
+| VAE | `a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f` |
+
+## Observations
+
+**Explicit names.** Images in which the plant is recognizable:
+
+| Name | Turbo, of 8 | Raw, of 1 |
+|---|---|---|
+| Monstera deliciosa | 8 | 1 |
+| Alocasia amazonica | 8 | 0, a plain green leaf |
+| bird of paradise flower | 8 | 1 |
+| traveller's palm | 8 | 1, leaf base only |
+| Heliconia rostrata | 0 as this species. A heliconia with upright flowers | 0, same error |
+| Anthurium andraeanum | 0 reliable. White-veined leaves of another species | 0, same error |
+
+**Generic prompt `tropical plants`.**
+
+- Turbo, 16 seeds: nearly the same scene each time, with one tall banana-like plant. Monstera is clear in 5 images and doubtful in 2. The other five plants do not appear.
+- Raw, 8 seeds: the scene differs in almost every image. The banana-like plant appears in about 3 of 8, against 8 of 8 for Turbo at the same seeds. None of the six plants is clearly visible.
+
+**Three listed names in one prompt.** All three plants are visible in 8 of 8 Turbo images, with the same species errors.
+
+**Cost.** Turbo 6.1 s and Raw 78.5 s per image on an RTX PRO 6000 Blackwell. Each run used about 58 GiB of VRAM.
+
+## Interpretation
+
+These are hypotheses. The last column states what would refute each one.
+
+| Hypothesis | Support | Refuted by |
+|---|---|---|
+| Turbo narrows the scene layout compared with Raw | Same seeds, visibly more uniform images | A blind or judge-based comparison without a difference |
+| Scene variety and concept coverage are separate problems | Raw varies more, but does not show the listed plants more often | A larger Raw sample with clearly more listed concepts |
+| The species errors come from something that both models share: base training, the text encoder or its FP8 rounding | Same errors in both models | Correct species with the full-precision encoder, or in one of the models |
+
+The pilot does not establish a gap. Zero of 16 images still allows a rate of up to 17%, and zero of 8 up to 31% (one-sided 95% bounds). It also does not show what makes Turbo uniform, because weights, step count and guidance all differ.
+
+## Next decisive step
+
+Run `raw-then-turbo` and `raw-g0` on the same 8 generic seeds.
+
+- If `raw-then-turbo` restores the variety, the first Turbo step sets the uniform layout.
+- If `raw-g0` is as varied as native Raw, guidance does not explain Raw's variety, and the distilled weights or the step count remain.
