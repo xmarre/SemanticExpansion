@@ -10,6 +10,7 @@ import torch
 from semantic_expansion.backends import krea2 as k2
 from semantic_expansion.interventions.amplify import References
 from semantic_expansion.interventions.amplify import edit as amplify_edit
+from semantic_expansion.interventions.application import Application
 from semantic_expansion.interventions.namespace import FORMS, AddedStates
 from semantic_expansion.interventions.rows import GROUPS, PromptRows, plan_rows, stack_plans
 from semantic_expansion.interventions.session import AttentionCut, Capture, Session, Site, StateEdit, donor_lookup
@@ -111,7 +112,10 @@ def _added_rows(
     return StateEdit(site, change, extended.mask()[None].expand(len(seeds), -1).to(device), steps)
 
 
-def _state_edit(record, transformer, encode, rows_of: RowsOf, seeds, config, uncond, dtype, device) -> StateEdit:
+def _state_edit(
+    record, transformer, encode, rows_of: RowsOf, seeds, config, uncond, dtype, device, watch: list[Application] | None = None
+) -> StateEdit:
+    """Build the edit. ``watch`` receives a monitor for a full replacement by one donor."""
     p, site = record["parameters"], record["site"]["name"]
     steps, groups, texts = active_steps(p, config.steps), tuple(p["groups"]), p["donor_texts"]
     donor_seeds = [s + p["donor_seed_offset"] for s in seeds]
@@ -142,13 +146,21 @@ def _state_edit(record, transformer, encode, rows_of: RowsOf, seeds, config, unc
         if groups != ("all",) or (p["mode"], p["strength"]) != ("donor", 1.0):
             raise ValueError("image rows support only a full replacement by the donor")
         lookup = donor_lookup(states, site)
-        return StateEdit(site, lambda state, context: lookup(context).to(state), None, steps)
+        return _watched(StateEdit(site, lambda state, context: lookup(context).to(state), None, steps), lookup, None, watch)
     plan = stack_plans(plans)
     writer = row_writer(
         plan, donor_lookup(states, site), mode=p["mode"], strength=p["strength"], seed=p["value_seed"], taps=p["taps"]
     )
     changes_mask = not torch.equal(plan.mask, recipient.mask().expand_as(plan.mask))
-    return StateEdit(site, writer, plan.mask.to(device) if changes_mask else None, steps)
+    edit = StateEdit(site, writer, plan.mask.to(device) if changes_mask else None, steps)
+    return _watched(edit, donor_lookup(states, site), plan.mask[0], watch) if groups == ("all",) else edit
+
+
+def _watched(edit: StateEdit, donor, rows: torch.Tensor | None, watch: list[Application] | None) -> StateEdit:
+    if watch is None:
+        return edit
+    watch.append(Application(edit, donor, rows))
+    return watch[-1].edit
 
 
 def _cut(record, rows_of: RowsOf, config) -> AttentionCut:
@@ -167,20 +179,23 @@ def _cut(record, rows_of: RowsOf, config) -> AttentionCut:
 def denoise_with(
     record: dict, transformer, encode, rows_of: RowsOf, texts: Sequence[str], seeds: Sequence[int],
     config: k2.SamplingConfig, uncond: k2.TextConditioning | None, dtype, device, name_states: AddedStates | None = None,
-    references: References | None = None,
+    references: References | None = None, application: list[dict] | None = None,
 ) -> torch.Tensor:  # fmt: skip
-    """Sample latents under one intervention. All samples use the recipient text of the record."""
+    """Sample latents under one intervention. All samples use the recipient text of the record.
+
+    ``application`` receives one record per image that shows that a full donor swap reached the model.
+    """
     p = record["parameters"]
     if set(texts) != {p["recipient_text"]}:
         raise ValueError(f"{record['intervention_id']} applies only to {p['recipient_text']!r}")
     if p["branch"] != "cond":
         raise ValueError("only the conditional branch is supported")
-    edits, cuts = [], []
+    edits, cuts, watch = [], [], []
     if record["kind"] == "attention_edit":
         cuts = [_cut(record, rows_of, config)]
     elif record["kind"] == "state_swap":
         shared = (record, transformer, encode, rows_of, seeds, config, uncond, dtype, device)
-        edits = [_added_rows(*shared, name_states) if p.get("donor_form") else _state_edit(*shared)]
+        edits = [_added_rows(*shared, name_states) if p.get("donor_form") else _state_edit(*shared, None if application is None else watch)]
     elif record["kind"] == "activation_addition":
         if references is None:
             raise ValueError("amplification needs reference states")
@@ -191,4 +206,12 @@ def denoise_with(
     guided = uncond if config.guidance else None
     noise = k2.initial_noise(seeds, config, dtype, device)
     with Session(transformer, cond, guided, edits=edits, cuts=cuts) as session:
-        return k2.denoise(session, noise, config.sigmas(), config, cond, guided)
+        handles = [w.listen(session) for w in watch]
+        try:
+            latents = k2.denoise(session, noise, config.sigmas(), config, cond, guided)
+        finally:
+            for handle in filter(None, handles):
+                handle.remove()
+    for w in watch:
+        application += w.report(seeds)
+    return latents

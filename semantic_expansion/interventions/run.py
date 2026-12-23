@@ -153,6 +153,7 @@ class InterventionSampler(Krea2Sampler):
     capture: tuple[Path, list[int], list[int]] | None = None
     name_space: namespace.NameSpace | None = None
     references: amplify.References | None = None
+    application_file: Path | None = None
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -164,11 +165,15 @@ class InterventionSampler(Krea2Sampler):
         if self.record is not None:
             from semantic_expansion.interventions.compile import denoise_with
 
+            applied = [] if self.application_file else None
             latents = denoise_with(
                 self.record, self.transformer, self.text.encode, self.rows_of, texts, seeds, self.config, self.uncond,
                 self.dtype, self.device, self.name_space.added if self.name_space else None,
-                self.references,
+                self.references, applied,
             )  # fmt: skip
+            if applied:
+                with self.application_file.open("a", encoding="utf-8") as file:
+                    file.writelines(json.dumps(row) + "\n" for row in applied)
         else:
             latents = self._captured(texts, seeds)
         finite = latents.isfinite().flatten(1).all(1).tolist()
@@ -443,7 +448,9 @@ def run_place(args, root: Path, parser: argparse.ArgumentParser) -> int:
     write_total_progress(progress, args.runs, finished, total)
     for record, prompt in jobs:
         sampler.record, run_id = record, f"{prefix}.{record['intervention_id']}"
+        sampler.application_file = args.runs / run_id / "application.jsonl"
         execute(sampler, PLACE_ID, run_id, [prompt], seeds, args, root)
+        (args.results / PLACE_ID / run_id / "application.jsonl").write_text(sampler.application_file.read_text("utf-8"), "utf-8")
         finished.append(run_id)
         write_total_progress(progress, args.runs, finished, total)
     return 0

@@ -294,7 +294,7 @@ def added_report(runs: Path, prefix: str, labels: Path, usual: Sequence[str] = (
         result["rule"][form] = {"shown": shown, "n": total, "plants_in_half_of_their_images": plants, "verdict": verdict}
     for place, by_plant in places.items():
         shown, total = (sum(v[i] for v in by_plant.values()) for i in (0, 1))
-        verdict = "can set the plant" if shown >= 0.75 * total else "cannot alone" if shown <= total / 8 else "partial"
+        verdict = "transfer" if shown >= 0.75 * total else "no transfer shown" if shown <= total / 8 else "partial"
         result["rule"][place] = {"shown": shown, "n": total, "by_plant": {c: v[0] for c, v in by_plant.items()}, "verdict": verdict}
     if pushed:
         result["rule"] |= amplify_verdict(pushed["amplified"], pushed["random"], set(seen))

@@ -1108,13 +1108,15 @@ def test_place_command_and_score(tmp_path, monkeypatch):
         images = [image(run_id, prompts[0]["prompt_id"], s) for s in seeds]
         (folder / "images.jsonl").write_text("".join(json.dumps(i) + "\n" for i in images), "utf-8")
         (folder / "intervention.json").write_text(json.dumps(sampler.record), "utf-8")
+        sampler.application_file.write_text("{}\n", "utf-8")
+        (args.results / experiment / run_id).mkdir(parents=True)
 
     monkeypatch.setattr(run, "InterventionSampler", Sampler)
     monkeypatch.setattr(run, "check_pair", lambda *args: ["full_replacement.block.07.text"])
     monkeypatch.setattr(run, "write_total_progress", lambda *args: None)
     monkeypatch.setattr(run, "execute", execute)
     flags = [f for name in ("weights", "text-encoder", "vae") for f in (f"--{name}", "x")]
-    command = ["place", "--variant", "turbo", *flags, "--runs", str(tmp_path)]
+    command = ["place", "--variant", "turbo", *flags, "--runs", str(tmp_path), "--results", str(tmp_path / "results")]
     assert run.main(command) == 0 and len(done) == 20
     rows = []
     for run_id, record in done.items():
@@ -1125,10 +1127,39 @@ def test_place_command_and_score(tmp_path, monkeypatch):
     (tmp_path / "labels.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
     rule = score.added_report(tmp_path, "krea2-place.turbo", tmp_path / "labels.jsonl")["rule"]
     assert {key: (r["shown"], r["n"], r["verdict"]) for key, r in rule.items()} == {
-        "taps.steps0-1": (8, 8, "can set the plant"), "taps.steps2-7": (0, 8, "cannot alone"),
-        "block.07.text.steps0-1": (2, 8, "partial"), "block.14.text.steps0-1": (0, 8, "cannot alone"),
-        "block.14.image.steps0-1": (0, 8, "cannot alone"),
+        "taps.steps0-1": (8, 8, "transfer"), "taps.steps2-7": (0, 8, "no transfer shown"),
+        "block.07.text.steps0-1": (2, 8, "partial"), "block.14.text.steps0-1": (0, 8, "no transfer shown"),
+        "block.14.image.steps0-1": (0, 8, "no transfer shown"),
     }  # fmt: skip
     monkeypatch.setattr(run, "check_pair", lambda *args: ["image_replacement"])
     done.clear()
     assert run.main(command) == 1 and not done
+
+
+@pytest.mark.parametrize("site", ["taps", "block.01.text", "block.01.image"])
+@pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+def test_application_shows_that_the_donor_state_reached_the_next_module(transformer, site, dtype, monkeypatch):
+    import copy
+
+    model = copy.deepcopy(transformer).to(dtype)
+
+    def encode_as(texts):
+        cond = encode(texts)
+        return k2.TextConditioning(cond.embeds.to(dtype), cond.mask)
+
+    def sampled(application):
+        texts = [PAIR.generic] * 2
+        return compile.denoise_with(
+            place(site, 0, 1), model, encode_as, rows_of, texts, [1, 2], CONFIG, None, dtype, "cpu", application=application
+        )
+
+    found = []
+    assert torch.equal(sampled(found), sampled(None))
+    assert [row["seed"] for row in found] == [1, 2]
+    for row in found:
+        assert row["steps"] == [0, 1] and row["residual_after"] == [0, 0] and min(row["intended_change"]) > 0.01
+    # A hook that drops its result must stop the run.
+    monkeypatch.setattr(Site, "write", lambda self, raw, state, context: raw)
+    with pytest.raises(RuntimeError, match="not applied"):
+        sampled([])
+    assert not any(m._forward_pre_hooks or m._forward_hooks for m in model.modules())

@@ -382,27 +382,48 @@ Donor: `tropical plants, <name>` with the same seed. Recipient: `tropical plants
 
 5 arms × 4 plants × 2 seeds = **40 images** (`experiments/place.json`). The names make this a localization and not a candidate mechanism.
 
-Rule for each arm, on blind labels, fixed before the first image. The count is the number of images with the confirmed target plant:
+Rules fixed before the first image. Amended before any image existed: the readings of a negative result, the application record, the content comparison, and the listing by plant and seed. The arms did not change.
+
+**Result for each arm**, on blind labels. The count is the number of images with the confirmed target plant:
 
 | Count of 8 | Reading |
 |---|---|
-| 6 or more | The place can set the plant |
-| 2 to 5 | Partial |
-| 0 or 1 | The place cannot set the plant alone |
+| 6 or more | Named identity is transferred. The intervention is sufficient under these conditions |
+| 2 to 5 | Partial transfer |
+| 0 or 1 | No transfer shown with this method, at these steps |
 
-A probable target is reported beside the count and does not decide. Plants that fail in every arm give no information.
+A probable target is reported beside the count and does not decide. The 8 images are 4 plants with 2 seeds, so every result is also listed by place, steps, plant and seed. The images of the named prompt for the same plants and seeds exist from the [gap check](../results/krea2-gap-check.md). A plant that is not confirmed there gives no information for that seed.
+
+**Four outcomes are kept apart:**
+
+| Outcome | Evidence |
+|---|---|
+| The write was not applied | `application.jsonl` holds, for each image and active step, the distance between recipient and donor before the write, and the distance to the donor that the next module reads after it. The second value must be exactly 0 and every planned step must be present, otherwise the run stops. An existing image is therefore never a failed write |
+| The write was applied without effect | The image equals the unchanged image of the same seed, although the first distance is large |
+| The transplant method failed | Partly separable. `taps` in steps 0 to 1 is the same intervention as text **and** image rows together after any block, because both leave the later blocks in the state of the named run. If it transfers the plant and one stream alone does not, the single stream met a second stream from another run. This run cannot tell whether that mismatch or missing identity in the stream is the cause |
+| Named identity was transferred | The target plant is confirmed, and it is not in the unchanged image of the same seed |
+
+**Unrelated content**, for each image against the unchanged image and the named image of the same seed:
+
+- Layout: correlation of 16×16 luminance maps with both images.
+- Scene, usual plants, technical quality, hybrids and malformed plants, from the blind labels.
+- A second blind pass compares each edited image with the unchanged image of its seed, without the place or the plant: background and light `kept`, `changed in part` or `replaced`, and the arrangement of the main objects in the same three levels.
+
+The named image has its own scene, so a changed background does not show damage by itself. It counts as disruption if the image is also unlike the named image, or if the quality falls.
 
 | Pattern | Consequence |
 |---|---|
-| Block 7 or 14 text can set the plant | The place of the amplification test is valid. Its missing gain then concerns the natural differences there, and other sources of a choice come first |
-| Neither can, but `taps` in steps 0 to 1 can | The amplification test could not have worked there. A mechanism has to act on the text before or in the first blocks |
-| Image rows after block 14 can | The plant is already in the image rows halfway through the model. Test them, and the early blocks that write them, for a natural choice |
-| `taps` in steps 2 to 7 can | The choice stays open after the first steps, so later steps are a possible place |
-| `taps` in steps 0 to 1 cannot | Two steps are too few for any place. Repeat with more steps |
+| Text after block 7 or 14 transfers the plant | The place of the amplification test can carry named identity. Before that direction is dropped, reconsider the geometry of the push and the assumption that the choice of plant appears as a difference between seeds: compare the direction and the length of the named change with the natural deviation |
+| Neither does, but `taps` in steps 0 to 1 does | The amplification test acted at a place with no shown control over the plant, so its result says little about a choice in the model. Earlier text sites come first |
+| Only image rows transfer it | Analyze the image rows first: where the plant becomes readable there, and whether it differs between seeds |
+| `taps` in steps 2 to 7 transfers it | The plant can still change after the first steps, so later steps are a possible place |
+| `taps` in steps 0 to 1 does not | Two steps are not shown to be enough for any place. The other early arms then give no information |
 
-- The swaps change all rows of a stream, so a positive arm shows what the place can carry and not which token carries it.
-- Image rows of the named run bring its layout as well. The score counts the plant only.
-- Sufficiency at a place does not show that the unchanged model makes its choice there.
+- A positive result shows sufficiency under these conditions: full replacement by a named run, this prompt, Turbo, these steps. It does not show that the unchanged model makes its choice there.
+- A negative result does not show that a place lacks identity information or control.
+- From step 1 on, a single-stream swap also meets latents that differ from those of the donor run, because step 0 already took another path.
+- The swaps change all rows of a stream, so a positive arm does not show which token carries the plant.
+- Neither result alone is a reason to train an adapter or to start a parameter sweep.
 
 ```
 python -m semantic_expansion.interventions.run place --variant turbo <models>
