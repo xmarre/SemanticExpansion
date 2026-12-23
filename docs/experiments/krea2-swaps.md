@@ -515,7 +515,7 @@ python -m semantic_expansion.interventions.run place --variant turbo <models> --
 | Both parts fail, all tokens work | No transfer shown for either part alone with this transplant. The parts may work only together |
 | `block.03.text` transfers and `block.10.text` does not | With this transplant the text acts between blocks 4 and 10. Later changes of text rows get a lower priority and are not excluded |
 
-Amended after the start of the run and before any label: the readings above and the two paragraphs below. Arms, seeds and the counting rule did not change.
+Amended before any image existed: the readings above and the two paragraphs below. Arms, seeds and the counting rule did not change.
 
 **How the name tokens enter.** The generic prompt has no name rows, only padding there. The arm writes the name states of the named run into free padding rows after block 7 and opens the text mask for them in all later blocks. The own category and suffix rows stay as they are at that point. In the later blocks all rows can attend to the added rows. So the longer text and the changed attention are part of this arm, and of the arms with all tokens. The arms with category and suffix tokens keep the length and the mask. A difference between these arms can therefore come from the content of the tokens or from their number. The run has no control with added rows of other content.
 
