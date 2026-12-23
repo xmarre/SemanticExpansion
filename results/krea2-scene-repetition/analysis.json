@@ -1,0 +1,327 @@
+{
+ "images": 284,
+ "spread": {
+  "raw-g0.generic": {
+   "mean": 23.43,
+   "error": 0.72,
+   "images": 8
+  },
+  "raw-then-turbo.generic": {
+   "mean": 17.62,
+   "error": 0.48,
+   "images": 8
+  },
+  "raw.generic": {
+   "mean": 19.39,
+   "error": 0.27,
+   "images": 8
+  },
+  "turbo.bare.alocasia-amazonica": {
+   "mean": 18.02,
+   "error": 0.74,
+   "images": 4
+  },
+  "turbo.bare.anthurium-andraeanum": {
+   "mean": 16.13,
+   "error": 2.18,
+   "images": 4
+  },
+  "turbo.bare.bird-of-paradise-flower": {
+   "mean": 15.87,
+   "error": 0.79,
+   "images": 4
+  },
+  "turbo.bare.heliconia-rostrata": {
+   "mean": 16.96,
+   "error": 1.71,
+   "images": 4
+  },
+  "turbo.bare.monstera-deliciosa": {
+   "mean": 16.52,
+   "error": 1.26,
+   "images": 4
+  },
+  "turbo.bare.travellers-palm": {
+   "mean": 16.82,
+   "error": 0.95,
+   "images": 4
+  },
+  "turbo.generic": {
+   "mean": 17.55,
+   "error": 0.21,
+   "images": 40
+  },
+  "turbo.generic-from-name-first-category-random.alocasia": {
+   "mean": 17.6,
+   "error": 0.66,
+   "images": 8
+  },
+  "turbo.generic-from-name-first-category-random.travellers-palm": {
+   "mean": 17.6,
+   "error": 0.39,
+   "images": 8
+  },
+  "turbo.generic-from-name-first-category-suffix.alocasia": {
+   "mean": 17.85,
+   "error": 0.7,
+   "images": 8
+  },
+  "turbo.generic-from-name-first-category-suffix.travellers-palm": {
+   "mean": 18.09,
+   "error": 0.45,
+   "images": 8
+  },
+  "turbo.generic-from-name-first-category.alocasia": {
+   "mean": 18.8,
+   "error": 0.34,
+   "images": 8
+  },
+  "turbo.generic-from-name-first-category.travellers-palm": {
+   "mean": 18.81,
+   "error": 0.74,
+   "images": 8
+  },
+  "turbo.generic-from-name-name.alocasia": {
+   "mean": 16.16,
+   "error": 0.61,
+   "images": 8
+  },
+  "turbo.generic-from-name-name.bird-of-paradise": {
+   "mean": 14.6,
+   "error": 0.26,
+   "images": 8
+  },
+  "turbo.generic-from-name-suffix.alocasia": {
+   "mean": 17.9,
+   "error": 0.23,
+   "images": 8
+  },
+  "turbo.generic-from-name-suffix.bird-of-paradise": {
+   "mean": 17.66,
+   "error": 0.3,
+   "images": 8
+  },
+  "turbo.in-category.alocasia": {
+   "mean": 16.89,
+   "error": 0.33,
+   "images": 10
+  },
+  "turbo.in-category.bird-of-paradise": {
+   "mean": 14.61,
+   "error": 0.53,
+   "images": 10
+  },
+  "turbo.lush tropical vegetation": {
+   "mean": 17.67,
+   "error": 1.21,
+   "images": 4
+  },
+  "turbo.name-first-line.alocasia": {
+   "mean": 15.91,
+   "error": 0.3,
+   "images": 8
+  },
+  "turbo.name-first-line.travellers-palm": {
+   "mean": 13.24,
+   "error": 0.41,
+   "images": 8
+  },
+  "turbo.three-names": {
+   "mean": 20.64,
+   "error": 0.47,
+   "images": 8
+  }
+ },
+ "spread_between_different_bare_names": 24.76,
+ "distance_to_generic_scene": {
+  "bare": {
+   "mean": 24.01,
+   "min": 21.59,
+   "max": 25.61,
+   "names": 6
+  },
+  "name-first-species": {
+   "mean": 21.54,
+   "min": 20.35,
+   "max": 22.84,
+   "names": 6
+  },
+  "in-category-species": {
+   "mean": 20.72,
+   "min": 19.77,
+   "max": 21.84,
+   "names": 6
+  },
+  "in-category": {
+   "mean": 20.1,
+   "min": 18.38,
+   "max": 21.84,
+   "names": 21
+  },
+  "generic": {
+   "mean": 17.55
+  }
+ },
+ "seed_effect": {
+  "turbo.generic-from-name-first-category-random.alocasia": {
+   "same_seed": 12.44,
+   "other_seed": 17.7,
+   "p": 5e-05
+  },
+  "turbo.generic-from-name-first-category-random.travellers-palm": {
+   "same_seed": 10.47,
+   "other_seed": 17.54,
+   "p": 5e-05
+  },
+  "turbo.generic-from-name-first-category-suffix.alocasia": {
+   "same_seed": 12.96,
+   "other_seed": 17.7,
+   "p": 5e-05
+  },
+  "turbo.generic-from-name-first-category-suffix.travellers-palm": {
+   "same_seed": 12.76,
+   "other_seed": 17.83,
+   "p": 5e-05
+  },
+  "turbo.generic-from-name-first-category.alocasia": {
+   "same_seed": 15.5,
+   "other_seed": 18.45,
+   "p": 5e-05
+  },
+  "turbo.generic-from-name-first-category.travellers-palm": {
+   "same_seed": 13.28,
+   "other_seed": 18.17,
+   "p": 5e-05
+  },
+  "turbo.generic-from-name-name.alocasia": {
+   "same_seed": 18.76,
+   "other_seed": 19.68,
+   "p": 5e-05
+  },
+  "turbo.generic-from-name-name.bird-of-paradise": {
+   "same_seed": 18.57,
+   "other_seed": 18.93,
+   "p": 0.0084
+  },
+  "turbo.generic-from-name-suffix.alocasia": {
+   "same_seed": 14.1,
+   "other_seed": 17.9,
+   "p": 5e-05
+  },
+  "turbo.generic-from-name-suffix.bird-of-paradise": {
+   "same_seed": 13.91,
+   "other_seed": 17.67,
+   "p": 5e-05
+  },
+  "turbo.in-category.alocasia": {
+   "same_seed": 19.64,
+   "other_seed": 20.44,
+   "p": 5e-05
+  },
+  "turbo.in-category.bird-of-paradise": {
+   "same_seed": 17.92,
+   "other_seed": 18.38,
+   "p": 0.00025
+  },
+  "turbo.name-first-line.alocasia": {
+   "same_seed": 21.23,
+   "other_seed": 21.44,
+   "p": 0.0024
+  },
+  "turbo.name-first-line.travellers-palm": {
+   "same_seed": 20.38,
+   "other_seed": 20.41,
+   "p": 0.26779
+  },
+  "turbo.three-names": {
+   "same_seed": 20.05,
+   "other_seed": 20.46,
+   "p": 0.03445
+  }
+ },
+ "co_occurrence_generic": {
+  "monstera and red foliage": {
+   "images": 40,
+   "first": 20,
+   "second": 13,
+   "both": 5,
+   "expected_both": 6.5,
+   "p": 0.501
+  },
+  "tall banana-like plant and monstera": {
+   "images": 40,
+   "first": 40,
+   "second": 20,
+   "both": 20,
+   "expected_both": 20.0,
+   "p": null
+  },
+  "monstera and bright background > 0.15": {
+   "images": 40,
+   "first": 20,
+   "second": 16,
+   "both": 7,
+   "expected_both": 8.0,
+   "p": 0.748
+  },
+  "red foliage and bright background > 0.15": {
+   "images": 40,
+   "first": 13,
+   "second": 16,
+   "both": 5,
+   "expected_both": 5.2,
+   "p": 1.0
+  },
+  "monstera and bright background > 0.25": {
+   "images": 40,
+   "first": 20,
+   "second": 12,
+   "both": 5,
+   "expected_both": 6.0,
+   "p": 0.731
+  },
+  "red foliage and bright background > 0.25": {
+   "images": 40,
+   "first": 13,
+   "second": 12,
+   "both": 5,
+   "expected_both": 3.9,
+   "p": 0.476
+  },
+  "monstera and bright background > 0.4": {
+   "images": 40,
+   "first": 20,
+   "second": 8,
+   "both": 3,
+   "expected_both": 4.0,
+   "p": 0.695
+  },
+  "red foliage and bright background > 0.4": {
+   "images": 40,
+   "first": 13,
+   "second": 8,
+   "both": 2,
+   "expected_both": 2.6,
+   "p": 1.0
+  }
+ },
+ "banana_like_plant": {
+  "raw-g0.generic": "2 of 8",
+  "raw-then-turbo.generic": "7 of 8",
+  "raw.bare": "0 of 6",
+  "raw.generic": "2 of 8",
+  "turbo.bare": "1 of 24",
+  "turbo.generic": "40 of 40",
+  "turbo.generic-from-name-first-category": "16 of 16",
+  "turbo.generic-from-name-first-category-random": "16 of 16",
+  "turbo.generic-from-name-first-category-suffix": "16 of 16",
+  "turbo.generic-from-name-name": "16 of 16",
+  "turbo.generic-from-name-suffix": "16 of 16",
+  "turbo.in-category": "44 of 58",
+  "turbo.in-category-species": "2 of 12",
+  "turbo.lush tropical vegetation": "4 of 4",
+  "turbo.name-first-line": "8 of 16",
+  "turbo.name-first-species": "1 of 12",
+  "turbo.three-names": "1 of 8"
+ }
+}

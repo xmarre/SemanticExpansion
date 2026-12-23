@@ -17,3 +17,4 @@ dist/
 *.npz
 *.npy
 *.pdf
+!results/**/distances.npz
