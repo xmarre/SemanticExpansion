@@ -447,7 +447,8 @@ def run_place(args, root: Path, parser: argparse.ArgumentParser) -> int:
     if plan.get("geometry"):
         from semantic_expansion.interventions import geometry
 
-        found = geometry.measure(sampler, h["generic_prompt"], [*(p.name for p in pairs), plan["geometry"]["unrelated"]], plan["geometry"])
+        names = [*(p.name for p in pairs), plan["geometry"]["unrelated"]]
+        found = geometry.measure(sampler, h["generic_prompt"], names, plan["geometry"], args.runs / f"{prefix}.states.pt")
         path = args.results / PLACE_ID / f"geometry.{args.variant}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(found, indent=2) + "\n", "utf-8")

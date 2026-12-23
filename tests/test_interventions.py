@@ -1165,22 +1165,34 @@ def test_application_shows_that_the_donor_state_reached_the_next_module(transfor
     assert not any(m._forward_pre_hooks or m._forward_hooks for m in model.modules())
 
 
-def test_geometry_separates_changes_inside_and_outside_the_natural_space(transformer):
-    basis = torch.zeros(3, 8, dtype=torch.float64)
-    basis[0, 0], basis[1, 1], basis[2, 0] = 1, 2, -1
+def test_geometry_separates_changes_inside_and_outside_the_natural_space(transformer, tmp_path):
+    deviations = torch.zeros(3, 8, dtype=torch.float64)
+    deviations[0, 0], deviations[1, 1], deviations[2, 0] = 1, 2, -1
+    directions, ranks = geometry.principal(deviations)
+    assert ranks["dimension"] == 2 and ranks["variance_shares"] == pytest.approx([2 / 3, 1 / 3])
+    assert ranks["participation_ratio"] == pytest.approx(1.8)
     changes = torch.zeros(2, 8, dtype=torch.float64)
     changes[0, :2], changes[1, [0, 5]] = 1, 1
-    assert geometry.share(changes, basis) == pytest.approx([1.0, 0.5])
+    assert geometry.share(changes, directions).tolist() == pytest.approx([1.0, 0.5])
+    # A change at the first of two tokens can only meet the space there, so matching the tokens doubles the baseline.
+    change = torch.zeros(2, 4, dtype=torch.float64)
+    change[0, 3] = 5
+    random = geometry.random_shares(change, directions, 4000, 0)
+    assert random["isotropic"]["mean"] == pytest.approx(2 / 8, abs=0.02)
+    assert random["token_matched"]["mean"] == pytest.approx(2 / 4, abs=0.02)
 
     sampler = type("Sampler", (), {
         "transformer": transformer, "text": type("Text", (), {"encode": staticmethod(encode)}), "rows_of": staticmethod(rows_of),
         "config": CONFIG, "uncond": None, "dtype": torch.float32, "device": "cpu",
     })  # fmt: skip
     plan = {"sites": ["block.00.text", "block.02.text"], "first_seed": 1000, "fit_seeds": 4, "name_seeds": 2}
-    found = geometry.measure(sampler, PAIR.generic, [PAIR.name], plan)
+    found = geometry.measure(sampler, PAIR.generic, [PAIR.name], plan, tmp_path / "states.pt")
+    assert set(torch.load(tmp_path / "states.pt")["named"]) == {PAIR.name}
     assert found["fit_seeds"] == [1000, 1001, 1002, 1003] and found["name_seeds"] == [1004, 1005]
     assert {(p["site"], p["step"]) for p in found["places"]} == {(site, step) for site in plan["sites"] for step in range(3)}
+    assert len(found["places"]) == 12
     for place in found["places"]:
+        assert 1 <= place["participation_ratio"] <= place["dimension"] == 3
         values = place["named"][PAIR.name]
         assert len(values["share"]) == len(place["natural"]) == 2 and min(values["length"]) > 0
         assert all(0 <= v <= 1 + 1e-9 for v in (*values["share"], *place["natural"]))
@@ -1203,7 +1215,7 @@ def test_late_place_plan_measures_the_geometry_first(tmp_path, monkeypatch):
         sampler.application_file.write_text("{}\n", "utf-8")
         (args.results / experiment / run_id).mkdir(parents=True)
 
-    def measure(sampler, generic, names, plan):
+    def measure(sampler, generic, names, plan, store):
         order.append(names)
         return {}
 

@@ -454,17 +454,40 @@ Same plants, seeds, readings, application record and content comparison: **40 im
 | `taps` in steps 2 to 3 does, steps 4 to 7 do not | The plant is set in a short window after the composition |
 | Steps 4 to 7 do | The plant can still change after half of the steps |
 
-**Geometry, measured before the images.** A push along the natural differences between seeds can reach a plant only if the change that a name causes has a part in the space of these differences. For the text rows after blocks 7 and 14 and every step, the run records:
+Amended before any image existed: separate scores, the limits of the readings, and the geometry values. The arms did not change.
+
+**Separate scores for each image.** None of them is combined with another:
+
+| Score | Question |
+|---|---|
+| Identity | Is the named plant confirmed by the criteria for its diagnostic features? |
+| Morphology | Do all visible parts of the main plant, and of the target if it is present, fit one real plant? `correct`, `partly wrong`, `not judgeable` |
+| Hybrid | Does one plant combine parts of different kinds? |
+| Scene | Background and arrangement against the plain image of the seed, and the layout correlation |
+
+An image with confirmed identity and wrong morphology counts for identity and is listed as such.
+
+**Limits of the readings:**
+
+- Steps 0 to 1 and 2 to 3 have equal length, so only this comparison separates position from the number of steps. It is a comparison over 8 pairs with equal plant and seed (exact one-sided McNemar test).
+- Steps 4 to 7 show whether a late intervention is still possible. They do not locate a window in which identity is selected.
+- Success in late steps does not show that the unchanged model determines identity late.
+- Text rows and image rows are read separately. A donor's image rows contain its picture so far, so their success is a weaker result than that of text rows and counts only together with the scene score.
+- If text or image rows inside the model transfer the plant, the next design looks for the smallest sufficient change: fewer rows, blocks, steps and dimensions. No controller is learned before that.
+
+**Geometry, measured before the images.** For the text rows after blocks 7 and 14 and every step, over the category and suffix tokens, which both prompts share:
 
 | Value | Meaning |
 |---|---|
-| `named` share | Squared share of the change from the generic to the named prompt, at equal seed, that lies in the space of 12 generic seeds |
-| `unrelated` share, listed with the names | The same for `a rusty old metal bicycle`. A named plant has to exceed it before the space can count as related to plants |
-| `natural` share | The same for 4 other generic seeds. Upper reference |
-| `random` share | Expected value of a random direction. Lower reference |
+| `dimension`, `participation_ratio`, `entropy_rank` | Dimension of the space of 12 generic seeds, and two measures of its effective rank |
+| `normalization` | `raw` states, where tokens with long states dominate, and `token_scaled` states, where each token is divided by its mean length |
+| Share of a named change | Squared share of the change from the generic to the named prompt, at equal seed, that lies in this space, also for its strongest 1, 2, 4 and 8 directions |
+| `random` | The same for 200 random changes in the same space, so the dimension is matched: isotropic, and with the length of the named change at each token |
+| Unrelated name | The same for `a rusty old metal bicycle`. Activations are not isotropic, so random directions alone are a weak baseline |
+| `natural` | The same for 4 generic seeds that are not in the space. Upper reference |
 | Lengths | Named change and natural deviation, relative to the state |
 
-Only the category and suffix tokens exist in both prompts, so the measure leaves out the name tokens. It needs 36 trajectories without an image. A low share argues against amplification of natural differences at that place and step. A high share does not show that a push would draw the plant.
+This needs 36 trajectories without an image. **It is descriptive.** Overlap between named changes and natural differences does not show that the model selects a concept through them, and it is no reason by itself to repeat amplification.
 
 ```
 python -m semantic_expansion.interventions.run place --variant turbo <models> --plan experiments/place-late.json
