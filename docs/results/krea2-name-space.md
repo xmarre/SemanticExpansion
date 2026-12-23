@@ -44,6 +44,23 @@ The bare words `moth orchid` give an orchid like a slipper orchid, so this targe
 - **The fixed mean gives one recurring look:** palmate leaves with a pale flower in 7 of 8 images. No real plant fits it well.
 - **Animals and objects appear without being chosen:** birds, cat-like and bear-like animals, a violin and a horn. They stand beside an unchanged default scene.
 
+## Valid plants outside the list
+
+A second pass counted every plant that can be identified, on or off the list, in the arms without a target and in the unchanged images for the same seeds. It is exploratory and does not change the verdict. The labeler did not know the arms, but had labeled most of these images shortly before, so the pass is not independent of the first.
+
+| Arm | Images | Default scene | Main plant real and identified | Main plant hybrid or not real | Valid tropical plants that are not on the list and not in the unchanged images |
+|---|---|---|---|---|---|
+| Unchanged prompt | 16 | 16 | 0 | 0 | none |
+| Sampled plants | 16 | 4 | 4 | 5 | papyrus and zinnia, 1 image each, probable |
+| Sampled random | 16 | 7 | 5 | 2 | none |
+| Sampled other | 16 | 13 | 2 | 0 | none |
+| Mean of plants | 8 | 0 | 1 | 1 | none |
+
+- The fixed list did not hide a gain. Papyrus and zinnia are both fitted names, so they show access through a name and not a new plant.
+- Currant, Astilbe and horse chestnut also appear once each. They are not tropical, so they leave the category of the prompt.
+- The tall plant of the default scene is counted as not identified, because its family is undecided.
+- Sampled plants leave the default scene most often of the three arms with 16 constructed images. Most images that leave it show a plant without a clear kind, a hybrid or an unreal plant.
+
 ## Encoder report
 
 Other plants explain a left-out plant name better than unrelated names do, for 142 of 160 names (one-sided sign test, p = 2 × 10⁻²⁵). The median explained share is 65% against 52%. The encoder therefore holds structure that plant names share. Sampled states had a cosine of at most 0.28 with any listed plant, so they were not close to one.
@@ -69,7 +86,7 @@ Heliconia appears after averaged orchid tokens, random directions and unrelated 
 
 ## Limits
 
-- **The yardstick is narrow.** The fit left out all listed plants and their close lookalikes, and it included many plants of temperate regions. A valid tropical plant outside the list does not count. This protects against a false success, but it can hide a real gain. The labels name only one confirmed plant in the sampled arm besides Monstera, so a large hidden gain is unlikely.
+- **The yardstick is narrow.** The fit left out all listed plants and their close lookalikes, and it included many plants of temperate regions. A valid tropical plant outside the list does not count. This protects against a false success, but it can hide a real gain. The second pass above found no such gain. It has the same labeler and is no independent check.
 - Zero of 16 allows a rate of up to 17% (one-sided 95% bound).
 - Only one distribution, two tokens, one strength and one semantic seed were tested. A nonlinear generator was not tested.
 - `Sampled random` keeps the mean of the plant names. It is a control for the directions around that mean and not pure noise.
