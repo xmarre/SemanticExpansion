@@ -24,6 +24,7 @@ Evidence class: empirical result for one category, one model and one wording. Ru
 - **Concentration.** If the same number of labels were spread evenly over the 19 plants, 24 images would show 10 distinct plants on average, and at least 8 in 97.5% of simulations. None of 100,000 simulations showed only 1.
 - **Worst case for the labels.** Every uncertain plant counted as present still gives 8 of 19, below the limit of half. This count includes banana, Heliconia and traveller's palm all at once for the same banana-like plant.
 - **Missing plants.** Orchid, bromeliad, hibiscus, bougainvillea, papaya, cacao, coconut palm, tree fern, lantana, Alocasia and Anthurium are neither clear nor possible in any generic image. For each one, a default rate of up to 11.7% remains possible (one-sided 95% bound).
+- **Independent check.** The [identity judge](krea2-gap-check-judge.md) never sees prompts. For 20 of 21 plants, both named images score higher than all 24 generic images. Bird of paradise is the exception. This comparison was chosen after the labels were known. The judge's verdict names the plant in 33 of 42 images, the blind labels in 38.
 - **One scene template.** Generic images repeat the same arrangement: tall banana-like leaves behind, Monstera or other foliage below. The banana-like plant is also visible in 29 of the 42 images with a named plant. A name mostly adds its plant to this scene.
 
 ## What this does and does not show
