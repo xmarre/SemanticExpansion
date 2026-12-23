@@ -50,7 +50,19 @@ The unit of observation is a view: the whole image or one crop. `metrics.arm_ver
 - Compare arms at equal image counts, because both raw and corrected coverage depend on sample size.
 - Use one primary comparison per experiment. Apply Holm's correction across hierarchies.
 
+## Wide generic scenes
+
+The identity judge recognizes a plant that is the subject of an image, but it misses most plants in wide scenes ([krea2-pilot-judge.md](results/krea2-pilot-judge.md)). Two rules follow:
+
+- **Framing confound:** a method that only moves the camera closer raises judge coverage. Judge coverage alone never supports a claim about generic prompts.
+- **Primary coverage data:** blind visual labels. Shuffle the images of all arms, hide prompt, arm and judge scores, and record for each image the listed concepts that are clear and those that are possible. Compute coverage from the clear labels, and report the share of images where one plant is the subject. The judge's raw scores, compared between equal seeds for one concept, are supporting evidence.
+
+`metrics.compare_arms` marks an estimate as insufficient when fewer than 10 seeds have a named concept.
+
 ## Acceptance of a mechanism
+
+Conditions 1 and 2 use judge verdicts only when their support is sufficient. For wide generic scenes they use the blind labels.
+
 
 A mechanism is accepted on a hierarchy only when all conditions hold:
 

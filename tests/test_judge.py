@@ -123,3 +123,10 @@ def test_arm_verdicts_keep_failed_samples_and_group_views_by_seed():
     assert m.arm_verdicts(judgments, images, ["x", "y", "other"]) == ([0, 2, 2, 2, 2, 2], [1, 1, 1, 2, 2, 2])
     with pytest.raises(ValueError):
         m.arm_verdicts(judgments, [{"image_id": "c", "status": "ok", "seed": 3}], ["x", "other"])
+
+
+def test_coverage_without_named_images_is_marked_as_unsupported():
+    counts = np.array([[9, 0, 1], [0, 9, 1], [0, 0, 10]])
+    out = m.compare_arms({"blind": ([2] * 20, range(20)), "seen": ([0, 1] * 10, range(20))}, counts, draws=20)
+    assert out["blind"]["support"] == {"units": 20, "named_units": 0, "sufficient": False}
+    assert out["seen"]["support"]["sufficient"]

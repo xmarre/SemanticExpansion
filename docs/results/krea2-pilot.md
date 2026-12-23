@@ -1,6 +1,6 @@
 # Krea 2 pilot
 
-This pilot checked the runner, speed and plausibility of images. One reader inspected the images by eye and knew the prompts. No calibrated judge was used. The counts are impressions from small samples, not measurements.
+This pilot checked the runner, speed and plausibility of images. One reader inspected the images by eye and knew the prompts. The counts are impressions from small samples, not measurements. [Blind labels and the calibrated judge](krea2-pilot-judge.md) were applied to the same images afterwards.
 
 ## Setup
 
@@ -9,7 +9,7 @@ This pilot checked the runner, speed and plausibility of images. One reader insp
 - Provisional list of six plants, named mostly by species. It is not the list in `concepts/`.
 - Turbo: 76 images. Raw: 14 images, reduced because of its generation time. No sample failed.
 - The Raw run used a local profile with 8 generic and 6 explicit images. It equals `generic-only` plus `names-only` in the current code.
-- Records and images are kept locally and are not published yet.
+- Images and generation records are kept locally. Labels and judge scores are in `results/krea2-pilot-judge/`.
 
 | File | SHA-256 |
 |---|---|
@@ -68,6 +68,13 @@ Two diagnostic arms used `tropical plants` with the same seeds 0 to 7, at commit
 - The most varied arm shows none of the six plants. This again separates scene variety from concept coverage. Part of its variety is lower fidelity to the prompt.
 - The test covers one early hand-over point. A later hand-over could keep more of Raw's layout.
 
-## Next decisive step
+## Comparison with blind labels
 
-Judge all pilot images with the calibrated judge. Compare its verdicts with the visual counts above before the main measurement, because its error on generated images is unknown.
+The blind labels were made on shuffled images without prompts, model names or access to the counts above.
+
+- **Uniform layout: supported.** The banana-like plant is visible in 8 of 8 Turbo images, 7 of 8 `raw-then-turbo`, 2 of 8 Raw and 2 of 8 `raw-g0`. The arms share seeds, but the labels were given without knowledge of the arm.
+- **Explicit names: supported at genus level.** All 54 single-name images show the named genus, including the Raw Alocasia image. The table above counts species, which is stricter.
+- **Missing plants: supported.** Alocasia, Anthurium and traveller's palm are clear in none of the 16 generic Turbo images. Alocasia and traveller's palm are therefore accessible by name (8 of 8) but rare by default (at most 17%, one-sided 95% bound).
+- **Corrected: Turbo's generic scenes are not limited to Monstera.** The blind labels also find ti plant and croton, which were outside the provisional list. They find a few listed plants in Raw as well.
+
+Rare single plants do not prove a gap for the category, because an even distribution over many plants also makes each one rare. That claim needs the concentration test in the [protocol](../experiments/krea2-baseline.md).

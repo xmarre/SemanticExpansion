@@ -69,7 +69,7 @@ A whole-image verdict is therefore blind to mixed scenes, and an unnamed scene d
 
 ## Limits
 
-- **Domain:** error on generated images is unknown. Follow the domain-shift steps in [evaluation-protocol.md](evaluation-protocol.md) before a coverage claim.
+- **Domain:** a first check on 106 generated plant images is in [krea2-pilot-judge.md](results/krea2-pilot-judge.md). Named plants are recognized well, wide generic scenes are not. Other hierarchies are not checked on generated images.
 - **Labels:** a vision model reviewed 1,629 of the photos for visible cues, without access to judge scores. No person reviewed them. The 854 bird, mushroom and desert plant photos rely on iNaturalist community identifications and were not checked for visible cues.
 - **Unclear plants:** on 309 plant photos that do not show the listed cues well, such as bark or bare stems, the judge names 52% correctly and 1% wrongly. They are excluded from the table.
 - **Few photos per concept:** some concepts have only 2 to 6 photos, so their own error rates are weakly known. A usable concept can still be missed often: the judge names Alocasia in 5 of 8 clear photos and bird of paradise in 2 of 6. For a question about one concept, include explicit-prompt images as a positive control and compare raw scores between matched seeds. The coverage intervals include this uncertainty.
