@@ -172,6 +172,9 @@ def denoise(
 ) -> torch.Tensor:
     """Integrate the flow ODE with Euler steps along ``sigmas``. The schedule can be a segment.
 
+    Each step calls ``transformer`` with ``cond`` and then, if guided, with ``uncond``. Conditioning that is already on
+    the device is passed without a copy. Intervention wrappers depend on both properties.
+
     ``on_step`` receives the step index, the sigma at the start of the step and the guided velocity.
     """
     guided = config.guidance > 0

@@ -27,9 +27,10 @@ def test_prompts_cover_all_conditions():
     assert by["plants.generic"]["seeds"] == [0, 1, 2, 3] and by["plants.generic"]["named_concepts"] == []
     assert by["plants.explicit.fern"]["concept_id"] == "plants.fern"
     assert by["plants.incategory.fern"]["text"] == "plants, fern"
+    assert by["plants.namefirst.fern"]["text"] == "fern, plants"
     assert len(by["plants.oracle.0"]["named_concepts"]) == 3
     assert by["plants.expander.1"]["named_concepts"] == ["plants.fern"]
-    assert sum(p["condition"] == "explicit" for p in prompts) == 4
+    assert sum(p["condition"] == "explicit" for p in prompts) == 6
     assert prompts == baseline.build_prompts([h], profile, {"plants": rows})
     with pytest.raises(records.RecordError, match="no frozen expansion"):
         baseline.build_prompts([h], profile, {"plants": rows[:1]})

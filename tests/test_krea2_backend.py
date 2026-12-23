@@ -173,3 +173,15 @@ def test_text_encoder_taps_follow_layer_outputs_with_padding_inside_the_template
     plain = model(input_ids=ids, output_hidden_states=True).hidden_states
     expected = torch.stack([plain[i] for i in k2.TAP_LAYERS], dim=2)[0, 34:]
     torch.testing.assert_close(text_cond.embeds[0][text_cond.mask[0]], expected, rtol=1e-3, atol=1e-4)
+
+
+def test_denoise_call_order_and_uncopied_conditioning(transformer):
+    config = k2.SamplingConfig(steps=2, guidance=1.0, mu=1.15, width=64, height=64)
+    cond, uncond, seen = conditioning(1, 7), conditioning(2, 4), []
+
+    def wrapper(**kwargs):
+        seen.append(kwargs["encoder_hidden_states"].untyped_storage().data_ptr())
+        return transformer(**kwargs)
+
+    k2.denoise(wrapper, k2.initial_noise([1, 2], config, torch.float32, "cpu"), config.sigmas(), config, cond, uncond)
+    assert seen == [c.embeds.untyped_storage().data_ptr() for c in (cond, uncond)] * 2

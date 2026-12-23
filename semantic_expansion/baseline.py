@@ -138,8 +138,10 @@ def build_prompts(hierarchies: Sequence[dict], profile: Profile, expansions: dic
             cid, name = concept["concept_id"], concept["prompt_name"]
             slug = cid.removeprefix(h["hierarchy_id"] + ".")
             add(h, f"explicit.{slug}", name, "explicit", "bare", range(profile.explicit_seeds), concept_id=cid)
-            add(h, f"incategory.{slug}", f"{generic}, {name}", "explicit", "in-category",
-                range(profile.in_category_seeds), concept_id=cid)  # fmt: skip
+            # The text encoder is causal, so the category tokens see the name only when the name comes first.
+            for context, text in (("in-category", f"{generic}, {name}"), ("name-first", f"{name}, {generic}")):
+                add(h, f"{context.replace('-', '')}.{slug}", text, "explicit", context,
+                    range(profile.in_category_seeds), concept_id=cid)  # fmt: skip
         for seed in range(profile.expanded_seeds):
             add(h, f"oracle.{seed}", oracle_list_text(h, seed), "expanded", "oracle-list", [seed],
                 expansion_source="rule: three listed concepts drawn uniformly without replacement, SHA-256 seeded")  # fmt: skip

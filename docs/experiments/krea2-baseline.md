@@ -29,6 +29,7 @@ Source facts from [krea-ai/krea-2](https://github.com/krea-ai/krea-2) at `db3984
 - Krea describes Raw as a base for fine-tuning and does not recommend it for inference. Raw is measured here because it shows the distribution before distillation.
 - Quantized weights are rejected. They can change internal representations, and their effect on this measurement is unknown.
 - Noise comes from a CPU generator per image in float32 and is then cast. Krea's script draws bfloat16 noise on the GPU. The distribution is the same up to rounding, but a seed gives a different image than in Krea's script or in ComfyUI.
+- The timestep is rounded to bfloat16 before its embedding, as in Krea's script and diffusers. ComfyUI embeds it in float32. ComfyUI also uses `mu = 1.15` for both models by default, so its default Raw schedule at 1024×1024 differs from Krea's.
 
 ## Prompts
 
@@ -37,7 +38,8 @@ Source facts from [krea-ai/krea-2](https://github.com/krea-ai/krea-2) at `db3984
 | `generic` / `bare` | `tropical plants` | Default expression |
 | `generic_paraphrase` / `bare` | other wordings that name no concept | Sensitivity to wording |
 | `explicit` / `bare` | the concept name | Explicitly accessible capability |
-| `explicit` / `in-category` | generic prompt, then the concept name | The same capability with the category words present. It also gives a context-matched donor for conditioning swaps |
+| `explicit` / `in-category` | generic prompt, then the concept name | The same capability with the category words present. It also gives a donor for swaps of the name and suffix tokens |
+| `explicit` / `name-first` | the concept name, then the generic prompt | Tests word order. The text encoder is causal, so only this order lets the category tokens carry the name |
 | `expanded` / `krea-expander` | output of Krea's published expansion prompt, one per seed | Practical baseline |
 | `expanded` / `oracle-list` | generic prompt with three random listed concepts, one draw per seed | Reference that uses the answer key |
 
