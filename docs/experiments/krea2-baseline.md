@@ -2,7 +2,7 @@
 
 This experiment measures what the unchanged Krea 2 Raw and Turbo models show for generic, explicit and expanded prompts. It decides whether there are capabilities that an explicit name reaches and a generic prompt does not express.
 
-Status: the runner and its contract tests exist. This document contains no empirical results.
+Status: a pilot has run on both models. See [pilot results](../results/krea2-pilot.md). The main measurement has not run.
 
 ## Questions
 
@@ -110,7 +110,7 @@ These rules are fixed before generation.
 | `raw-then-turbo` | both transformers resident, about 57 GiB of weights | sum of the rows above |
 | Transformer evaluations per image | Raw 104, Turbo 8 | steps, doubled when guidance is on |
 
-Measured on an RTX PRO 6000 Blackwell with batch size 4: Turbo takes 6.1 s per image and about 58 GiB of VRAM in total. By the number of transformer evaluations, Raw needs about 80 s per image. This is an estimate.
+Measured on an RTX PRO 6000 Blackwell with batch size 4: Turbo takes 6.1 s per image and about 58 GiB of VRAM in total. Raw takes 78.5 s per image.
 
 Raw is therefore too slow for the full profile. Turbo carries the full measurement. Raw answers one narrow question with few images: is the generic distribution already concentrated before distillation? Turbo images with the same seeds are the comparison. Add Raw images only where that question stays open.
 

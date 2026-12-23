@@ -42,6 +42,8 @@ PROFILES = {
     "pilot": Profile(16, 4, 4, 2, 8, max_concepts=6),
     # One image per named concept. A quick look at whether names work in a slow model.
     "names-only": Profile(0, 0, 1, 0, 0),
+    # Generic prompts only, with the first seeds of every other profile. For slow or diagnostic arms.
+    "generic-only": Profile(8, 0, 0, 0, 0),
     # The main measurement at the lowest cost: 8 images per name, split over two wordings.
     "core": Profile(64, 16, 4, 4, 32, name_first_seeds=0),
     "full": Profile(64, 32, 8, 4, 64),

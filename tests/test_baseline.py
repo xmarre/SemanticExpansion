@@ -131,3 +131,8 @@ def test_core_profile_pools_two_wordings_to_eight_images():
     named = [p for p in prompts if p["concept_id"] == "plants.a"]
     assert {p["context_id"] for p in named} == {"bare", "in-category"}
     assert sum(len(p["seeds"]) for p in named) == 8
+
+
+def test_generic_only_profile_has_only_the_generic_prompt():
+    prompts = baseline.build_prompts([hierarchy()], baseline.PROFILES["generic-only"], {})
+    assert [(p["condition"], p["seeds"]) for p in prompts] == [("generic", list(range(8)))]
