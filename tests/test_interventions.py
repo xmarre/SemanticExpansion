@@ -12,7 +12,7 @@ from semantic_expansion import records
 from semantic_expansion.backends import krea2 as k2
 from semantic_expansion.interventions import amplify, checks, compile, design, geometry, namespace, probe, run, score
 from semantic_expansion.interventions.rows import PromptRows, plan_rows, stack_plans
-from semantic_expansion.interventions.session import AttentionCut, Capture, Session, Site, StateEdit
+from semantic_expansion.interventions.session import AttentionCut, Capture, Session, Site, StateEdit, donor_lookup
 from semantic_expansion.interventions.values import row_writer, tap_permutation
 from tests.test_krea2_backend import TINY
 
@@ -1247,3 +1247,53 @@ def test_token_plan_builds_distinct_arms():
     records_ = design.place_records(PAIR, ROWS, plan["places"])
     assert len({r["intervention_id"] for r in records_}) == 5
     assert [r["parameters"]["groups"] for r in records_] == [["all"], ["all"], ["category", "suffix"], ["category", "suffix"], ["name"]]
+
+
+def context_place(first, last, groups=("name",), **fields):
+    plan = {"site": "block.01.text", "first_step": first, "last_step": last, "groups": groups, **fields}
+    other = {"site": "taps", "first_step": 0, "last_step": 0}
+    return design.place_records(PAIR, ROWS, [plan, other])[0]
+
+
+def test_donor_reads_the_image_of_the_recipient(transformer):
+    # Both runs start from the same noise, so the two donors are equal at the first step only.
+    own, live = (edited(transformer, context_place(0, 0, **f)) for f in ({}, {"donor_image": "recipient"}))
+    torch.testing.assert_close(live, own)
+    own, live = (edited(transformer, context_place(0, 2, **f)) for f in ({}, {"donor_image": "recipient"}))
+    assert (live - own).abs().max() > 1e-4
+    # A late start reads the latents of the generic run at that step.
+    sigmas, noise = CONFIG.sigmas(), k2.initial_noise([1, 2], CONFIG, torch.float32, "cpu")
+    generic = encode([PAIR.generic] * 2)
+    latents = k2.denoise(transformer, noise, sigmas[:2], CONFIG, generic)
+    site, steps = "block.01.text", frozenset({0})
+    with Session(transformer, encode([PAIR.text("name")] * 2), captures=[Capture(site)]) as donor:
+        k2.denoise(donor, latents, sigmas[1:3], CONFIG, donor.cond)
+    plan = stack_plans([plan_rows(ROWS["generic"], ROWS["name"], ("name",))] * 2)
+    edit = StateEdit(site, row_writer(plan, donor_lookup(donor.states, site)), plan.mask, steps)
+    with Session(transformer, generic, edits=[edit]) as recipient:
+        latents = k2.denoise(recipient, latents, sigmas[1:3], CONFIG, generic)
+    expected = k2.denoise(transformer, latents, sigmas[2:], CONFIG, generic)
+    torch.testing.assert_close(edited(transformer, context_place(1, 1, donor_image="recipient")), expected)
+    assert not any(m._forward_pre_hooks or m._forward_hooks for m in transformer.modules())
+
+
+@pytest.mark.parametrize("image_rows", ["own", "recipient"])
+def test_name_states_from_another_context(transformer, image_rows):
+    record = context_place(0, 1, donor_context="a library", donor_image=image_rows)
+    assert record["parameters"]["donor_texts"] == [f"a library, {PAIR.name}"] and record["donor_prompt_id"] is None
+    found = []
+    out = compile.denoise_with(
+        record, transformer, encode, rows_of, [PAIR.generic] * 2, [1, 2], CONFIG, None, torch.float32, "cpu", application=found
+    )
+    assert all(row["residual_after"] == [0, 0] and min(row["intended_change"]) > 0.01 for row in found) and len(found) == 2
+    assert not torch.allclose(out, edited(transformer, context_place(0, 1, donor_image=image_rows)), atol=1e-4)
+    with pytest.raises(ValueError, match="only its name tokens"):
+        edited(transformer, context_place(0, 1, ("category", "suffix"), donor_context="a library", donor_image=image_rows))
+
+
+def test_context_plan_builds_distinct_arms():
+    plan = json.loads((run.Path(run.__file__).parents[2] / "experiments" / "place-context.json").read_text("utf-8"))
+    made = design.place_records(PAIR, ROWS, plan["places"])
+    assert len({r["intervention_id"] for r in made}) == 4
+    for record in made:
+        records.validate("intervention", record, record["intervention_id"])

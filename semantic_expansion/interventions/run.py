@@ -427,7 +427,8 @@ def run_place(args, root: Path, parser: argparse.ArgumentParser) -> int:
     if args.tokenizer is not None and not args.tokenizer.is_dir():
         parser.error(f"{args.tokenizer} is not a local folder")
     plan = json.loads(args.plan.read_text("utf-8"))
-    h = planned_hierarchy({"context": "", **plan}, load_hierarchies(args.concepts, ["development"]))
+    contexts = " / ".join(place.get("donor_context", "") for place in plan["places"])
+    h = planned_hierarchy({"context": contexts, **plan}, load_hierarchies(args.concepts, ["development"]))
     names = {c["concept_id"]: c["prompt_name"] for c in h["concepts"]}
     seeds, prefix = list(range(plan["first_seed"], plan["first_seed"] + plan["seeds"])), f"{PLACE_ID}.{args.variant}"
     sampler = InterventionSampler(ARMS[f"{args.variant}-native"], {args.variant: args.weights}, args.text_encoder, args.tokenizer, args.vae)

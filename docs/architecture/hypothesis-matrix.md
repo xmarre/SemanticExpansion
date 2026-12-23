@@ -19,10 +19,13 @@ Which explanation of the coverage gap, and which place for a mechanism, the evid
 | Text in steps 0 and 1 sets the plant | Not shown | 1 of 8 with complete named text. These steps change the scene instead ([place test](../results/krea2-place.md)) | – |
 | Text in steps 2 to 7 can still set the plant | Supported | 7 of 8, and the plain scene mostly stays | Other categories, Raw |
 | The position of the steps matters, and not only their number | Open for identity | 2 of 8 in steps 2 to 3 against 1 of 8 in steps 0 to 1, or 4 against 1 with probable plants ([late steps](../results/krea2-place-late.md)) | More plants and seeds |
-| Text rows after block 7 can set the plant | Partial | 5 of 8 in steps 2 to 7 | Block 3 and block 10, single token groups |
+| Text rows after block 3 can set the plant | Supported | 6 of 8 in steps 2 to 7, in the plain scene ([token test](../results/krea2-place-tokens.md)) | More plants and seeds |
+| Text rows after block 7 can set the plant | Partial | 5 of 8 in steps 2 to 7 | More plants and seeds |
+| Added name rows after block 7 are enough for this effect | Supported at this size | 5 of 8, the same pairs as all rows | Name rows from another context and on the image of the recipient ([context test](../experiments/krea2-swaps.md#context-of-the-name-rows)) |
+| Text rows after block 10 can set the plant | Not shown | 1 of 8 in steps 2 to 7 | A donor that reads the image of the recipient |
 | Text rows after block 14 can set the plant | Not shown | 0 of 8 in steps 2 to 7 | – |
 | Image rows after block 14 can set the plant | Supported, but not separated from the picture | 8 of 8 in steps 2 to 7, with the scene of the donor | A change of image rows that keeps the plain scene |
-| The generic prompt's own tokens can carry a plant inside the model | Open | Not tested. Before the model 0 of 8 | [Token test](../experiments/krea2-swaps.md#tokens-inside-the-model) |
+| The generic prompt's own tokens can carry a plant inside the model | Not shown for copied states | 0 of 8 after block 3 and 0 of 8 after block 7. The copied change is small, and the donor has read another image | A donor that reads the image of the recipient. Larger or optimized changes |
 
 ## Where a mechanism without names could get its choice
 

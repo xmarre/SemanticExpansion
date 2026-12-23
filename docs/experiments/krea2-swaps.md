@@ -530,6 +530,38 @@ Amended before any image existed: the readings above and the two paragraphs belo
 python -m semantic_expansion.interventions.run place --variant turbo <models> --plan experiments/place-tokens.json
 ```
 
+### Context of the name rows
+
+[Name rows alone](../results/krea2-place-tokens.md) reach the effect of all text rows after block 7, and the prompt's own tokens give no plant. Until block 7 the name rows read the words before them and the image rows of the donor run. This plan separates the two. All arms act after block 7 in steps 2 to 7, with the same plants and seeds.
+
+| Rows | Donor text | Donor image rows | Question |
+|---|---|---|---|
+| Name | `tropical plants, <name>` | Own run | Done: 5 of 8 |
+| Name | `tropical plants, <name>` | Those of the recipient | Does a donor on the same image work better or worse? |
+| Name | `a quiet library, <name>` | Own run | Do name rows work that have read neither the category nor its image? |
+| Name | `a quiet library, <name>` | Those of the recipient | The same without the image of a library |
+| Category and suffix | `tropical plants, <name>` | Those of the recipient | Did the mismatch of the image rows cause the 0 of 8? |
+
+A donor on the image rows of the recipient runs the donor text on the current latents of the generic run, before each step. So donor and recipient differ only in the text, plus what earlier swaps did to the image.
+
+4 arms × 4 plants × 2 seeds = **32 images** (`experiments/place-context.json`). The counting rule, both label levels, the separate scores and the application record are those of the token test. Fixed before the first image:
+
+| Pattern | Consequence |
+|---|---|
+| Both library arms transfer at least in part (2 of 8 or more) | A name state works outside the context that it was read in. No dependence on context is shown at this size. Look for the smallest change next: fewer steps and blocks |
+| Library text fails (0 or 1) on its own image and works on the image of the recipient | The image that the name rows have read matters, and not the words before them |
+| Both library arms fail, and `tropical plants` works | The effect depends on what the name rows read from the prompt in blocks 0 to 7. A mechanism that adds rows inside the model has to follow the prompt |
+| Category and suffix reach 2 of 8 or more | The mismatch of the image rows was a cause of the earlier 0 of 8. The prompt's own tokens can carry a plant. Repeat with a random change of equal length and an unrelated donor |
+| Category and suffix stay at 0 or 1 | The mismatch does not explain the earlier result. The size and the content of the change stay open. This does not show that added tokens are required |
+
+- Arms are compared over 8 pairs with equal plant and seed. Only large differences can be seen: 5 pairs against 0 are needed for p = 0.03.
+- `a quiet library` names no plant. Before the model, name states from this context gave 15 of 16 ([added tokens](../results/krea2-added-tokens.md)).
+- All states still come from names. No result here shows where the unmodified model chooses a plant.
+
+```
+python -m semantic_expansion.interventions.run place --variant turbo <models> --plan experiments/place-context.json
+```
+
 ## Layout and identity
 
 Scene layout and concept identity can have different causes, so `score` reports them separately. A swap can change the plant while the layout of the generic image stays.

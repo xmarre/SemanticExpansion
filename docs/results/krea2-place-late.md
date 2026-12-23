@@ -100,4 +100,4 @@ Share of the squared change that lies in the space of 12 generic seeds, over the
 
 ## Next decisive step
 
-Find the smallest sufficient change inside the model: the [token test](../experiments/krea2-swaps.md#tokens-inside-the-model), 40 images. Its main question is whether the generic prompt's own tokens can carry a plant after some blocks. If they can, a mechanism does not need additional tokens. If only the name tokens can, it has to add tokens or act on the image rows.
+The [token test](krea2-place-tokens.md) looked for the smallest sufficient change inside the model. Name rows alone reach the effect of all text rows after block 7. The same transplant of the prompt's own tokens gives no plant.

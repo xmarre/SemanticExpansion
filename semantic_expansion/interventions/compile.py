@@ -50,6 +50,37 @@ def donor_states(
     return session.states
 
 
+class LiveDonor:
+    """Read a donor prompt on the latents of the recipient, once before each active step.
+
+    The donor text rows then belong to the same image rows that the recipient has at this step.
+    """
+
+    def __init__(self, transformer, cond: k2.TextConditioning, site: str, steps: frozenset[int]):
+        self.transformer, self.cond, self.site, self.steps = transformer, cond, site, steps
+        self.states: dict = {}
+
+    def attach(self, session: Session) -> Callable:
+        """Return the model to pass to ``denoise``. It calls the donor and then ``session``."""
+        cond, step = None, -1
+
+        def call(**kwargs):
+            nonlocal cond, step
+            if session._branch(kwargs["encoder_hidden_states"]) == "cond":
+                step += 1
+                if step in self.steps:
+                    latents = kwargs["hidden_states"]
+                    if cond is None:
+                        cond = self.cond.to(latents.device).expand(latents.shape[0])
+                    with Session(self.transformer, cond, captures=[Capture(self.site)]) as donor:
+                        donor(**{**kwargs, "encoder_hidden_states": cond.embeds, "encoder_attention_mask": cond.mask})
+                    ((_, state),) = donor.states.items()
+                    self.states = {(self.site, "cond", step): state}
+            return session(**kwargs)
+
+        return call
+
+
 def compact_rows(state: torch.Tensor, rows: Sequence[int]) -> torch.Tensor:
     """Reduce name tokens to one token: their mean, with their mean length restored for each tap.
 
@@ -113,13 +144,21 @@ def _added_rows(
 
 
 def _state_edit(
-    record, transformer, encode, rows_of: RowsOf, seeds, config, uncond, dtype, device, watch: list[Application] | None = None
-) -> StateEdit:
-    """Build the edit. ``watch`` receives a monitor for a full replacement by one donor."""
+    record, transformer, encode, rows_of: RowsOf, seeds, config, uncond, dtype, device, watch: list[Application] | None = None,
+    live: list[LiveDonor] | None = None,
+) -> StateEdit:  # fmt: skip
+    """Build the edit. ``watch`` receives a monitor for a full replacement by one donor, ``live`` a donor to attach."""
     p, site = record["parameters"], record["site"]["name"]
     steps, groups, texts = active_steps(p, config.steps), tuple(p["groups"]), p["donor_texts"]
     donor_seeds = [s + p["donor_seed_offset"] for s in seeds]
     recipient = rows_of(p["generic_text"], p["recipient_text"])
+    context, reads = p.get("donor_context") or p["generic_text"], p.get("donor_image", "own")
+    if context != p["generic_text"] and groups != ("name",):
+        raise ValueError("a donor with another context can give only its name tokens")
+    if reads not in ("own", "recipient"):
+        raise ValueError(f"unknown donor_image {reads!r}")
+    if reads == "recipient" and (live is None or p["donor_draw"] != "single" or p["donor_seed_offset"] or not Site.parse(site).seed_dependent):
+        raise ValueError("a donor on the recipient's image needs one donor text, the same seed and a site after block 0")
 
     def run(donor_batch: Sequence[str]) -> dict:
         return donor_states(transformer, encode, donor_batch, donor_seeds, site, steps, config, uncond, dtype, device)
@@ -138,8 +177,11 @@ def _state_edit(
         if p["donor_draw"] == "single" and len(texts) != 1:
             raise ValueError("a single donor needs exactly one donor text")
         chosen = [texts[donor_index(p["semantic_seed"], s, len(texts))] for s in seeds]
-        plans = [plan_rows(recipient, rows_of(p["generic_text"], t), groups) for t in chosen]
-        states = run(chosen)
+        plans = [plan_rows(recipient, rows_of(context, t), groups) for t in chosen]
+        if reads == "recipient":
+            live.append(LiveDonor(transformer, encode([texts[0]]), site, steps))
+        else:
+            states = run(chosen)
     else:
         raise ValueError(f"unknown donor_draw {p['donor_draw']!r}")
     if Site.parse(site).stream == "image":
@@ -147,18 +189,26 @@ def _state_edit(
             raise ValueError("image rows support only a full replacement by the donor")
         lookup = donor_lookup(states, site)
         return _watched(StateEdit(site, lambda state, context: lookup(context).to(state), None, steps), lookup, None, watch)
+
+    def donor(context) -> torch.Tensor:
+        return donor_lookup(live[-1].states if reads == "recipient" else states, site)(context)
+
     plan = stack_plans(plans)
     writer = row_writer(
-        plan, donor_lookup(states, site), mode=p["mode"], strength=p["strength"], seed=p["value_seed"], taps=p["taps"]
+        plan, donor, mode=p["mode"], strength=p["strength"], seed=p["value_seed"], taps=p["taps"]
     )
     changes_mask = not torch.equal(plan.mask, recipient.mask().expand_as(plan.mask))
     edit = StateEdit(site, writer, plan.mask.to(device) if changes_mask else None, steps)
-    # The monitor compares equal rows, so it needs a donor whose rows go to the same places in every image.
-    same_rows = torch.equal(plan.source, torch.arange(plan.source.shape[1]).expand_as(plan.source))
-    copied = p["donor_draw"] == "single" and (p["mode"], p["strength"], p["taps"]) == ("donor", 1.0, None)
-    if not (same_rows and copied):
+    # The monitor compares one set of rows, so it needs a donor whose rows go to the same places in every image.
+    if (p["donor_draw"], p["mode"], p["strength"], p["taps"]) != ("single", "donor", 1.0, None):
         return edit
-    return _watched(edit, donor_lookup(states, site), plan.select[0] & plan.mask[0], watch)
+    source = plan.source[0]
+
+    def placed(context) -> torch.Tensor:
+        state = donor(context)
+        return state[:, source.to(state.device)]
+
+    return _watched(edit, placed, plan.select[0] & plan.mask[0], watch)
 
 
 def _watched(edit: StateEdit, donor, rows: torch.Tensor | None, watch: list[Application] | None) -> StateEdit:
@@ -195,12 +245,12 @@ def denoise_with(
         raise ValueError(f"{record['intervention_id']} applies only to {p['recipient_text']!r}")
     if p["branch"] != "cond":
         raise ValueError("only the conditional branch is supported")
-    edits, cuts, watch = [], [], []
+    edits, cuts, watch, live = [], [], [], []
     if record["kind"] == "attention_edit":
         cuts = [_cut(record, rows_of, config)]
     elif record["kind"] == "state_swap":
         shared = (record, transformer, encode, rows_of, seeds, config, uncond, dtype, device)
-        edits = [_added_rows(*shared, name_states) if p.get("donor_form") else _state_edit(*shared, None if application is None else watch)]
+        edits = [_added_rows(*shared, name_states) if p.get("donor_form") else _state_edit(*shared, None if application is None else watch, live)]
     elif record["kind"] == "activation_addition":
         if references is None:
             raise ValueError("amplification needs reference states")
@@ -213,7 +263,8 @@ def denoise_with(
     with Session(transformer, cond, guided, edits=edits, cuts=cuts) as session:
         handles = [w.listen(session) for w in watch]
         try:
-            latents = k2.denoise(session, noise, config.sigmas(), config, cond, guided)
+            model = live[0].attach(session) if live else session
+            latents = k2.denoise(model, noise, config.sigmas(), config, cond, guided)
         finally:
             for handle in filter(None, handles):
                 handle.remove()
