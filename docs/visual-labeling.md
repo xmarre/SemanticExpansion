@@ -19,6 +19,30 @@ These rules turn an image into label levels for the concepts of one hierarchy. T
 - Record visible kinds that are not listed in `note`, for example a fern on the ground.
 - Feather palm fronds without fruit make coconut palm ambiguous. A whole palm whose crown and ringed trunk have the coconut form makes it probable.
 
+## Morphology and prominence
+
+These two fields in `extra` are separate from the label levels. They never raise or lower a level, and they do not replace `hybrid`.
+
+`morphology` answers one question for each confirmed or probable listed plant, and for the main plant: do all visible parts fit one real plant of that kind?
+
+| Value | Rule |
+|---|---|
+| `correct` | At least one part besides the diagnostic feature is clearly visible, and every visible part fits the kind. |
+| `partly_wrong` | At least one clearly visible part does not fit, for example a typical flower on the wrong leaves. Give a short reason. |
+| `not_judgeable` | Only the diagnostic feature is visible, or the other parts are hidden, blurred or too small. |
+
+- A main plant without a decided kind is judged against its broad form, for example "banana family or bird-of-paradise family". If no real form can be named, the value is `not_judgeable`, and the note describes the plant.
+- A part counts as wrong only when it contradicts the kind. An unusual color, a cultivar form or a simplified texture is not enough.
+- Set `hybrid` as well when the wrong part clearly belongs to another plant kind that can be named.
+
+`target_prominence` is given for each confirmed or probable listed plant, without knowledge of the prompt:
+
+| Value | Rule |
+|---|---|
+| `main` | It is the subject or one of at most two equal subjects of the image. |
+| `secondary` | It is conspicuous but not the subject. |
+| `small` | It is in the background, at the edge or a minor part of the ground cover. |
+
 ## Use in results
 
 - Confirmed labels are the primary count. Confirmed plus probable is a sensitivity result. Ambiguous groups are reported and never counted as a presence.
