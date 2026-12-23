@@ -36,6 +36,17 @@ def test_prompts_cover_all_conditions():
         baseline.build_prompts([h], profile, {"plants": rows[:1]})
 
 
+def test_gap_check_uses_new_seeds_and_leaves_out_withheld_concepts():
+    h = hierarchy(names=("fern", "palm", "banana", "orchid"))
+    h["concepts"][1]["withheld"] = True
+    prompts = baseline.build_prompts([h], baseline.PROFILES["gap-check"], {})
+    by = {p["prompt_id"]: p["seeds"] for p in prompts}
+    assert by.pop("plants.generic") == list(range(16, 40))
+    assert by == {f"plants.incategory.{n}": [16, 17] for n in ("fern", "banana", "orchid")}
+    used = {s for p in baseline.build_prompts([h], baseline.PROFILES["pilot"], {}) for s in p["seeds"]}
+    assert not used & set(range(16, 40))
+
+
 def test_generic_prompt_must_not_name_a_concept():
     h = hierarchy(names=("fern", "palm", "banana", "orchid"))
     h["generic_paraphrases"] = ["palms and other plants"]

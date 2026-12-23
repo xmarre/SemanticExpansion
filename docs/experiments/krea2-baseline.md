@@ -2,7 +2,7 @@
 
 This experiment measures what the unchanged Krea 2 Raw and Turbo models show for generic, explicit and expanded prompts. It decides whether there are capabilities that an explicit name reaches and a generic prompt does not express.
 
-Status: a pilot has run on both models. See [pilot results](../results/krea2-pilot.md). The main measurement has not run.
+Status: a pilot has run on both models. See [pilot results](../results/krea2-pilot.md). The category test (`gap-check`) and the larger profiles have not run.
 
 ## Questions
 
@@ -86,6 +86,21 @@ These rules are fixed before generation.
 - With 64 generic images, zero occurrences give a one-sided 95% upper bound of 4.6% for the default rate.
 - Zero occurrences alone do not show a gap. In a category with 100 valid members, an even distribution also gives most of them zero in 64 images. The gap claim therefore needs concentration: the generic distribution must be more concentrated than the `oracle-list` reference at an equal number of images, and accessible concepts must be among the missing ones.
 - The `pilot` profile checks timing, the runner and plausibility. It supports no coverage claim.
+
+### Smallest test for a whole category
+
+The `gap-check` profile asks one question: does the generic prompt leave out most plants that the model draws by name? It makes 24 generic images with seeds 16 to 39, which the pilot did not use, and 2 images per non-withheld concept with the prompt `<generic>, <name>`. For `tropical-plants` this is 24 + 42 = 66 images. Blind labels score all of them. The following rules are fixed before generation.
+
+- A concept counts as *drawn by name* when it is clear in both of its images. Two images are weak evidence for one concept. The claim concerns the share over all 21 concepts and not single ones.
+- **Reference:** each generic image keeps its number of clear, drawn-by-name concepts, but the concepts are drawn evenly without replacement. The number of distinct concepts over 24 images gives the reference distribution.
+- **Gap supported:** at least 14 of 21 concepts are drawn by name, and the distinct concepts in the generic images are fewer than half of these and below the 2.5% limit of the reference.
+- **Gap refuted:** at least 14 concepts are drawn by name, and the generic images show at least half of them.
+- **Not testable:** fewer than 14 concepts are drawn by name, or the generic images contain fewer than 10 clear labels. The second case means that the images show unlisted or unidentifiable plants, which is reported as its own result.
+- Other outcomes are undecided. Add generic seeds only in that case.
+
+At the pilot's label density (11 clear labels in 16 images), an even distribution over 21 concepts shows about 12 distinct concepts in 24 images, and at least 7 in 97.5% of simulations. The pilot images showed 3 in 16. Pilot images are reported separately, because they suggested the hypothesis.
+
+Limits: the result covers the wording `tropical plants`, Turbo and the encoder precision of the run. An even distribution is a reference for concentration and not a claim about what a natural photo collection contains. A list made by people also includes concepts that rarely grow together in one scene. With a scaled FP8 encoder, the result describes that configuration. Generic and named prompts use the same file, so the comparison stays fair, but full precision needs its own check before a claim about the native configuration.
 
 | Observation | Consequence |
 |---|---|

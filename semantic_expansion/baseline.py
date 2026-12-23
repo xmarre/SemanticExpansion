@@ -35,6 +35,8 @@ class Profile:
     expanded_seeds: int
     max_concepts: int | None = None
     name_first_seeds: int | None = None  # None: same as in_category_seeds
+    first_seed: int = 0
+    include_withheld: bool = True
 
 
 PROFILES = {
@@ -44,6 +46,8 @@ PROFILES = {
     "names-only": Profile(0, 0, 1, 0, 0),
     # Generic prompts only, with the first seeds of every other profile. For slow or diagnostic arms.
     "generic-only": Profile(8, 0, 0, 0, 0),
+    # Smallest test of a gap for a whole category: seeds that the pilot did not use, and two images per named concept.
+    "gap-check": Profile(24, 0, 0, 2, 0, name_first_seeds=0, first_seed=16, include_withheld=False),
     # The main measurement at the lowest cost: 8 images per name, split over two wordings.
     "core": Profile(64, 16, 4, 4, 32, name_first_seeds=0),
     "full": Profile(64, 32, 8, 4, 64),
@@ -90,9 +94,9 @@ def named_concepts(text: str, hierarchy: dict) -> list[str]:
     ]
 
 
-def pick_concepts(hierarchy: dict, limit: int | None) -> list[dict]:
+def pick_concepts(hierarchy: dict, limit: int | None, include_withheld: bool = True) -> list[dict]:
     """Take concepts from each visual group in turn, so a small selection still covers the groups."""
-    concepts = hierarchy["concepts"]
+    concepts = [c for c in hierarchy["concepts"] if include_withheld or not c["withheld"]]
     if limit is None or len(concepts) <= limit:
         return list(concepts)
     groups: dict[str, list[dict]] = {}
@@ -117,6 +121,9 @@ def build_prompts(hierarchies: Sequence[dict], profile: Profile, expansions: dic
     """Return the prompt records. ``expansions`` maps hierarchy ids to rows with ``seed``, ``text`` and ``source``."""
     prompts: list[dict] = []
 
+    def seeds_of(count: int) -> range:
+        return range(profile.first_seed, profile.first_seed + count)
+
     def add(hierarchy: dict, slug: str, text: str, condition: str, context: str, seeds: Sequence[int], **fields) -> None:
         if not seeds:
             return
@@ -140,13 +147,13 @@ def build_prompts(hierarchies: Sequence[dict], profile: Profile, expansions: dic
         leaked = {t: n for t in (generic, *h.get("generic_paraphrases", [])) if (n := named_concepts(t, h))}
         if leaked:
             raise records.RecordError(f"generic prompts name listed concepts: {leaked}")
-        add(h, "generic", generic, "generic", "bare", range(profile.generic_seeds))
+        add(h, "generic", generic, "generic", "bare", seeds_of(profile.generic_seeds))
         for i, text in enumerate(h.get("generic_paraphrases", [])):
-            add(h, f"paraphrase{i}", text, "generic_paraphrase", "bare", range(profile.paraphrase_seeds))
-        for concept in pick_concepts(h, profile.max_concepts):
+            add(h, f"paraphrase{i}", text, "generic_paraphrase", "bare", seeds_of(profile.paraphrase_seeds))
+        for concept in pick_concepts(h, profile.max_concepts, profile.include_withheld):
             cid, name = concept["concept_id"], concept["prompt_name"]
             slug = cid.removeprefix(h["hierarchy_id"] + ".")
-            add(h, f"explicit.{slug}", name, "explicit", "bare", range(profile.explicit_seeds), concept_id=cid)
+            add(h, f"explicit.{slug}", name, "explicit", "bare", seeds_of(profile.explicit_seeds), concept_id=cid)
             # The text encoder is causal, so the category tokens see the name only when the name comes first.
             first = profile.in_category_seeds if profile.name_first_seeds is None else profile.name_first_seeds
             for context, text, count in (
@@ -154,16 +161,16 @@ def build_prompts(hierarchies: Sequence[dict], profile: Profile, expansions: dic
                 ("name-first", f"{name}, {generic}", first),
             ):
                 add(h, f"{context.replace('-', '')}.{slug}", text, "explicit", context,
-                    range(count), concept_id=cid)  # fmt: skip
-        for seed in range(profile.expanded_seeds):
+                    seeds_of(count), concept_id=cid)  # fmt: skip
+        for seed in seeds_of(profile.expanded_seeds):
             add(h, f"oracle.{seed}", oracle_list_text(h, seed), "expanded", "oracle-list", [seed],
                 expansion_source="rule: three listed concepts drawn uniformly without replacement, SHA-256 seeded")  # fmt: skip
         rows = {row["seed"]: row for row in expansions.get(h["hierarchy_id"], [])}
         if rows:
-            missing = set(range(profile.expanded_seeds)) - rows.keys()
+            missing = set(seeds_of(profile.expanded_seeds)) - rows.keys()
             if missing:
                 raise records.RecordError(f"{h['hierarchy_id']}: no frozen expansion for seeds {sorted(missing)}")
-            for seed in range(profile.expanded_seeds):
+            for seed in seeds_of(profile.expanded_seeds):
                 add(h, f"expander.{seed}", rows[seed]["text"], "expanded", "krea-expander", [seed],
                     expansion_source=rows[seed]["source"])  # fmt: skip
     return prompts
