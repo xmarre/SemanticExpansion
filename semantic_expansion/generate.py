@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import time
 from collections.abc import Callable, Sequence
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from PIL import Image
@@ -80,6 +80,30 @@ def _start_or_resume(run_dir: Path, manifest: dict, prompts: Sequence[dict]) -> 
     return {(i["prompt_id"], i["seed"]) for i in records.load("image", image_file)}
 
 
+def write_progress(run_dir: Path, run_id: str, done: int, total: int, seconds: Sequence[float], state: str) -> None:
+    """Rewrite ``progress.txt``. ``seconds`` holds the time per image of each batch in this process."""
+    # The first batch includes GPU warm-up.
+    timed = sorted(seconds[1:] or seconds)
+    lines = [f"{run_id}: {state}", f"images: {done} of {total} ({100 * done // max(total, 1)}%)"]
+    if timed:
+        speed = timed[len(timed) // 2]
+        lines.append(f"speed: {speed:.2f} s per image")
+        if state == "running":
+            left = timedelta(seconds=round(speed * (total - done)))
+            finish = (datetime.now() + left).strftime("%Y-%m-%d %H:%M")
+            lines.append(f"time left: {left}, expected finish {finish} local time")
+    lines.append(f"updated: {datetime.now():%Y-%m-%d %H:%M:%S}")
+    text = "\n".join(lines) + "\n"
+    temporary = run_dir / "progress.txt.tmp"
+    temporary.write_text(text, "utf-8")
+    try:
+        temporary.replace(run_dir / "progress.txt")
+    except PermissionError:
+        # Windows refuses the replacement while another program holds the file. The next update repeats it.
+        pass
+    print(" | ".join(lines), flush=True)
+
+
 def run(run_dir: Path, manifest: dict, prompts: Sequence[dict], sampler: Sampler, batch_size: int) -> int:
     """Generate all samples that have no record yet. Return the number of new records.
 
@@ -87,12 +111,23 @@ def run(run_dir: Path, manifest: dict, prompts: Sequence[dict], sampler: Sampler
     non-finite model output is recorded as a failed sample.
     """
     done = _start_or_resume(run_dir, manifest, prompts)
-    todo = [(p, s) for p, s in requested_samples(manifest, prompts) if (p["prompt_id"], s) not in done]
+    requested = requested_samples(manifest, prompts)
+    todo = [(p, s) for p, s in requested if (p["prompt_id"], s) not in done]
     (run_dir / "images").mkdir(exist_ok=True)
+    finished, seconds = len(requested) - len(todo), []
+
+    def progress(state: str) -> None:
+        write_progress(run_dir, manifest["run_id"], finished, len(requested), seconds, state)
+
+    progress("running")
     for start in range(0, len(todo), batch_size):
         batch = todo[start : start + batch_size]
         began = time.perf_counter()
-        images = sampler([p["text"] for p, _ in batch], [s for _, s in batch])
+        try:
+            images = sampler([p["text"] for p, _ in batch], [s for _, s in batch])
+        except BaseException as error:
+            progress(f"stopped by {type(error).__name__}")
+            raise
         elapsed = time.perf_counter() - began
         if len(images) != len(batch):
             raise RuntimeError(f"the sampler returned {len(images)} images for {len(batch)} samples")
@@ -122,8 +157,11 @@ def run(run_dir: Path, manifest: dict, prompts: Sequence[dict], sampler: Sampler
                 row["sha256"] = hashlib.sha256((run_dir / path).read_bytes()).hexdigest()
             rows.append(row)
         records.append("image", run_dir / "images.jsonl", rows)
-        print(f"{manifest['run_id']}: {start + len(batch)}/{len(todo)}, {elapsed / len(batch):.2f} s/image", flush=True)
+        finished += len(batch)
+        seconds.append(elapsed / len(batch))
+        progress("running")
     records.check_run(run_dir)
+    progress("finished")
     return len(todo)
 
 

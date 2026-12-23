@@ -264,10 +264,10 @@ def expand_scaled_fp8(state: dict[str, torch.Tensor], dtype: torch.dtype) -> dic
 
 
 def sha256_file(path: Path, use_cache: bool = True) -> str:
-    """Hash a file. The cache is keyed by path, size and modification time and never writes next to the weights."""
+    """Hash a file. The cache is keyed by path, size and modification time and stays in the ignored ``runs`` folder."""
     stat = path.stat()
     key = f"{path.resolve()}|{stat.st_size}|{stat.st_mtime_ns}"
-    cache_file = Path.home() / ".cache" / "semantic_expansion" / "sha256.json"
+    cache_file = Path(__file__).resolve().parents[2] / "runs" / "sha256.json"
     cache = json.loads(cache_file.read_text()) if use_cache and cache_file.exists() else {}
     if key in cache:
         return cache[key]
@@ -288,14 +288,15 @@ def component_record(
     """Describe one model component for the run manifest.
 
     One file is identified by its SHA-256. Several files are identified by the SHA-256 of their sorted
-    ``name digest`` lines.
+    ``name digest`` lines. A local source is recorded by its last path part, because records are published.
     """
+    local = Path(source).expanduser()
     precision = "+".join(sorted(inspect_weights(files, allow_scaled_fp8))).lower()
     digests = [f"{file.name} {sha256_file(file)}\n" for file in sorted(files)]
     combined = digests[0].split()[1] if len(digests) == 1 else hashlib.sha256("".join(digests).encode()).hexdigest()
     return {
         "name": name,
-        "source": source,
+        "source": f"local:{local.name}" if local.exists() else source,
         "sha256": combined,
         "precision": precision,
         "compute_dtype": str(compute_dtype).removeprefix("torch."),
@@ -377,9 +378,12 @@ def load_text_model(file: Path, device="cuda", dtype=torch.bfloat16, text_config
         if key.startswith("model.") and not key.startswith("model.visual.")
     }
     config = Qwen3VLTextConfig(**(text_config or QWEN3_VL_4B_TEXT))
+    with torch.device("meta"):
+        model = Qwen3VLTextModel(config)
+    model.load_state_dict(expand_scaled_fp8(text, dtype), strict=True, assign=True)
+    # Rotary frequencies are not in the checkpoint. Casting the module to bfloat16 would round them.
     with torch.device(device):
-        model = Qwen3VLTextModel(config).to(dtype)
-    model.load_state_dict(expand_scaled_fp8(text, dtype), strict=True)
+        model.rotary_emb = type(model.rotary_emb)(config=config)
     return model
 
 
