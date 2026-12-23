@@ -10,7 +10,7 @@ import torch
 
 from semantic_expansion import records
 from semantic_expansion.backends import krea2 as k2
-from semantic_expansion.interventions import amplify, checks, compile, design, geometry, namespace, probe, run, score
+from semantic_expansion.interventions import amplify, attention, checks, compile, design, geometry, namespace, probe, run, score
 from semantic_expansion.interventions.rows import PromptRows, plan_rows, stack_plans
 from semantic_expansion.interventions.session import AttentionCut, Capture, Session, Site, StateEdit, donor_lookup
 from semantic_expansion.interventions.values import row_writer, tap_permutation
@@ -1297,3 +1297,43 @@ def test_context_plan_builds_distinct_arms():
     assert len({r["intervention_id"] for r in made}) == 4
     for record in made:
         records.validate("intervention", record, record["intervention_id"])
+
+
+@pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+def test_attention_parts_sum_to_the_module_output(transformer, dtype):
+    import copy
+
+    model, seen = copy.deepcopy(transformer).to(dtype), []
+    attn, cond = model.transformer_blocks[1].attn, encode([PAIR.text("name")])
+    cond = k2.TextConditioning(cond.embeds.to(dtype), cond.mask)
+    n, valid = cond.embeds.shape[1], ROWS["name"]
+    text = {g: valid.rows(g) for g in ("category", "name", "suffix")}
+
+    def compare(module, args, kwargs, output):
+        hidden = args[0]
+        groups = {**text, "image": list(range(n, hidden.shape[1]))}
+        weights, parts = attention.split_output(module, hidden, kwargs["attention_mask"], kwargs["image_rotary_emb"], groups, n)
+        torch.testing.assert_close(sum(parts.values()), output[:, n:], atol=2e-2 if dtype == torch.bfloat16 else 1e-5, rtol=1e-3)
+        assert float(sum(weights.values())) == pytest.approx(1, abs=1e-4)
+        seen.append(1)
+
+    handle = attn.register_forward_hook(compare, with_kwargs=True)
+    try:
+        k2.denoise(model, k2.initial_noise([1], CONFIG, dtype, "cpu"), CONFIG.sigmas(), CONFIG, cond)
+    finally:
+        handle.remove()
+    assert len(seen) == len(CONFIG.sigmas()) - 1
+
+
+@pytest.mark.parametrize("image_rows", ["own", "recipient"])
+def test_recorder_reads_only_the_changed_run(transformer, image_rows):
+    record = context_place(1, 2, donor_image=image_rows)
+    groups = {g: ROWS["name"].rows(g) for g in ("category", "name", "suffix")}
+    recorder = attention.AttentionRecorder(groups, [0, 2], [0, 1])
+    arguments = (record, transformer, encode, rows_of, [PAIR.generic] * 2, [1, 2], CONFIG, None, torch.float32, "cpu")
+    assert torch.equal(compile.denoise_with(*arguments, recorder=recorder), compile.denoise_with(*arguments))
+    assert len(recorder.rows) == 2 * 2 * 4 * 2
+    name = {(r["block"], r["step"]): r["weight"] for r in recorder.rows if r["group"] == "name" and r["sample"] == 0}
+    # The name rows are padding before the swap, which acts after block 1 from step 1 on.
+    assert name[0, 0] == name[0, 1] == name[2, 0] == 0 < name[2, 1]
+    assert not any(m._forward_pre_hooks or m._forward_hooks for m in transformer.modules())

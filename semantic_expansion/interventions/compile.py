@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 from collections.abc import Callable, Sequence
+from contextlib import nullcontext
 
 import torch
 
@@ -11,6 +12,7 @@ from semantic_expansion.backends import krea2 as k2
 from semantic_expansion.interventions.amplify import References
 from semantic_expansion.interventions.amplify import edit as amplify_edit
 from semantic_expansion.interventions.application import Application
+from semantic_expansion.interventions.attention import AttentionRecorder
 from semantic_expansion.interventions.namespace import FORMS, AddedStates
 from semantic_expansion.interventions.rows import GROUPS, PromptRows, plan_rows, stack_plans
 from semantic_expansion.interventions.session import AttentionCut, Capture, Session, Site, StateEdit, donor_lookup
@@ -235,10 +237,12 @@ def denoise_with(
     record: dict, transformer, encode, rows_of: RowsOf, texts: Sequence[str], seeds: Sequence[int],
     config: k2.SamplingConfig, uncond: k2.TextConditioning | None, dtype, device, name_states: AddedStates | None = None,
     references: References | None = None, application: list[dict] | None = None,
+    recorder: AttentionRecorder | None = None,
 ) -> torch.Tensor:  # fmt: skip
     """Sample latents under one intervention. All samples use the recipient text of the record.
 
-    ``application`` receives one record per image that shows that a full donor swap reached the model.
+    ``application`` receives one record per image that shows that a full donor swap reached the model. ``recorder``
+    measures the attention of the changed run.
     """
     p = record["parameters"]
     if set(texts) != {p["recipient_text"]}:
@@ -264,7 +268,8 @@ def denoise_with(
         handles = [w.listen(session) for w in watch]
         try:
             model = live[0].attach(session) if live else session
-            latents = k2.denoise(model, noise, config.sigmas(), config, cond, guided)
+            with recorder.attached(session) if recorder else nullcontext():
+                latents = k2.denoise(model, noise, config.sigmas(), config, cond, guided)
         finally:
             for handle in filter(None, handles):
                 handle.remove()
