@@ -54,7 +54,7 @@ def encode(texts):
         rows = rows_of(PAIR.generic, text)
         ids = [*Tokenizer()(text).input_ids, 190, 191, 192, 193, 194]
         state = torch.zeros(3, 8)
-        for row, token in zip([*rows.rows("category"), *rows.rows("name"), *rows.rows("suffix")], ids):
+        for row, token in zip(sorted(row for group in ("category", "name", "suffix") for row in rows.rows(group)), ids):
             state = torch.tanh(0.7 * state + table[token])
             embeds[i, row] = state
         embeds[i, ~rows.mask()] = 7.0
@@ -420,7 +420,7 @@ def test_execute_writes_resumable_run_records(transformer, tmp_path):
     hierarchies = run.load_hierarchies(run.Path(run.__file__).resolve().parents[2] / "concepts", ["development"])
     _, [(pair, hierarchy)] = run.load_plan(write_plan(tmp_path), hierarchies)
     prompts = run.prompt_records(pair, hierarchy)
-    rows = {role: PromptRows(pair.text(role), 3, 0 if role == "generic" else 6) for role in pair.prompt_ids}
+    rows = {role: PromptRows(pair.text(role), 3, 0 if role == "generic" else 6, name_first=role == "name_first") for role in pair.prompt_ids}
     component = {"name": "x", "source": "x", "sha256": None, "precision": "f32", "compute_dtype": "float32"}
     calls = []
 
@@ -563,13 +563,13 @@ def test_score_uses_crops_and_keeps_failures(tmp_path):
 
 def test_screen_keeps_the_unchanged_cells_and_the_sufficiency_arms(tmp_path):
     full = {r["intervention_id"]: r for r in run.arms({"sites": ["taps"]}, PAIR, ROWS)}
-    screen = run.arms({"sites": ["taps"], "screen": True}, PAIR, ROWS)
+    screen = run.arms({"sites": ["taps"], "screen": "name-and-suffix"}, PAIR, ROWS)
     assert [r["parameters"]["groups"] for r in screen] == [["name"], ["suffix"]]
     assert all(full[r["intervention_id"]] == r for r in screen)
-    assert run.run_prefix({"screen": True}, "turbo") != run.run_prefix({}, "turbo")
+    assert run.run_prefix({"screen": "name-and-suffix"}, "turbo") != run.run_prefix({}, "turbo")
     root = run.Path(run.__file__).resolve().parents[2]
     path = tmp_path / "plan.json"
-    path.write_text(json.dumps({"pairs": [], "sites": ["taps"], "seeds": 2, "screen": True, "cuts": True}))
+    path.write_text(json.dumps({"pairs": [], "sites": ["taps"], "seeds": 2, "screen": "name-and-suffix", "cuts": True}))
     with pytest.raises(records.RecordError, match="no cuts"):
         run.load_plan(path, [])
     plan, pairs = run.load_plan(root / "experiments" / "swaps-screen.json", run.load_hierarchies(root / "concepts", ["development"]))
@@ -599,7 +599,7 @@ def test_run_command_executes_a_screen_and_reports_total_progress(tmp_path, monk
     failed = ["identity.taps"]
     monkeypatch.setattr(run, "check_pair", lambda *a: failed)
     plan = write_plan(tmp_path)
-    plan.write_text(json.dumps({**json.loads(plan.read_text()), "screen": True, "first_seed": 100}))
+    plan.write_text(json.dumps({**json.loads(plan.read_text()), "screen": "name-and-suffix", "first_seed": 100}))
     (tmp_path / "tokenizer").mkdir()
     command = ["run", "--variant", "turbo", "--weights", "w", "--text-encoder", "t", "--vae", "v", "--tokenizer",
                str(tmp_path / "tokenizer"), "--plan", str(plan), "--runs", str(tmp_path / "runs")]  # fmt: skip
@@ -608,9 +608,9 @@ def test_run_command_executes_a_screen_and_reports_total_progress(tmp_path, monk
     failed[:] = ["encoder_category_rows", "identity.block.00.text"]
     assert run.main(command) == 0
     pair_id = "tropical-plants.heliconia"
-    assert calls[0][1:] == (f"{run.SCREEN_ID}.turbo.{pair_id}.reference", None, [f"{pair_id}.generic", f"{pair_id}.name"], [100, 101])
-    assert [c[1] for c in calls[1:]] == [f"{run.SCREEN_ID}.turbo.{c[2]['intervention_id']}" for c in calls[1:]] and len(calls) == 3
-    text = (tmp_path / "runs" / f"{run.SCREEN_ID}.turbo.progress.txt").read_text()
+    assert calls[0][1:] == (f"{run.SCREENS['name-and-suffix']}.turbo.{pair_id}.reference", None, [f"{pair_id}.generic", f"{pair_id}.name"], [100, 101])
+    assert [c[1] for c in calls[1:]] == [f"{run.SCREENS['name-and-suffix']}.turbo.{c[2]['intervention_id']}" for c in calls[1:]] and len(calls) == 3
+    text = (tmp_path / "runs" / f"{run.SCREENS['name-and-suffix']}.turbo.progress.txt").read_text()
     assert "images: 8 of 8" in text and "speed: 3.00 s" in text and "time left: 0:00:00" in text
 
 
@@ -638,7 +638,7 @@ def test_screen_decision(tmp_path, named, own, other, wins, verdict):
 
     for pair, gain, seeds in ((PAIR, own, wins), (donor, other, 8)):
         write(f"p.{pair.pair_id}.reference", {f"{pair.pair_id}.generic": 0, f"{pair.pair_id}.name": named})
-        for record in run.arms({"sites": ["taps"], "screen": True}, pair, ROWS):
+        for record in run.arms({"sites": ["taps"], "screen": "name-and-suffix"}, pair, ROWS):
             folder = write(f"p.{record['intervention_id']}", {f"{pair.pair_id}.generic": gain}, seeds)
             (folder / "intervention.json").write_text(json.dumps(record))
     found = score.screen_report(tmp_path, "p", [target, second], "j", order)[target]["groups"]
@@ -650,6 +650,66 @@ def test_screen_decision(tmp_path, named, own, other, wins, verdict):
 def test_sign_test_needs_every_one_of_8_seeds():
     assert score.sign_test([1.0] * 8) == pytest.approx(2 / 256)
     assert score.sign_test([1.0] * 7 + [None]) > 0.05 and score.sign_test([0.0] * 8) == 1.0
+
+
+def test_name_first_prompts_carry_the_name_in_their_category_tokens(transformer):
+    rows = ROWS["name_first"]
+    assert rows.rows("name") == [0, 1, 2] and rows.rows("category") == [3, 4]
+    assert rows.rows("suffix") == ROWS["generic"].rows("suffix") and rows.mask().sum() == ROWS["name"].mask().sum()
+    generic, donor = encode([PAIR.generic]).embeds[0], encode([PAIR.text("name_first")]).embeds[0]
+    plan = plan_rows(ROWS["generic"], rows, ("category",))
+    assert torch.equal(plan.mask, ROWS["generic"].mask()) and not plan.added.any()
+    assert (generic[plan.select] - donor[plan.source[plan.select]]).abs().min(dim=0).values.max() > 0
+    base = sample(transformer, PAIR.generic)
+    control, category, both = design.category_screen(PAIR, ROWS, "taps")
+    results = [edited(transformer, r) for r in (control, category, both)]
+    assert all(not torch.allclose(x, base) for x in results)
+    assert not torch.allclose(results[0], results[1]) and not torch.allclose(results[1], results[2])
+    assert category["held_fixed"]["token_count"] == "matched" and category["held_fixed"]["token_positions"] == "differs"
+    # Every generic row comes from the donor, so only its name rows are missing.
+    name = swap("taps", "name_first", "name_first", ("all",))
+    torch.testing.assert_close(edited(transformer, name), sample(transformer, PAIR.text("name_first")))
+
+
+def test_name_first_needs_equal_category_tokens():
+    class Merging(Tokenizer):
+        def __call__(self, text):
+            return super().__call__(text.replace("\ntropical", " x-tropical"))
+
+    with pytest.raises(ValueError, match="do not end with"):
+        PromptRows.of(Merging(), "", "tropical plants", "a fern,\ntropical plants")
+
+
+@pytest.mark.parametrize("named, own, random, other, verdict", [
+    (8, 5, 0, 0, "carries"), (8, 4, 0, 0, "undecided"), (8, 8, 6, 0, "undecided"), (8, 8, 0, 6, "undecided"),
+    (8, 1, 0, 0, "not_shown"), (6, 8, 0, 0, "not_tested"),
+])  # fmt: skip
+def test_label_decision_of_the_category_screen(tmp_path, named, own, random, other, verdict):
+    target, second = "plants.heliconia", "plants.monstera"
+    donor, labels = design.Pair(second, PAIR.generic, PAIR.name, PAIR.unrelated, PAIR.filler), []
+
+    def write(run_id, prompts, record=None):
+        folder = tmp_path / run_id
+        for prompt_id, count in prompts.items():
+            rows = [{**image(run_id, prompt_id, s), "image_id": f"{run_id}.{prompt_id}.s{s}"} for s in range(8)]
+            records.append("image", folder / "images.jsonl", rows)
+            labels.extend({"image_id": r["image_id"], "clear": [target] if r["seed"] < count else []} for r in rows)
+        if record:
+            (folder / "intervention.json").write_text(json.dumps(record))
+
+    for pair, count in ((PAIR, own), (donor, other)):
+        write(f"p.{pair.pair_id}.reference", {f"{pair.pair_id}.generic": 0, f"{pair.pair_id}.name-first": named})
+        for record in run.arms({"sites": ["taps"], "screen": "category"}, pair, ROWS):
+            shown = random if record["parameters"]["mode"] == "random" else count
+            write(f"p.{record['intervention_id']}", {f"{pair.pair_id}.generic": shown}, record)
+    path = tmp_path / "labels.jsonl"
+    path.write_text("\n".join(map(json.dumps, labels)))
+    found = score.label_report(tmp_path, "p", [target, second], path)[target]["groups"]
+    assert found["category@taps"]["verdict"] == verdict and set(found) == {"category@taps", "category+suffix@taps"}
+    assert set(found["category@taps"]["controls"]) == {"generic", f"{target}:random", f"{second}:donor"}
+    path.write_text("\n".join(map(json.dumps, labels[1:])))
+    with pytest.raises(records.RecordError, match="no label"):
+        score.label_report(tmp_path, "p", [target, second], path)
 
 
 def test_layout_is_compared_with_the_recipient_and_the_donor(tmp_path):

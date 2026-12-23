@@ -16,7 +16,7 @@
   "sites": [
     "taps"
   ],
-  "screen": true,
+  "screen": "name-and-suffix",
   "seeds": 8,
   "evidence": []
 }

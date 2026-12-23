@@ -8,6 +8,7 @@ is possible, so a rate is a lower estimate. Failed images stay in the denominato
 
 from __future__ import annotations
 
+import json
 import math
 from collections.abc import Sequence
 from itertools import combinations
@@ -132,22 +133,78 @@ def load_scores(run_dir: Path, judge_id: str, index: int, size: int) -> dict[str
     return result
 
 
-def screen_report(runs: Path, prefix: str, concepts: Sequence[str], judge_id: str, order: Sequence[str]) -> dict:
-    """Apply the decision rule of a screen to the name and suffix groups of each concept.
+def net_wins_test(first: Sequence[bool], second: Sequence[bool]) -> float:
+    """One-sided exact test for paired yes/no outcomes. Seeds with equal outcomes carry no information."""
+    wins = sum(a and not b for a, b in zip(first, second, strict=True))
+    n = wins + sum(b and not a for a, b in zip(first, second, strict=True))
+    return sum(math.comb(n, k) for k in range(wins, n + 1)) / 2**n
 
-    The outcome is the raw judge score of the target concept, compared at equal seeds. The controls of an arm are the
-    unchanged generic prompt and the arms that received the same group from another concept. ``share`` is the median
-    gain over the generic prompt, divided by the median gain of the unchanged named prompt. ``order`` holds the
-    concept ids of the hierarchy file. The concepts that the judge names are counted, but do not decide.
-    """
+
+def screen_arms(runs: Path, prefix: str, concepts: Sequence[str]) -> dict[tuple[str, str, str], tuple[Path, str]]:
+    """Return run folder and prompt id for each concept, token group and mode of a screen."""
     if len(concepts) < 2:
         raise ValueError("a screen needs two concepts, because each one is the control of the other")
-    paths: dict[tuple[str, str], tuple[Path, str]] = {}
+    result = {}
     for concept in concepts:
         for path in sorted(runs.glob(f"{prefix}.{concept}.*/intervention.json")):
             record = records.load("intervention", path)[0]
             group = "+".join(record["parameters"]["groups"]) + "@" + record["site"]["name"]
-            paths[concept, group] = (path.parent, record["recipient_prompt_id"])
+            result[concept, group, record["parameters"]["mode"]] = (path.parent, record["recipient_prompt_id"])
+    return result
+
+
+def label_report(runs: Path, prefix: str, concepts: Sequence[str], labels: Path) -> dict:
+    """Apply the decision rule of a screen to blind labels. Only a clear plant counts, and a failed image has none."""
+    rows = [json.loads(line) for line in labels.read_text("utf-8").splitlines() if line.strip()]
+    clear = {row["image_id"]: set(row["clear"]) for row in rows}
+    arms = screen_arms(runs, prefix, concepts)
+
+    def shown(folder: Path, concept: str) -> dict[str, list[bool]]:
+        found: dict[str, dict[int, bool]] = {}
+        for image in records.load("image", folder / "images.jsonl"):
+            if image["status"] == "ok" and image["image_id"] not in clear:
+                raise records.RecordError(f"{image['image_id']} has no label")
+            found.setdefault(image["prompt_id"], {})[image["seed"]] = concept in clear.get(image["image_id"], ())
+        return {prompt: [by_seed[s] for s in sorted(by_seed)] for prompt, by_seed in found.items()}
+
+    result: dict[str, dict] = {}
+    for concept in concepts:
+        reference = shown(runs / f"{prefix}.{concept}.reference", concept)
+        generic = reference.pop(f"{concept}.generic")
+        ((named_prompt, named),) = reference.items()
+        n, groups = len(generic), {}
+        for (donor, group, mode), (folder, prompt) in arms.items():
+            if donor != concept or mode != "donor":
+                continue
+            found, controls = shown(folder, concept)[prompt], {"generic": generic}
+            for (other, other_group, other_mode), (path, other_prompt) in arms.items():
+                if other_group == group and (other, other_mode) != (concept, "donor"):
+                    if other == concept or other_mode == "donor":
+                        controls[f"{other}:{other_mode}"] = shown(path, concept)[other_prompt]
+            p = {name: net_wins_test(found, control) for name, control in controls.items()}
+            if sum(named) < 7 / 8 * n:
+                verdict = "not_tested"
+            elif max(p.values()) <= 0.05:
+                verdict = "carries"
+            else:
+                verdict = "not_shown" if sum(found) <= n / 8 else "undecided"
+            groups[group] = {
+                "verdict": verdict, "shown": sum(found), "controls": {k: sum(v) for k, v in controls.items()}, "p": p,
+            }  # fmt: skip
+        result[concept] = {"n": n, "generic": sum(generic), named_prompt: sum(named), "groups": groups}
+    return result
+
+
+def screen_report(runs: Path, prefix: str, concepts: Sequence[str], judge_id: str, order: Sequence[str]) -> dict:
+    """Compare raw judge scores between the arms of a screen, for each concept and token group.
+
+    The outcome is the raw judge score of the target concept, compared at equal seeds. The controls of an arm are the
+    unchanged generic prompt, a random change of the same group if the screen has one, and the arms that received the same
+    group from another concept. ``share`` is the median
+    gain over the generic prompt, divided by the median gain of the unchanged named prompt. ``order`` holds the
+    concept ids of the hierarchy file. The concepts that the judge names are counted, but do not decide.
+    """
+    arms = screen_arms(runs, prefix, concepts)
 
     def minus(first: dict[int, float | None], second: dict[int, float | None]) -> list[float | None]:
         if first.keys() != second.keys():
@@ -165,19 +222,22 @@ def screen_report(runs: Path, prefix: str, concepts: Sequence[str], judge_id: st
     for concept in concepts:
         folder, index = runs / f"{prefix}.{concept}.reference", order.index(concept)
         reference = load_scores(folder, judge_id, index, len(order))
-        generic, named = (reference[f"{concept}.{role}"] for role in ("generic", "name"))
+        generic = reference.pop(f"{concept}.generic")
+        ((named_prompt, named),) = reference.items()
         full = minus(named, generic)
         control_p, full_gain = sign_test(full), median(full)
         groups = {}
-        for (donor, group), (path, prompt) in paths.items():
-            if donor != concept:
+        for (donor, group, mode), (path, prompt) in arms.items():
+            if donor != concept or mode != "donor":
                 continue
             found = load_scores(path, judge_id, index, len(order))[prompt]
             gains = {"generic": minus(found, generic)}
-            for other in concepts:
-                if other != concept:
-                    other_path, other_prompt = paths[other, group]
-                    gains[other] = minus(found, load_scores(other_path, judge_id, index, len(order))[other_prompt])
+            others = {other: (other, group, "donor") for other in concepts if other != concept}
+            if (concept, group, "random") in arms:
+                others["random"] = (concept, group, "random")
+            for name, key in others.items():
+                other_path, other_prompt = arms[key]
+                gains[name] = minus(found, load_scores(other_path, judge_id, index, len(order))[other_prompt])
             p = {name: sign_test(values) for name, values in gains.items()}
             gain = median(gains["generic"])
             share = None if gain is None or not full_gain else gain / full_gain
@@ -194,8 +254,8 @@ def screen_report(runs: Path, prefix: str, concepts: Sequence[str], judge_id: st
         shown = load_shown(folder, judge_id)
         result[concept] = {
             "n": len(generic),
-            "named_prompt": {"gains": full, "sign_test": control_p},
-            "named_by_judge": {role: count(shown[f"{concept}.{role}"], concept) for role in ("generic", "name")},
+            "named_prompt": {"prompt_id": named_prompt, "gains": full, "sign_test": control_p},
+            "named_by_judge": {prompt: count(by_seed, concept) for prompt, by_seed in shown.items()},
             "groups": groups,
         }
     return result
@@ -235,7 +295,8 @@ def layout_pair(runs: Path, prefix: str, pair_id: str) -> dict:
         return sum(values) / len(values) if values else None
 
     reference = load(runs / f"{prefix}.{pair_id}.reference")
-    generic, name = (reference.get(f"{pair_id}.{role}", {}) for role in ("generic", "name"))
+    generic = reference.get(f"{pair_id}.generic", {})
+    name = next((reference[p] for p in (f"{pair_id}.name", f"{pair_id}.name-first") if p in reference), {})
     result = {
         "unchanged": {prompt: {"between_seeds": between_seeds(v)} for prompt, v in reference.items()},
         "generic_to_name": same_seed(generic, name),

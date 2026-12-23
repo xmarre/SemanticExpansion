@@ -40,12 +40,12 @@ Images of 8 that show the plant:
 
 ## Interpretation
 
-- For Alocasia at this site, the name tokens can produce the plant without the suffix states of the named prompt. The suffix states alone did not produce it. Zero of 8 still allows a rate of up to 31% (one-sided 95% bound).
-- The category tokens are equal in both prompts. The name arm therefore differs from the named prompt only in the suffix states, so this arm also shows that these suffix states are not needed.
+- **Informative result:** the suffix states of the named prompt did not produce Alocasia. Zero of 8 still allows a rate of up to 31% (one-sided 95% bound).
+- **Close to a positive control:** the encoder is causal, so the category tokens are equal in both prompts. The name arm therefore nearly restores the named prompt and differs from it only in the 5 suffix states. Its 8 of 8 is expected. It adds only that the suffix states of the named prompt are not needed, and it is not evidence for a mechanism.
 - The suffix states are not without effect, because they changed the scene in some seeds.
 - The result does not show that the generic representation lacks the concept. It shows which rows can carry the concept into the image model.
 - A direction needs the same result for a second plant. Traveller's palm is a better second plant than bird of paradise, because it is distinct from the generic scenes in the pilot.
 
 ## Next decisive step
 
-The suffix is an unlikely target at this site. The open question is whether the concept needs additional text rows, or whether existing category rows can carry it. These two cases call for different mechanisms: one that adds rows, or one that rewrites them.
+The suffix alone is an unlikely target at this site. The open question is whether the existing category tokens can carry the concept at a constant token count, or whether it needs additional text rows. The first case allows a mechanism that rewrites rows, the second needs one that adds them. The category screen in [krea2-swaps.md](../experiments/krea2-swaps.md) tests this.

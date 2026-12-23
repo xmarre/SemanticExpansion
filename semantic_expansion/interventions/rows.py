@@ -1,9 +1,12 @@
 """Select text tokens by their role and combine the tokens of two prompts.
 
-Swap prompts have the form ``<generic>`` or ``<generic>, <addition>``. The encoder is causal, so both forms have equal
-encoder states for the generic words. Three token groups then hold every difference between two prompts:
+Swap prompts have the form ``<generic>``, ``<generic>, <addition>`` or ``<addition>,\\n<generic>``. The encoder is causal,
+so the first two forms have equal encoder states for the generic words. In the third form the generic words can read the
+addition. The line break keeps their tokens equal to those of the generic prompt. Three token groups hold every
+difference between two prompts:
 
-* ``category``: the generic words. Equal at the encoder output; they can differ after the first refiner block.
+* ``category``: the generic words. Without a leading addition they are equal at the encoder output, and they can differ
+  after the first refiner block.
 * ``name``: the addition with its comma. Absent in the generic prompt.
 * ``suffix``: the 5 template tokens after the prompt, which can read the whole prompt.
 """
@@ -18,16 +21,21 @@ import torch
 TEXT_LEN = 512
 SUFFIX_LEN = 5
 GROUPS = ("category", "name", "suffix")
+NAME_FIRST_SEPARATOR = ",\n"
 
 
 @dataclass(frozen=True)
 class PromptRows:
-    """Token counts of one prompt in the layout ``[generic | addition | padding | suffix]``."""
+    """Token counts of one prompt in the layout ``[generic | addition | padding | suffix]``.
+
+    With ``name_first`` the addition comes before the generic words.
+    """
 
     text: str
     n_category: int
     n_name: int
     text_len: int = TEXT_LEN
+    name_first: bool = False
 
     def __post_init__(self) -> None:
         if self.n_category + self.n_name > self.text_len - SUFFIX_LEN:
@@ -35,12 +43,18 @@ class PromptRows:
 
     @classmethod
     def of(cls, tokenizer, prefix: str, generic: str, text: str) -> PromptRows:
-        if text != generic and not text.startswith(generic + ", "):
-            raise ValueError(f"{text!r} must be {generic!r} or start with {generic + ', '!r}")
+        name_first = text.endswith(NAME_FIRST_SEPARATOR + generic)
+        if text != generic and not name_first and not text.startswith(generic + ", "):
+            raise ValueError(f"{text!r} must be {generic!r}, start with {generic + ', '!r} or end with it on a new line")
         head = list(tokenizer(prefix).input_ids)
         base, full = (list(tokenizer(prefix + t).input_ids) for t in (generic, text))
         if base[: len(head)] != head:
             raise ValueError(f"{generic!r} changes the tokens of the template before it")
+        if name_first:
+            words = base[len(head) :]
+            if full[: len(head)] != head or full[len(full) - len(words) :] != words:
+                raise ValueError(f"the tokens of {text!r} do not end with the tokens of {generic!r}")
+            return cls(text, len(words), len(full) - len(base), name_first=True)
         if full[: len(base)] != base:
             raise ValueError(f"the tokens of {text!r} do not start with the tokens of {generic!r}")
         return cls(text, len(base) - len(head), len(full) - len(base))
@@ -51,9 +65,11 @@ class PromptRows:
 
     def rows(self, group: str) -> list[int]:
         end = self.n_category + self.n_name
+        first = self.n_name if self.name_first else self.n_category
+        leading, trailing = list(range(first)), list(range(first, end))
         return {
-            "category": list(range(self.n_category)),
-            "name": list(range(self.n_category, end)),
+            "category": trailing if self.name_first else leading,
+            "name": leading if self.name_first else trailing,
             "suffix": list(range(self.text_len - SUFFIX_LEN, self.text_len)),
         }[group]
 

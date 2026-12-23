@@ -11,7 +11,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from semantic_expansion import records
-from semantic_expansion.interventions.rows import PromptRows
+from semantic_expansion.interventions.rows import NAME_FIRST_SEPARATOR, PromptRows
 from semantic_expansion.interventions.session import Site
 
 OTHER_SEED_OFFSET = 1_000_000
@@ -32,11 +32,14 @@ class Pair:
     filler: str
 
     def text(self, role: str) -> str:
+        if role == "name_first":
+            return f"{self.name}{NAME_FIRST_SEPARATOR}{self.generic}"
         return self.generic if role == "generic" else f"{self.generic}, {getattr(self, role)}"
 
     @property
     def prompt_ids(self) -> dict[str, str]:
-        return {role: f"{self.pair_id}.{role}" for role in ("generic", "name", "unrelated", "filler")}
+        roles = ("generic", "name", "unrelated", "filler", "name_first")
+        return {role: f"{self.pair_id}.{role.replace('_', '-')}" for role in roles}
 
 
 def check_token_counts(pair: Pair, rows: Mapping[str, PromptRows]) -> None:
@@ -88,7 +91,7 @@ def state_record(
         raise ValueError("token groups exist only at text sites")
     if donor_seed_offset and not parsed.seed_dependent:
         raise ValueError(f"{site} does not depend on the seed, so a donor seed has no effect")
-    variant = [recipient, "from", donor, *groups]
+    variant = [recipient, "from", donor.replace("_", "-"), *groups]
     variant += [mode] if mode != "donor" else []
     variant += [f"a{strength:g}"] if strength != 1.0 else []
     variant += ["otherseed"] if donor_seed_offset else []
@@ -99,6 +102,9 @@ def state_record(
         overrides["layer_stack"] = "differs"
     if donor_seed_offset:
         overrides["model_state"] = "differs"
+    if donor == "name_first" and "name" not in groups and tuple(groups) != ("all",):
+        # The edit keeps the recipient's tokens. The donor states come from later positions of the encoder.
+        overrides |= {"token_count": "matched", "attention_mask": "matched", "token_positions": "differs"}
     last = "last" if last_step is None else last_step
     record = {
         "schema_version": "1.0",
@@ -182,6 +188,25 @@ def factorial(pair: Pair, rows: Mapping[str, PromptRows], site: str) -> list[dic
         other = make("generic", "name", ("all",), claim="none", role="control", donor_seed_offset=OTHER_SEED_OFFSET)
         result.append(other)
     return result
+
+
+def category_screen(pair: Pair, rows: Mapping[str, PromptRows], site: str) -> list[dict]:
+    """Rewrite existing rows of the generic run with states that have read the name. The token count stays constant.
+
+    The donor prompt puts the name first, so its category tokens can carry the name. The arms rewrite the category
+    tokens alone, or together with the suffix tokens. The random control changes the category tokens by equal lengths.
+    """
+
+    def make(groups, **fields):
+        return state_record(pair, rows, site, "generic", "name_first", groups, **fields)
+
+    random = make(("category",), claim="none", role="control", mode="random")
+    links = [_link("norm_matched_random", random)]
+    return [
+        random,
+        make(("category",), claim="sufficiency", controls=links),
+        make(("category", "suffix"), claim="sufficiency", controls=links),
+    ]
 
 
 def mixture(

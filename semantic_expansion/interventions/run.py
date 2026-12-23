@@ -24,7 +24,8 @@ from semantic_expansion.interventions.checks import blocking
 from semantic_expansion.interventions.rows import PromptRows
 
 EXPERIMENT_ID = "krea2-swaps"
-SCREEN_ID = "krea2-swaps-screen"
+# Each screen has its own run ids, because its reference run holds other prompts than that of a full plan.
+SCREENS = {"name-and-suffix": "krea2-swaps-screen", "category": "krea2-category-screen"}
 CAPTURE_ID = "krea2-natural-flow"
 
 
@@ -34,12 +35,14 @@ def load_plan(path: Path, hierarchies: Sequence[dict]) -> tuple[dict, list[tuple
     A plan has ``pairs``, ``sites``, ``seeds`` and ``evidence``. ``evidence`` lists the baseline run ids that show each
     concept to be accessible by name. An arm without that evidence cannot separate a failed swap from a concept that
     the model does not render. ``cuts`` adds the attention arms. ``mixture`` has ``site`` and ``concept_ids``.
-    ``screen`` keeps only the unchanged generic and named prompts and the sufficiency arms. ``first_seed`` moves the
-    seed range, so that a confirmation can use new seeds.
+    ``screen`` selects a small set of arms: ``name-and-suffix`` keeps the sufficiency arms, ``category`` rewrites existing
+    tokens only. ``first_seed`` moves the seed range, so that a confirmation can use new seeds.
     """
     plan = json.loads(path.read_text("utf-8"))
     if unknown := plan.keys() - {"pairs", "sites", "seeds", "evidence", "mixture", "cuts", "screen", "first_seed"}:
         raise records.RecordError(f"unknown plan fields {sorted(unknown)}")
+    if plan.get("screen") not in (None, *SCREENS):
+        raise records.RecordError(f"screen must be one of {sorted(SCREENS)}")
     if plan.get("screen") and (plan.get("cuts") or plan.get("mixture")):
         raise records.RecordError("a screen has no cuts and no mixture")
     by_id = {h["hierarchy_id"]: h for h in hierarchies}
@@ -68,7 +71,7 @@ def load_plan(path: Path, hierarchies: Sequence[dict]) -> tuple[dict, list[tuple
 
 
 def prompt_records(pair: design.Pair, hierarchy: dict) -> dict[str, dict]:
-    conditions = {"generic": "generic", "name": "explicit", "unrelated": "unrelated", "filler": "generic_paraphrase"}
+    conditions = {"generic": "generic", "name": "explicit", "unrelated": "unrelated", "filler": "generic_paraphrase", "name_first": "explicit"}
     result = {}
     for role, condition in conditions.items():
         text = pair.text(role)
@@ -78,8 +81,8 @@ def prompt_records(pair: design.Pair, hierarchy: dict) -> dict[str, dict]:
             "text": text,
             "condition": condition,
             "hierarchy_id": hierarchy["hierarchy_id"],
-            "concept_id": pair.pair_id if role == "name" else None,
-            "context_id": "bare" if role == "generic" else "in-category",
+            "concept_id": pair.pair_id if role in ("name", "name_first") else None,
+            "context_id": {"generic": "bare", "name_first": "name-first"}.get(role, "in-category"),
             "constraints": [],
             "named_concepts": named_concepts(text, hierarchy),
             "seeds": None,
@@ -89,6 +92,8 @@ def prompt_records(pair: design.Pair, hierarchy: dict) -> dict[str, dict]:
 
 
 def arms(plan: dict, pair: design.Pair, rows: dict[str, PromptRows], blocks: int = 28) -> list[dict]:
+    if plan.get("screen") == "category":
+        return [r for site in plan["sites"] for r in design.category_screen(pair, rows, site)]
     result = [r for site in plan["sites"] for r in design.factorial(pair, rows, site)]
     if plan.get("screen"):
         result = [r for r in result if r["claim"] == "sufficiency"]
@@ -104,12 +109,12 @@ def arms(plan: dict, pair: design.Pair, rows: dict[str, PromptRows], blocks: int
 
 
 def reference_roles(plan: dict) -> tuple[str, ...]:
-    return ("generic", "name") if plan.get("screen") else ("generic", "name", "unrelated", "filler")
+    screens = {"name-and-suffix": ("generic", "name"), "category": ("generic", "name_first")}
+    return screens.get(plan.get("screen"), ("generic", "name", "unrelated", "filler"))
 
 
 def run_prefix(plan: dict, variant: str) -> str:
-    """A screen has its own run ids, because its reference run holds fewer prompts than that of a full plan."""
-    return f"{SCREEN_ID if plan.get('screen') else EXPERIMENT_ID}.{variant}"
+    return f"{SCREENS.get(plan.get('screen'), EXPERIMENT_ID)}.{variant}"
 
 
 def write_total_progress(path: Path, runs: Path, finished: Sequence[str], total: int) -> None:
@@ -274,7 +279,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--variant", choices=("raw", "turbo"), required=True)
     p.add_argument("--concept-ids", nargs="+", required=True)
     p.add_argument("--concepts", type=Path, default=root / "concepts")
-    p.add_argument("--screen", action="store_true", help="score the runs of a plan with the screen option")
+    p.add_argument("--screen", choices=sorted(SCREENS), help="score the runs of a plan with this screen option")
+    p.add_argument("--labels", type=Path, help="blind labels as JSON Lines with image_id and clear. They decide a screen")
     p.add_argument("--judge-id", help="default: siglip2-so400m14-384; none compares only the layout", default="siglip2-so400m14-384")
     p.add_argument("--runs", type=Path, default=root / "runs")
     p.add_argument("--output", type=Path, required=True)
@@ -289,14 +295,17 @@ def main(argv: list[str] | None = None) -> int:
             result = probe.report(args.run_dir / "features", shown, images, units)
         else:
             prefix = run_prefix({"screen": args.screen}, args.variant)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            if args.screen and args.labels:
+                verdicts = score.label_report(args.runs, prefix, args.concept_ids, args.labels)
+                args.output.with_suffix(".labels.json").write_text(json.dumps(verdicts, indent=2) + "\n", "utf-8")
             if args.screen and args.judge_id != "none":
                 orders = [[c["concept_id"] for c in h["concepts"]] for h in load_hierarchies(args.concepts, ["development"])]
                 order = next((o for o in orders if set(args.concept_ids) <= set(o)), None)
                 if order is None:
                     parser.error("the concepts of a screen need to be in one development hierarchy")
                 screen = score.screen_report(args.runs, prefix, args.concept_ids, args.judge_id, order)
-                args.output.parent.mkdir(parents=True, exist_ok=True)
-                args.output.with_suffix(".decision.json").write_text(json.dumps(screen, indent=2) + "\n", "utf-8")
+                args.output.with_suffix(".scores.json").write_text(json.dumps(screen, indent=2) + "\n", "utf-8")
             result = []
             for concept in args.concept_ids:
                 judged = {} if args.judge_id == "none" else score.score_pair(args.runs, prefix, concept, args.judge_id)

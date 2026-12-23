@@ -2,7 +2,7 @@
 
 This experiment tests which internal text states can control the depicted concept, which ones a named concept needs, and whether unchanged generic runs choose the concept through the text rows. The sites and the facts behind the design are in [`krea2-conditioning.md`](../architecture/krea2-conditioning.md).
 
-Status: the tools and their contract tests exist. This document contains no empirical results.
+Status: the tool check and the name-and-suffix screen have run on Turbo. See [the results](../results/krea2-swap-screen.md). The category screen has not run.
 
 ## Precondition
 
@@ -77,13 +77,14 @@ Turbo comes first, because a Raw image takes about 13 times as long. In the [pil
 
 1. `check` on Turbo. `run` repeats it and stops before the first image if a session without edits changes the output, or if an identity swap or a full replacement fails at a site of the plan. Other failures, such as rounding differences between encoder runs of different length, are only reported.
 2. **Screen**: `run` with `experiments/swaps-screen.json`. For two concepts and 8 seeds it generates four cells: the unchanged generic and named prompts, and the generic prompt with the name tokens or the suffix tokens of the named prompt. This is 64 images, about 7 minutes at 6.1 s per image plus loading. It decides which token group to study. The unchanged named prompt is its positive control: a concept that does not appear there gives no information.
+   The category screen below follows, because the suffix alone did not carry the plant.
 3. **Controls**: only for a group that produced the concept in the screen. Run the full arms at `taps` with new seeds (`first_seed`).
 4. **Seed-dependent path**: `cuts`, `capture` and `probe`. These compare the concept mix, so they need a generic prompt with several judged concepts and more seeds than the screen.
 5. Repeat at `text_in`, at one or two blocks, or on Raw only where a question stays open. `check` on Raw precedes any Raw run.
 
 The screen uses the raw judge score of the target plant and not only the yes/no verdict. The judge misses these plants often: on clear photos it names Alocasia in 5 of 8 and bird of paradise in 2 of 6. False names are rare. A named plant is therefore informative and an unnamed one is not. The score of an image is the highest one over its five views. All comparisons use equal seeds.
 
-Rule of the screen, fixed before generation and applied by `score --screen`:
+Rule of the screen, fixed before generation and applied by `score --screen name-and-suffix`:
 
 - *Consistent* means a higher score in 8 of 8 seeds (two-sided sign test, p = 0.008). With 7 of 8, p is 0.07.
 - *Share* is the median gain over the generic prompt, divided by the median gain of the unchanged named prompt.
@@ -97,6 +98,8 @@ Rule of the screen, fixed before generation and applied by `score --screen`:
 | `undecided` | Everything else |
 
 The two concepts control each other: both donors are plant names in the same sentence form, so an effect of any added plant name appears in both arms. A direction needs the same verdict for both concepts. A higher score can come from a similar plant, so confirm the plant on the comparison sheet. The thresholds for the share are conventions and not calibrated.
+
+The name arm nearly restores the named prompt, because the category tokens are equal in both. It is close to a positive control. The suffix arm is the informative one.
 
 The screen gives a direction and supports no sufficiency claim, because it has no filler, random or tap-order control and only two concepts. The judge's error on generated images is an open condition for every verdict. In this table the first three rows can follow from the screen as a direction for step 3. The last two need the full arms.
 
@@ -115,6 +118,44 @@ The screen gives a direction and supports no sufficiency claim, because it has n
 - Both need stable image quality and no rise in hybrids. The identity judge measures neither, so they need the separate questionnaire or human review.
 
 The arms share seeds, so the intervals are for paired rates. They are not corrected for judge error. Equal misses in both arms shrink a difference. An intervention that changes how recognizable a plant is could also create one, so inspect the comparison sheet. The judge's error on generated images must be measured before a claim. With 16 seeds only large differences are detectable: treat 16 as screening and confirm with new seeds.
+
+## Category screen: rewriting existing tokens
+
+Question: can a change of the existing category tokens alone, at constant token count, bring out a plant that Turbo draws by name?
+
+In `tropical plants, <name>` the category tokens cannot carry the name, because the encoder is causal. The donor prompt therefore puts the name first: `<name>,` and `tropical plants` on a new line. The line break keeps the tokens of `tropical plants` identical to those of the generic prompt. After a comma and a space they would be other tokens, and in another number.
+
+`experiments/category-screen.json` uses Alocasia and traveller's palm. In the pilot, blind labels found both in 8 of 8 named and in 0 of 16 generic Turbo images. For each plant and 8 seeds it generates:
+
+| Cell | Token rows of the generic prompt that change | Purpose |
+|---|---|---|
+| Generic prompt | none | Baseline rate |
+| Name-first prompt | not applicable | Positive control |
+| Category | the 3 category tokens, from the name-first donor | The question |
+| Category and suffix | all 8 prompt-dependent tokens, from the name-first donor | Upper reference for any change without added tokens |
+| Random | the 3 category tokens, by a random change of equal length per token and layer tap | Control for the size of the change |
+
+This is 80 images, about 9 minutes at 6.7 s per image plus about 3 minutes for loading and the tool check. The same category cell of the other plant is the control for "any plant name". All changes are deterministic.
+
+Rule, fixed before generation, on blind labels with only clear plants counted:
+
+| Verdict | Condition |
+|---|---|
+| `not_tested` | The name-first prompt shows the plant in fewer than 7 of 8 images |
+| `carries` | More often than in every control of the cell, each with a one-sided exact paired test at p ≤ 0.05, for example 5 of 8 against 0 of 8. The category cell has three controls. The combined cell has no random control, so it has two |
+| `not_shown` | At most 1 of 8. The true rate can still be up to 47% (one-sided 95% bound) |
+| `undecided` | Everything else |
+
+| Result for both plants | Next step |
+|---|---|
+| Category carries | Rewriting existing tokens is a sufficient route. Test smaller and shared changes, then whether they work without a named donor |
+| Only category and suffix together carry | A mechanism has to change the template tokens too, still at constant token count |
+| Neither carries | At this site and strength, copied states in existing tokens do not carry the plant. Test added tokens next, or a later site |
+| The plants differ | No general direction. Add a third plant |
+
+A success shows that these tokens can carry a named concept. It does not show that the generic states contain it, and it is not a method, because the donor needs the name. A failure does not exclude other states in the same tokens, because only copied donor states were tested.
+
+The raw judge scores at equal seeds are supporting evidence (`score --screen category`).
 
 ## Layout and identity
 
@@ -154,11 +195,11 @@ python -m semantic_expansion.interventions.run check --variant turbo <models> --
 python -m semantic_expansion.interventions.run run --variant turbo <models> --plan <plan.json>
 python -m semantic_expansion.interventions.run capture --variant turbo <models> --hierarchies tropical-plants
 python -m semantic_expansion.interventions.run probe runs/<capture run> <judgments.jsonl> --output results/<name>.json
-python -m semantic_expansion.interventions.run score --variant turbo --screen --concept-ids tropical-plants.alocasia tropical-plants.bird-of-paradise --output results/<name>.json
+python -m semantic_expansion.interventions.run score --variant turbo --screen name-and-suffix --concept-ids tropical-plants.alocasia tropical-plants.bird-of-paradise --output results/<name>.json
 ```
 
 `<models>` stands for `--weights <file> --text-encoder <file> --tokenizer <folder> --vae <file>`. The files are the same as for the baseline. All models must be local, and no command downloads anything. The judge accepts JPEG copies with a long side of 768 px and quality 90. Record that conversion with the judgments. The transformer must be full precision. With a scaled FP8 text encoder the runs are marked `native_config: false`, because its rounding error is part of the states under test.
 
-`score --screen` also writes the verdicts to `results/<name>.decision.json`. Omit `--screen` to score a full plan. `--judge-id none` reports only the layout and needs no judgments.
+With `--screen`, `score` also writes the raw score comparison to `results/<name>.scores.json`. With `--labels <file>` it applies the rule for blind labels and writes `results/<name>.labels.json`. Omit `--screen` to score a full plan. `--judge-id none` reports only the layout and needs no judgments.
 
 The full example has 22 arms and 4 unchanged reference prompts. At 16 seeds that is 416 images per concept. Swaps after block 0 also run the donor trajectory, which doubles their transformer cost. Swaps before block 0 add one transformer call per batch. Models stay loaded between arms, and a repeated `run` continues unfinished work. `runs/<experiment>.<variant>.progress.txt` shows the images done and the time left over all arms. After each concept, `run` writes a comparison sheet to `runs/`, with one row per arm and equal seeds in each column.
