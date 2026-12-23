@@ -1,0 +1,456 @@
+{
+  "schema_version": "1.0",
+  "hierarchy_id": "birds",
+  "domain": "animals",
+  "split": "validation",
+  "transfer_level": "unseen_domain",
+  "generic_prompt": "a bird",
+  "generic_paraphrases": [
+    "a wild bird",
+    "a feathered animal"
+  ],
+  "membership_rule": "Any living bird species. Families are used where species differ only in detail.",
+  "groups": [
+    {
+      "group_id": "raptor",
+      "label": "Raptors and owls"
+    },
+    {
+      "group_id": "water",
+      "label": "Water and shore birds"
+    },
+    {
+      "group_id": "song",
+      "label": "Songbirds and crows"
+    },
+    {
+      "group_id": "tropical",
+      "label": "Parrots, toucans and hummingbirds"
+    },
+    {
+      "group_id": "ground",
+      "label": "Ground birds"
+    },
+    {
+      "group_id": "other",
+      "label": "Kingfishers, woodpeckers and hoopoes"
+    }
+  ],
+  "concepts": [
+    {
+      "concept_id": "birds.bald-eagle",
+      "prompt_name": "a bald eagle",
+      "group": "raptor",
+      "visual_cues": [
+        "white head and tail",
+        "dark brown body",
+        "heavy yellow hooked bill"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Haliaeetus leucocephalus"
+      }
+    },
+    {
+      "concept_id": "birds.barn-owl",
+      "prompt_name": "a barn owl",
+      "group": "raptor",
+      "visual_cues": [
+        "pale heart-shaped face",
+        "dark eyes",
+        "buff and white plumage"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Tyto"
+      }
+    },
+    {
+      "concept_id": "birds.flamingo",
+      "prompt_name": "a flamingo",
+      "group": "water",
+      "visual_cues": [
+        "pink plumage",
+        "very long legs and neck",
+        "bent bill"
+      ],
+      "lookalikes": [
+        "birds.heron"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Phoenicopteridae"
+      }
+    },
+    {
+      "concept_id": "birds.penguin",
+      "prompt_name": "a penguin",
+      "group": "water",
+      "visual_cues": [
+        "upright stance",
+        "black back and white front",
+        "flippers"
+      ],
+      "lookalikes": [
+        "birds.puffin"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Spheniscidae"
+      }
+    },
+    {
+      "concept_id": "birds.pelican",
+      "prompt_name": "a pelican",
+      "group": "water",
+      "visual_cues": [
+        "very long bill",
+        "throat pouch",
+        "large heavy body"
+      ],
+      "lookalikes": [
+        "birds.gull"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Pelecanus"
+      }
+    },
+    {
+      "concept_id": "birds.puffin",
+      "prompt_name": "a puffin",
+      "group": "water",
+      "visual_cues": [
+        "deep colorful bill",
+        "black and white body",
+        "orange feet"
+      ],
+      "lookalikes": [
+        "birds.penguin"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Fratercula"
+      }
+    },
+    {
+      "concept_id": "birds.heron",
+      "prompt_name": "a heron",
+      "aliases": [
+        "egret"
+      ],
+      "group": "water",
+      "visual_cues": [
+        "long S-shaped neck",
+        "dagger bill",
+        "long legs"
+      ],
+      "lookalikes": [
+        "birds.crane"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Ardea"
+      }
+    },
+    {
+      "concept_id": "birds.crane",
+      "prompt_name": "a crane",
+      "group": "water",
+      "visual_cues": [
+        "long straight neck",
+        "red, black or crowned head",
+        "drooping rear plumes"
+      ],
+      "lookalikes": [
+        "birds.heron"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Gruidae"
+      }
+    },
+    {
+      "concept_id": "birds.swan",
+      "prompt_name": "a swan",
+      "group": "water",
+      "visual_cues": [
+        "large white or black body",
+        "long curved neck",
+        "orange, red or black bill"
+      ],
+      "lookalikes": [
+        "birds.mallard"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Cygnus"
+      }
+    },
+    {
+      "concept_id": "birds.mallard",
+      "prompt_name": "a mallard duck",
+      "group": "water",
+      "visual_cues": [
+        "glossy green head on the male",
+        "yellow bill",
+        "blue wing patch"
+      ],
+      "lookalikes": [
+        "birds.swan"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Anas platyrhynchos"
+      }
+    },
+    {
+      "concept_id": "birds.gull",
+      "prompt_name": "a gull",
+      "aliases": [
+        "seagull"
+      ],
+      "group": "water",
+      "visual_cues": [
+        "white head and body",
+        "gray or black wings",
+        "yellow bill"
+      ],
+      "lookalikes": [
+        "birds.pelican"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Larus"
+      }
+    },
+    {
+      "concept_id": "birds.blue-jay",
+      "prompt_name": "a blue jay",
+      "group": "song",
+      "visual_cues": [
+        "blue crest",
+        "white and black wing bars",
+        "black necklace"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Cyanocitta cristata"
+      }
+    },
+    {
+      "concept_id": "birds.cardinal",
+      "prompt_name": "a northern cardinal",
+      "group": "song",
+      "visual_cues": [
+        "red or buff body",
+        "pointed crest",
+        "thick orange-red bill"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Cardinalis cardinalis"
+      }
+    },
+    {
+      "concept_id": "birds.american-robin",
+      "prompt_name": "an American robin",
+      "group": "song",
+      "visual_cues": [
+        "brick-orange breast",
+        "gray back",
+        "dark head"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Turdus migratorius"
+      }
+    },
+    {
+      "concept_id": "birds.crow",
+      "prompt_name": "a crow",
+      "aliases": [
+        "raven"
+      ],
+      "group": "song",
+      "visual_cues": [
+        "all-black or black and gray plumage",
+        "strong straight bill",
+        "sturdy body"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Corvus"
+      }
+    },
+    {
+      "concept_id": "birds.hummingbird",
+      "prompt_name": "a hummingbird",
+      "group": "tropical",
+      "visual_cues": [
+        "very small body",
+        "long thin bill",
+        "iridescent feathers or hovering"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Trochilidae"
+      }
+    },
+    {
+      "concept_id": "birds.toucan",
+      "prompt_name": "a toucan",
+      "group": "tropical",
+      "visual_cues": [
+        "oversized colorful bill",
+        "dark body",
+        "bright throat"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Ramphastidae"
+      }
+    },
+    {
+      "concept_id": "birds.macaw",
+      "prompt_name": "a macaw",
+      "group": "tropical",
+      "visual_cues": [
+        "large parrot with a very long tail",
+        "bare face patch",
+        "saturated red, blue or yellow"
+      ],
+      "lookalikes": [
+        "birds.cockatoo"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Ara"
+      }
+    },
+    {
+      "concept_id": "birds.cockatoo",
+      "prompt_name": "a cockatoo",
+      "group": "tropical",
+      "visual_cues": [
+        "movable head crest",
+        "white, pink or black plumage",
+        "curved bill"
+      ],
+      "lookalikes": [
+        "birds.macaw"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Cacatuidae"
+      }
+    },
+    {
+      "concept_id": "birds.peafowl",
+      "prompt_name": "a peacock",
+      "group": "ground",
+      "visual_cues": [
+        "long train with eyespots",
+        "iridescent blue neck",
+        "fan crest"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Pavo"
+      }
+    },
+    {
+      "concept_id": "birds.ostrich",
+      "prompt_name": "an ostrich",
+      "group": "ground",
+      "visual_cues": [
+        "very large body",
+        "bare long neck and legs",
+        "loose black or brown feathers"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Struthio"
+      }
+    },
+    {
+      "concept_id": "birds.kingfisher",
+      "prompt_name": "a common kingfisher",
+      "group": "other",
+      "visual_cues": [
+        "bright blue back",
+        "orange underside",
+        "long straight bill"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Alcedo atthis"
+      }
+    },
+    {
+      "concept_id": "birds.woodpecker",
+      "prompt_name": "a woodpecker",
+      "group": "other",
+      "visual_cues": [
+        "clings upright to a trunk",
+        "chisel bill",
+        "red, black and white marks"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Picidae"
+      }
+    },
+    {
+      "concept_id": "birds.hoopoe",
+      "prompt_name": "a hoopoe",
+      "group": "other",
+      "visual_cues": [
+        "fan crest with black tips",
+        "pinkish body",
+        "black and white wing bars"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Upupa"
+      }
+    }
+  ]
+}

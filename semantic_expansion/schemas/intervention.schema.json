@@ -184,6 +184,8 @@
               "norm_matched_random",
               "context_only_donor",
               "site_disabled",
+              "same_prompt_donor",
+              "full_state_replacement",
               "other"
             ]
           },

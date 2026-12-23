@@ -1,0 +1,355 @@
+{
+  "schema_version": "1.0",
+  "hierarchy_id": "desert-plants",
+  "domain": "botany",
+  "split": "heldout",
+  "transfer_level": "unseen_category",
+  "generic_prompt": "desert plants",
+  "generic_paraphrases": [
+    "desert vegetation",
+    "plants of arid regions"
+  ],
+  "membership_rule": "Any plant native to, or typical of, deserts and other arid regions.",
+  "groups": [
+    {
+      "group_id": "columnar-cactus",
+      "label": "Column cacti"
+    },
+    {
+      "group_id": "low-cactus",
+      "label": "Low and jointed cacti"
+    },
+    {
+      "group_id": "rosette",
+      "label": "Leaf rosettes"
+    },
+    {
+      "group_id": "shrub-tree",
+      "label": "Desert shrubs and trees"
+    },
+    {
+      "group_id": "oddity",
+      "label": "Reduced and unusual forms"
+    }
+  ],
+  "concepts": [
+    {
+      "concept_id": "desert-plants.saguaro",
+      "prompt_name": "a saguaro cactus",
+      "group": "columnar-cactus",
+      "visual_cues": [
+        "tall thick ribbed column",
+        "upturned arms",
+        "tree size"
+      ],
+      "lookalikes": [
+        "desert-plants.organ-pipe-cactus"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Carnegiea"
+      }
+    },
+    {
+      "concept_id": "desert-plants.organ-pipe-cactus",
+      "prompt_name": "an organ pipe cactus",
+      "group": "columnar-cactus",
+      "visual_cues": [
+        "many slender ribbed columns",
+        "all rise from the base",
+        "no trunk"
+      ],
+      "lookalikes": [
+        "desert-plants.saguaro"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Stenocereus thurberi"
+      }
+    },
+    {
+      "concept_id": "desert-plants.prickly-pear",
+      "prompt_name": "a prickly pear cactus",
+      "aliases": [
+        "Opuntia"
+      ],
+      "group": "low-cactus",
+      "visual_cues": [
+        "flat oval pads",
+        "pads joined edge to edge",
+        "fruit or flowers on the rim"
+      ],
+      "lookalikes": [
+        "desert-plants.cholla"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Opuntia"
+      }
+    },
+    {
+      "concept_id": "desert-plants.cholla",
+      "prompt_name": "a cholla cactus",
+      "group": "low-cactus",
+      "visual_cues": [
+        "cylindrical jointed stems",
+        "dense pale spines",
+        "shrub or small tree"
+      ],
+      "lookalikes": [
+        "desert-plants.prickly-pear"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Cylindropuntia"
+      }
+    },
+    {
+      "concept_id": "desert-plants.barrel-cactus",
+      "prompt_name": "a barrel cactus",
+      "group": "low-cactus",
+      "visual_cues": [
+        "single thick barrel",
+        "deep ribs",
+        "hooked or curved spines"
+      ],
+      "lookalikes": [
+        "desert-plants.hedgehog-cactus"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Ferocactus"
+      }
+    },
+    {
+      "concept_id": "desert-plants.hedgehog-cactus",
+      "prompt_name": "a hedgehog cactus",
+      "group": "low-cactus",
+      "visual_cues": [
+        "clumps of short ribbed stems",
+        "large bright flowers",
+        "dense spines"
+      ],
+      "lookalikes": [
+        "desert-plants.barrel-cactus",
+        "desert-plants.pincushion-cactus"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Echinocereus"
+      }
+    },
+    {
+      "concept_id": "desert-plants.pincushion-cactus",
+      "prompt_name": "a pincushion cactus",
+      "aliases": [
+        "Mammillaria"
+      ],
+      "group": "low-cactus",
+      "visual_cues": [
+        "small globe",
+        "spiral bumps and no ribs",
+        "ring of small flowers"
+      ],
+      "lookalikes": [
+        "desert-plants.hedgehog-cactus"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Mammillaria"
+      }
+    },
+    {
+      "concept_id": "desert-plants.agave",
+      "prompt_name": "an agave",
+      "aliases": [
+        "century plant"
+      ],
+      "group": "rosette",
+      "visual_cues": [
+        "thick gray-green leaves",
+        "spine at each tip",
+        "large stemless rosette"
+      ],
+      "lookalikes": [
+        "desert-plants.aloe",
+        "desert-plants.sotol"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Agave"
+      }
+    },
+    {
+      "concept_id": "desert-plants.aloe",
+      "prompt_name": "an aloe plant",
+      "group": "rosette",
+      "visual_cues": [
+        "fleshy toothed leaves",
+        "tube flowers on a spike",
+        "rosette or branched trunk"
+      ],
+      "lookalikes": [
+        "desert-plants.agave"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Aloe + Aloidendron + Aloiampelos"
+      }
+    },
+    {
+      "concept_id": "desert-plants.sotol",
+      "prompt_name": "a sotol plant",
+      "aliases": [
+        "Dasylirion"
+      ],
+      "group": "rosette",
+      "visual_cues": [
+        "hundreds of narrow strap leaves",
+        "round tuft",
+        "tall narrow flower spike"
+      ],
+      "lookalikes": [
+        "desert-plants.agave"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Dasylirion"
+      }
+    },
+    {
+      "concept_id": "desert-plants.joshua-tree",
+      "prompt_name": "a Joshua tree",
+      "group": "shrub-tree",
+      "visual_cues": [
+        "branched trunk",
+        "dagger leaves in end clusters",
+        "shaggy dead leaves"
+      ],
+      "lookalikes": [
+        "desert-plants.cholla"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Yucca brevifolia"
+      }
+    },
+    {
+      "concept_id": "desert-plants.ocotillo",
+      "prompt_name": "an ocotillo",
+      "group": "shrub-tree",
+      "visual_cues": [
+        "long unbranched canes from the base",
+        "red flower tips",
+        "vase shape"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Fouquieria splendens"
+      }
+    },
+    {
+      "concept_id": "desert-plants.creosote-bush",
+      "prompt_name": "a creosote bush",
+      "group": "shrub-tree",
+      "visual_cues": [
+        "open wiry shrub",
+        "tiny paired leaves",
+        "small yellow flowers or white fuzzy fruit"
+      ],
+      "lookalikes": [
+        "desert-plants.brittlebush"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Larrea tridentata"
+      }
+    },
+    {
+      "concept_id": "desert-plants.brittlebush",
+      "prompt_name": "a brittlebush",
+      "group": "shrub-tree",
+      "visual_cues": [
+        "rounded silver-gray shrub",
+        "yellow daisies above the leaves",
+        "long flower stalks"
+      ],
+      "lookalikes": [
+        "desert-plants.creosote-bush"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Encelia farinosa"
+      }
+    },
+    {
+      "concept_id": "desert-plants.desert-rose",
+      "prompt_name": "a desert rose plant",
+      "aliases": [
+        "Adenium"
+      ],
+      "group": "shrub-tree",
+      "visual_cues": [
+        "swollen base",
+        "pink trumpet flowers",
+        "leaves at the branch tips"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Adenium"
+      }
+    },
+    {
+      "concept_id": "desert-plants.living-stones",
+      "prompt_name": "living stones plants",
+      "aliases": [
+        "Lithops"
+      ],
+      "group": "oddity",
+      "visual_cues": [
+        "paired pebble-like leaves",
+        "slit across the top",
+        "daisy-like flower"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Lithops"
+      }
+    },
+    {
+      "concept_id": "desert-plants.welwitschia",
+      "prompt_name": "a Welwitschia plant",
+      "group": "oddity",
+      "visual_cues": [
+        "two long frayed strap leaves",
+        "woody low crown",
+        "bare desert ground"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Welwitschia"
+      }
+    }
+  ]
+}

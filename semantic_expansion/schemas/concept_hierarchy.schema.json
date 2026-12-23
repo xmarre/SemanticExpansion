@@ -12,7 +12,8 @@
     "split",
     "generic_prompt",
     "membership_rule",
-    "concepts"
+    "concepts",
+    "transfer_level"
   ],
   "properties": {
     "schema_version": {
@@ -166,6 +167,14 @@
     "notes": {
       "type": "string",
       "minLength": 1
+    },
+    "transfer_level": {
+      "enum": [
+        "development",
+        "unseen_category",
+        "unseen_domain"
+      ],
+      "description": "What a result on this hierarchy can show for a method built on the development hierarchies. Withheld concepts of a development hierarchy test unseen concepts in a known category."
     }
   }
 }

@@ -1,0 +1,77 @@
+import numpy as np
+import pytest
+
+from semantic_expansion import metrics as m
+from semantic_expansion.judge import decision as d
+
+
+def noisy(k, error):
+    """Confusion matrix that spreads errors evenly. The last row and column are 'other'."""
+    return np.full((k, k), error / (k - 1)) + np.eye(k) * (1 - error - error / (k - 1))
+
+
+def test_correction_removes_false_coverage():
+    k = 11
+    matrix = noisy(k, 0.3)
+    truth = np.zeros(k)
+    truth[0] = 1.0
+    raw = truth @ matrix
+    assert m.effective_concepts(raw) > 3
+    assert m.effective_concepts(m.estimate_distribution(raw * 1000, matrix)) == pytest.approx(1, abs=0.05)
+
+
+def test_correction_keeps_true_coverage():
+    k = 11
+    truth = np.r_[np.full(5, 0.2), np.zeros(6)]
+    p = m.estimate_distribution(truth @ noisy(k, 0.3) * 1000, noisy(k, 0.3))
+    assert m.effective_concepts(p) == pytest.approx(5, abs=0.1)
+
+
+def test_expected_distinct():
+    assert m.expected_distinct([0.5, 0.5, 0.0], 1) == pytest.approx(1)
+    assert m.expected_distinct([1.0, 0.0, 0.0], 50) == pytest.approx(1)
+
+
+def test_compare_needs_equal_samples_and_finds_a_large_gap():
+    rng = np.random.default_rng(1)
+    counts = (noisy(7, 0.2) * 100).round().astype(int)
+    seeds = np.arange(120)
+    narrow = np.array([rng.choice(7, p=noisy(7, 0.2)[0] / noisy(7, 0.2)[0].sum()) for _ in seeds])
+    wide = np.array([rng.choice(7, p=noisy(7, 0.2)[i % 6] / noisy(7, 0.2)[i % 6].sum()) for i in seeds])
+    out = m.compare_arms({"base": (narrow, seeds), "new": (wide, seeds)}, counts, draws=200)
+    assert out["new"]["effective_concepts"]["difference"]["low"] > 1
+    with pytest.raises(ValueError, match="equal image counts"):
+        m.compare_arms({"base": (narrow, seeds), "new": (wide[:-1], seeds[:-1])}, counts, draws=10)
+
+
+def test_rule_names_only_clear_matches():
+    rule = d.Rule(temperature=1.0, min_probability=0.8, min_logit=0.0)
+    logits = np.array([[5.0, 0, 0], [5.0, 4.9, 0], [-3.0, -9, -9]])
+    assert d.named(logits, rule).tolist() == [0, -1, -1]
+    assert d.leave_one_out(logits[:1], np.array([0]), rule).tolist() == [-1]
+
+
+def test_concept_logits_take_best_name_of_mean_templates():
+    h = {"concepts": [{"prompt_name": "x", "aliases": ["y"]}, {"prompt_name": "z"}]}
+    texts, owner = d.concept_texts(h)
+    assert len(texts) == 9
+    values = np.array([[1, 1, 1, 2, 2, 5, 0, 0, 3.0]])
+    assert d.concept_logits(values, owner).tolist() == [[3.0, 1.0]]
+
+
+def test_uncalibrated_verdict_counts_as_other():
+    c = d.confusion(np.array([0, 2, -1]), np.array([0, 0, 1]), calibrated=[0, 1])
+    assert c.tolist() == [[1, 0, 1], [0, 0, 1], [0, 0, 0]]
+
+
+def test_siglip_module_matches_flax_layout():
+    torch = pytest.importorskip("torch")
+    from semantic_expansion.judge import siglip2
+
+    model = siglip2.Siglip2(dim=32, mlp=64, heads=4, depth=1, vocab=50)
+    for p in model.parameters():
+        torch.nn.init.normal_(p, std=0.02)
+    image = model.encode_image(torch.zeros(2, 3, siglip2.IMAGE_SIZE, siglip2.IMAGE_SIZE))
+    text = model.encode_tokens(torch.ones(3, siglip2.TEXT_LEN, dtype=torch.long))
+    assert model.logits(image, text).shape == (2, 3)
+    assert torch.allclose(image.norm(dim=-1), torch.ones(2))
