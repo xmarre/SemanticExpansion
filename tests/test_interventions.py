@@ -768,7 +768,7 @@ SPACE_PLAN = {
 
 @pytest.fixture(scope="module")
 def name_space():
-    return namespace.NameSpace(encode, rows_of, "a library", SPACE_PLAN["fit"], ["green fern"], batch=3)
+    return namespace.NameSpace(encode, rows_of, "a library", SPACE_PLAN["fit"], ["green fern", "tall palm"])
 
 
 def test_name_space_arms(transformer, name_space):
@@ -779,16 +779,45 @@ def test_name_space_arms(transformer, name_space):
             record, transformer, encode, rows_of, texts, list(seeds), CONFIG, None, torch.float32, "cpu", name_space.added
         )
 
-    results = {f: space(f, concept=None if f.startswith("sampled") else "plants.fern") for f in namespace.FORMS}
+    results = {f: space(f, concept=None if f in namespace.UNNAMED else "plants.fern") for f in namespace.FORMS}
     results["generic"] = sample(transformer, PAIR.generic)
     keys = list(results)
     assert all(not torch.allclose(results[a], results[b]) for i, a in enumerate(keys) for b in keys[i + 1 :])
     single = space("sampled-plants", seeds=(2,))
     torch.testing.assert_close(single[0], results["sampled-plants"][1], atol=1e-4, rtol=1e-4)
     rows = encode(["a library, green fern"]).embeds[0, rows_of("a library", "a library, green fern").rows("name")[1:]]
-    assert torch.equal(name_space.states["green fern"], rows)
+    assert torch.equal(name_space.held_out["green fern"], rows)
     with pytest.raises(ValueError, match="does not fit"):
         design.space_record("plants.pool", PAIR.generic, SPACE_PLAN, "span", None, {"x.c": "test"})
+
+
+def test_held_out_names_do_not_change_the_constructed_states(name_space):
+    other = namespace.NameSpace(encode, rows_of, "a library", SPACE_PLAN["fit"], ["yellow rose"])
+    for form in namespace.UNNAMED:
+        assert torch.equal(other.unnamed(form, 2, 3, [1, 2]), name_space.unnamed(form, 2, 3, [1, 2]))
+    assert all(torch.equal(a, b) for key in other.spans for a, b in zip(other.spans[key], name_space.spans[key]))
+    with pytest.raises(ValueError, match="held out and in the fit"):
+        namespace.NameSpace(encode, rows_of, "a library", SPACE_PLAN["fit"], ["red oak"])
+    found = namespace.similarity(name_space, name_space.held_out["green fern"], ["green fern", "tall palm"])
+    assert found["green fern"] == pytest.approx(1) and found["tall palm"] < 1
+
+
+def test_random_control_keeps_lengths_and_mean_direction(name_space):
+    plants, control = (name_space.unnamed(f, 2, 3, [1, 2]).double() for f in ("sampled-plants", "sampled-random"))
+    torch.testing.assert_close(control.norm(dim=-1), plants.norm(dim=-1), atol=1e-5, rtol=1e-5)
+    assert not torch.allclose(control, plants)
+    fixed = name_space.unnamed("mean-plants", 2, 3, [1, 2])
+    assert torch.equal(fixed[0], fixed[1])
+
+
+@pytest.mark.parametrize("new, verdict", [
+    ([{"a"}, {"b"}, {"c"}, {"a"}, {"b"}, set()], "works"),
+    ([{"h"}] * 6 + [{"a"}, {"b"}, {"c"}], "mode_replacement"),
+    ([{"h"}, {"h"}, {"a"}, {"b"}, {"c"}], "undecided"),
+    ([{"a"}, set(), set()], "fails"),
+])  # fmt: skip
+def test_coverage_verdict_separates_variety_from_a_new_preference(new, verdict):
+    assert score.coverage_verdict(new, {"h"})["verdict"] == verdict
 
 
 def test_projection_and_sampling():
@@ -809,7 +838,7 @@ def test_projection_and_sampling():
     assert torch.equal(draws[7], namespace.draw(blocks, 0, 7)) and not torch.equal(draws[7], namespace.draw(blocks, 1, 7))
 
 
-def test_encoder_gate_needs_an_advantage_of_related_names():
+def test_encoder_report_finds_an_advantage_of_related_names():
     generator = torch.Generator().manual_seed(1)
     basis = torch.randn(3, 60, generator=generator)
     related = {f"p{i}": torch.randn(2, 1, 3, generator=generator) @ basis + 0.1 * torch.randn(2, 1, 60, generator=generator) for i in range(20)}
@@ -823,9 +852,9 @@ def test_encoder_gate_needs_an_advantage_of_related_names():
         space.spans = dict(zip(("plants", "other"), map(namespace.affine_span, namespace.matched_tokens(*blocks))))
         return namespace.report(space, [])
 
-    assert namespace.passes(measure(list(related), list(unrelated)))
+    assert measure(list(related), list(unrelated))["left_out_plants"]["p_value"] < 0.01
     names = list(unrelated)
-    assert not namespace.passes(measure(names[:10], names[10:]))
+    assert measure(names[:10], names[10:])["left_out_plants"]["p_value"] > 0.05
 
 
 def test_name_space_plan():
@@ -833,7 +862,7 @@ def test_name_space_plan():
     plan = json.loads((root / "experiments" / "name-space.json").read_text())
     hierarchies = run.load_hierarchies(root / "concepts", ["development"])
     jobs = run.name_space_jobs(plan, hierarchies)
-    assert sum(len(seeds) for *_, seeds in jobs) == 64 and len({name for name, *_ in jobs}) == len(jobs) == 10
+    assert sum(len(seeds) for *_, seeds in jobs) == 80 and len({name for name, *_ in jobs}) == len(jobs) == 12
     ids = {name for name, *_ in jobs}
     assert all(c["intervention_id"] in ids for _, r, *_ in jobs for c in r["controls"])
     leaked = {**plan, "fit": {**plan["fit"], "plants": ["monstera", *plan["fit"]["plants"]]}}
@@ -841,8 +870,7 @@ def test_name_space_plan():
         run.name_space_jobs(leaked, hierarchies)
 
 
-@pytest.mark.parametrize("related", [True, False])
-def test_name_space_command_stops_or_generates(tmp_path, monkeypatch, related):
+def test_name_space_command_reports_and_generates(tmp_path, monkeypatch):
     done = []
 
     class Sampler:
@@ -856,7 +884,6 @@ def test_name_space_command_stops_or_generates(tmp_path, monkeypatch, related):
     monkeypatch.setattr(run, "InterventionSampler", Sampler)
     monkeypatch.setattr(run, "check_pair", lambda *args: [])
     monkeypatch.setattr(run, "write_total_progress", lambda *args: None)
-    monkeypatch.setattr(namespace, "passes", lambda result: related)
 
     def execute(sampler, experiment, run_id, prompts, seeds, args, root):
         shape = sampler.name_space.added(sampler.record["parameters"], seeds).shape
@@ -869,8 +896,9 @@ def test_name_space_command_stops_or_generates(tmp_path, monkeypatch, related):
     path.write_text(json.dumps({**plan, "context": "a library", "names": names, "fit": SPACE_PLAN["fit"]}))
     flags = [f for name in ("weights", "text-encoder", "vae") for f in (f"--{name}", "x")]
     code = run.main(["name-space", "--variant", "turbo", *flags, "--plan", str(path), "--runs", str(tmp_path), "--results", str(tmp_path)])
-    assert json.loads((tmp_path / "krea2-name-space" / "encoder.turbo.json").read_text())["left_out_plants"]["n"] == 4
-    assert code == int(not related) and len(done) == (10 if related else 0)
+    found = json.loads((tmp_path / "krea2-name-space" / "encoder.turbo.json").read_text())
+    assert found["left_out_plants"]["n"] == 4 and set(found["similarity_to_listed"]) == set(namespace.UNNAMED)
+    assert code == 0 and len(done) == 12
     assert all(e == "krea2-name-space" and r.startswith("krea2-name-space.turbo.tropical-plants.") and n == b for e, r, n, b in done)
 
 

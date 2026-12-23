@@ -209,51 +209,86 @@ python -m semantic_expansion.interventions.run score-added --variant turbo --lab
 
 ## Name space: plant states without a chosen plant
 
-The [added-token test](../results/krea2-added-tokens.md) shows that the full name states of a plant work outside their prompt. Those states still come from the name, so this alone is a lookup. A mechanism needs states that no name selects. This test asks two questions:
+Amended before the first image of this test existed. The amendment removed an early stop, added two controls and fixed the reading of five competing explanations.
 
-- Do the states of other plants span a new plant? If they do not, a linear model of a few known plants cannot reach the plants that were left out.
-- Do states sampled from the plant names, with no plant chosen, produce listed plants that the generic prompt leaves out?
-
-The second question has a reason in the data. In the added-token test, averages of name tokens never gave their own plant, but 8 of 24 such images show another plant that no unchanged image shows, mostly Heliconia and traveller's palm. That was found after the fact and needs a test with fixed rules.
+The [added-token test](../results/krea2-added-tokens.md) shows that the full name states of a plant work outside their prompt. Those states still come from the name, so this alone is a lookup. A mechanism needs states that no name selects. In the same test, averages of name tokens never gave their own plant, but 8 of 24 such images show another plant that no unchanged image shows, mostly Heliconia. That was found after the fact and needs a test with fixed rules.
 
 **This is a diagnostic fit and not an adapter.** It computes means and covariances of encoder states and trains nothing. The names only supply the states.
 
-The fit uses 167 plant names and 177 names of animals and objects (`experiments/name-space.json`), each read alone after `a quiet library`. No listed plant is in the fit, and no name shares a token with one of the four targets. Every listed plant that appears in the sampled arms is therefore outside the fit.
+The fit uses 160 plant names and 177 names of animals and objects (`experiments/name-space.json`), each read alone after `a quiet library`.
 
 | Arm | Added to `tropical plants` | Images, seeds from 16 |
 |---|---|---|
-| Name | all tokens of the bare target name, without the comma | 4 plants × 4 |
+| Name | all tokens of the bare target name, without the comma | 4 plants × 2 |
 | Span | the same tokens, each replaced by the nearest point in the span of the fitted plant names, per layer tap, with its length restored | 4 plants × 4 |
 | Sampled plants | two tokens drawn for each image from a Gaussian with the mean and covariance of the fitted plant names of two tokens | 16 |
-| Sampled other | the same from the names of animals and objects | 16 |
+| Sampled random | the same mean and lengths as the sampled plants for each image, token and tap, with random directions of the deviation | 16 |
+| Sampled other | the same as sampled plants, from the names of animals and objects | 16 |
+| Mean of plants | two fixed tokens: the mean of the fitted names, with their mean length | 8 |
 
-The unchanged prompt has images for all these seeds in the [gap check](../results/krea2-gap-check.md). Of the listed plants, those images confirm only Monstera.
+That is 80 images. The unchanged prompt has images for all these seeds in the [gap check](../results/krea2-gap-check.md). Of the listed plants, those images confirm only Monstera.
 
-**Gate without images.** Each fitted plant name is left out once. Both sets supply an equal number of tokens. If the other plants do not explain a new plant name better than the unrelated names do (one-sided sign test over names, 5%), the command stops before the first image, because no plant-specific linear space is found. The explained share itself is reported and has no threshold.
+### Held-out plants
 
-Rules, fixed before generation, on blind labels. `New` means a confirmed listed plant other than Monstera, banana, bird of paradise and traveller's palm. The last three resemble the tall plant of the default scene, so they are reported and do not count:
+- No listed plant is in the fit. Close lookalikes of listed plants, such as canna and ixora, and all orchids are left out too.
+- The code encodes the held-out names after the fit is complete and keeps them apart from it. A test checks that other held-out names leave every span, mean and draw bit-identical.
+- The number of sampled tokens is the most common length of the fitted plant names. The semantic seed is 0 and was not varied.
+- One influence remains: fitted names that share a token with a target were removed. This makes the reconstruction harder and not easier.
+- Heliconia is not in the fit. It was seen before this test was designed, so it is no held-out evidence. The same holds for ti plant and croton, which each appeared once in the added-token test.
+
+### Encoder report
+
+Each fitted plant name is left out once, and the other plants and an equal number of unrelated tokens try to rebuild it. This tests one hypothesis: plant names share a linear space **in the encoder**. It does not test whether the image transformer can use a constructed state, so it never stops the run.
+
+The report also compares every constructed state with the names of the listed development plants. That comparison is descriptive. It helps to tell geometry from a fixed preference: if a sampled state gives the plant that it is closest to, the geometry has meaning for the image model.
+
+### Rules
+
+Fixed before generation, on blind labels. `New` means a confirmed listed plant other than Monstera, banana, bird of paradise and traveller's palm. The last three resemble the tall plant of the default scene, so they are reported and do not count.
 
 | Arm | Works | Fails |
 |---|---|---|
-| Name, span | Target confirmed in at least 12 of 16 images, and in at least 2 of 4 for at least 3 plants | At most 4 of 16 |
-| Sampled | At least 5 of 16 images with a new plant, and at least 3 kinds of new plants | At most 1 of 16 |
+| Name, span | Target confirmed in at least 75% of the images, and in half of the images of at least 3 plants | Confirmed in at most 25% |
 
-Everything else is undecided. Five images are the smallest significant gain over an unchanged prompt that shows none (one-sided exact McNemar test, 5%).
+| Verdict for an arm without a name | Condition |
+|---|---|
+| Fails | At most 1 image with a new plant |
+| Mode replacement | At least 5 images with new plants, and one kind is in more than half of them |
+| Works | At least 5 images with new plants not seen before (no Heliconia, ti plant or croton), at least 3 such kinds, and no kind in more than half |
+| Undecided | Everything else |
+
+Five images are the smallest significant gain over an unchanged prompt that shows none (one-sided exact McNemar test, 5%).
+
+**Five explanations and what each predicts:**
+
+| Explanation | Predicted pattern |
+|---|---|
+| A shared space gives access to further plants | Sampled plants: several new kinds, more than sampled random and sampled other. Span works |
+| Suppression of the default scene | New plants appear mainly where the tall default plant is gone, in every arm that removes it, whatever was added |
+| Interpolation between known plants | Plants or hybrids that resemble the fitted names, and few listed ones. Span fails |
+| Another dominant plant | One kind repeats over seeds. The mean of plants shows the same kind |
+| Unspecific disturbance | Sampled random and sampled other give as many new kinds as sampled plants |
+
+**What this run cannot separate:**
+
+- Suppression as a cause from suppression as a side effect. The count of new plants with and without the tall plant shows only whether they occur together. A test needs an arm that removes the default scene and adds nothing about plants.
+- A shared space from interpolation, if the new plants lie between fitted ones. Listed plants outside the fit favour the shared space, but do not prove it.
+- The parts of an unspecific disturbance. Lengths are matched and two tokens are added in every arm without a name, but attention itself is not controlled.
+- With 16 images per arm, only large differences between arms count. A difference between two arms is claimed only if an exact McNemar test on equal seeds passes 5%.
 
 | Result | Consequence |
 |---|---|
+| Sampled plants work and beat both controls | A training-free statistical mechanism is viable. Test it on a second category and with explicit constraints before any learned adapter |
+| Sampled plants and a control work | The category comes from the prompt, and a disturbance is enough. Compare the simplest disturbances next |
+| Mode replacement | One preference replaces another. The state must vary in a way that the model separates |
+| Sampled plants fail, name works | This statistical construction fails. The place of the intervention stays valid, because name states work there |
 | Name fails | The bare names are not a valid reference. The span arm is not read |
-| Name works, span works | New plants lie in the space of other plants. A small generator can reach more than its examples. Test next how few names are enough |
-| Name works, span fails | A linear space of other names loses the identity. Do not fit linear generators to named examples |
-| Sampled plants work, sampled other fails | Plant-specific states without a chosen name widen coverage. This is the first candidate for a mechanism. Repeat it on a second category and on prompts with explicit constraints |
-| Both sampled arms work | Any foreign state moves the model to other plants. The category comes from the prompt, and the next test compares simpler disturbances |
-| Sampled plants fail | A Gaussian over name states gives no valid plants. Move to the image transformer, where the choice can depend on the noise |
 
-Report hybrids, malformed plants, animals and objects as counts of their own. If at least 8 of 16 sampled images contain a hybrid or malformed plant, the arm is not usable even if it passes. Unlisted plants are reported and do not count. The banana-like plant and the similarity between seeds stay separate scores. A more varied scene is not a gain in coverage.
+Report hybrids, malformed plants, animals and objects as counts of their own. If at least 8 of 16 images of an arm contain a hybrid or malformed plant, the arm is not usable even if it passes. Unlisted plants are reported and do not count. The number of different plants, the tall default plant and the similarity between seeds stay separate scores. A more varied scene is not a gain in coverage.
 
 ```
 python -m semantic_expansion.interventions.run name-space --variant turbo <models> --plan experiments/name-space.json
-python -m semantic_expansion.interventions.run score-added --experiment krea2-name-space --usual tropical-plants.monstera tropical-plants.banana tropical-plants.bird-of-paradise tropical-plants.travellers-palm --variant turbo --labels <labels.jsonl> --output results/<name>.json
+python -m semantic_expansion.interventions.run score-added --experiment krea2-name-space --variant turbo --labels <labels.jsonl> --usual tropical-plants.monstera tropical-plants.banana tropical-plants.bird-of-paradise tropical-plants.travellers-palm --seen tropical-plants.heliconia tropical-plants.ti-plant tropical-plants.croton --output results/<name>.json
 ```
 
 ## Layout and identity

@@ -12,7 +12,9 @@ from collections.abc import Callable, Mapping, Sequence
 
 import torch
 
-FORMS = ("name", "span", "sampled-plants", "sampled-other")
+FORMS = ("name", "span", "sampled-plants", "sampled-other", "sampled-random", "mean-plants")
+# These forms use no target name.
+UNNAMED = tuple(form for form in FORMS if form not in ("name", "span"))
 
 
 def affine_span(tokens: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
@@ -60,6 +62,18 @@ def draw(blocks: torch.Tensor, semantic_seed: int, sample_seed: int) -> torch.Te
     return mean + torch.einsum("n,n...->...", weights, blocks - mean) / math.sqrt(len(blocks) - 1)
 
 
+def random_like(state: torch.Tensor, mean: torch.Tensor, semantic_seed: int, sample_seed: int) -> torch.Tensor:
+    """Keep the mean and replace the direction of the deviation by a random one.
+
+    The deviation has the length of the original one, and the result has the vector length of ``state``, for every token
+    and tap. Only the direction differs, so this tests whether the covariance of the names matters.
+    """
+    digest = hashlib.sha256(f"random/{semantic_seed}/{sample_seed}".encode()).digest()
+    generator = torch.Generator().manual_seed(int.from_bytes(digest[:7], "big"))
+    noise = torch.randn(state.shape, generator=generator, dtype=torch.float64)
+    return with_length_of(mean + with_length_of(noise, state - mean), state)
+
+
 def matched_tokens(first: Sequence[torch.Tensor], second: Sequence[torch.Tensor]) -> tuple[torch.Tensor, torch.Tensor]:
     """Join the tokens of two sets of names and keep an equal number from each, spread over the whole set."""
     joined = [torch.cat(list(blocks)) for blocks in (first, second)]
@@ -68,37 +82,57 @@ def matched_tokens(first: Sequence[torch.Tensor], second: Sequence[torch.Tensor]
 
 
 class NameSpace:
-    """Name states of two sets of names, held on the CPU. ``encode`` runs once per name."""
+    """Name states of two sets of names, held on the CPU.
 
-    def __init__(self, encode, rows_of, context: str, fit: Mapping[str, Sequence[str]], targets: Sequence[str], batch: int = 16):
+    ``held_out`` maps names to states that only the reconstruction arm and the report read. They are encoded after the
+    fit is complete and never enter a span, a mean, a covariance or a draw.
+    """
+
+    def __init__(self, encode, rows_of, context: str, fit: Mapping[str, Sequence[str]], held_out: Sequence[str]):
         self.context, self.fit = context, {key: tuple(names) for key, names in fit.items()}
         if set(self.fit) != {"plants", "other"}:
             raise ValueError("the fit needs the two sets plants and other")
-        names = [*self.fit["plants"], *self.fit["other"], *targets]
-        if len(set(names)) != len(names):
-            raise ValueError("a name occurs twice in the fit sets and targets")
-        self.states: dict[str, torch.Tensor] = {}
+        names = [*self.fit["plants"], *self.fit["other"]]
+        if len({*names, *held_out}) != len(names) + len(set(held_out)):
+            raise ValueError("a name occurs twice in the fit sets, or it is held out and in the fit")
+        self.states = self._encode(encode, rows_of, names)
+        blocks = {key: [self.states[n] for n in names] for key, names in self.fit.items()}
+        self.spans = dict(zip(("plants", "other"), map(affine_span, matched_tokens(blocks["plants"], blocks["other"]))))
+        self.held_out = self._encode(encode, rows_of, list(dict.fromkeys(held_out)))
+
+    def _encode(self, encode, rows_of, names: Sequence[str], batch: int = 16) -> dict[str, torch.Tensor]:
+        states = {}
         for i in range(0, len(names), batch):
             part = names[i : i + batch]
-            texts = [f"{context}, {name}" for name in part]
+            texts = [f"{self.context}, {name}" for name in part]
             embeds = encode(texts).embeds
             for j, (name, text) in enumerate(zip(part, texts)):
                 # The first token of the addition is its comma.
-                self.states[name] = embeds[j, rows_of(context, text).rows("name")[1:]].float().cpu()
-        blocks = {key: [self.states[n] for n in names] for key, names in self.fit.items()}
-        self.spans = dict(zip(("plants", "other"), map(affine_span, matched_tokens(blocks["plants"], blocks["other"]))))
+                states[name] = embeds[j, rows_of(self.context, text).rows("name")[1:]].float().cpu()
+        return states
 
     def added(self, parameters: dict, seeds: Sequence[int]) -> torch.Tensor:
         """Return the rows to append, as ``(batch, tokens, taps, dim)``."""
         form = parameters["donor_form"]
-        if form.startswith("sampled-"):
-            blocks = self.blocks(form.removeprefix("sampled-"), parameters["sampled_tokens"])
-            return torch.stack([draw(blocks, parameters["semantic_seed"], seed) for seed in seeds]).float()
+        if form in UNNAMED:
+            return self.unnamed(form, parameters["sampled_tokens"], parameters["semantic_seed"], seeds)
         (text,) = parameters["donor_texts"]
-        state = self.states[text.removeprefix(f"{self.context}, ")]
+        state = self.held_out[text.removeprefix(f"{self.context}, ")]
         if form == "span":
             state = with_length_of(project(state, self.spans["plants"]), state).float()
         return state[None].expand(len(seeds), -1, -1, -1)
+
+    def unnamed(self, form: str, tokens: int, semantic_seed: int, seeds: Sequence[int]) -> torch.Tensor:
+        """Build one block per seed from the fitted names alone."""
+        blocks = self.blocks("other" if form == "sampled-other" else "plants", tokens)
+        mean = blocks.double().mean(0)
+        if form == "mean-plants":
+            lengths = blocks.double().norm(dim=-1, keepdim=True).mean(0)
+            return (mean * lengths / mean.norm(dim=-1, keepdim=True)).float()[None].expand(len(seeds), -1, -1, -1)
+        states = [draw(blocks, semantic_seed, seed) for seed in seeds]
+        if form == "sampled-random":
+            states = [random_like(state, mean, semantic_seed, seed) for state, seed in zip(states, seeds)]
+        return torch.stack(states).float()
 
     def blocks(self, key: str, tokens: int) -> torch.Tensor:
         """Stack the names of one set that have this token count. Both sets give the same number of names."""
@@ -109,11 +143,22 @@ class NameSpace:
         return torch.stack(found[key])[torch.linspace(0, len(found[key]) - 1, count).round().long()]
 
 
+def similarity(space: NameSpace, block: torch.Tensor, names: Sequence[str]) -> dict[str, float]:
+    """Compare one added block with held-out names: cosine of the token means after centering, median over taps."""
+    centre = torch.cat([space.states[n] for n in space.fit["plants"]]).double().mean(0)
+    direction = block.double().mean(0) - centre
+    return {
+        name: median(torch.cosine_similarity(direction, space.held_out[name].double().mean(0) - centre, dim=-1).tolist())
+        for name in names
+    }
+
+
 def report(space: NameSpace, targets: Sequence[str], folds: int = 10) -> dict:
     """Measure on the encoder alone how much of a name that was not fitted the other names explain.
 
     Every fitted plant name is left out once. Both spans of a fold have the same number of tokens. ``advantage`` counts
-    the names that the other plants explain better than the unrelated names, with a one-sided sign test.
+    the names that the other plants explain better than the unrelated names, with a one-sided sign test. This describes
+    the encoder only. It cannot show whether the image transformer can use a constructed state.
     """
     plants, other = space.fit["plants"], space.fit["other"]
     rows: dict[str, dict[str, list[float]]] = {}
@@ -136,17 +181,12 @@ def report(space: NameSpace, targets: Sequence[str], folds: int = 10) -> dict:
             "advantage": wins,
             "p_value": sum(math.comb(n, k) for k in range(wins, n + 1)) / 2**n,
         },
-        "targets": {t: {k: share.tolist() for k, share in captured(space.states[t], space.spans).items()} for t in targets},
+        "targets": {t: {k: share.tolist() for k, share in captured(space.held_out[t], space.spans).items()} for t in targets},
     }
 
 
 def median(values: Sequence[float]) -> float:
     return torch.tensor(list(values), dtype=torch.float64).quantile(0.5).item()
-
-
-def passes(result: dict) -> bool:
-    """The gate before the first image: other plants must explain a new plant name better than unrelated names do."""
-    return result["left_out_plants"]["p_value"] < 0.05
 
 
 AddedStates = Callable[[dict, Sequence[int]], torch.Tensor]

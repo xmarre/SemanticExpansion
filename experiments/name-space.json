@@ -15,8 +15,12 @@
   "context": "a quiet library",
   "site": "taps",
   "first_seed": 16,
-  "seeds_per_concept": 4,
+  "seeds_per_concept": {
+    "name": 2,
+    "span": 4
+  },
   "seeds_sampled": 16,
+  "seeds_mean": 8,
   "sampled_tokens": 2,
   "semantic_seed": 0,
   "fit": {
@@ -36,8 +40,7 @@
       "sugarcane", "wheat", "barley", "maize", "sorghum", "rice", "millet", "lotus", "duckweed", "horsetail", "bracken",
       "ivy", "moss", "heather", "gorse", "broom", "bilberry", "artichoke", "asparagus", "rhubarb", "pumpkin", "zucchini",
       "cucumber", "watermelon", "tomato", "aubergine", "chilli pepper", "okra", "kale", "cabbage", "cauliflower",
-      "coleus", "peperomia", "dieffenbachia", "aglaonema", "dracaena", "schefflera", "oleander", "allamanda", "plumbago",
-      "ixora", "canna", "turmeric", "vanilla", "coffee", "tea", "cotton"
+      "coleus", "peperomia", "schefflera", "oleander", "allamanda", "plumbago", "coffee", "tea", "cotton"
     ],
     "other": [
       "lion", "tiger", "leopard", "cheetah", "jaguar", "lynx", "wolf", "fox", "jackal", "hyena", "bear", "panda",

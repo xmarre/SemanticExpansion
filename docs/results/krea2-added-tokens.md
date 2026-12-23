@@ -51,8 +51,18 @@ The 8 unchanged images here and the 24 of the [gap check](krea2-gap-check.md) co
 
 - **A plant identity is a portable state.** It does not depend on being read next to `tropical plants`. This shows sufficiency and nothing about how the model chooses plants for the generic prompt.
 - **It is a lookup so far.** The donors use the names of the plants.
-- **Averaging loses the identity.** This does not show that one token can never hold a plant: a token found by optimization was not tested. A mechanism built on these states has to produce several tokens or compress them in another way.
-- **States that match no single name can still give valid plants.** This is the more important hint for a method without names, because these plants were not requested. It rests on 8 images and on a reading chosen after the labels were known.
+- **Averaging loses the requested identity, but not every effect.** One averaged token never gave its own plant, and a token found by optimization was not tested. Two of the four averages still moved the image to other valid plants. Averaging is therefore not only destructive compression.
+- **The cause of these other plants is open.** Five explanations fit so far:
+
+| Explanation | Evidence here |
+|---|---|
+| A shared space that gives access to further plants | Possible. Three new kinds appear, but mostly one |
+| Suppression of the default scene | Not required: the tall default plant is still present in 4 of the 8 images |
+| Interpolation between known plants | Possible. One hybrid of an orchid with a bract spike |
+| Another dominant plant | Fits best for the orchid average, with Heliconia in 3 of 4 seeds |
+| Unspecific disturbance | Not excluded, because this test has no random token of equal length |
+
+- **Repeated Heliconia is not wider coverage.** It can be one preference in place of another. The average over all four plants gave no new plant in 8 images.
 
 ## Limits
 
@@ -60,4 +70,4 @@ Four seeds per plant. The four plants were chosen because Turbo draws them by na
 
 ## Next decisive step
 
-Test with fixed rules whether states sampled from many plant names, without choosing one, bring out plants that the generic prompt leaves out, and whether plants outside the fit can be rebuilt from other plants. Design: [name space](../experiments/krea2-swaps.md#name-space-plant-states-without-a-chosen-plant).
+Test with fixed rules whether states sampled from many plant names, without choosing one, bring out several plants that the generic prompt leaves out. Random states of equal length and states from unrelated names are the controls. Design: [name space](../experiments/krea2-swaps.md#name-space-plant-states-without-a-chosen-plant).

@@ -17,6 +17,7 @@ from pathlib import Path
 import numpy as np
 
 from semantic_expansion import records
+from semantic_expansion.interventions.namespace import UNNAMED
 
 Z95 = 1.959964
 
@@ -195,15 +196,34 @@ def label_report(runs: Path, prefix: str, concepts: Sequence[str], labels: Path)
     return result
 
 
-def added_report(runs: Path, prefix: str, labels: Path, usual: Sequence[str] = ()) -> dict:
+def coverage_verdict(new: Sequence[set[str]], seen: set[str]) -> dict:
+    """Judge the new plants of one arm. ``new`` holds the new kinds of each image."""
+    images = sum(map(bool, new))
+    counts = {c: sum(c in kinds for kinds in new) for c in sorted(set().union(*new))}
+    unseen = {c: k for c, k in counts.items() if c not in seen}
+    dominant = bool(counts) and max(counts.values()) > images / 2
+    if images <= 1:
+        verdict = "fails"
+    elif images >= 5 and dominant:
+        verdict = "mode_replacement"
+    elif sum(bool(kinds - seen) for kinds in new) >= 5 and len(unseen) >= 3:
+        verdict = "works"
+    else:
+        verdict = "undecided"
+    return {"n": len(new), "images_with_new": images, "new": counts, "new_not_seen_before": unseen, "verdict": verdict}
+
+
+def added_report(runs: Path, prefix: str, labels: Path, usual: Sequence[str] = (), seen: Sequence[str] = ()) -> dict:
     """Count blind labels in every run of an added-token plan and apply its rule.
 
     ``target`` counts the images that clearly show the plant whose states were added. ``others`` counts clear plants that
     were not added. ``new`` leaves out the added plants and the ``usual`` plants, which the unchanged prompt shows.
     ``banana_like_plant`` describes the unchanged default scene and never decides.
 
-    States sampled without a name work if at least 5 images show a new plant, with at least 3 kinds together. Against
-    an unchanged prompt that shows none of them, 5 is the smallest significant count (one-sided exact McNemar, 5%).
+    States without a name work if at least 5 images show a new plant that is not in ``seen``, with at least 3 kinds, and
+    if no new kind is in more than half of the images with new plants. Against an unchanged prompt that shows none of
+    them, 5 is the smallest significant count (one-sided exact McNemar, 5%). One kind in more than half is mode
+    replacement and not coverage.
     """
     rows = {row["image_id"]: row for line in labels.read_text("utf-8").splitlines() if line.strip() for row in [json.loads(line)]}
     result: dict[str, dict] = {"runs": {}, "rule": {}}
@@ -230,10 +250,10 @@ def added_report(runs: Path, prefix: str, labels: Path, usual: Sequence[str] = (
             "clear_by_seed": {str(i["seed"]): shown for i, shown in zip(images, clear)},
         }
         form = record["parameters"]["donor_form"] if record else ""
-        if form.startswith("sampled"):
-            found_new = sum(bool(new & set(shown)) for shown in clear)
-            verdict = "works" if found_new >= 5 and len(new) >= 3 else "fails" if found_new <= 1 else "undecided"
-            result["rule"][form] = {"images_with_new": found_new, "n": len(images), "kinds": len(new), "verdict": verdict}
+        if form in UNNAMED:
+            result["rule"][form] = coverage_verdict([set(shown) & new for shown in clear], set(seen))
+            tall = [bool(row.get("banana_like_plant")) for row in found]
+            result["rule"][form]["new_without_default_plant"] = sum(bool(set(s) & new) and not t for s, t in zip(clear, tall))
         if len(added) == 1:
             forms.setdefault(record["parameters"]["donor_form"], {})[added[0]] = (counts.get(added[0], 0), len(images))
     for form, by_concept in forms.items():

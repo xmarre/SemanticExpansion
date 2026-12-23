@@ -278,20 +278,23 @@ def name_space_jobs(plan: dict, hierarchies: Sequence[dict]) -> list[tuple[str, 
     if named := [n for names in plan["fit"].values() for n in names if listed & set(n.lower().split())]:
         raise records.RecordError(f"the fit names listed concepts: {named}")
     first, pool = plan["first_seed"], f"{h['hierarchy_id']}.pool"
-    few, many = (list(range(first, first + plan[key])) for key in ("seeds_per_concept", "seeds_sampled"))
-    arms = [("name", c) for c in plan["concept_ids"]] + [("span", c) for c in plan["concept_ids"]]
-    arms += [("sampled-plants", None), ("sampled-other", None)]
+    counts = {**plan["seeds_per_concept"], "mean-plants": plan["seeds_mean"]}
+    arms = [(form, c) for form in ("name", "span") for c in plan["concept_ids"]]
+    arms += [(form, None) for form in namespace.UNNAMED]
     notes = {
         "name": ("span", "The same name, rebuilt from other plants"), "span": ("name", "The same name, unchanged"),
-        "sampled-plants": ("sampled-other", "The same sampling from names outside the category"),
+        "sampled-plants": ("sampled-random", "The same mean and lengths with random directions"),
         "sampled-other": ("sampled-plants", "The same sampling from plant names"),
+        "sampled-random": ("sampled-plants", "The same mean and lengths with the directions of plant names"),
+        "mean-plants": ("sampled-plants", "The same mean with a different deviation for each image"),
     }  # fmt: skip
     jobs = []
     for form, concept in arms:
         group, (other, note) = concept or pool, notes[form]
+        seeds = list(range(first, first + counts.get(form, plan["seeds_sampled"])))
         controls = {design.added_id(group, "taps", other): note}
         record = design.space_record(group, h["generic_prompt"], plan, form, concept, controls)
-        jobs.append((record["intervention_id"], record, generic_prompt(h, group), few if concept else many))
+        jobs.append((record["intervention_id"], record, generic_prompt(h, group), seeds))
     return jobs
 
 
@@ -339,15 +342,22 @@ def run_added(args, root: Path, parser: argparse.ArgumentParser) -> int:
         return 1
     if spaced:
         targets = [plan["names"][c] for c in plan["concept_ids"]]
-        sampler.name_space = namespace.NameSpace(sampler.text.encode, sampler.rows_of, plan["context"], plan["fit"], targets)
-        found = namespace.report(sampler.name_space, targets)
+        h = planned_hierarchy(plan, hierarchies)
+        listed = [c["concept_id"].split(".")[-1].replace("-", " ") for c in h["concepts"] if not c["withheld"]]
+        space = namespace.NameSpace(sampler.text.encode, sampler.rows_of, plan["context"], plan["fit"], [*targets, *listed])
+        sampler.name_space, found = space, namespace.report(space, targets)
+        found["similarity_to_listed"] = {
+            name.removeprefix(f"{h['hierarchy_id']}.pool.taps.added-"): {
+                str(seed): namespace.similarity(space, block, listed)
+                for seed, block in zip(seeds, space.added(record["parameters"], seeds))
+            }
+            for name, record, _, seeds in jobs
+            if record["parameters"]["donor_form"] in namespace.UNNAMED
+        }
         path = args.results / experiment / f"encoder.{args.variant}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(found, indent=2) + "\n", "utf-8")
         print(json.dumps(found["left_out_plants"], indent=2), flush=True)
-        if not namespace.passes(found):
-            print("stopped before the first image: other plants explain a new plant name no better than unrelated names", flush=True)
-            return 1
     progress, finished = args.runs / f"{prefix}.progress.txt", []
     write_total_progress(progress, args.runs, finished, total)
     for name, sampler.record, prompt, seeds in jobs:
@@ -392,6 +402,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("score-added", help="count blind labels for the runs of an added-token or name-space plan")
     p.add_argument("--experiment", choices=(ADDED_ID, NAME_SPACE_ID), default=ADDED_ID)
     p.add_argument("--usual", nargs="*", default=[], help="concept ids that the unchanged prompt already shows")
+    p.add_argument("--seen", nargs="*", default=[], help="concept ids that earlier interventions already brought out")
     p.add_argument("--variant", choices=("raw", "turbo"), required=True)
     p.add_argument("--labels", type=Path, required=True)
     p.add_argument("--runs", type=Path, default=root / "runs")
@@ -436,7 +447,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "score-added":
-        result = score.added_report(args.runs, f"{args.experiment}.{args.variant}", args.labels, args.usual)
+        result = score.added_report(args.runs, f"{args.experiment}.{args.variant}", args.labels, args.usual, args.seen)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, indent=2) + "\n", "utf-8")
         return 0
