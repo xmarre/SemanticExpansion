@@ -73,9 +73,13 @@
       },
       "description": "Candidates per undecided object, higher levels included. One entry: the lookalike is not a listed concept."
     },
+    "category_reading": {
+      "enum": ["member", "borderline", "other"],
+      "description": "Does the main subject belong to the category, listed or not? Defined in docs/visual-labeling.md"
+    },
     "banana_like_plant": {
       "type": "boolean",
-      "description": "Plants only: a banana-like plant is visible, decided or not"
+      "description": "Plants only: at least one tall banana-like plant remains undecided"
     },
     "note": {
       "type": "string",
