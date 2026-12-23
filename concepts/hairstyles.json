@@ -106,11 +106,7 @@
         "hairstyles.afro"
       ],
       "withheld": false,
-      "reference": {
-        "source": "openimages",
-        "key": "/m/0438n2",
-        "scope_note": "jheri curl"
-      }
+      "reference": null
     },
     {
       "concept_id": "hairstyles.ponytail",
@@ -338,11 +334,7 @@
         "hairstyles.bob-cut"
       ],
       "withheld": false,
-      "reference": {
-        "source": "openimages",
-        "key": "/m/0gdwky",
-        "scope_note": "hime cut"
-      }
+      "reference": null
     },
     {
       "concept_id": "hairstyles.mullet",

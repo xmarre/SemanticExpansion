@@ -79,11 +79,7 @@
         "landforms.badlands"
       ],
       "withheld": false,
-      "reference": {
-        "source": "openimages",
-        "key": "/m/01xqrf",
-        "scope_note": "butte"
-      }
+      "reference": null
     },
     {
       "concept_id": "landforms.badlands",
@@ -98,11 +94,7 @@
         "landforms.butte"
       ],
       "withheld": false,
-      "reference": {
-        "source": "openimages",
-        "key": "/m/01jnvt",
-        "scope_note": "badlands"
-      }
+      "reference": null
     },
     {
       "concept_id": "landforms.hoodoo",
@@ -207,11 +199,7 @@
         "landforms.crater-lake"
       ],
       "withheld": true,
-      "reference": {
-        "source": "openimages",
-        "key": "/m/0hnyf",
-        "scope_note": "hot spring"
-      }
+      "reference": null
     },
     {
       "concept_id": "landforms.sea-stack",
@@ -333,11 +321,7 @@
       ],
       "lookalikes": [],
       "withheld": false,
-      "reference": {
-        "source": "openimages",
-        "key": "/m/02hlj8",
-        "scope_note": "oxbow lake"
-      }
+      "reference": null
     },
     {
       "concept_id": "landforms.glacier",
