@@ -1,0 +1,109 @@
+"""Apply the fixed rules of the ``gap-check`` profile to blind labels.
+
+The rules are in ``docs/experiments/krea2-baseline.md``, section "Smallest test for a whole category".
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter
+from collections.abc import Sequence
+from pathlib import Path
+
+import numpy as np
+
+from semantic_expansion import records
+
+MIN_NAMED_SHARE = 2 / 3
+MIN_GENERIC_LABELS = 10
+
+
+def even_reference(counts: Sequence[int], concepts: int, draws: int = 100_000, seed: int = 0) -> np.ndarray:
+    """Distinct concepts when each image keeps its count, but draws evenly without replacement."""
+    rng = np.random.default_rng(seed)
+    seen = np.zeros((draws, concepts), bool)
+    for count in counts:
+        if count:
+            picked = np.argpartition(rng.random((draws, concepts)), count - 1, axis=1)[:, :count]
+            np.put_along_axis(seen, picked, True, axis=1)
+    return seen.sum(1)
+
+
+def analyze(concepts: Sequence[str], prompts: dict[str, dict], images: Sequence[dict], labels: dict[str, dict]) -> dict:
+    """``labels`` maps image ids to rows with ``clear`` and ``possible``. Failed images count as not drawn."""
+    named: dict[str, list[bool]] = {c: [] for c in concepts}
+    generic: list[dict] = []
+    for image in images:
+        prompt = prompts[image["prompt_id"]]
+        row = labels[image["image_id"]] if image["status"] == "ok" else {"clear": [], "possible": []}
+        if prompt["condition"] == "explicit":
+            named[prompt["concept_id"]].append(prompt["concept_id"] in row["clear"])
+        elif prompt["condition"] == "generic":
+            generic.append(row)
+    if not generic or not all(named.values()):
+        raise ValueError("the run needs generic images and at least one image per named concept")
+    drawn = [c for c in concepts if all(named[c])]
+    clear = Counter(c for row in generic for c in set(row["clear"]))
+    possible = Counter(c for row in generic for c in set(row["possible"]) - set(row["clear"]))
+    counts = [len(set(row["clear"]) & set(drawn)) for row in generic]
+    shown = [c for c in drawn if clear[c]]
+    result = {
+        "concepts": len(concepts),
+        "drawn_by_name": drawn,
+        "not_drawn_by_name": {c: f"{sum(named[c])} of {len(named[c])}" for c in concepts if c not in drawn},
+        "generic_images": len(generic),
+        "generic_clear": dict(clear.most_common()),
+        "generic_possible_only": dict(possible.most_common()),
+        "generic_labels_of_drawn_concepts": sum(counts),
+        "shown_by_default": shown,
+        "never_shown_upper_95": round(1 - 0.05 ** (1 / len(generic)), 3),
+    }
+    if len(drawn) < MIN_NAMED_SHARE * len(concepts):
+        return {**result, "decision": "not testable: too few concepts are drawn by name"}
+    if sum(counts) < MIN_GENERIC_LABELS:
+        return {**result, "decision": "not testable: too few clear labels in generic images"}
+    reference = even_reference(counts, len(drawn))
+    low = float(np.quantile(reference, 0.025))
+    result["even_reference"] = {
+        "mean": round(float(reference.mean()), 1),
+        "lower_2.5_percent": low,
+        "share_at_or_below_observed": float((reference <= len(shown)).mean()),
+    }
+    if 2 * len(shown) >= len(drawn):
+        decision = "gap refuted"
+    elif len(shown) < low:
+        decision = "gap supported"
+    else:
+        decision = "undecided"
+    return {**result, "decision": decision}
+
+
+def main(argv: list[str] | None = None) -> int:
+    root = Path(__file__).resolve().parents[1]
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("run", type=Path, help="folder with prompts.jsonl and images.jsonl")
+    parser.add_argument("labels", type=Path)
+    parser.add_argument("--key", type=Path, help="JSON object from image id to blind id")
+    parser.add_argument("--hierarchy", type=Path, default=root / "concepts" / "tropical-plants.json")
+    args = parser.parse_args(argv)
+    hierarchy = records.load("concept_hierarchy", args.hierarchy)[0]
+    prompts = {p["prompt_id"]: p for p in records.load("prompt", args.run / "prompts.jsonl")}
+    images = records.load("image", args.run / "images.jsonl")
+    rows = [json.loads(line) for line in args.labels.read_text("utf-8").splitlines() if line.strip()]
+    labels = {row["image_id"]: row for row in rows}
+    if len(labels) != len(rows):
+        raise ValueError("an image has more than one label row")
+    if args.key:
+        labels = {image: labels[blind] for image, blind in json.loads(args.key.read_text("utf-8")).items()}
+    listed = {c["concept_id"] for c in hierarchy["concepts"]}
+    unknown = {c for row in rows for c in (*row["clear"], *row["possible"])} - listed
+    if unknown:
+        raise ValueError(f"labels name unlisted concepts: {sorted(unknown)}")
+    concepts = [c["concept_id"] for c in hierarchy["concepts"] if not c["withheld"]]
+    print(json.dumps(analyze(concepts, prompts, images, labels), indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

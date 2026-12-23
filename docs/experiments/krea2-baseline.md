@@ -89,7 +89,7 @@ These rules are fixed before generation.
 
 ### Smallest test for a whole category
 
-The `gap-check` profile asks one question: does the generic prompt leave out most plants that the model draws by name? It makes 24 generic images with seeds 16 to 39, which the pilot did not use, and 2 images per non-withheld concept with the prompt `<generic>, <name>`. For `tropical-plants` this is 24 + 42 = 66 images. Blind labels score all of them. The following rules are fixed before generation.
+The `gap-check` profile and `python -m semantic_expansion.gap_check` ask one question: does the generic prompt leave out most plants that the model draws by name? The profile makes 24 generic images with seeds 16 to 39, which the pilot did not use, and 2 images per non-withheld concept with the prompt `<generic>, <name>`. For `tropical-plants` this is 24 + 42 = 66 images. Blind labels score all of them. The following rules are fixed before generation.
 
 - A concept counts as *drawn by name* when it is clear in both of its images. Two images are weak evidence for one concept. The claim concerns the share over all 21 concepts and not single ones.
 - **Reference:** each generic image keeps its number of clear, drawn-by-name concepts, but the concepts are drawn evenly without replacement. The number of distinct concepts over 24 images gives the reference distribution.

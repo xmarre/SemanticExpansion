@@ -1,0 +1,47 @@
+import numpy as np
+import pytest
+
+from semantic_expansion import gap_check
+
+NAMES = [f"c{i}" for i in range(21)]
+
+
+def case(generic, failed_names=0):
+    prompts = {"g": {"condition": "generic", "concept_id": None}}
+    images, labels = [], {}
+
+    def add(prompt, clear, status="ok"):
+        image = {"image_id": f"i{len(images)}", "prompt_id": prompt, "status": status}
+        images.append(image)
+        if status == "ok":
+            labels[image["image_id"]] = {"clear": clear, "possible": []}
+
+    for n, name in enumerate(NAMES):
+        prompts[name] = {"condition": "explicit", "concept_id": name}
+        add(name, [name])
+        add(name, [] if n < failed_names else [name])
+    for clear in generic:
+        add("g", clear)
+    return gap_check.analyze(NAMES, prompts, images, labels)
+
+
+def test_rules_cover_each_outcome():
+    narrow = case([["c0", "c1"]] * 12 + [[]] * 12)
+    assert narrow["decision"] == "gap supported" and narrow["shown_by_default"] == ["c0", "c1"]
+    assert case([[NAMES[i % 21]] for i in range(24)])["decision"] == "gap refuted"
+    assert case([["c0"]] * 24, failed_names=8)["decision"].startswith("not testable: too few concepts")
+    assert case([["c0"]] * 9 + [[]] * 15)["decision"].startswith("not testable: too few clear labels")
+    assert case([[NAMES[i % 6]] for i in range(10)] + [[]] * 14)["decision"] == "undecided"
+
+
+def test_concepts_that_fail_by_name_do_not_count_as_shown():
+    result = case([["c0", "c9"]] * 24, failed_names=1)
+    assert result["shown_by_default"] == ["c9"] and result["generic_labels_of_drawn_concepts"] == 24
+    assert result["not_drawn_by_name"] == {"c0": "1 of 2"}
+
+
+def test_even_reference_matches_the_exact_expectation():
+    reference = gap_check.even_reference([1, 2, 0, 3], 10)
+    exact = 10 * (1 - 0.9 * 0.8 * 0.7)
+    assert reference.mean() == pytest.approx(exact, abs=0.02) and reference.max() <= 6
+    assert np.array_equal(reference, gap_check.even_reference([1, 2, 0, 3], 10))
