@@ -1,0 +1,13 @@
+{
+ "judge_id": "siglip2-so400m14-384",
+ "judge_version": "1",
+ "hierarchy_id": "tropical-plants",
+ "collages": 40,
+ "whole_image_names_nothing": 0.975,
+ "whole_image_names_absent_concept": 0.0,
+ "crops_recall": 0.4375,
+ "crops_false_concepts_per_image": 0.0,
+ "single_photos": 60,
+ "single_crops_name_true_concept": 0.8833,
+ "single_crops_false_concepts_per_image": 0.0167
+}

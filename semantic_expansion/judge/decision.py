@@ -146,3 +146,21 @@ def confusion(verdict: np.ndarray, truth: np.ndarray, calibrated: list[int]) -> 
     for v, y in zip(verdict, truth):
         m[index.get(int(y), k), index.get(int(v), k)] += 1
     return m
+
+
+def scene_identity(hierarchy: dict, view_logits: np.ndarray, rule: Rule) -> dict:
+    """``identity`` block from the views of one image. View 0 is the whole image, the others are crops.
+
+    The first entity is the verdict on the whole image. Concepts named only in crops follow as secondary.
+    """
+    blocks = identity_verdicts(hierarchy, view_logits, rule)
+    entities = [blocks[0]["entities"][0]]
+    extra: dict[str, dict] = {}
+    for block in blocks[1:]:
+        e = block["entities"][0]
+        if e["resolution"] != "concept" or e["concept_id"] == entities[0]["concept_id"]:
+            continue
+        known = extra.get(e["concept_id"])
+        if known is None or e["confidence"] > known["confidence"]:
+            extra[e["concept_id"]] = {**e, "prominence": "secondary"}
+    return {"entities": entities + list(extra.values()), "scores": blocks[0]["scores"]}
