@@ -61,7 +61,7 @@ def test_run_resumes_and_keeps_model_failures(tmp_path):
     with pytest.raises(RuntimeError, match="out of memory"):
         generate.run(run, manifest, [prompt], lambda t, s: sampler(t, s, stop=True), 2)
     text = (run / "progress.txt").read_text()
-    assert "stopped by RuntimeError" in text and "images: 2 of 3 (66%)" in text
+    assert "stopped by RuntimeError" in text and "images: 2 of 3 (66%), saved 2 at a time" in text
     assert generate.run(run, {**manifest, "created_at": "2026-02-02T00:00:00Z"}, [prompt], sampler, 2) == 1
     assert calls == [[1, 2], [3], [3]]
     assert "finished\nimages: 3 of 3 (100%)" in (run / "progress.txt").read_text()

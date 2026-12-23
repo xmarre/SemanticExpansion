@@ -384,10 +384,13 @@ def main(argv: list[str] | None = None) -> int:
     needed = {v for name in args.arms for v in (ARMS[name].variant, ARMS[name].first) if v} - weights.keys()
     if needed:
         parser.error(f"these arms need --{' and --'.join(sorted(needed))}")
+    total = sum(len(p["seeds"]) for p in prompts)
     for name in args.arms:
-        sampler = Krea2Sampler(ARMS[name], weights, args.text_encoder, args.tokenizer, args.vae, args.allow_download)
         run_id = f"{EXPERIMENT_ID}.{args.profile}.{name}"
         run_dir = args.runs / run_id
+        run_dir.mkdir(parents=True, exist_ok=True)
+        generate.write_progress(run_dir, run_id, 0, total, [], "loading models", args.batch_size)
+        sampler = Krea2Sampler(ARMS[name], weights, args.text_encoder, args.tokenizer, args.vae, args.allow_download)
         generate.run(run_dir, sampler.manifest(run_id, seeds, root), prompts, sampler, args.batch_size)
         generate.contact_sheet(run_dir, run_dir / "sheets")
         print(json.dumps(generate.collect(run_dir, args.results), indent=2))

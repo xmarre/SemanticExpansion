@@ -80,11 +80,13 @@ def _start_or_resume(run_dir: Path, manifest: dict, prompts: Sequence[dict]) -> 
     return {(i["prompt_id"], i["seed"]) for i in records.load("image", image_file)}
 
 
-def write_progress(run_dir: Path, run_id: str, done: int, total: int, seconds: Sequence[float], state: str) -> None:
+def write_progress(
+    run_dir: Path, run_id: str, done: int, total: int, seconds: Sequence[float], state: str, batch_size: int
+) -> None:
     """Rewrite ``progress.txt``. ``seconds`` holds the time per image of each batch in this process."""
     # The first batch includes GPU warm-up.
     timed = sorted(seconds[1:] or seconds)
-    lines = [f"{run_id}: {state}", f"images: {done} of {total} ({100 * done // max(total, 1)}%)"]
+    lines = [f"{run_id}: {state}", f"images: {done} of {total} ({100 * done // max(total, 1)}%), saved {batch_size} at a time"]
     if timed:
         speed = timed[len(timed) // 2]
         lines.append(f"speed: {speed:.2f} s per image")
@@ -92,6 +94,7 @@ def write_progress(run_dir: Path, run_id: str, done: int, total: int, seconds: S
             left = timedelta(seconds=round(speed * (total - done)))
             finish = (datetime.now() + left).strftime("%Y-%m-%d %H:%M")
             lines.append(f"time left: {left}, expected finish {finish} local time")
+    lines.append(f"folder: {(run_dir / 'images').resolve()}")
     lines.append(f"updated: {datetime.now():%Y-%m-%d %H:%M:%S}")
     text = "\n".join(lines) + "\n"
     temporary = run_dir / "progress.txt.tmp"
@@ -117,9 +120,9 @@ def run(run_dir: Path, manifest: dict, prompts: Sequence[dict], sampler: Sampler
     finished, seconds = len(requested) - len(todo), []
 
     def progress(state: str) -> None:
-        write_progress(run_dir, manifest["run_id"], finished, len(requested), seconds, state)
+        write_progress(run_dir, manifest["run_id"], finished, len(requested), seconds, state, batch_size)
 
-    progress("running")
+    progress("running, first batch in progress")
     for start in range(0, len(todo), batch_size):
         batch = todo[start : start + batch_size]
         began = time.perf_counter()
