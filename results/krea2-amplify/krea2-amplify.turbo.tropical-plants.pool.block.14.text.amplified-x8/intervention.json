@@ -1,0 +1,48 @@
+{
+  "claim": "mechanism_performance",
+  "controls": [
+    {
+      "control_type": "other",
+      "intervention_id": "tropical-plants.pool.block.14.text.random-x8",
+      "note": "Equal length for each token at the first active step, random direction"
+    }
+  ],
+  "donor_prompt_id": null,
+  "held_fixed": {
+    "attention_mask": "matched",
+    "context_words": "matched",
+    "layer_stack": "matched",
+    "model_state": "matched",
+    "token_count": "matched",
+    "token_positions": "matched"
+  },
+  "intervention_id": "tropical-plants.pool.block.14.text.amplified-x8",
+  "kind": "activation_addition",
+  "parameters": {
+    "branch": "cond",
+    "first_reference_seed": 1000,
+    "first_step": 0,
+    "form": "amplified",
+    "gain": 8,
+    "generic_text": "tropical plants",
+    "last_step": 1,
+    "recipient_text": "tropical plants",
+    "reference_seeds": 16,
+    "semantic_seed": 0
+  },
+  "randomness": {
+    "type": "deterministic"
+  },
+  "recipient_prompt_id": "tropical-plants.pool.generic",
+  "role": "treatment",
+  "schema_version": "1.0",
+  "site": {
+    "layers": [
+      14
+    ],
+    "name": "block.14.text",
+    "steps": "0..1",
+    "tensor": "(batch, tokens, dim)",
+    "tokens": "all text"
+  }
+}

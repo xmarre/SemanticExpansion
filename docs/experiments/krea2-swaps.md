@@ -2,7 +2,7 @@
 
 This experiment tests which internal text states can control the depicted concept, which ones a named concept needs, and whether unchanged generic runs choose the concept through the text rows. The sites and the facts behind the design are in [`krea2-conditioning.md`](../architecture/krea2-conditioning.md).
 
-Status: the tool check and the name-and-suffix screen have run on Turbo. See [the results](../results/krea2-swap-screen.md). The [category screen](../results/krea2-category-screen.md) has run as well. The [added-token test](../results/krea2-added-tokens.md) has run. The [name-space test](../results/krea2-name-space.md) has run.
+Status: the tool check and the name-and-suffix screen have run on Turbo. See [the results](../results/krea2-swap-screen.md). The [category screen](../results/krea2-category-screen.md) has run as well. The [added-token test](../results/krea2-added-tokens.md) has run. The [name-space test](../results/krea2-name-space.md) and the [amplification test](../results/krea2-amplify.md) have run.
 
 ## Precondition
 
@@ -364,6 +364,49 @@ Layout is measured by the correlation of 16×16 luminance maps. It is never evid
 ```
 python -m semantic_expansion.interventions.run amplify --variant turbo <models> --plan experiments/amplify.json
 python -m semantic_expansion.interventions.run score-added --experiment krea2-amplify --variant turbo --labels <labels.jsonl> --usual tropical-plants.monstera tropical-plants.banana tropical-plants.bird-of-paradise tropical-plants.travellers-palm --seen tropical-plants.heliconia tropical-plants.ti-plant tropical-plants.croton tropical-plants.calathea --output results/<name>.json
+```
+
+## Place: where and when the plant can still change
+
+The [amplification test](../results/krea2-amplify.md) changed text states after blocks 7 and 14 in steps 0 and 1 and found no gain. That can mean two things: the natural differences there hold no choice of plant, or states at that place cannot set the plant at all. This test separates them with a signal that is known to work, the states of a named run.
+
+Donor: `tropical plants, <name>` with the same seed. Recipient: `tropical plants`. Four plants (cacao, lantana, moth orchid, papaya), which work as [added tokens](../results/krea2-added-tokens.md) in 15 of 16 images, and 2 seeds each.
+
+| Arm | States from the named run | Question |
+|---|---|---|
+| `taps`, steps 0 to 1 | All text rows, before fusion | Are the first two steps enough to set the plant? |
+| `taps`, steps 2 to 7 | The same | Can the plant still change after them? |
+| `block.07.text`, steps 0 to 1 | All text rows after block 7 | Is this place able to set the plant? |
+| `block.14.text`, steps 0 to 1 | All text rows after block 14 | The same |
+| `block.14.image`, steps 0 to 1 | All image rows after block 14, text stays generic | Do the image rows carry the plant by then? |
+
+5 arms × 4 plants × 2 seeds = **40 images** (`experiments/place.json`). The names make this a localization and not a candidate mechanism.
+
+Rule for each arm, on blind labels, fixed before the first image. The count is the number of images with the confirmed target plant:
+
+| Count of 8 | Reading |
+|---|---|
+| 6 or more | The place can set the plant |
+| 2 to 5 | Partial |
+| 0 or 1 | The place cannot set the plant alone |
+
+A probable target is reported beside the count and does not decide. Plants that fail in every arm give no information.
+
+| Pattern | Consequence |
+|---|---|
+| Block 7 or 14 text can set the plant | The place of the amplification test is valid. Its missing gain then concerns the natural differences there, and other sources of a choice come first |
+| Neither can, but `taps` in steps 0 to 1 can | The amplification test could not have worked there. A mechanism has to act on the text before or in the first blocks |
+| Image rows after block 14 can | The plant is already in the image rows halfway through the model. Test them, and the early blocks that write them, for a natural choice |
+| `taps` in steps 2 to 7 can | The choice stays open after the first steps, so later steps are a possible place |
+| `taps` in steps 0 to 1 cannot | Two steps are too few for any place. Repeat with more steps |
+
+- The swaps change all rows of a stream, so a positive arm shows what the place can carry and not which token carries it.
+- Image rows of the named run bring its layout as well. The score counts the plant only.
+- Sufficiency at a place does not show that the unchanged model makes its choice there.
+
+```
+python -m semantic_expansion.interventions.run place --variant turbo <models>
+python -m semantic_expansion.interventions.run score-added --experiment krea2-place --variant turbo --labels <labels.jsonl> --output results/<name>.json
 ```
 
 ## Layout and identity
