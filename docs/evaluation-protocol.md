@@ -20,29 +20,33 @@ A result about a dimension with unknown error is exploratory. Before it supports
 
 ## Identity judge
 
-The judge compares an image with the names of all listed concepts and returns raw match scores. The rule names a concept only when its probability among the listed concepts and its raw score pass two thresholds. Otherwise it returns the visual group or the category.
+The judge compares an image with the names of all listed concepts and returns raw match scores. The rule names a concept only when its probability among the listed concepts and its raw score pass two thresholds. Otherwise it returns `ambiguous` with the two or three concepts it cannot tell apart, then the visual group, then the category. Only a named concept counts toward coverage.
 
 - The rule has three parameters. They are fitted on half of the development photos, then frozen for all hierarchies.
 - The fit maximizes correct naming, with at most 10% false naming of concepts that are not on the list. That case is simulated: the true concept is removed from the list, and the rule is applied again.
 - The judge sees only pixels. It does not receive the prompt, condition, intervention or file name.
-- The judge returns one identity per image. In a scene with several kinds it reports the best match or none, so per-image richness is not measured.
+- Each image is judged as a whole and in four corner crops that each cover 60% of the width and height. The whole-image verdict usually names nothing when a scene shows several kinds. Concepts named only in crops are secondary entities.
+- Identity is measured at the level of the listed concept. Most listed plants are genera, so a wrong species of the right genus counts as the correct identity. When a prompt names a species, test the species with the cue questionnaire, using cues that separate it from other species of the genus.
 - The judge weights are independent of the Krea 2 transformer. Qwen3-VL starts its vision encoder from SigLIP 2 weights ([arXiv 2511.21631](https://arxiv.org/abs/2511.21631)), but Krea 2 uses only the text part for conditioning.
+
+Measured error per hierarchy, and the hierarchies that this judge cannot score, are in [judge-calibration.md](judge-calibration.md).
 
 ## Coverage statistics
 
-Let `p` be the estimated distribution over listed concepts and `other`.
+The unit of observation is a view: the whole image or one crop. `metrics.arm_verdicts` collects the views, and all views of one seed are resampled together. Let `p` be the estimated distribution over listed concepts and `other`. It describes the share of views that show a nameable concept, not the share of images.
 
 | Metric | Definition |
 |---|---|
 | `effective_concepts` (primary) | Exponential of the entropy of `p` over listed concepts |
-| `expected_distinct_20` | Expected number of different listed concepts in 20 images |
-| `identified_share` | Probability that an image shows any listed concept |
+| `expected_distinct_20` | Expected number of different listed concepts in 20 views |
+| `identified_share` | Probability that a view shows any listed concept |
 
 - `p` is the maximum-likelihood distribution given the verdict counts and the confusion matrix. Without this correction, random judge errors look like coverage.
 - Concepts that the judge names in fewer than 30% of their reference photos count as `other`. Their verdicts look like `other`, so the correction could otherwise invent coverage from unnamed images. List them with every result.
 - Report `identified_share` next to every coverage number. Coverage over few identified images is not comparable.
 - Report verdicts for concepts without reference photos separately. The correction treats them as `other`.
 - Intervals resample seeds, or batches when a method couples samples, and also resample the confusion matrix.
+- A view that mixes several kinds often names none, so a method that puts more kinds into one image can lower `identified_share`. When it falls, inspect the unnamed views before rejecting the method.
 - Compare arms at equal image counts, because both raw and corrected coverage depend on sample size.
 - Use one primary comparison per experiment. Apply Holm's correction across hierarchies.
 

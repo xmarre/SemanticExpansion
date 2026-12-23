@@ -71,13 +71,13 @@ def effective_concepts(p: np.ndarray) -> float:
 
 
 def expected_distinct(p: np.ndarray, n: int) -> float:
-    """Expected number of distinct listed concepts in ``n`` images."""
+    """Expected number of distinct listed concepts in ``n`` views."""
     q = np.asarray(p, float)[:-1]
     return float((1 - (1 - q) ** n).sum())
 
 
 def identified_share(p: np.ndarray) -> float:
-    """Probability that an image shows any listed concept."""
+    """Probability that a view shows any listed concept."""
     return float(np.asarray(p, float)[:-1].sum())
 
 
@@ -90,6 +90,30 @@ STATISTICS = {
 
 def _counts(verdicts: np.ndarray, size: int) -> np.ndarray:
     return np.bincount(verdicts, minlength=size)
+
+
+def arm_verdicts(judgments: Sequence[dict], images: Sequence[dict], labels: Sequence[str], unit: str = "seed") -> tuple[list[int], list]:
+    """Verdict index and resampling unit for every view of every image, as ``compare_arms`` needs them.
+
+    ``labels`` comes from the calibration record. Views without a named or calibrated concept count as
+    'other', and so do the views of failed samples. Views of one image share a unit, because they are dependent.
+    """
+    index = {name: i for i, name in enumerate(labels)}
+    by_image = {j["image_id"]: j for j in judgments}
+    if len(by_image) != len(judgments):
+        raise ValueError("an image has several judgments: select one judge and one hierarchy")
+    count = {len(j["extra"]["views"]) for j in judgments}
+    if len(count) != 1:
+        raise ValueError("judgments need the same number of views")
+    verdicts, units = [], []
+    for image in images:
+        judgment = by_image.get(image["image_id"])
+        if judgment is None and image["status"] == "ok":
+            raise ValueError(f"{image['image_id']} has no judgment")
+        names = judgment["extra"]["views"] if judgment else [None] * next(iter(count))
+        verdicts += [index.get(name, len(labels) - 1) for name in names]
+        units += [image[unit]] * len(names)
+    return verdicts, units
 
 
 def compare_arms(

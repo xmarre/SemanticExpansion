@@ -127,6 +127,16 @@ def named_rates(logits: np.ndarray, truth: np.ndarray, rule: decision.Rule) -> d
     return {"n": len(truth), "named_correctly": round(right / len(truth), 4), "named_wrongly": round(wrong / len(truth), 4)}
 
 
+def ambiguous_rates(logits: np.ndarray, truth: np.ndarray, rule: decision.Rule) -> dict:
+    """How often the judge reports a choice of concepts, and how often the true one is among them."""
+    p = decision.probabilities(logits, rule.temperature)
+    unnamed = (decision.named(logits, rule) < 0) & (logits.max(1) >= rule.min_logit)
+    sets = [(decision.candidates(p[i], rule), truth[i]) for i in np.flatnonzero(unnamed)]
+    sets = [(c, y) for c, y in sets if c]
+    hit = sum(y in c for c, y in sets)
+    return {"rate": round(len(sets) / len(truth), 4), "contains_true_concept": round(hit / len(sets), 4) if sets else None}
+
+
 def calibrate(hierarchies: dict, scores: dict, manifest: Path, version: str = JUDGE_VERSION) -> tuple[decision.Rule, list[dict]]:
     fit = [(z[u == "fit"], y[u == "fit"]) for z, y, u in scores.values() if (u == "fit").any()]
     rule = decision.fit_rule(fit, MAX_FALSE_NAMING)
@@ -156,6 +166,7 @@ def calibrate(hierarchies: dict, scores: dict, manifest: Path, version: str = JU
                 "named_correctly": {"rate": round(right / n, 4), "interval": wilson(right, n)},
                 "named_wrongly": {"rate": round(wrong / n, 4), "interval": wilson(wrong, n)},
                 "not_named": round(1 - (right + wrong) / n, 4),
+                "ambiguous": ambiguous_rates(logits, truth, rule),
                 "precision_when_named": round(right / max(right + wrong, 1), 4),
                 "unlisted_named_as_listed": {"rate": round(false / n, 4), "interval": wilson(false, n)},
                 "forced_choice_accuracy": round(float((top == truth).mean()), 4),

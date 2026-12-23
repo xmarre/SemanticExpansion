@@ -1,8 +1,8 @@
 """Turn per-concept scores into verdicts, and measure how often the verdicts are wrong.
 
 The rule names a concept only when its probability among the listed concepts and its raw
-match score are both high enough. Otherwise it falls back to the visual group, then to the
-category. Raw scores are absolute, so an image of something else is not forced into a class.
+match score are both high enough. Otherwise it reports two or three concepts that it cannot tell
+apart, then the visual group, then the category. Raw scores are absolute, so an image of something else is not forced into a class.
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ import numpy as np
 
 TEMPLATES = ("a photo of {}.", "{}.", "an image showing {}.")
 OTHER = "other"
+MAX_CANDIDATES = 3
 
 
 @dataclass(frozen=True)
@@ -60,6 +61,13 @@ def named(logits: np.ndarray, rule: Rule) -> np.ndarray:
     return np.where(ok, top, -1)
 
 
+def candidates(p: np.ndarray, rule: Rule) -> list[int]:
+    """Two or three concepts that together reach the probability threshold for one image, else empty."""
+    order = np.argsort(-p, kind="stable")[:MAX_CANDIDATES]
+    reached = np.flatnonzero(p[order].cumsum() >= rule.min_probability)
+    return order[: reached[0] + 1].tolist() if len(reached) and reached[0] > 0 else []
+
+
 def identity_verdicts(hierarchy: dict, logits: np.ndarray, rule: Rule) -> list[dict]:
     """``identity`` blocks for judgment records. One primary entity per image."""
     concepts = hierarchy["concepts"]
@@ -74,6 +82,10 @@ def identity_verdicts(hierarchy: dict, logits: np.ndarray, rule: Rule) -> list[d
             entity.update(resolution="concept", concept_id=concepts[top]["concept_id"], group_id=str(groups[top]), confidence=float(p[i, top]))
         elif logits[i].max() < rule.min_logit:
             entity.update(resolution="category_only", confidence=0.0)
+        elif close := candidates(p[i], rule):
+            shared = {str(groups[c]) for c in close}
+            entity.update(resolution="ambiguous", candidates=[concepts[c]["concept_id"] for c in close],
+                          group_id=shared.pop() if len(shared) == 1 else None, confidence=min(float(p[i, close].sum()), 1.0))
         elif mass[best] >= rule.min_probability:
             entity.update(resolution="group", group_id=str(best), confidence=min(mass[best], 1.0))
         else:
@@ -134,3 +146,21 @@ def confusion(verdict: np.ndarray, truth: np.ndarray, calibrated: list[int]) -> 
     for v, y in zip(verdict, truth):
         m[index.get(int(y), k), index.get(int(v), k)] += 1
     return m
+
+
+def scene_identity(hierarchy: dict, view_logits: np.ndarray, rule: Rule) -> dict:
+    """``identity`` block from the views of one image. View 0 is the whole image, the others are crops.
+
+    The first entity is the verdict on the whole image. Concepts named only in crops follow as secondary.
+    """
+    blocks = identity_verdicts(hierarchy, view_logits, rule)
+    entities = [blocks[0]["entities"][0]]
+    extra: dict[str, dict] = {}
+    for block in blocks[1:]:
+        e = block["entities"][0]
+        if e["resolution"] != "concept" or e["concept_id"] == entities[0]["concept_id"]:
+            continue
+        known = extra.get(e["concept_id"])
+        if known is None or e["confidence"] > known["confidence"]:
+            extra[e["concept_id"]] = {**e, "prominence": "secondary"}
+    return {"entities": entities + list(extra.values()), "scores": blocks[0]["scores"]}
