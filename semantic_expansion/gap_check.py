@@ -136,7 +136,11 @@ def main(argv: list[str] | None = None) -> int:
         raise ValueError(f"labels name unlisted concepts: {sorted(unknown)}")
     concepts = [c["concept_id"] for c in hierarchy["concepts"] if not c["withheld"]]
     drawn = json.loads(args.named_from.read_text("utf-8"))["drawn_by_name"] if args.named_from else None
-    print(json.dumps(analyze(concepts, prompts, images, labels, drawn), indent=2))
+    result = analyze(concepts, prompts, images, labels, drawn)
+    if args.reading == "against-gap":
+        # One undecided plant counts once per lookalike here, so this is an upper limit and not a verdict.
+        result["decision"] = "none: upper limit for the plants shown by default"
+    print(json.dumps(result, indent=2))
     return 0
 
 

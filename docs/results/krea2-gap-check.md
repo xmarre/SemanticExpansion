@@ -11,7 +11,9 @@ Evidence class: empirical result for one category, one model and one wording. Ru
 - One vision model labeled 768 px copies under random names, without prompts, records or key. The key's hash was recorded first. A named plant is often the central subject, so the labels are not perfectly blind to the prompt type.
 - Records, labels, key and analysis: `results/krea2-gap-check/`.
 
-## Findings
+## Findings with the first labels
+
+These are the labels that the fixed rules used.
 
 | | Clear in the images |
 |---|---|
@@ -22,10 +24,25 @@ Evidence class: empirical result for one category, one model and one wording. Ru
 | Generic prompt, a tall banana-like plant | 24 of 24 |
 
 - **Concentration.** If the same number of labels were spread evenly over the 19 plants, 24 images would show 10 distinct plants on average, and at least 8 in 97.5% of simulations. None of 100,000 simulations showed only 1.
-- **Worst case for the labels.** Every uncertain plant counted as present still gives 8 of 19, below the limit of half. This count includes banana, Heliconia and traveller's palm all at once for the same banana-like plant.
-- **Missing plants.** Orchid, bromeliad, hibiscus, bougainvillea, papaya, cacao, coconut palm, tree fern, lantana, Alocasia and Anthurium are neither clear nor possible in any generic image. For each one, a default rate of up to 11.7% remains possible (one-sided 95% bound).
+- **Missing plants.** Orchid, bromeliad, hibiscus, bougainvillea, papaya, cacao, lantana and Anthurium are absent at every level of both label sets. For each one, a default rate of up to 11.7% remains possible (one-sided 95% bound).
 - **Independent check.** The [identity judge](krea2-gap-check-judge.md) never sees prompts. For 20 of 21 plants, both named images score higher than all 24 generic images. Bird of paradise is the exception. This comparison was chosen after the labels were known. The judge's verdict names the plant in 33 of 42 images, the blind labels in 38.
 - **One scene template.** Generic images repeat the same arrangement: tall banana-like leaves behind, Monstera or other foliage below. The banana-like plant is also visible in 29 of the 42 images with a named plant. A name mostly adds its plant to this scene.
+
+## Findings with four label levels
+
+A person reviewed overviews of all 66 images. The review found the gap convincing, but asked for the same morphological criteria in named and generic images and for separate levels of certainty. The images were then labeled again ([criteria](../visual-labeling.md), [details](krea2-gap-check-relabel.md)). This revision was made after the first result was known, and the second labels are not blind.
+
+| Reading | Drawn by name | Of these, shown by default | Even spread would show |
+|---|---|---|---|
+| First labels, fixed rule | 19 of 21 | 1 | 10.1, at least 8 in 97.5% |
+| Confirmed in both conditions | 18 of 21 | 1, Monstera | 9.9, at least 8 in 97.5% |
+| Confirmed or probable in both conditions | 19 of 21 | 2, Monstera and Calathea | 11.0, at least 8 in 97.5% |
+| Upper limit: any uncertain form counts, only in generic images | 18 of 21 | 10, or 8 if one undecided banana-like plant counts once | no verdict |
+
+- **The two readings with equal criteria agree, so the gap is robust to the label threshold.**
+- **The upper limit does not exclude broader content.** If every uncertain form were the plant it resembles, the default would show about half of the plants. Alocasia-like leaves, Calathea-like patterns and palm fronds may be real occurrences in the background.
+- Coconut palm is only probable by name, because no named image shows coconuts.
+- Labels at genus level say nothing about the correct species, for example of Heliconia and Anthurium.
 
 ## What this does and does not show
 
@@ -34,10 +51,11 @@ Evidence class: empirical result for one category, one model and one wording. Ru
 - Two images per name are weak evidence for one plant. The claim concerns the share of 21.
 - Raw was not tested here, so the result does not say whether distillation causes the gap. In the [pilot](krea2-pilot.md), 8 Raw images were more varied but did not show more listed plants.
 - Other wordings, categories, resolutions and the full-precision encoder are untested. In the pilot, a paraphrase led to coconut palms, so wording can shift which plant dominates.
-- The labels come from one model. A person should check a sample.
+- The labels come from one model. A person reviewed the overviews but did not label each image.
+- The repeated scene is an observation. Whether it is a learned prototype of the category, and how it relates to access to single plants, needs its own test.
 
 ## Consequences
 
 - The premise of the project holds for this case, so tests of model-internal mechanisms have a measured target.
-- A mechanism should be tested on plants that are drawn by name and absent from all generic images, not on Monstera, banana or bird of paradise.
+- A mechanism should be tested on plants that are drawn by name and absent from all generic images at every level, not on Monstera, banana or bird of paradise.
 - `tropical plants` at seeds 16 to 39 is a baseline for later mechanisms. Coverage must rise above 1 of 19, with blind labels and without loss of explicitly named content.

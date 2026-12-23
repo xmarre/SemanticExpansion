@@ -124,16 +124,16 @@ python -m semantic_expansion.baseline run --label second-gap-check --designs lan
 
 ### Four label levels
 
-Each listed concept gets one level per image, by the same visual cues whether or not the prompt names it: *confirmed* (cues exclude the listed lookalikes), *probable* (cues favor this concept, a lookalike is not excluded), *ambiguous* (the form fits several concepts equally) or absent. These uses are fixed before the 80 images have labels.
+Each listed concept gets one level per image, by the same visual criteria whether or not the prompt names it: confirmed, probable, ambiguous or absent. [visual-labeling.md](../visual-labeling.md) defines the levels and the diagnostic features. These uses are fixed before the 80 images have labels.
 
 | Reading | Counts in named images | Counts in generic images | Role |
 |---|---|---|---|
 | `primary` | confirmed | confirmed | Decides the result |
 | `lenient` | confirmed, probable | confirmed, probable | Checks that strict labels do not create the gap |
-| `against-gap` | confirmed | confirmed, probable, ambiguous | Hardest test for the gap. One plant can count as several concepts here |
+| `against-gap` | confirmed | confirmed, probable, ambiguous | Upper limit for the default. It treats the two conditions differently on purpose, so it is no estimate and gives no verdict |
 
 - A result is called *robust* when `primary` and `lenient` agree. A disagreement is reported as such and not resolved by choice.
-- `against-gap` is reported beside them. It cannot refute the gap alone, because it counts one ambiguous plant for every lookalike.
+- `against-gap` is reported beside them. It counts one ambiguous plant for every lookalike, so also report the number when each undecided object counts once.
 - The wording test takes the plants drawn by name from the `primary` reading of the relabeled first test.
 - For the first test, four-level labels were requested after its result was known. The original rule and labels stay the reported result, with the revised labels beside them.
 - These levels measure single concepts. Repetition of a whole scene, with the same co-occurring plants and arrangement, is a separate question and does not enter these rules.
