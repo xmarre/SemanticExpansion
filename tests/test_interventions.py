@@ -596,16 +596,48 @@ def test_run_command_executes_a_screen_and_reports_total_progress(tmp_path, monk
     monkeypatch.setattr(run, "InterventionSampler", Sampler)
     monkeypatch.setattr(run, "execute", execute)
     monkeypatch.setattr(run, "comparison_sheet", lambda *a: None)
+    failed = ["identity.taps"]
+    monkeypatch.setattr(run, "check_pair", lambda *a: failed)
     plan = write_plan(tmp_path)
-    plan.write_text(json.dumps({**json.loads(plan.read_text()), "screen": True, "first_seed": 100, "evidence": ["r"]}))
+    plan.write_text(json.dumps({**json.loads(plan.read_text()), "screen": True, "first_seed": 100}))
     (tmp_path / "tokenizer").mkdir()
-    assert run.main(["run", "--variant", "turbo", "--weights", "w", "--text-encoder", "t", "--vae", "v", "--tokenizer",
-                     str(tmp_path / "tokenizer"), "--plan", str(plan), "--runs", str(tmp_path / "runs")]) == 0  # fmt: skip
+    command = ["run", "--variant", "turbo", "--weights", "w", "--text-encoder", "t", "--vae", "v", "--tokenizer",
+               str(tmp_path / "tokenizer"), "--plan", str(plan), "--runs", str(tmp_path / "runs")]  # fmt: skip
+    assert run.main(command) == 1 and not calls
+    # Rounding can break a claim about the encoder. That does not concern the tool.
+    failed[:] = ["encoder_category_rows", "identity.block.00.text"]
+    assert run.main(command) == 0
     pair_id = "tropical-plants.heliconia"
     assert calls[0][1:] == (f"{run.SCREEN_ID}.turbo.{pair_id}.reference", None, [f"{pair_id}.generic", f"{pair_id}.name"], [100, 101])
     assert [c[1] for c in calls[1:]] == [f"{run.SCREEN_ID}.turbo.{c[2]['intervention_id']}" for c in calls[1:]] and len(calls) == 3
     text = (tmp_path / "runs" / f"{run.SCREEN_ID}.turbo.progress.txt").read_text()
     assert "images: 8 of 8" in text and "speed: 3.00 s" in text and "time left: 0:00:00" in text
+
+
+@pytest.mark.parametrize("named, own, other, verdict", [
+    (8, 5, 0, "carries"), (8, 8, 8, "undecided"), (8, 4, 0, "undecided"), (8, 1, 0, "not_shown"), (6, 8, 0, "not_tested"),
+])  # fmt: skip
+def test_screen_decision(tmp_path, named, own, other, verdict):
+    """``own`` counts the target with its own donor, ``other`` with the donor of the second concept."""
+    target, second = "plants.heliconia", "plants.monstera"
+    donor = design.Pair(second, PAIR.generic, PAIR.name, PAIR.unrelated, PAIR.filler)
+
+    def write(run_id, prompts):
+        folder = tmp_path / run_id
+        for prompt_id, count in prompts.items():
+            names = [f"{run_id}.{prompt_id}.s{s}" for s in range(8)]
+            records.append("image", folder / "images.jsonl", [{**image(run_id, prompt_id, s), "image_id": n} for s, n in enumerate(names)])
+            rows = [judgment(n, [(target if s < count else None, "primary")]) for s, n in enumerate(names)]
+            records.append("judgment", folder / "judgments" / "j.jsonl", rows)
+        return folder
+
+    for pair, count in ((PAIR, own), (donor, other)):
+        write(f"p.{pair.pair_id}.reference", {f"{pair.pair_id}.generic": 0, f"{pair.pair_id}.name": named})
+        for record in run.arms({"sites": ["taps"], "screen": True}, pair, ROWS):
+            folder = write(f"p.{record['intervention_id']}", {f"{pair.pair_id}.generic": count})
+            (folder / "intervention.json").write_text(json.dumps(record))
+    found = score.screen_report(tmp_path, "p", [target, second], "j")[target]["groups"]
+    assert {g["verdict"] for g in found.values()} == {verdict} and set(found) == {"name@taps", "suffix@taps"}
 
 
 def test_layout_is_compared_with_the_recipient_and_the_donor(tmp_path):

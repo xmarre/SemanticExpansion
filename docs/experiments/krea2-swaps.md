@@ -6,7 +6,7 @@ Status: the tools and their contract tests exist. This document contains no empi
 
 ## Precondition
 
-Swaps run only for concepts that the [baseline](krea2-baseline.md) shows to be accessible by name, judged by a calibrated judge. `run` refuses a plan with an empty `evidence` list. `check` needs neither, because it compares tensors and not images.
+Swaps run only for concepts that the [baseline](krea2-baseline.md) shows to be accessible by name, judged by a calibrated judge. `run` refuses a full plan with an empty `evidence` list. A screen is exempt, because it contains the named prompt as its own positive control. `check` needs neither, because it compares tensors and not images.
 
 ## Factorial design
 
@@ -75,13 +75,24 @@ The `mixture` option builds two arms from the same donor states at the suffix:
 
 Turbo comes first, because a Raw image takes about 13 times as long. In the [pilot](../results/krea2-pilot.md) the name Alocasia rendered on Turbo and not in the single Raw image, so it is a donor for Turbo only until Raw evidence exists.
 
-1. `check` on Turbo. Stop if it reports a failure.
+1. `check` on Turbo. `run` repeats it and stops before the first image if a session without edits changes the output, or if an identity swap or a full replacement fails at a site of the plan. Other failures, such as rounding differences between encoder runs of different length, are only reported.
 2. **Screen**: `run` with `experiments/swaps-screen.json`. For two concepts and 8 seeds it generates four cells: the unchanged generic and named prompts, and the generic prompt with the name tokens or the suffix tokens of the named prompt. This is 64 images, about 7 minutes at 6.1 s per image plus loading. It decides which token group to study. The unchanged named prompt is its positive control: a concept that does not appear there gives no information.
 3. **Controls**: only for a group that produced the concept in the screen. Run the full arms at `taps` with new seeds (`first_seed`).
 4. **Seed-dependent path**: `cuts`, `capture` and `probe`. These compare the concept mix, so they need a generic prompt with several judged concepts and more seeds than the screen.
 5. Repeat at `text_in`, at one or two blocks, or on Raw only where a question stays open. `check` on Raw precedes any Raw run.
 
-The screen supports no claim, because it has no content or perturbation controls. In this table the first three rows can follow from the screen as a direction for step 3. The last two need the full arms.
+Rule of the screen, fixed before generation and applied by `score --screen`:
+
+| Verdict per concept and group | Condition |
+|---|---|
+| `not_tested` | The unchanged named prompt shows the concept in fewer than 7 of 8 seeds |
+| `carries` | The concept appears more often than in the unchanged generic prompt and more often than with the same token group from the other concept. Both one-sided sign tests over seeds give p ≤ 0.05, for example 5 of 8 against 0 of 8 |
+| `not_shown` | At most 1 of 8. The true rate can still be up to 47% (one-sided 95% bound), so this is not proof of absence |
+| `undecided` | Everything else |
+
+The two concepts control each other: both donors are plant names in the same sentence form, so an effect of any added plant name appears in both arms. A direction needs the same verdict for both concepts.
+
+The screen gives a direction and supports no sufficiency claim, because it has no filler, random or tap-order control and only two concepts. The judge's error on generated images is an open condition for every verdict. In this table the first three rows can follow from the screen as a direction for step 3. The last two need the full arms.
 
 | Result | Next step |
 |---|---|
@@ -137,11 +148,11 @@ python -m semantic_expansion.interventions.run check --variant turbo <models> --
 python -m semantic_expansion.interventions.run run --variant turbo <models> --plan <plan.json>
 python -m semantic_expansion.interventions.run capture --variant turbo <models> --hierarchies tropical-plants
 python -m semantic_expansion.interventions.run probe runs/<capture run> <judgments.jsonl> --output results/<name>.json
-python -m semantic_expansion.interventions.run score --variant turbo --screen --concept-ids tropical-plants.alocasia --output results/<name>.json
+python -m semantic_expansion.interventions.run score --variant turbo --screen --concept-ids tropical-plants.alocasia tropical-plants.bird-of-paradise --output results/<name>.json
 ```
 
 `<models>` stands for `--weights <file> --text-encoder <file> --tokenizer <folder> --vae <file>`. The files are the same as for the baseline. All models must be local, and no command downloads anything. The transformer must be full precision. With a scaled FP8 text encoder the runs are marked `native_config: false`, because its rounding error is part of the states under test.
 
-Omit `--screen` to score a full plan. `--judge-id none` reports only the layout and needs no judgments.
+`score --screen` also writes the verdicts to `results/<name>.decision.json`. Omit `--screen` to score a full plan. `--judge-id none` reports only the layout and needs no judgments.
 
 The full example has 22 arms and 4 unchanged reference prompts. At 16 seeds that is 416 images per concept. Swaps after block 0 also run the donor trajectory, which doubles their transformer cost. Swaps before block 0 add one transformer call per batch. Models stay loaded between arms, and a repeated `run` continues unfinished work. `runs/<experiment>.<variant>.progress.txt` shows the images done and the time left over all arms. After each concept, `run` writes a comparison sheet to `runs/`, with one row per arm and equal seeds in each column.

@@ -107,6 +107,61 @@ def score_pair(runs: Path, prefix: str, pair_id: str, judge_id: str) -> dict:
     }
 
 
+def sign_test(first: Sequence[bool], second: Sequence[bool]) -> float:
+    """One-sided exact probability of at least this many seeds in favor of ``first``, if neither arm is better."""
+    wins = sum(a and not b for a, b in zip(first, second, strict=True))
+    n = wins + sum(b and not a for a, b in zip(first, second, strict=True))
+    return sum(math.comb(n, k) for k in range(wins, n + 1)) / 2**n
+
+
+def screen_report(runs: Path, prefix: str, concepts: Sequence[str], judge_id: str) -> dict:
+    """Apply the decision rule of a screen to the name and suffix groups of each concept.
+
+    The controls of an arm are the unchanged generic prompt and the arms that received the same group from another
+    concept. A concept is ``not_tested`` when its unchanged named prompt shows it in fewer than 7/8 of the seeds.
+    """
+    if len(concepts) < 2:
+        raise ValueError("a screen needs two concepts, because each one is the control of the other")
+    reference = {c: load_shown(runs / f"{prefix}.{c}.reference", judge_id) for c in concepts}
+    arms: dict[tuple[str, str], dict[int, set[str]]] = {}
+    for concept in concepts:
+        for path in sorted(runs.glob(f"{prefix}.{concept}.*/intervention.json")):
+            record = records.load("intervention", path)[0]
+            key = (concept, "+".join(record["parameters"]["groups"]) + "@" + record["site"]["name"])
+            arms[key] = load_shown(path.parent, judge_id)[record["recipient_prompt_id"]]
+    result: dict[str, dict] = {}
+    for concept in concepts:
+        named, generic = (reference[concept][f"{concept}.{role}"] for role in ("name", "generic"))
+        seeds = sorted(generic)
+
+        def hits(by_seed: dict[int, set[str]]) -> list[bool]:
+            if sorted(by_seed) != seeds:
+                raise records.RecordError("the arms of a screen need equal seeds")
+            return [concept in by_seed[s] for s in seeds]
+
+        accessible = sum(hits(named)) >= 7 / 8 * len(seeds)
+        groups = {}
+        for (donor, group), found in arms.items():
+            if donor != concept:
+                continue
+            shown = hits(found)
+            controls = {"generic": hits(generic)}
+            controls |= {other: hits(arms[other, group]) for other in concepts if other != concept}
+            p = {name: sign_test(shown, control) for name, control in controls.items()}
+            if not accessible:
+                verdict = "not_tested"
+            elif max(p.values()) <= 0.05:
+                verdict = "carries"
+            else:
+                verdict = "not_shown" if sum(shown) <= len(seeds) / 8 else "undecided"
+            groups[group] = {
+                "shown": sum(shown), "n": len(seeds), "controls": {k: sum(v) for k, v in controls.items()},
+                "sign_test": p, "verdict": verdict,
+            }  # fmt: skip
+        result[concept] = {"named_shown": sum(hits(named)), "generic_shown": sum(hits(generic)), "groups": groups}
+    return result
+
+
 def layout_vector(path: Path, size: int = 16) -> np.ndarray:
     """Return a coarse luminance map with zero mean and unit length. A flat image gives zeros."""
     from PIL import Image

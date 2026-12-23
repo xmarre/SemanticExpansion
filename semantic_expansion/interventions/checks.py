@@ -94,3 +94,9 @@ def failures(result: dict, tolerance: float = 0.02, order_tolerance: float = 0.2
         if key in limits and not value <= limit * result[limits[key]]:
             failed.append(key)
     return failed
+
+
+def blocking(failed: list[str], sites: list[str]) -> list[str]:
+    """Return the failed checks that make a run at ``sites`` meaningless: the tool itself, not a claim about the model."""
+    needed = {*EXACT, "effect", *(f"{kind}.{site}" for site in sites for kind in ("identity", "full_replacement"))}
+    return [key for key in failed if key in needed]

@@ -1,7 +1,8 @@
 """Run conditioning interventions on Krea 2.
 
 ``check`` tests the tools on the loaded model without a judge. ``plan`` writes and counts the intervention records.
-``run`` generates every arm of a plan and can be repeated to continue. ``capture`` generates unchanged images and keeps
+``run`` repeats the check, stops if the tools fail at the sites of the plan, and generates every arm. It can be repeated
+to continue. ``capture`` generates unchanged images and keeps
 their internal states. ``probe`` predicts the judged concepts from those states. ``score`` compares judged
 arms with their controls.
 All models are local files. No command downloads anything. See ``docs/experiments/krea2-swaps.md``.
@@ -19,6 +20,7 @@ from pathlib import Path
 from semantic_expansion import generate, records
 from semantic_expansion.baseline import ARMS, Krea2Sampler, load_hierarchies, named_concepts
 from semantic_expansion.interventions import design, probe, score
+from semantic_expansion.interventions.checks import blocking
 from semantic_expansion.interventions.rows import PromptRows
 
 EXPERIMENT_ID = "krea2-swaps"
@@ -180,6 +182,22 @@ class InterventionSampler(Krea2Sampler):
         return {**self.manifest(run_id, seeds, root), "experiment_id": experiment_id, "intervention_id": record_id}
 
 
+def check_pair(sampler, pair: design.Pair, args) -> list[str]:
+    """Run the tool checks for one pair, write the report and return the failed checks."""
+    from semantic_expansion.interventions.checks import failures, run_checks
+
+    result = run_checks(
+        sampler.transformer, sampler.text.encode, sampler.rows_of, pair, sampler.config, sampler.dtype, sampler.device
+    )
+    failed = failures(result)
+    report = {"variant": args.variant, "pair": pair.pair_id, "failed": failed, "values": result}
+    path = args.results / EXPERIMENT_ID / "checks" / f"{args.variant}.{pair.pair_id}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(report, indent=2) + "\n", "utf-8")
+    print(json.dumps(report, indent=2), flush=True)
+    return failed
+
+
 def execute(sampler, experiment: str, run_id: str, prompts: list[dict], seeds, args, root: Path) -> None:
     run_dir = args.runs / run_id
     if sampler.record is not None:
@@ -270,6 +288,10 @@ def main(argv: list[str] | None = None) -> int:
             result = probe.report(args.run_dir / "features", shown, images, units)
         else:
             prefix = run_prefix({"screen": args.screen}, args.variant)
+            if args.screen and args.judge_id != "none":
+                screen = score.screen_report(args.runs, prefix, args.concept_ids, args.judge_id)
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.with_suffix(".decision.json").write_text(json.dumps(screen, indent=2) + "\n", "utf-8")
             result = []
             for concept in args.concept_ids:
                 judged = {} if args.judge_id == "none" else score.score_pair(args.runs, prefix, concept, args.judge_id)
@@ -295,7 +317,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command != "capture":
         plan, pairs = load_plan(args.plan, hierarchies)
-    if args.command == "run" and not plan.get("evidence"):
+    # A screen contains the named prompt as its own positive control.
+    if args.command == "run" and not plan.get("evidence") and not plan.get("screen"):
         parser.error("the plan has no evidence: list the baseline runs that show each concept to be accessible by name")
     sampler = InterventionSampler(ARMS[f"{args.variant}-native"], {args.variant: args.weights}, args.text_encoder, args.tokenizer, args.vae)
     if args.command == "capture":
@@ -313,21 +336,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "check":
-        from semantic_expansion.interventions.checks import failures, run_checks
-
-        exit_code = 0
-        for pair, _ in pairs:
-            result = run_checks(
-                sampler.transformer, sampler.text.encode, sampler.rows_of, pair, sampler.config, sampler.dtype, sampler.device
-            )
-            failed = failures(result)
-            report = {"variant": args.variant, "pair": pair.pair_id, "failed": failed, "values": result}
-            path = args.results / EXPERIMENT_ID / "checks" / f"{args.variant}.{pair.pair_id}.json"
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(report, indent=2) + "\n", "utf-8")
-            print(json.dumps(report, indent=2))
-            exit_code |= bool(failed)
-        return exit_code
+        failed = [check_pair(sampler, pair, args) for pair, _ in pairs]
+        return int(any(failed))
 
     first = plan.get("first_seed", 0)
     seeds, prefix = list(range(first, first + plan["seeds"])), run_prefix(plan, args.variant)
@@ -337,6 +347,10 @@ def main(argv: list[str] | None = None) -> int:
         prompts = prompt_records(pair, h)
         rows = {role: sampler.rows_of(pair.generic, pair.text(role)) for role in pair.prompt_ids}
         work.append((pair, prompts, arms(plan, pair, rows, len(sampler.transformer.transformer_blocks))))
+    for pair, *_ in work:
+        if stop := blocking(check_pair(sampler, pair, args), plan["sites"]):
+            print(f"stopped before the first image: {pair.pair_id} failed {stop}", flush=True)
+            return 1
     total = sum(len(reference_roles(plan)) + len(found) for *_, found in work) * len(seeds)
     progress, finished = args.runs / f"{prefix}.progress.txt", []
     write_total_progress(progress, args.runs, finished, total)
