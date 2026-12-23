@@ -85,3 +85,8 @@ These rules turn an image into label levels for the concepts of one hierarchy. T
 | sand-dunes | Smooth sand ridges with a crest line or ripples | Beach sand |
 
 For landforms, `note` names the visible landform when no listed concept is confirmed, for example "mountain range with a lake".
+
+## Flags and notes
+
+- `banana_like_plant` is true when at least one tall banana-like plant remains undecided, also beside an identified one. It is false when every such plant is identified, for example banana from its trunk or fruit. To count images with the tall plant, count images with the flag or with banana, bird of paradise, traveller's palm or Heliconia as confirmed or probable.
+- `note` is `plants too small` when the plants are too small or blurred to decide a level. Such an image does not count as evidence of absence.
