@@ -614,30 +614,42 @@ def test_run_command_executes_a_screen_and_reports_total_progress(tmp_path, monk
     assert "images: 8 of 8" in text and "speed: 3.00 s" in text and "time left: 0:00:00" in text
 
 
-@pytest.mark.parametrize("named, own, other, verdict", [
-    (8, 5, 0, "carries"), (8, 8, 8, "undecided"), (8, 4, 0, "undecided"), (8, 1, 0, "not_shown"), (6, 8, 0, "not_tested"),
+@pytest.mark.parametrize("named, own, other, wins, verdict", [
+    (10, 8, 0, 8, "carries"), (10, 2, 0, 8, "partial"), (10, 8, 8, 8, "undecided"), (10, 8, 0, 7, "undecided"),
+    (10, 1, 0, 6, "not_shown"), (0, 8, 0, 8, "not_tested"),
 ])  # fmt: skip
-def test_screen_decision(tmp_path, named, own, other, verdict):
-    """``own`` counts the target with its own donor, ``other`` with the donor of the second concept."""
+def test_screen_decision(tmp_path, named, own, other, wins, verdict):
+    """The gains of the target score: named prompt, own donor in the first ``wins`` seeds, donor of the second concept."""
     target, second = "plants.heliconia", "plants.monstera"
+    order = [second, target, "plants.fern"]
     donor = design.Pair(second, PAIR.generic, PAIR.name, PAIR.unrelated, PAIR.filler)
 
-    def write(run_id, prompts):
+    def write(run_id, prompts, seeds=8):
         folder = tmp_path / run_id
-        for prompt_id, count in prompts.items():
+        for prompt_id, gain in prompts.items():
             names = [f"{run_id}.{prompt_id}.s{s}" for s in range(8)]
             records.append("image", folder / "images.jsonl", [{**image(run_id, prompt_id, s), "image_id": n} for s, n in enumerate(names)])
-            rows = [judgment(n, [(target if s < count else None, "primary")]) for s, n in enumerate(names)]
+            rows = [judgment(n, [(None, "primary")]) for n in names]
+            for s, row in enumerate(rows):
+                # Only the second view shows the plant. The other columns must not matter.
+                row["extra"] = {"view_scores": [[50.0, -20.0, 50.0], [0.0, -10.0 + s + (gain if s < seeds else -1), 0.0]]}
             records.append("judgment", folder / "judgments" / "j.jsonl", rows)
         return folder
 
-    for pair, count in ((PAIR, own), (donor, other)):
+    for pair, gain, seeds in ((PAIR, own, wins), (donor, other, 8)):
         write(f"p.{pair.pair_id}.reference", {f"{pair.pair_id}.generic": 0, f"{pair.pair_id}.name": named})
         for record in run.arms({"sites": ["taps"], "screen": True}, pair, ROWS):
-            folder = write(f"p.{record['intervention_id']}", {f"{pair.pair_id}.generic": count})
+            folder = write(f"p.{record['intervention_id']}", {f"{pair.pair_id}.generic": gain}, seeds)
             (folder / "intervention.json").write_text(json.dumps(record))
-    found = score.screen_report(tmp_path, "p", [target, second], "j")[target]["groups"]
+    found = score.screen_report(tmp_path, "p", [target, second], "j", order)[target]["groups"]
     assert {g["verdict"] for g in found.values()} == {verdict} and set(found) == {"name@taps", "suffix@taps"}
+    with pytest.raises(records.RecordError, match="raw scores"):
+        score.screen_report(tmp_path, "p", [target, second], "j", order[:2])
+
+
+def test_sign_test_needs_every_one_of_8_seeds():
+    assert score.sign_test([1.0] * 8) == pytest.approx(2 / 256)
+    assert score.sign_test([1.0] * 7 + [None]) > 0.05 and score.sign_test([0.0] * 8) == 1.0
 
 
 def test_layout_is_compared_with_the_recipient_and_the_donor(tmp_path):

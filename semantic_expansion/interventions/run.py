@@ -273,6 +273,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("score")
     p.add_argument("--variant", choices=("raw", "turbo"), required=True)
     p.add_argument("--concept-ids", nargs="+", required=True)
+    p.add_argument("--concepts", type=Path, default=root / "concepts")
     p.add_argument("--screen", action="store_true", help="score the runs of a plan with the screen option")
     p.add_argument("--judge-id", help="default: siglip2-so400m14-384; none compares only the layout", default="siglip2-so400m14-384")
     p.add_argument("--runs", type=Path, default=root / "runs")
@@ -289,7 +290,11 @@ def main(argv: list[str] | None = None) -> int:
         else:
             prefix = run_prefix({"screen": args.screen}, args.variant)
             if args.screen and args.judge_id != "none":
-                screen = score.screen_report(args.runs, prefix, args.concept_ids, args.judge_id)
+                orders = [[c["concept_id"] for c in h["concepts"]] for h in load_hierarchies(args.concepts, ["development"])]
+                order = next((o for o in orders if set(args.concept_ids) <= set(o)), None)
+                if order is None:
+                    parser.error("the concepts of a screen need to be in one development hierarchy")
+                screen = score.screen_report(args.runs, prefix, args.concept_ids, args.judge_id, order)
                 args.output.parent.mkdir(parents=True, exist_ok=True)
                 args.output.with_suffix(".decision.json").write_text(json.dumps(screen, indent=2) + "\n", "utf-8")
             result = []

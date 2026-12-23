@@ -81,16 +81,22 @@ Turbo comes first, because a Raw image takes about 13 times as long. In the [pil
 4. **Seed-dependent path**: `cuts`, `capture` and `probe`. These compare the concept mix, so they need a generic prompt with several judged concepts and more seeds than the screen.
 5. Repeat at `text_in`, at one or two blocks, or on Raw only where a question stays open. `check` on Raw precedes any Raw run.
 
+The screen uses the raw judge score of the target plant and not only the yes/no verdict. The judge misses these plants often: on clear photos it names Alocasia in 5 of 8 and bird of paradise in 2 of 6. False names are rare. A named plant is therefore informative and an unnamed one is not. The score of an image is the highest one over its five views. All comparisons use equal seeds.
+
 Rule of the screen, fixed before generation and applied by `score --screen`:
+
+- *Consistent* means a higher score in 8 of 8 seeds (two-sided sign test, p = 0.008). With 7 of 8, p is 0.07.
+- *Share* is the median gain over the generic prompt, divided by the median gain of the unchanged named prompt.
 
 | Verdict per concept and group | Condition |
 |---|---|
-| `not_tested` | The unchanged named prompt shows the concept in fewer than 7 of 8 seeds |
-| `carries` | The concept appears more often than in the unchanged generic prompt and more often than with the same token group from the other concept. Both one-sided sign tests over seeds give p ≤ 0.05, for example 5 of 8 against 0 of 8 |
-| `not_shown` | At most 1 of 8. The true rate can still be up to 47% (one-sided 95% bound), so this is not proof of absence |
+| `not_tested` | The named prompt does not score consistently higher than the generic prompt. The judge cannot decide this concept |
+| `carries` | Consistently higher than the generic prompt and than the same token group from the other concept, with a share of at least 0.5 |
+| `partial` | The same with a share below 0.5 |
+| `not_shown` | Not consistent, share below 0.25. This is not proof of absence |
 | `undecided` | Everything else |
 
-The two concepts control each other: both donors are plant names in the same sentence form, so an effect of any added plant name appears in both arms. A direction needs the same verdict for both concepts.
+The two concepts control each other: both donors are plant names in the same sentence form, so an effect of any added plant name appears in both arms. A direction needs the same verdict for both concepts. A higher score can come from a similar plant, so confirm the plant on the comparison sheet. The thresholds for the share are conventions and not calibrated.
 
 The screen gives a direction and supports no sufficiency claim, because it has no filler, random or tap-order control and only two concepts. The judge's error on generated images is an open condition for every verdict. In this table the first three rows can follow from the screen as a direction for step 3. The last two need the full arms.
 
@@ -151,7 +157,7 @@ python -m semantic_expansion.interventions.run probe runs/<capture run> <judgmen
 python -m semantic_expansion.interventions.run score --variant turbo --screen --concept-ids tropical-plants.alocasia tropical-plants.bird-of-paradise --output results/<name>.json
 ```
 
-`<models>` stands for `--weights <file> --text-encoder <file> --tokenizer <folder> --vae <file>`. The files are the same as for the baseline. All models must be local, and no command downloads anything. The transformer must be full precision. With a scaled FP8 text encoder the runs are marked `native_config: false`, because its rounding error is part of the states under test.
+`<models>` stands for `--weights <file> --text-encoder <file> --tokenizer <folder> --vae <file>`. The files are the same as for the baseline. All models must be local, and no command downloads anything. The judge accepts JPEG copies with a long side of 768 px and quality 90. Record that conversion with the judgments. The transformer must be full precision. With a scaled FP8 text encoder the runs are marked `native_config: false`, because its rounding error is part of the states under test.
 
 `score --screen` also writes the verdicts to `results/<name>.decision.json`. Omit `--screen` to score a full plan. `--judge-id none` reports only the layout and needs no judgments.
 

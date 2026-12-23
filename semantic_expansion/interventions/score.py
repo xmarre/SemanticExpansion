@@ -107,58 +107,97 @@ def score_pair(runs: Path, prefix: str, pair_id: str, judge_id: str) -> dict:
     }
 
 
-def sign_test(first: Sequence[bool], second: Sequence[bool]) -> float:
-    """One-sided exact probability of at least this many seeds in favor of ``first``, if neither arm is better."""
-    wins = sum(a and not b for a, b in zip(first, second, strict=True))
-    n = wins + sum(b and not a for a, b in zip(first, second, strict=True))
-    return sum(math.comb(n, k) for k in range(wins, n + 1)) / 2**n
+def sign_test(differences: Sequence[float | None]) -> float:
+    """Two-sided exact sign test for a positive median. A missing or zero difference counts against it."""
+    n, wins = len(differences), sum(d is not None and d > 0 for d in differences)
+    tail = sum(math.comb(n, k) for k in range(wins, n + 1)) / 2**n
+    return min(1.0, 2 * tail)
 
 
-def screen_report(runs: Path, prefix: str, concepts: Sequence[str], judge_id: str) -> dict:
+def load_scores(run_dir: Path, judge_id: str, index: int, size: int) -> dict[str, dict[int, float | None]]:
+    """Return the highest raw score over the views of one concept, for each prompt and seed. A failed image has none.
+
+    ``index`` is the position of the concept in its hierarchy file and ``size`` the number of concepts there.
+    """
+    judged = {j["image_id"]: j for j in records.load("judgment", run_dir / "judgments" / f"{judge_id}.jsonl")}
+    result: dict[str, dict[int, float | None]] = {}
+    for image in records.load("image", run_dir / "images.jsonl"):
+        value = None
+        if image["status"] == "ok":
+            views = (judged.get(image["image_id"], {}).get("extra") or {}).get("view_scores")
+            if not views or any(len(view) != size for view in views):
+                raise records.RecordError(f"{image['image_id']} has no raw scores for {size} concepts")
+            value = max(view[index] for view in views)
+        result.setdefault(image["prompt_id"], {})[image["seed"]] = value
+    return result
+
+
+def screen_report(runs: Path, prefix: str, concepts: Sequence[str], judge_id: str, order: Sequence[str]) -> dict:
     """Apply the decision rule of a screen to the name and suffix groups of each concept.
 
-    The controls of an arm are the unchanged generic prompt and the arms that received the same group from another
-    concept. A concept is ``not_tested`` when its unchanged named prompt shows it in fewer than 7/8 of the seeds.
+    The outcome is the raw judge score of the target concept, compared at equal seeds. The controls of an arm are the
+    unchanged generic prompt and the arms that received the same group from another concept. ``share`` is the median
+    gain over the generic prompt, divided by the median gain of the unchanged named prompt. ``order`` holds the
+    concept ids of the hierarchy file. The concepts that the judge names are counted, but do not decide.
     """
     if len(concepts) < 2:
         raise ValueError("a screen needs two concepts, because each one is the control of the other")
-    reference = {c: load_shown(runs / f"{prefix}.{c}.reference", judge_id) for c in concepts}
-    arms: dict[tuple[str, str], dict[int, set[str]]] = {}
+    paths: dict[tuple[str, str], tuple[Path, str]] = {}
     for concept in concepts:
         for path in sorted(runs.glob(f"{prefix}.{concept}.*/intervention.json")):
             record = records.load("intervention", path)[0]
-            key = (concept, "+".join(record["parameters"]["groups"]) + "@" + record["site"]["name"])
-            arms[key] = load_shown(path.parent, judge_id)[record["recipient_prompt_id"]]
+            group = "+".join(record["parameters"]["groups"]) + "@" + record["site"]["name"]
+            paths[concept, group] = (path.parent, record["recipient_prompt_id"])
+
+    def minus(first: dict[int, float | None], second: dict[int, float | None]) -> list[float | None]:
+        if first.keys() != second.keys():
+            raise records.RecordError("the arms of a screen need equal seeds")
+        return [None if first[s] is None or second[s] is None else first[s] - second[s] for s in sorted(first)]
+
+    def median(values: Sequence[float | None]) -> float | None:
+        present = [v for v in values if v is not None]
+        return float(np.median(present)) if present else None
+
+    def count(by_seed: dict[int, set[str]], concept: str) -> int:
+        return sum(concept in shown for shown in by_seed.values())
+
     result: dict[str, dict] = {}
     for concept in concepts:
-        named, generic = (reference[concept][f"{concept}.{role}"] for role in ("name", "generic"))
-        seeds = sorted(generic)
-
-        def hits(by_seed: dict[int, set[str]]) -> list[bool]:
-            if sorted(by_seed) != seeds:
-                raise records.RecordError("the arms of a screen need equal seeds")
-            return [concept in by_seed[s] for s in seeds]
-
-        accessible = sum(hits(named)) >= 7 / 8 * len(seeds)
+        folder, index = runs / f"{prefix}.{concept}.reference", order.index(concept)
+        reference = load_scores(folder, judge_id, index, len(order))
+        generic, named = (reference[f"{concept}.{role}"] for role in ("generic", "name"))
+        full = minus(named, generic)
+        control_p, full_gain = sign_test(full), median(full)
         groups = {}
-        for (donor, group), found in arms.items():
+        for (donor, group), (path, prompt) in paths.items():
             if donor != concept:
                 continue
-            shown = hits(found)
-            controls = {"generic": hits(generic)}
-            controls |= {other: hits(arms[other, group]) for other in concepts if other != concept}
-            p = {name: sign_test(shown, control) for name, control in controls.items()}
-            if not accessible:
+            found = load_scores(path, judge_id, index, len(order))[prompt]
+            gains = {"generic": minus(found, generic)}
+            for other in concepts:
+                if other != concept:
+                    other_path, other_prompt = paths[other, group]
+                    gains[other] = minus(found, load_scores(other_path, judge_id, index, len(order))[other_prompt])
+            p = {name: sign_test(values) for name, values in gains.items()}
+            gain = median(gains["generic"])
+            share = None if gain is None or not full_gain else gain / full_gain
+            if control_p > 0.05 or share is None:
                 verdict = "not_tested"
             elif max(p.values()) <= 0.05:
-                verdict = "carries"
+                verdict = "carries" if share >= 0.5 else "partial"
             else:
-                verdict = "not_shown" if sum(shown) <= len(seeds) / 8 else "undecided"
+                verdict = "not_shown" if share < 0.25 else "undecided"
             groups[group] = {
-                "shown": sum(shown), "n": len(seeds), "controls": {k: sum(v) for k, v in controls.items()},
-                "sign_test": p, "verdict": verdict,
+                "verdict": verdict, "share": share, "gains": gains, "sign_test": p,
+                "named_by_judge": count(load_shown(path, judge_id)[prompt], concept),
             }  # fmt: skip
-        result[concept] = {"named_shown": sum(hits(named)), "generic_shown": sum(hits(generic)), "groups": groups}
+        shown = load_shown(folder, judge_id)
+        result[concept] = {
+            "n": len(generic),
+            "named_prompt": {"gains": full, "sign_test": control_p},
+            "named_by_judge": {role: count(shown[f"{concept}.{role}"], concept) for role in ("generic", "name")},
+            "groups": groups,
+        }
     return result
 
 
