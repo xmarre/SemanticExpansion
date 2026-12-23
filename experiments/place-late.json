@@ -14,5 +14,6 @@
     {"site": "block.14.image", "first_step": 2, "last_step": 7}
   ],
   "first_seed": 16,
-  "seeds": 2
+  "seeds": 2,
+  "geometry": {"sites": ["block.07.text", "block.14.text"], "first_seed": 1000, "fit_seeds": 12, "name_seeds": 4, "unrelated": "a rusty old metal bicycle"}
 }

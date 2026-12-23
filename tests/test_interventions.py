@@ -10,7 +10,7 @@ import torch
 
 from semantic_expansion import records
 from semantic_expansion.backends import krea2 as k2
-from semantic_expansion.interventions import amplify, checks, compile, design, namespace, probe, run, score
+from semantic_expansion.interventions import amplify, checks, compile, design, geometry, namespace, probe, run, score
 from semantic_expansion.interventions.rows import PromptRows, plan_rows, stack_plans
 from semantic_expansion.interventions.session import AttentionCut, Capture, Session, Site, StateEdit
 from semantic_expansion.interventions.values import row_writer, tap_permutation
@@ -1163,3 +1163,57 @@ def test_application_shows_that_the_donor_state_reached_the_next_module(transfor
     with pytest.raises(RuntimeError, match="not applied"):
         sampled([])
     assert not any(m._forward_pre_hooks or m._forward_hooks for m in model.modules())
+
+
+def test_geometry_separates_changes_inside_and_outside_the_natural_space(transformer):
+    basis = torch.zeros(3, 8, dtype=torch.float64)
+    basis[0, 0], basis[1, 1], basis[2, 0] = 1, 2, -1
+    changes = torch.zeros(2, 8, dtype=torch.float64)
+    changes[0, :2], changes[1, [0, 5]] = 1, 1
+    assert geometry.share(changes, basis) == pytest.approx([1.0, 0.5])
+
+    sampler = type("Sampler", (), {
+        "transformer": transformer, "text": type("Text", (), {"encode": staticmethod(encode)}), "rows_of": staticmethod(rows_of),
+        "config": CONFIG, "uncond": None, "dtype": torch.float32, "device": "cpu",
+    })  # fmt: skip
+    plan = {"sites": ["block.00.text", "block.02.text"], "first_seed": 1000, "fit_seeds": 4, "name_seeds": 2}
+    found = geometry.measure(sampler, PAIR.generic, [PAIR.name], plan)
+    assert found["fit_seeds"] == [1000, 1001, 1002, 1003] and found["name_seeds"] == [1004, 1005]
+    assert {(p["site"], p["step"]) for p in found["places"]} == {(site, step) for site in plan["sites"] for step in range(3)}
+    for place in found["places"]:
+        values = place["named"][PAIR.name]
+        assert len(values["share"]) == len(place["natural"]) == 2 and min(values["length"]) > 0
+        assert all(0 <= v <= 1 + 1e-9 for v in (*values["share"], *place["natural"]))
+
+
+def test_late_place_plan_measures_the_geometry_first(tmp_path, monkeypatch):
+    order = []
+
+    class Sampler:
+        config, record = CONFIG, None
+
+        def __init__(self, *args):
+            pass
+
+        rows_of = staticmethod(rows_of)
+
+    def execute(sampler, experiment, run_id, prompts, seeds, args, root):
+        order.append(run_id)
+        (args.runs / run_id).mkdir()
+        sampler.application_file.write_text("{}\n", "utf-8")
+        (args.results / experiment / run_id).mkdir(parents=True)
+
+    def measure(sampler, generic, names, plan):
+        order.append(names)
+        return {}
+
+    monkeypatch.setattr(run, "InterventionSampler", Sampler)
+    monkeypatch.setattr(run, "check_pair", lambda *args: [])
+    monkeypatch.setattr(run, "write_total_progress", lambda *args: None)
+    monkeypatch.setattr(run, "execute", execute)
+    monkeypatch.setattr(geometry, "measure", measure)
+    flags = [f for name in ("weights", "text-encoder", "vae") for f in (f"--{name}", "x")]
+    plan = ["--plan", str(run.Path(run.__file__).parents[2] / "experiments" / "place-late.json")]
+    assert run.main(["place", "--variant", "turbo", *flags, *plan, "--runs", str(tmp_path), "--results", str(tmp_path / "results")]) == 0
+    assert len(order) == 21 and len(order[0]) == 5
+    assert (tmp_path / "results" / "krea2-place" / "geometry.turbo.json").exists()

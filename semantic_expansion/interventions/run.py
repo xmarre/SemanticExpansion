@@ -444,6 +444,14 @@ def run_place(args, root: Path, parser: argparse.ArgumentParser) -> int:
     if stop := [k for k in failed if not k.startswith("full_replacement.block.")]:
         print(f"stopped before the first image: {pairs[0].pair_id} failed {stop}", flush=True)
         return 1
+    if plan.get("geometry"):
+        from semantic_expansion.interventions import geometry
+
+        found = geometry.measure(sampler, h["generic_prompt"], [*(p.name for p in pairs), plan["geometry"]["unrelated"]], plan["geometry"])
+        path = args.results / PLACE_ID / f"geometry.{args.variant}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(found, indent=2) + "\n", "utf-8")
+        print("geometry written", flush=True)
     progress, finished = args.runs / f"{prefix}.progress.txt", []
     write_total_progress(progress, args.runs, finished, total)
     for record, prompt in jobs:

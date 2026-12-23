@@ -452,6 +452,18 @@ Same plants, seeds, readings, application record and content comparison: **40 im
 | `taps` in steps 2 to 3 does, steps 4 to 7 do not | The plant is set in a short window after the composition |
 | Steps 4 to 7 do | The plant can still change after half of the steps |
 
+**Geometry, measured before the images.** A push along the natural differences between seeds can reach a plant only if the change that a name causes has a part in the space of these differences. For the text rows after blocks 7 and 14 and every step, the run records:
+
+| Value | Meaning |
+|---|---|
+| `named` share | Squared share of the change from the generic to the named prompt, at equal seed, that lies in the space of 12 generic seeds |
+| `unrelated` share, listed with the names | The same for `a rusty old metal bicycle`. A named plant has to exceed it before the space can count as related to plants |
+| `natural` share | The same for 4 other generic seeds. Upper reference |
+| `random` share | Expected value of a random direction. Lower reference |
+| Lengths | Named change and natural deviation, relative to the state |
+
+Only the category and suffix tokens exist in both prompts, so the measure leaves out the name tokens. It needs 36 trajectories without an image. A low share argues against amplification of natural differences at that place and step. A high share does not show that a push would draw the plant.
+
 ```
 python -m semantic_expansion.interventions.run place --variant turbo <models> --plan experiments/place-late.json
 ```
