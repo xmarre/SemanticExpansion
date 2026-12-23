@@ -1240,3 +1240,10 @@ def test_application_watches_selected_tokens(transformer, groups):
     )
     assert not torch.allclose(out, edited(transformer, place("block.01.text", 0, 1)), atol=1e-4)
     assert len(found) == 2 and all(row["residual_after"] == [0, 0] and min(row["intended_change"]) > 0.01 for row in found)
+
+
+def test_token_plan_builds_distinct_arms():
+    plan = json.loads((run.Path(run.__file__).parents[2] / "experiments" / "place-tokens.json").read_text("utf-8"))
+    records_ = design.place_records(PAIR, ROWS, plan["places"])
+    assert len({r["intervention_id"] for r in records_}) == 5
+    assert [r["parameters"]["groups"] for r in records_] == [["all"], ["all"], ["category", "suffix"], ["category", "suffix"], ["name"]]

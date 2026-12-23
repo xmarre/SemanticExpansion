@@ -2,7 +2,7 @@
 
 Evidence class: exploratory, four plants, two seeds, labels blind to the place and the plant. Arms and rules were fixed before the first image ([protocol](../experiments/krea2-swaps.md#place-where-and-when-the-plant-can-still-change)).
 
-**Result: time matters more than expected. Named text in steps 2 to 7 of 8 gives the named plant in 7 of 8 images and mostly keeps the plain scene. Named text in steps 0 and 1 gives the scene of the named image, and the named plant in only 1 of 8.** No tested place inside the model reaches the limit for a transfer in steps 0 and 1. The [amplification test](krea2-amplify.md) acted only in these two steps, so it does not test the steps in which the plant is easiest to change.
+**Result: named text in steps 2 to 7 of 8 gives the named plant in 7 of 8 images and mostly keeps the plain scene. Named text in steps 0 and 1 gives the scene of the named image, and the named plant in only 1 of 8.** No tested place inside the model reaches the limit for a transfer in steps 0 and 1. The [amplification test](krea2-amplify.md) acted only in these two steps, so it does not test the steps in which the plant is easiest to change.
 
 ## Setup
 
@@ -84,6 +84,6 @@ Sufficiency under these conditions does not show that the unchanged model makes 
 - From step 1 on, a swap of one stream meets latents that differ from those of the donor run.
 - One category, Turbo only. Raw has 52 steps and can divide them differently.
 
-## Next decisive step
+## Follow-up
 
-Repeat the places inside the model in the steps where named text works: [late steps](../experiments/krea2-swaps.md#late-steps), 40 images. It decides whether the text rows after blocks 7 and 14 can carry a plant at all, and which of the late steps set it.
+The [late steps](krea2-place-late.md) tested the same places in steps 2 to 7, and shorter windows. Steps 2 to 3 give 2 of 8, so position and number of steps stay unseparated. Text rows after block 7 can carry a plant in part.

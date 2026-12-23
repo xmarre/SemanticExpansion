@@ -2,7 +2,7 @@
 
 This experiment tests which internal text states can control the depicted concept, which ones a named concept needs, and whether unchanged generic runs choose the concept through the text rows. The sites and the facts behind the design are in [`krea2-conditioning.md`](../architecture/krea2-conditioning.md).
 
-Status: the tool check and the name-and-suffix screen have run on Turbo. See [the results](../results/krea2-swap-screen.md). The [category screen](../results/krea2-category-screen.md) has run as well. The [added-token test](../results/krea2-added-tokens.md) has run. The [name-space test](../results/krea2-name-space.md) and the [amplification test](../results/krea2-amplify.md) have run. The [place test](../results/krea2-place.md) has run for its first plan. The [hypothesis matrix](../architecture/hypothesis-matrix.md) collects what they support.
+Status: the tool check and the name-and-suffix screen have run on Turbo. See [the results](../results/krea2-swap-screen.md). The [category screen](../results/krea2-category-screen.md) has run as well. The [added-token test](../results/krea2-added-tokens.md) has run. The [name-space test](../results/krea2-name-space.md) and the [amplification test](../results/krea2-amplify.md) have run. The place test has run for the [first](../results/krea2-place.md) and the [late](../results/krea2-place-late.md) steps. The [hypothesis matrix](../architecture/hypothesis-matrix.md) collects what they support.
 
 ## Precondition
 
@@ -491,6 +491,34 @@ This needs 36 trajectories without an image. **It is descriptive.** Overlap betw
 
 ```
 python -m semantic_expansion.interventions.run place --variant turbo <models> --plan experiments/place-late.json
+```
+
+### Tokens inside the model
+
+[Named text rows after block 7](../results/krea2-place-late.md) give the plant in 5 of 8 images in steps 2 to 7, and after block 14 in 0 of 8. This plan looks for the smallest sufficient change in depth and in tokens. All arms act in steps 2 to 7, with the same plants and seeds.
+
+| Arm | Tokens from the named run | Question |
+|---|---|---|
+| `block.03.text` | All | Does an earlier block transfer more? |
+| `block.10.text` | All | Where between blocks 7 and 14 does the effect end? |
+| `block.03.text`, category and suffix | The 8 tokens of the generic prompt | Can the prompt's own tokens carry a plant after they have read the name in blocks 0 to 3? |
+| `block.07.text`, category and suffix | The same | The same after 8 blocks |
+| `block.07.text`, name | The name tokens only | Are the name tokens enough? |
+
+5 arms × 4 plants × 2 seeds = **40 images** (`experiments/place-tokens.json`). Controls: `taps` in steps 2 to 7 (7 of 8) and `block.07.text` with all tokens (5 of 8). Scores, application record and readings are those of the late steps. Fixed before the first image:
+
+| Pattern | Consequence |
+|---|---|
+| Category and suffix tokens transfer the plant (6 of 8), or reach at least the count of all tokens after block 7 | The generic prompt's own tokens can carry a plant. Repeat with a random change of equal length per token and with an unrelated donor, then reduce steps and dimensions |
+| They reach 0 or 1 of 8, and the name tokens alone work | No transfer shown through the prompt's own tokens. A mechanism needs additional tokens or has to act on the image rows |
+| Both parts fail, all tokens work | The parts work only together |
+| `block.03.text` transfers and `block.10.text` does not | The effective depth of the text ends between blocks 4 and 10. Later changes of text rows are not worth testing |
+
+- Before the transformer, the category and suffix tokens of a name-first prompt gave 0 of 8 for two plants ([category screen](../results/krea2-category-screen.md)). A positive result here would come from what these tokens read inside the transformer.
+- The states still come from a name. A positive result shows capacity and not a method.
+
+```
+python -m semantic_expansion.interventions.run place --variant turbo <models> --plan experiments/place-tokens.json
 ```
 
 ## Layout and identity
