@@ -1,4 +1,9 @@
-"""Judge the identity dimension of a run directory with the calibrated SigLIP 2 rule."""
+"""Judge the identity dimension of a run directory with the calibrated SigLIP 2 rule.
+
+Each image is judged as a whole and in four overlapping corner crops, because the whole-image
+verdict usually names nothing when a scene shows several kinds. ``extra.views`` holds the concept
+named in each view, or null.
+"""
 
 from __future__ import annotations
 
@@ -9,6 +14,17 @@ from pathlib import Path
 
 from semantic_expansion import records
 from semantic_expansion.judge import calibrate, decision
+
+
+CROP = 0.6
+VIEWS = 5
+
+
+def views(image) -> list:
+    """The whole image, then its top-left, bottom-left, top-right and bottom-right crops."""
+    width, height = image.size
+    w, h = int(CROP * width), int(CROP * height)
+    return [image] + [image.crop((x, y, x + w, y + h)) for x in (0, width - w) for y in (0, height - h)]
 
 
 def judge_run(run_dir: Path, hierarchies: dict, calibration_dir: Path, model, tokenizer) -> Path:
@@ -29,15 +45,19 @@ def judge_run(run_dir: Path, hierarchies: dict, calibration_dir: Path, model, to
         rule = decision.Rule(**calibration["decision_rule"])
         texts, owner = decision.concept_texts(hierarchy)
         text = siglip2.embed_texts(model, tokenizer, texts)
-        for start in range(0, len(todo), 256):
-            chunk = todo[start : start + 256]
-            vectors = siglip2.embed_images(model, (Image.open(run_dir / i["path"]) for i in chunk))
+        for start in range(0, len(todo), 64):
+            chunk = todo[start : start + 64]
+            vectors = siglip2.embed_images(model, (v for i in chunk for v in views(Image.open(run_dir / i["path"]).convert("RGB"))))
             logits = decision.concept_logits(model.logits(vectors, text).numpy(), owner)
+            named = decision.named(logits, rule).reshape(-1, VIEWS)
+            ids = [c["concept_id"] for c in hierarchy["concepts"]]
             records.append("judgment", out, [
                 {"schema_version": "1.0", "image_id": i["image_id"], "judge_id": calibrate.JUDGE_ID,
                  "judge_version": calibration["judge_version"], "hierarchy_id": hid, "blinded": True,
-                 "abstained": False, "identity": identity, "fidelity": None, "context": None, "hybrid": None, "quality": None}
-                for i, identity in zip(chunk, decision.identity_verdicts(hierarchy, logits, rule))])
+                 "abstained": False, "identity": decision.scene_identity(hierarchy, per_view, rule),
+                 "fidelity": None, "context": None, "hybrid": None, "quality": None,
+                 "extra": {"views": [ids[v] if v >= 0 else None for v in row]}}
+                for i, per_view, row in zip(chunk, logits.reshape(-1, VIEWS, len(ids)), named)])
     return out
 
 
