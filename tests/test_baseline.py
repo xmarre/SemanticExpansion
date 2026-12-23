@@ -124,3 +124,10 @@ def test_all_arms_run_in_one_command(tmp_path, monkeypatch):
 def test_names_only_profile_makes_one_image_per_concept():
     prompts = baseline.build_prompts([hierarchy()], baseline.PROFILES["names-only"], {})
     assert [(p["condition"], p["context_id"], p["seeds"]) for p in prompts] == [("explicit", "bare", [0])] * 4
+
+
+def test_core_profile_pools_two_wordings_to_eight_images():
+    prompts = baseline.build_prompts([hierarchy()], baseline.PROFILES["core"], {})
+    named = [p for p in prompts if p["concept_id"] == "plants.a"]
+    assert {p["context_id"] for p in named} == {"bare", "in-category"}
+    assert sum(len(p["seeds"]) for p in named) == 8

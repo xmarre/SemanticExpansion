@@ -78,6 +78,7 @@ General diversity metrics such as CLIP distance or LPIPS are not evidence of con
 
 These rules are fixed before generation.
 
+- The `core` profile makes 8 explicit images per concept: 4 with the name alone and 4 with the category words. Report both wordings, and pool them for this rule.
 - With 8 explicit images, a concept is *accessible* when the lower end of its 95% Wilson interval exceeds 0.5. This requires at least 7 of 8 correct before correction for judge error. A concept that misses the rule is *not shown to be accessible*. That is not proof of absence.
 - With 64 generic images, zero occurrences give a one-sided 95% upper bound of 4.6% for the default rate.
 - Zero occurrences alone do not show a gap. In a category with 100 valid members, an even distribution also gives most of them zero in 64 images. The gap claim therefore needs concentration: the generic distribution must be more concentrated than the `oracle-list` reference at an equal number of images, and accessible concepts must be among the missing ones.

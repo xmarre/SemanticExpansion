@@ -34,6 +34,7 @@ class Profile:
     in_category_seeds: int
     expanded_seeds: int
     max_concepts: int | None = None
+    name_first_seeds: int | None = None  # None: same as in_category_seeds
 
 
 PROFILES = {
@@ -41,6 +42,8 @@ PROFILES = {
     "pilot": Profile(16, 4, 4, 2, 8, max_concepts=6),
     # One image per named concept. A quick look at whether names work in a slow model.
     "names-only": Profile(0, 0, 1, 0, 0),
+    # The main measurement at the lowest cost: 8 images per name, split over two wordings.
+    "core": Profile(64, 16, 4, 4, 32, name_first_seeds=0),
     "full": Profile(64, 32, 8, 4, 64),
 }
 
@@ -143,9 +146,13 @@ def build_prompts(hierarchies: Sequence[dict], profile: Profile, expansions: dic
             slug = cid.removeprefix(h["hierarchy_id"] + ".")
             add(h, f"explicit.{slug}", name, "explicit", "bare", range(profile.explicit_seeds), concept_id=cid)
             # The text encoder is causal, so the category tokens see the name only when the name comes first.
-            for context, text in (("in-category", f"{generic}, {name}"), ("name-first", f"{name}, {generic}")):
+            first = profile.in_category_seeds if profile.name_first_seeds is None else profile.name_first_seeds
+            for context, text, count in (
+                ("in-category", f"{generic}, {name}", profile.in_category_seeds),
+                ("name-first", f"{name}, {generic}", first),
+            ):
                 add(h, f"{context.replace('-', '')}.{slug}", text, "explicit", context,
-                    range(profile.in_category_seeds), concept_id=cid)  # fmt: skip
+                    range(count), concept_id=cid)  # fmt: skip
         for seed in range(profile.expanded_seeds):
             add(h, f"oracle.{seed}", oracle_list_text(h, seed), "expanded", "oracle-list", [seed],
                 expansion_source="rule: three listed concepts drawn uniformly without replacement, SHA-256 seeded")  # fmt: skip
