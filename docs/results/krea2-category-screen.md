@@ -53,4 +53,4 @@ The scores agree with the labels. The small rise for traveller's palm in the com
 
 ## Next decisive step
 
-Test whether name states taken from an unrelated context work as added tokens, whether one token is enough, and what an average over several plants gives. The design and the reasons for this order are in the [protocol](../experiments/krea2-swaps.md#added-tokens-portable-name-states-and-their-average).
+This question was tested next, with added tokens from an unrelated context: [result](krea2-added-tokens.md).

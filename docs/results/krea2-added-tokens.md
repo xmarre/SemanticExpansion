@@ -1,0 +1,63 @@
+# Krea 2 Turbo: name states added to a generic prompt
+
+Evidence class: exploratory, four plants, labels blind to the arm. The question, arms and decision rules were fixed before generation ([protocol](../experiments/krea2-swaps.md#added-tokens-portable-name-states-and-their-average)).
+
+**Result: all name tokens together work, one averaged token fails.** The states of a plant name, read after `a quiet library`, bring that plant into `tropical plants` in 15 of 16 images. One averaged token per name does so in 0 of 16.
+
+## Setup
+
+- Plan `experiments/added-tokens.json`, code at `eb4c194`: 56 images, seeds from 16, batch size 4, no failed samples.
+- Krea 2 Turbo in BF16, 1024×1024, 8 steps, guidance 0, `mu` 1.15. The weight files are those of the [pilot](krea2-pilot.md). Deviation: scaled FP8 text encoder, expanded to bfloat16.
+- Site `taps`: the hidden states of the text encoder before the model fuses its layers. The states are appended, and the tokens of the generic prompt stay unchanged.
+- torch 2.16.0+cu132, diffusers 0.43.0, transformers 5.27.1, NVIDIA RTX PRO 6000 Blackwell. 6.2 s per image (median).
+- The tool check passed, with exact identity swaps and exact full replacement at `taps`.
+
+## Observations
+
+One vision model labeled shuffled 768 px copies without arms, prompts or key. The hash of the key was sent before labeling. The labeler knew the name of the test and the outcomes of the earlier swap tests, but no outcome of this one. No person has checked the labels. Labels, key and verdicts: `results/krea2-swaps/added-tokens/`.
+
+| Added states | Images | Added plant confirmed | Banana-like plant |
+|---|---|---|---|
+| None | 8 | 0 | 8 |
+| Cacao, all tokens | 4 | 4 | 4 |
+| Papaya, all tokens | 4 | 4 | 4 |
+| Moth orchid, all tokens | 4 | 3, and 1 probable | 4 |
+| Lantana, all tokens | 4 | 4 | 0 |
+| One averaged token, four plants × 4 images | 16 | 0 | 14 |
+| The four averaged tokens together | 8 | 0 | 5 |
+| One average of all four plants | 8 | 0 | 8 |
+
+By the fixed rules, `tokens` works and `compact` fails. The average over plants is **not read**, because its rule needs working single tokens.
+
+- **Judge:** it names every confirmed cacao, papaya, lantana and moth orchid. It also names moth orchid in the probable image and in one image with an orchid of another genus (four averaged tokens together).
+- No added plant appears in the arm of another plant, so each effect is specific to its name.
+- No image shows a library object. The context of the donor does not leak visibly.
+- One image has a hybrid: orchid flowers on a thick bract spike, from the averaged orchid token. One cacao image has shapes between leaf and pod.
+
+**Not planned, found after the fact:** averaged tokens gave other plants. Of the 24 images with one or four averaged tokens, 8 confirm a listed plant that no unchanged image shows:
+
+| Averaged token of | Other plants confirmed |
+|---|---|
+| Moth orchid | Heliconia in 3 of 4 |
+| Papaya | Traveller's palm in 2 of 4 |
+| All four together | Heliconia in 2 of 8, ti plant in 1 of 8 |
+| Cacao, lantana | None in 8 |
+
+Heliconia is unmistakable in these images, and the calibrated judge names it in all 5. The two traveller's palms rest on the label alone: they look like the tall banana-like plant of the default scene with a clearer stalk base, so they are the weaker cases. Without them, 6 of 24 remain.
+
+The 8 unchanged images here and the 24 of the [gap check](krea2-gap-check.md) confirm only Monstera. The same kind recurs over seeds, so each token acts more like a new fixed preference than like variety.
+
+## Interpretation
+
+- **A plant identity is a portable state.** It does not depend on being read next to `tropical plants`. This shows sufficiency and nothing about how the model chooses plants for the generic prompt.
+- **It is a lookup so far.** The donors use the names of the plants.
+- **Averaging loses the identity.** This does not show that one token can never hold a plant: a token found by optimization was not tested. A mechanism built on these states has to produce several tokens or compress them in another way.
+- **States that match no single name can still give valid plants.** This is the more important hint for a method without names, because these plants were not requested. It rests on 8 images and on a reading chosen after the labels were known.
+
+## Limits
+
+Four seeds per plant. The four plants were chosen because Turbo draws them by name. Named concepts were added to one generic prompt in one category. Explicit constraints in the prompt were not tested.
+
+## Next decisive step
+
+Test with fixed rules whether states sampled from many plant names, without choosing one, bring out plants that the generic prompt leaves out, and whether plants outside the fit can be rebuilt from other plants. Design: [name space](../experiments/krea2-swaps.md#name-space-plant-states-without-a-chosen-plant).

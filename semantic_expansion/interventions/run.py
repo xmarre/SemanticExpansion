@@ -1,9 +1,9 @@
 """Run conditioning interventions on Krea 2.
 
 ``check`` tests the tools on the loaded model without a judge. ``plan`` writes and counts the intervention records.
-``added`` appends name states from
-other prompts to the generic prompt. ``run`` repeats the check, stops if the tools fail at the sites of the plan, and generates every arm. It can be repeated
-to continue. ``capture`` generates unchanged images and keeps
+``added`` appends name states from other prompts to the generic prompt. ``name-space`` appends states that are
+reconstructed or sampled from other names. ``run`` repeats the check, stops if the tools fail at the sites of the plan,
+and generates every arm. It can be repeated to continue. ``capture`` generates unchanged images and keeps
 their internal states. ``probe`` predicts the judged concepts from those states. ``score`` compares judged
 arms with their controls.
 All models are local files. No command downloads anything. See ``docs/experiments/krea2-swaps.md``.
@@ -20,7 +20,7 @@ from pathlib import Path
 
 from semantic_expansion import generate, records
 from semantic_expansion.baseline import ARMS, Krea2Sampler, load_hierarchies, named_concepts
-from semantic_expansion.interventions import design, probe, score
+from semantic_expansion.interventions import design, namespace, probe, score
 from semantic_expansion.interventions.checks import blocking
 from semantic_expansion.interventions.rows import PromptRows
 
@@ -28,6 +28,7 @@ EXPERIMENT_ID = "krea2-swaps"
 # Each screen has its own run ids, because its reference run holds other prompts than that of a full plan.
 SCREENS = {"name-and-suffix": "krea2-swaps-screen", "category": "krea2-category-screen"}
 ADDED_ID = "krea2-added-tokens"
+NAME_SPACE_ID = "krea2-name-space"
 CAPTURE_ID = "krea2-natural-flow"
 
 
@@ -147,6 +148,7 @@ class InterventionSampler(Krea2Sampler):
 
     record: dict | None = None
     capture: tuple[Path, list[int], list[int]] | None = None
+    name_space: namespace.NameSpace | None = None
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -160,7 +162,7 @@ class InterventionSampler(Krea2Sampler):
 
             latents = denoise_with(
                 self.record, self.transformer, self.text.encode, self.rows_of, texts, seeds, self.config, self.uncond,
-                self.dtype, self.device,
+                self.dtype, self.device, self.name_space.added if self.name_space else None,
             )  # fmt: skip
         else:
             latents = self._captured(texts, seeds)
@@ -248,60 +250,108 @@ def comparison_sheet(
     return target
 
 
-def added_jobs(plan: dict, hierarchies: Sequence[dict]) -> list[tuple[str, dict | None, dict, list[int]]]:
-    """Return name, intervention, prompt and seeds for each run of an added-token plan."""
+def generic_prompt(h: dict, group_id: str) -> dict:
+    record = {
+        "schema_version": "1.0", "prompt_id": f"{group_id}.generic", "text": h["generic_prompt"], "condition": "generic",
+        "hierarchy_id": h["hierarchy_id"], "concept_id": None, "context_id": "bare", "constraints": [],
+        "named_concepts": [], "seeds": None,
+    }  # fmt: skip
+    return records.validate("prompt", record)
+
+
+def planned_hierarchy(plan: dict, hierarchies: Sequence[dict]) -> dict:
+    """Return the hierarchy of an added-state plan. Targets must be open for development and absent from the context."""
     h = next(h for h in hierarchies if h["hierarchy_id"] == plan["hierarchy_id"])
-    concepts = {c["concept_id"]: c for c in h["concepts"]}
-    if unknown := [c for c in plan["concept_ids"] if c not in concepts or concepts[c]["withheld"]]:
+    allowed = {c["concept_id"] for c in h["concepts"] if not c["withheld"]}
+    if unknown := [c for c in plan["concept_ids"] if c not in allowed]:
         raise records.RecordError(f"{unknown} are withheld or not in {plan['hierarchy_id']}")
     if named := named_concepts(plan["context"], h):
         raise records.RecordError(f"the context names {named}")
+    return h
+
+
+def name_space_jobs(plan: dict, hierarchies: Sequence[dict]) -> list[tuple[str, dict | None, dict, list[int]]]:
+    """Return name, intervention, prompt and seeds for each run of a name-space plan."""
+    h = planned_hierarchy(plan, hierarchies)
+    listed = {word for c in h["concepts"] for word in c["concept_id"].split(".")[-1].split("-")} - {"plant", "tree"}
+    listed |= {word for name in plan["names"].values() for word in name.split()}
+    if named := [n for names in plan["fit"].values() for n in names if listed & set(n.lower().split())]:
+        raise records.RecordError(f"the fit names listed concepts: {named}")
+    first, pool = plan["first_seed"], f"{h['hierarchy_id']}.pool"
+    few, many = (list(range(first, first + plan[key])) for key in ("seeds_per_concept", "seeds_sampled"))
+    arms = [("name", c) for c in plan["concept_ids"]] + [("span", c) for c in plan["concept_ids"]]
+    arms += [("sampled-plants", None), ("sampled-other", None)]
+    notes = {
+        "name": ("span", "The same name, rebuilt from other plants"), "span": ("name", "The same name, unchanged"),
+        "sampled-plants": ("sampled-other", "The same sampling from names outside the category"),
+        "sampled-other": ("sampled-plants", "The same sampling from plant names"),
+    }  # fmt: skip
+    jobs = []
+    for form, concept in arms:
+        group, (other, note) = concept or pool, notes[form]
+        controls = {design.added_id(group, "taps", other): note}
+        record = design.space_record(group, h["generic_prompt"], plan, form, concept, controls)
+        jobs.append((record["intervention_id"], record, generic_prompt(h, group), few if concept else many))
+    return jobs
+
+
+def added_jobs(plan: dict, hierarchies: Sequence[dict]) -> list[tuple[str, dict | None, dict, list[int]]]:
+    """Return name, intervention, prompt and seeds for each run of an added-token plan."""
+    h = planned_hierarchy(plan, hierarchies)
+    concepts = {c["concept_id"]: c for c in h["concepts"]}
     names = {c: concepts[c]["prompt_name"] for c in plan["concept_ids"]}
     first, generic = plan["first_seed"], h["generic_prompt"]
     few, many = (list(range(first, first + plan[key])) for key in ("seeds_per_concept", "seeds_pooled"))
 
-    def prompt(group_id: str) -> dict:
-        record = {
-            "schema_version": "1.0", "prompt_id": f"{group_id}.generic", "text": generic, "condition": "generic",
-            "hierarchy_id": h["hierarchy_id"], "concept_id": None, "context_id": "bare", "constraints": [],
-            "named_concepts": [], "seeds": None,
-        }  # fmt: skip
-        return records.validate("prompt", record)
-
     pool = f"{h['hierarchy_id']}.pool"
-    jobs = [(f"{pool}.reference", None, prompt(pool), many)]
+    jobs = [(f"{pool}.reference", None, generic_prompt(h, pool), many)]
     for form in ("tokens", "compact"):
         for concept, name in names.items():
             controls = {design.added_id(c, plan["site"], form): "Same edit with another name" for c in names if c != concept}
             record = design.added_record(concept, generic, plan["context"], {concept: name}, form, plan["site"], controls)
-            jobs.append((record["intervention_id"], record, prompt(concept), few))
+            jobs.append((record["intervention_id"], record, generic_prompt(h, concept), few))
     for form, other in (("compact", "mean"), ("mean", "compact")):
         controls = {design.added_id(pool, plan["site"], other): "The same states, averaged or kept as separate tokens"}
         record = design.added_record(pool, generic, plan["context"], names, form, plan["site"], controls)
-        jobs.append((record["intervention_id"], record, prompt(pool), many))
+        jobs.append((record["intervention_id"], record, generic_prompt(h, pool), many))
     return jobs
 
 
 def run_added(args, root: Path, parser: argparse.ArgumentParser) -> int:
-    """Run an added-token plan. ``--tokenizer`` must be a folder, as for the other commands."""
+    """Run an added-token or name-space plan. ``--tokenizer`` must be a folder, as for the other commands."""
     if args.tokenizer is not None and not args.tokenizer.is_dir():
         parser.error(f"{args.tokenizer} is not a local folder")
     plan = json.loads(args.plan.read_text("utf-8"))
     hierarchies = load_hierarchies(args.concepts, ["development"])
-    jobs, prefix = added_jobs(plan, hierarchies), f"{ADDED_ID}.{args.variant}"
+    spaced = args.command == "name-space"
+    experiment, jobs = (NAME_SPACE_ID, name_space_jobs(plan, hierarchies)) if spaced else (ADDED_ID, added_jobs(plan, hierarchies))
+    prefix = f"{experiment}.{args.variant}"
     total = sum(len(seeds) for *_, seeds in jobs)
     print(json.dumps({"images": total, "runs": [[name, len(seeds)] for name, _, _, seeds in jobs]}, indent=2), flush=True)
     sampler = InterventionSampler(ARMS[f"{args.variant}-native"], {args.variant: args.weights}, args.text_encoder, args.tokenizer, args.vae)
-    generic, name = jobs[0][2]["text"], jobs[1][1]["parameters"]["donor_texts"][0].removeprefix(plan["context"] + ", ")
+    generic = jobs[0][2]["text"]
+    first = next(r for _, r, *_ in jobs if r)
+    name = first["parameters"]["donor_texts"][0].removeprefix(plan["context"] + ", ")
     # The check needs a named prompt, but no control texts.
     pair = design.Pair(plan["concept_ids"][0], generic, name, name, name)
     if stop := blocking(check_pair(sampler, pair, args), [plan["site"]]):
         print(f"stopped before the first image: {pair.pair_id} failed {stop}", flush=True)
         return 1
+    if spaced:
+        targets = [plan["names"][c] for c in plan["concept_ids"]]
+        sampler.name_space = namespace.NameSpace(sampler.text.encode, sampler.rows_of, plan["context"], plan["fit"], targets)
+        found = namespace.report(sampler.name_space, targets)
+        path = args.results / experiment / f"encoder.{args.variant}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(found, indent=2) + "\n", "utf-8")
+        print(json.dumps(found["left_out_plants"], indent=2), flush=True)
+        if not namespace.passes(found):
+            print("stopped before the first image: other plants explain a new plant name no better than unrelated names", flush=True)
+            return 1
     progress, finished = args.runs / f"{prefix}.progress.txt", []
     write_total_progress(progress, args.runs, finished, total)
     for name, sampler.record, prompt, seeds in jobs:
-        execute(sampler, ADDED_ID, f"{prefix}.{name}", [prompt], seeds, args, root)
+        execute(sampler, experiment, f"{prefix}.{name}", [prompt], seeds, args, root)
         finished.append(f"{prefix}.{name}")
         write_total_progress(progress, args.runs, finished, total)
     return 0
@@ -311,7 +361,7 @@ def main(argv: list[str] | None = None) -> int:
     root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("check", "plan", "run", "capture", "added"):
+    for name in ("check", "plan", "run", "capture", "added", "name-space"):
         p = sub.add_parser(name)
         p.add_argument("--tokenizer", type=Path, required=name == "plan", help="local Qwen tokenizer folder")
         p.add_argument("--concepts", type=Path, default=root / "concepts")
@@ -325,8 +375,9 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--batch-size", type=int, default=4)
             p.add_argument("--runs", type=Path, default=root / "runs")
             p.add_argument("--results", type=Path, default=root / "results")
-        if name == "added":
-            p.add_argument("--plan", type=Path, default=root / "experiments" / "added-tokens.json")
+        if name in ("added", "name-space"):
+            default = "added-tokens.json" if name == "added" else "name-space.json"
+            p.add_argument("--plan", type=Path, default=root / "experiments" / default)
         if name == "capture":
             p.add_argument("--hierarchies", nargs="+", required=True)
             p.add_argument("--seeds", type=int, default=64)
@@ -338,7 +389,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--concepts", type=Path, default=root / "concepts")
     p.add_argument("--level", choices=("concept_id", "group"), default="concept_id")
     p.add_argument("--output", type=Path, required=True)
-    p = sub.add_parser("score-added", help="count blind labels for the runs of an added-token plan")
+    p = sub.add_parser("score-added", help="count blind labels for the runs of an added-token or name-space plan")
+    p.add_argument("--experiment", choices=(ADDED_ID, NAME_SPACE_ID), default=ADDED_ID)
+    p.add_argument("--usual", nargs="*", default=[], help="concept ids that the unchanged prompt already shows")
     p.add_argument("--variant", choices=("raw", "turbo"), required=True)
     p.add_argument("--labels", type=Path, required=True)
     p.add_argument("--runs", type=Path, default=root / "runs")
@@ -383,11 +436,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "score-added":
-        result = score.added_report(args.runs, f"{ADDED_ID}.{args.variant}", args.labels)
+        result = score.added_report(args.runs, f"{args.experiment}.{args.variant}", args.labels, args.usual)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, indent=2) + "\n", "utf-8")
         return 0
-    if args.command == "added":
+    if args.command in ("added", "name-space"):
         return run_added(args, root, parser)
     if args.tokenizer is not None and not args.tokenizer.is_dir():
         parser.error(f"{args.tokenizer} is not a local folder")

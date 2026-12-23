@@ -2,7 +2,7 @@
 
 This experiment tests which internal text states can control the depicted concept, which ones a named concept needs, and whether unchanged generic runs choose the concept through the text rows. The sites and the facts behind the design are in [`krea2-conditioning.md`](../architecture/krea2-conditioning.md).
 
-Status: the tool check and the name-and-suffix screen have run on Turbo. See [the results](../results/krea2-swap-screen.md). The [category screen](../results/krea2-category-screen.md) has run as well. The test of added tokens has not run.
+Status: the tool check and the name-and-suffix screen have run on Turbo. See [the results](../results/krea2-swap-screen.md). The [category screen](../results/krea2-category-screen.md) has run as well. The [added-token test](../results/krea2-added-tokens.md) has run. The name-space test has not run.
 
 ## Precondition
 
@@ -205,6 +205,55 @@ This is not a method. The donors still use plant names.
 ```
 python -m semantic_expansion.interventions.run added --variant turbo <models> --plan experiments/added-tokens.json
 python -m semantic_expansion.interventions.run score-added --variant turbo --labels <labels.jsonl> --output results/<name>.json
+```
+
+## Name space: plant states without a chosen plant
+
+The [added-token test](../results/krea2-added-tokens.md) shows that the full name states of a plant work outside their prompt. Those states still come from the name, so this alone is a lookup. A mechanism needs states that no name selects. This test asks two questions:
+
+- Do the states of other plants span a new plant? If they do not, a linear model of a few known plants cannot reach the plants that were left out.
+- Do states sampled from the plant names, with no plant chosen, produce listed plants that the generic prompt leaves out?
+
+The second question has a reason in the data. In the added-token test, averages of name tokens never gave their own plant, but 8 of 24 such images show another plant that no unchanged image shows, mostly Heliconia and traveller's palm. That was found after the fact and needs a test with fixed rules.
+
+**This is a diagnostic fit and not an adapter.** It computes means and covariances of encoder states and trains nothing. The names only supply the states.
+
+The fit uses 167 plant names and 177 names of animals and objects (`experiments/name-space.json`), each read alone after `a quiet library`. No listed plant is in the fit, and no name shares a token with one of the four targets. Every listed plant that appears in the sampled arms is therefore outside the fit.
+
+| Arm | Added to `tropical plants` | Images, seeds from 16 |
+|---|---|---|
+| Name | all tokens of the bare target name, without the comma | 4 plants × 4 |
+| Span | the same tokens, each replaced by the nearest point in the span of the fitted plant names, per layer tap, with its length restored | 4 plants × 4 |
+| Sampled plants | two tokens drawn for each image from a Gaussian with the mean and covariance of the fitted plant names of two tokens | 16 |
+| Sampled other | the same from the names of animals and objects | 16 |
+
+The unchanged prompt has images for all these seeds in the [gap check](../results/krea2-gap-check.md). Of the listed plants, those images confirm only Monstera.
+
+**Gate without images.** Each fitted plant name is left out once. Both sets supply an equal number of tokens. If the other plants do not explain a new plant name better than the unrelated names do (one-sided sign test over names, 5%), the command stops before the first image, because no plant-specific linear space is found. The explained share itself is reported and has no threshold.
+
+Rules, fixed before generation, on blind labels. `New` means a confirmed listed plant other than Monstera, banana, bird of paradise and traveller's palm. The last three resemble the tall plant of the default scene, so they are reported and do not count:
+
+| Arm | Works | Fails |
+|---|---|---|
+| Name, span | Target confirmed in at least 12 of 16 images, and in at least 2 of 4 for at least 3 plants | At most 4 of 16 |
+| Sampled | At least 5 of 16 images with a new plant, and at least 3 kinds of new plants | At most 1 of 16 |
+
+Everything else is undecided. Five images are the smallest significant gain over an unchanged prompt that shows none (one-sided exact McNemar test, 5%).
+
+| Result | Consequence |
+|---|---|
+| Name fails | The bare names are not a valid reference. The span arm is not read |
+| Name works, span works | New plants lie in the space of other plants. A small generator can reach more than its examples. Test next how few names are enough |
+| Name works, span fails | A linear space of other names loses the identity. Do not fit linear generators to named examples |
+| Sampled plants work, sampled other fails | Plant-specific states without a chosen name widen coverage. This is the first candidate for a mechanism. Repeat it on a second category and on prompts with explicit constraints |
+| Both sampled arms work | Any foreign state moves the model to other plants. The category comes from the prompt, and the next test compares simpler disturbances |
+| Sampled plants fail | A Gaussian over name states gives no valid plants. Move to the image transformer, where the choice can depend on the noise |
+
+Report hybrids, malformed plants, animals and objects as counts of their own. If at least 8 of 16 sampled images contain a hybrid or malformed plant, the arm is not usable even if it passes. Unlisted plants are reported and do not count. The banana-like plant and the similarity between seeds stay separate scores. A more varied scene is not a gain in coverage.
+
+```
+python -m semantic_expansion.interventions.run name-space --variant turbo <models> --plan experiments/name-space.json
+python -m semantic_expansion.interventions.run score-added --experiment krea2-name-space --usual tropical-plants.monstera tropical-plants.banana tropical-plants.bird-of-paradise tropical-plants.travellers-palm --variant turbo --labels <labels.jsonl> --output results/<name>.json
 ```
 
 ## Layout and identity

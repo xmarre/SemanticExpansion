@@ -11,6 +11,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from semantic_expansion import records
+from semantic_expansion.interventions import namespace
 from semantic_expansion.interventions.rows import NAME_FIRST_SEPARATOR, PromptRows
 from semantic_expansion.interventions.session import Site
 
@@ -252,6 +253,37 @@ def added_record(
             "donor_form": form, "first_step": 0, "last_step": None, "branch": "cond",
         },
     }  # fmt: skip
+    return records.validate("intervention", record, record["intervention_id"])
+
+
+def space_record(group_id: str, generic: str, plan: Mapping, form: str, concept: str | None, controls: Mapping[str, str]) -> dict:
+    """Append name states that come from a set of other names. ``form`` is one of ``namespace.FORMS``.
+
+    ``name`` keeps the states of the target. ``span`` replaces them by their projection on the states of the fitted
+    plants, which do not include the target. The sampled forms draw new states for each image and have no target.
+    """
+    if form not in namespace.FORMS or form.startswith("sampled") != (concept is None):
+        raise ValueError(f"donor form {form!r} does not fit concept {concept!r}")
+    if plan["site"] != "taps":
+        raise ValueError("name states are defined at taps")
+    names = {concept: plan["names"][concept]} if concept else {}
+    record = added_record(group_id, generic, plan["context"], names or {"none": "none"}, "tokens", "taps", controls)
+    record["intervention_id"] = added_id(group_id, "taps", form)
+    sampled = f"added: {plan['sampled_tokens']} sampled tokens"
+    record["site"]["tokens"] = {
+        "name": "added: all tokens of the bare name", "span": "added: all tokens of the bare name, projected",
+    }.get(form, sampled)  # fmt: skip
+    record["parameters"] |= {"donor_form": form, "fit": plan["fit"] if form != "name" else None}
+    if form.startswith("sampled"):
+        record["claim"] = "mechanism_performance"
+        record["randomness"] = {
+            "type": "stochastic",
+            "distribution": "Gaussian with the mean and covariance of the fitted name blocks, independent of the diffusion noise",
+            "scope": "per_sample",
+        }
+        record["parameters"] |= {
+            "donor_texts": [], "donor_concept_ids": [], "sampled_tokens": plan["sampled_tokens"], "semantic_seed": plan["semantic_seed"],
+        }  # fmt: skip
     return records.validate("intervention", record, record["intervention_id"])
 
 

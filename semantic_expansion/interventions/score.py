@@ -195,11 +195,15 @@ def label_report(runs: Path, prefix: str, concepts: Sequence[str], labels: Path)
     return result
 
 
-def added_report(runs: Path, prefix: str, labels: Path) -> dict:
+def added_report(runs: Path, prefix: str, labels: Path, usual: Sequence[str] = ()) -> dict:
     """Count blind labels in every run of an added-token plan and apply its rule.
 
     ``target`` counts the images that clearly show the plant whose states were added. ``others`` counts clear plants that
-    were not added. ``banana_like_plant`` describes the unchanged default scene and never decides.
+    were not added. ``new`` leaves out the added plants and the ``usual`` plants, which the unchanged prompt shows.
+    ``banana_like_plant`` describes the unchanged default scene and never decides.
+
+    States sampled without a name work if at least 5 images show a new plant, with at least 3 kinds together. Against
+    an unchanged prompt that shows none of them, 5 is the smallest significant count (one-sided exact McNemar, 5%).
     """
     rows = {row["image_id"]: row for line in labels.read_text("utf-8").splitlines() if line.strip() for row in [json.loads(line)]}
     result: dict[str, dict] = {"runs": {}, "rule": {}}
@@ -214,15 +218,22 @@ def added_report(runs: Path, prefix: str, labels: Path) -> dict:
         found = [rows.get(i["image_id"], {"clear": [], "banana_like_plant": False}) for i in images]
         clear = [sorted(row["clear"]) for row in found]
         counts = {c: sum(c in shown for shown in clear) for c in sorted({c for shown in clear for c in shown})}
+        new = set(counts) - {*added, *usual}
         result["runs"][folder.parent.name.removeprefix(f"{prefix}.")] = {
             "n": len(images),
             "added": added,
             "target": {c: counts.get(c, 0) for c in added},
             "others": {c: k for c, k in counts.items() if c not in added},
+            "new": {c: k for c, k in counts.items() if c in new},
             "images_with_any_added": sum(bool(set(added) & set(shown)) for shown in clear),
             "banana_like_plant": sum(bool(row.get("banana_like_plant")) for row in found),
             "clear_by_seed": {str(i["seed"]): shown for i, shown in zip(images, clear)},
         }
+        form = record["parameters"]["donor_form"] if record else ""
+        if form.startswith("sampled"):
+            found_new = sum(bool(new & set(shown)) for shown in clear)
+            verdict = "works" if found_new >= 5 and len(new) >= 3 else "fails" if found_new <= 1 else "undecided"
+            result["rule"][form] = {"images_with_new": found_new, "n": len(images), "kinds": len(new), "verdict": verdict}
         if len(added) == 1:
             forms.setdefault(record["parameters"]["donor_form"], {})[added[0]] = (counts.get(added[0], 0), len(images))
     for form, by_concept in forms.items():

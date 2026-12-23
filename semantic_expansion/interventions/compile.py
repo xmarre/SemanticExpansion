@@ -8,6 +8,7 @@ from collections.abc import Callable, Sequence
 import torch
 
 from semantic_expansion.backends import krea2 as k2
+from semantic_expansion.interventions.namespace import FORMS, AddedStates
 from semantic_expansion.interventions.rows import GROUPS, PromptRows, plan_rows, stack_plans
 from semantic_expansion.interventions.session import AttentionCut, Capture, Session, Site, StateEdit, donor_lookup
 from semantic_expansion.interventions.values import row_writer
@@ -61,18 +62,8 @@ def _mean_with_length(parts: torch.Tensor) -> torch.Tensor:
     return mean * length / mean.norm(dim=-1, keepdim=True).clamp_min(1e-12)
 
 
-def _added_rows(record, transformer, encode, rows_of: RowsOf, seeds, config, uncond, dtype, device) -> StateEdit:
-    """Append name states from other prompts to the recipient. Its own rows stay unchanged.
-
-    ``donor_form`` is ``tokens`` (every token of the addition), ``compact`` (one token per donor) or ``mean`` (one token
-    for all donors together).
-    """
-    p, site = record["parameters"], record["site"]["name"]
-    if Site.parse(site).seed_dependent:
-        raise ValueError("added rows need a site before the first transformer block")
-    steps, recipient = active_steps(p, config.steps), rows_of(p["generic_text"], p["recipient_text"])
-    if recipient.n_name:
-        raise ValueError("added rows need the generic prompt as recipient")
+def _donor_rows(p, transformer, encode, rows_of: RowsOf, site, steps, config, uncond, dtype, device) -> torch.Tensor:
+    """Read the added rows of each donor text and join them."""
     parts = []
     for text in p["donor_texts"]:
         donor = rows_of(p["donor_context"], text)
@@ -84,6 +75,29 @@ def _added_rows(record, transformer, encode, rows_of: RowsOf, seeds, config, unc
     added = torch.cat(parts, dim=1)
     if p["donor_form"] == "mean":
         added = _mean_with_length(added.float()).to(added.dtype)
+    return added
+
+
+def _added_rows(
+    record, transformer, encode, rows_of: RowsOf, seeds, config, uncond, dtype, device, name_states: AddedStates | None
+) -> StateEdit:
+    """Append name states from other prompts to the recipient. Its own rows stay unchanged.
+
+    ``donor_form`` is ``tokens`` (every token of the addition), ``compact`` (one token per donor) or ``mean`` (one token
+    for all donors together). The forms of ``namespace`` take their rows from ``name_states``.
+    """
+    p, site = record["parameters"], record["site"]["name"]
+    if Site.parse(site).seed_dependent:
+        raise ValueError("added rows need a site before the first transformer block")
+    steps, recipient = active_steps(p, config.steps), rows_of(p["generic_text"], p["recipient_text"])
+    if recipient.n_name:
+        raise ValueError("added rows need the generic prompt as recipient")
+    if p["donor_form"] in FORMS:
+        if name_states is None or site != "taps":
+            raise ValueError(f"donor form {p['donor_form']!r} needs a name space and the site taps")
+        added = name_states(p, seeds).to(device, dtype)
+    else:
+        added = _donor_rows(p, transformer, encode, rows_of, site, steps, config, uncond, dtype, device)
     extended = PromptRows(p["recipient_text"], recipient.n_category, added.shape[1], recipient.text_len)
     index = extended.rows("name")
 
@@ -145,7 +159,7 @@ def _cut(record, rows_of: RowsOf, config) -> AttentionCut:
 @torch.no_grad()
 def denoise_with(
     record: dict, transformer, encode, rows_of: RowsOf, texts: Sequence[str], seeds: Sequence[int],
-    config: k2.SamplingConfig, uncond: k2.TextConditioning | None, dtype, device,
+    config: k2.SamplingConfig, uncond: k2.TextConditioning | None, dtype, device, name_states: AddedStates | None = None,
 ) -> torch.Tensor:  # fmt: skip
     """Sample latents under one intervention. All samples use the recipient text of the record."""
     p = record["parameters"]
@@ -157,8 +171,8 @@ def denoise_with(
     if record["kind"] == "attention_edit":
         cuts = [_cut(record, rows_of, config)]
     elif record["kind"] == "state_swap":
-        build = _added_rows if p.get("donor_form") else _state_edit
-        edits = [build(record, transformer, encode, rows_of, seeds, config, uncond, dtype, device)]
+        shared = (record, transformer, encode, rows_of, seeds, config, uncond, dtype, device)
+        edits = [_added_rows(*shared, name_states) if p.get("donor_form") else _state_edit(*shared)]
     else:
         raise ValueError(f"unsupported kind {record['kind']!r}")
     cond = encode(texts)
