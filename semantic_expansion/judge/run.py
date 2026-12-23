@@ -2,7 +2,8 @@
 
 Each image is judged as a whole and in four overlapping corner crops, because the whole-image
 verdict usually names nothing when a scene shows several kinds. ``extra.views`` holds the concept
-named in each view, or null.
+named in each view, or null, and ``extra.view_scores`` the raw concept scores of each view in the
+concept order of the hierarchy file.
 """
 
 from __future__ import annotations
@@ -11,6 +12,8 @@ import argparse
 import json
 import sys
 from pathlib import Path
+
+import numpy as np
 
 from semantic_expansion import records
 from semantic_expansion.judge import calibrate, decision
@@ -56,7 +59,8 @@ def judge_run(run_dir: Path, hierarchies: dict, calibration_dir: Path, model, to
                  "judge_version": calibration["judge_version"], "hierarchy_id": hid, "blinded": True,
                  "abstained": False, "identity": decision.scene_identity(hierarchy, per_view, rule),
                  "fidelity": None, "context": None, "hybrid": None, "quality": None,
-                 "extra": {"views": [ids[v] if v >= 0 else None for v in row]}}
+                 "extra": {"views": [ids[v] if v >= 0 else None for v in row],
+                           "view_scores": np.round(per_view, 3).tolist()}}
                 for i, per_view, row in zip(chunk, logits.reshape(-1, VIEWS, len(ids)), named)])
     return out
 
