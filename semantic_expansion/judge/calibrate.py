@@ -1,8 +1,12 @@
 """Fit the decision rule on development photos and measure judge error on the others.
 
 The reference manifest is JSON Lines with ``photo_id``, ``concept_id``, ``url``, ``license``
-and ``role``. ``role`` is ``fit`` or ``error``. Only development hierarchies may have ``fit``
-photos. The photos are not part of the repository: ``fetch`` downloads them.
+``role`` and ``clear``. ``role`` is ``fit`` or ``error``. Only development hierarchies may have
+``fit`` photos. ``clear`` records a review of the photo without sight of the judge's scores: true
+if the listed cues of the concept are visible, false if not, null if nobody reviewed the photo.
+Photos with ``clear: false`` do not enter the confusion matrix. Their error is reported separately.
+
+The photos are not part of the repository: ``fetch`` downloads them.
 """
 
 from __future__ import annotations
@@ -18,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-from semantic_expansion import records
+from semantic_expansion import metrics, records
 from semantic_expansion.judge import decision
 
 JUDGE_ID = "siglip2-so400m14-384"
@@ -95,7 +99,7 @@ def embed_photos(rows, directory: Path, cache: Path, model) -> dict[str, np.ndar
 
 
 def hierarchy_scores(hierarchy: dict, rows: list[dict], images: dict, model, tokenizer) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Concept logits, true concept index and fit mask for the photos of one hierarchy."""
+    """Concept logits, true concept index and use of each photo: 'fit', 'error' or 'unclear'."""
     import torch
 
     from semantic_expansion.judge import siglip2
@@ -106,7 +110,7 @@ def hierarchy_scores(hierarchy: dict, rows: list[dict], images: dict, model, tok
     text = siglip2.embed_texts(model, tokenizer, texts)
     raw = model.logits(torch.from_numpy(np.stack([images[r["photo_id"]] for r in mine])), text).numpy()
     truth = np.array([order[r["concept_id"]] for r in mine])
-    return decision.concept_logits(raw, owner), truth, np.array([r["role"] == "fit" for r in mine])
+    return decision.concept_logits(raw, owner), truth, np.array(["unclear" if r["clear"] is False else r["role"] for r in mine])
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> list[float]:
@@ -115,13 +119,22 @@ def wilson(k: int, n: int, z: float = 1.96) -> list[float]:
     return [round(float(centre - half), 4), round(float(centre + half), 4)]
 
 
+def named_rates(logits: np.ndarray, truth: np.ndarray, rule: decision.Rule) -> dict | None:
+    if not len(truth):
+        return None
+    verdict = decision.named(logits, rule)
+    right, wrong = int((verdict == truth).sum()), int(((verdict != truth) & (verdict >= 0)).sum())
+    return {"n": len(truth), "named_correctly": round(right / len(truth), 4), "named_wrongly": round(wrong / len(truth), 4)}
+
+
 def calibrate(hierarchies: dict, scores: dict, manifest: Path, version: str = JUDGE_VERSION) -> tuple[decision.Rule, list[dict]]:
-    fit = [(z[m], y[m]) for z, y, m in scores.values() if m.any()]
+    fit = [(z[u == "fit"], y[u == "fit"]) for z, y, u in scores.values() if (u == "fit").any()]
     rule = decision.fit_rule(fit, MAX_FALSE_NAMING)
     digest = hashlib.sha256(manifest.read_bytes()).hexdigest()
     out = []
-    for hid, (logits, truth, mask) in scores.items():
-        logits, truth = logits[~mask], truth[~mask]
+    for hid, (logits, truth, use) in scores.items():
+        unclear = named_rates(logits[use == "unclear"], truth[use == "unclear"], rule)
+        logits, truth = logits[use == "error"], truth[use == "error"]
         concepts = hierarchies[hid]["concepts"]
         groups = [c["group"] for c in concepts]
         verdict = decision.named(logits, rule)
@@ -147,6 +160,8 @@ def calibrate(hierarchies: dict, scores: dict, manifest: Path, version: str = JU
                 "unlisted_named_as_listed": {"rate": round(false / n, 4), "interval": wilson(false, n)},
                 "forced_choice_accuracy": round(float((top == truth).mean()), 4),
                 "forced_choice_group_accuracy": round(float(np.mean([groups[a] == groups[b] for a, b in zip(top, truth)])), 4),
+                "rarely_named": [concepts[i]["concept_id"] for i in calibrated if (verdict[truth == i] == i).mean() < metrics.MIN_SENSITIVITY],
+                "unclear_photos": unclear,
                 "other_row": "leave-one-out: the true concept is removed from the list",
                 "without_reference_photos": [c["concept_id"] for i, c in enumerate(concepts) if i not in calibrated],
             }}))

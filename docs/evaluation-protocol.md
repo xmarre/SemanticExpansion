@@ -26,7 +26,7 @@ The judge compares an image with the names of all listed concepts and returns ra
 - The fit maximizes correct naming, with at most 10% false naming of concepts that are not on the list. That case is simulated: the true concept is removed from the list, and the rule is applied again.
 - The judge sees only pixels. It does not receive the prompt, condition, intervention or file name.
 - The judge returns one identity per image. In a scene with several kinds it reports the best match or none, so per-image richness is not measured.
-- The judge weights are independent of the Krea 2 transformer. The vision part of the Qwen3-VL family derives from SigLIP 2, but Krea 2 uses only the text part for conditioning.
+- The judge weights are independent of the Krea 2 transformer. Qwen3-VL starts its vision encoder from SigLIP 2 weights ([arXiv 2511.21631](https://arxiv.org/abs/2511.21631)), but Krea 2 uses only the text part for conditioning.
 
 ## Coverage statistics
 
@@ -39,6 +39,7 @@ Let `p` be the estimated distribution over listed concepts and `other`.
 | `identified_share` | Probability that an image shows any listed concept |
 
 - `p` is the maximum-likelihood distribution given the verdict counts and the confusion matrix. Without this correction, random judge errors look like coverage.
+- Concepts that the judge names in fewer than 30% of their reference photos count as `other`. Their verdicts look like `other`, so the correction could otherwise invent coverage from unnamed images. List them with every result.
 - Report `identified_share` next to every coverage number. Coverage over few identified images is not comparable.
 - Report verdicts for concepts without reference photos separately. The correction treats them as `other`.
 - Intervals resample seeds, or batches when a method couples samples, and also resample the confusion matrix.

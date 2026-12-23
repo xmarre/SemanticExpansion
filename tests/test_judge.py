@@ -27,6 +27,16 @@ def test_correction_keeps_true_coverage():
     assert m.effective_concepts(p) == pytest.approx(5, abs=0.1)
 
 
+def test_undetectable_concept_cannot_create_coverage():
+    counts = np.array([[9, 0, 0, 1], [0, 9, 0, 1], [0, 1, 0, 9], [0, 0, 1, 9]])
+    reduced, index = m.merge_undetectable(counts)
+    assert reduced.tolist() == [[9, 0, 1], [0, 9, 1], [0, 0, 10]]
+    assert index.tolist() == [0, 1, 2, 2]
+    unnamed = np.full(40, 3)
+    out = m.compare_arms({"a": (np.r_[np.zeros(20, int), unnamed], np.arange(60))}, counts, draws=50)
+    assert out["a"]["effective_concepts"]["estimate"] == pytest.approx(1, abs=0.1)
+
+
 def test_expected_distinct():
     assert m.expected_distinct([0.5, 0.5, 0.0], 1) == pytest.approx(1)
     assert m.expected_distinct([1.0, 0.0, 0.0], 50) == pytest.approx(1)
