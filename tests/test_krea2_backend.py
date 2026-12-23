@@ -234,3 +234,11 @@ def test_scaled_fp8_text_encoder_file(tmp_path):
 def test_missing_component_is_not_downloaded():
     with pytest.raises(FileNotFoundError, match="downloads are disabled"):
         k2.local_model("Qwen/Qwen-Image", "vae")
+
+
+def test_component_record_does_not_publish_local_paths(tmp_path, monkeypatch):
+    monkeypatch.setattr(k2, "sha256_file", lambda path: "0" * 64)
+    file = tmp_path / "w.safetensors"
+    save_file({"a": torch.ones(1)}, file)
+    record = k2.component_record("m", str(file), [file], torch.bfloat16)
+    assert record["source"] == "local:w.safetensors" and record["precision"] == "f32"

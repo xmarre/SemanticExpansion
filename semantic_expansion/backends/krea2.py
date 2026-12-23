@@ -288,14 +288,15 @@ def component_record(
     """Describe one model component for the run manifest.
 
     One file is identified by its SHA-256. Several files are identified by the SHA-256 of their sorted
-    ``name digest`` lines.
+    ``name digest`` lines. A local source is recorded by its last path part, because records are published.
     """
+    local = Path(source).expanduser()
     precision = "+".join(sorted(inspect_weights(files, allow_scaled_fp8))).lower()
     digests = [f"{file.name} {sha256_file(file)}\n" for file in sorted(files)]
     combined = digests[0].split()[1] if len(digests) == 1 else hashlib.sha256("".join(digests).encode()).hexdigest()
     return {
         "name": name,
-        "source": source,
+        "source": f"local:{local.name}" if local.exists() else source,
         "sha256": combined,
         "precision": precision,
         "compute_dtype": str(compute_dtype).removeprefix("torch."),
