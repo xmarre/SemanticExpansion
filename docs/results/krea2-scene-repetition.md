@@ -108,7 +108,7 @@ The seed keeps the layout while the prompt keeps the same scene. With a name, a 
 
 - **Turbo or both models?** Raw shows the banana-like plant in 2 of 8 generic images against 8 of 8 for Turbo at equal seeds. The anchor is thus much stronger in Turbo. Whether distillation amplified a preference that Raw already has cannot be decided from 8 images.
 - **Learned from data?** No training data was examined. "Learned prototype" stays an interpretation.
-- **Does the setting gate the plants?** The existing images vary the setting too little. The [setting test](../experiments/krea2-scene-settings.md) asks this directly.
+- **Does context change the plants?** The existing images vary the setting too little. The [setting test](../experiments/krea2-scene-settings.md) asks whether setting words change coverage. It does not separate the words from the scene.
 
 ### 5. A second wording keeps the scene and changes the companions
 
@@ -135,6 +135,8 @@ The rules for this check were fixed before the image key was known. `r` is the d
 ## Consequences
 
 - Score three things separately for every mechanism: added plants, the anchor plant, and the scene distance between seeds. A mechanism can improve one and leave the others.
+- Report the raw scene distance and the normalized `q` together. For landforms they lead to different readings. Neither is a target to optimize in place of concept coverage.
+- These results are observational. They select no mechanism and justify no adapter training.
 - Less repetition is no evidence for more plants. Raw varies more and does not show more listed plants in the pilot.
 - A mechanism that only removes this default scene may expose the next narrow one, because Turbo repeats a scene for each plant prompt.
 - Rewording changes the companions and not the scene. A larger set of plants and a different scene may need different changes.
