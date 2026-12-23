@@ -295,7 +295,7 @@ python -m semantic_expansion.interventions.run score-added --experiment krea2-na
 
 The [name-space test](../results/krea2-name-space.md) failed because constructed states lose the identity of a plant. This test uses no names and constructs no state. It asks one question: **do the text states inside the image transformer already differ between seeds in a direction that selects other plants, only too weakly?**
 
-The text states of one prompt are equal for all seeds until block 0. After it, text tokens read the noisy image, so each seed has its own state. If the choice of plant is present there but too weak, a larger deviation must show more kinds of plants. If it is absent, amplification gives no more than an equally long push in a random direction.
+The text states of one prompt are equal for all seeds until block 0. After it, text tokens read the noisy image, so each seed has its own state. If the choice of plant is present there but too weak, a larger deviation must show more kinds of plants. If it is absent at these places, amplification gives no more than an equally long push in a random direction.
 
 | Arm | Change of the text tokens after one block, in steps 0 and 1 of 8 |
 |---|---|
@@ -308,27 +308,52 @@ The mean comes from the unchanged prompt with 16 reference seeds (1000 to 1015) 
 
 - **Batch repulsion** ([literature](../literature/diversity-interventions.md#1-contextual-repulsion)) pushes in nearly the same direction when the states of a batch are close to each other. It needs a batch, an iterative step size for each model, and it makes images depend on each other. The version here works for one image, has a scale with a meaning and gives independent samples.
 - **Removing what keeps the default plant in place** answers another question. In the name-space test, 18 images lost that plant without showing a new listed plant. Suppression alone is therefore the weaker candidate.
-- **Image tokens** are not changed here. If the text states carry no choice, they are the next place.
+- **Image tokens** are not changed here. If the text states show no usable choice, they are one of the next places.
 
 ### Rules
 
-Fixed before generation, on blind labels. Coverage is the primary outcome. `New` excludes Monstera, banana, bird of paradise and traveller's palm. `Seen` kinds are Heliconia, ti plant, croton and calathea, because earlier disturbances already showed them.
+Fixed before generation, on blind labels. Amended before the first image of this test existed: five separate outcomes, the reading of semantic change against other change, and the meaning of `outperforms` and `similar`. The arms did not change.
 
-The four pairs of arms are pooled: 32 amplified and 32 random images. If at least 4 of 8 images of an arm are hybrid or malformed, that arm and its partner are left out, and both counts are reported.
+**Five outcomes, each reported on its own and never combined:**
+
+| Outcome | Measure for each arm and for the pooled forms | Role |
+|---|---|---|
+| Missing concepts | Images with a confirmed `new` listed plant, and the number of kinds | Primary, decides the verdict |
+| Valid plants outside the list | Images whose identified plant is real, tropical, not on the list and not in the unchanged images, and the number of kinds | Secondary, reported with the same paired test |
+| Default plant | Images that keep the tall banana-like plant | Descriptive |
+| Hybrids and malformed plants | Images with either | Can exclude an arm |
+| Quality and category | Technical quality: good, degraded or broken. Category: tropical plants are the subject, partly, or not | Can exclude an arm |
+
+`New` excludes Monstera, banana, bird of paradise and traveller's palm. `Seen` kinds are Heliconia, ti plant, croton and calathea, because earlier disturbances already showed them.
+
+The four pairs of arms are pooled: 32 amplified and 32 random images. An arm and its partner are left out if at least 4 of its 8 images are hybrid or malformed, broken, or not about tropical plants. The result with all arms is reported as well.
 
 | Verdict | Condition for the amplified images |
 |---|---|
 | Fails | At most 1 image with a new plant |
 | Mode replacement | At least 5 images with new plants, and one kind in more than half of them |
-| Unspecific | The conditions of `works` hold, but not more often than in the random images |
-| Works | At least 5 images with new plants that are not `seen`, at least 3 such kinds, no kind in more than half, and more images than the random push (one-sided exact McNemar over equal place, gain and seed, 5%) |
+| Works | At least 5 images with new plants that are not `seen`, at least 3 such kinds, no kind in more than half, and the amplified images outperform the random ones |
+| Unspecific | The conditions of `works` hold, except that the amplified images do not outperform the random ones |
 | Undecided | Everything else |
+
+**Outperforms** means: more pairs in which only the amplified image has a new plant, by a one-sided exact McNemar test over equal place, gain and seed at 5%. For example, 5 against 0 or 10 against 3 passes, and 8 against 3 does not. **Similar** means only that the test does not pass. It is not a proof of equality: with 32 pairs, a rise from 10% to 20% would usually be missed. In that case an unspecific disturbance stays a competing explanation. A comparison of single arms with 8 images is descriptive.
+
+**Semantic change against other change:**
+
+| Reading | Pattern |
+|---|---|
+| Semantic information is amplified | New real kinds, more than with the random push, at good quality |
+| Layout or framing | The layout moves away from the unchanged image with the same seed, or differs more between seeds, without more kinds |
+| Texture or general variation | The images of an arm look different, but the same kinds stay. Labels show no gain |
+| Numerical disturbance | The random push gives the same, or hybrids and quality loss rise with the gain |
+
+Layout is measured by the correlation of 16×16 luminance maps. It is never evidence for coverage. Several patterns can hold at once. Labels say which plants appear and not why, so a gain over the random push shows that the direction matters, not that the direction is purely semantic.
 
 | Result | Consequence |
 |---|---|
-| Works | The model holds the choice and contracts it. Confirm with fresh seeds and one fixed site and gain, then test a second category and explicit constraints |
-| Unspecific | Disturbance matters and direction does not. Compare simple disturbances |
-| Fails | The text states in these blocks carry no usable choice of plant. Go to the image tokens |
+| Works | Confirm with fresh seeds, then locate the useful signal over blocks and steps before any adapter design. After that, test a second category and explicit constraints |
+| Unspecific | Direction is not shown to matter. Compare simple disturbances |
+| Fails or undecided | No usable choice was found **for text tokens after blocks 7 and 14, in steps 0 and 1, at gains 3 and 8**. This does not show that such a signal is absent from other blocks, other steps or the image tokens |
 
 - **The pairs share seeds**, so the test over 32 pairs is too optimistic. A pass is a reason for a confirmation run and not a result by itself.
 - The default plant, hybrids, unlisted plants and the scene distance are separate scores. A more varied scene is not a gain in coverage.
