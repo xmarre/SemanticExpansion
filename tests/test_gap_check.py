@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -89,3 +92,15 @@ def test_near_zero_rule_separates_coverage_from_category_reading():
     assert (result["reading"], result["broad_reading"]) == ("read as something else", "recognized")
     assert verdict(5, 24, labels=2)[0] == "outside the scope of this rule"
     assert gap_check.upper_bound(0, 24) == pytest.approx(1 - 0.05 ** (1 / 24))
+
+
+def test_prompt_option_applies_both_rules_without_pooling_wordings(capsys):
+    results = Path(__file__).resolve().parents[1] / "results"
+    run = results / "krea2-phrase-check"
+    named = results / "krea2-second-gap-check" / "analysis.landforms.primary.json"
+    gap_check.main([str(run), str(run / "blind_labels.jsonl"), "--key", str(run / "blind_key.json"),
+                    "--hierarchy", str(results.parent / "concepts" / "landforms.json"), "--reading", "primary",
+                    "--named-from", str(named), "--prompt", "landforms.paraphrase0"])  # fmt: skip
+    result = json.loads(capsys.readouterr().out)
+    assert result == json.loads((run / "analysis.paraphrase0.primary.json").read_text("utf-8"))
+    assert result["near_zero_rule"]["images"] == result["category_rule"]["generic_images"] == 24
