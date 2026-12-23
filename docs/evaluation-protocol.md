@@ -55,9 +55,13 @@ The unit of observation is a view: the whole image or one crop. `metrics.arm_ver
 The identity judge recognizes a plant that is the subject of an image, but it misses most plants in wide scenes ([krea2-pilot-judge.md](results/krea2-pilot-judge.md)). Two rules follow:
 
 - **Framing confound:** a method that only moves the camera closer raises judge coverage. Judge coverage alone never supports a claim about generic prompts.
-- **Primary coverage data:** blind visual labels. Shuffle the images of all arms, hide prompt, arm and judge scores, and record for each image the listed concepts that are clear and those that are possible. Compute coverage from the clear labels, and report the share of images where one plant is the subject. The judge's raw scores, compared between equal seeds for one concept, are supporting evidence.
+- **Primary coverage data:** blind visual labels. Shuffle the images of all arms, hide prompt, arm and judge scores, and label each image by [visual-labeling.md](visual-labeling.md). Compute coverage from the confirmed labels, repeat it with probable labels added, and report the share of images where one plant is the subject. The judge's raw scores, compared between equal seeds for one concept, are supporting evidence.
 
 `metrics.compare_arms` marks an estimate as insufficient when fewer than 10 seeds have a named concept.
+
+## Presence and assemblage
+
+A concept can be accessible by name and still appear only inside a fixed scene. Report concept presence and the surrounding assemblage as separate outcomes: a new plant in an unchanged scene is a gain in coverage, not in scene variety.
 
 ## Acceptance of a mechanism
 

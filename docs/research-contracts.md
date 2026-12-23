@@ -12,6 +12,7 @@ These rules make results from separate experiments comparable. The machine-reada
 | `image` | `<run>/images.jsonl` | One line per requested sample, failures included |
 | `intervention` | `<run>/intervention.json` | Internal change, its site, claim and controls |
 | `judgment` | `<run>/judgments/<judge_id>.jsonl` | Verdicts, one dimension at a time |
+| `visual_label` | `results/<experiment>/visual_labels.jsonl` | Label levels per image, by [visual-labeling.md](visual-labeling.md) |
 | `calibration` | `calibration/<judge_id>/<hierarchy_id>.json` | Judge error on images with known labels |
 | `measurement` | `results/<experiment_id>.json` | Reported numbers |
 
