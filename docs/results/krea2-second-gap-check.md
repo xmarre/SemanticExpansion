@@ -16,7 +16,7 @@ Evidence class: empirical result, one further category and one further wording o
 | Confirmed or probable | 13 of 16 | 1, sea cave in one image | Not testable |
 | Upper limit, any uncertain form | 13 of 16 | 2 | none |
 
-- **The default is narrow in another way.** 24 images show small streams, tide pools and low rocky or grassy shores. None shows a mountain, volcano, canyon, desert, cave, glacier or waterfall.
+- **The default is narrow in another way.** 24 images show small streams, tide pools and low rocky or grassy shores. None shows a volcano, canyon, desert, glacier or waterfall. One illustration shows a probable sea cave.
 - **The rule measures concentration within the list, and here nothing falls in the list.** Its missing verdict is not evidence against a gap. The direct finding stands: each of the 13 landforms is accessible by name and absent from 24 generic images (at most 11.7% each, one-sided 95% bound).
 - **Not drawn by name:** geyser (a hot spring without a jet), fjord (only one steep side) and oxbow lake (no river beside it).
 - **A name replaces the scene.** The named landforms appear without the stream and shore scenery of the generic images. With `tropical plants`, a name mostly adds its plant to the default scene.
