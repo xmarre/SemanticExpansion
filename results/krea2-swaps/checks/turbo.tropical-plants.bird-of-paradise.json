@@ -1,0 +1,29 @@
+{
+  "variant": "turbo",
+  "pair": "tropical-plants.bird-of-paradise",
+  "failed": [],
+  "values": {
+    "effect": 0.4819926917552948,
+    "effect_latents": 0.4819853901863098,
+    "disabled_session": 0.0,
+    "encoder_category_rows": 0.0,
+    "encoder_suffix_rows": 1.2817273139953613,
+    "text_order_reversed": 0.008830660954117775,
+    "identity.taps": 0.0,
+    "full_replacement.taps": 0.0,
+    "identity.fusion.refiner.0": 0.0,
+    "full_replacement.fusion.refiner.0": 0.0,
+    "identity.text_in": 0.0,
+    "full_replacement.text_in": 0.0,
+    "identity.block.00.text": 0.0,
+    "full_replacement.block.00.text": 0.011273172684013844,
+    "identity.block.07.text": 0.0,
+    "full_replacement.block.07.text": 0.37954992055892944,
+    "identity.block.14.text": 0.0,
+    "full_replacement.block.14.text": 0.5556995868682861,
+    "identity.block.21.text": 0.0,
+    "full_replacement.block.21.text": 0.4473622441291809,
+    "name_and_suffix.taps": 0.0,
+    "after_session": 0.0
+  }
+}
