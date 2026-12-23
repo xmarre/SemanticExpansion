@@ -50,11 +50,24 @@ These are hypotheses. The last column states what would refute each one.
 | Scene variety and concept coverage are separate problems | Raw varies more, but does not show the listed plants more often | A larger Raw sample with clearly more listed concepts |
 | The species errors come from something that both models share: base training, the text encoder or its FP8 rounding | Same errors in both models | Correct species with the full-precision encoder, or in one of the models |
 
-The pilot does not establish a gap. Zero of 16 images still allows a rate of up to 17%, and zero of 8 up to 31% (one-sided 95% bounds). It also does not show what makes Turbo uniform, because weights, step count and guidance all differ.
+The pilot does not establish a gap. Zero of 16 images still allows a rate of up to 17%, and zero of 8 up to 31% (one-sided 95% bounds).
+
+## Follow-up: where Turbo's uniform layout comes from
+
+Two diagnostic arms used `tropical plants` with the same seeds 0 to 7, at commit `9be2822`. No sample failed. The reader knew the arms.
+
+| Arm | Scenes | Banana-like plant is the main subject | Listed plants visible | Quality |
+|---|---|---|---|---|
+| Turbo native | uniform | 8 of 8 | Monstera in 4 | clean |
+| `raw-then-turbo`: Raw from sigma 1 to 0.957, then 7 Turbo steps | mostly uniform. One of 8 clearly keeps Raw's layout | 5 of 8, 2 doubtful | Monstera in 5 | clean |
+| Raw native | varied | about 3 of 8 | none clearly | tangled leaves in some |
+| `raw-g0`: Raw without guidance | most varied | 1 of 8 | none clearly | clearly worse, with drift away from the prompt |
+
+- The hypothesis that Turbo's first step alone sets the uniform layout is not supported. Most of the narrowing happens after sigma 0.957.
+- Missing guidance does not make Raw uniform. Turbo also runs without guidance, so guidance alone does not explain Turbo's uniformity. The distilled weights, the step count or both remain.
+- The most varied arm shows none of the six plants. This again separates scene variety from concept coverage. Part of its variety is lower fidelity to the prompt.
+- The test covers one early hand-over point. A later hand-over could keep more of Raw's layout.
 
 ## Next decisive step
 
-Run `raw-then-turbo` and `raw-g0` on the same 8 generic seeds.
-
-- If `raw-then-turbo` restores the variety, the first Turbo step sets the uniform layout.
-- If `raw-g0` is as varied as native Raw, guidance does not explain Raw's variety, and the distilled weights or the step count remain.
+Judge all pilot images with the calibrated judge. Compare its verdicts with the visual counts above before the main measurement, because its error on generated images is unknown.
