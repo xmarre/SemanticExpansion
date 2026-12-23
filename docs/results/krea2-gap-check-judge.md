@@ -14,6 +14,6 @@ For each plant, take its highest raw score over the whole image and four crops. 
 - **Philodendron:** the labels leave it undecided between Philodendron and Alocasia. Its raw scores (3.3 and 4.0) are above every generic image (at most 1.7), so the name changes the image, but the species group stays uncertain.
 - **Generic images:** the judge names a plant in 2 of 24, which matches its known weakness in wide scenes. The absence of plants there rests on the blind labels and on the low raw scores, not on these verdicts.
 
-The largest gaps between named and generic images are for moth orchid, papaya, cacao, lantana, hibiscus, bromeliad and tree fern. These plants suit a test of a mechanism that should make missing plants appear.
+The largest gaps between the lowest named and the highest generic score are for lantana (12.2), cacao (10.9), papaya (10.9), moth orchid (8.7), Alocasia (6.3) and bougainvillea (5.9). These plants suit a test of a mechanism that should make missing plants appear.
 
 Data: `results/krea2-gap-check/judge_scores.jsonl`. The scores are not corrected for differences between plants, so compare one plant across images and not plants with each other.
