@@ -2,7 +2,8 @@
 
 ``check`` tests the tools on the loaded model without a judge. ``plan`` writes and counts the intervention records.
 ``run`` generates every arm of a plan and can be repeated to continue. ``capture`` generates unchanged images and keeps
-their internal states. ``probe`` predicts the judged concept from those states.
+their internal states. ``probe`` predicts the judged concepts from those states. ``score`` compares judged
+arms with their controls.
 All models are local files. No command downloads anything. See ``docs/experiments/krea2-swaps.md``.
 """
 
@@ -16,7 +17,7 @@ from pathlib import Path
 
 from semantic_expansion import generate, records
 from semantic_expansion.baseline import ARMS, Krea2Sampler, load_hierarchies, named_concepts
-from semantic_expansion.interventions import design, probe
+from semantic_expansion.interventions import design, probe, score
 from semantic_expansion.interventions.rows import PromptRows
 
 EXPERIMENT_ID = "krea2-swaps"
@@ -216,14 +217,27 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("probe")
     p.add_argument("run_dir", type=Path)
     p.add_argument("judgments", type=Path, help="judgment JSON Lines file")
-    p.add_argument("--level", choices=("concept_id", "group_id"), default="concept_id")
+    p.add_argument("--concepts", type=Path, default=root / "concepts")
+    p.add_argument("--level", choices=("concept_id", "group"), default="concept_id")
+    p.add_argument("--output", type=Path, required=True)
+    p = sub.add_parser("score")
+    p.add_argument("--variant", choices=("raw", "turbo"), required=True)
+    p.add_argument("--concept-ids", nargs="+", required=True)
+    p.add_argument("--judge-id", default="siglip2-so400m14-384")
+    p.add_argument("--runs", type=Path, default=root / "runs")
     p.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
 
-    if args.command == "probe":
-        labels = probe.primary_concepts(records.load("judgment", args.judgments), args.level)
-        images = records.load("image", args.run_dir / "images.jsonl")
-        result = probe.report(args.run_dir / "features", labels, images)
+    if args.command in ("probe", "score"):
+        if args.command == "probe":
+            shown = {j["image_id"]: score.shown_concepts(j) for j in records.load("judgment", args.judgments)}
+            hierarchies = load_hierarchies(args.concepts, ["development"])
+            units = {c["concept_id"]: c[args.level] for h in hierarchies for c in h["concepts"]}
+            images = records.load("image", args.run_dir / "images.jsonl")
+            result = probe.report(args.run_dir / "features", shown, images, units)
+        else:
+            prefix = f"{EXPERIMENT_ID}.{args.variant}"
+            result = [score.score_pair(args.runs, prefix, c, args.judge_id) for c in args.concept_ids]
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, indent=2) + "\n", "utf-8")
         return 0

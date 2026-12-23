@@ -10,7 +10,7 @@ import torch
 
 from semantic_expansion import records
 from semantic_expansion.backends import krea2 as k2
-from semantic_expansion.interventions import checks, compile, design, probe, run
+from semantic_expansion.interventions import checks, compile, design, probe, run, score
 from semantic_expansion.interventions.rows import PromptRows, plan_rows, stack_plans
 from semantic_expansion.interventions.session import AttentionCut, Capture, Session, Site, StateEdit
 from semantic_expansion.interventions.values import row_writer, tap_permutation
@@ -493,3 +493,83 @@ def test_checks_and_arms_run_in_bfloat16(transformer):
     for record in (swap("text_in", "generic", "name", ("suffix",), strength=0.5), swap("block.01.text", "generic", "name", ("suffix",), mode="random")):
         out = compile.denoise_with(record, model, encode16, rows_of, [text], [1], CONFIG, None, torch.bfloat16, "cpu")
         assert out.dtype == torch.bfloat16 and out.isfinite().all()
+
+
+def judgment(image_id, concepts):
+    entities = [{"resolution": "concept" if c else "category_only", "concept_id": c, "group_id": None, "label": None,
+                 "confidence": 1.0, "prominence": p} for c, p in concepts]  # fmt: skip
+    return {"schema_version": "1.0", "image_id": image_id, "judge_id": "j", "judge_version": "1",
+            "hierarchy_id": "tropical-plants", "blinded": True, "abstained": False, "identity": {"entities": entities},
+            "fidelity": None, "context": None, "hybrid": None, "quality": None}  # fmt: skip
+
+
+def image(run_id, prompt_id, seed, status="ok"):
+    ok = status == "ok"
+    return {"schema_version": "1.0", "image_id": f"{run_id}.s{seed}", "run_id": run_id, "prompt_id": prompt_id,
+            "seed": seed, "status": status, "failure": None if ok else "non-finite output", "path": "x.png" if ok else None,
+            "sha256": "0" * 64 if ok else None, "batch_id": "b", "batch_size": 1, "batch_index": 0, "wall_time_s": 1.0}  # fmt: skip
+
+
+@pytest.mark.parametrize("p", [(0.4, 0.3, 0.1, 0.2), (0.05, 0.6, 0.05, 0.3), (0.1, 0.1, 0.1, 0.7), (0.0, 0.5, 0.0, 0.5)])
+def test_paired_interval_covers_the_true_difference(p):
+    """Exact coverage at 16 seeds, from every possible table. ``p`` holds both, first only, second only, neither."""
+    from math import factorial
+
+    n, covered = 16, 0.0
+    for a in range(n + 1):
+        for b in range(n + 1 - a):
+            for c in range(n + 1 - a - b):
+                d = n - a - b - c
+                weight = factorial(n) / (factorial(a) * factorial(b) * factorial(c) * factorial(d))
+                weight *= p[0] ** a * p[1] ** b * p[2] ** c * p[3] ** d
+                first = [True] * (a + b) + [False] * (c + d)
+                second = [True] * a + [False] * b + [True] * c + [False] * d
+                found = score.paired_difference(first, second)
+                covered += weight * (found["low"] <= p[1] - p[2] <= found["high"])
+    assert covered >= 0.93
+
+
+def test_paired_interval_of_equal_arms_contains_zero():
+    same = score.paired_difference([True, False] * 8, [True, False] * 8)
+    assert same["low"] <= 0 <= same["high"]
+
+
+def test_score_uses_crops_and_keeps_failures(tmp_path):
+    pair_id = "plants.heliconia"
+    records_ = {r["intervention_id"]: r for r in design.factorial(PAIR, ROWS, "taps")}
+    treatment = next(r for r in records_.values() if r["claim"] == "sufficiency")
+    control = records_[treatment["controls"][2]["intervention_id"]]
+
+    def write(run_id, prompt_id, shown, failed=()):
+        folder = tmp_path / run_id
+        records.append("image", folder / "images.jsonl", [image(run_id, prompt_id, s, "failed" if s in failed else "ok") for s in range(4)])
+        rows = [judgment(f"{run_id}.s{s}", [(None, "primary"), (pair_id if s in shown else None, "secondary")]) for s in range(4) if s not in failed]
+        records.append("judgment", folder / "judgments" / "j.jsonl", rows)
+        return folder
+
+    write(f"p.{pair_id}.reference", f"{pair_id}.generic", ())
+    for record, shown, failed in ((treatment, (0, 1, 2), (3,)), (control, (0,), ())):
+        folder = write(f"p.{record['intervention_id']}", f"{pair_id}.generic", shown, failed)
+        (folder / "intervention.json").write_text(json.dumps(record))
+    result = score.score_pair(tmp_path, "p", pair_id, "j")
+    arm = result["arms"][treatment["intervention_id"]]
+    assert (arm["shown"], arm["n"]) == (3, 4) and arm["minus_unchanged"]["estimate"] == 0.75
+    assert [c["difference"]["estimate"] for c in arm["minus_controls"]] == [0.5]
+    assert len(arm["missing_controls"]) == len(treatment["controls"]) - 1
+    (tmp_path / f"p.{control['intervention_id']}" / "judgments" / "j.jsonl").write_text("")
+    with pytest.raises(records.RecordError, match="no judgment"):
+        score.score_pair(tmp_path, "p", pair_id, "j")
+
+
+def test_probe_report_asks_one_question_per_unit(tmp_path):
+    rng, images, shown = np.random.default_rng(0), [], {}
+    direction = rng.normal(size=40)
+    for s in range(30):
+        images.append(image("r", "g", s))
+        shown[f"r.s{s}"] = ({"a"} if s % 2 else set()) | ({"b"} if s < 2 else set())
+        np.savez(tmp_path / f"g.s{s}.npz", **{"block.00.text@0": rng.normal(size=40) + 3 * (s % 2) * direction})
+    result = probe.report(tmp_path, shown, images, {"a": "a", "b": "b"}, permutations=100)
+    assert result["tested"] == ["a"] and result["counts"] == {"a": 15, "b": 2}
+    assert result["states"]["a"]["block.00.text@0"]["p_value"] < 0.05
+    with pytest.raises(ValueError, match="no judgment"):
+        probe.report(tmp_path, {}, images, {"a": "a"})

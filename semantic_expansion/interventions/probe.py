@@ -118,23 +118,28 @@ def predict(
     return {**base, "balanced_accuracy": observed, "chance": 1 / len(kept_names), "p_value": p}
 
 
-def primary_concepts(judgments: Sequence[dict], level: str = "concept_id") -> dict[str, str]:
-    """Return one label per image. Images without exactly one primary concept or group are left out."""
-    result = {}
-    for judgment in judgments:
-        entities = (judgment["identity"] or {"entities": []})["entities"]
-        found = {e[level] for e in entities if e["prominence"] == "primary" and e[level] is not None}
-        if len(found) == 1 and not judgment["abstained"]:
-            result[judgment["image_id"]] = found.pop()
-    return result
+def report(
+    feature_dir: Path, shown: dict[str, set[str]], images: Sequence[dict], units: dict[str, str], **options
+) -> dict:
+    """Predict for each concept or group whether the judge names it in any view of an image.
 
-
-def report(feature_dir: Path, image_labels: dict[str, str], images: Sequence[dict], **options) -> dict:
-    """Run ``predict`` for every stored state. Images without a label are counted."""
-    rows = [i for i in images if i["status"] == "ok" and i["image_id"] in image_labels]
-    if not rows:
-        raise ValueError("no image has a label")
-    files = [np.load(feature_dir / f"{i['prompt_id']}.s{i['seed']}.npz") for i in rows]
-    labels = [image_labels[i["image_id"]] for i in rows]
-    result = {key: predict(np.stack([f[key] for f in files]), labels, **options) for key in files[0].files}
-    return {"labelled": len(rows), "unlabelled": len(images) - len(rows), "states": result}
+    ``shown`` maps image ids to concept ids, and ``units`` maps concept ids to the unit to predict. One image can show
+    several units, so every unit is a separate yes/no question. "No" includes names that the judge missed, which
+    weakens a real signal. Units with too few images on one side are listed and not tested.
+    """
+    rows = [i for i in images if i["status"] == "ok"]
+    if missing := [i["image_id"] for i in rows if i["image_id"] not in shown]:
+        raise ValueError(f"{len(missing)} images have no judgment, e.g. {missing[0]}")
+    present = [{units[c] for c in shown[i["image_id"]]} for i in rows]
+    counts = {unit: sum(unit in p for p in present) for unit in sorted(set(units.values()))}
+    least = options.get("min_count", 5)
+    tested = [unit for unit, k in counts.items() if least <= k <= len(rows) - least]
+    result: dict[str, dict] = {unit: {} for unit in tested}
+    if tested:
+        files = [np.load(feature_dir / f"{i['prompt_id']}.s{i['seed']}.npz") for i in rows]
+        for key in files[0].files:
+            features = np.stack([f[key] for f in files])
+            for unit in tested:
+                labels = ["shown" if unit in p else "not_shown" for p in present]
+                result[unit][key] = predict(features, labels, **options)
+    return {"images": len(rows), "counts": counts, "tested": tested, "states": result}

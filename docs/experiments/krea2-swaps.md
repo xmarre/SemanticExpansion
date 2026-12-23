@@ -68,7 +68,7 @@ The `mixture` option builds two arms from the same donor states at the suffix:
 - Compare text rows with image rows at the same block and step.
 - Early prediction from image rows, with chance-level prediction from text rows, supports selection on the image side.
 - A prediction shows that the information is present. Only a swap or a cut shows that the model uses it.
-- Concepts with fewer than 5 images are dropped and listed. If one concept dominates, use `--level group_id`, or report that the test is not possible.
+- One image can show several plants, so each concept is a separate yes/no question. A concept that appears in fewer than 5 images, or is absent from fewer than 5, is listed and not tested. For rare concepts use `--level group`, or report that the test is not possible.
 - The tests over blocks and steps are many. Treat single small p-values as exploratory and confirm them on new seeds.
 
 ## Order and decision rules
@@ -86,10 +86,17 @@ The `mixture` option builds two arms from the same donor states at the suffix:
 | Controls work as well as the treatment | The effect is not specific. No claim |
 | Cut from the image leaves the concept mix unchanged | Seed-dependent text rows are not needed for the choice. Lower the priority of methods that act on them |
 
-A treatment supports a claim when its rate of the target concept exceeds the rate of every matched control, with the 95% interval of the difference above zero after correction for judge error, and without a rise in hybrids or damaged images. The interval must resample seeds, because arms share seeds. With 16 seeds only large differences are detectable, so treat 16 as screening and confirm with new seeds.
+`score` counts an image as showing the target when the [calibrated judge](../judge-calibration.md) names it in the whole image or in any crop. The whole-image verdict alone is usually empty for scenes with several plants. The rate is a lower estimate, because the judge misses names. An unnamed image does not show that the concept is absent.
+
+- **Sufficiency** is supported when the rate exceeds that of every content and perturbation control, with the 95% paired interval of each difference above zero.
+- **Necessity** is supported when the rate falls below that of the random control and of the unchanged named prompt, with both intervals below zero.
+- Both need stable image quality and no rise in hybrids. The identity judge measures neither, so they need the separate questionnaire or human review.
+
+The arms share seeds, so the intervals are for paired rates. They are not corrected for judge error. Equal misses in both arms shrink a difference. An intervention that changes how recognizable a plant is could also create one, so inspect the comparison sheet. The judge's error on generated images must be measured before a claim. With 16 seeds only large differences are detectable: treat 16 as screening and confirm with new seeds.
 
 ## Limits
 
+- Bird of paradise and traveller's palm are confusable for the judge. Do not use one as a control for the other.
 - The unrelated donor may appear next to the plants. Judge the target concept, not the overall image change.
 - The named text ends in a noun phrase and changes scale and framing as well as identity. The filler donor reduces this difference and does not remove it.
 - The conditional pass is changed, the unconditional pass is not. On Raw, guidance multiplies the effect of the change. Turbo has no unconditional pass.
@@ -105,6 +112,7 @@ python -m semantic_expansion.interventions.run check --variant turbo <models> --
 python -m semantic_expansion.interventions.run run --variant turbo <models> --plan <plan.json>
 python -m semantic_expansion.interventions.run capture --variant turbo <models> --hierarchies tropical-plants
 python -m semantic_expansion.interventions.run probe runs/<capture run> <judgments.jsonl> --output results/<name>.json
+python -m semantic_expansion.interventions.run score --variant turbo --concept-ids tropical-plants.alocasia --output results/<name>.json
 ```
 
 `<models>` stands for `--weights <file> --text-encoder <file> --tokenizer <folder> --vae <file>`. The files are the same as for the baseline. All models must be local, and no command downloads anything. The transformer must be full precision. With a scaled FP8 text encoder the runs are marked `native_config: false`, because its rounding error is part of the states under test.
