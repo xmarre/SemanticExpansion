@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xmarre/SemanticExpansion/schemas/concept_hierarchy.schema.json",
+  "title": "concept_hierarchy",
+  "description": "One generic category with its checkable subordinate concepts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "hierarchy_id",
+    "domain",
+    "split",
+    "generic_prompt",
+    "membership_rule",
+    "concepts"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "hierarchy_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "domain": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "split": {
+      "enum": [
+        "development",
+        "validation",
+        "heldout"
+      ]
+    },
+    "generic_prompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generic_paraphrases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "membership_rule": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What counts as a valid member, including members that are not listed"
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "group_id",
+          "label"
+        ],
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "concept_id",
+          "prompt_name",
+          "group",
+          "visual_cues",
+          "lookalikes",
+          "withheld"
+        ],
+        "properties": {
+          "concept_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$",
+            "description": "Globally unique, prefixed with the hierarchy id: <hierarchy_id>.<slug>"
+          },
+          "prompt_name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Exact noun phrase used in explicit prompts"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "group": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$",
+            "description": "Coarser visual group. A judge that cannot name the concept may still resolve the group."
+          },
+          "visual_cues": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 2,
+            "description": "Cues visible in an image. Used for fidelity scoring, never for generation prompts."
+          },
+          "lookalikes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            },
+            "description": "Concepts in the same hierarchy that a judge may confuse with this one"
+          },
+          "withheld": {
+            "type": "boolean",
+            "description": "True: the concept may be evaluated but never used to build or tune an intervention or a judge"
+          },
+          "reference": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "key"
+                ],
+                "properties": {
+                  "source": {
+                    "enum": [
+                      "inaturalist",
+                      "openimages"
+                    ]
+                  },
+                  "key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "scope_note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ],
+            "description": "Where real calibration photos come from. Null: no reference source, so identity verdicts for the concept are uncalibrated."
+          }
+        }
+      },
+      "minItems": 4
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
