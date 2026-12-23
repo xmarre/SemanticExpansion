@@ -252,11 +252,7 @@
       ],
       "lookalikes": [],
       "withheld": false,
-      "reference": {
-        "source": "openimages",
-        "key": "/m/0fkqd",
-        "scope_note": "linen"
-      }
+      "reference": null
     },
     {
       "concept_id": "fabrics.corduroy",
@@ -271,11 +267,7 @@
         "fabrics.velvet"
       ],
       "withheld": false,
-      "reference": {
-        "source": "openimages",
-        "key": "/m/046v6z",
-        "scope_note": "corduroy"
-      }
+      "reference": null
     },
     {
       "concept_id": "fabrics.lace",

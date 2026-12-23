@@ -34,6 +34,7 @@ Rules that the schema cannot express:
 | `semantic_expansion/judge/`, `metrics.py` | Judge, calibration and coverage statistics |
 | `semantic_expansion/backends/` | Model-specific generation code |
 | `semantic_expansion/interventions/` | Internal interventions |
+| `docs/evaluation-protocol.md` | Dimensions, statistics and acceptance rules |
 | `concepts/`, `calibration/` | Hierarchies and measured judge error |
 | `docs/literature/`, `docs/architecture/` | Literature findings and source-code facts |
 

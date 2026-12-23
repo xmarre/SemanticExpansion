@@ -215,11 +215,7 @@
         "buildings.yurt"
       ],
       "withheld": false,
-      "reference": {
-        "source": "openimages",
-        "key": "/m/016bql",
-        "scope_note": "igloo"
-      }
+      "reference": null
     },
     {
       "concept_id": "buildings.yurt",
