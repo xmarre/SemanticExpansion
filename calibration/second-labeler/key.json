@@ -1,0 +1,482 @@
+{
+ "q00": {
+  "stratum": "generic",
+  "labels": "results/krea2-phrase-check/blind_labels.jsonl",
+  "image_id": "41b977",
+  "source": "krea2-baseline.phrase-check.turbo-native.landforms.paraphrase0.s31",
+  "run_id": "krea2-baseline.phrase-check.turbo-native",
+  "path": "images/landforms.paraphrase0.s31.png"
+ },
+ "q01": {
+  "stratum": "generic",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "b26a58",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.generic.s23",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.generic.s23.png"
+ },
+ "q02": {
+  "stratum": "intervention",
+  "labels": "results/krea2-swaps/name-space/blind_labels.jsonl",
+  "image_id": "img018",
+  "source": "krea2-name-space.turbo.tropical-plants.pool.taps.added-sampled-other.tropical-plants.pool.generic.s21",
+  "run_id": "krea2-name-space.turbo.tropical-plants.pool.taps.added-sampled-other",
+  "path": "images/tropical-plants.pool.generic.s21.png"
+ },
+ "q03": {
+  "stratum": "named",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "8312cc",
+  "source": "krea2-baseline.second-gap-check.turbo-native.landforms.incategory.sea-cave.s17",
+  "run_id": "krea2-baseline.second-gap-check.turbo-native",
+  "path": "images/landforms.incategory.sea-cave.s17.png"
+ },
+ "q04": {
+  "stratum": "generic",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "596e07",
+  "source": "krea2-baseline.second-gap-check.turbo-native.tropical-plants.paraphrase1.s30",
+  "run_id": "krea2-baseline.second-gap-check.turbo-native",
+  "path": "images/tropical-plants.paraphrase1.s30.png"
+ },
+ "q05": {
+  "stratum": "generic",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "e0a976",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.generic.s18",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.generic.s18.png"
+ },
+ "q06": {
+  "stratum": "intervention",
+  "labels": "results/krea2-swaps/amplify/blind_labels.jsonl",
+  "image_id": "img043",
+  "source": "krea2-amplify.turbo.tropical-plants.pool.block.14.text.amplified-x8.tropical-plants.pool.generic.s16",
+  "run_id": "krea2-amplify.turbo.tropical-plants.pool.block.14.text.amplified-x8",
+  "path": "images/tropical-plants.pool.generic.s16.png"
+ },
+ "q07": {
+  "stratum": "named",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "0ce62f",
+  "source": "krea2-baseline.second-gap-check.turbo-native.landforms.incategory.lava-tube.s17",
+  "run_id": "krea2-baseline.second-gap-check.turbo-native",
+  "path": "images/landforms.incategory.lava-tube.s17.png"
+ },
+ "q08": {
+  "stratum": "named",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "a01c45",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.incategory.fan-palm.s16",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.incategory.fan-palm.s16.png"
+ },
+ "q09": {
+  "stratum": "intervention",
+  "labels": "results/krea2-swaps/name-space/blind_labels.jsonl",
+  "image_id": "img030",
+  "source": "krea2-name-space.turbo.tropical-plants.pool.taps.added-mean-plants.tropical-plants.pool.generic.s21",
+  "run_id": "krea2-name-space.turbo.tropical-plants.pool.taps.added-mean-plants",
+  "path": "images/tropical-plants.pool.generic.s21.png"
+ },
+ "q10": {
+  "stratum": "intervention",
+  "labels": "results/krea2-swaps/name-space/blind_labels.jsonl",
+  "image_id": "img074",
+  "source": "krea2-name-space.turbo.tropical-plants.pool.taps.added-sampled-other.tropical-plants.pool.generic.s23",
+  "run_id": "krea2-name-space.turbo.tropical-plants.pool.taps.added-sampled-other",
+  "path": "images/tropical-plants.pool.generic.s23.png"
+ },
+ "q11": {
+  "stratum": "intervention",
+  "labels": "results/krea2-swaps/added-tokens/blind_labels.jsonl",
+  "image_id": "img042",
+  "source": "krea2-added-tokens.turbo.tropical-plants.cacao.taps.added-compact.tropical-plants.cacao.generic.s17",
+  "run_id": "krea2-added-tokens.turbo.tropical-plants.cacao.taps.added-compact",
+  "path": "images/tropical-plants.cacao.generic.s17.png"
+ },
+ "q12": {
+  "stratum": "intervention",
+  "labels": "results/krea2-swaps/added-tokens/blind_labels.jsonl",
+  "image_id": "img036",
+  "source": "krea2-added-tokens.turbo.tropical-plants.pool.taps.added-mean.tropical-plants.pool.generic.s17",
+  "run_id": "krea2-added-tokens.turbo.tropical-plants.pool.taps.added-mean",
+  "path": "images/tropical-plants.pool.generic.s17.png"
+ },
+ "q13": {
+  "stratum": "named",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "626ab8",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.incategory.bougainvillea.s17",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.incategory.bougainvillea.s17.png"
+ },
+ "q14": {
+  "stratum": "named",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "660fda",
+  "source": "krea2-baseline.second-gap-check.turbo-native.landforms.incategory.natural-arch.s16",
+  "run_id": "krea2-baseline.second-gap-check.turbo-native",
+  "path": "images/landforms.incategory.natural-arch.s16.png"
+ },
+ "q15": {
+  "stratum": "generic",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "2ceba1",
+  "source": "krea2-baseline.second-gap-check.turbo-native.landforms.generic.s38",
+  "run_id": "krea2-baseline.second-gap-check.turbo-native",
+  "path": "images/landforms.generic.s38.png"
+ },
+ "q16": {
+  "stratum": "generic",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "c94f51",
+  "source": "krea2-baseline.second-gap-check.turbo-native.tropical-plants.paraphrase1.s34",
+  "run_id": "krea2-baseline.second-gap-check.turbo-native",
+  "path": "images/tropical-plants.paraphrase1.s34.png"
+ },
+ "q17": {
+  "stratum": "named",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "11cee7",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.incategory.lantana.s17",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.incategory.lantana.s17.png"
+ },
+ "q18": {
+  "stratum": "generic",
+  "labels": "results/krea2-phrase-check/blind_labels.jsonl",
+  "image_id": "08a47d",
+  "source": "krea2-baseline.phrase-check.turbo-native.landforms.paraphrase2.s30",
+  "run_id": "krea2-baseline.phrase-check.turbo-native",
+  "path": "images/landforms.paraphrase2.s30.png"
+ },
+ "q19": {
+  "stratum": "generic",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "34adc1",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.generic.s16",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.generic.s16.png"
+ },
+ "q20": {
+  "stratum": "named",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "e8c263",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.incategory.alocasia.s16",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.incategory.alocasia.s16.png"
+ },
+ "q21": {
+  "stratum": "intervention",
+  "labels": "results/krea2-swaps/added-tokens/blind_labels.jsonl",
+  "image_id": "img037",
+  "source": "krea2-added-tokens.turbo.tropical-plants.pool.taps.added-compact.tropical-plants.pool.generic.s21",
+  "run_id": "krea2-added-tokens.turbo.tropical-plants.pool.taps.added-compact",
+  "path": "images/tropical-plants.pool.generic.s21.png"
+ },
+ "q22": {
+  "stratum": "generic",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "31dc52",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.generic.s26",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.generic.s26.png"
+ },
+ "q23": {
+  "stratum": "intervention",
+  "labels": "results/krea2-swaps/added-tokens/blind_labels.jsonl",
+  "image_id": "img005",
+  "source": "krea2-added-tokens.turbo.tropical-plants.papaya.taps.added-tokens.tropical-plants.papaya.generic.s16",
+  "run_id": "krea2-added-tokens.turbo.tropical-plants.papaya.taps.added-tokens",
+  "path": "images/tropical-plants.papaya.generic.s16.png"
+ },
+ "q24": {
+  "stratum": "generic",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "2b905c",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.generic.s24",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.generic.s24.png"
+ },
+ "q25": {
+  "stratum": "intervention",
+  "labels": "results/krea2-swaps/amplify/blind_labels.jsonl",
+  "image_id": "img027",
+  "source": "krea2-amplify.turbo.tropical-plants.pool.block.07.text.amplified-x8.tropical-plants.pool.generic.s17",
+  "run_id": "krea2-amplify.turbo.tropical-plants.pool.block.07.text.amplified-x8",
+  "path": "images/tropical-plants.pool.generic.s17.png"
+ },
+ "q26": {
+  "stratum": "named",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "993a38",
+  "source": "krea2-baseline.second-gap-check.turbo-native.landforms.incategory.crater-lake.s17",
+  "run_id": "krea2-baseline.second-gap-check.turbo-native",
+  "path": "images/landforms.incategory.crater-lake.s17.png"
+ },
+ "q27": {
+  "stratum": "named",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "0fd41b",
+  "source": "krea2-baseline.second-gap-check.turbo-native.landforms.incategory.oxbow-lake.s17",
+  "run_id": "krea2-baseline.second-gap-check.turbo-native",
+  "path": "images/landforms.incategory.oxbow-lake.s17.png"
+ },
+ "q28": {
+  "stratum": "generic",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "5a2254",
+  "source": "krea2-baseline.second-gap-check.turbo-native.tropical-plants.paraphrase1.s26",
+  "run_id": "krea2-baseline.second-gap-check.turbo-native",
+  "path": "images/tropical-plants.paraphrase1.s26.png"
+ },
+ "q29": {
+  "stratum": "named",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "2d372a",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.incategory.hibiscus.s17",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.incategory.hibiscus.s17.png"
+ },
+ "q30": {
+  "stratum": "generic",
+  "labels": "results/krea2-phrase-check/blind_labels.jsonl",
+  "image_id": "ed36eb",
+  "source": "krea2-baseline.phrase-check.turbo-native.landforms.paraphrase0.s37",
+  "run_id": "krea2-baseline.phrase-check.turbo-native",
+  "path": "images/landforms.paraphrase0.s37.png"
+ },
+ "q31": {
+  "stratum": "intervention",
+  "labels": "results/krea2-swaps/amplify/blind_labels.jsonl",
+  "image_id": "img035",
+  "source": "krea2-amplify.turbo.tropical-plants.pool.block.14.text.random-x8.tropical-plants.pool.generic.s21",
+  "run_id": "krea2-amplify.turbo.tropical-plants.pool.block.14.text.random-x8",
+  "path": "images/tropical-plants.pool.generic.s21.png"
+ },
+ "q32": {
+  "stratum": "generic",
+  "labels": "results/krea2-phrase-check/blind_labels.jsonl",
+  "image_id": "858994",
+  "source": "krea2-baseline.phrase-check.turbo-native.landforms.paraphrase2.s22",
+  "run_id": "krea2-baseline.phrase-check.turbo-native",
+  "path": "images/landforms.paraphrase2.s22.png"
+ },
+ "q33": {
+  "stratum": "generic",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "35bde6",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.generic.s20",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.generic.s20.png"
+ },
+ "q34": {
+  "stratum": "generic",
+  "labels": "results/krea2-phrase-check/blind_labels.jsonl",
+  "image_id": "db76a5",
+  "source": "krea2-baseline.phrase-check.turbo-native.landforms.paraphrase2.s37",
+  "run_id": "krea2-baseline.phrase-check.turbo-native",
+  "path": "images/landforms.paraphrase2.s37.png"
+ },
+ "q35": {
+  "stratum": "intervention",
+  "labels": "results/krea2-swaps/added-tokens/blind_labels.jsonl",
+  "image_id": "img055",
+  "source": "krea2-added-tokens.turbo.tropical-plants.pool.taps.added-compact.tropical-plants.pool.generic.s22",
+  "run_id": "krea2-added-tokens.turbo.tropical-plants.pool.taps.added-compact",
+  "path": "images/tropical-plants.pool.generic.s22.png"
+ },
+ "q36": {
+  "stratum": "intervention",
+  "labels": "results/krea2-swaps/amplify/blind_labels.jsonl",
+  "image_id": "img006",
+  "source": "krea2-amplify.turbo.tropical-plants.pool.block.07.text.random-x8.tropical-plants.pool.generic.s20",
+  "run_id": "krea2-amplify.turbo.tropical-plants.pool.block.07.text.random-x8",
+  "path": "images/tropical-plants.pool.generic.s20.png"
+ },
+ "q37": {
+  "stratum": "named",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "39c295",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.incategory.moth-orchid.s17",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.incategory.moth-orchid.s17.png"
+ },
+ "q38": {
+  "stratum": "named",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "1bf075",
+  "source": "krea2-baseline.second-gap-check.turbo-native.landforms.incategory.stalactites.s17",
+  "run_id": "krea2-baseline.second-gap-check.turbo-native",
+  "path": "images/landforms.incategory.stalactites.s17.png"
+ },
+ "q39": {
+  "stratum": "named",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "3e3e03",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.incategory.birds-nest-fern.s17",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.incategory.birds-nest-fern.s17.png"
+ },
+ "q40": {
+  "stratum": "named",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "c7a19a",
+  "source": "krea2-baseline.second-gap-check.turbo-native.landforms.incategory.canyon.s17",
+  "run_id": "krea2-baseline.second-gap-check.turbo-native",
+  "path": "images/landforms.incategory.canyon.s17.png"
+ },
+ "q41": {
+  "stratum": "named",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "e35c90",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.incategory.banana.s16",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.incategory.banana.s16.png"
+ },
+ "q42": {
+  "stratum": "named",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "cac3eb",
+  "source": "krea2-baseline.second-gap-check.turbo-native.landforms.incategory.geyser.s16",
+  "run_id": "krea2-baseline.second-gap-check.turbo-native",
+  "path": "images/landforms.incategory.geyser.s16.png"
+ },
+ "q43": {
+  "stratum": "intervention",
+  "labels": "results/krea2-swaps/name-space/blind_labels.jsonl",
+  "image_id": "img047",
+  "source": "krea2-name-space.turbo.tropical-plants.cacao.taps.added-span.tropical-plants.cacao.generic.s19",
+  "run_id": "krea2-name-space.turbo.tropical-plants.cacao.taps.added-span",
+  "path": "images/tropical-plants.cacao.generic.s19.png"
+ },
+ "q44": {
+  "stratum": "generic",
+  "labels": "results/krea2-phrase-check/blind_labels.jsonl",
+  "image_id": "1c1c60",
+  "source": "krea2-baseline.phrase-check.turbo-native.landforms.paraphrase0.s17",
+  "run_id": "krea2-baseline.phrase-check.turbo-native",
+  "path": "images/landforms.paraphrase0.s17.png"
+ },
+ "q45": {
+  "stratum": "generic",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "d9e33a",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.generic.s22",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.generic.s22.png"
+ },
+ "q46": {
+  "stratum": "generic",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "2c291f",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.generic.s30",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.generic.s30.png"
+ },
+ "q47": {
+  "stratum": "generic",
+  "labels": "results/krea2-phrase-check/blind_labels.jsonl",
+  "image_id": "173ef8",
+  "source": "krea2-baseline.phrase-check.turbo-native.landforms.paraphrase0.s19",
+  "run_id": "krea2-baseline.phrase-check.turbo-native",
+  "path": "images/landforms.paraphrase0.s19.png"
+ },
+ "q48": {
+  "stratum": "intervention",
+  "labels": "results/krea2-swaps/name-space/blind_labels.jsonl",
+  "image_id": "img007",
+  "source": "krea2-name-space.turbo.tropical-plants.pool.taps.added-sampled-other.tropical-plants.pool.generic.s20",
+  "run_id": "krea2-name-space.turbo.tropical-plants.pool.taps.added-sampled-other",
+  "path": "images/tropical-plants.pool.generic.s20.png"
+ },
+ "q49": {
+  "stratum": "generic",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "969259",
+  "source": "krea2-baseline.second-gap-check.turbo-native.landforms.generic.s33",
+  "run_id": "krea2-baseline.second-gap-check.turbo-native",
+  "path": "images/landforms.generic.s33.png"
+ },
+ "q50": {
+  "stratum": "intervention",
+  "labels": "results/krea2-swaps/name-space/blind_labels.jsonl",
+  "image_id": "img016",
+  "source": "krea2-name-space.turbo.tropical-plants.lantana.taps.added-span.tropical-plants.lantana.generic.s19",
+  "run_id": "krea2-name-space.turbo.tropical-plants.lantana.taps.added-span",
+  "path": "images/tropical-plants.lantana.generic.s19.png"
+ },
+ "q51": {
+  "stratum": "named",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "aa3c5d",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.incategory.bromeliad.s17",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.incategory.bromeliad.s17.png"
+ },
+ "q52": {
+  "stratum": "intervention",
+  "labels": "results/krea2-swaps/added-tokens/blind_labels.jsonl",
+  "image_id": "img039",
+  "source": "krea2-added-tokens.turbo.tropical-plants.moth-orchid.taps.added-compact.tropical-plants.moth-orchid.generic.s18",
+  "run_id": "krea2-added-tokens.turbo.tropical-plants.moth-orchid.taps.added-compact",
+  "path": "images/tropical-plants.moth-orchid.generic.s18.png"
+ },
+ "q53": {
+  "stratum": "generic",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "e4848e",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.generic.s29",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.generic.s29.png"
+ },
+ "q54": {
+  "stratum": "generic",
+  "labels": "results/krea2-phrase-check/blind_labels.jsonl",
+  "image_id": "4b39fc",
+  "source": "krea2-baseline.phrase-check.turbo-native.landforms.paraphrase0.s21",
+  "run_id": "krea2-baseline.phrase-check.turbo-native",
+  "path": "images/landforms.paraphrase0.s21.png"
+ },
+ "q55": {
+  "stratum": "generic",
+  "labels": "results/krea2-phrase-check/blind_labels.jsonl",
+  "image_id": "b84291",
+  "source": "krea2-baseline.phrase-check.turbo-native.landforms.paraphrase0.s29",
+  "run_id": "krea2-baseline.phrase-check.turbo-native",
+  "path": "images/landforms.paraphrase0.s29.png"
+ },
+ "q56": {
+  "stratum": "generic",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "d6823f",
+  "source": "krea2-baseline.second-gap-check.turbo-native.tropical-plants.paraphrase1.s31",
+  "run_id": "krea2-baseline.second-gap-check.turbo-native",
+  "path": "images/tropical-plants.paraphrase1.s31.png"
+ },
+ "q57": {
+  "stratum": "named",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "5f72eb",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.incategory.philodendron.s17",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.incategory.philodendron.s17.png"
+ },
+ "q58": {
+  "stratum": "generic",
+  "labels": "results/krea2-second-gap-check/blind_labels.jsonl",
+  "image_id": "af0a4f",
+  "source": "krea2-baseline.second-gap-check.turbo-native.landforms.generic.s31",
+  "run_id": "krea2-baseline.second-gap-check.turbo-native",
+  "path": "images/landforms.generic.s31.png"
+ },
+ "q59": {
+  "stratum": "generic",
+  "labels": "results/krea2-gap-check/blind_labels_v2.jsonl",
+  "image_id": "44f191",
+  "source": "krea2-baseline.gap-check.turbo-native.tropical-plants.generic.s21",
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "path": "images/tropical-plants.generic.s21.png"
+ }
+}
