@@ -51,7 +51,7 @@ def encode(texts):
     table = torch.randn(200, 3, 8, generator=torch.Generator().manual_seed(9))
     embeds, masks = torch.zeros(len(texts), 512, 3, 8), []
     for i, text in enumerate(texts):
-        rows = rows_of(PAIR.generic, text)
+        rows = rows_of("a library" if text.startswith("a library") else PAIR.generic, text)
         ids = [*Tokenizer()(text).input_ids, 190, 191, 192, 193, 194]
         state = torch.zeros(3, 8)
         for row, token in zip(sorted(row for group in ("category", "name", "suffix") for row in rows.rows(group)), ids):
@@ -710,6 +710,79 @@ def test_label_decision_of_the_category_screen(tmp_path, named, own, random, oth
     path.write_text("\n".join(map(json.dumps, labels[1:])))
     with pytest.raises(records.RecordError, match="no label"):
         score.label_report(tmp_path, "p", [target, second], path)
+
+
+def added(names, form, site="taps"):
+    return design.added_record("plants.pool", PAIR.generic, "a library", names, form, site, {"x.control": "test"})
+
+
+@pytest.mark.parametrize("site", ["taps", "fusion.layerwise.1", "text_in"])
+def test_added_rows(transformer, site):
+    fern, moss = {"plants.fern": "a green fern"}, {"plants.moss": "a wet moss"}
+    results = {
+        key: edited(transformer, added(names, form, site), config=GUIDED)
+        for key, names, form in (("tokens", fern, "tokens"), ("compact", fern, "compact"), ("moss", moss, "compact"),
+                                 ("set", fern | moss, "compact"), ("mean", fern | moss, "mean"))
+    }  # fmt: skip
+    results["generic"] = sample(transformer, PAIR.generic, config=GUIDED)
+    keys = list(results)
+    assert all(not torch.allclose(results[a], results[b]) for i, a in enumerate(keys) for b in keys[i + 1 :])
+    # The order of the added tokens and the batch must not matter.
+    swapped = edited(transformer, added(moss | fern, "compact", site), config=GUIDED)
+    torch.testing.assert_close(swapped, results["set"], atol=1e-4, rtol=1e-4)
+    single = edited(transformer, added(fern, "tokens", site), seeds=(2,), config=GUIDED)
+    torch.testing.assert_close(single[0], results["tokens"][1], atol=1e-4, rtol=1e-4)
+
+
+def test_added_tokens_from_the_same_context_restore_the_named_rows(transformer):
+    """With the generic prompt as context, only the suffix states differ from the named prompt."""
+    record = design.added_record("plants.pool", PAIR.generic, PAIR.generic, {"x.y": PAIR.name}, "tokens", "taps", {"x.control": "test"})
+    expected = edited(transformer, swap("taps", "generic", "name", ("name",)))
+    torch.testing.assert_close(edited(transformer, record), expected)
+
+
+def test_compact_row_keeps_the_mean_length():
+    state = torch.randn(2, 9, 3, 8)
+    row = compile.compact_rows(state, [4, 6])
+    assert row.shape == (2, 1, 3, 8)
+    torch.testing.assert_close(row.norm(dim=-1)[:, 0], state[:, [4, 6]].norm(dim=-1).mean(1))
+    torch.testing.assert_close(torch.cosine_similarity(row[:, 0], state[:, [4, 6]].mean(1), dim=-1), torch.ones(2, 3))
+
+
+def test_added_token_plan():
+    root = run.Path(run.__file__).resolve().parents[2]
+    plan = json.loads((root / "experiments" / "added-tokens.json").read_text())
+    jobs = run.added_jobs(plan, run.load_hierarchies(root / "concepts", ["development"]))
+    assert sum(len(seeds) for *_, seeds in jobs) == 56 and len({name for name, *_ in jobs}) == len(jobs) == 11
+    assert all(r is None or r["recipient_prompt_id"] == p["prompt_id"] for _, r, p, _ in jobs)
+    with pytest.raises(records.RecordError, match="withheld"):
+        run.added_jobs({**plan, "concept_ids": ["tropical-plants.caladium"]}, run.load_hierarchies(root / "concepts", ["development"]))
+
+
+def test_added_report_counts_targets_and_other_plants(tmp_path):
+    labels = []
+
+    def write(name, record, clear):
+        folder, run_id = tmp_path / f"p.{name}", f"p.{name}"
+        rows = [image(run_id, "x.generic", s) for s in range(4)]
+        records.append("image", folder / "images.jsonl", rows)
+        labels.extend({"image_id": r["image_id"], "clear": c, "banana_like_plant": True} for r, c in zip(rows, clear))
+        if record:
+            (folder / "intervention.json").write_text(json.dumps(record))
+
+    def record(concept, form):
+        return design.added_record(concept, "tropical plants", "a library", {concept: "a fern"}, form, "taps", {"x.c": "test"})
+
+    write("pool.reference", None, [["p.m"], [], [], []])
+    for concept, tokens, compact in (("p.a", 4, 1), ("p.b", 2, 0)):
+        for form, k in (("tokens", tokens), ("compact", compact)):
+            write(f"{concept}.{form}", record(concept, form), [[concept, "p.m"]] * k + [[]] * (4 - k))
+    path = tmp_path / "labels.jsonl"
+    path.write_text("\n".join(map(json.dumps, labels)))
+    result = score.added_report(tmp_path, "p", path)
+    assert result["runs"]["pool.reference"]["others"] == {"p.m": 1}
+    assert result["runs"]["p.a.tokens"]["target"] == {"p.a": 4} and result["runs"]["p.a.tokens"]["others"] == {"p.m": 4}
+    assert result["rule"]["tokens"]["verdict"] == "works" and result["rule"]["compact"]["verdict"] == "fails"
 
 
 def test_layout_is_compared_with_the_recipient_and_the_donor(tmp_path):

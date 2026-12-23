@@ -38,4 +38,4 @@ Images of 8 that show the target plant:
 
 ## Next decisive step
 
-Separate the content from the number of rows. Compare two ways to supply the same compact name state to the generic prompt: added to an existing category token, which keeps the token count, and as one additional token. If the first works, a mechanism can rewrite tokens with suitable content. If only the second works, it needs additional tokens. If neither works, one vector is too small for a plant identity. Suitable targets are Alocasia and one plant with a large score distance in the [gap check](krea2-gap-check-judge.md), such as cacao or papaya.
+Test whether name states taken from an unrelated context work as added tokens, whether one token is enough, and what an average over several plants gives. The design and the reasons for this order are in the [protocol](../experiments/krea2-swaps.md#added-tokens-portable-name-states-and-their-average).

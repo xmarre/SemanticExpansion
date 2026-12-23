@@ -195,6 +195,47 @@ def label_report(runs: Path, prefix: str, concepts: Sequence[str], labels: Path)
     return result
 
 
+def added_report(runs: Path, prefix: str, labels: Path) -> dict:
+    """Count blind labels in every run of an added-token plan and apply its rule.
+
+    ``target`` counts the images that clearly show the plant whose states were added. ``others`` counts clear plants that
+    were not added. ``banana_like_plant`` describes the unchanged default scene and never decides.
+    """
+    rows = {row["image_id"]: row for line in labels.read_text("utf-8").splitlines() if line.strip() for row in [json.loads(line)]}
+    result: dict[str, dict] = {"runs": {}, "rule": {}}
+    forms: dict[str, dict[str, tuple[int, int]]] = {}
+    for folder in sorted(runs.glob(f"{prefix}.*/images.jsonl")):
+        path = folder.parent / "intervention.json"
+        record = records.load("intervention", path)[0] if path.exists() else None
+        added = record["parameters"]["donor_concept_ids"] if record else []
+        images = sorted(records.load("image", folder), key=lambda i: i["seed"])
+        if missing := [i["image_id"] for i in images if i["status"] == "ok" and i["image_id"] not in rows]:
+            raise records.RecordError(f"no label for {missing}")
+        found = [rows.get(i["image_id"], {"clear": [], "banana_like_plant": False}) for i in images]
+        clear = [sorted(row["clear"]) for row in found]
+        counts = {c: sum(c in shown for shown in clear) for c in sorted({c for shown in clear for c in shown})}
+        result["runs"][folder.parent.name.removeprefix(f"{prefix}.")] = {
+            "n": len(images),
+            "added": added,
+            "target": {c: counts.get(c, 0) for c in added},
+            "others": {c: k for c, k in counts.items() if c not in added},
+            "images_with_any_added": sum(bool(set(added) & set(shown)) for shown in clear),
+            "banana_like_plant": sum(bool(row.get("banana_like_plant")) for row in found),
+            "clear_by_seed": {str(i["seed"]): shown for i, shown in zip(images, clear)},
+        }
+        if len(added) == 1:
+            forms.setdefault(record["parameters"]["donor_form"], {})[added[0]] = (counts.get(added[0], 0), len(images))
+    for form, by_concept in forms.items():
+        shown, total = (sum(v[i] for v in by_concept.values()) for i in (0, 1))
+        plants = sum(k >= n / 2 for k, n in by_concept.values())
+        if shown >= 0.75 * total and plants >= 0.75 * len(by_concept):
+            verdict = "works"
+        else:
+            verdict = "fails" if shown <= 0.25 * total else "undecided"
+        result["rule"][form] = {"shown": shown, "n": total, "plants_in_half_of_their_images": plants, "verdict": verdict}
+    return result
+
+
 def screen_report(runs: Path, prefix: str, concepts: Sequence[str], judge_id: str, order: Sequence[str]) -> dict:
     """Compare raw judge scores between the arms of a screen, for each concept and token group.
 

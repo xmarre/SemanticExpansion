@@ -2,7 +2,7 @@
 
 This experiment tests which internal text states can control the depicted concept, which ones a named concept needs, and whether unchanged generic runs choose the concept through the text rows. The sites and the facts behind the design are in [`krea2-conditioning.md`](../architecture/krea2-conditioning.md).
 
-Status: the tool check and the name-and-suffix screen have run on Turbo. See [the results](../results/krea2-swap-screen.md). The category screen has not run.
+Status: the tool check and the name-and-suffix screen have run on Turbo. See [the results](../results/krea2-swap-screen.md). The [category screen](../results/krea2-category-screen.md) has run as well. The test of added tokens has not run.
 
 ## Precondition
 
@@ -156,6 +156,56 @@ Rule, fixed before generation, on blind labels with only clear plants counted:
 A success shows that these tokens can carry a named concept. It does not show that the generic states contain it, and it is not a method, because the donor needs the name. A failure does not exclude other states in the same tokens, because only copied donor states were tested.
 
 The raw judge scores at equal seeds are supporting evidence (`score --screen category`).
+
+## Added tokens: portable name states and their average
+
+The category screen left two routes open. This test takes the route of added tokens, because its result changes the direction of the project most:
+
+- It asks whether a plant identity is a portable state. If an identity works only as a copy from the exact named prompt, a mechanism on text states has nothing general to produce.
+- It asks whether one fixed state for several plants gives any of them. That separates a deterministic shared change from a choice per image, which is an open question for every mechanism.
+- An optimized state for the three existing tokens is the alternative test. Success is the likely result, because textual inversion already shows that few learned vectors can carry one concept. It would therefore change little, and it needs gradients through a 12.8 billion parameter transformer. It becomes useful if added tokens work and the token count matters.
+- An intervention inside the image transformer is not the better next test. Text states are constant over seeds before block 0, so the average arm below first shows whether a constant text state can be enough. If it cannot, the choice per image has to come from a random text state or from the image side, and the transformer becomes the next site.
+
+Donors read the plant name after an unrelated context, `a quiet library, <name>`. The states of the name tokens are then added to the unchanged tokens of `tropical plants` at `taps`. The plants are cacao, papaya, moth orchid and lantana. In the [gap check](../results/krea2-gap-check.md) each was clear in 2 of 2 named images and in 0 of 24 generic images.
+
+`experiments/added-tokens.json` generates 56 images with seeds from 16, which are part of the generic baseline of the gap check:
+
+| Arm | Added to the generic prompt | Images |
+|---|---|---|
+| Generic | nothing | 8 |
+| Tokens | all name tokens of one plant | 4 plants × 4 seeds |
+| Compact | one token: the mean of the name tokens of one plant, without the comma | 4 plants × 4 seeds |
+| Set | the four compact tokens together | 8 |
+| Average | one token: the mean of the four compact tokens | 8 |
+
+Means keep the average vector length per layer tap, so an average does not fail only because it is shorter. Each plant is the control for the other three. All changes are deterministic. The expected time is about 7 minutes for images plus about 3 minutes for loading and the tool check.
+
+Rules, fixed before generation, on blind labels with only clear plants counted:
+
+| Verdict for tokens and for compact | Condition |
+|---|---|
+| Works | The added plant is clear in at least 12 of 16 images, and in at least 2 of 4 for at least 3 plants |
+| Fails | At most 4 of 16 |
+| Undecided | Everything else |
+
+| Result | Consequence |
+|---|---|
+| Tokens fail | Name states depend on their prompt. Stop the text-state route and test the image transformer |
+| Tokens work, compact fails | An identity needs several tokens. A mechanism must produce a short sequence |
+| Compact works | One portable vector per plant is enough. A mechanism can be a small generator of single states |
+| Average shows the same one plant in at least 5 of 8 images | A fixed state replaces one bias with another |
+| Average shows at least 2 of the plants, each in different images | A fixed state can be enough, because the noise selects the plant |
+| Average shows hybrids or none, and the set shows the plants | Averaging destroys identity. A mechanism has to choose per image or add several states |
+| Average and set both show none, although compact works | Several states disturb each other. Test two plants before any larger set |
+
+The average result is read only if compact works. Eight images per arm are a screen: other counts are reported as undecided. Three scores stay separate: the added plants, other clear plants, and the banana-like plant of the default scene. Report library objects in the image as leakage of the donor context, and hybrids as their own count.
+
+This is not a method. The donors still use plant names.
+
+```
+python -m semantic_expansion.interventions.run added --variant turbo <models> --plan experiments/added-tokens.json
+python -m semantic_expansion.interventions.run score-added --variant turbo --labels <labels.jsonl> --output results/<name>.json
+```
 
 ## Layout and identity
 

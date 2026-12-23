@@ -1,7 +1,8 @@
 """Run conditioning interventions on Krea 2.
 
 ``check`` tests the tools on the loaded model without a judge. ``plan`` writes and counts the intervention records.
-``run`` repeats the check, stops if the tools fail at the sites of the plan, and generates every arm. It can be repeated
+``added`` appends name states from
+other prompts to the generic prompt. ``run`` repeats the check, stops if the tools fail at the sites of the plan, and generates every arm. It can be repeated
 to continue. ``capture`` generates unchanged images and keeps
 their internal states. ``probe`` predicts the judged concepts from those states. ``score`` compares judged
 arms with their controls.
@@ -26,6 +27,7 @@ from semantic_expansion.interventions.rows import PromptRows
 EXPERIMENT_ID = "krea2-swaps"
 # Each screen has its own run ids, because its reference run holds other prompts than that of a full plan.
 SCREENS = {"name-and-suffix": "krea2-swaps-screen", "category": "krea2-category-screen"}
+ADDED_ID = "krea2-added-tokens"
 CAPTURE_ID = "krea2-natural-flow"
 
 
@@ -246,11 +248,70 @@ def comparison_sheet(
     return target
 
 
+def added_jobs(plan: dict, hierarchies: Sequence[dict]) -> list[tuple[str, dict | None, dict, list[int]]]:
+    """Return name, intervention, prompt and seeds for each run of an added-token plan."""
+    h = next(h for h in hierarchies if h["hierarchy_id"] == plan["hierarchy_id"])
+    concepts = {c["concept_id"]: c for c in h["concepts"]}
+    if unknown := [c for c in plan["concept_ids"] if c not in concepts or concepts[c]["withheld"]]:
+        raise records.RecordError(f"{unknown} are withheld or not in {plan['hierarchy_id']}")
+    if named := named_concepts(plan["context"], h):
+        raise records.RecordError(f"the context names {named}")
+    names = {c: concepts[c]["prompt_name"] for c in plan["concept_ids"]}
+    first, generic = plan["first_seed"], h["generic_prompt"]
+    few, many = (list(range(first, first + plan[key])) for key in ("seeds_per_concept", "seeds_pooled"))
+
+    def prompt(group_id: str) -> dict:
+        record = {
+            "schema_version": "1.0", "prompt_id": f"{group_id}.generic", "text": generic, "condition": "generic",
+            "hierarchy_id": h["hierarchy_id"], "concept_id": None, "context_id": "bare", "constraints": [],
+            "named_concepts": [], "seeds": None,
+        }  # fmt: skip
+        return records.validate("prompt", record)
+
+    pool = f"{h['hierarchy_id']}.pool"
+    jobs = [(f"{pool}.reference", None, prompt(pool), many)]
+    for form in ("tokens", "compact"):
+        for concept, name in names.items():
+            controls = {design.added_id(c, plan["site"], form): "Same edit with another name" for c in names if c != concept}
+            record = design.added_record(concept, generic, plan["context"], {concept: name}, form, plan["site"], controls)
+            jobs.append((record["intervention_id"], record, prompt(concept), few))
+    for form, other in (("compact", "mean"), ("mean", "compact")):
+        controls = {design.added_id(pool, plan["site"], other): "The same states, averaged or kept as separate tokens"}
+        record = design.added_record(pool, generic, plan["context"], names, form, plan["site"], controls)
+        jobs.append((record["intervention_id"], record, prompt(pool), many))
+    return jobs
+
+
+def run_added(args, root: Path, parser: argparse.ArgumentParser) -> int:
+    """Run an added-token plan. ``--tokenizer`` must be a folder, as for the other commands."""
+    if args.tokenizer is not None and not args.tokenizer.is_dir():
+        parser.error(f"{args.tokenizer} is not a local folder")
+    plan = json.loads(args.plan.read_text("utf-8"))
+    hierarchies = load_hierarchies(args.concepts, ["development"])
+    jobs, prefix = added_jobs(plan, hierarchies), f"{ADDED_ID}.{args.variant}"
+    total = sum(len(seeds) for *_, seeds in jobs)
+    print(json.dumps({"images": total, "runs": [[name, len(seeds)] for name, _, _, seeds in jobs]}, indent=2), flush=True)
+    sampler = InterventionSampler(ARMS[f"{args.variant}-native"], {args.variant: args.weights}, args.text_encoder, args.tokenizer, args.vae)
+    generic, name = jobs[0][2]["text"], jobs[1][1]["parameters"]["donor_texts"][0].removeprefix(plan["context"] + ", ")
+    # The check needs a named prompt, but no control texts.
+    pair = design.Pair(plan["concept_ids"][0], generic, name, name, name)
+    if stop := blocking(check_pair(sampler, pair, args), [plan["site"]]):
+        print(f"stopped before the first image: {pair.pair_id} failed {stop}", flush=True)
+        return 1
+    progress, finished = args.runs / f"{prefix}.progress.txt", []
+    write_total_progress(progress, args.runs, finished, total)
+    for name, sampler.record, prompt, seeds in jobs:
+        execute(sampler, ADDED_ID, f"{prefix}.{name}", [prompt], seeds, args, root)
+        finished.append(f"{prefix}.{name}")
+        write_total_progress(progress, args.runs, finished, total)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("check", "plan", "run", "capture"):
+    for name in ("check", "plan", "run", "capture", "added"):
         p = sub.add_parser(name)
         p.add_argument("--tokenizer", type=Path, required=name == "plan", help="local Qwen tokenizer folder")
         p.add_argument("--concepts", type=Path, default=root / "concepts")
@@ -264,6 +325,8 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--batch-size", type=int, default=4)
             p.add_argument("--runs", type=Path, default=root / "runs")
             p.add_argument("--results", type=Path, default=root / "results")
+        if name == "added":
+            p.add_argument("--plan", type=Path, default=root / "experiments" / "added-tokens.json")
         if name == "capture":
             p.add_argument("--hierarchies", nargs="+", required=True)
             p.add_argument("--seeds", type=int, default=64)
@@ -274,6 +337,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("judgments", type=Path, help="judgment JSON Lines file")
     p.add_argument("--concepts", type=Path, default=root / "concepts")
     p.add_argument("--level", choices=("concept_id", "group"), default="concept_id")
+    p.add_argument("--output", type=Path, required=True)
+    p = sub.add_parser("score-added", help="count blind labels for the runs of an added-token plan")
+    p.add_argument("--variant", choices=("raw", "turbo"), required=True)
+    p.add_argument("--labels", type=Path, required=True)
+    p.add_argument("--runs", type=Path, default=root / "runs")
     p.add_argument("--output", type=Path, required=True)
     p = sub.add_parser("score")
     p.add_argument("--variant", choices=("raw", "turbo"), required=True)
@@ -314,6 +382,13 @@ def main(argv: list[str] | None = None) -> int:
         args.output.write_text(json.dumps(result, indent=2) + "\n", "utf-8")
         return 0
 
+    if args.command == "score-added":
+        result = score.added_report(args.runs, f"{ADDED_ID}.{args.variant}", args.labels)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(result, indent=2) + "\n", "utf-8")
+        return 0
+    if args.command == "added":
+        return run_added(args, root, parser)
     if args.tokenizer is not None and not args.tokenizer.is_dir():
         parser.error(f"{args.tokenizer} is not a local folder")
     hierarchies = load_hierarchies(args.concepts, ["development"])

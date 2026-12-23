@@ -209,6 +209,52 @@ def category_screen(pair: Pair, rows: Mapping[str, PromptRows], site: str) -> li
     ]
 
 
+def added_id(group_id: str, site: str, form: str) -> str:
+    return f"{group_id}.{site}.added-{form}"
+
+
+def added_record(
+    group_id: str, generic: str, context: str, names: Mapping[str, str], form: str, site: str, controls: Mapping[str, str]
+) -> dict:
+    """Append states of the ``names`` (concept id to name) to the generic run. The donors read them after ``context``.
+
+    ``controls`` maps the id of each comparison arm to a note.
+    """
+    if form not in ("tokens", "compact", "mean"):
+        raise ValueError(f"unknown donor form {form!r}")
+    if Site.parse(site).seed_dependent or not names or (form == "mean" and len(names) < 2):
+        raise ValueError("added rows need a site before block 0 and one name, or at least two for a mean")
+    count = {"tokens": "all name tokens", "compact": "one token per name", "mean": "one token for all names"}[form]
+    record = {
+        "schema_version": "1.0",
+        "intervention_id": added_id(group_id, site, form),
+        "kind": "state_swap",
+        "site": {
+            "name": site,
+            "tensor": "(batch, tokens, taps, dim)" if Site.parse(site).has_taps else "(batch, tokens, dim)",
+            "layers": [Site.parse(site).order % 10],
+            "tokens": f"added: {count}",
+            "steps": "0..last",
+        },
+        "role": "treatment",
+        "claim": "sufficiency",
+        "randomness": {"type": "deterministic"},
+        "donor_prompt_id": None,
+        "recipient_prompt_id": f"{group_id}.generic",
+        "controls": [{"control_type": "other", "intervention_id": i, "note": note} for i, note in controls.items()],
+        "held_fixed": {
+            "token_count": "differs", "attention_mask": "differs", "token_positions": "differs",
+            "layer_stack": "matched", "context_words": "differs", "model_state": "matched",
+        },
+        "parameters": {
+            "generic_text": generic, "recipient_text": generic, "donor_context": context,
+            "donor_texts": [f"{context}, {name}" for name in names.values()], "donor_concept_ids": list(names),
+            "donor_form": form, "first_step": 0, "last_step": None, "branch": "cond",
+        },
+    }  # fmt: skip
+    return records.validate("intervention", record, record["intervention_id"])
+
+
 def mixture(
     pair: Pair, rows: Mapping[str, PromptRows], site: str, names: Sequence[str], semantic_seed: int = 0
 ) -> list[dict]:

@@ -46,6 +46,55 @@ def donor_states(
     return session.states
 
 
+def compact_rows(state: torch.Tensor, rows: Sequence[int]) -> torch.Tensor:
+    """Reduce name tokens to one token: their mean, with their mean length restored for each tap.
+
+    ``state`` is ``(batch, tokens, ...)`` and the result ``(batch, 1, ...)``.
+    """
+    return _mean_with_length(state[:, list(rows)].float())
+
+
+def _mean_with_length(parts: torch.Tensor) -> torch.Tensor:
+    """Average axis 1. Averaging different directions shortens a vector, so the mean length of the parts is restored."""
+    mean = parts.mean(1, keepdim=True)
+    length = parts.norm(dim=-1, keepdim=True).mean(1, keepdim=True)
+    return mean * length / mean.norm(dim=-1, keepdim=True).clamp_min(1e-12)
+
+
+def _added_rows(record, transformer, encode, rows_of: RowsOf, seeds, config, uncond, dtype, device) -> StateEdit:
+    """Append name states from other prompts to the recipient. Its own rows stay unchanged.
+
+    ``donor_form`` is ``tokens`` (every token of the addition), ``compact`` (one token per donor) or ``mean`` (one token
+    for all donors together).
+    """
+    p, site = record["parameters"], record["site"]["name"]
+    if Site.parse(site).seed_dependent:
+        raise ValueError("added rows need a site before the first transformer block")
+    steps, recipient = active_steps(p, config.steps), rows_of(p["generic_text"], p["recipient_text"])
+    if recipient.n_name:
+        raise ValueError("added rows need the generic prompt as recipient")
+    parts = []
+    for text in p["donor_texts"]:
+        donor = rows_of(p["donor_context"], text)
+        states = donor_states(transformer, encode, [text], [0], site, steps, config, uncond, dtype, device)
+        (state,) = states.values()
+        # The first token of the addition is its comma.
+        rows = donor.rows("name")
+        parts.append(state[:, rows] if p["donor_form"] == "tokens" else compact_rows(state, rows[1:]).to(state.dtype))
+    added = torch.cat(parts, dim=1)
+    if p["donor_form"] == "mean":
+        added = _mean_with_length(added.float()).to(added.dtype)
+    extended = PromptRows(p["recipient_text"], recipient.n_category, added.shape[1], recipient.text_len)
+    index = extended.rows("name")
+
+    def change(state: torch.Tensor, _context) -> torch.Tensor:
+        state = state.clone()
+        state[:, index] = added.to(state)
+        return state
+
+    return StateEdit(site, change, extended.mask()[None].expand(len(seeds), -1).to(device), steps)
+
+
 def _state_edit(record, transformer, encode, rows_of: RowsOf, seeds, config, uncond, dtype, device) -> StateEdit:
     p, site = record["parameters"], record["site"]["name"]
     steps, groups, texts = active_steps(p, config.steps), tuple(p["groups"]), p["donor_texts"]
@@ -108,7 +157,8 @@ def denoise_with(
     if record["kind"] == "attention_edit":
         cuts = [_cut(record, rows_of, config)]
     elif record["kind"] == "state_swap":
-        edits = [_state_edit(record, transformer, encode, rows_of, seeds, config, uncond, dtype, device)]
+        build = _added_rows if p.get("donor_form") else _state_edit
+        edits = [build(record, transformer, encode, rows_of, seeds, config, uncond, dtype, device)]
     else:
         raise ValueError(f"unsupported kind {record['kind']!r}")
     cond = encode(texts)
