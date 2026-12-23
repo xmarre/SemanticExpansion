@@ -264,10 +264,10 @@ def expand_scaled_fp8(state: dict[str, torch.Tensor], dtype: torch.dtype) -> dic
 
 
 def sha256_file(path: Path, use_cache: bool = True) -> str:
-    """Hash a file. The cache is keyed by path, size and modification time and never writes next to the weights."""
+    """Hash a file. The cache is keyed by path, size and modification time and stays in the ignored ``runs`` folder."""
     stat = path.stat()
     key = f"{path.resolve()}|{stat.st_size}|{stat.st_mtime_ns}"
-    cache_file = Path.home() / ".cache" / "semantic_expansion" / "sha256.json"
+    cache_file = Path(__file__).resolve().parents[2] / "runs" / "sha256.json"
     cache = json.loads(cache_file.read_text()) if use_cache and cache_file.exists() else {}
     if key in cache:
         return cache[key]
@@ -377,9 +377,12 @@ def load_text_model(file: Path, device="cuda", dtype=torch.bfloat16, text_config
         if key.startswith("model.") and not key.startswith("model.visual.")
     }
     config = Qwen3VLTextConfig(**(text_config or QWEN3_VL_4B_TEXT))
+    with torch.device("meta"):
+        model = Qwen3VLTextModel(config)
+    model.load_state_dict(expand_scaled_fp8(text, dtype), strict=True, assign=True)
+    # Rotary frequencies are not in the checkpoint. Casting the module to bfloat16 would round them.
     with torch.device(device):
-        model = Qwen3VLTextModel(config).to(dtype)
-    model.load_state_dict(expand_scaled_fp8(text, dtype), strict=True)
+        model.rotary_emb = type(model.rotary_emb)(config=config)
     return model
 
 

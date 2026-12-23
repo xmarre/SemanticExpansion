@@ -214,6 +214,10 @@ def test_scaled_fp8_text_encoder_file(tmp_path):
     with pytest.raises(k2.WeightFormatError, match="quantized"):
         k2.inspect_weights([file])
     model = k2.load_text_model(file, "cpu", torch.float32, text).eval()
+    half = k2.load_text_model(file, "cpu", torch.bfloat16, text)
+    assert {p.dtype for p in half.parameters()} == {torch.bfloat16}
+    assert torch.equal(half.rotary_emb.inv_freq, reference.language_model.rotary_emb.inv_freq)
+    assert not any(t.is_meta for t in (*half.parameters(), *half.buffers()))
     assert model.rotary_emb.inv_freq[1].item() == pytest.approx(5e6 ** (-2 / 8))
     ids, positions = torch.arange(6)[None], torch.arange(6)[None, None].expand(3, 1, -1)
     mask = torch.ones(1, 6, dtype=torch.bool)
