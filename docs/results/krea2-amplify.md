@@ -88,6 +88,6 @@ Unchanged images reach 0.53 between seeds. Both pushes change the layout by a si
 - Small companion plants decide the counts, and the labels of croton, ti plant and calathea are uncertain at this image size.
 - One category, one wording, Turbo only.
 
-## Next decisive step
+## Follow-up
 
-Validate the place before searching further for a signal: the [place test](../experiments/krea2-swaps.md#place-where-and-when-the-plant-can-still-change) puts states of named runs into generic runs at several depths and steps. It shows where a state can set the plant at all, and so where a mechanism has to act.
+The [place test](krea2-place.md) shows that steps 0 and 1 mostly set the scene, and that named text sets the plant in steps 2 to 7. This test therefore did not reach the steps in which the plant is easiest to change. The places after blocks 7 and 14 are still not validated.

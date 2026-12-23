@@ -2,7 +2,7 @@
 
 This experiment tests which internal text states can control the depicted concept, which ones a named concept needs, and whether unchanged generic runs choose the concept through the text rows. The sites and the facts behind the design are in [`krea2-conditioning.md`](../architecture/krea2-conditioning.md).
 
-Status: the tool check and the name-and-suffix screen have run on Turbo. See [the results](../results/krea2-swap-screen.md). The [category screen](../results/krea2-category-screen.md) has run as well. The [added-token test](../results/krea2-added-tokens.md) has run. The [name-space test](../results/krea2-name-space.md) and the [amplification test](../results/krea2-amplify.md) have run. The [hypothesis matrix](../architecture/hypothesis-matrix.md) collects what they support.
+Status: the tool check and the name-and-suffix screen have run on Turbo. See [the results](../results/krea2-swap-screen.md). The [category screen](../results/krea2-category-screen.md) has run as well. The [added-token test](../results/krea2-added-tokens.md) has run. The [name-space test](../results/krea2-name-space.md) and the [amplification test](../results/krea2-amplify.md) have run. The [place test](../results/krea2-place.md) has run for its first plan. The [hypothesis matrix](../architecture/hypothesis-matrix.md) collects what they support.
 
 ## Precondition
 
@@ -428,6 +428,32 @@ The named image has its own scene, so a changed background does not show damage 
 ```
 python -m semantic_expansion.interventions.run place --variant turbo <models>
 python -m semantic_expansion.interventions.run score-added --experiment krea2-place --variant turbo --labels <labels.jsonl> --output results/<name>.json
+```
+
+### Late steps
+
+The five arms of the first plan show that two early steps with a named run set the scene and rarely the plant, and that named text in steps 2 to 7 sets the plant ([result](../results/krea2-place.md)). The places inside the model were tested only in the early steps. This plan tests them in the steps where named text works.
+
+| Arm | States from the named run | Question |
+|---|---|---|
+| `taps`, steps 2 to 3 | All text rows, before fusion | Which part of the late steps sets the plant? |
+| `taps`, steps 4 to 7 | The same | The same |
+| `block.07.text`, steps 2 to 7 | All text rows after block 7 | Can this place set the plant when the time is right? |
+| `block.14.text`, steps 2 to 7 | All text rows after block 14 | The same |
+| `block.14.image`, steps 2 to 7 | All image rows after block 14, text stays generic | Do the image rows carry the plant in these steps? |
+
+Same plants, seeds, readings, application record and content comparison: **40 images** (`experiments/place-late.json`). `taps` in steps 2 to 7, with 7 of 8, is the positive control. Fixed before the first image:
+
+| Pattern | Consequence |
+|---|---|
+| Text after block 7 or 14 transfers the plant | The place of the amplification test can carry named identity, at other steps than those tested. Compare the named change with the natural difference between seeds in these steps, and then repeat amplification with its random control there |
+| Only `block.14.image` does | Analyze the image rows first. Note that the donor's image rows also hold its picture so far, so check that the scene of the generic run survives |
+| None does | The text has to change before block 8 for this method. Act on the text before the transformer, or in the first blocks |
+| `taps` in steps 2 to 3 does, steps 4 to 7 do not | The plant is set in a short window after the composition |
+| Steps 4 to 7 do | The plant can still change after half of the steps |
+
+```
+python -m semantic_expansion.interventions.run place --variant turbo <models> --plan experiments/place-late.json
 ```
 
 ## Layout and identity
