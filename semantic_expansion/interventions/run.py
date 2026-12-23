@@ -164,6 +164,32 @@ def execute(sampler, experiment: str, run_id: str, prompts: list[dict], seeds, a
         (args.results / experiment / run_id / "intervention.json").write_text(text, "utf-8")
 
 
+def comparison_sheet(runs: Path, stem: str, intervention_ids: Sequence[str], variant: str, columns: int = 8, thumb: int = 192) -> Path:
+    """Write one image with a labelled row per unchanged prompt and per arm. Columns are equal seeds."""
+    from PIL import Image, ImageDraw
+
+    rows: dict[str, list[tuple[int, Path]]] = {}
+    for run_id in (f"{stem}.reference", *(f"{EXPERIMENT_ID}.{variant}.{i}" for i in intervention_ids)):
+        for image in records.load("image", runs / run_id / "images.jsonl"):
+            label = f"unchanged: {image['prompt_id']}" if run_id.endswith(".reference") else run_id
+            if image["path"]:
+                rows.setdefault(label, []).append((image["seed"], runs / run_id / image["path"]))
+    seeds = sorted({seed for row in rows.values() for seed, _ in row})[:columns]
+    label_height = 20
+    sheet = Image.new("RGB", (columns * thumb, len(rows) * (thumb + label_height)), "white")
+    draw = ImageDraw.Draw(sheet)
+    for r, (label, images) in enumerate(rows.items()):
+        top = r * (thumb + label_height)
+        draw.text((4, top + 4), label, fill="black")
+        for seed, path in images:
+            if seed in seeds:
+                with Image.open(path) as picture:
+                    sheet.paste(picture.convert("RGB").resize((thumb, thumb)), (seeds.index(seed) * thumb, top + label_height))
+    target = runs / f"{stem}.sheet.jpg"
+    sheet.save(target, quality=88)
+    return target
+
+
 def main(argv: list[str] | None = None) -> int:
     root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -216,6 +242,10 @@ def main(argv: list[str] | None = None) -> int:
             print("\n".join(f"  {r['role']:9} {r['claim']:11} {r['intervention_id']}" for r in found))
         return 0
 
+    if args.command != "capture":
+        plan, pairs = load_plan(args.plan, hierarchies)
+    if args.command == "run" and not plan.get("evidence"):
+        parser.error("the plan has no evidence: list the baseline runs that show each concept to be accessible by name")
     sampler = InterventionSampler(ARMS[f"{args.variant}-native"], {args.variant: args.weights}, args.text_encoder, args.vae)
     if args.command == "capture":
         steps = args.steps or sorted({round(i * sampler.config.steps / 8) for i in range(4)})
@@ -231,7 +261,6 @@ def main(argv: list[str] | None = None) -> int:
             execute(sampler, CAPTURE_ID, run_id, [prompt], seeds, args, root)
         return 0
 
-    plan, pairs = load_plan(args.plan, hierarchies)
     if args.command == "check":
         from semantic_expansion.interventions.checks import failures, run_checks
 
@@ -249,8 +278,6 @@ def main(argv: list[str] | None = None) -> int:
             exit_code |= bool(failed)
         return exit_code
 
-    if not plan.get("evidence"):
-        parser.error("the plan has no evidence: list the baseline runs that show each concept to be accessible by name")
     seeds = list(range(plan["seeds"]))
     for pair, h in pairs:
         prompts = prompt_records(pair, h)
@@ -263,6 +290,7 @@ def main(argv: list[str] | None = None) -> int:
             sampler.record = record
             recipient = next(p for p in prompts.values() if p["prompt_id"] == record["recipient_prompt_id"])
             execute(sampler, EXPERIMENT_ID, f"{EXPERIMENT_ID}.{args.variant}.{record['intervention_id']}", [recipient], seeds, args, root)  # fmt: skip
+        comparison_sheet(args.runs, f"{EXPERIMENT_ID}.{args.variant}.{pair.pair_id}", [r["intervention_id"] for r in found], args.variant)
     return 0
 
 

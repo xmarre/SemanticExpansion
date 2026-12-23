@@ -107,4 +107,4 @@ python -m semantic_expansion.interventions.run capture --variant turbo --weights
 python -m semantic_expansion.interventions.run probe runs/<capture run> <judgments.jsonl> --output results/<name>.json
 ```
 
-The example has 22 arms and 4 unchanged reference prompts. At 16 seeds that is 416 images per concept. Swaps after block 0 also run the donor trajectory, which doubles their transformer cost. Swaps before block 0 add one transformer call per batch. Models stay loaded between arms, and a repeated `run` continues unfinished work.
+The example has 22 arms and 4 unchanged reference prompts. At 16 seeds that is 416 images per concept. Swaps after block 0 also run the donor trajectory, which doubles their transformer cost. Swaps before block 0 add one transformer call per batch. Models stay loaded between arms, and a repeated `run` continues unfinished work. After each concept, `run` writes a comparison sheet to `runs/`, with one row per arm and equal seeds in each column.

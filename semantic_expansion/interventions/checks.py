@@ -1,6 +1,6 @@
 """Check the intervention tools on the loaded model, without images or a judge.
 
-Every number is the largest absolute change of the velocity in one transformer call at sigma 1. ``effect`` is the change
+Every number is the root mean square change of the velocity in one transformer call at sigma 1. ``effect`` is the change
 from the generic prompt to the named prompt. It gives the scale for all other values.
 """
 
@@ -48,7 +48,7 @@ def run_checks(transformer, encode, rows_of, pair: design.Pair, config: k2.Sampl
         return out.float()
 
     def change(a, b):
-        return float((a - b).abs().max())
+        return float((a - b).square().mean().sqrt())
 
     generic, named = encode([pair.generic]), encode([pair.text("name")])
     plain, target = velocity(generic), velocity(named)
@@ -64,7 +64,7 @@ def run_checks(transformer, encode, rows_of, pair: design.Pair, config: k2.Sampl
     category = slice(0, rows["generic"].n_category)
     result["encoder_category_rows"] = change(generic.embeds[:, category].float(), named.embeds[:, category].float())
     result["encoder_suffix_rows"] = change(generic.embeds[:, -5:].float(), named.embeds[:, -5:].float())
-    order = torch.cat([torch.arange(rows["name"].text_len - 1, -1, -1)]).to(device)
+    order = torch.arange(rows["name"].text_len - 1, -1, -1, device=device)
     result["text_order_reversed"] = change(velocity(k2.TextConditioning(named.embeds[:, order], named.mask[:, order])), target)
     for site in depth_sites(len(transformer.transformer_blocks)):
         result[f"identity.{site}"] = change(swapped(site, "generic", ("category", "suffix")), base_latents)
@@ -74,10 +74,11 @@ def run_checks(transformer, encode, rows_of, pair: design.Pair, config: k2.Sampl
     return result
 
 
-def failures(result: dict, tolerance: float = 0.02) -> list[str]:
+def failures(result: dict, tolerance: float = 0.02, order_tolerance: float = 0.2) -> list[str]:
     """Return the failed checks.
 
     A disabled session must not change one bit. Other checks may show rounding, up to ``tolerance`` of the effect.
+    Reversed text order adds numbers in another order in every block, so its rounding limit is ``order_tolerance``.
     ``full_replacement`` is not expected to hold after block 0, because image tokens have then already read the generic
     text.
     """
@@ -89,6 +90,7 @@ def failures(result: dict, tolerance: float = 0.02) -> list[str]:
         early = key.startswith("full_replacement.") and ".block." not in key
         if key.startswith("identity.") or early or key == "name_and_suffix.taps":
             limits[key] = "effect_latents"
-        if key in limits and not value <= tolerance * result[limits[key]]:
+        limit = order_tolerance if key == "text_order_reversed" else tolerance
+        if key in limits and not value <= limit * result[limits[key]]:
             failed.append(key)
     return failed

@@ -451,6 +451,35 @@ def test_execute_writes_resumable_run_records(transformer, tmp_path):
         run.execute(sampler, run.EXPERIMENT_ID, "r", [prompts["generic"]], [0, 1, 2], args, tmp_path)
     assert calls == [((pair.generic,) * 2, (0, 1)), ((pair.generic,), (2,))]
     assert records.load("intervention", args.results / run.EXPERIMENT_ID / "r" / "intervention.json") == [sampler.record]
+    identity = sampler.record["intervention_id"]
+    stem = f"{run.EXPERIMENT_ID}.turbo.{pair.pair_id}"
+    for run_id in (f"{stem}.reference", f"{run.EXPERIMENT_ID}.turbo.{identity}"):
+        run.execute(sampler, run.EXPERIMENT_ID, run_id, [prompts["generic"]], [0, 1], args, tmp_path)
+    with Image.open(run.comparison_sheet(args.runs, stem, [identity], "turbo", columns=2, thumb=8)) as sheet:
+        assert sheet.size == (16, 56)
     sampler.record = design.factorial(pair, rows, "taps")[1]
     with pytest.raises(records.RecordError, match="different intervention"):
         run.execute(sampler, run.EXPERIMENT_ID, "r", [prompts["generic"]], [0, 1, 2], args, tmp_path)
+
+
+def test_run_refuses_a_plan_without_evidence_before_loading_models(tmp_path, capsys):
+    with pytest.raises(SystemExit):
+        run.main(["run", "--variant", "turbo", "--weights", "missing", "--plan", str(write_plan(tmp_path))])
+    assert "no evidence" in capsys.readouterr().err
+
+
+def test_checks_and_arms_run_in_bfloat16(transformer):
+    import copy
+
+    model = copy.deepcopy(transformer).to(torch.bfloat16)
+
+    def encode16(texts):
+        cond = encode(texts)
+        return k2.TextConditioning(cond.embeds.to(torch.bfloat16), cond.mask)
+
+    result = checks.run_checks(model, encode16, rows_of, PAIR, CONFIG, torch.bfloat16, "cpu")
+    assert checks.failures(result) == []
+    text = PAIR.generic
+    for record in (swap("text_in", "generic", "name", ("suffix",), strength=0.5), swap("block.01.text", "generic", "name", ("suffix",), mode="random")):
+        out = compile.denoise_with(record, model, encode16, rows_of, [text], [1], CONFIG, None, torch.bfloat16, "cpu")
+        assert out.dtype == torch.bfloat16 and out.isfinite().all()
