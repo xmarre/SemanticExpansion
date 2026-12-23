@@ -509,13 +509,22 @@ python -m semantic_expansion.interventions.run place --variant turbo <models> --
 
 | Pattern | Consequence |
 |---|---|
-| Category and suffix tokens transfer the plant (6 of 8), or reach at least the count of all tokens after block 7 | The generic prompt's own tokens can carry a plant. Repeat with a random change of equal length per token and with an unrelated donor, then reduce steps and dimensions |
-| They reach 0 or 1 of 8, and the name tokens alone work | No transfer shown through the prompt's own tokens. A mechanism needs additional tokens or has to act on the image rows |
-| Both parts fail, all tokens work | The parts work only together |
-| `block.03.text` transfers and `block.10.text` does not | The effective depth of the text ends between blocks 4 and 10. Later changes of text rows are not worth testing |
+| Category and suffix tokens transfer the plant (6 of 8), or reach at least the count of all tokens after block 7 | The generic prompt's own tokens can carry a plant and control it. This does not show that the generic states already contain the plant. Repeat with a random change of equal length per token and with an unrelated donor, reduce steps and dimensions, and test the smallest effective change on other prompts, plants and seeds. No adapter before that |
+| They reach 0 or 1 of 8, and the name tokens alone work | No transfer shown through the prompt's own tokens with this transplant. Whether a mechanism needs additional tokens stays open |
+| The name tokens alone work | Test their context: name states read in an unrelated prompt against name states read in the same prompt, at the same place |
+| Both parts fail, all tokens work | No transfer shown for either part alone with this transplant. The parts may work only together |
+| `block.03.text` transfers and `block.10.text` does not | With this transplant the text acts between blocks 4 and 10. Later changes of text rows get a lower priority and are not excluded |
+
+Amended after the start of the run and before any label: the readings above and the two paragraphs below. Arms, seeds and the counting rule did not change.
+
+**How the name tokens enter.** The generic prompt has no name rows, only padding there. The arm writes the name states of the named run into free padding rows after block 7 and opens the text mask for them in all later blocks. The own category and suffix rows stay as they are at that point. In the later blocks all rows can attend to the added rows. So the longer text and the changed attention are part of this arm, and of the arms with all tokens. The arms with category and suffix tokens keep the length and the mask. A difference between these arms can therefore come from the content of the tokens or from their number. The run has no control with added rows of other content.
+
+**Compatibility of the two runs.** The donor text states come from the named run at the same seed and step, so they have read its image rows. The recipient has the image rows of the generic run. From step 2 on these differ. All five arms have this mismatch, so the run cannot measure its effect. The 5 of 8 for all tokens after block 7 shows only that the mismatch does not block every transfer there. It stays an open explanation for each negative or partial result, and for a difference between depths.
+
+**Separate results.** All tokens, the prompt's own tokens and the added name tokens are read separately. Identity, morphology, hybrids and the scene keep their own scores. Counts of confirmed plants and of confirmed or probable plants stand side by side, and the rule uses confirmed plants.
 
 - Before the transformer, the category and suffix tokens of a name-first prompt gave 0 of 8 for two plants ([category screen](../results/krea2-category-screen.md)). A positive result here would come from what these tokens read inside the transformer.
-- The states still come from a name. A positive result shows capacity and not a method.
+- The states still come from a name. A positive result shows capacity and controllability, and not a method.
 
 ```
 python -m semantic_expansion.interventions.run place --variant turbo <models> --plan experiments/place-tokens.json
