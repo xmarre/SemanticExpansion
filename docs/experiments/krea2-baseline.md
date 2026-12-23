@@ -102,6 +102,42 @@ At the pilot's label density (11 clear labels in 16 images), an even distributio
 
 Limits: the result covers the wording `tropical plants`, Turbo and the encoder precision of the run. An even distribution is a reference for concentration and not a claim about what a natural photo collection contains. A list made by people also includes concepts that rarely grow together in one scene. With a scaled FP8 encoder, the result describes that configuration. Generic and named prompts use the same file, so the comparison stays fair, but full precision needs its own check before a claim about the native configuration.
 
+### Second category and second wording
+
+The first category test covers one category and one wording. One further run of 80 Turbo images tests both limits. The rules are fixed before generation.
+
+```
+python -m semantic_expansion.baseline run --label second-gap-check --designs landforms=gap-check tropical-plants=gap-wording --arms turbo-native ...
+```
+
+| Part | Images | Question |
+|---|---|---|
+| `landforms`, `gap-check` | 24 for `a natural landform`, 32 for 16 non-withheld concepts with 2 seeds each | Does the gap exist in an unrelated domain? |
+| `tropical-plants`, `gap-wording` | 24 for `plants of the tropics` | Does the gap depend on the words `tropical plants`? |
+
+- `landforms` is the only other development hierarchy for which the judge supports coverage comparisons without larger samples. Chairs need at least 96 seeds. Validation and held-out hierarchies stay unused.
+- `plants of the tropics` is preferred to `tropical foliage`, because "foliage" legitimately excludes flowers and fruit.
+- The category rules above apply to `landforms` with 16 concepts: at least 11 must be drawn by name.
+- The wording uses the 19 plants that the first test drew by name, and the same limits for its own 24 images. `gap_check --named-from` applies them.
+- Report the wording result alone and the number of distinct plants in both wordings together. If the second wording shows other plants than the first, the wording selects a different narrow default. If it shows at least half of the 19, the gap belongs to the wording `tropical plants` and not to the category.
+- A landform image often holds one subject. Landforms outside the list, such as an ordinary mountain, stay unlabeled. If they leave fewer than 10 clear labels, the result is "not testable", and their share is reported.
+
+### Four label levels
+
+Each listed concept gets one level per image, by the same visual criteria whether or not the prompt names it: confirmed, probable, ambiguous or absent. [visual-labeling.md](../visual-labeling.md) defines the levels and the diagnostic features. These uses are fixed before the 80 images have labels.
+
+| Reading | Counts in named images | Counts in generic images | Role |
+|---|---|---|---|
+| `primary` | confirmed | confirmed | Decides the result |
+| `lenient` | confirmed, probable | confirmed, probable | Checks that strict labels do not create the gap |
+| `against-gap` | confirmed | confirmed, probable, ambiguous | Upper limit for the default. It treats the two conditions differently on purpose, so it is no estimate and gives no verdict |
+
+- A result is called *robust* when `primary` and `lenient` agree. A disagreement is reported as such and not resolved by choice.
+- `against-gap` is reported beside them. It counts one ambiguous plant for every lookalike, so also report the number when each undecided object counts once.
+- The wording test takes the plants drawn by name from the `primary` reading of the relabeled first test.
+- For the first test, four-level labels were requested after its result was known. The original rule and labels stay the reported result, with the revised labels beside them.
+- These levels measure single concepts. Repetition of a whole scene, with the same co-occurring plants and arrangement, is a separate question and does not enter these rules.
+
 | Observation | Consequence |
 |---|---|
 | Named concepts render well, generic images concentrate on a few | Accessible capabilities are not expressed by default. Continue with conditioning swaps |

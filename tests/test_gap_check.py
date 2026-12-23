@@ -40,8 +40,31 @@ def test_concepts_that_fail_by_name_do_not_count_as_shown():
     assert result["not_drawn_by_name"] == {"c0": "1 of 2"}
 
 
+def test_a_paraphrase_uses_the_concepts_of_an_earlier_run():
+    prompts = {"p": {"condition": "generic_paraphrase", "concept_id": None}}
+    images = [{"image_id": f"i{n}", "prompt_id": "p", "status": "ok"} for n in range(24)]
+    labels = {i["image_id"]: {"clear": ["c0", "c20"], "possible": []} for i in images}
+    result = gap_check.analyze(NAMES, prompts, images, labels, drawn=NAMES[:19])
+    assert result["shown_by_default"] == ["c0"] and result["decision"] == "gap supported"
+    with pytest.raises(ValueError, match="another set"):
+        gap_check.analyze(NAMES[1:], prompts, images, labels, drawn=NAMES[:19])
+
+
 def test_even_reference_matches_the_exact_expectation():
     reference = gap_check.even_reference([1, 2, 0, 3], 10)
     exact = 10 * (1 - 0.9 * 0.8 * 0.7)
     assert reference.mean() == pytest.approx(exact, abs=0.02) and reference.max() <= 6
     assert np.array_equal(reference, gap_check.even_reference([1, 2, 0, 3], 10))
+
+
+def test_readings_use_the_same_levels_for_both_prompt_types_except_the_test_against_the_gap():
+    row = {"image_id": "i", "confirmed": ["a"], "probable": ["b"], "ambiguous": ["c"]}
+
+    def clear(reading, named):
+        return gap_check.read_levels(row, reading, named)["clear"]
+
+    assert clear("primary", True) == clear("primary", False) == ["a"]
+    assert clear("lenient", True) == clear("lenient", False) == ["a", "b"]
+    assert clear("against-gap", True) == ["a"] and clear("against-gap", False) == ["a", "b", "c"]
+    with pytest.raises(ValueError, match="more than one level"):
+        gap_check.read_levels({**row, "probable": ["a"]}, "primary", True)

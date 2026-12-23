@@ -18,6 +18,23 @@ from semantic_expansion import records
 MIN_NAMED_SHARE = 2 / 3
 MIN_GENERIC_LABELS = 10
 
+LEVELS = ("confirmed", "probable", "ambiguous")
+# Levels that count as shown: in named images, in generic images. "primary" and "lenient" treat both alike.
+READINGS = {
+    "primary": (("confirmed",), ("confirmed",)),
+    "lenient": (("confirmed", "probable"), ("confirmed", "probable")),
+    "against-gap": (("confirmed",), LEVELS),
+}
+
+
+def read_levels(row: dict, reading: str, named: bool) -> dict:
+    """Turn a four-level row into ``clear`` and ``possible``. A concept without a level is absent."""
+    levels = [set(row[level]) for level in LEVELS]
+    if sum(map(len, levels)) != len(set().union(*levels)):
+        raise ValueError(f"{row['image_id']}: a concept has more than one level")
+    counted = set().union(*(row[level] for level in READINGS[reading][0 if named else 1]))
+    return {"image_id": row["image_id"], "clear": sorted(counted), "possible": sorted(set().union(*levels) - counted)}
+
 
 def even_reference(counts: Sequence[int], concepts: int, draws: int = 100_000, seed: int = 0) -> np.ndarray:
     """Distinct concepts when each image keeps its count, but draws evenly without replacement."""
@@ -30,8 +47,13 @@ def even_reference(counts: Sequence[int], concepts: int, draws: int = 100_000, s
     return seen.sum(1)
 
 
-def analyze(concepts: Sequence[str], prompts: dict[str, dict], images: Sequence[dict], labels: dict[str, dict]) -> dict:
-    """``labels`` maps image ids to rows with ``clear`` and ``possible``. Failed images count as not drawn."""
+def analyze(concepts: Sequence[str], prompts: dict[str, dict], images: Sequence[dict], labels: dict[str, dict],
+            drawn: Sequence[str] | None = None) -> dict:  # fmt: skip
+    """``labels`` maps image ids to rows with ``clear`` and ``possible``. Failed images count as not drawn.
+
+    ``drawn`` lists the concepts that an earlier run drew by name. The run then needs no named images, and its
+    generic images may use a paraphrase.
+    """
     named: dict[str, list[bool]] = {c: [] for c in concepts}
     generic: list[dict] = []
     for image in images:
@@ -39,22 +61,27 @@ def analyze(concepts: Sequence[str], prompts: dict[str, dict], images: Sequence[
         row = labels[image["image_id"]] if image["status"] == "ok" else {"clear": [], "possible": []}
         if prompt["condition"] == "explicit":
             named[prompt["concept_id"]].append(prompt["concept_id"] in row["clear"])
-        elif prompt["condition"] == "generic":
+        elif prompt["condition"] == ("generic" if drawn is None else "generic_paraphrase"):
             generic.append(row)
-    if not generic or not all(named.values()):
+    if not generic or (drawn is None and not all(named.values())):
         raise ValueError("the run needs generic images and at least one image per named concept")
-    drawn = [c for c in concepts if all(named[c])]
+    missed = {}
+    if drawn is None:
+        drawn = [c for c in concepts if all(named[c])]
+        missed = {c: f"{sum(named[c])} of {len(named[c])}" for c in concepts if c not in drawn}
+    elif not set(drawn) <= set(concepts):
+        raise ValueError("the earlier analysis covers another set of concepts")
     clear = Counter(c for row in generic for c in set(row["clear"]))
     possible = Counter(c for row in generic for c in set(row["possible"]) - set(row["clear"]))
     counts = [len(set(row["clear"]) & set(drawn)) for row in generic]
     shown = [c for c in drawn if clear[c]]
     result = {
         "concepts": len(concepts),
-        "drawn_by_name": drawn,
-        "not_drawn_by_name": {c: f"{sum(named[c])} of {len(named[c])}" for c in concepts if c not in drawn},
+        "drawn_by_name": list(drawn),
+        "not_drawn_by_name": missed,
         "generic_images": len(generic),
-        "generic_clear": dict(clear.most_common()),
-        "generic_possible_only": dict(possible.most_common()),
+        "generic_clear": dict(sorted(clear.items(), key=lambda kv: (-kv[1], kv[0]))),
+        "generic_possible_only": dict(sorted(possible.items(), key=lambda kv: (-kv[1], kv[0]))),
         "generic_labels_of_drawn_concepts": sum(counts),
         "shown_by_default": shown,
         "never_shown_upper_95": round(1 - 0.05 ** (1 / len(generic)), 3),
@@ -86,22 +113,34 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("labels", type=Path)
     parser.add_argument("--key", type=Path, help="JSON object from image id to blind id")
     parser.add_argument("--hierarchy", type=Path, default=root / "concepts" / "tropical-plants.json")
+    parser.add_argument("--reading", choices=READINGS, help="for labels with the levels " + ", ".join(LEVELS))
+    parser.add_argument("--named-from", type=Path, help="analysis with drawn_by_name; tests the paraphrase images")
     args = parser.parse_args(argv)
     hierarchy = records.load("concept_hierarchy", args.hierarchy)[0]
     prompts = {p["prompt_id"]: p for p in records.load("prompt", args.run / "prompts.jsonl")}
     images = records.load("image", args.run / "images.jsonl")
+    prompts = {k: p for k, p in prompts.items() if p["hierarchy_id"] == hierarchy["hierarchy_id"]}
+    images = [i for i in images if i["prompt_id"] in prompts]
     rows = [json.loads(line) for line in args.labels.read_text("utf-8").splitlines() if line.strip()]
     labels = {row["image_id"]: row for row in rows}
     if len(labels) != len(rows):
         raise ValueError("an image has more than one label row")
     if args.key:
         labels = {image: labels[blind] for image, blind in json.loads(args.key.read_text("utf-8")).items()}
+    if args.reading:
+        condition = {i["image_id"]: prompts[i["prompt_id"]]["condition"] for i in images}
+        labels = {i: read_levels(labels[i], args.reading, c == "explicit") for i, c in condition.items() if i in labels}
     listed = {c["concept_id"] for c in hierarchy["concepts"]}
-    unknown = {c for row in rows for c in (*row["clear"], *row["possible"])} - listed
+    unknown = {c for i in images if i["status"] == "ok" for row in [labels[i["image_id"]]] for c in (*row["clear"], *row["possible"])} - listed
     if unknown:
         raise ValueError(f"labels name unlisted concepts: {sorted(unknown)}")
     concepts = [c["concept_id"] for c in hierarchy["concepts"] if not c["withheld"]]
-    print(json.dumps(analyze(concepts, prompts, images, labels), indent=2))
+    drawn = json.loads(args.named_from.read_text("utf-8"))["drawn_by_name"] if args.named_from else None
+    result = analyze(concepts, prompts, images, labels, drawn)
+    if args.reading == "against-gap":
+        # One undecided plant counts once per lookalike here, so this is an upper limit and not a verdict.
+        result["decision"] = "none: upper limit for the plants shown by default"
+    print(json.dumps(result, indent=2))
     return 0
 
 

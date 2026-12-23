@@ -31,17 +31,17 @@
     "tropical-plants.ti-plant": 8
   },
   "generic_possible_only": {
-    "tropical-plants.heliconia": 24,
-    "tropical-plants.travellers-palm": 24,
     "tropical-plants.banana": 24,
     "tropical-plants.bird-of-paradise": 24,
+    "tropical-plants.heliconia": 24,
+    "tropical-plants.travellers-palm": 24,
     "tropical-plants.philodendron": 6,
     "tropical-plants.calathea": 4,
     "tropical-plants.monstera": 3,
     "tropical-plants.croton": 2,
+    "tropical-plants.birds-nest-fern": 1,
     "tropical-plants.fan-palm": 1,
-    "tropical-plants.ti-plant": 1,
-    "tropical-plants.birds-nest-fern": 1
+    "tropical-plants.ti-plant": 1
   },
   "generic_labels_of_drawn_concepts": 14,
   "shown_by_default": [
