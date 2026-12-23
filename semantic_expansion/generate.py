@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import platform
+import shutil
 import subprocess
 import time
 from collections.abc import Callable, Sequence
@@ -18,11 +20,34 @@ from semantic_expansion import records
 Sampler = Callable[[Sequence[str], Sequence[int]], list["Image.Image | None"]]
 
 
+CODE_PATHS = ("semantic_expansion", "pyproject.toml")
+
+
 def code_state(root: Path) -> tuple[str, bool]:
+    """Return the last commit that changed the code, and whether the code has uncommitted changes.
+
+    Commits that only add results or documents do not change this state, so a run can be resumed after them.
+    """
     def git(*args: str) -> str:
         return subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True, text=True).stdout.strip()
 
-    return git("rev-parse", "HEAD"), bool(git("status", "--porcelain"))
+    return git("log", "-1", "--format=%H", "--", *CODE_PATHS), bool(git("status", "--porcelain", "--", *CODE_PATHS))
+
+
+def environment() -> dict:
+    """Return the execution environment without user or host names."""
+    info = {"python": platform.python_version(), "platform": platform.platform()}
+    if shutil.which("nvidia-smi"):
+        query = ["nvidia-smi", "--query-gpu=name,driver_version,memory.total", "--format=csv,noheader"]
+        info["gpus"] = subprocess.run(query, capture_output=True, text=True).stdout.strip().splitlines()
+    return info
+
+
+def _drop_partial_line(path: Path) -> None:
+    """Remove an incomplete last line, which a killed process can leave."""
+    data = path.read_bytes()
+    if data and not data.endswith(b"\n"):
+        path.write_bytes(data[: data.rfind(b"\n") + 1])
 
 
 def requested_samples(manifest: dict, prompts: Sequence[dict]) -> list[tuple[dict, int]]:
@@ -51,6 +76,7 @@ def _start_or_resume(run_dir: Path, manifest: dict, prompts: Sequence[dict]) -> 
         raise records.RecordError(f"{run_dir} holds a different run (changed: {sorted(changed) or ['prompts']})")
     if not image_file.exists():
         return set()
+    _drop_partial_line(image_file)
     return {(i["prompt_id"], i["seed"]) for i in records.load("image", image_file)}
 
 
@@ -99,6 +125,35 @@ def run(run_dir: Path, manifest: dict, prompts: Sequence[dict], sampler: Sampler
         print(f"{manifest['run_id']}: {start + len(batch)}/{len(todo)}, {elapsed / len(batch):.2f} s/image", flush=True)
     records.check_run(run_dir)
     return len(todo)
+
+
+def collect(run_dir: Path, results: Path) -> dict:
+    """Copy the records of a finished run, without images, and write a summary with counts and timing."""
+    records.check_run(run_dir)
+    manifest = records.load("run_manifest", run_dir / "manifest.json")[0]
+    prompts = {p["prompt_id"]: p for p in records.load("prompt", run_dir / "prompts.jsonl")}
+    images = records.load("image", run_dir / "images.jsonl")
+    by_condition: dict[str, dict[str, int]] = {}
+    for image in images:
+        prompt = prompts[image["prompt_id"]]
+        counts = by_condition.setdefault(f"{prompt['condition']}/{prompt['context_id']}", {"ok": 0, "failed": 0})
+        counts[image["status"]] += 1
+    batches = {i["batch_id"]: i["wall_time_s"] / i["batch_size"] for i in images}
+    # The first batch includes GPU warm-up.
+    times = sorted(list(batches.values())[1:] or batches.values())
+    summary = {
+        "run_id": manifest["run_id"],
+        "images": len(images),
+        "by_condition": by_condition,
+        "median_seconds_per_image": round(times[len(times) // 2], 3),
+        "total_generation_seconds": round(sum(i["wall_time_s"] / i["batch_size"] for i in images), 1),
+    }
+    target = results / manifest["experiment_id"] / manifest["run_id"]
+    target.mkdir(parents=True, exist_ok=True)
+    for name in ("manifest.json", "prompts.jsonl", "images.jsonl"):
+        shutil.copyfile(run_dir / name, target / name)
+    (target / "run_summary.json").write_text(json.dumps(summary, indent=2) + "\n", "utf-8")
+    return summary
 
 
 def now() -> str:

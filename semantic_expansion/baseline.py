@@ -1,12 +1,14 @@
 """Krea 2 baseline: what the unchanged models show for generic, explicit and expanded prompts.
 
-``expand`` freezes prompt expansions. ``run`` generates one arm. ``sheet`` writes contact sheets.
+``expand`` freezes prompt expansions. ``run`` generates one or more arms, collects their records under ``results/`` and
+writes contact sheets. A repeated ``run`` continues unfinished work.
 See ``docs/experiments/krea2-baseline.md``.
 """
 
 from __future__ import annotations
 
 import argparse
+import gc
 import hashlib
 import json
 import random
@@ -261,7 +263,7 @@ class Krea2Sampler:
                 "libraries": libraries,
                 "noise_device": "cpu",
                 "noise_dtype": "float32",
-                "extra": {"cuda": torch.version.cuda},
+                "extra": {"cuda": torch.version.cuda, **generate.environment()},
             },
             "seeds": list(seeds),
             "intervention_id": None,
@@ -307,6 +309,12 @@ def expand(hierarchies: Sequence[dict], output: Path, model_source: str, count: 
         print(f"{path}: {len(rows)} expansions, {sum(bool(r['named_concepts']) for r in rows)} name a listed concept")
 
 
+def torch_empty_cache() -> None:
+    import torch
+
+    torch.cuda.empty_cache()
+
+
 def main(argv: list[str] | None = None) -> int:
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -314,25 +322,21 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("expand", "run", "plan"):
         p = sub.add_parser(name)
         p.add_argument("--concepts", type=Path, default=root / "concepts")
-        p.add_argument("--expansions", type=Path, default=root / "data" / "expansions")
+        p.add_argument("--expansions", type=Path, default=root / "expansions")
         p.add_argument("--splits", nargs="+", default=["development"], choices=["development", "validation", "heldout"])
         p.add_argument("--hierarchies", nargs="+", help="limit to these hierarchy ids")
         p.add_argument("--profile", choices=PROFILES, default="pilot")
         p.add_argument("--text-encoder", default="Qwen/Qwen3-VL-4B-Instruct")
         if name == "run":
-            p.add_argument("--arm", choices=ARMS, required=True)
+            p.add_argument("--arms", nargs="+", choices=ARMS, required=True)
             p.add_argument("--raw", help="Raw transformer: safetensors file or folder")
             p.add_argument("--turbo", help="Turbo transformer: safetensors file or folder")
             p.add_argument("--vae", default="Qwen/Qwen-Image")
             p.add_argument("--batch-size", type=int, default=4)
             p.add_argument("--runs", type=Path, default=root / "runs")
-    p = sub.add_parser("sheet")
-    p.add_argument("run_dir", type=Path)
+            p.add_argument("--results", type=Path, default=root / "results")
     args = parser.parse_args(argv)
 
-    if args.command == "sheet":
-        generate.contact_sheet(args.run_dir, args.run_dir / "sheets")
-        return 0
     hierarchies = load_hierarchies(args.concepts, args.splits)
     if args.hierarchies:
         hierarchies = [h for h in hierarchies if h["hierarchy_id"] in args.hierarchies]
@@ -351,14 +355,21 @@ def main(argv: list[str] | None = None) -> int:
             counts[key] = counts.get(key, 0) + len(prompt["seeds"])
         print(json.dumps({"images_per_arm": sum(counts.values()), "by_condition": counts}, indent=2))
         return 0
-    arm = ARMS[args.arm]
     weights = {k: v for k, v in (("raw", args.raw), ("turbo", args.turbo)) if v}
-    needed = {v for v in (arm.variant, arm.first) if v} - weights.keys()
+    needed = {v for name in args.arms for v in (ARMS[name].variant, ARMS[name].first) if v} - weights.keys()
     if needed:
-        parser.error(f"arm {args.arm} needs --{' and --'.join(sorted(needed))}")
-    sampler = Krea2Sampler(arm, weights, args.text_encoder, args.vae)
-    run_id = f"{EXPERIMENT_ID}.{args.profile}.{args.arm}"
-    generate.run(args.runs / run_id, sampler.manifest(run_id, seeds, root), prompts, sampler, args.batch_size)
+        parser.error(f"these arms need --{' and --'.join(sorted(needed))}")
+    for name in args.arms:
+        sampler = Krea2Sampler(ARMS[name], weights, args.text_encoder, args.vae)
+        run_id = f"{EXPERIMENT_ID}.{args.profile}.{name}"
+        run_dir = args.runs / run_id
+        generate.run(run_dir, sampler.manifest(run_id, seeds, root), prompts, sampler, args.batch_size)
+        generate.contact_sheet(run_dir, run_dir / "sheets")
+        print(json.dumps(generate.collect(run_dir, args.results), indent=2))
+        # Release this arm's models before the next arm loads.
+        del sampler
+        gc.collect()
+        torch_empty_cache()
     return 0
 
 

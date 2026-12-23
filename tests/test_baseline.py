@@ -61,9 +61,56 @@ def test_run_resumes_and_keeps_model_failures(tmp_path):
         generate.run(run, manifest, [prompt], lambda t, s: sampler(t, s, stop=True), 2)
     assert generate.run(run, {**manifest, "created_at": "2026-02-02T00:00:00Z"}, [prompt], sampler, 2) == 1
     assert calls == [[1, 2], [3], [3]]
+    summary = generate.collect(run, tmp_path / "results")
+    assert summary["by_condition"] == {"generic/bare": {"ok": 2, "failed": 1}}
+    collected = {f.name for f in (tmp_path / "results" / "e" / "run").iterdir()}
+    assert collected == {"manifest.json", "prompts.jsonl", "images.jsonl", "run_summary.json"}
     status = {i["seed"]: i["status"] for i in records.load("image", run / "images.jsonl")}
     assert status == {1: "ok", 2: "failed", 3: "ok"}
     with pytest.raises(records.RecordError, match="different run"):
         generate.run(run, {**manifest, "code_commit": "b" * 40}, [prompt], sampler, 2)
     generate.contact_sheet(run, run / "sheets")
     assert len(list((run / "sheets").iterdir())) == 1
+
+
+def test_resume_regenerates_a_partially_written_record(tmp_path):
+    manifest, prompt, _ = make_run(tmp_path / "template", seeds=(1, 2))
+
+    def sampler(texts, seeds):
+        return [Image.new("RGB", (8, 8)) for _ in seeds]
+
+    run = tmp_path / "run"
+    generate.run(run, manifest, [prompt], sampler, 1)
+    file = run / "images.jsonl"
+    file.write_bytes(file.read_bytes()[:-20])
+    assert generate.run(run, manifest, [prompt], sampler, 1) == 1
+
+
+def test_all_arms_run_in_one_command(tmp_path, monkeypatch):
+    import json
+
+    import torch
+
+    concepts = tmp_path / "concepts"
+    concepts.mkdir()
+    (concepts / "plants.json").write_text(json.dumps(hierarchy()))
+    template = make_run(tmp_path / "template")[0]
+
+    class FakeSampler:
+        def __init__(self, arm, weights, text_encoder, vae):
+            self.arm = arm
+
+        def __call__(self, texts, seeds):
+            return [Image.new("RGB", (8, 8)) for _ in seeds]
+
+        def manifest(self, run_id, seeds, root):
+            return {**template, "run_id": run_id, "seeds": list(seeds)}
+
+    monkeypatch.setattr(baseline, "Krea2Sampler", FakeSampler)
+    monkeypatch.setattr(torch.cuda, "empty_cache", lambda: None)
+    argv = ["run", "--arms", "turbo-native", "raw-native", "--raw", "r", "--turbo", "t"]
+    argv += [f"--{n}={tmp_path / n}" for n in ("concepts", "expansions", "runs", "results")]
+    assert baseline.main(argv) == 0
+    assert len(list((tmp_path / "results").glob("*/*/run_summary.json"))) == 2
+    with pytest.raises(SystemExit):
+        baseline.main(["run", "--arms", "raw-then-turbo", "--turbo", "t", f"--concepts={concepts}"])

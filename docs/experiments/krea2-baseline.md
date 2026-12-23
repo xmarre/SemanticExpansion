@@ -1,12 +1,12 @@
 # Krea 2 baseline
 
-This experiment measures what the unchanged Krea 2 Raw and Turbo models show for generic, explicit and expanded prompts. It decides whether there is knowledge that a generic prompt does not express.
+This experiment measures what the unchanged Krea 2 Raw and Turbo models show for generic, explicit and expanded prompts. It decides whether there are capabilities that an explicit name reaches and a generic prompt does not express.
 
 Status: the runner and its contract tests exist. This document contains no empirical results.
 
 ## Questions
 
-1. **Accessible knowledge.** Does the model render a concept correctly when the prompt names it?
+1. **Explicitly accessible capability.** Does the model render a concept correctly when the prompt names it? This is a lower bound on model knowledge. A failed name does not show that the knowledge is absent.
 2. **Default expression.** How often does the same concept appear under the generic prompt?
 3. **Gap.** Which accessible concepts are rare by default?
 
@@ -36,8 +36,8 @@ Source facts from [krea-ai/krea-2](https://github.com/krea-ai/krea-2) at `db3984
 |---|---|---|
 | `generic` / `bare` | `tropical plants` | Default expression |
 | `generic_paraphrase` / `bare` | other wordings that name no concept | Sensitivity to wording |
-| `explicit` / `bare` | the concept name | Accessible knowledge |
-| `explicit` / `in-category` | generic prompt, then the concept name | Accessible knowledge with the category words present. It also gives a context-matched donor for conditioning swaps |
+| `explicit` / `bare` | the concept name | Explicitly accessible capability |
+| `explicit` / `in-category` | generic prompt, then the concept name | The same capability with the category words present. It also gives a context-matched donor for conditioning swaps |
 | `expanded` / `krea-expander` | output of Krea's published expansion prompt, one per seed | Practical baseline |
 | `expanded` / `oracle-list` | generic prompt with three random listed concepts, one draw per seed | Reference that uses the answer key |
 
@@ -65,6 +65,12 @@ The judge scores each dimension separately and its error comes from calibration 
 
 General diversity metrics such as CLIP distance or LPIPS are not evidence of concept coverage.
 
+## Stopping rules
+
+- Run the pilot for the two native arms first. Stop and correct the setup if the pilot shows broken images or failed samples.
+- Run the diagnostic arms only in categories where the native arms show a gap.
+- Do not generate held-out categories in this experiment.
+
 ## Sample size and decision rules
 
 These rules are fixed before generation.
@@ -76,8 +82,8 @@ These rules are fixed before generation.
 
 | Observation | Consequence |
 |---|---|
-| Named concepts render well, generic images concentrate on a few | Knowledge exists that is not expressed. Continue with conditioning swaps |
-| Named concepts render poorly | There is little to expose in that category. Do not build a mechanism for it |
+| Named concepts render well, generic images concentrate on a few | Accessible capabilities are not expressed by default. Continue with conditioning swaps |
+| Named concepts render poorly | The category has no verified target, so a gap claim is not possible. Test other names or contexts, or use another category |
 | Raw is broad and Turbo is narrow | Target the distilled model, and test the first step before the text path |
 | Raw is broad only at low guidance | Guidance is a strong baseline, and the text encoder is a less likely cause |
 | Generic images are broad in both models | The premise fails for that category |
@@ -87,6 +93,7 @@ These rules are fixed before generation.
 - A bare species name changes subject scale, background and photographic style as well as identity. The `in-category` context reduces this difference but does not remove it.
 - The judge may name a familiar concept when an image is ambiguous. That inflates common concepts.
 - Listed concepts were chosen by people. Coverage of the list is not coverage of the model's knowledge.
+- The judge is calibrated on real photos. Its error on generated images can differ, so a sample of the generated images needs human review.
 - Batch composition can change GPU rounding. The image records keep batch id and size. The baseline does not couple samples.
 
 ## Resources
@@ -108,9 +115,7 @@ Install a CUDA build of PyTorch, then `pip install -e ".[krea2]"`. The Raw and T
 ```
 python -m semantic_expansion.baseline plan --profile pilot
 python -m semantic_expansion.baseline expand
-python -m semantic_expansion.baseline run --arm turbo-native --turbo <file> --profile pilot
-python -m semantic_expansion.baseline run --arm raw-native --raw <file> --profile pilot
-python -m semantic_expansion.baseline sheet runs/krea2-baseline.pilot.turbo-native
+python -m semantic_expansion.baseline run --arms turbo-native raw-native --turbo <file> --raw <file> --profile pilot
 ```
 
-A repeated `run` command continues an interrupted run. It refuses to mix different code commits, weights or settings in one run directory.
+`run` writes images and contact sheets to `runs/`, which Git ignores. It copies the manifest, prompts, image records and a timing summary to `results/krea2-baseline/<run_id>/`. A repeated `run` command continues an interrupted run. It refuses to mix different code commits, weights or settings in one run directory.
