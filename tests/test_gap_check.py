@@ -68,3 +68,24 @@ def test_readings_use_the_same_levels_for_both_prompt_types_except_the_test_agai
     assert clear("against-gap", True) == ["a"] and clear("against-gap", False) == ["a", "b", "c"]
     with pytest.raises(ValueError, match="more than one level"):
         gap_check.read_levels({**row, "probable": ["a"]}, "primary", True)
+
+
+def test_near_zero_rule_separates_coverage_from_category_reading():
+    def verdict(shown, members, n=24, labels=1):
+        rows = [{"clear": NAMES[:labels] if i < shown else ["c20"], "category_reading": "member" if i < members else "other"}
+                for i in range(n)]  # fmt: skip
+        result = gap_check.near_zero(rows, NAMES[:19], 21)
+        return result["verdict"], result["reading"]
+
+    assert verdict(0, 17) == ("near-zero coverage", "recognized")
+    assert verdict(1, 7) == ("near-zero coverage", "read as something else")
+    assert verdict(1, 16) == verdict(0, 8) == ("near-zero coverage", "undecided")
+    assert verdict(2, 24)[0] == "low coverage, undecided"
+    assert verdict(4, 48, n=48)[0] == "near-zero coverage" and verdict(5, 48, n=48)[0] == "low coverage, undecided"
+    late = [{"clear": [], "category_reading": "member"}] * 24 + [{"clear": [], "category_reading": "other"}] * 24
+    assert gap_check.near_zero(late, NAMES[:19], 21)["reading"] == "recognized"
+    broad = [{"clear": [], "category_reading": "other", "extra": {"broad_member": True}}] * 24
+    result = gap_check.near_zero(broad, NAMES[:19], 21)
+    assert (result["reading"], result["broad_reading"]) == ("read as something else", "recognized")
+    assert verdict(5, 24, labels=2)[0] == "outside the scope of this rule"
+    assert gap_check.upper_bound(0, 24) == pytest.approx(1 - 0.05 ** (1 / 24))

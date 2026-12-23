@@ -20,6 +20,7 @@ Evidence class: empirical result, one further category and one further wording o
 - **The rule measures concentration within the list, and here nothing falls in the list.** Its missing verdict is not evidence against a gap. The direct finding stands: each of the 13 landforms is accessible by name and absent from 24 generic images (at most 11.7% each, one-sided 95% bound).
 - **Not drawn by name:** geyser (a hot spring without a jet), fjord (only one steep side) and oxbow lake (no river beside it).
 - **A name replaces the scene.** The named landforms appear without the stream and shore scenery of the generic images. With `tropical plants`, a name mostly adds its plant to the default scene.
+- **Second instrument.** The [identity judge](krea2-second-gap-check-judge.md) sees no prompts. For all 16 landforms, both named images score higher than all 24 generic images. This shows that each name has an effect, and not that each landform is drawn correctly: geyser and oxbow lake also separate. In generic landform images the judge also gives false names, mostly hot spring, so its verdicts are not a coverage count.
 - **An alternative cause:** the model may read `a natural landform` as a vague request for natural ground, and not as a category with kinds. Then the gap comes from how the phrase is understood, and not only from a preference among its members. This test cannot separate the two.
 
 ## Second wording for plants

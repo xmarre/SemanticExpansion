@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from collections import Counter
 from collections.abc import Sequence
 from pathlib import Path
@@ -17,6 +18,7 @@ from semantic_expansion import records
 
 MIN_NAMED_SHARE = 2 / 3
 MIN_GENERIC_LABELS = 10
+FIRST_STAGE = 24
 
 LEVELS = ("confirmed", "probable", "ambiguous")
 # Levels that count as shown: in named images, in generic images. "primary" and "lenient" treat both alike.
@@ -45,6 +47,55 @@ def even_reference(counts: Sequence[int], concepts: int, draws: int = 100_000, s
             picked = np.argpartition(rng.random((draws, concepts)), count - 1, axis=1)[:, :count]
             np.put_along_axis(seen, picked, True, axis=1)
     return seen.sum(1)
+
+
+def upper_bound(successes: int, images: int) -> float:
+    """One-sided 95% Clopper-Pearson upper bound of a share."""
+    low, high = successes / images, 1.0
+    for _ in range(60):
+        middle = (low + high) / 2
+        tail = sum(math.comb(images, k) * middle**k * (1 - middle) ** (images - k) for k in range(successes + 1))
+        low, high = (middle, high) if tail > 0.05 else (low, middle)
+    return 1.0 if successes == images else low
+
+
+def near_zero(rows: Sequence[dict], drawn: Sequence[str], concepts: int) -> dict:
+    """The rule for defaults that show almost nothing from the list. Rows need ``category_reading``.
+
+    Rows are in seed order. The first 24 decide the scope and the reading, and later ones only add to the coverage.
+    ``extra.broad_member`` marks an image that is a member only under a wider definition of the category.
+    """
+    n, first = len(rows), rows[:FIRST_STAGE]
+    clear = [set(row["clear"]) & set(drawn) for row in rows]
+    shown = sum(map(bool, clear))
+    readings = Counter(row["category_reading"] for row in first)
+    if set(readings) - {"member", "borderline", "other"}:
+        raise ValueError(f"unknown category readings: {sorted(readings)}")
+    members = readings["member"]
+    result = {
+        "images": n,
+        "images_with_a_drawn_concept": shown,
+        "upper_95": round(upper_bound(shown, n), 3),
+        "shown": sorted(set().union(*clear)),
+        "category_reading": dict(sorted(readings.items())),
+    }
+    broad = members + sum(
+        row["category_reading"] != "member" and bool(row.get("extra", {}).get("broad_member")) for row in first
+    )
+    result["broad_members"] = broad
+
+    def read(count: int) -> str:
+        if 1 - upper_bound(len(first) - count, len(first)) > 0.5:
+            return "recognized"
+        return "read as something else" if upper_bound(count, len(first)) < 0.5 else "undecided"
+
+    if sum(map(len, clear[:FIRST_STAGE])) >= MIN_GENERIC_LABELS or len(drawn) < MIN_NAMED_SHARE * concepts:
+        verdict = "outside the scope of this rule"
+    elif upper_bound(shown, n) < 0.2:
+        verdict = "near-zero coverage"
+    else:
+        verdict = "low coverage, undecided"
+    return {**result, "reading": read(members), "broad_reading": read(broad), "verdict": verdict}
 
 
 def analyze(concepts: Sequence[str], prompts: dict[str, dict], images: Sequence[dict], labels: dict[str, dict],
@@ -114,6 +165,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--key", type=Path, help="JSON object from image id to blind id")
     parser.add_argument("--hierarchy", type=Path, default=root / "concepts" / "tropical-plants.json")
     parser.add_argument("--reading", choices=READINGS, help="for labels with the levels " + ", ".join(LEVELS))
+    parser.add_argument("--prompt", help="prompt id; applies the near-zero rule to its images, needs --named-from")
     parser.add_argument("--named-from", type=Path, help="analysis with drawn_by_name; tests the paraphrase images")
     args = parser.parse_args(argv)
     hierarchy = records.load("concept_hierarchy", args.hierarchy)[0]
@@ -129,13 +181,21 @@ def main(argv: list[str] | None = None) -> int:
         labels = {image: labels[blind] for image, blind in json.loads(args.key.read_text("utf-8")).items()}
     if args.reading:
         condition = {i["image_id"]: prompts[i["prompt_id"]]["condition"] for i in images}
-        labels = {i: read_levels(labels[i], args.reading, c == "explicit") for i, c in condition.items() if i in labels}
+        levels = {i: read_levels(labels[i], args.reading, c == "explicit") for i, c in condition.items() if i in labels}
+        labels = {i: {**labels[i], **row} for i, row in levels.items()}
     listed = {c["concept_id"] for c in hierarchy["concepts"]}
     unknown = {c for i in images if i["status"] == "ok" for row in [labels[i["image_id"]]] for c in (*row["clear"], *row["possible"])} - listed
     if unknown:
         raise ValueError(f"labels name unlisted concepts: {sorted(unknown)}")
     concepts = [c["concept_id"] for c in hierarchy["concepts"] if not c["withheld"]]
     drawn = json.loads(args.named_from.read_text("utf-8"))["drawn_by_name"] if args.named_from else None
+    if args.prompt:
+        if drawn is None or args.prompt not in prompts:
+            parser.error("--prompt needs --named-from and a prompt id of this run and hierarchy")
+        rows = [labels[i["image_id"]] for i in sorted(images, key=lambda i: i["seed"])
+                if i["prompt_id"] == args.prompt and i["status"] == "ok"]  # fmt: skip
+        print(json.dumps(near_zero(rows, drawn, len(concepts)), indent=2))
+        return 0
     result = analyze(concepts, prompts, images, labels, drawn)
     if args.reading == "against-gap":
         # One undecided plant counts once per lookalike here, so this is an upper limit and not a verdict.
