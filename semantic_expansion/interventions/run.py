@@ -2,7 +2,8 @@
 
 ``check`` tests the tools on the loaded model without a judge. ``plan`` writes and counts the intervention records.
 ``added`` appends name states from other prompts to the generic prompt. ``name-space`` appends states that are
-reconstructed or sampled from other names. ``run`` repeats the check, stops if the tools fail at the sites of the plan,
+reconstructed or sampled from other names. ``amplify`` enlarges the noise-dependent part of the text states inside
+the image transformer. ``run`` repeats the check, stops if the tools fail at the sites of the plan,
 and generates every arm. It can be repeated to continue. ``capture`` generates unchanged images and keeps
 their internal states. ``probe`` predicts the judged concepts from those states. ``score`` compares judged
 arms with their controls.
@@ -20,7 +21,7 @@ from pathlib import Path
 
 from semantic_expansion import generate, records
 from semantic_expansion.baseline import ARMS, Krea2Sampler, load_hierarchies, named_concepts
-from semantic_expansion.interventions import design, namespace, probe, score
+from semantic_expansion.interventions import amplify, design, namespace, probe, score
 from semantic_expansion.interventions.checks import blocking
 from semantic_expansion.interventions.rows import PromptRows
 
@@ -29,6 +30,7 @@ EXPERIMENT_ID = "krea2-swaps"
 SCREENS = {"name-and-suffix": "krea2-swaps-screen", "category": "krea2-category-screen"}
 ADDED_ID = "krea2-added-tokens"
 NAME_SPACE_ID = "krea2-name-space"
+AMPLIFY_ID = "krea2-amplify"
 CAPTURE_ID = "krea2-natural-flow"
 
 
@@ -149,6 +151,7 @@ class InterventionSampler(Krea2Sampler):
     record: dict | None = None
     capture: tuple[Path, list[int], list[int]] | None = None
     name_space: namespace.NameSpace | None = None
+    references: amplify.References | None = None
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -163,6 +166,7 @@ class InterventionSampler(Krea2Sampler):
             latents = denoise_with(
                 self.record, self.transformer, self.text.encode, self.rows_of, texts, seeds, self.config, self.uncond,
                 self.dtype, self.device, self.name_space.added if self.name_space else None,
+                self.references,
             )  # fmt: skip
         else:
             latents = self._captured(texts, seeds)
@@ -367,11 +371,56 @@ def run_added(args, root: Path, parser: argparse.ArgumentParser) -> int:
     return 0
 
 
+def amplify_jobs(plan: dict, h: dict) -> list[tuple[str, dict, dict, list[int]]]:
+    """Return name, intervention, prompt and seeds for each run of an amplification plan."""
+    group, seeds = f"{h['hierarchy_id']}.pool", list(range(plan["first_seed"], plan["first_seed"] + plan["seeds"]))
+    return [
+        (record["intervention_id"], record, generic_prompt(h, group), seeds)
+        for site in plan["sites"]
+        for gain in plan["gains"]
+        for form in amplify.FORMS
+        for record in [design.amplify_record(group, h["generic_prompt"], plan, site, form, gain)]
+    ]
+
+
+def run_amplify(args, root: Path, parser: argparse.ArgumentParser) -> int:
+    """Measure the spread of the text states between seeds, then generate every arm of an amplification plan."""
+    if args.tokenizer is not None and not args.tokenizer.is_dir():
+        parser.error(f"{args.tokenizer} is not a local folder")
+    plan = json.loads(args.plan.read_text("utf-8"))
+    h = next(h for h in load_hierarchies(args.concepts, ["development"]) if h["hierarchy_id"] == plan["hierarchy_id"])
+    jobs, prefix = amplify_jobs(plan, h), f"{AMPLIFY_ID}.{args.variant}"
+    total = sum(len(seeds) for *_, seeds in jobs)
+    print(json.dumps({"images": total, "runs": [[name, len(seeds)] for name, _, _, seeds in jobs]}, indent=2), flush=True)
+    sampler = InterventionSampler(ARMS[f"{args.variant}-native"], {args.variant: args.weights}, args.text_encoder, args.tokenizer, args.vae)
+    name = next(c["prompt_name"] for c in h["concepts"] if c["concept_id"] == plan["check_concept_id"])
+    # The check needs a named prompt, but no control texts. A full replacement is not exact after block 0.
+    pair = design.Pair(plan["check_concept_id"], h["generic_prompt"], name, name, name)
+    if stop := [k for k in blocking(check_pair(sampler, pair, args), plan["sites"]) if not k.startswith("full_replacement.")]:
+        print(f"stopped before the first image: {pair.pair_id} failed {stop}", flush=True)
+        return 1
+    first = plan["first_reference_seed"]
+    sampler.references = amplify.References(
+        sampler.transformer, sampler.text.encode([h["generic_prompt"]]), range(first, first + plan["reference_seeds"]),
+        plan["sites"], range(plan["first_step"], plan["last_step"] + 1), sampler.config, sampler.uncond, sampler.dtype, sampler.device,
+    )  # fmt: skip
+    path = args.results / AMPLIFY_ID / f"spread.{args.variant}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(amplify.report(sampler.references), indent=2) + "\n", "utf-8")
+    progress, finished = args.runs / f"{prefix}.progress.txt", []
+    write_total_progress(progress, args.runs, finished, total)
+    for name, sampler.record, prompt, seeds in jobs:
+        execute(sampler, AMPLIFY_ID, f"{prefix}.{name}", [prompt], seeds, args, root)
+        finished.append(f"{prefix}.{name}")
+        write_total_progress(progress, args.runs, finished, total)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("check", "plan", "run", "capture", "added", "name-space"):
+    for name in ("check", "plan", "run", "capture", "added", "name-space", "amplify"):
         p = sub.add_parser(name)
         p.add_argument("--tokenizer", type=Path, required=name == "plan", help="local Qwen tokenizer folder")
         p.add_argument("--concepts", type=Path, default=root / "concepts")
@@ -385,8 +434,8 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--batch-size", type=int, default=4)
             p.add_argument("--runs", type=Path, default=root / "runs")
             p.add_argument("--results", type=Path, default=root / "results")
-        if name in ("added", "name-space"):
-            default = "added-tokens.json" if name == "added" else "name-space.json"
+        if name in ("added", "name-space", "amplify"):
+            default = "added-tokens.json" if name == "added" else f"{name}.json"
             p.add_argument("--plan", type=Path, default=root / "experiments" / default)
         if name == "capture":
             p.add_argument("--hierarchies", nargs="+", required=True)
@@ -399,8 +448,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--concepts", type=Path, default=root / "concepts")
     p.add_argument("--level", choices=("concept_id", "group"), default="concept_id")
     p.add_argument("--output", type=Path, required=True)
-    p = sub.add_parser("score-added", help="count blind labels for the runs of an added-token or name-space plan")
-    p.add_argument("--experiment", choices=(ADDED_ID, NAME_SPACE_ID), default=ADDED_ID)
+    p = sub.add_parser("score-added", help="count blind labels for the runs of an added-token, name-space or amplification plan")
+    p.add_argument("--experiment", choices=(ADDED_ID, NAME_SPACE_ID, AMPLIFY_ID), default=ADDED_ID)
     p.add_argument("--usual", nargs="*", default=[], help="concept ids that the unchanged prompt already shows")
     p.add_argument("--seen", nargs="*", default=[], help="concept ids that earlier interventions already brought out")
     p.add_argument("--variant", choices=("raw", "turbo"), required=True)
@@ -451,6 +500,8 @@ def main(argv: list[str] | None = None) -> int:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, indent=2) + "\n", "utf-8")
         return 0
+    if args.command == "amplify":
+        return run_amplify(args, root, parser)
     if args.command in ("added", "name-space"):
         return run_added(args, root, parser)
     if args.tokenizer is not None and not args.tokenizer.is_dir():

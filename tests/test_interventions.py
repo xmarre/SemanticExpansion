@@ -10,7 +10,7 @@ import torch
 
 from semantic_expansion import records
 from semantic_expansion.backends import krea2 as k2
-from semantic_expansion.interventions import checks, compile, design, namespace, probe, run, score
+from semantic_expansion.interventions import amplify, checks, compile, design, namespace, probe, run, score
 from semantic_expansion.interventions.rows import PromptRows, plan_rows, stack_plans
 from semantic_expansion.interventions.session import AttentionCut, Capture, Session, Site, StateEdit
 from semantic_expansion.interventions.values import row_writer, tap_permutation
@@ -973,3 +973,89 @@ def test_probe_report_asks_one_question_per_unit(tmp_path):
     assert result["states"]["a"]["block.00.text@0"]["p_value"] < 0.05
     with pytest.raises(ValueError, match="no judgment"):
         probe.report(tmp_path, {}, images, {"a": "a"})
+
+
+AMPLIFY_PLAN = {"first_step": 0, "last_step": 1, "first_reference_seed": 100, "reference_seeds": 6, "semantic_seed": 0}
+
+
+@pytest.fixture(scope="module")
+def references(transformer):
+    return amplify.References(
+        transformer, encode([PAIR.generic]), range(100, 106), ["block.01.text"], [0, 1], CONFIG, None, torch.float32, "cpu"
+    )
+
+
+def test_references_are_the_states_of_the_unchanged_prompt(transformer, references):
+    cond = encode([PAIR.generic] * 6)
+    noise = k2.initial_noise(range(100, 106), CONFIG, torch.float32, "cpu")
+    with Session(transformer, cond, captures=[Capture("block.01.text")]) as session:
+        k2.denoise(session, noise, CONFIG.sigmas(), CONFIG, cond)
+    for step in (0, 1):
+        expected = session.states["block.01.text", "cond", step][:, cond.mask[0]].mean(0)
+        torch.testing.assert_close(references.mean["block.01.text", step], expected, atol=1e-5, rtol=1e-4)
+        spread = references.spread["block.01.text", step]
+        assert spread["deviation_over_length"] > 0 and spread["mean_cosine_between_seeds"] < 1
+
+
+def test_amplify_arms_do_not_depend_on_the_batch(transformer, references):
+    def run_arm(form, gain, seeds=(1, 2)):
+        record = design.amplify_record("plants.pool", PAIR.generic, AMPLIFY_PLAN, "block.01.text", form, gain)
+        return compile.denoise_with(
+            record, transformer, encode, rows_of, [PAIR.generic] * len(seeds), list(seeds), CONFIG, None, torch.float32, "cpu",
+            references=references,
+        )  # fmt: skip
+
+    plain = sample(transformer, PAIR.generic)
+    torch.testing.assert_close(run_arm("amplified", 1.000001), plain, atol=1e-4, rtol=1e-4)
+    arms = {form: run_arm(form, 5) for form in amplify.FORMS}
+    assert not torch.allclose(arms["amplified"], plain) and not torch.allclose(arms["amplified"], arms["random"])
+    for form, expected in arms.items():
+        torch.testing.assert_close(run_arm(form, 5, seeds=(2,))[0], expected[1], atol=1e-4, rtol=1e-4)
+    with pytest.raises(ValueError, match="reference seed"):
+        run_arm("amplified", 5, seeds=(100,))
+    with pytest.raises(ValueError, match="after block 0"):
+        design.amplify_record("plants.pool", PAIR.generic, AMPLIFY_PLAN, "taps", "amplified", 3)
+
+
+def test_push_lengths_match():
+    state, mean = torch.randn(2, 5, 16), torch.randn(5, 16)
+    amplified, random = (amplify.push(state, mean, 4, form, ["a", "b"]) - state for form in amplify.FORMS)
+    torch.testing.assert_close(amplified, 3 * (state - mean))
+    torch.testing.assert_close(random.norm(dim=-1), amplified.norm(dim=-1))
+    assert not torch.allclose(random[0] / random[0].norm(), random[1] / random[1].norm())
+
+
+def test_amplify_command_generates_every_arm(tmp_path, monkeypatch):
+    done = []
+
+    class Sampler:
+        dtype, device, config, uncond, record, references = torch.float32, "cpu", CONFIG, None, None, None
+        text = type("Text", (), {"encode": staticmethod(encode)})
+
+        def __init__(self, *args):
+            pass
+
+    def execute(sampler, experiment, run_id, prompts, seeds, args, root):
+        done.append((run_id, len(seeds), sampler.record["parameters"]["gain"], sampler.references is not None))
+
+    monkeypatch.setattr(run, "InterventionSampler", Sampler)
+    monkeypatch.setattr(run, "check_pair", lambda *args: ["full_replacement.block.07.text"])
+    monkeypatch.setattr(run, "write_total_progress", lambda *args: None)
+    monkeypatch.setattr(run, "execute", execute)
+    from diffusers import Krea2Transformer2DModel
+
+    Sampler.transformer = Krea2Transformer2DModel(**{**TINY, "num_layers": 15}).eval()
+    flags = [f for name in ("weights", "text-encoder", "vae") for f in (f"--{name}", "x")]
+    assert run.main(["amplify", "--variant", "turbo", *flags, "--runs", str(tmp_path), "--results", str(tmp_path)]) == 0
+    assert len({d[0] for d in done}) == 8 and sum(d[1] for d in done) == 64 and all(d[3] for d in done)
+    spread = json.loads((tmp_path / "krea2-amplify" / "spread.turbo.json").read_text())
+    assert len(spread["spread"]) == 4 and not set(spread["reference_seeds"]) & set(range(16, 24))
+
+
+def test_amplify_verdict_needs_an_advantage_over_the_random_push():
+    kinds = [{"a"}, {"b"}, {"c"}, {"a"}, {"b"}, {"d"}, set(), set()]
+    arm = {("p", seed): k for seed, k in enumerate(kinds)}
+    nothing = {key: set() for key in arm}
+    assert score.amplify_verdict(arm, nothing, set())["verdict"] == "works"
+    assert score.amplify_verdict(arm, arm, set())["verdict"] == "unspecific"
+    assert score.amplify_verdict(nothing, arm, set())["verdict"] == "fails"

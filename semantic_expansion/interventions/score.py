@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import math
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from itertools import combinations
 from pathlib import Path
 
@@ -213,6 +213,22 @@ def coverage_verdict(new: Sequence[set[str]], seen: set[str]) -> dict:
     return {"n": len(new), "images_with_new": images, "new": counts, "new_not_seen_before": unseen, "verdict": verdict}
 
 
+def amplify_verdict(amplified: Mapping, random: Mapping, seen: set[str]) -> dict:
+    """Pool the arms of each form. The same places, gains and seeds are compared by a one-sided exact McNemar test."""
+    if amplified.keys() != random.keys():
+        raise records.RecordError("the amplified and random arms have different places, gains or seeds")
+    keys = sorted(amplified)
+    result = {form: coverage_verdict([arm[k] for k in keys], seen) for form, arm in (("amplified", amplified), ("random", random))}
+    only = [sum(bool(a[k]) and not b[k] for k in keys) for a, b in ((amplified, random), (random, amplified))]
+    n = sum(only)
+    p_value = sum(math.comb(n, k) for k in range(only[0], n + 1)) / 2**n
+    result["comparison"] = {"only_amplified": only[0], "only_random": only[1], "p_value": p_value}
+    result["verdict"] = result["amplified"]["verdict"]
+    if result["verdict"] == "works" and p_value >= 0.05:
+        result["verdict"] = "unspecific"
+    return result
+
+
 def added_report(runs: Path, prefix: str, labels: Path, usual: Sequence[str] = (), seen: Sequence[str] = ()) -> dict:
     """Count blind labels in every run of an added-token plan and apply its rule.
 
@@ -228,10 +244,11 @@ def added_report(runs: Path, prefix: str, labels: Path, usual: Sequence[str] = (
     rows = {row["image_id"]: row for line in labels.read_text("utf-8").splitlines() if line.strip() for row in [json.loads(line)]}
     result: dict[str, dict] = {"runs": {}, "rule": {}}
     forms: dict[str, dict[str, tuple[int, int]]] = {}
+    pushed: dict[str, dict[tuple[str, int], set[str]]] = {}
     for folder in sorted(runs.glob(f"{prefix}.*/images.jsonl")):
         path = folder.parent / "intervention.json"
         record = records.load("intervention", path)[0] if path.exists() else None
-        added = record["parameters"]["donor_concept_ids"] if record else []
+        added = record["parameters"].get("donor_concept_ids", []) if record else []
         images = sorted(records.load("image", folder), key=lambda i: i["seed"])
         if missing := [i["image_id"] for i in images if i["status"] == "ok" and i["image_id"] not in rows]:
             raise records.RecordError(f"no label for {missing}")
@@ -249,7 +266,12 @@ def added_report(runs: Path, prefix: str, labels: Path, usual: Sequence[str] = (
             "banana_like_plant": sum(bool(row.get("banana_like_plant")) for row in found),
             "clear_by_seed": {str(i["seed"]): shown for i, shown in zip(images, clear)},
         }
-        form = record["parameters"]["donor_form"] if record else ""
+        parameters = record["parameters"] if record else {}
+        if "gain" in parameters:
+            place = f"{record['site']['name']}-x{parameters['gain']:g}"
+            by_seed = {i["seed"]: set(shown) & new for i, shown in zip(images, clear)}
+            pushed.setdefault(parameters["form"], {}).update({(place, seed): kinds for seed, kinds in by_seed.items()})
+        form = parameters.get("donor_form", "")
         if form in UNNAMED:
             result["rule"][form] = coverage_verdict([set(shown) & new for shown in clear], set(seen))
             tall = [bool(row.get("banana_like_plant")) for row in found]
@@ -264,6 +286,8 @@ def added_report(runs: Path, prefix: str, labels: Path, usual: Sequence[str] = (
         else:
             verdict = "fails" if shown <= 0.25 * total else "undecided"
         result["rule"][form] = {"shown": shown, "n": total, "plants_in_half_of_their_images": plants, "verdict": verdict}
+    if pushed:
+        result["rule"] |= amplify_verdict(pushed["amplified"], pushed["random"], set(seen))
     return result
 
 

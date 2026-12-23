@@ -291,6 +291,54 @@ python -m semantic_expansion.interventions.run name-space --variant turbo <model
 python -m semantic_expansion.interventions.run score-added --experiment krea2-name-space --variant turbo --labels <labels.jsonl> --usual tropical-plants.monstera tropical-plants.banana tropical-plants.bird-of-paradise tropical-plants.travellers-palm --seen tropical-plants.heliconia tropical-plants.ti-plant tropical-plants.croton --output results/<name>.json
 ```
 
+## Amplify: does the noise already carry the choice of plant?
+
+The [name-space test](../results/krea2-name-space.md) failed because constructed states lose the identity of a plant. This test uses no names and constructs no state. It asks one question: **do the text states inside the image transformer already differ between seeds in a direction that selects other plants, only too weakly?**
+
+The text states of one prompt are equal for all seeds until block 0. After it, text tokens read the noisy image, so each seed has its own state. If the choice of plant is present there but too weak, a larger deviation must show more kinds of plants. If it is absent, amplification gives no more than an equally long push in a random direction.
+
+| Arm | Change of the text tokens after one block, in steps 0 and 1 of 8 |
+|---|---|
+| Amplified | the deviation of the image from the mean state becomes `gain` times larger |
+| Random | a push in a random direction, with the length of the amplified push for each token |
+
+The mean comes from the unchanged prompt with 16 reference seeds (1000 to 1015) that generate no test image. Sites are blocks 7 and 14, gains are 3 and 8. With 8 seeds from 16 for each of the 8 arms, that is **64 images** (`experiments/amplify.json`). Unchanged images for these seeds exist. The gains are relative to the natural spread between seeds, which the command measures first and writes to `spread.<variant>.json`.
+
+### Why this test and not another
+
+- **Batch repulsion** ([literature](../literature/diversity-interventions.md#1-contextual-repulsion)) pushes in nearly the same direction when the states of a batch are close to each other. It needs a batch, an iterative step size for each model, and it makes images depend on each other. The version here works for one image, has a scale with a meaning and gives independent samples.
+- **Removing what keeps the default plant in place** answers another question. In the name-space test, 18 images lost that plant without showing a new listed plant. Suppression alone is therefore the weaker candidate.
+- **Image tokens** are not changed here. If the text states carry no choice, they are the next place.
+
+### Rules
+
+Fixed before generation, on blind labels. Coverage is the primary outcome. `New` excludes Monstera, banana, bird of paradise and traveller's palm. `Seen` kinds are Heliconia, ti plant, croton and calathea, because earlier disturbances already showed them.
+
+The four pairs of arms are pooled: 32 amplified and 32 random images. If at least 4 of 8 images of an arm are hybrid or malformed, that arm and its partner are left out, and both counts are reported.
+
+| Verdict | Condition for the amplified images |
+|---|---|
+| Fails | At most 1 image with a new plant |
+| Mode replacement | At least 5 images with new plants, and one kind in more than half of them |
+| Unspecific | The conditions of `works` hold, but not more often than in the random images |
+| Works | At least 5 images with new plants that are not `seen`, at least 3 such kinds, no kind in more than half, and more images than the random push (one-sided exact McNemar over equal place, gain and seed, 5%) |
+| Undecided | Everything else |
+
+| Result | Consequence |
+|---|---|
+| Works | The model holds the choice and contracts it. Confirm with fresh seeds and one fixed site and gain, then test a second category and explicit constraints |
+| Unspecific | Disturbance matters and direction does not. Compare simple disturbances |
+| Fails | The text states in these blocks carry no usable choice of plant. Go to the image tokens |
+
+- **The pairs share seeds**, so the test over 32 pairs is too optimistic. A pass is a reason for a confirmation run and not a result by itself.
+- The default plant, hybrids, unlisted plants and the scene distance are separate scores. A more varied scene is not a gain in coverage.
+- After the first active step the two pushes can differ in length, because each follows its own trajectory.
+
+```
+python -m semantic_expansion.interventions.run amplify --variant turbo <models> --plan experiments/amplify.json
+python -m semantic_expansion.interventions.run score-added --experiment krea2-amplify --variant turbo --labels <labels.jsonl> --usual tropical-plants.monstera tropical-plants.banana tropical-plants.bird-of-paradise tropical-plants.travellers-palm --seen tropical-plants.heliconia tropical-plants.ti-plant tropical-plants.croton tropical-plants.calathea --output results/<name>.json
+```
+
 ## Layout and identity
 
 Scene layout and concept identity can have different causes, so `score` reports them separately. A swap can change the plant while the layout of the generic image stays.

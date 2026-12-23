@@ -11,7 +11,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from semantic_expansion import records
-from semantic_expansion.interventions import namespace
+from semantic_expansion.interventions import amplify, namespace
 from semantic_expansion.interventions.rows import NAME_FIRST_SEPARATOR, PromptRows
 from semantic_expansion.interventions.session import Site
 
@@ -288,6 +288,46 @@ def space_record(group_id: str, generic: str, plan: Mapping, form: str, concept:
             "distribution": f"mean of the {names} plus a deviation with {covariance}, independent of the diffusion noise",
             "scope": "per_sample",
         }
+    return records.validate("intervention", record, record["intervention_id"])
+
+
+def amplify_id(group_id: str, site: str, form: str, gain: float) -> str:
+    return f"{group_id}.{site}.{form}-x{gain:g}"
+
+
+def amplify_record(group_id: str, generic: str, plan: Mapping, site: str, form: str, gain: float) -> dict:
+    """Move the text states of each image away from the mean over reference seeds, or by equal length at random."""
+    if form not in amplify.FORMS or not Site.parse(site).seed_dependent or Site.parse(site).stream != "text" or gain <= 1:
+        raise ValueError(f"amplification needs a text site after block 0, a known form and a gain above 1: {site} {form} {gain}")
+    other = next(f for f in amplify.FORMS if f != form)
+    note = "Equal length for each token at the first active step, random direction" if form == "amplified" else "The direction of the image's own deviation"
+    first, last = plan["first_step"], plan["last_step"]
+    record = {
+        "schema_version": "1.0",
+        "intervention_id": amplify_id(group_id, site, form, gain),
+        "kind": "activation_addition",
+        "site": {
+            "name": site, "tensor": "(batch, tokens, dim)", "layers": [Site.parse(site).order - 100],
+            "tokens": "all text", "steps": f"{first}..{last}",
+        },
+        "role": "treatment" if form == "amplified" else "control",
+        "claim": "mechanism_performance" if form == "amplified" else "none",
+        "randomness": {"type": "deterministic"} if form == "amplified" else {
+            "type": "stochastic", "distribution": "one random direction per token, independent of the diffusion noise", "scope": "per_sample",
+        },
+        "donor_prompt_id": None,
+        "recipient_prompt_id": f"{group_id}.generic",
+        "controls": [{"control_type": "other", "intervention_id": amplify_id(group_id, site, other, gain), "note": note}],
+        "held_fixed": {
+            "token_count": "matched", "attention_mask": "matched", "token_positions": "matched",
+            "layer_stack": "matched", "context_words": "matched", "model_state": "matched",
+        },
+        "parameters": {
+            "generic_text": generic, "recipient_text": generic, "form": form, "gain": gain, "first_step": first, "last_step": last,
+            "first_reference_seed": plan["first_reference_seed"], "reference_seeds": plan["reference_seeds"],
+            "semantic_seed": plan["semantic_seed"], "branch": "cond",
+        },
+    }  # fmt: skip
     return records.validate("intervention", record, record["intervention_id"])
 
 

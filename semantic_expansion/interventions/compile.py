@@ -8,6 +8,8 @@ from collections.abc import Callable, Sequence
 import torch
 
 from semantic_expansion.backends import krea2 as k2
+from semantic_expansion.interventions.amplify import References
+from semantic_expansion.interventions.amplify import edit as amplify_edit
 from semantic_expansion.interventions.namespace import FORMS, AddedStates
 from semantic_expansion.interventions.rows import GROUPS, PromptRows, plan_rows, stack_plans
 from semantic_expansion.interventions.session import AttentionCut, Capture, Session, Site, StateEdit, donor_lookup
@@ -160,6 +162,7 @@ def _cut(record, rows_of: RowsOf, config) -> AttentionCut:
 def denoise_with(
     record: dict, transformer, encode, rows_of: RowsOf, texts: Sequence[str], seeds: Sequence[int],
     config: k2.SamplingConfig, uncond: k2.TextConditioning | None, dtype, device, name_states: AddedStates | None = None,
+    references: References | None = None,
 ) -> torch.Tensor:  # fmt: skip
     """Sample latents under one intervention. All samples use the recipient text of the record."""
     p = record["parameters"]
@@ -173,6 +176,10 @@ def denoise_with(
     elif record["kind"] == "state_swap":
         shared = (record, transformer, encode, rows_of, seeds, config, uncond, dtype, device)
         edits = [_added_rows(*shared, name_states) if p.get("donor_form") else _state_edit(*shared)]
+    elif record["kind"] == "activation_addition":
+        if references is None:
+            raise ValueError("amplification needs reference states")
+        edits = [amplify_edit(p, record["site"]["name"], references, seeds, active_steps(p, config.steps))]
     else:
         raise ValueError(f"unsupported kind {record['kind']!r}")
     cond = encode(texts)
