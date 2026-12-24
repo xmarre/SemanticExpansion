@@ -110,6 +110,6 @@ Both strengths are possibly out of distribution. The third suffix token leaves i
 - No arm removes the suffix states without writing a name.
 - The random control exists at ×8 only.
 
-## Next decisive step
+## Possible next step
 
-The [minimum test](../experiments/krea2-swaps.md#smallest-sufficient-name-intervention) shortens the working intervention in depth, in steps and in tokens, and moves it to the category rows: 32 images.
+Not scheduled. The [minimum test](../experiments/krea2-swaps.md#smallest-sufficient-name-intervention) shortens the working intervention in depth, in steps and in tokens, and moves it to the category rows: 32 images.
