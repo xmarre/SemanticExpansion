@@ -1,7 +1,11 @@
 {
-  "experiment": "krea2-semantic-slots",
-  "purpose": "development",
-  "image_seeds": [2108, 2109],
+  "evaluation": {
+    "contract": "2.5",
+    "experiment": "krea2-semantic-slots",
+    "purpose": "development",
+    "hierarchies": [],
+    "image_seeds": [2108, 2109]
+  },
   "prompt": "a prairie or meadow wildflower",
   "plants": {
     "coneflower": "purple coneflower",

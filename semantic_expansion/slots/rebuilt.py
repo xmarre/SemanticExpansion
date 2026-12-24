@@ -113,8 +113,8 @@ def placed(transformer, states: Sequence[torch.Tensor], rows: Sequence[slice]):
 def draw(sampler, plan: Mapping, states: Mapping[str, Mapping[str, torch.Tensor]], run_dir: Path, budget, log: Callable[[str], None]) -> int:
     """One batch holds all arms of one plant and seed, so a stop leaves only complete comparisons."""
     (run_dir / "images").mkdir(parents=True, exist_ok=True)
-    jobs = [(plant, seed) for seed in plan["image_seeds"] for plant in ("generic", *plan["plants"])]
-    total = len(plan["image_seeds"]) * (1 + len(ARMS) * len(plan["plants"]))
+    jobs = [(plant, seed) for seed in plan["evaluation"]["image_seeds"] for plant in ("generic", *plan["plants"])]
+    total = len(plan["evaluation"]["image_seeds"]) * (1 + len(ARMS) * len(plan["plants"]))
     done, sets = 0, {p: conditions(sampler.text, plan["prompt"], [states[p][a] for a in ARMS]) for p in plan["plants"]}
     for plant, seed in jobs:
         if not budget.allows_batch():
@@ -167,7 +167,7 @@ def run(args, plan: Mapping) -> int:
     s, states, places = stored(args.base, args.widths, plan)
     sampler = Krea2Sampler(MODELS["turbo-native"], {"turbo": str(args.weights)}, str(args.text_encoder), str(args.tokenizer), str(args.vae), device=args.device)
     log("loaded")
-    write("manifest.json", records.validate("run_manifest", {**sampler.manifest(RUN_ID, plan["image_seeds"], contract.ROOT), "experiment_id": "krea2-rebuilt-states"}))
+    write("manifest.json", records.validate("run_manifest", {**sampler.manifest(RUN_ID, plan["evaluation"]["image_seeds"], contract.ROOT), "experiment_id": "krea2-rebuilt-states"}))
     made, again = constructed(train.Encoder(sampler.text, sampler.transformer.text_fusion), s, args.widths, places, plan["prompt"])
     checks = {}
     for k, plant in enumerate(plan["plants"]):
@@ -232,7 +232,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     plan = json.loads(args.plan.read_text("utf-8"))
     contract.check_files()
-    contract.check_seeds(plan["experiment"], plan["purpose"], plan["image_seeds"])
+    contract.check_plan(plan["evaluation"])
     models = ("weights", "text_encoder", "tokenizer", "vae", "base", "widths")
     needed = {"prepare": models, "run": models, "pack": ("zip",), "score": ("labels", "key")}[args.command]
     if missing := [n for n in needed if getattr(args, n) is None]:

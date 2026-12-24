@@ -24,8 +24,8 @@ def sampler():
 
 def test_the_plan_uses_reserved_seeds_and_four_plants():
     plan = json.loads(rebuilt.PLAN.read_text())
-    contract.check_seeds(plan["experiment"], plan["purpose"], plan["image_seeds"])
-    assert len(plan["plants"]) == 4 and len(plan["image_seeds"]) == 2
+    contract.check_plan(plan["evaluation"])
+    assert len(plan["plants"]) == 4 and len(plan["evaluation"]["image_seeds"]) == 2
 
 
 def test_exact_states_give_the_image_of_the_name(sampler):
@@ -94,7 +94,7 @@ def test_the_run_draws_every_arm_and_the_labels_are_scored(sampler, folders, mon
 
 def test_the_result_needs_exact_states_and_no_plant_without_a_name():
     plan = json.loads(rebuilt.PLAN.read_text())
-    places = [("generic", s) for s in plan["image_seeds"]] + [(f"{p}.{a}", s) for p in plan["plants"] for a in rebuilt.ARMS for s in plan["image_seeds"]]
+    places = [("generic", s) for s in plan["evaluation"]["image_seeds"]] + [(f"{p}.{a}", s) for p in plan["plants"] for a in rebuilt.ARMS for s in plan["evaluation"]["image_seeds"]]
     key = {"images": {f"i{k}": {"prompt_id": p, "seed": s} for k, (p, s) in enumerate(places)}}
 
     def labels(right):
