@@ -203,13 +203,10 @@ def losses(base: Path, limit: Mapping[str, Mapping], out_dir: Path) -> dict:
         targets = torch.stack([r[torch.randint(len(r), (8,), generator=g)] for r in rows])
         x = relative(contexts)
         out["loss by level"][name] = {k: by_level(m, x, bank.table[targets]) for k, m in models.items()}
-    # States written in closed form, without rows and without the encoder, for new names of three or more tokens and one
-    # more new name of each judged category. The exact states are stored next to them.
-    parts, some = judged(s), []
-    for part in ("near names", "far names"):
-        rows = [i for i, _ in parts[part]]
-        one = set({int(s.category[i]): i for i in reversed(rows)}.values())
-        some += [i for i in rows if s.counts[i] > 2 or i in one]
+    # States written in closed form, without rows and without the encoder, for every new name of the near and far
+    # categories. The exact states are stored next to them.
+    known = {k for k, u in zip(s.keys, s.used.tolist()) if u}
+    some = [i for i, c in enumerate(s.category.tolist()) if s.entries[c].split in ("near", "far") and s.keys[i] not in known]
     # Back to the scale of the image model, float16.
     natural = lambda m: None if m is None else (m * s.std + s.mean).half().clone()  # noqa: E731
     predictions = {"exact": [natural(s.states[i, : s.counts[i]].float()) for i in some]}
