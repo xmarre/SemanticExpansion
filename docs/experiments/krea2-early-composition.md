@@ -1,6 +1,6 @@
 # Can Turbo choose another plant when no name is supplied?
 
-Status: protocol fixed, no image exists. The runner is not written yet.
+Status: run approved, no image exists. The runner is not written yet. The readings and the report list were amended before the first image. Arms, texts, seeds and thresholds did not change.
 
 In every test that brings out a chosen plant, a name supplies the choice. This document compares three possible sources of a choice without a name, and fixes one test of 48 Turbo images. The intervention results are in [PR 3](https://github.com/xmarre/SemanticExpansion/pull/3).
 
@@ -30,7 +30,7 @@ The [place test](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project
 
 The [setting test](../results/krea2-scene-settings.md) speaks against a simple form of this idea: four settings kept the tall plant in 31 of 32 images. There, `tropical plants` was part of the text in the first steps too. Here it is absent from them.
 
-**Expectation, stated before the run:** probably no coverage gain. The test is still useful, because it is short, and a clear result decides whether work on the first steps continues.
+**Expectation, stated before the run:** probably no coverage gain. The test is still useful, because it is short, and a clear result decides whether this strategy, varied scene texts in the first steps, is pursued.
 
 ## Design
 
@@ -44,6 +44,7 @@ Recipient: `tropical plants`. The states before fusion (`taps`) are replaced in 
 
 3 arms × 16 seeds = **48 images**. At 6.1 s each this is about 5 minutes, plus about 3 minutes for loading. Unchanged images for these seeds exist. The plan is `experiments/early-composition.json`.
 
+- **The arms differ in the category as well.** In steps 0 to 1, `plants` keeps the words `tropical plants`, `random` keeps them in disturbed form, and `scenes` has no category at all. So `scenes` against `random` differs in the direction of the change **and** in the category. `plants` against `scenes` differs in the category, the botanical name and the shape of the composition.
 - **No plant name acts in `scenes` or `random`.** The names in `plants` make that arm a reference and never a candidate mechanism.
 - **The scene texts are a diagnostic tool.** A list of texts is a lookup, so success of `scenes` is not yet a method.
 - **Held-out plants:** no early text names a listed plant. The names in `plants` were already used in the name-space fit. No listed plant selected them, the scenes or the settings.
@@ -72,11 +73,12 @@ Only confirmed plants decide, and only images that keep the category. `Usual` an
 
 | Verdict for an arm | Condition, of 16 images |
 |---|---|
-| Fails | At most 1 image with a new listed plant |
+| Fails (threshold not reached) | At most 1 image with a new listed plant |
 | Mode replacement | At least 5, and one kind is in more than half of them |
 | Works | At least 5 with a new plant that is not in `seen`, at least 3 such kinds, and no kind in more than half |
 | Undecided | Everything else |
 
+- **`Fails` means that the threshold was not reached.** It does not show that no effect exists.
 - This is the rule of the name-space test. `Works` for `scenes` also needs more images with new plants than `random` over equal seeds (one-sided exact McNemar test, p < 0.05). Otherwise the reading is `unspecific`.
 - A new plant that the unchanged image of the same seed also shows does not count.
 - An arm with hybrids or malformed plants in 8 or more images is not usable.
@@ -88,14 +90,24 @@ Only confirmed plants decide, and only images that keep the category. `Usual` an
 | Works | any | Varied compositions without names are enough under these conditions. Next, remove the list of texts: empty text in steps 0 to 1, so that only the seed varies, and one fixed scene for all seeds to separate variety from the missing category |
 | Unspecific | any | Study the simplest disturbance of the first steps, not scenes |
 | Mode replacement | any | One default replaced another. No coverage gain |
-| Fails | Works | The composition must already hold a plant-like shape. The open problem moves to a source of such shapes without names |
-| Fails | Fails | Stop work on the first two steps as a source of choice for Turbo. The choice then has to come from the states that later steps read |
-| Undecided, or another pair | | No claim. No repetition with more seeds without a new reason |
+| Fails | Works | Early text about plants changes what the later generic text shows, and these scene texts do not reach the threshold. The run cannot tell why: the category words, the botanical name and a plant-shaped composition are all present in `plants` only. It does not show that a plant-shaped composition is necessary |
+| Fails | Fails | Evidence against this strategy, scene texts in steps 0 to 1. Do not pursue it further. Other interventions in these two steps stay open |
+| Undecided, or another pair | | No verdict. The full report below still applies |
+
+No arm is added and no seeds are added, unless the result raises a specific causal question that needs another test.
+
+## Always reported, whatever the verdict
+
+- Paired effects by seed: for each arm against the unchanged image, and `scenes` against `random`, the pairs that change in each direction, with the exact test.
+- Exact counts, and the plants found for each arm and seed, for confirmed and for confirmed or probable labels.
+- **New kinds apart from replacement.** Four groups: a new kind beside the default plant, a new kind in its place, the default plant or scene replaced without a new kind, and neither.
+- Number of hybrids and malformed plants for each arm.
+- Scene persistence: default scene kept or lost, tall default plant kept or lost, distance to the unchanged image of the same seed, and raw spread with the normalized ratio.
 
 ## Limits
 
 - 0 of 16 allows a true rate of up to 17%, and 1 of 16 up to 26% (one-sided 95% bounds). A small effect can be missed, but it would not be a useful mechanism by itself.
 - `scenes` removes the category from the first steps and varies the composition at the same time. This run does not separate the two.
-- A failure holds for these texts, steps 0 to 1 and Turbo. Raw has 52 steps and can divide them differently.
-- Success shows what an intervention can do. It does not show how the unmodified model chooses, and it supports no adapter by itself.
+- A failure holds for these texts, steps 0 to 1 and Turbo. It does not rule out the first two steps as a place for other interventions. Raw has 52 steps and can divide them differently.
+- Success shows what an intervention can do. It does not show how the unmodified model chooses, and it supports no adapter by itself. Plants brought out by name states are a positive reference for interventions, not a semantic expansion mechanism.
 - One category, one labeler, scaled FP8 text encoder.
