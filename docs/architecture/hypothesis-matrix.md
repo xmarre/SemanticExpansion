@@ -37,9 +37,20 @@ Which explanation of the coverage gap, and which place for a mechanism, the evid
 | A linear or Gaussian space of plant names holds usable new points | Not shown | A missing listed plant in 0 of 16. Blends and unreal plants ([name space](../results/krea2-name-space.md)) | A nonlinear generator that keeps identity |
 | Differences between seeds in the text rows hold a choice that is only too weak | Not shown for blocks 7 and 14, steps 0 and 1. Weaker for later steps | 2 of 32 against 4 of 32 with a random push. With probable plants, 7 of 32 in both forms for kinds that unchanged images do not show ([amplification](../results/krea2-amplify.md)). In later steps, natural differences overlap with an unrelated object as much as with plant names (descriptive) | Amplification after block 7 in steps 2 to 7 that beats a random push |
 | Differences between seeds in the image rows hold a choice | Open | – | Image rows that predict or transfer identity |
+| Closing the generic text in steps 2 to 7 frees other known plants | Open, low diagnostic value | Not run. It also removes the conditioning that sets the botanical identity, so neither a failure nor the loss of the default plant would show whether other concepts are present. It is an exploratory diagnostic, and not the last source without names inside the image model | – |
 | Removing the default plant frees other known plants | Not shown | 18 images lose the tall plant in the two plant arms, and none shows a new listed plant | – |
 | A varied composition in the first steps lets the generic text choose more kinds | Not shown for scene texts | Scene texts without plants in steps 0 to 1 give a new listed plant in 0 of 16 images, a weak random control in 5 of 16. The generic text in steps 2 to 7 still brings the default plant into 14 of 16 scenes (`docs/results/krea2-early-composition.md` in #4). Other interventions in these steps stay open | Another intervention in steps 0 to 1 that beats its matched control |
 | A nonspecific disturbance explains the few new plants | Open, competing | Heliconia, croton and calathea also appear with random directions | An intervention that beats its matched random control |
+
+### Why the generic prompt shows few kinds
+
+The generic text stays in place for tests of these explanations. They can hold together, and no run separates them so far.
+
+| Explanation | Status | What would support it | What does not support it |
+|---|---|---|---|
+| Other kinds are already present, but weak, in a generic trajectory | Open | A change of a kind's own natural component decides whether it appears, more in seeds where that component is high, and more than matched controls | Similar embeddings, a linear probe alone, or a direction from named runs that works at equal strength in every seed. The last one supplies the identity |
+| Other kinds need more semantic computation or conditioning | Open | Name rows supply them (shown). A route without a name that adds a computation would have to supply them as well | Failure of the first explanation alone |
+| The generic text selects a dominant mode of the learned conditional distribution | Open | The same few kinds over seeds, scenes and disturbances (observed). It is a statement about the distribution over seeds, so it does not exclude the first explanation | The default plant in later steps alone. That shows where the text can act, and not where a kind is selected |
 
 ## Consequence
 
