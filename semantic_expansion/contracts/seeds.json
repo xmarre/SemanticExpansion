@@ -76,10 +76,20 @@
       "experiments": [
         "krea2-stage-0"
       ],
-      "note": "Not opened. The first use must be the frozen Stage 0 plan."
+      "note": "Not opened. First stage of Stage 0. A choice of arms made on these seeds is confirmed on 2016 to 2047."
     },
     {
       "first": 2016,
+      "last": 2047,
+      "purpose": "confirmatory",
+      "status": "reserved",
+      "experiments": [
+        "krea2-stage-0"
+      ],
+      "note": "Confirmation of the arms that Stage 0 selects on 2000 to 2015."
+    },
+    {
+      "first": 2048,
       "last": 2099,
       "purpose": "confirmatory",
       "status": "reserved",

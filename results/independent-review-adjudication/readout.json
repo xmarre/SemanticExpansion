@@ -1,0 +1,890 @@
+{
+ "positions_sha256": "216817706a383894670ca2e0289d844d6fa06cbfc0377d04c9a2690f9296f279",
+ "kinds": [
+  "monstera",
+  "cacao",
+  "papaya",
+  "lantana",
+  "tulip",
+  "pine",
+  "bicycle"
+ ],
+ "cells": {
+  "b8.s1": {
+   "auc_mean": {
+    "monstera": 0.476,
+    "cacao": 0.452,
+    "papaya": 0.444,
+    "lantana": 0.563,
+    "tulip": 0.54,
+    "pine": 0.563,
+    "bicycle": 0.516
+   },
+   "auc_top": {
+    "monstera": 0.413,
+    "cacao": 0.603,
+    "papaya": 0.341,
+    "lantana": 0.627,
+    "tulip": 0.603,
+    "pine": 0.635,
+    "bicycle": 0.643
+   },
+   "p_mean": 0.5855,
+   "p_top": 0.7616,
+   "sum_of_scaled_projections": 1.9908820773579925e-06,
+   "first_axes_share": [
+    0.948,
+    0.05,
+    0.002
+   ],
+   "first_axis_share_standardized": 0.831,
+   "first_axis_share_if_isotropic": 0.457,
+   "correlation": {
+    "median_abs": 0.933,
+    "max_abs": 0.997
+   },
+   "monstera_correlation": {
+    "monstera": 1.0,
+    "cacao": -0.62,
+    "papaya": 0.983,
+    "lantana": 0.557,
+    "tulip": -0.991,
+    "pine": -0.991,
+    "bicycle": -0.956
+   },
+   "monstera_cosine": {
+    "monstera": 1.0,
+    "cacao": -0.45,
+    "papaya": 0.156,
+    "lantana": 0.22,
+    "tulip": -0.18,
+    "pine": -0.504,
+    "bicycle": -0.403
+   },
+   "ring_share_of_top": {
+    "monstera": 0.168,
+    "cacao": 0.004,
+    "papaya": 0.126,
+    "lantana": 0.205,
+    "tulip": 0.008,
+    "pine": 0.007,
+    "bicycle": 0.004
+   },
+   "monstera_without_ring": {
+    "mean": 0.476,
+    "top": 0.508
+   },
+   "monstera_top_centered_by_place": 0.492,
+   "length": {
+    "monstera": 22.5,
+    "cacao": 18.8,
+    "papaya": 34.1,
+    "lantana": 31.2,
+    "tulip": 16.4,
+    "pine": 23.5,
+    "bicycle": 28.3
+   },
+   "named_change_other_half": {
+    "monstera": 22.4,
+    "cacao": 18.9,
+    "papaya": 40.7,
+    "lantana": 30.9,
+    "tulip": 4.1,
+    "pine": 9.7,
+    "bicycle": 14.8
+   },
+   "split_cosine": {
+    "monstera": 0.976,
+    "cacao": 0.986,
+    "papaya": 0.995,
+    "lantana": 0.993,
+    "tulip": 0.964,
+    "pine": 0.988,
+    "bicycle": 0.996
+   }
+  },
+  "b8.s2": {
+   "auc_mean": {
+    "monstera": 0.5,
+    "cacao": 0.5,
+    "papaya": 0.452,
+    "lantana": 0.524,
+    "tulip": 0.516,
+    "pine": 0.532,
+    "bicycle": 0.492
+   },
+   "auc_top": {
+    "monstera": 0.635,
+    "cacao": 0.651,
+    "papaya": 0.595,
+    "lantana": 0.675,
+    "tulip": 0.611,
+    "pine": 0.619,
+    "bicycle": 0.643
+   },
+   "p_mean": 0.5123,
+   "p_top": 0.1527,
+   "sum_of_scaled_projections": 1.565940966734193e-06,
+   "first_axes_share": [
+    0.958,
+    0.039,
+    0.002
+   ],
+   "first_axis_share_standardized": 0.89,
+   "first_axis_share_if_isotropic": 0.584,
+   "correlation": {
+    "median_abs": 0.967,
+    "max_abs": 0.996
+   },
+   "monstera_correlation": {
+    "monstera": 1.0,
+    "cacao": -0.952,
+    "papaya": 0.983,
+    "lantana": 0.504,
+    "tulip": -0.989,
+    "pine": -0.99,
+    "bicycle": -0.973
+   },
+   "monstera_cosine": {
+    "monstera": 1.0,
+    "cacao": -0.589,
+    "papaya": 0.345,
+    "lantana": 0.256,
+    "tulip": -0.303,
+    "pine": -0.6,
+    "bicycle": -0.494
+   },
+   "ring_share_of_top": {
+    "monstera": 0.157,
+    "cacao": 0.013,
+    "papaya": 0.129,
+    "lantana": 0.261,
+    "tulip": 0.02,
+    "pine": 0.017,
+    "bicycle": 0.015
+   },
+   "monstera_without_ring": {
+    "mean": 0.492,
+    "top": 0.667
+   },
+   "monstera_top_centered_by_place": 0.611,
+   "length": {
+    "monstera": 20.5,
+    "cacao": 16.7,
+    "papaya": 44.3,
+    "lantana": 26.1,
+    "tulip": 14.4,
+    "pine": 23.7,
+    "bicycle": 28.4
+   },
+   "named_change_other_half": {
+    "monstera": 22.8,
+    "cacao": 10.1,
+    "papaya": 51.5,
+    "lantana": 28.2,
+    "tulip": 0.6,
+    "pine": 8.4,
+    "bicycle": 11.8
+   },
+   "split_cosine": {
+    "monstera": 0.976,
+    "cacao": 0.987,
+    "papaya": 0.998,
+    "lantana": 0.992,
+    "tulip": 0.989,
+    "pine": 0.997,
+    "bicycle": 0.998
+   }
+  },
+  "b8.s3": {
+   "auc_mean": {
+    "monstera": 0.516,
+    "cacao": 0.532,
+    "papaya": 0.484,
+    "lantana": 0.421,
+    "tulip": 0.5,
+    "pine": 0.492,
+    "bicycle": 0.492
+   },
+   "auc_top": {
+    "monstera": 0.516,
+    "cacao": 0.524,
+    "papaya": 0.508,
+    "lantana": 0.452,
+    "tulip": 0.468,
+    "pine": 0.452,
+    "bicycle": 0.508
+   },
+   "p_mean": 0.4631,
+   "p_top": 0.4631,
+   "sum_of_scaled_projections": 2.0052970281558446e-06,
+   "first_axes_share": [
+    0.973,
+    0.026,
+    0.001
+   ],
+   "first_axis_share_standardized": 0.946,
+   "first_axis_share_if_isotropic": 0.617,
+   "correlation": {
+    "median_abs": 0.973,
+    "max_abs": 0.999
+   },
+   "monstera_correlation": {
+    "monstera": 1.0,
+    "cacao": -0.953,
+    "papaya": 0.99,
+    "lantana": 0.743,
+    "tulip": -0.993,
+    "pine": -0.995,
+    "bicycle": -0.973
+   },
+   "monstera_cosine": {
+    "monstera": 1.0,
+    "cacao": -0.533,
+    "papaya": 0.486,
+    "lantana": 0.187,
+    "tulip": -0.496,
+    "pine": -0.661,
+    "bicycle": -0.617
+   },
+   "ring_share_of_top": {
+    "monstera": 0.1,
+    "cacao": 0.021,
+    "papaya": 0.097,
+    "lantana": 0.252,
+    "tulip": 0.027,
+    "pine": 0.028,
+    "bicycle": 0.023
+   },
+   "monstera_without_ring": {
+    "mean": 0.516,
+    "top": 0.524
+   },
+   "monstera_top_centered_by_place": 0.548,
+   "length": {
+    "monstera": 17.7,
+    "cacao": 11.5,
+    "papaya": 43.6,
+    "lantana": 18.5,
+    "tulip": 14.2,
+    "pine": 19.3,
+    "bicycle": 26.7
+   },
+   "named_change_other_half": {
+    "monstera": 21.6,
+    "cacao": 6.1,
+    "papaya": 49.2,
+    "lantana": 19.5,
+    "tulip": 0.9,
+    "pine": 5.1,
+    "bicycle": 12.2
+   },
+   "split_cosine": {
+    "monstera": 0.982,
+    "cacao": 0.986,
+    "papaya": 0.999,
+    "lantana": 0.993,
+    "tulip": 0.995,
+    "pine": 0.997,
+    "bicycle": 0.998
+   }
+  },
+  "b10.s1": {
+   "auc_mean": {
+    "monstera": 0.389,
+    "cacao": 0.357,
+    "papaya": 0.579,
+    "lantana": 0.627,
+    "tulip": 0.492,
+    "pine": 0.635,
+    "bicycle": 0.54
+   },
+   "auc_top": {
+    "monstera": 0.484,
+    "cacao": 0.317,
+    "papaya": 0.635,
+    "lantana": 0.683,
+    "tulip": 0.579,
+    "pine": 0.619,
+    "bicycle": 0.556
+   },
+   "p_mean": 0.8157,
+   "p_top": 0.5613,
+   "sum_of_scaled_projections": 2.3015003560361233e-06,
+   "first_axes_share": [
+    0.877,
+    0.093,
+    0.013
+   ],
+   "first_axis_share_standardized": 0.67,
+   "first_axis_share_if_isotropic": 0.381,
+   "correlation": {
+    "median_abs": 0.664,
+    "max_abs": 0.992
+   },
+   "monstera_correlation": {
+    "monstera": 1.0,
+    "cacao": 0.656,
+    "papaya": -0.361,
+    "lantana": -0.684,
+    "tulip": -0.049,
+    "pine": -0.664,
+    "bicycle": -0.128
+   },
+   "monstera_cosine": {
+    "monstera": 1.0,
+    "cacao": -0.18,
+    "papaya": 0.11,
+    "lantana": -0.418,
+    "tulip": -0.32,
+    "pine": -0.408,
+    "bicycle": -0.376
+   },
+   "ring_share_of_top": {
+    "monstera": 0.196,
+    "cacao": 0.211,
+    "papaya": 0.017,
+    "lantana": 0.016,
+    "tulip": 0.002,
+    "pine": 0.025,
+    "bicycle": 0.002
+   },
+   "monstera_without_ring": {
+    "mean": 0.389,
+    "top": 0.532
+   },
+   "monstera_top_centered_by_place": 0.492,
+   "length": {
+    "monstera": 220.3,
+    "cacao": 220.6,
+    "papaya": 207.2,
+    "lantana": 108.3,
+    "tulip": 138.4,
+    "pine": 158.5,
+    "bicycle": 130.4
+   },
+   "named_change_other_half": {
+    "monstera": 200.4,
+    "cacao": 195.3,
+    "papaya": 257.4,
+    "lantana": 46.6,
+    "tulip": 54.6,
+    "pine": 142.2,
+    "bicycle": 36.7
+   },
+   "split_cosine": {
+    "monstera": 0.99,
+    "cacao": 0.989,
+    "papaya": 0.989,
+    "lantana": 0.977,
+    "tulip": 0.979,
+    "pine": 0.965,
+    "bicycle": 0.984
+   }
+  },
+  "b10.s2": {
+   "auc_mean": {
+    "monstera": 0.349,
+    "cacao": 0.349,
+    "papaya": 0.444,
+    "lantana": 0.603,
+    "tulip": 0.579,
+    "pine": 0.667,
+    "bicycle": 0.698
+   },
+   "auc_top": {
+    "monstera": 0.476,
+    "cacao": 0.349,
+    "papaya": 0.556,
+    "lantana": 0.675,
+    "tulip": 0.556,
+    "pine": 0.635,
+    "bicycle": 0.651
+   },
+   "p_mean": 0.8878,
+   "p_top": 0.5855,
+   "sum_of_scaled_projections": 2.2528406347226323e-06,
+   "first_axes_share": [
+    0.88,
+    0.08,
+    0.018
+   ],
+   "first_axis_share_standardized": 0.672,
+   "first_axis_share_if_isotropic": 0.434,
+   "correlation": {
+    "median_abs": 0.698,
+    "max_abs": 0.983
+   },
+   "monstera_correlation": {
+    "monstera": 1.0,
+    "cacao": 0.798,
+    "papaya": -0.225,
+    "lantana": -0.745,
+    "tulip": -0.758,
+    "pine": -0.857,
+    "bicycle": -0.848
+   },
+   "monstera_cosine": {
+    "monstera": 1.0,
+    "cacao": -0.175,
+    "papaya": 0.103,
+    "lantana": -0.351,
+    "tulip": -0.237,
+    "pine": -0.39,
+    "bicycle": -0.374
+   },
+   "ring_share_of_top": {
+    "monstera": 0.256,
+    "cacao": 0.222,
+    "papaya": 0.051,
+    "lantana": 0.01,
+    "tulip": 0.005,
+    "pine": 0.044,
+    "bicycle": 0.011
+   },
+   "monstera_without_ring": {
+    "mean": 0.349,
+    "top": 0.492
+   },
+   "monstera_top_centered_by_place": 0.452,
+   "length": {
+    "monstera": 128.1,
+    "cacao": 151.1,
+    "papaya": 180.8,
+    "lantana": 78.5,
+    "tulip": 89.0,
+    "pine": 98.0,
+    "bicycle": 89.5
+   },
+   "named_change_other_half": {
+    "monstera": 110.3,
+    "cacao": 130.2,
+    "papaya": 210.6,
+    "lantana": 22.0,
+    "tulip": 30.7,
+    "pine": 81.0,
+    "bicycle": 32.7
+   },
+   "split_cosine": {
+    "monstera": 0.962,
+    "cacao": 0.984,
+    "papaya": 0.987,
+    "lantana": 0.964,
+    "tulip": 0.965,
+    "pine": 0.965,
+    "bicycle": 0.973
+   }
+  },
+  "b10.s3": {
+   "auc_mean": {
+    "monstera": 0.54,
+    "cacao": 0.341,
+    "papaya": 0.627,
+    "lantana": 0.468,
+    "tulip": 0.508,
+    "pine": 0.548,
+    "bicycle": 0.492
+   },
+   "auc_top": {
+    "monstera": 0.611,
+    "cacao": 0.349,
+    "papaya": 0.587,
+    "lantana": 0.556,
+    "tulip": 0.532,
+    "pine": 0.524,
+    "bicycle": 0.508
+   },
+   "p_mean": 0.3907,
+   "p_top": 0.2014,
+   "sum_of_scaled_projections": 2.6158537871982184e-06,
+   "first_axes_share": [
+    0.883,
+    0.076,
+    0.034
+   ],
+   "first_axis_share_standardized": 0.79,
+   "first_axis_share_if_isotropic": 0.488,
+   "correlation": {
+    "median_abs": 0.835,
+    "max_abs": 0.961
+   },
+   "monstera_correlation": {
+    "monstera": 1.0,
+    "cacao": 0.77,
+    "papaya": -0.557,
+    "lantana": -0.891,
+    "tulip": -0.875,
+    "pine": -0.929,
+    "bicycle": -0.9
+   },
+   "monstera_cosine": {
+    "monstera": 1.0,
+    "cacao": -0.146,
+    "papaya": -0.018,
+    "lantana": -0.287,
+    "tulip": -0.191,
+    "pine": -0.362,
+    "bicycle": -0.347
+   },
+   "ring_share_of_top": {
+    "monstera": 0.277,
+    "cacao": 0.29,
+    "papaya": 0.043,
+    "lantana": 0.017,
+    "tulip": 0.012,
+    "pine": 0.022,
+    "bicycle": 0.017
+   },
+   "monstera_without_ring": {
+    "mean": 0.54,
+    "top": 0.595
+   },
+   "monstera_top_centered_by_place": 0.54,
+   "length": {
+    "monstera": 94.5,
+    "cacao": 110.9,
+    "papaya": 154.2,
+    "lantana": 56.7,
+    "tulip": 67.8,
+    "pine": 62.6,
+    "bicycle": 68.0
+   },
+   "named_change_other_half": {
+    "monstera": 80.6,
+    "cacao": 103.4,
+    "papaya": 179.2,
+    "lantana": 12.9,
+    "tulip": 18.6,
+    "pine": 25.1,
+    "bicycle": 16.4
+   },
+   "split_cosine": {
+    "monstera": 0.967,
+    "cacao": 0.969,
+    "papaya": 0.976,
+    "lantana": 0.925,
+    "tulip": 0.963,
+    "pine": 0.949,
+    "bicycle": 0.974
+   }
+  },
+  "b12.s1": {
+   "auc_mean": {
+    "monstera": 0.365,
+    "cacao": 0.444,
+    "papaya": 0.333,
+    "lantana": 0.619,
+    "tulip": 0.532,
+    "pine": 0.635,
+    "bicycle": 0.405
+   },
+   "auc_top": {
+    "monstera": 0.508,
+    "cacao": 0.468,
+    "papaya": 0.5,
+    "lantana": 0.643,
+    "tulip": 0.532,
+    "pine": 0.627,
+    "bicycle": 0.397
+   },
+   "p_mean": 0.8617,
+   "p_top": 0.4877,
+   "sum_of_scaled_projections": 1.9056574709447517e-06,
+   "first_axes_share": [
+    0.903,
+    0.063,
+    0.02
+   ],
+   "first_axis_share_standardized": 0.713,
+   "first_axis_share_if_isotropic": 0.387,
+   "correlation": {
+    "median_abs": 0.732,
+    "max_abs": 0.963
+   },
+   "monstera_correlation": {
+    "monstera": 1.0,
+    "cacao": -0.277,
+    "papaya": 0.893,
+    "lantana": -0.915,
+    "tulip": 0.319,
+    "pine": -0.914,
+    "bicycle": 0.743
+   },
+   "monstera_cosine": {
+    "monstera": 1.0,
+    "cacao": -0.354,
+    "papaya": 0.23,
+    "lantana": -0.467,
+    "tulip": -0.349,
+    "pine": -0.449,
+    "bicycle": -0.283
+   },
+   "ring_share_of_top": {
+    "monstera": 0.048,
+    "cacao": 0.03,
+    "papaya": 0.041,
+    "lantana": 0.037,
+    "tulip": 0.002,
+    "pine": 0.036,
+    "bicycle": 0.005
+   },
+   "monstera_without_ring": {
+    "mean": 0.373,
+    "top": 0.5
+   },
+   "monstera_top_centered_by_place": 0.444,
+   "length": {
+    "monstera": 255.6,
+    "cacao": 206.9,
+    "papaya": 238.7,
+    "lantana": 133.6,
+    "tulip": 154.9,
+    "pine": 171.8,
+    "bicycle": 154.9
+   },
+   "named_change_other_half": {
+    "monstera": 243.3,
+    "cacao": 214.9,
+    "papaya": 288.6,
+    "lantana": 65.4,
+    "tulip": 53.4,
+    "pine": 128.5,
+    "bicycle": 33.2
+   },
+   "split_cosine": {
+    "monstera": 0.989,
+    "cacao": 0.978,
+    "papaya": 0.987,
+    "lantana": 0.966,
+    "tulip": 0.973,
+    "pine": 0.953,
+    "bicycle": 0.978
+   }
+  },
+  "b12.s2": {
+   "auc_mean": {
+    "monstera": 0.325,
+    "cacao": 0.397,
+    "papaya": 0.381,
+    "lantana": 0.667,
+    "tulip": 0.532,
+    "pine": 0.706,
+    "bicycle": 0.429
+   },
+   "auc_top": {
+    "monstera": 0.484,
+    "cacao": 0.341,
+    "papaya": 0.611,
+    "lantana": 0.675,
+    "tulip": 0.437,
+    "pine": 0.643,
+    "bicycle": 0.484
+   },
+   "p_mean": 0.9203,
+   "p_top": 0.5613,
+   "sum_of_scaled_projections": 2.2522135654568326e-06,
+   "first_axes_share": [
+    0.622,
+    0.19,
+    0.112
+   ],
+   "first_axis_share_standardized": 0.428,
+   "first_axis_share_if_isotropic": 0.397,
+   "correlation": {
+    "median_abs": 0.323,
+    "max_abs": 0.733
+   },
+   "monstera_correlation": {
+    "monstera": 1.0,
+    "cacao": 0.323,
+    "papaya": -0.062,
+    "lantana": -0.034,
+    "tulip": -0.188,
+    "pine": -0.327,
+    "bicycle": -0.312
+   },
+   "monstera_cosine": {
+    "monstera": 1.0,
+    "cacao": -0.395,
+    "papaya": 0.107,
+    "lantana": -0.292,
+    "tulip": -0.183,
+    "pine": -0.292,
+    "bicycle": -0.295
+   },
+   "ring_share_of_top": {
+    "monstera": 0.049,
+    "cacao": 0.09,
+    "papaya": 0.082,
+    "lantana": 0.025,
+    "tulip": 0.01,
+    "pine": 0.036,
+    "bicycle": 0.017
+   },
+   "monstera_without_ring": {
+    "mean": 0.333,
+    "top": 0.492
+   },
+   "monstera_top_centered_by_place": 0.468,
+   "length": {
+    "monstera": 141.9,
+    "cacao": 144.2,
+    "papaya": 214.9,
+    "lantana": 93.4,
+    "tulip": 100.0,
+    "pine": 107.1,
+    "bicycle": 104.9
+   },
+   "named_change_other_half": {
+    "monstera": 121.6,
+    "cacao": 141.7,
+    "papaya": 245.8,
+    "lantana": 33.6,
+    "tulip": 22.9,
+    "pine": 75.5,
+    "bicycle": 24.1
+   },
+   "split_cosine": {
+    "monstera": 0.929,
+    "cacao": 0.963,
+    "papaya": 0.984,
+    "lantana": 0.951,
+    "tulip": 0.968,
+    "pine": 0.9,
+    "bicycle": 0.97
+   }
+  },
+  "b12.s3": {
+   "auc_mean": {
+    "monstera": 0.595,
+    "cacao": 0.254,
+    "papaya": 0.611,
+    "lantana": 0.468,
+    "tulip": 0.429,
+    "pine": 0.571,
+    "bicycle": 0.389
+   },
+   "auc_top": {
+    "monstera": 0.77,
+    "cacao": 0.389,
+    "papaya": 0.508,
+    "lantana": 0.627,
+    "tulip": 0.444,
+    "pine": 0.611,
+    "bicycle": 0.421
+   },
+   "p_mean": 0.2384,
+   "p_top": 0.0164,
+   "sum_of_scaled_projections": 1.6156081916260143e-06,
+   "first_axes_share": [
+    0.462,
+    0.321,
+    0.145
+   ],
+   "first_axis_share_standardized": 0.433,
+   "first_axis_share_if_isotropic": 0.465,
+   "correlation": {
+    "median_abs": 0.424,
+    "max_abs": 0.849
+   },
+   "monstera_correlation": {
+    "monstera": 1.0,
+    "cacao": 0.125,
+    "papaya": -0.337,
+    "lantana": -0.561,
+    "tulip": -0.124,
+    "pine": -0.748,
+    "bicycle": -0.221
+   },
+   "monstera_cosine": {
+    "monstera": 1.0,
+    "cacao": -0.298,
+    "papaya": -0.008,
+    "lantana": -0.182,
+    "tulip": -0.15,
+    "pine": -0.241,
+    "bicycle": -0.295
+   },
+   "ring_share_of_top": {
+    "monstera": 0.087,
+    "cacao": 0.156,
+    "papaya": 0.083,
+    "lantana": 0.022,
+    "tulip": 0.022,
+    "pine": 0.02,
+    "bicycle": 0.024
+   },
+   "monstera_without_ring": {
+    "mean": 0.579,
+    "top": 0.778
+   },
+   "monstera_top_centered_by_place": 0.627,
+   "length": {
+    "monstera": 98.7,
+    "cacao": 111.6,
+    "papaya": 182.3,
+    "lantana": 65.5,
+    "tulip": 78.0,
+    "pine": 68.5,
+    "bicycle": 80.9
+   },
+   "named_change_other_half": {
+    "monstera": 89.9,
+    "cacao": 111.0,
+    "papaya": 208.4,
+    "lantana": 24.7,
+    "tulip": 9.8,
+    "pine": 12.8,
+    "bicycle": 9.6
+   },
+   "split_cosine": {
+    "monstera": 0.944,
+    "cacao": 0.908,
+    "papaya": 0.968,
+    "lantana": 0.87,
+    "tulip": 0.957,
+    "pine": 0.904,
+    "bicycle": 0.951
+   }
+  }
+ },
+ "primary": {
+  "ring_share_expected": 0.0615,
+  "brightness_rank_correlation": {
+   "monstera": -0.603,
+   "cacao": -0.237,
+   "papaya": 0.082,
+   "lantana": 0.234,
+   "tulip": 0.576,
+   "pine": 0.315,
+   "bicycle": 0.603
+  },
+  "brightness_rank_correlation_without_probable_image": {
+   "monstera": -0.585,
+   "cacao": -0.226,
+   "papaya": 0.079,
+   "lantana": 0.205,
+   "tulip": 0.565,
+   "pine": 0.295,
+   "bicycle": 0.563
+  },
+  "monstera_bicycle_rank_correlation": -0.863,
+  "lower_half_auc": 0.413,
+  "upper_half_auc": 0.333
+ },
+ "late_exception": {
+  "auc": 0.7698,
+  "p": 0.0164,
+  "probable_as_shown": [
+   0.7778,
+   0.0126
+  ],
+  "probable_as_absent": [
+   0.7429,
+   0.0242
+  ],
+  "holm_smallest_of_18": 0.2947,
+  "benjamini_hochberg_smallest": 0.2947,
+  "max_of_18_permutation_p": 0.1604
+ }
+}

@@ -16,12 +16,12 @@ from collections.abc import Collection, Iterable, Mapping, Sequence
 from functools import lru_cache
 from pathlib import Path
 
-VERSION = "2.0"
+VERSION = "2.1"
 ROOT = Path(__file__).resolve().parents[1]
 DATA = Path(__file__).resolve().parent / "contracts"
 PURPOSES = ("development", "calibration", "confirmatory", "heldout")
 LEVELS = {"confirmed": ("confirmed",), "confirmed_or_probable": ("confirmed", "probable")}
-PLAN_FIELDS = {"contract", "experiment", "purpose", "hierarchies", "image_seeds", "paired_with", "donors", "fit_names"}
+PLAN_FIELDS = {"contract", "experiment", "purpose", "hierarchies", "image_seeds", "paired_with", "donors", "fit_names", "name_free_texts"}
 # Files that must be equal on every branch that plans, labels or analyzes an experiment.
 SHARED = (
     "docs/evaluation-protocol.md", "docs/research-contracts.md", "docs/visual-labeling.md", "concepts/*.json",
@@ -201,6 +201,18 @@ def protected_names(names: Iterable[str], hierarchies: Iterable[Mapping]) -> dic
     return {n: sorted(protected[n.casefold()]) for n in names if n.casefold() in protected}
 
 
+def names_listed(text: str, hierarchy: Mapping) -> list[str]:
+    """Known names in ``text`` that stand for a listed concept or for a member of the family of one.
+
+    Only names in the hierarchy and its family file are known. A name that both lack is not found, so a person still
+    has to read the texts.
+    """
+    known = families(hierarchy)
+    listed = set().union(*map(set, known["concepts"].values()))
+    names = {n for c in hierarchy["concepts"] for n in _names(c)} | {n for n, kin in known["names"].items() if listed & set(kin)}
+    return sorted(n for n in names if re.search(rf"\b{re.escape(n)}(s|es)?\b", text.casefold()))
+
+
 def load_hierarchies(root: Path = ROOT) -> dict[str, dict]:
     return {h["hierarchy_id"]: h for h in (json.loads(p.read_text("utf-8")) for p in sorted((root / "concepts").glob("*.json")))}
 
@@ -226,6 +238,9 @@ def check_plan(plan: Mapping, hierarchies: Mapping[str, Mapping] | None = None) 
     for hierarchy_id, donors in plan.get("donors", {}).items():
         for donor in donors:
             donor_families(donor, hierarchies[hierarchy_id])
+    for text in plan.get("name_free_texts", ()):
+        if found := {h: n for h in plan["hierarchies"] if (n := names_listed(text, hierarchies[h]))}:
+            raise ContractError(f"{text!r} names a listed concept or a relative of one: {found}")
     if leaked := protected_names(plan.get("fit_names", ()), hierarchies.values()):
         raise ContractError(f"names of withheld or held-out concepts cannot shape an intervention: {leaked}")
 

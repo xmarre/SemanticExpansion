@@ -68,6 +68,7 @@ def test_other_hierarchies_use_the_concept_group():
 
 def test_frozen_stage_0_plan_passes():
     c.check_plan(plan(donors={"tropical-plants": ["tropical-plants.cacao", "pineapple"]}, fit_names=["mango"]))
+    c.check_plan(plan(image_seeds=list(range(2016, 2048)), name_free_texts=["a quiet library", "a fanciful garden"]))
     c.check_plan(plan(purpose="calibration", image_seeds=[2100, 2101, 2102, 2103]))
     c.check_plan(plan(experiment="new-test", purpose="development", image_seeds=[16, 17], paired_with=["krea2-gap-check"]))
 
@@ -83,6 +84,8 @@ def test_frozen_stage_0_plan_passes():
     ({"purpose": "development", "experiment": "new-test", "image_seeds": [16]}, "seed 16"),
     ({"hierarchies": ["desert-plants"]}, "held out"),
     ({"donors": {"tropical-plants": ["ylang-ylang"]}}, "no family"),
+    ({"name_free_texts": ["a quiet library", "tropical plants, pineapple"]}, "pineapple"),
+    ({"name_free_texts": ["several cacao trees"]}, "cacao"),
     ({"fit_names": ["saguaro"]}, "saguaro"),
     ({"fit_names": ["eagle"]}, "eagle"),
     ({"seeds": [1]}, "unknown fields"),
