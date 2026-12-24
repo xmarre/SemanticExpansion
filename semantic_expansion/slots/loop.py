@@ -188,6 +188,17 @@ class Place:
         return torch.stack(picked, 1).to(torch.float16 if s.device.type == "cuda" else torch.float32)
 
 
+def directions(x: torch.Tensor, count: int) -> tuple[torch.Tensor, torch.Tensor]:
+    """The main directions of the rows of ``x`` as columns, and their singular values. Works on the smaller side."""
+    x = x.double()
+    wide = x.shape[1] > x.shape[0]
+    value, vector = torch.linalg.eigh(x @ x.T if wide else x.T @ x)
+    value, vector = value.flip(0)[:count].clamp_min(0).sqrt(), vector.flip(1)[:, :count]
+    keep = value > 1e-6 * value[0]
+    value, vector = value[keep], vector[:, keep]
+    return (x.T @ vector / value if wide else vector).float(), value.float()
+
+
 @dataclass
 class Relative:
     """States of one place relative to the usual state there, reduced to the main directions of the training prompts.
@@ -205,10 +216,9 @@ class Relative:
         x = states.float()
         mean, std = x.mean(0), x.std(0).clamp_min(1e-6)
         z = ((x - mean) / std).flatten(1)
-        _, s, v = torch.linalg.svd(z, full_matrices=False)
-        size = min(size, len(s))
-        usual = s[:size] / len(z) ** 0.5
-        return cls(mean, std, v[:size].T / usual.clamp_min(floor * float(usual[0])))
+        basis, s = directions(z, size)
+        usual = s / len(z) ** 0.5
+        return cls(mean, std, basis / usual.clamp_min(floor * float(usual[0])))
 
     def __call__(self, states: torch.Tensor) -> torch.Tensor:
         return ((states.float() - self.mean) / self.std).flatten(1) @ self.basis
@@ -239,10 +249,10 @@ class Codes:
         count = torch.bincount(category, minlength=total).to(pooled).clamp_min(1)
         centre = torch.zeros(total, pooled.shape[1], device=pooled.device).index_add_(0, category, pooled) / count[:, None]
         mean, used = pooled.mean(0), count > 0
-        first = torch.linalg.svd(centre[used] - mean, full_matrices=False)[2][:between].T
+        first = directions(centre[used] - mean, between)[0]
         rest = pooled - centre[category]
         rest = rest - rest @ first @ first.T
-        second = torch.linalg.svd(rest[torch.randperm(len(rest), generator=torch.Generator().manual_seed(0)).to(rest.device)[:20_000]], full_matrices=False)[2][:within].T
+        second = directions(rest, within)[0]
         return cls(mean, torch.cat([first, second], 1))
 
     def __call__(self, pooled: torch.Tensor) -> torch.Tensor:

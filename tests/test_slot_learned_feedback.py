@@ -272,10 +272,17 @@ def test_written_lists_and_exposures():
 # Command
 
 
+def test_the_plan_follows_the_contract():
+    settings, plan = learned_feedback.load_plan()
+    assert settings.rows == loop.ROWS and settings.sizes == (512,) and set(teacher.domains().values()) == {"train", "far"}
+    # Images are a later stage. Its seeds are reserved here and no command of this module draws one.
+    assert min(plan["evaluation"]["image_seeds"]) >= 2108
+
+
 def tiny_entries():
     make = lambda p, split, n=6: teacher.Entry("x", f"a {p}", [f"{p}{i}" if i % 2 else f"{p}{i} big" for i in range(n)], split, withheld=[f"{p}1", f"{p}3"] if split == "train" else [],
                                                        drawn=[f"{p}9"], requests=[(f"a small {p}", [f"{p}9", f"{p}1"]), (f"a {p} in water", [f"{p}0 big"])])  # noqa: E731
-    return [make(p, "train") for p in "abcde"] + [make(p, "near") for p in "fg"] + [make(p, "far") for p in "hi"]
+    return [make(p, "train") for p in "abcde"] + [make("j", "dev")] + [make(p, "near") for p in "fg"] + [make(p, "far") for p in "hi"]
 
 
 @pytest.fixture
@@ -286,7 +293,7 @@ def command(monkeypatch, tmp_path):
     monkeypatch.setattr(learned_feedback.train, "load_fusion", lambda *a, **k: fusion_model())
     monkeypatch.setattr(learned_feedback, "load_plan", lambda path: (SMALL, {}))
     (tmp_path / "entries.json").write_text(json.dumps(teacher.dump(tiny_entries())))
-    (tmp_path / "audit.json").write_text(json.dumps({"member check": {"limit": 0.0}}))
+    (tmp_path / "audit.json").write_text(json.dumps({"member check": {"limit": 0.0}, "ready": {"far categories": True}}))
     file = str(tmp_path / "x")
     return lambda name, *more: learned_feedback.main([name, "--text-encoder", file, "--weights", file, "--tokenizer", file, "--device", "cpu", "--out", str(tmp_path), "--code-limit", "0", "--reserve", "0", *more])
 
@@ -298,6 +305,7 @@ def test_a_stopped_run_continues_to_the_same_result(command, tmp_path, monkeypat
     assert set(result["selection"]) == {"3 categories", "3 categories, equal exposure", "5 categories", "lists only", "no prompt"} and result["main"] == "5 categories"
     assert set(result["selection"]["5 categories"]["near"]) == set(learned_feedback.ARMS) and set(result["encoder words"]) == {"near", "far"}
     assert {r["arm"] for r in result["construction"]["near names"]} == {"trained", "sibling", "random code", "untrained"}
+    assert result["temperature"]["chosen"] in SMALL.temperatures and result["main"] in result["selection"]
     assert command("judge") == 0
     judged = json.loads((tmp_path / "judged.json").read_text())
     assert judged["next"] and set(judged["B and C selection"]["5 categories"]) == {"train", "near", "far"}
@@ -325,6 +333,12 @@ def test_lists_and_audit_run_on_text_of_the_encoder(command, tmp_path, monkeypat
     assert set(choices) == {"a dog", "a cat", "a bird"} and choices["a dog"] == {"a small dog with hair": ["zkind"], "a fast one": ["zkind"]}
     with pytest.raises(FileExistsError):
         command("lists")
+    monkeypatch.setattr("transformers.AutoTokenizer.from_pretrained", lambda *a, **k: Words().tokenizer)
+    assert command("audit") == 0
+    # Three categories are too few, and the run refuses them before it loads a model.
+    assert not any(json.loads((tmp_path / "audit.json").read_text())["ready"][k] for k in ("training categories", "near categories", "far categories"))
+    with pytest.raises(ValueError, match="the audit did not pass"):
+        command("run")
 
 
 def test_batched_text_equals_single_text(encoder):

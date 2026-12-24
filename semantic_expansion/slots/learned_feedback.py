@@ -34,6 +34,8 @@ QUESTIONS = {
     "member": feedback.QUESTIONS["member"],
     "ends": 'Category: {p}. The text above ends with the name of one member of this category. Write this name again. If it ends without a name, answer "none".',
 }
+# The run does not start with data below these values.
+NEEDED = {"train": 1000, "test": 48, "right": 0.8, "wrong": 0.2}
 CHECK_EVERY = 20
 ARMS = ("trained", "other prompt", "one seed", "untrained")
 
@@ -61,6 +63,7 @@ class Settings:
     dropout: float = 0.1
     width: int = 1024
     # evaluation
+    temperatures: tuple[float, ...] = (1.0, 0.7, 0.5)  # the dev categories choose one
     seeds: int = 32
     judged: int = 48  # categories of each split
     share: float = 0.5  # a category passes with this share of valid answers ...
@@ -211,6 +214,11 @@ def audit(args, tokenizer) -> dict:
     before = [c.prompt for part in ("near", "far") for c in old[part]]
     entries, report = teacher.audit(raw, {(p, n): s for p, n, s in checked["scores"]}, hierarchies, count, before, limit["limit"], json.loads((args.out / "choices.json").read_text()))
     report["member check"] = limit
+    size = {k: v["categories"] for k, v in report["splits"].items()}
+    report["ready"] = {
+        "training categories": size["train"] >= NEEDED["train"], "near categories": size["near"] >= NEEDED["test"], "far categories": size["far"] >= NEEDED["test"],
+        "member check": limit["keeps_right"] >= NEEDED["right"] and limit["keeps_wrong"] <= NEEDED["wrong"],
+    }  # fmt: skip
     (args.out / "entries.json").write_text(json.dumps(teacher.dump(entries), indent=1))
     (args.out / "audit.json").write_text(json.dumps(report, indent=1))
     shown = sorted(entries, key=lambda e: teacher.share("sample/" + e.prompt))[:60]
@@ -233,7 +241,8 @@ class States:
     states: torch.Tensor  # (N, tokens, D), standardized, half precision
     counts: torch.Tensor
     closing: torch.Tensor
-    again: torch.Tensor  # the same names after another wording
+    again: torch.Tensor  # names that training does not use, after another wording
+    again_rows: torch.Tensor  # their rows
     place: torch.Tensor  # (categories, wordings, depths, D)
     asked: torch.Tensor  # (requests, depths, D), the expectation after each narrower request of a training category
     given: list[list[int]]  # rows of the kinds that belong to each request
@@ -263,26 +272,28 @@ def read_states(encoder: train.Encoder, entries: list[teacher.Entry], log: Calla
     read = [place([t for _, t, _ in asked[k : k + batch]]).cpu() for k in range(0, len(asked), batch)]
     log("expectations read")
 
-    def names(form: int):
+    def names(form: int, rows: Sequence[int]):
         parts = []
-        for k in range(0, len(pairs), batch):
-            part = pairs[k : k + batch]
+        for k in range(0, len(rows), batch):
+            part = [pairs[i] for i in rows[k : k + batch]]
             parts.append([x.cpu() for x in second.names([f"{wordings(entries[i].prompt)[form]}," for i, _ in part], [n for _, n in part])])
         longest = max(p[0].shape[1] for p in parts)
         fit = lambda x: torch.nn.functional.pad(x, (0, 0, 0, longest - x.shape[1]))  # noqa: E731
         return torch.cat([fit(p[0]) for p in parts]), torch.cat([p[1] for p in parts]), torch.cat([p[2] for p in parts])
 
-    states, counts, closing = names(0)
+    states, counts, closing = names(0, range(len(pairs)))
     used = torch.tensor([entries[i].split == "train" and n not in entries[i].withheld for i, n in pairs])
     real = torch.arange(states.shape[1]) < counts[:, None]
     seen = states[used][real[used]]
     mean, std = seen.mean(0), seen.std(0).clamp_min(1e-6)
     scaled = lambda x: (x - mean) / std  # noqa: E731
-    again = scaled(names(1)[0]) * real[..., None]
+    rest = (~used).nonzero()[:, 0]
+    again, own, _ = names(1, rest.tolist())
+    again = scaled(again) * (torch.arange(again.shape[1]) < own[:, None])[..., None]
     log("names read")
     small = torch.float16 if encoder.device.type == "cuda" else torch.float32
     return States(entries, category, [n for _, n in pairs], [teacher.key(n) for _, n in pairs], used, (scaled(states) * real[..., None]).to(small), counts,
-                  scaled(closing).to(small), again.to(small), expected, torch.cat(read) if read else expected[:0, 0],
+                  scaled(closing).to(small), again.to(small), rest, expected, torch.cat(read) if read else expected[:0, 0],
                   [x for _, _, x in asked], torch.tensor([i for i, _, _ in asked], dtype=torch.long), mean, std)  # fmt: skip
 
 
@@ -297,13 +308,14 @@ def load_states(file: Path) -> States:
 
 def code_check(s: States, codes: loop.Codes) -> dict:
     """Does the fixed code keep the identity? The nearest code of a name after another wording must be the same name."""
-    out, first, second = {}, codes(loop.Codes.pool(s.states, s.counts)), codes(loop.Codes.pool(s.again, s.counts))
+    out, first, second = {}, codes(loop.Codes.pool(s.states.float(), s.counts)), codes(loop.Codes.pool(s.again.float(), s.counts[s.again_rows]))
+    numbers = {k: i for i, k in enumerate(dict.fromkeys(s.keys))}
+    number = torch.tensor([numbers[k] for k in s.keys])
     for split in ("train", "near", "far"):
-        rows = torch.isin(s.category, torch.tensor(s.of(split))) & (~s.used if split == "train" else torch.ones_like(s.used))
-        rows = rows.nonzero()[:, 0][:2000]
+        rows = torch.isin(s.category[s.again_rows], torch.tensor(s.of(split))).nonzero()[:, 0][:2000]
         if len(rows):
             near = (second[rows] @ first.T).argmax(1)
-            out["withheld names" if split == "train" else split] = {"names": len(rows), "same_name": sum(s.keys[i] == s.keys[j] for i, j in zip(rows.tolist(), near.tolist())) / len(rows)}
+            out["withheld names" if split == "train" else split] = {"names": len(rows), "same_name": float((number[near] == number[s.again_rows[rows]]).float().mean())}
     return out
 
 
@@ -434,6 +446,7 @@ class Bank:
     def __init__(self, s: States, codes: loop.Codes, device, short: int = 64):
         self.s, self.codes, self.device, self.short = s, codes, device, short
         self.table = codes(loop.Codes.pool(s.states.float(), s.counts)).to(device)
+        self.states = s.states.to(device)
         numbers: dict[str, int] = {}
         self.number = torch.tensor([numbers.setdefault(k, len(numbers)) for k in s.keys], device=device)
         self.margin = 0.7
@@ -445,7 +458,7 @@ class Bank:
         out = defaultdict(list)
         for x, n in zip(states.split(512), counts.split(512)):
             near = (self.codes(loop.Codes.pool(x.cpu(), n)).to(self.device) @ self.table.T).topk(min(self.short, len(self.table)), 1).indices
-            names, lengths = self.s.states[near.flatten().cpu()].to(self.device).float(), self.s.counts[near.flatten().cpu()]
+            names, lengths = self.states[near.flatten()].float(), self.s.counts[near.flatten().cpu()]
             left = x.float().to(self.device)
             cost = torch.empty(near.numel(), device=self.device)
             for rows in n.unique().tolist():
@@ -465,7 +478,7 @@ class Bank:
 
     def calibrate(self, rows: torch.Tensor, blends: torch.Tensor, wanted: float = 0.05) -> dict:
         """Names after another wording must be clear, blends of two names of one category must not. Blends set the margin."""
-        real, false = self.read(self.s.again[rows], self.s.counts[rows]), self.read(blends)
+        real, false = self.read(self.s.again[torch.searchsorted(self.s.again_rows, rows)], self.s.counts[rows]), self.read(blends)
         ratio = lambda f: f["distance"] / f["other"]  # noqa: E731
         self.margin = min(float(ratio(false).quantile(wanted)), 0.95)
         same = self.number[real["kind"]] == self.number[rows.to(self.device)]
@@ -486,10 +499,10 @@ def passes(row: Mapping, settings: Settings) -> bool:
 
 
 @torch.no_grad()
-def draw(selector: selection.DiscreteSelector, context: torch.Tensor, first: int, seeds: int, one: bool = False) -> torch.Tensor:
+def draw(selector: selection.DiscreteSelector, context: torch.Tensor, first: int, seeds: int, one: bool = False, temperature: float = 1.0) -> torch.Tensor:
     """Codes ``(C, S, D)``. A seed gives the same numbers in every category."""
     numbers = torch.stack([torch.rand(selector.levels, generator=torch.Generator().manual_seed(first + (0 if one else i))) for i in range(seeds)])
-    return selector(context, numbers.to(context).expand(len(context), -1, -1))
+    return selector(context, numbers.to(context).expand(len(context), -1, -1), temperature)
 
 
 class Evaluation:
@@ -517,6 +530,7 @@ class Evaluation:
                  "valid": ok and (self.s.keys[k] in listed[c] or score[self.s.entries[c].prompt, self.s.names[k]] >= self.member_limit)} for c, k, ok in zip(categories, kind, clear)]  # fmt: skip
 
     member_limit = 0.0
+    temperature = 1.0
 
     def construction(self, module: loop.Constructor, untrained: loop.Constructor, rows: Sequence[int], form: int = 0) -> list[dict]:
         """Rebuild names from their own codes. The control gives the code of another name of the category."""
@@ -540,7 +554,7 @@ class Evaluation:
         flat, out = [c for c in chosen for _ in range(n)], {}
         for arm in arms:
             given = context.roll(1, 0) if arm == "other prompt" else context
-            codes = draw(selector, given, train.FIRST_EVALUATION_SEED, n, arm == "one seed").flatten(0, 1)
+            codes = draw(selector, given, train.FIRST_EVALUATION_SEED, n, arm == "one seed", self.temperature).flatten(0, 1)
             states, _ = self.render(untrained if arm == "untrained" else module, codes, flat, form)
             found = self.kinds(states, flat)
             out[arm] = {s.entries[c].prompt: tally([r["kind"] for r in found[i * n : (i + 1) * n]], [r["valid"] for r in found[i * n : (i + 1) * n]], self.known) for i, c in enumerate(chosen)}
@@ -672,6 +686,9 @@ def run(args, settings: Settings) -> dict:
         with (out / "curve.jsonl").open("a") as f:
             f.write(json.dumps(row) + "\n")
 
+    checked = json.loads((out / "audit.json").read_text())
+    if missing := [k for k, ok in checked["ready"].items() if not ok]:
+        raise ValueError(f"the audit did not pass: {missing}")
     encoder = load_encoder(args)
     log("loaded")
     file = out / "states.pt"
@@ -682,7 +699,8 @@ def run(args, settings: Settings) -> dict:
         save_states(s, file)
     longest = max(len(train.Encoder.ids(encoder, f"{w},")) for e in s.entries for w in wordings(e.prompt)) - encoder.template
     second = loop.SecondPass(encoder, s.mean, s.std, longest=longest)
-    codes = loop.Codes.fit(loop.Codes.pool(s.states.float(), s.counts)[s.used], s.category[s.used])
+    fitted = loop.Codes.fit(loop.Codes.pool(s.states.float(), s.counts)[s.used].to(second.device), s.category[s.used].to(second.device))
+    codes = loop.Codes(fitted.mean.cpu(), fitted.basis.cpu())
     result: dict = {"codes": code_check(s, codes)}
     log("codes fitted")
     if min(x["same_name"] for x in result["codes"].values()) < args.code_limit:
@@ -721,7 +739,10 @@ def run(args, settings: Settings) -> dict:
     member, writer = Member(encoder), Writer(encoder)
     g = torch.Generator().manual_seed(1)
     free = [i for i in torch.randperm(len(s.names), generator=g).tolist() if not s.used[i] and s.entries[int(s.category[i])].split == "train"]
-    pairs = [(i, j) for i in free for j in free if i < j and s.category[i] == s.category[j] and s.counts[i] == s.counts[j]][:512]
+    alike: dict = defaultdict(list)
+    for i in free:
+        alike[int(s.category[i]), int(s.counts[i])].append(i)
+    pairs = [(a, b) for group in alike.values() for a, b in zip(group, group[1:])][:512]
     if len(free) < 8 or not pairs:
         raise ValueError("too few withheld names to set the margin")
     ids = lambda i: second.own_ids(f"{s.entries[int(s.category[i])].prompt}, {s.names[i]}")[len(second.own_ids(f"{s.entries[int(s.category[i])].prompt},")) :]  # noqa: E731
@@ -731,8 +752,8 @@ def run(args, settings: Settings) -> dict:
     mixed = torch.cat([second([f"{s.entries[int(s.category[i])].prompt}," for i, _ in pairs[k : k + 256]], fixed[k : k + 256])[0] for k in range(0, len(pairs), 256)])
     result["bank"] = bank.calibrate(torch.tensor(free[:512]), mixed.cpu())
     evaluation = Evaluation(settings, second, bank, member, known)
-    evaluation.member_limit = json.loads((out / "audit.json").read_text())["member check"]["limit"]
-    chosen = {split: pick(s, split, settings.judged) for split in ("train", "near", "far")}
+    evaluation.member_limit = checked["member check"]["limit"]
+    chosen = {split: pick(s, split, settings.judged) for split in ("train", "dev", "near", "far")}
     some = lambda split, ok: [i for c in chosen[split] for i in [i for i in (s.category == c).nonzero()[:, 0].tolist() if ok(i)][:6]]  # noqa: E731
     calibration = [i for i in free if s.counts[i] <= 4]
     few = [c for c, _ in Counter(int(s.category[i]) for i in calibration).most_common(16)]
@@ -744,6 +765,15 @@ def run(args, settings: Settings) -> dict:
     if parts["near names"]:
         result["construction"]["near names, other wording"] = evaluation.construction(module, untrained, parts["near names"], 1)
     log("construction judged")
+    if chosen["dev"]:
+        # A lower temperature gives clearer kinds and fewer of them. The dev categories are read for this choice only.
+        tried = {}
+        for t in settings.temperatures:
+            evaluation.temperature = t
+            rows = evaluation.selection(module, untrained, selectors[main], relative, chosen["dev"], ("trained",))["trained"].values()
+            tried[t] = [sum(passes(r, settings) for r in rows), round(sum(r["valid"] * r["effective"] for r in rows) / len(rows), 3)]
+        evaluation.temperature = max(tried, key=lambda t: (*tried[t], t))
+        result["temperature"] = {"chosen": evaluation.temperature, "passing, and valid share times effective kinds": {str(t): v for t, v in tried.items()}}
     result |= {"main": main, "selection": defaultdict(dict), "wordings": {}}
     for name, selector in selectors.items():
         for split in ("train", "near", "far"):

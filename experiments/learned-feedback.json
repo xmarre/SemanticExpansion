@@ -3,8 +3,19 @@
     "contract": "2.4",
     "experiment": "krea2-semantic-slots",
     "purpose": "development",
-    "hierarchies": [],
-    "image_seeds": []
+    "hierarchies": [
+      "tropical-plants"
+    ],
+    "image_seeds": [
+      2108,
+      2109,
+      2110,
+      2111,
+      2112,
+      2113,
+      2114,
+      2115
+    ]
   },
   "settings": {
     "form": "joint",

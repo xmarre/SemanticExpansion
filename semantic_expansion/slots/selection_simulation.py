@@ -1,12 +1,10 @@
 """Test the choice of kinds on artificial categories where the answer is known. No model, no image, CPU only.
 
-A *world* has categories with 16 valid kinds. Half of them are listed for training, the others are valid and unlisted.
-The context of a category is a weighted sum of patterns of its kinds, as the state before a choice is, plus noise.
+A category has 16 valid kinds. Half of them are listed for training, the others are valid and unlisted. Categories take
+their kinds from one pool, as real categories do. A test category is new, and one fifth of the pool never trains. The
+context of a category is a weighted sum of patterns of its kinds, as the state before a choice is, plus noise.
 
-* ``overlap``: categories take their kinds from one pool, as real categories do. A test category is new, its kinds are
-  partly known. One fifth of the pool is never listed.
-* ``shared``: kinds are combinations of features that repeat in all categories, around an own centre.
-* ``private``: nothing repeats, so only the context itself can help in an unseen category.
+Two kinds of training are compared: one list for each category, and the choice of the encoder itself in many contexts.
 """
 
 from __future__ import annotations
@@ -33,7 +31,7 @@ class World:
     identity: torch.Tensor  # (categories, KINDS); equal numbers are the same kind
     context: torch.Tensor  # (categories, CONTEXT)
     pattern: Callable[[torch.Tensor], torch.Tensor]
-    pool: torch.Tensor | None = None  # all kinds of the world ``overlap``; every fifth one never trains
+    pool: torch.Tensor  # all kinds; every fifth one never trains
 
     @property
     def listed(self) -> torch.Tensor:
@@ -46,31 +44,16 @@ def standard(w: World, train: int) -> torch.Tensor:
     return (w.context - seen.mean(0)) / seen.std(0)
 
 
-def world(kind: str, seed: int, categories: int, dominance: float = 1.0) -> World:
+def world(seed: int, categories: int, dominance: float = 1.0) -> World:
     g = torch.Generator().manual_seed(seed)
-    centre = unit(torch.randn(categories, 1, CODE, generator=g))
-    identity, pool = torch.arange(categories * KINDS).view(categories, KINDS), None
-    if kind == "overlap":
-        areas = unit(torch.randn(POOL // 64, CODE, generator=g))
-        pool = unit(areas.repeat_interleave(64, 0) + unit(torch.randn(POOL, CODE, generator=g)))
-        around = pool[torch.randint(POOL, (categories,), generator=g)]
-        identity = (unit(around + 0.7 * centre[:, 0]) @ pool.T).topk(KINDS, 1).indices
-        identity = identity.gather(1, torch.rand(categories, KINDS, generator=g).argsort(1))
-        # Kinds that no list may hold go to the unlisted half.
-        closed = identity % 5 == 0
-        identity = identity.gather(1, closed.long().argsort(dim=1, stable=True))
-        own = pool[identity]
-        centre = torch.zeros_like(centre)
-    elif kind == "shared":
-        # Four features with five values each. A category uses its own part of the combinations.
-        values = unit(torch.randn(4, 5, CODE, generator=g))
-        pick = torch.stack([torch.randperm(5**4, generator=g)[:KINDS] for _ in range(categories)])
-        own = sum(values[f, (pick // 5**f) % 5] for f in range(4)) / 2
-    elif kind == "private":
-        own = unit(torch.randn(categories, KINDS, CODE, generator=g))
-    else:
-        raise ValueError(f"unknown world {kind!r}")
-    codes = unit(centre + own)
+    areas = unit(torch.randn(POOL // 64, CODE, generator=g))
+    pool = unit(areas.repeat_interleave(64, 0) + unit(torch.randn(POOL, CODE, generator=g)))
+    around = pool[torch.randint(POOL, (categories,), generator=g)]
+    identity = (unit(around + 0.7 * unit(torch.randn(categories, CODE, generator=g))) @ pool.T).topk(KINDS, 1).indices
+    identity = identity.gather(1, torch.rand(categories, KINDS, generator=g).argsort(1))
+    # Kinds that no list may hold go to the unlisted half.
+    identity = identity.gather(1, (identity % 5 == 0).long().argsort(dim=1, stable=True))
+    codes = pool[identity]
     weight = (dominance * torch.randn(categories, KINDS, generator=g)).softmax(-1)
     # Every kind writes its own pattern, and the context is their weighted sum. A reader that knows all patterns can
     # find the kinds again, as the output matrix of a language model does with its vocabulary.
@@ -165,19 +148,26 @@ class Choices:
     """Varied contexts with the encoder's own choice as the teacher, in place of one list for each category.
 
     A context is a new mixture of 16 kinds that lie near each other. Its targets are kinds drawn with the weights of the
-    mixture. ``count`` limits the number of different contexts, and ``None`` never repeats one.
+    mixture. ``count`` limits the number of different contexts, and ``None`` never repeats one. With ``groups``, contexts
+    are small variations of this number of places.
     """
 
-    def __init__(self, w: World, count: int | None, seed: int, targets: int = 4):
+    def __init__(self, w: World, count: int | None, seed: int, groups: int | None = None, targets: int = 4):
         self.g, self.w, self.targets = torch.Generator().manual_seed(seed + 100), w, targets
         self.pool = w.pool[torch.arange(len(w.pool)) % 5 != 0]
         self.patterns = w.pattern(self.pool)
+        self.places = self.place(groups) if groups else None
         parts = [self.new(min(4096, count - k)) for k in range(0, count, 4096)] if count else []
         self.stored = tuple(torch.cat(x) for x in zip(*parts)) if parts else None
 
+    def place(self, size: int) -> torch.Tensor:
+        return unit(self.pool[torch.randint(len(self.pool), (size,), generator=self.g)] + 0.7 * unit(torch.randn(size, CODE, generator=self.g)))
+
     def new(self, size: int) -> tuple[torch.Tensor, torch.Tensor]:
         g = self.g
-        place = unit(self.pool[torch.randint(len(self.pool), (size,), generator=g)] + 0.7 * unit(torch.randn(size, CODE, generator=g)))
+        place = self.place(size)
+        if self.places is not None:
+            place = unit(self.places[torch.randint(len(self.places), (size,), generator=g)] + 0.3 * unit(torch.randn(size, CODE, generator=g)))
         near = (place @ self.pool.T).topk(KINDS, 1).indices
         weight = torch.randn(size, KINDS, generator=g).softmax(-1)
         context = torch.einsum("ck,ckd->cd", weight, self.patterns[near]) + 0.05 * torch.randn(size, CONTEXT, generator=g)
@@ -188,10 +178,10 @@ class Choices:
         return context, kinds
 
 
-def distill(w: World, count: int | None, steps: int, seed: int, batch: int = 256) -> tuple[torch.nn.Module, torch.Tensor, torch.Tensor]:
+def distill(w: World, count: int | None, steps: int, seed: int, groups: int | None = None, batch: int = 256) -> tuple[torch.nn.Module, torch.Tensor, torch.Tensor]:
     """Learn the choice itself. Returns the model and the units of its context."""
     torch.manual_seed(seed)
-    source = Choices(w, count, seed)
+    source = Choices(w, count, seed, groups)
     start = source.new(4096)[0]
     mean, std, middle = start.mean(0), start.std(0), source.pool.mean(0)
     book = selection.Codebook(CODE, 6, 64).fit(source.pool - middle, source.g)
@@ -209,12 +199,12 @@ def distill(w: World, count: int | None, steps: int, seed: int, batch: int = 256
 
 
 @torch.no_grad()
-def test(model: torch.nn.Module, w: World, chosen: Sequence[int], train: int, shift: int = 0, blind: bool = False, units: tuple[torch.Tensor, torch.Tensor] | None = None) -> dict:
+def test(model: torch.nn.Module, w: World, chosen: Sequence[int], train: int, shift: int = 0, blind: bool = False, units: tuple[torch.Tensor, torch.Tensor] | None = None, temperature: float = 1.0) -> dict:
     rows, contexts = [], standard(w, train) if units is None else (w.context - units[0]) / units[1]
     for i, c in enumerate(chosen):
         x = contexts[chosen[(i + shift) % len(chosen)]]
         g, x = torch.Generator().manual_seed(c), torch.zeros_like(x) if blind else x
-        drawn = model(x[None], torch.rand(1, 64, model.levels, generator=g) if isinstance(model, selection.DiscreteSelector) else torch.randn(1, 64, 16, generator=g))[0]
+        drawn = (model(x[None], torch.rand(1, 64, model.levels, generator=g), temperature) if isinstance(model, selection.DiscreteSelector) else model(x[None], torch.randn(1, 64, 16, generator=g)))[0]
         rows.append(read(drawn, w, c))
     return average(rows)
 
@@ -258,11 +248,11 @@ def degenerate(w: World, critic: selection.Critic, context: torch.Tensor, chosen
     return {name: {**average(rows), "worse_than_good": {k: round(sum(r[k] > a for r, a in zip(rows, good[k])) / len(rows), 2) for k in good}} for name, rows in table.items()}
 
 
-def run(kind: str, seed: int, train: int, objective: str, steps: int, blind: bool = False) -> dict:
-    w = world(kind, seed, train + UNSEEN)
+def run(seed: int, train: int, objective: str, steps: int, blind: bool = False) -> dict:
+    w = world(seed, train + UNSEEN)
     unseen, seen = list(range(train, train + UNSEEN)), list(range(min(train, UNSEEN)))
     model, critic = fit(objective, w, train, steps, seed, blind=blind)
-    out = {"world": kind, "seed": seed, "categories": train, "objective": objective, "steps": steps, "exposures": round(steps * 32 / train), "blind": blind,
+    out = {"seed": seed, "categories": train, "objective": objective, "steps": steps, "exposures": round(steps * 32 / train), "blind": blind,
            "reference": reference(w, unseen),
            "seen": test(model, w, seen, train, blind=blind), "unseen": test(model, w, unseen, train, blind=blind), "unseen, other context": test(model, w, unseen, train, 1, blind)}  # fmt: skip
     if critic is not None:
@@ -273,25 +263,25 @@ def run(kind: str, seed: int, train: int, objective: str, steps: int, blind: boo
     return out
 
 
-def run_contexts(seed: int, count: int | None, steps: int) -> dict:
+def run_contexts(seed: int, count: int | None, groups: int | None, steps: int) -> dict:
     """The kinds of the test categories never appear together in training, and every fifth kind never appears at all."""
-    w = world("overlap", seed, 512 + UNSEEN)
-    model, *units = distill(w, count, steps, seed)
+    w = world(seed, 512 + UNSEEN)
+    model, *units = distill(w, count, steps, seed, groups)
     unseen = list(range(512, 512 + UNSEEN))
-    out = {"world": "overlap", "seed": seed, "contexts": count, "objective": "own choice", "steps": steps, "reference": reference(w, unseen)}
+    out = {"seed": seed, "contexts": count, "places": groups, "objective": "own choice", "steps": steps, "reference": reference(w, unseen)}
+    out |= {f"unseen, temperature {t}": test(model, w, unseen, 512, units=units, temperature=t) for t in (0.7, 0.5)}
     return out | {"unseen": test(model, w, unseen, 512, units=units), "unseen, other context": test(model, w, unseen, 512, 1, units=units)}
 
 
 JOBS = {
-    # The choice itself as the teacher: how many different contexts does the general operation need?
-    "contexts": [(n, 2500) for n in (2048, 16384, 131072, None)],
-    # Which objective gives clear kinds of an unseen category?
-    "objectives": [("overlap", n, o, 2000) for n in (128, 2048) for o in ("assignment", "energy", "energy+critic", "codes")],
+    # The choice itself as the teacher: how many different contexts does the general operation need? The third job has as
+    # many contexts as the second, but only 2,048 places, as requests that vary a category.
+    "contexts": [(2048, None, 2500), (16384, None, 2500), (16384, 2048, 2500), (131072, None, 2500), (None, None, 2500)],
+    # One list for each category: which objective gives clear kinds?
+    "objectives": [(n, o, 2000) for n in (128, 2048) for o in ("assignment", "energy", "energy+critic", "codes")],
     # Breadth at equal steps, and at equal exposure of each category.
-    "breadth": [("overlap", n, "codes", s) for n, s in ((128, 4000), (512, 4000), (2048, 4000), (8192, 4000), (128, 250), (512, 1000), (2048, 16000))],
-    # What repeats between categories?
-    "worlds": [(k, n, "codes", 4000) for k in ("shared", "private") for n in (128, 2048)],
-    "blind": [("overlap", 2048, "codes", 2000)],
+    "breadth": [(n, "codes", s) for n, s in ((128, 4000), (512, 4000), (2048, 4000), (128, 250), (512, 1000), (2048, 16000))],
+    "blind": [(2048, "codes", 2000)],
 }
 
 
@@ -310,8 +300,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             if args.study == "contexts":
                 rows.append(run_contexts(seed, *job))
             else:
-                kind, n, objective, steps = job
-                rows.append(run(kind, seed, n, objective, steps, args.study == "blind"))
+                n, objective, steps = job
+                rows.append(run(seed, n, objective, steps, args.study == "blind"))
             args.out.write_text(json.dumps(rows, indent=1) + "\n")
             print(json.dumps({k: v for k, v in rows[-1].items() if k != "degenerate"}), flush=True)
     return 0
