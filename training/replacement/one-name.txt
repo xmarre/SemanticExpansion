@@ -21,14 +21,12 @@ brandy snifter <- snifter
 bypass <- ring road
 cannonball jellyfish <- cannonball jelly
 caprese salad <- caprese
-car carrier ship <- car carrier
 cement mixer truck <- cement mixer
 chocolate truffle <- truffle
 clavicle <- collarbone
 coffee grinder <- coffee mill
 common ivy <- english ivy
 compass jellyfish <- compass jelly
-conestoga wagon <- covered wagon
 cougar <- puma
 coypu <- nutria
 crowbar <- pry bar
@@ -65,7 +63,6 @@ howler monkey <- howler
 hybrid tea rose <- hybrid tea
 indian rhinoceros <- indian rhino
 jack russell terrier <- jack russell
-jackhammer <- pneumatic hammer
 jacob sheep <- jacob
 japanese black pine <- black pine
 javan rhinoceros <- javan rhino
@@ -88,7 +85,6 @@ ramen noodles <- ramen
 ramsons <- wild garlic
 roma tomato <- roma
 rugosa rose <- rugosa
-rye whiskey <- rye
 satay skewer <- satay
 savoy cabbage <- savoy
 scapula <- shoulder blade
@@ -116,10 +112,8 @@ telephone box <- phone booth
 life jacket <- life vest
 tote bag <- tote
 toy chest <- toy box
-tricycle <- trike
 turtleneck <- polo neck
 waterwheel <- water wheel
-washing machine <- washer
 saddlebag <- saddle bag
 stepladder <- step ladder
 sheepfold <- sheep pen
@@ -130,5 +124,6 @@ fava bean <- broad bean
 maize <- corn
 reindeer <- caribou
 merry-go-round <- carousel
-hazelnut <- filbert
 cul-de-sac <- dead end
+titan arum <- corpse flower
+paste-up <- wheatpaste

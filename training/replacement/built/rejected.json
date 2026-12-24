@@ -1382,6 +1382,12 @@
   ]
  },
  {
+  "kind": "name",
+  "category": "an unusual plant",
+  "reason": "written twice",
+  "name": "titan arum"
+ },
+ {
   "kind": "answer",
   "category": "a broadleaf tree",
   "reason": "the request holds a word of the name, a part of it or a synonym",
@@ -4089,8 +4095,7 @@
   "reason": "the request holds a word of the name, a part of it or a synonym",
   "request": "a metal fastener for metal or machines",
   "names": [
-   "machine screw",
-   "washing machine"
+   "machine screw"
   ]
  },
  {
@@ -4440,7 +4445,7 @@
  {
   "kind": "name",
   "category": "a horse-drawn vehicle",
-  "reason": "written twice",
+  "reason": "second name of covered wagon",
   "name": "conestoga wagon"
  },
  {
@@ -5594,6 +5599,15 @@
  },
  {
   "kind": "request",
+  "category": "a type of ground",
+  "reason": "fewer than two answers",
+  "request": "a type of ground that is sticky when wet",
+  "answers": [
+   "clay"
+  ]
+ },
+ {
+  "kind": "request",
   "category": "a painting style",
   "reason": "names a kind or is no short phrase",
   "request": "a painting style from nineteenth century France",
@@ -5906,6 +5920,12 @@
   "category": "a street art form",
   "reason": "not plain text",
   "name": "3d pavement art"
+ },
+ {
+  "kind": "name",
+  "category": "a street art form",
+  "reason": "written twice",
+  "name": "paste-up"
  },
  {
   "kind": "answer",

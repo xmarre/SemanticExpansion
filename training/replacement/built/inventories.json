@@ -118,22 +118,6 @@
     ]
    },
    {
-    "request": "a dog breed bred to move livestock and from Britain",
-    "types": "FO",
-    "answers": [
-     "border collie",
-     "corgi"
-    ]
-   },
-   {
-    "request": "a dog breed bred to hunt game and that stands very tall",
-    "types": "FS",
-    "answers": [
-     "greyhound",
-     "great dane"
-    ]
-   },
-   {
     "request": "a dog breed bred to move livestock or bred to hunt game",
     "types": "F/F",
     "answers": [
@@ -454,14 +438,6 @@
      "appaloosa",
      "mustang",
      "quarter horse"
-    ]
-   },
-   {
-    "request": "a horse breed bred to pull heavy loads and from Britain",
-    "types": "FO",
-    "answers": [
-     "clydesdale",
-     "shire"
     ]
    },
    {
@@ -980,7 +956,7 @@
     ]
    },
    {
-    "request": "a rabbit breed that weighs under two kilograms and with hanging ears",
+    "request": "a rabbit breed with hanging ears and that weighs under two kilograms",
     "types": "SS",
     "answers": [
      "holland lop",
@@ -1127,14 +1103,6 @@
     "answers": [
      "leopard",
      "clouded leopard"
-    ]
-   },
-   {
-    "request": "a wild cat of the Americas and that climbs trees well",
-    "types": "OB",
-    "answers": [
-     "jaguar",
-     "ocelot"
     ]
    }
   ]
@@ -1722,7 +1690,7 @@
     ]
    },
    {
-    "request": "a deer that is very small and from Asia",
+    "request": "a deer from Asia and that is very small",
     "types": "SO",
     "answers": [
      "muntjac",
@@ -1996,28 +1964,11 @@
     ]
    },
    {
-    "request": "a rodent that swims well and of North America",
-    "types": "BO",
-    "answers": [
-     "beaver",
-     "muskrat"
-    ]
-   },
-   {
-    "request": "a rodent that swims well and from South America",
+    "request": "a rodent from South America and that swims well",
     "types": "BO",
     "answers": [
      "capybara",
      "coypu"
-    ]
-   },
-   {
-    "request": "a rodent that lives in social groups and that digs burrows",
-    "types": "BB",
-    "answers": [
-     "black-tailed prairie dog",
-     "naked mole-rat",
-     "alpine marmot"
     ]
    },
    {
@@ -2138,29 +2089,11 @@
     ]
    },
    {
-    "request": "a squirrel that lives in trees by day and of North America",
-    "types": "BO",
-    "answers": [
-     "eastern gray squirrel",
-     "fox squirrel",
-     "douglas squirrel"
-    ]
-   },
-   {
-    "request": "a squirrel that lives in trees by day and from Asia",
+    "request": "a squirrel from Asia and that lives in trees by day",
     "types": "BO",
     "answers": [
      "indian giant squirrel",
      "prevost's squirrel"
-    ]
-   },
-   {
-    "request": "a squirrel of North America and that sleeps in burrows",
-    "types": "OB",
-    "answers": [
-     "california ground squirrel",
-     "arctic ground squirrel",
-     "yellow-bellied marmot"
     ]
    }
   ]
@@ -2346,14 +2279,6 @@
      "bowhead",
      "beluga",
      "narwhal"
-    ]
-   },
-   {
-    "request": "a whale that filters food through baleen and longer than fifteen meters",
-    "types": "BS",
-    "answers": [
-     "blue whale",
-     "fin whale"
     ]
    }
   ]
@@ -2641,14 +2566,6 @@
     "types": "H",
     "answers": [
      "wolverine",
-     "fisher",
-     "sable"
-    ]
-   },
-   {
-    "request": "a weasel relative that climbs trees and of northern forests",
-    "types": "BH",
-    "answers": [
      "fisher",
      "sable"
     ]
@@ -3191,15 +3108,6 @@
      "chick",
      "gosling",
      "cygnet"
-    ]
-   },
-   {
-    "request": "a baby animal born on a farm and covered with down",
-    "types": "CS",
-    "answers": [
-     "duckling",
-     "chick",
-     "gosling"
     ]
    }
   ]
@@ -3844,24 +3752,6 @@
     "answers": [
      "baltimore oriole",
      "eastern bluebird"
-    ]
-   },
-   {
-    "request": "a songbird common in Europe and famous for its voice",
-    "types": "OC",
-    "answers": [
-     "nightingale",
-     "blackbird",
-     "song thrush"
-    ]
-   },
-   {
-    "request": "a songbird common in Europe and that mainly eats seeds",
-    "types": "OB",
-    "answers": [
-     "goldfinch",
-     "chaffinch",
-     "bullfinch"
     ]
    }
   ]
@@ -4778,15 +4668,6 @@
      "common kingsnake",
      "milk snake"
     ]
-   },
-   {
-    "request": "a harmless snake from North America and often kept as a pet",
-    "types": "OC",
-    "answers": [
-     "corn snake",
-     "common kingsnake",
-     "milk snake"
-    ]
    }
   ]
  },
@@ -5225,7 +5106,7 @@
     ]
    },
    {
-    "request": "a salamander that keeps its gills for life and from North America",
+    "request": "a salamander from North America and that keeps its gills for life",
     "types": "BO",
     "answers": [
      "axolotl",
@@ -5696,7 +5577,7 @@
     ]
    },
    {
-    "request": "a freshwater fish that hunts other fish and native to North America",
+    "request": "a freshwater fish native to North America and that hunts other fish",
     "types": "BO",
     "answers": [
      "largemouth bass",
@@ -5978,14 +5859,6 @@
      "goblin shark",
      "greenland shark",
      "frilled shark"
-    ]
-   },
-   {
-    "request": "a shark dangerous to people and longer than four meters",
-    "types": "BS",
-    "answers": [
-     "great white shark",
-     "tiger shark"
     ]
    },
    {
@@ -6527,15 +6400,6 @@
     "answers": [
      "queen alexandra's birdwing",
      "orange oakleaf"
-    ]
-   },
-   {
-    "request": "a butterfly found in North America and common in Europe",
-    "types": "OO",
-    "answers": [
-     "painted lady",
-     "cabbage white",
-     "mourning cloak"
     ]
    }
   ]
@@ -7513,14 +7377,6 @@
      "pseudoscorpion",
      "tailless whip scorpion"
     ]
-   },
-   {
-    "request": "an arachnid of warm humid forests and without venom for people",
-    "types": "HB",
-    "answers": [
-     "whip scorpion",
-     "tailless whip scorpion"
-    ]
    }
   ]
  },
@@ -8358,14 +8214,6 @@
     ]
    },
    {
-    "request": "an echinoderm from tropical reefs and covered with spines",
-    "types": "OS",
-    "answers": [
-     "slate pencil urchin",
-     "flower urchin"
-    ]
-   },
-   {
     "request": "an echinoderm from Europe or from tropical reefs",
     "types": "O/O",
     "answers": [
@@ -8654,15 +8502,6 @@
      "wasp nest",
      "weaver bird nest",
      "swallow's nest"
-    ]
-   },
-   {
-    "request": "an animal home made by a mammal and below the ground",
-    "types": "BH",
-    "answers": [
-     "fox den",
-     "rabbit warren",
-     "badger sett"
     ]
    }
   ]
@@ -9750,15 +9589,6 @@
     ]
    },
    {
-    "request": "a poisonous plant native to Europe and planted for its flowers",
-    "types": "OC",
-    "answers": [
-     "foxglove",
-     "lily of the valley",
-     "autumn crocus"
-    ]
-   },
-   {
     "request": "a poisonous plant from warm climates and found in the Americas",
     "types": "HO",
     "answers": [
@@ -9841,15 +9671,6 @@
      "bladderwort",
      "corkscrew plant"
     ]
-   },
-   {
-    "request": "a carnivorous plant of wet bogs and from North America",
-    "types": "HO",
-    "answers": [
-     "venus flytrap",
-     "cobra lily",
-     "white trumpet"
-    ]
    }
   ]
  },
@@ -9859,7 +9680,7 @@
   "names": [
    "mistletoe",
    "dodder",
-   "corpse flower",
+   "titan arum",
    "rafflesia",
    "ghost pipe",
    "broomrape",
@@ -9867,13 +9688,12 @@
    "resurrection plant",
    "telegraph plant",
    "snow plant",
-   "toothwort",
-   "titan arum"
+   "toothwort"
   ],
   "evidence": {
    "mistletoe": "known",
    "dodder": "known",
-   "corpse flower": "written",
+   "titan arum": "known",
    "rafflesia": "written",
    "ghost pipe": "written",
    "broomrape": "written",
@@ -9881,8 +9701,7 @@
    "resurrection plant": "known",
    "telegraph plant": "known",
    "snow plant": "known",
-   "toothwort": "known",
-   "titan arum": "known"
+   "toothwort": "known"
   },
   "requests": [
    {
@@ -9911,19 +9730,17 @@
     "request": "an unusual plant with a gigantic bloom that smells of rot",
     "types": "S",
     "answers": [
-     "corpse flower",
-     "rafflesia",
-     "titan arum"
+     "titan arum",
+     "rafflesia"
     ]
    },
    {
     "request": "an unusual plant from tropical Asia",
     "types": "O",
     "answers": [
-     "corpse flower",
+     "titan arum",
      "rafflesia",
-     "telegraph plant",
-     "titan arum"
+     "telegraph plant"
     ]
    },
    {
@@ -10373,14 +10190,6 @@
      "orange tree",
      "avocado tree"
     ]
-   },
-   {
-    "request": "a fruit tree of the rose family and typical of Mediterranean gardens",
-    "types": "BH",
-    "answers": [
-     "apricot tree",
-     "peach tree"
-    ]
    }
   ]
  },
@@ -10741,7 +10550,7 @@
     ]
    },
    {
-    "request": "a houseplant that survives weeks without water and from Africa",
+    "request": "a houseplant from Africa and that survives weeks without water",
     "types": "BO",
     "answers": [
      "snake plant",
@@ -10849,7 +10658,7 @@
     ]
    },
    {
-    "request": "a succulent that forms a rosette and from Mexico",
+    "request": "a succulent from Mexico and that forms a rosette",
     "types": "SO",
     "answers": [
      "echeveria",
@@ -10952,14 +10761,6 @@
      "dragon fruit cactus",
      "peruvian apple",
      "rat tail cactus"
-    ]
-   },
-   {
-    "request": "a desert cactus from Mexico and shaped like a ball",
-    "types": "OS",
-    "answers": [
-     "golden barrel",
-     "bishop's cap"
     ]
    },
    {
@@ -11437,14 +11238,6 @@
      "longan",
      "tamarind"
     ]
-   },
-   {
-    "request": "a tropical fruit originally from Asia and often sliced into fruit salad",
-    "types": "OC",
-    "answers": [
-     "mango",
-     "star fruit"
-    ]
    }
   ]
  },
@@ -11638,14 +11431,6 @@
     "answers": [
      "cloudberry",
      "sea buckthorn"
-    ]
-   },
-   {
-    "request": "a berry of the rose family and that is red when ripe",
-    "types": "BS",
-    "answers": [
-     "strawberry",
-     "raspberry"
     ]
    }
   ]
@@ -12122,15 +11907,6 @@
      "yam",
      "taro"
     ]
-   },
-   {
-    "request": "a root vegetable that is round and of the cabbage family",
-    "types": "SB",
-    "answers": [
-     "turnip",
-     "radish",
-     "rutabaga"
-    ]
    }
   ]
  },
@@ -12217,14 +11993,6 @@
     "answers": [
      "radicchio",
      "endive"
-    ]
-   },
-   {
-    "request": "a leafy vegetable usually cooked and of the cabbage family",
-    "types": "CB",
-    "answers": [
-     "kale",
-     "collard greens"
     ]
    }
   ]
@@ -12774,7 +12542,7 @@
   "names": [
    "wheat",
    "barley",
-   "rye whiskey",
+   "rye",
    "oats",
    "maize",
    "rice",
@@ -12791,7 +12559,7 @@
   "evidence": {
    "wheat": "member",
    "barley": "member",
-   "rye whiskey": "known",
+   "rye": "member",
    "oats": "member",
    "maize": "known",
    "rice": "member",
@@ -12812,7 +12580,7 @@
     "answers": [
      "wheat",
      "barley",
-     "rye whiskey",
+     "rye",
      "oats",
      "spelt",
      "einkorn"
@@ -12823,7 +12591,7 @@
     "types": "F",
     "answers": [
      "wheat",
-     "rye whiskey",
+     "rye",
      "spelt"
     ]
    },
@@ -12978,14 +12746,6 @@
     "answers": [
      "flax",
      "hemp"
-    ]
-   },
-   {
-    "request": "a field crop grown for fiber and of the tropics",
-    "types": "FH",
-    "answers": [
-     "jute",
-     "sisal"
     ]
    },
    {
@@ -13854,15 +13614,6 @@
     "answers": [
      "churro",
      "doughnut"
-    ]
-   },
-   {
-    "request": "a sweet pastry from France and filled with cream",
-    "types": "OS",
-    "answers": [
-     "eclair",
-     "profiterole",
-     "mille-feuille"
     ]
    },
    {
@@ -14864,15 +14615,6 @@
      "tortellini",
      "agnolotti"
     ]
-   },
-   {
-    "request": "a pasta shape that is a hollow tube and baked with cheese",
-    "types": "SC",
-    "answers": [
-     "penne",
-     "rigatoni",
-     "macaroni"
-    ]
    }
   ]
  },
@@ -15246,23 +14988,6 @@
      "manti",
      "lahmacun",
      "menemen",
-     "iskender kebab"
-    ]
-   },
-   {
-    "request": "a greek or turkish dish from Greece and grilled meat",
-    "types": "OC",
-    "answers": [
-     "souvlaki",
-     "gyros"
-    ]
-   },
-   {
-    "request": "a greek or turkish dish grilled meat and from Turkey",
-    "types": "CO",
-    "answers": [
-     "doner kebab",
-     "adana kebab",
      "iskender kebab"
     ]
    }
@@ -16077,23 +15802,6 @@
      "chilaquiles",
      "huarache"
     ]
-   },
-   {
-    "request": "a mexican dish based on tortillas and sold by street vendors",
-    "types": "BF",
-    "answers": [
-     "tacos al pastor",
-     "quesadilla",
-     "huarache"
-    ]
-   },
-   {
-    "request": "a mexican dish wrapped in a tortilla and sold by street vendors",
-    "types": "SF",
-    "answers": [
-     "tacos al pastor",
-     "quesadilla"
-    ]
    }
   ]
  },
@@ -16545,14 +16253,6 @@
     "answers": [
      "haggis",
      "cullen skink"
-    ]
-   },
-   {
-    "request": "a british dish baked in the oven and with potatoes",
-    "types": "CB",
-    "answers": [
-     "shepherd's pie",
-     "cottage pie"
     ]
    }
   ]
@@ -17037,14 +16737,6 @@
      "gazpacho",
      "borscht",
      "vichyssoise"
-    ]
-   },
-   {
-    "request": "a soup based on vegetables and often served cold",
-    "types": "BC",
-    "answers": [
-     "gazpacho",
-     "borscht"
     ]
    }
   ]
@@ -17554,15 +17246,6 @@
     "request": "a cut of meat from cattle and served with the bone",
     "types": "BS",
     "answers": [
-     "oxtail",
-     "short ribs"
-    ]
-   },
-   {
-    "request": "a cut of meat from cattle and cooked slowly until tender",
-    "types": "BC",
-    "answers": [
-     "brisket",
      "oxtail",
      "short ribs"
     ]
@@ -18577,15 +18260,6 @@
      "condensed milk",
      "powdered milk"
     ]
-   },
-   {
-    "request": "a dairy product soured by bacteria and drunk from a glass",
-    "types": "BC",
-    "answers": [
-     "kefir",
-     "buttermilk",
-     "ayran"
-    ]
    }
   ]
  },
@@ -19240,14 +18914,6 @@
      "frappe",
      "vietnamese iced coffee"
     ]
-   },
-   {
-    "request": "a coffee drink drunk black and from Italy",
-    "types": "CO",
-    "answers": [
-     "espresso",
-     "ristretto"
-    ]
    }
   ]
  },
@@ -19646,7 +19312,7 @@
     ]
    },
    {
-    "request": "a beer that is very dark and from Britain",
+    "request": "a beer from Britain and that is very dark",
     "types": "SO",
     "answers": [
      "stout",
@@ -20527,14 +20193,6 @@
      "nakiri",
      "yanagiba"
     ]
-   },
-   {
-    "request": "a kitchen knife for chopping vegetables and from Japan",
-    "types": "FO",
-    "answers": [
-     "santoku",
-     "nakiri"
-    ]
    }
   ]
  },
@@ -20964,14 +20622,6 @@
      "tiered tray",
      "chip and dip platter"
     ]
-   },
-   {
-    "request": "a serving dish for hot liquids and with a lid",
-    "types": "FS",
-    "answers": [
-     "tureen",
-     "soup terrine"
-    ]
    }
   ]
  },
@@ -21141,14 +20791,6 @@
     "answers": [
      "ladle",
      "sugar tongs"
-    ]
-   },
-   {
-    "request": "a piece of cutlery laid out for sweet courses and with prongs",
-    "types": "CS",
-    "answers": [
-     "dessert fork",
-     "pastry fork"
     ]
    },
    {
@@ -21576,15 +21218,7 @@
     ]
    },
    {
-    "request": "a food container thrown away after use and made of metal",
-    "types": "BS",
-    "answers": [
-     "tin can",
-     "sardine tin"
-    ]
-   },
-   {
-    "request": "a food container that keeps food for months and made of metal",
+    "request": "a food container made of metal and that keeps food for months",
     "types": "BS",
     "answers": [
      "tin can",
@@ -21744,14 +21378,6 @@
      "hammock",
      "futon",
      "camp bed"
-    ]
-   },
-   {
-    "request": "a bed that saves space in small rooms and for children",
-    "types": "BF",
-    "answers": [
-     "bunk bed",
-     "loft bed"
     ]
    }
   ]
@@ -22077,14 +21703,6 @@
     "answers": [
      "headlamp",
      "gas lantern",
-     "laser pointer"
-    ]
-   },
-   {
-    "request": "a light source that needs electricity and carried on a hike",
-    "types": "BC",
-    "answers": [
-     "headlamp",
      "laser pointer"
     ]
    }
@@ -22833,14 +22451,6 @@
      "towel rail",
      "soap dish",
      "medicine cabinet"
-    ]
-   },
-   {
-    "request": "a bathroom item used while bathing and fixed to the plumbing",
-    "types": "CS",
-    "answers": [
-     "clawfoot bathtub",
-     "showerhead"
     ]
    }
   ]
@@ -23651,14 +23261,6 @@
      "pellet stove",
      "underfloor heating"
     ]
-   },
-   {
-    "request": "a heating appliance that uses warm liquid and fixed inside a building",
-    "types": "BS",
-    "answers": [
-     "cast-iron radiator",
-     "underfloor heating"
-    ]
    }
   ]
  },
@@ -23972,14 +23574,6 @@
     ]
    },
    {
-    "request": "a pet accessory bought for a cat and for play",
-    "types": "CF",
-    "answers": [
-     "scratching post",
-     "catnip mouse"
-    ]
-   },
-   {
     "request": "a pet accessory bought for a dog or bought for a cat",
     "types": "C/C",
     "answers": [
@@ -24068,14 +23662,6 @@
     "answers": [
      "baseball cap",
      "visor"
-    ]
-   },
-   {
-    "request": "a hat worn with a suit and linked with Victorian Britain",
-    "types": "CO",
-    "answers": [
-     "bowler",
-     "top hat"
     ]
    },
    {
@@ -24814,14 +24400,6 @@
      "duffle coat",
      "parka",
      "raincoat",
-     "down coat"
-    ]
-   },
-   {
-    "request": "a coat against severe cold and with a hood",
-    "types": "FS",
-    "answers": [
-     "parka",
      "down coat"
     ]
    },
@@ -26781,15 +26359,6 @@
      "cocktail ring",
      "solitaire"
     ]
-   },
-   {
-    "request": "a ring given as a sign of love and with a stone",
-    "types": "CS",
-    "answers": [
-     "engagement ring",
-     "eternity ring",
-     "solitaire"
-    ]
    }
   ]
  },
@@ -28167,14 +27736,6 @@
      "jigsaw",
      "bandsaw"
     ]
-   },
-   {
-    "request": "a saw driven by a motor and that follows curved lines",
-    "types": "BF",
-    "answers": [
-     "jigsaw",
-     "bandsaw"
-    ]
    }
   ]
  },
@@ -29368,14 +28929,6 @@
      "theodolite",
      "surveyor's wheel"
     ]
-   },
-   {
-    "request": "a measuring tool for lengths and used by machinists for fine work",
-    "types": "FC",
-    "answers": [
-     "vernier caliper",
-     "micrometer"
-    ]
    }
   ]
  },
@@ -29772,7 +29325,7 @@
    "machine screw",
    "eye bolt",
    "brad",
-   "washing machine",
+   "washer",
    "cotter pin",
    "lag screw",
    "hook screw"
@@ -29788,7 +29341,7 @@
    "machine screw": "member",
    "eye bolt": "written",
    "brad": "member",
-   "washing machine": "known",
+   "washer": "member",
    "cotter pin": "member",
    "lag screw": "member",
    "hook screw": "written"
@@ -29823,6 +29376,7 @@
      "hex bolt",
      "rivet",
      "eye bolt",
+     "washer",
      "cotter pin"
     ]
    },
@@ -29833,14 +29387,6 @@
      "common nail",
      "carriage bolt",
      "brad",
-     "lag screw"
-    ]
-   },
-   {
-    "request": "a metal fastener with a spiral thread and for wood",
-    "types": "SF",
-    "answers": [
-     "carriage bolt",
      "lag screw"
     ]
    }
@@ -30606,14 +30152,6 @@
      "indycar",
      "sprint car"
     ]
-   },
-   {
-    "request": "a fast car built with extreme aerodynamic shapes and with open wheels",
-    "types": "SS",
-    "answers": [
-     "formula one car",
-     "indycar"
-    ]
    }
   ]
  },
@@ -30792,7 +30330,7 @@
    "snowplow",
    "monster truck",
    "bucket truck",
-   "car carrier ship"
+   "car carrier"
   ],
   "evidence": {
    "semi-trailer truck": "written",
@@ -30808,7 +30346,7 @@
    "snowplow": "known",
    "monster truck": "written",
    "bucket truck": "written",
-   "car carrier ship": "written"
+   "car carrier": "known"
   },
   "requests": [
    {
@@ -30820,7 +30358,7 @@
      "flatbed",
      "box truck",
      "logging truck",
-     "car carrier ship"
+     "car carrier"
     ]
    },
    {
@@ -30962,14 +30500,6 @@
     "answers": [
      "school bus",
      "shuttle bus"
-    ]
-   },
-   {
-    "request": "a passenger road vehicle typical of London and for sightseeing",
-    "types": "OF",
-    "answers": [
-     "double-decker bus",
-     "open-top bus"
     ]
    },
    {
@@ -31151,15 +30681,6 @@
      "caboose",
      "dining car",
      "sleeping car"
-    ]
-   },
-   {
-    "request": "a railway wagon for goods and with a closed roof for freight",
-    "types": "FS",
-    "answers": [
-     "boxcar",
-     "cattle car",
-     "refrigerator car"
     ]
    }
   ]
@@ -31734,7 +31255,7 @@
    "stagecoach",
    "chariot",
    "hansom cab",
-   "conestoga wagon",
+   "covered wagon",
    "sleigh",
    "landau",
    "buggy",
@@ -31750,7 +31271,7 @@
    "stagecoach": "member",
    "chariot": "member",
    "hansom cab": "member",
-   "conestoga wagon": "member",
+   "covered wagon": "member",
    "sleigh": "member",
    "landau": "member",
    "buggy": "member",
@@ -31768,7 +31289,7 @@
     "types": "C",
     "answers": [
      "stagecoach",
-     "conestoga wagon"
+     "covered wagon"
     ]
    },
    {
@@ -31811,7 +31332,7 @@
     "request": "a horse-drawn vehicle used on farms or by settlers",
     "types": "C",
     "answers": [
-     "conestoga wagon",
+     "covered wagon",
      "buggy",
      "hay wagon"
     ]
@@ -32574,15 +32095,6 @@
      "luggage trolley",
      "departure board"
     ]
-   },
-   {
-    "request": "a railway or airport object beside the tracks and that controls traffic",
-    "types": "HF",
-    "answers": [
-     "railway signal",
-     "railroad switch",
-     "level crossing gate"
-    ]
    }
   ]
  },
@@ -32729,14 +32241,6 @@
     "answers": [
      "hard disk drive",
      "usb stick",
-     "solid-state drive"
-    ]
-   },
-   {
-    "request": "a computer component inside the case and that stores files",
-    "types": "HF",
-    "answers": [
-     "hard disk drive",
      "solid-state drive"
     ]
    }
@@ -34432,14 +33936,6 @@
     ]
    },
    {
-    "request": "a firearm small enough for one hand and from the American frontier",
-    "types": "SP",
-    "answers": [
-     "revolver",
-     "derringer"
-    ]
-   },
-   {
     "request": "a firearm used by hunters or used by soldiers in modern wars",
     "types": "C/C",
     "answers": [
@@ -35591,14 +35087,6 @@
     ]
    },
    {
-    "request": "a gem cut with straight sides and popular for engagement rings",
-    "types": "SC",
-    "answers": [
-     "princess cut",
-     "emerald cut"
-    ]
-   },
-   {
     "request": "a gem cut with straight sides or with a pointed end",
     "types": "S/S",
     "answers": [
@@ -36012,14 +35500,6 @@
      "white gold",
      "rose gold",
      "electrum"
-    ]
-   },
-   {
-    "request": "an alloy based on copper and known since antiquity",
-    "types": "BP",
-    "answers": [
-     "bronze",
-     "brass"
     ]
    },
    {
@@ -37612,31 +37092,6 @@
      "draco",
      "canis major"
     ]
-   },
-   {
-    "request": "a constellation seen on northern winter evenings and part of the zodiac",
-    "types": "CC",
-    "answers": [
-     "taurus",
-     "gemini"
-    ]
-   },
-   {
-    "request": "a constellation seen on northern winter evenings and named after an animal",
-    "types": "CS",
-    "answers": [
-     "taurus",
-     "canis major"
-    ]
-   },
-   {
-    "request": "a constellation part of the zodiac and named after an animal",
-    "types": "CS",
-    "answers": [
-     "scorpius",
-     "leo",
-     "taurus"
-    ]
    }
   ]
  },
@@ -38085,22 +37540,6 @@
      "prairie",
      "heath"
     ]
-   },
-   {
-    "request": "a landscape covered with trees and that is wet underfoot",
-    "types": "SS",
-    "answers": [
-     "rainforest",
-     "mangrove swamp"
-    ]
-   },
-   {
-    "request": "a landscape open grass over wide land and nearly without trees",
-    "types": "SS",
-    "answers": [
-     "steppe",
-     "prairie"
-    ]
    }
   ]
  },
@@ -38188,15 +37627,6 @@
      "underground river",
      "grotto",
      "storm drain"
-    ]
-   },
-   {
-    "request": "an underground place carved by water and with water inside",
-    "types": "BS",
-    "answers": [
-     "cenote",
-     "underground river",
-     "grotto"
     ]
    }
   ]
@@ -38427,14 +37857,6 @@
      "chernozem",
      "terra rossa",
      "laterite"
-    ]
-   },
-   {
-    "request": "a type of ground that is sticky when wet",
-    "types": "S",
-    "answers": [
-     "clay",
-     "loess"
     ]
    }
   ]
@@ -38776,14 +38198,6 @@
      "red chalk drawing",
      "botanical illustration"
     ]
-   },
-   {
-    "request": "a drawing in black lines only and made as a quick study",
-    "types": "SF",
-    "answers": [
-     "contour drawing",
-     "doodle"
-    ]
    }
   ]
  },
@@ -38869,14 +38283,6 @@
     "answers": [
      "etching",
      "aquatint"
-    ]
-   },
-   {
-    "request": "a print technique printed from a raised surface and used for posters",
-    "types": "BF",
-    "answers": [
-     "linocut",
-     "letterpress"
     ]
    },
    {
@@ -39272,14 +38678,6 @@
      "tintype",
      "ambrotype",
      "photogram"
-    ]
-   },
-   {
-    "request": "an early photographic print made on paper and collected in family albums",
-    "types": "BF",
-    "answers": [
-     "carte de visite",
-     "cabinet card"
     ]
    }
   ]
@@ -39908,15 +39306,6 @@
      "lacquerware",
      "cloisonne"
     ]
-   },
-   {
-    "request": "a decorative technique that joins many small pieces and applied on wood",
-    "types": "BC",
-    "answers": [
-     "inlay",
-     "marquetry",
-     "intarsia"
-    ]
    }
   ]
  },
@@ -39933,11 +39322,10 @@
    "mosaic mural",
    "chalk art",
    "tape art",
-   "wheatpaste",
+   "paste-up",
    "fresco",
    "sgraffito facade",
-   "tag",
-   "paste-up"
+   "tag"
   ],
   "evidence": {
    "mural": "member",
@@ -39949,11 +39337,10 @@
    "mosaic mural": "written",
    "chalk art": "written",
    "tape art": "written",
-   "wheatpaste": "written",
+   "paste-up": "known",
    "fresco": "member",
    "sgraffito facade": "written",
-   "tag": "known",
-   "paste-up": "known"
+   "tag": "known"
   },
   "requests": [
    {
@@ -39972,7 +39359,6 @@
      "poster",
      "sticker art",
      "tape art",
-     "wheatpaste",
      "paste-up"
     ]
    },
@@ -39983,7 +39369,7 @@
      "poster",
      "chalk art",
      "tape art",
-     "wheatpaste"
+     "paste-up"
     ]
    },
    {
@@ -40087,7 +39473,7 @@
     ]
    },
    {
-    "request": "a graphic or diagram that compares numbers and used in business reports",
+    "request": "a graphic or diagram used in business reports and that compares numbers",
     "types": "FC",
     "answers": [
      "bar chart",
@@ -40268,14 +39654,6 @@
     ]
    },
    {
-    "request": "a construction worker who works with mortar and who finishes rooms inside",
-    "types": "BF",
-    "answers": [
-     "plasterer",
-     "tiler"
-    ]
-   },
-   {
     "request": "a construction worker who works with mortar or who finishes rooms inside",
     "types": "B/F",
     "answers": [
@@ -40371,14 +39749,6 @@
      "potter",
      "glassblower",
      "cooper"
-    ]
-   },
-   {
-    "request": "a craftsperson who works with fire and who makes containers",
-    "types": "BF",
-    "answers": [
-     "potter",
-     "glassblower"
     ]
    },
    {
@@ -40967,14 +40337,6 @@
      "zoologist",
      "volcanologist",
      "ornithologist"
-    ]
-   },
-   {
-    "request": "a scientist who studies the ground and who travels to wild places",
-    "types": "BC",
-    "answers": [
-     "geologist",
-     "volcanologist"
     ]
    },
    {
@@ -42005,22 +41367,6 @@
     ]
    },
    {
-    "request": "a hand gesture that shows approval and that uses both hands",
-    "types": "FS",
-    "answers": [
-     "clapping",
-     "finger heart"
-    ]
-   },
-   {
-    "request": "a hand gesture that greets somebody and that uses both hands",
-    "types": "FS",
-    "answers": [
-     "handshake",
-     "namaste"
-    ]
-   },
-   {
     "request": "a hand gesture that shows approval or that greets somebody",
     "types": "F/F",
     "answers": [
@@ -42171,7 +41517,7 @@
     ]
    },
    {
-    "request": "a body pose that needs strong arms and known from yoga",
+    "request": "a body pose known from yoga and that needs strong arms",
     "types": "BC",
     "answers": [
      "plank",
@@ -43845,14 +43191,6 @@
     ]
    },
    {
-    "request": "a barrier made of metal and built against people",
-    "types": "SF",
-    "answers": [
-     "barbed wire",
-     "chain-link fence"
-    ]
-   },
-   {
     "request": "a barrier made of boards or made of metal",
     "types": "S/S",
     "answers": [
@@ -44143,14 +43481,6 @@
     ]
    },
    {
-    "request": "an architectural style of the Middle Ages and with rich ornament",
-    "types": "PS",
-    "answers": [
-     "gothic",
-     "moorish"
-    ]
-   },
-   {
     "request": "an architectural style with rich ornament or with plain surfaces",
     "types": "S/S",
     "answers": [
@@ -44335,22 +43665,6 @@
      "cairn",
      "ship burial"
     ]
-   },
-   {
-    "request": "a burial place big enough to walk into and from ancient times",
-    "types": "SP",
-    "answers": [
-     "pyramid",
-     "chamber tomb"
-    ]
-   },
-   {
-    "request": "a burial place big enough to walk into and under the ground",
-    "types": "SH",
-    "answers": [
-     "chamber tomb",
-     "family vault"
-    ]
    }
   ]
  },
@@ -44443,14 +43757,6 @@
     "answers": [
      "cul-de-sac",
      "freeway interchange"
-    ]
-   },
-   {
-    "request": "a route on land far away from towns and without cars",
-    "types": "HS",
-    "answers": [
-     "hiking trail",
-     "towpath"
     ]
    }
   ]
@@ -44965,15 +44271,6 @@
     ]
    },
    {
-    "request": "a mythical creature that flies and that is part bird",
-    "types": "BS",
-    "answers": [
-     "griffin",
-     "phoenix",
-     "hippogriff"
-    ]
-   },
-   {
     "request": "a mythical creature that flies or that lives in water",
     "types": "B/H",
     "answers": [
@@ -45113,7 +44410,7 @@
     ]
    },
    {
-    "request": "a monster that people claim to have seen and from the Americas",
+    "request": "a monster from the Americas and that people claim to have seen",
     "types": "CO",
     "answers": [
      "bigfoot",
@@ -45677,14 +44974,6 @@
      "jormungandr",
      "ymir"
     ]
-   },
-   {
-    "request": "a norse mythology figure that is a beast and of giant size",
-    "types": "SS",
-    "answers": [
-     "fenrir",
-     "jormungandr"
-    ]
    }
   ]
  },
@@ -45780,14 +45069,6 @@
     "answers": [
      "hanuman",
      "narasimha"
-    ]
-   },
-   {
-    "request": "a hindu deity who is a goddess and who fights demons",
-    "types": "BF",
-    "answers": [
-     "kali",
-     "durga"
     ]
    },
    {
@@ -46184,15 +45465,6 @@
      "snakes and ladders",
      "settlers of catan",
      "ludo"
-    ]
-   },
-   {
-    "request": "a board game for two players without luck and from Asia",
-    "types": "BO",
-    "answers": [
-     "chess",
-     "go",
-     "shogi"
     ]
    }
   ]
@@ -46635,14 +45907,6 @@
     ]
    },
    {
-    "request": "a puzzle solved with a pencil and based on letters",
-    "types": "BB",
-    "answers": [
-     "crossword",
-     "word search"
-    ]
-   },
-   {
     "request": "a puzzle solved by moving solid parts or solved with a pencil",
     "types": "B/B",
     "answers": [
@@ -46901,14 +46165,6 @@
      "drop tower",
      "freefall slingshot"
     ]
-   },
-   {
-    "request": "a fairground ride liked by small children and on tracks",
-    "types": "CS",
-    "answers": [
-     "kiddie train",
-     "miniature railway"
-    ]
    }
   ]
  },
@@ -47085,14 +46341,6 @@
     "answers": [
      "tipi",
      "bell tent",
-     "lavvu"
-    ]
-   },
-   {
-    "request": "a tent used by nomadic peoples and held by a single pole",
-    "types": "OS",
-    "answers": [
-     "tipi",
      "lavvu"
     ]
    }
@@ -48768,15 +48016,6 @@
     ]
    },
    {
-    "request": "a drum beaten with bare hands and from Latin America",
-    "types": "BO",
-    "answers": [
-     "bongos",
-     "conga",
-     "cajon"
-    ]
-   },
-   {
     "request": "a drum from Asia or from Africa",
     "types": "O/O",
     "answers": [
@@ -48894,14 +48133,6 @@
      "castanets",
      "guiro",
      "claves"
-    ]
-   },
-   {
-    "request": "a percussion instrument shaken in the hand and from Latin America",
-    "types": "BO",
-    "answers": [
-     "maracas",
-     "rainstick"
     ]
    },
    {
@@ -50164,14 +49395,6 @@
     ]
    },
    {
-    "request": "a yoga pose done standing and that stretches the legs",
-    "types": "BB",
-    "answers": [
-     "warrior pose",
-     "triangle pose"
-    ]
-   },
-   {
     "request": "a yoga pose done standing or done sitting",
     "types": "B/B",
     "answers": [
@@ -50396,14 +49619,6 @@
      "medicine ball",
      "baseball",
      "bocce ball"
-    ]
-   },
-   {
-    "request": "a ball made of leather and thrown mainly by hand",
-    "types": "SF",
-    "answers": [
-     "american football",
-     "baseball"
     ]
    }
   ]
@@ -50667,15 +49882,6 @@
     ]
    },
    {
-    "request": "a ballroom dance in the Latin program and from Latin America",
-    "types": "CO",
-    "answers": [
-     "cha-cha-cha",
-     "rumba",
-     "samba"
-    ]
-   },
-   {
     "request": "a ballroom dance in the Latin program or in three-four time",
     "types": "C/B",
     "answers": [
@@ -50903,14 +50109,6 @@
     "answers": [
      "plie",
      "releve",
-     "tendu"
-    ]
-   },
-   {
-    "request": "a ballet step done slowly with control and practiced at the barre",
-    "types": "BF",
-    "answers": [
-     "plie",
      "tendu"
     ]
    },
@@ -51886,14 +51084,6 @@
     ]
    },
    {
-    "request": "a laboratory procedure that separates mixtures and taught in school chemistry",
-    "types": "FC",
-    "answers": [
-     "distillation",
-     "filtration"
-    ]
-   },
-   {
     "request": "a laboratory procedure that separates mixtures or that measures an amount",
     "types": "F/F",
     "answers": [
@@ -52465,7 +51655,7 @@
     ]
    },
    {
-    "request": "a mask that protects the wearer and worn in sport",
+    "request": "a mask worn in sport and that protects the wearer",
     "types": "FC",
     "answers": [
      "scuba mask",
@@ -53287,15 +52477,6 @@
      "needle holder",
      "surgical scissors"
     ]
-   },
-   {
-    "request": "a surgical instrument that cuts tissue and driven by power",
-    "types": "FS",
-    "answers": [
-     "bone saw",
-     "cautery pen",
-     "dermatome"
-    ]
    }
   ]
  },
@@ -53502,14 +52683,6 @@
     "answers": [
      "kidney transplant",
      "liver transplant"
-    ]
-   },
-   {
-    "request": "an operation on a vital organ and often needed by older people",
-    "types": "FC",
-    "answers": [
-     "heart bypass",
-     "valve replacement"
     ]
    }
   ]
@@ -54111,14 +53284,6 @@
     ]
    },
    {
-    "request": "a fire safety device that warns people and that starts by itself",
-    "types": "FF",
-    "answers": [
-     "smoke alarm",
-     "heat detector"
-    ]
-   },
-   {
     "request": "a fire safety device that warns people or that puts out flames",
     "types": "F/F",
     "answers": [
@@ -54223,14 +53388,6 @@
      "accordion fold",
      "wire-o binding",
      "secret belgian binding"
-    ]
-   },
-   {
-    "request": "a bookbinding style held by visible thread and known for centuries",
-    "types": "BP",
-    "answers": [
-     "coptic stitch",
-     "japanese stab binding"
     ]
    },
    {
@@ -55143,15 +54300,6 @@
      "makeup palette",
      "vanity case"
     ]
-   },
-   {
-    "request": "a makeup tool for the eye area and with bristles",
-    "types": "FS",
-    "answers": [
-     "eyeliner brush",
-     "spoolie brush",
-     "blending brush"
-    ]
    }
   ]
  },
@@ -55487,7 +54635,7 @@
     ]
    },
    {
-    "request": "a skin care product that cleans and used in the evening",
+    "request": "a skin care product used in the evening and that cleans",
     "types": "FC",
     "answers": [
      "micellar water",
@@ -55495,7 +54643,7 @@
     ]
    },
    {
-    "request": "a skin care product that gives moisture and used in the evening",
+    "request": "a skin care product used in the evening and that gives moisture",
     "types": "FC",
     "answers": [
      "eye cream",
@@ -57496,14 +56644,6 @@
      "jack russell terrier",
      "border terrier"
     ]
-   },
-   {
-    "request": "a terrier breed from England and bred to go into fox holes",
-    "types": "OF",
-    "answers": [
-     "jack russell terrier",
-     "border terrier"
-    ]
    }
   ]
  },
@@ -58225,7 +57365,7 @@
     ]
    },
    {
-    "request": "a fox species that lives in deserts and found in Africa",
+    "request": "a fox species found in Africa and that lives in deserts",
     "types": "HO",
     "answers": [
      "fennec",
@@ -58234,7 +57374,7 @@
     ]
    },
    {
-    "request": "a fox species that lives in deserts and with very large ears",
+    "request": "a fox species with very large ears and that lives in deserts",
     "types": "HS",
     "answers": [
      "fennec",
@@ -58678,14 +57818,6 @@
      "harp seal",
      "ringed seal",
      "ribbon seal"
-    ]
-   },
-   {
-    "request": "a seal species from Antarctica and of huge size",
-    "types": "HS",
-    "answers": [
-     "leopard seal",
-     "weddell seal"
     ]
    }
   ]
@@ -60522,14 +59654,6 @@
     ]
    },
    {
-    "request": "a deer species from Asia and smaller than a sheep",
-    "types": "OS",
-    "answers": [
-     "muntjac",
-     "water deer"
-    ]
-   },
-   {
     "request": "a deer species from Asia and with spots in the adult coat",
     "types": "OS",
     "answers": [
@@ -62124,14 +61248,6 @@
     "types": "OS",
     "answers": [
      "silkie",
-     "cochin"
-    ]
-   },
-   {
-    "request": "a chicken breed of very large size and with unusual feathers",
-    "types": "SS",
-    "answers": [
-     "brahma",
      "cochin"
     ]
    },
@@ -64712,15 +63828,6 @@
     ]
    },
    {
-    "request": "a scarab or stag beetle with horns and among the heaviest insects",
-    "types": "SB",
-    "answers": [
-     "hercules beetle",
-     "elephant beetle",
-     "atlas beetle"
-    ]
-   },
-   {
     "request": "a scarab or stag beetle with horns or with jaws like antlers",
     "types": "S/S",
     "answers": [
@@ -64891,14 +63998,6 @@
     "answers": [
      "monarch",
      "red admiral",
-     "painted lady"
-    ]
-   },
-   {
-    "request": "a brush-footed butterfly mostly orange and that flies long distances",
-    "types": "SB",
-    "answers": [
-     "monarch",
      "painted lady"
     ]
    }
@@ -67197,15 +66296,6 @@
      "bulrush",
      "yellow flag iris"
     ]
-   },
-   {
-    "request": "a water plant whose leaves float and with large showy flowers",
-    "types": "SS",
-    "answers": [
-     "water lily",
-     "water hyacinth",
-     "giant amazon water lily"
-    ]
    }
   ]
  },
@@ -67975,7 +67065,7 @@
     ]
    },
    {
-    "request": "an oil plant that is a tree and from hot countries",
+    "request": "an oil plant from hot countries and that is a tree",
     "types": "SO",
     "answers": [
      "oil palm",
@@ -67983,7 +67073,7 @@
     ]
    },
    {
-    "request": "an oil plant that is a tree and used in cosmetics",
+    "request": "an oil plant used in cosmetics and that is a tree",
     "types": "SF",
     "answers": [
      "avocado",
@@ -68086,7 +67176,7 @@
     ]
    },
    {
-    "request": "a stimulant or drug plant that contains caffeine and from South America",
+    "request": "a stimulant or drug plant from South America and that contains caffeine",
     "types": "BO",
     "answers": [
      "yerba mate",
@@ -68105,7 +67195,6 @@
    "broomrape",
    "indian pipe",
    "toothwort",
-   "corpse flower",
    "witchweed",
    "dwarf mistletoe",
    "sandalwood",
@@ -68120,7 +67209,6 @@
    "broomrape": "written",
    "indian pipe": "known",
    "toothwort": "known",
-   "corpse flower": "written",
    "witchweed": "written",
    "dwarf mistletoe": "written",
    "sandalwood": "known",
@@ -68249,14 +67337,6 @@
      "zebra grass",
      "black mondo grass"
     ]
-   },
-   {
-    "request": "an ornamental grass taller than a person and from East Asia",
-    "types": "SO",
-    "answers": [
-     "miscanthus",
-     "zebra grass"
-    ]
    }
   ]
  },
@@ -68269,7 +67349,7 @@
    "maize",
    "barley",
    "oats",
-   "rye whiskey",
+   "rye",
    "sorghum",
    "pearl millet",
    "buckwheat",
@@ -68286,7 +67366,7 @@
    "maize": "member",
    "barley": "member",
    "oats": "member",
-   "rye whiskey": "known",
+   "rye": "member",
    "sorghum": "member",
    "pearl millet": "member",
    "buckwheat": "member",
@@ -68315,7 +67395,7 @@
      "wheat",
      "barley",
      "oats",
-     "rye whiskey",
+     "rye",
      "spelt",
      "triticale"
     ]
@@ -68507,7 +67587,7 @@
     ]
    },
    {
-    "request": "a tree with autumn color that turns red and from North America",
+    "request": "a tree with autumn color from North America and that turns red",
     "types": "SO",
     "answers": [
      "sugar maple",
@@ -68518,7 +67598,7 @@
     ]
    },
    {
-    "request": "a tree with autumn color that turns yellow and from North America",
+    "request": "a tree with autumn color from North America and that turns yellow",
     "types": "SO",
     "answers": [
      "aspen",
@@ -68769,7 +67849,7 @@
     ]
    },
    {
-    "request": "a poisonous berry that is bright red and found on climbing plants",
+    "request": "a poisonous berry found on climbing plants and that is bright red",
     "types": "SH",
     "answers": [
      "black bryony",
@@ -71217,14 +70297,6 @@
      "nusstorte",
      "zuger kirschtorte"
     ]
-   },
-   {
-    "request": "a swiss or alpine dish full of melted cheese and with potatoes",
-    "types": "BB",
-    "answers": [
-     "tartiflette",
-     "alplermagronen"
-    ]
    }
   ]
  },
@@ -72792,23 +71864,6 @@
     ]
    },
    {
-    "request": "a curry from Thailand and very hot on the tongue",
-    "types": "OB",
-    "answers": [
-     "green curry",
-     "red curry"
-    ]
-   },
-   {
-    "request": "a curry from India and very hot on the tongue",
-    "types": "OB",
-    "answers": [
-     "vindaloo",
-     "madras curry",
-     "jalfrezi"
-    ]
-   },
-   {
     "request": "a curry from Thailand or from India",
     "types": "O/O",
     "answers": [
@@ -72979,15 +72034,6 @@
      "sesame ball",
      "custard bun",
      "mango pudding"
-    ]
-   },
-   {
-    "request": "a dim sum dish with meat and wrapped in thin dough",
-    "types": "BS",
-    "answers": [
-     "siu mai",
-     "xiaolongbao",
-     "potsticker"
     ]
    }
   ]
@@ -74669,7 +73715,7 @@
     ]
    },
    {
-    "request": "a ham that is smoked and served in thin raw slices",
+    "request": "a ham served in thin raw slices and that is smoked",
     "types": "BF",
     "answers": [
      "westphalian ham",
@@ -75474,23 +74520,6 @@
     ]
    },
    {
-    "request": "a sugar or syrup that is dry and that is brown",
-    "types": "SS",
-    "answers": [
-     "demerara",
-     "muscovado",
-     "turbinado"
-    ]
-   },
-   {
-    "request": "a sugar or syrup that is liquid and that is brown",
-    "types": "SS",
-    "answers": [
-     "molasses",
-     "date syrup"
-    ]
-   },
-   {
     "request": "a sugar or syrup that is liquid or that is brown",
     "types": "S/S",
     "answers": [
@@ -75601,15 +74630,6 @@
     ]
    },
    {
-    "request": "a mustard or hot sauce based on red chilies and from Asia",
-    "types": "BO",
-    "answers": [
-     "sriracha",
-     "sambal oelek",
-     "gochujang"
-    ]
-   },
-   {
     "request": "a mustard or hot sauce from Asia or from Europe",
     "types": "O/O",
     "answers": [
@@ -75713,15 +74733,6 @@
     "answers": [
      "puttanesca",
      "vongole"
-    ]
-   },
-   {
-    "request": "a pasta sauce with meat and based on tomato",
-    "types": "BB",
-    "answers": [
-     "bolognese",
-     "amatriciana",
-     "ragu napoletano"
     ]
    },
    {
@@ -76573,14 +75584,6 @@
      "dubbel",
      "barleywine"
     ]
-   },
-   {
-    "request": "an ale or stout from Belgium and very strong in alcohol",
-    "types": "OS",
-    "answers": [
-     "tripel",
-     "dubbel"
-    ]
    }
   ]
  },
@@ -77132,14 +76135,6 @@
      "roy rogers",
      "arnold palmer"
     ]
-   },
-   {
-    "request": "an alcohol-free cocktail with fruit juice and named after a person",
-    "types": "BO",
-    "answers": [
-     "shirley temple",
-     "arnold palmer"
-    ]
    }
   ]
  },
@@ -77317,14 +76312,6 @@
     ]
    },
    {
-    "request": "a black tea from India and drunk with milk",
-    "types": "OS",
-    "answers": [
-     "assam",
-     "masala chai"
-    ]
-   },
-   {
     "request": "a black tea from India or from China",
     "types": "O/O",
     "answers": [
@@ -77426,30 +76413,6 @@
      "longjing",
      "genmaicha",
      "hojicha",
-     "da hong pao"
-    ]
-   },
-   {
-    "request": "a green or oolong tea from Japan and roasted",
-    "types": "OB",
-    "answers": [
-     "genmaicha",
-     "hojicha"
-    ]
-   },
-   {
-    "request": "a green or oolong tea from mainland China and partly oxidized",
-    "types": "OB",
-    "answers": [
-     "tieguanyin",
-     "da hong pao"
-    ]
-   },
-   {
-    "request": "a green or oolong tea from mainland China and roasted",
-    "types": "OB",
-    "answers": [
-     "longjing",
      "da hong pao"
     ]
    }
@@ -80427,7 +79390,7 @@
     ]
    },
    {
-    "request": "a ceiling or wall light that hangs down and with many bulbs",
+    "request": "a ceiling or wall light with many bulbs and that hangs down",
     "types": "SS",
     "answers": [
      "chandelier",
@@ -81326,14 +80289,6 @@
      "chopsticks",
      "snail tongs"
     ]
-   },
-   {
-    "request": "a fork or eating tool laid beside each plate and for seafood",
-    "types": "CF",
-    "answers": [
-     "oyster fork",
-     "cocktail fork"
-    ]
    }
   ]
  },
@@ -81761,14 +80716,6 @@
      "aeropress",
      "pour-over cone"
     ]
-   },
-   {
-    "request": "a coffee maker heated on a stove and from Italy",
-    "types": "BO",
-    "answers": [
-     "moka pot",
-     "neapolitan flip pot"
-    ]
    }
   ]
  },
@@ -81838,14 +80785,6 @@
      "tetsubin",
      "tea bowl",
      "chasen stand"
-    ]
-   },
-   {
-    "request": "a tea utensil in which the leaves steep and from China",
-    "types": "FO",
-    "answers": [
-     "gaiwan",
-     "yixing pot"
     ]
    },
    {
@@ -82143,14 +81082,6 @@
      "push broom",
      "besom",
      "deck brush"
-    ]
-   },
-   {
-    "request": "a broom or mop made from plant stems and for dry dust",
-    "types": "SF",
-    "answers": [
-     "corn broom",
-     "whisk broom"
     ]
    },
    {
@@ -82682,14 +81613,6 @@
      "hex key",
      "piano key",
      "winding key"
-    ]
-   },
-   {
-    "request": "a key for a vehicle and that contains electronics",
-    "types": "FS",
-    "answers": [
-     "key fob",
-     "smart key"
     ]
    },
    {
@@ -83303,7 +82226,7 @@
   "names": [
    "flat brush",
    "round brush",
-   "hazelnut",
+   "filbert",
    "fan brush",
    "rigger",
    "mop brush",
@@ -83318,7 +82241,7 @@
   "evidence": {
    "flat brush": "written",
    "round brush": "written",
-   "hazelnut": "known",
+   "filbert": "known",
    "fan brush": "written",
    "rigger": "known",
    "mop brush": "written",
@@ -83337,7 +82260,7 @@
     "answers": [
      "flat brush",
      "round brush",
-     "hazelnut",
+     "filbert",
      "fan brush",
      "rigger",
      "mop brush",
@@ -84034,23 +82957,6 @@
      "splinter",
      "scraped knee",
      "gunshot wound"
-    ]
-   },
-   {
-    "request": "an injury that shows on the skin and that leads to bleeding",
-    "types": "HB",
-    "answers": [
-     "splinter",
-     "scraped knee"
-    ]
-   },
-   {
-    "request": "an injury deep inside the body and typical in sport",
-    "types": "HC",
-    "answers": [
-     "sprained ankle",
-     "dislocated shoulder",
-     "torn ligament"
     ]
    }
   ]
@@ -85461,22 +84367,6 @@
      "azurite",
      "lapis lazuli"
     ]
-   },
-   {
-    "request": "a green or blue mineral that is green and colored by copper",
-    "types": "SB",
-    "answers": [
-     "malachite",
-     "dioptase"
-    ]
-   },
-   {
-    "request": "a green or blue mineral that is blue and colored by copper",
-    "types": "SB",
-    "answers": [
-     "azurite",
-     "turquoise"
-    ]
    }
   ]
  },
@@ -85864,14 +84754,6 @@
      "salt pan",
      "playa",
      "arroyo"
-    ]
-   },
-   {
-    "request": "a desert landform that is flat and that holds water after rain",
-    "types": "SS",
-    "answers": [
-     "salt pan",
-     "playa"
     ]
    }
   ]
@@ -86277,14 +85159,6 @@
      "bamboo forest",
      "monsoon forest",
      "eucalyptus forest"
-    ]
-   },
-   {
-    "request": "a forest type near the equator and very wet all year",
-    "types": "HS",
-    "answers": [
-     "cloud forest",
-     "tropical rainforest"
     ]
    }
   ]
@@ -87507,20 +86381,11 @@
     ]
    },
    {
-    "request": "a prehistoric mammal that ate meat and known from the Americas",
+    "request": "a prehistoric mammal known from the Americas and that ate meat",
     "types": "BO",
     "answers": [
      "saber-toothed cat",
      "dire wolf"
-    ]
-   },
-   {
-    "request": "a prehistoric mammal known from the Americas and larger than a car",
-    "types": "OS",
-    "answers": [
-     "giant ground sloth",
-     "megatherium",
-     "mastodon"
     ]
    }
   ]
@@ -88608,14 +87473,6 @@
     "answers": [
      "gold bar",
      "cowrie shell"
-    ]
-   },
-   {
-    "request": "a means of payment based on electronic data and made of plastic",
-    "types": "BS",
-    "answers": [
-     "gift card",
-     "debit card"
     ]
    },
    {
@@ -90047,8 +88904,7 @@
     "answers": [
      "graphic novel",
      "manga",
-     "bande dessinee",
-     "manhwa"
+     "bande dessinee"
     ]
    },
    {
@@ -91744,14 +90600,6 @@
      "inauguration",
      "flag raising"
     ]
-   },
-   {
-    "request": "a ceremony that begins something and led by the state",
-    "types": "FC",
-    "answers": [
-     "coronation",
-     "inauguration"
-    ]
    }
   ]
  },
@@ -92397,22 +91245,6 @@
     "answers": [
      "rubber duck",
      "toy boat"
-    ]
-   },
-   {
-    "request": "a water or beach toy that floats and filled with air",
-    "types": "BS",
-    "answers": [
-     "beach ball",
-     "inflatable ring"
-    ]
-   },
-   {
-    "request": "a water or beach toy that is thrown and filled with air",
-    "types": "FS",
-    "answers": [
-     "beach ball",
-     "dive ring"
     ]
    },
    {
@@ -93093,14 +91925,6 @@
      "jab",
      "hook",
      "cross"
-    ]
-   },
-   {
-    "request": "a martial arts strike delivered at close range and allowed in boxing",
-    "types": "FC",
-    "answers": [
-     "uppercut",
-     "hook"
     ]
    }
   ]
@@ -95471,57 +94295,6 @@
     ]
    },
    {
-    "request": "a singer type sung by women and with a high voice",
-    "types": "SS",
-    "answers": [
-     "soprano",
-     "coloratura"
-    ]
-   },
-   {
-    "request": "a singer type sung by women and with a low voice",
-    "types": "SS",
-    "answers": [
-     "mezzo-soprano",
-     "alto",
-     "contralto"
-    ]
-   },
-   {
-    "request": "a singer type sung by men and heard in opera",
-    "types": "SC",
-    "answers": [
-     "tenor",
-     "baritone",
-     "bass"
-    ]
-   },
-   {
-    "request": "a singer type sung by men and with a high voice",
-    "types": "SS",
-    "answers": [
-     "tenor",
-     "countertenor"
-    ]
-   },
-   {
-    "request": "a singer type sung by men and with a low voice",
-    "types": "SS",
-    "answers": [
-     "baritone",
-     "bass"
-    ]
-   },
-   {
-    "request": "a singer type heard in opera and with a high voice",
-    "types": "CS",
-    "answers": [
-     "soprano",
-     "tenor",
-     "coloratura"
-    ]
-   },
-   {
     "request": "a singer type sung by women or sung by men",
     "types": "S/S",
     "answers": [
@@ -95659,23 +94432,6 @@
     ]
    },
    {
-    "request": "an historic european dance danced at baroque courts and from France",
-    "types": "PO",
-    "answers": [
-     "minuet",
-     "gavotte",
-     "bourree"
-    ]
-   },
-   {
-    "request": "an historic european dance danced at baroque courts and that is lively",
-    "types": "PS",
-    "answers": [
-     "gavotte",
-     "bourree"
-    ]
-   },
-   {
     "request": "an historic european dance from France and that is lively",
     "types": "OS",
     "answers": [
@@ -95757,14 +94513,6 @@
      "observation wheel",
      "treetop walk"
     ]
-   },
-   {
-    "request": "a park attraction with water and where visitors ride",
-    "types": "HF",
-    "answers": [
-     "log flume",
-     "paddle boat pond"
-    ]
    }
   ]
  },
@@ -95832,14 +94580,6 @@
     "answers": [
      "aviary",
      "monkey island"
-    ]
-   },
-   {
-    "request": "a zoo or aquarium enclosure filled with water and behind glass",
-    "types": "HS",
-    "answers": [
-     "shark tank",
-     "jellyfish cylinder"
     ]
    }
   ]
@@ -96025,14 +94765,6 @@
     ]
    },
    {
-    "request": "a temporary shelter built quickly by one person and for climbers",
-    "types": "FF",
-    "answers": [
-     "snow cave",
-     "bivouac"
-    ]
-   },
-   {
     "request": "a temporary shelter for many people or for climbers",
     "types": "F/F",
     "answers": [
@@ -96103,14 +94835,6 @@
      "whale watching",
      "glass-bottom boat ride",
      "gondola ride"
-    ]
-   },
-   {
-    "request": "a leisure trip made to see wild animals and on water",
-    "types": "FH",
-    "answers": [
-     "whale watching",
-     "glass-bottom boat ride"
     ]
    }
   ]
@@ -96495,22 +95219,6 @@
     "answers": [
      "fire escape",
      "stone steps"
-    ]
-   },
-   {
-    "request": "a staircase that turns around a bend and that saves space",
-    "types": "SF",
-    "answers": [
-     "spiral staircase",
-     "winder stairs"
-    ]
-   },
-   {
-    "request": "a staircase that is straight and that saves space",
-    "types": "SF",
-    "answers": [
-     "alternating tread stairs",
-     "attic ladder stairs"
     ]
    },
    {
@@ -98102,7 +96810,7 @@
     ]
    },
    {
-    "request": "a pocket or outdoor knife that folds and used as a weapon",
+    "request": "a pocket or outdoor knife used as a weapon and that folds",
     "types": "SC",
     "answers": [
      "butterfly knife",
@@ -99441,14 +98149,6 @@
      "stage monitor",
      "tube amplifier"
     ]
-   },
-   {
-    "request": "a loudspeaker or amplifier used at concerts and for musicians",
-    "types": "CF",
-    "answers": [
-     "guitar amplifier",
-     "stage monitor"
-    ]
    }
   ]
  },
@@ -100409,14 +99109,6 @@
     ]
    },
    {
-    "request": "a wheel or rim with thin metal rods and for bicycles",
-    "types": "SF",
-    "answers": [
-     "spoked wheel",
-     "tension wheel"
-    ]
-   },
-   {
     "request": "a wheel or rim for cars or for bicycles",
     "types": "F/F",
     "answers": [
@@ -100667,7 +99359,7 @@
    "touring motorcycle",
    "sidecar motorcycle",
    "moped",
-   "tricycle",
+   "trike",
    "cruiser",
    "enduro motorcycle",
    "naked bike",
@@ -100683,7 +99375,7 @@
    "touring motorcycle": "written",
    "sidecar motorcycle": "written",
    "moped": "member",
-   "tricycle": "known",
+   "trike": "known",
    "cruiser": "known",
    "enduro motorcycle": "written",
    "naked bike": "written",
@@ -100893,14 +99585,6 @@
     "answers": [
      "derailleur",
      "inner tube",
-     "cassette"
-    ]
-   },
-   {
-    "request": "a bicycle part that moves the bike forward and at the wheel",
-    "types": "FH",
-    "answers": [
-     "derailleur",
      "cassette"
     ]
    }
@@ -103090,7 +101774,7 @@
    "armature wire",
    "clay loop",
    "boasting chisel",
-   "jackhammer",
+   "pneumatic hammer",
    "modeling knife",
    "turntable stand"
   ],
@@ -103105,7 +101789,7 @@
    "armature wire": "written",
    "clay loop": "written",
    "boasting chisel": "written",
-   "jackhammer": "member",
+   "pneumatic hammer": "member",
    "modeling knife": "written",
    "turntable stand": "written"
   },
@@ -103118,7 +101802,7 @@
      "toothed chisel",
      "mallet",
      "boasting chisel",
-     "jackhammer"
+     "pneumatic hammer"
     ]
    },
    {
@@ -103147,7 +101831,7 @@
      "rasp",
      "riffler",
      "boasting chisel",
-     "jackhammer"
+     "pneumatic hammer"
     ]
    },
    {
@@ -103159,7 +101843,7 @@
      "mallet",
      "armature wire",
      "boasting chisel",
-     "jackhammer",
+     "pneumatic hammer",
      "modeling knife"
     ]
    },
@@ -104418,14 +103102,6 @@
      "sounding line",
      "logline"
     ]
-   },
-   {
-    "request": "a surveyor's or sailor's instrument for measuring land and that measures angles",
-    "types": "FF",
-    "answers": [
-     "theodolite",
-     "total station"
-    ]
    }
   ]
  },
@@ -104512,14 +103188,6 @@
     "types": "S",
     "answers": [
      "chaps",
-     "saddlebag",
-     "western saddle"
-    ]
-   },
-   {
-    "request": "a cowboy's item carried by the horse and made of leather",
-    "types": "FS",
-    "answers": [
      "saddlebag",
      "western saddle"
     ]
@@ -106506,14 +105174,6 @@
     ]
    },
    {
-    "request": "a human emotion that feels pleasant and about another person",
-    "types": "BB",
-    "answers": [
-     "pride",
-     "love"
-    ]
-   },
-   {
     "request": "a human emotion that feels pleasant or that comes suddenly",
     "types": "B/B",
     "answers": [
@@ -107985,7 +106645,7 @@
     ]
    },
    {
-    "request": "a squirrel or chipmunk species that lives in trees and from Asia",
+    "request": "a squirrel or chipmunk species from Asia and that lives in trees",
     "types": "HO",
     "answers": [
      "indian giant squirrel",
@@ -107993,7 +106653,7 @@
     ]
    },
    {
-    "request": "a squirrel or chipmunk species that digs burrows and from North America",
+    "request": "a squirrel or chipmunk species from North America and that digs burrows",
     "types": "HO",
     "answers": [
      "thirteen-lined ground squirrel",
@@ -108481,24 +107141,6 @@
      "brown swiss",
      "charolais",
      "limousin"
-    ]
-   },
-   {
-    "request": "a cow breed type bred for milk and from Britain",
-    "types": "FO",
-    "answers": [
-     "jersey",
-     "guernsey",
-     "ayrshire"
-    ]
-   },
-   {
-    "request": "a cow breed type bred for beef and from Britain",
-    "types": "FO",
-    "answers": [
-     "angus",
-     "hereford",
-     "belted galloway"
     ]
    },
    {
@@ -112852,14 +111494,6 @@
     ]
    },
    {
-    "request": "a sign or notice board that attracts customers and that gives light",
-    "types": "FS",
-    "answers": [
-     "neon sign",
-     "open sign"
-    ]
-   },
-   {
     "request": "a sign or notice board that attracts customers or that gives light",
     "types": "F/S",
     "answers": [
@@ -113168,15 +111802,6 @@
     "answers": [
      "seed bead",
      "crystal bead"
-    ]
-   },
-   {
-    "request": "a bead or jewelry supply that is threaded and of natural material",
-    "types": "SS",
-    "answers": [
-     "wooden bead",
-     "pearl bead",
-     "clay bead"
     ]
    }
   ]
@@ -113785,14 +112410,6 @@
      "pith helmet",
      "firefighter helmet"
     ]
-   },
-   {
-    "request": "a work hat against injury and that is hard",
-    "types": "FS",
-    "answers": [
-     "miner's helmet",
-     "firefighter helmet"
-    ]
    }
   ]
  },
@@ -114091,22 +112708,6 @@
     "answers": [
      "upright vacuum",
      "robot vacuum",
-     "steam cleaner",
-     "carpet shampooer"
-    ]
-   },
-   {
-    "request": "a cleaning machine that sucks up dirt and for floors",
-    "types": "BF",
-    "answers": [
-     "upright vacuum",
-     "robot vacuum"
-    ]
-   },
-   {
-    "request": "a cleaning machine that uses water and for floors",
-    "types": "BF",
-    "answers": [
      "steam cleaner",
      "carpet shampooer"
     ]

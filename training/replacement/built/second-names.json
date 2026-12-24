@@ -690,6 +690,9 @@
  "fedora": [
   "stetson"
  ],
+ "filbert": [
+  "hazelnut"
+ ],
  "fire eater": [
   "firefighter"
  ],
@@ -891,6 +894,7 @@
   "hazelnut"
  ],
  "hazelnut": [
+  "filbert",
   "hazel"
  ],
  "headlamp": [
@@ -997,6 +1001,9 @@
  ],
  "jackfruit tree": [
   "jackfruit"
+ ],
+ "jackhammer": [
+  "pneumatic hammer"
  ],
  "jacquard": [
   "jacquard loom"
@@ -1415,6 +1422,9 @@
   "fire hydrant",
   "spark plug"
  ],
+ "pneumatic hammer": [
+  "jackhammer"
+ ],
  "poke": [
   "jab"
  ],
@@ -1533,6 +1543,12 @@
  ],
  "rust fungu": [
   "rust"
+ ],
+ "rye": [
+  "rye whiskey"
+ ],
+ "rye whiskey": [
+  "rye"
  ],
  "sable": [
   "ebony"
@@ -1939,6 +1955,11 @@
   "onager"
  ],
  "tricycle": [
+  "trike",
+  "velocipede"
+ ],
+ "trike": [
+  "tricycle",
   "velocipede"
  ],
  "trinity": [
@@ -1986,7 +2007,8 @@
   "hurdle"
  ],
  "velocipede": [
-  "tricycle"
+  "tricycle",
+  "trike"
  ],
  "ventilator": [
   "breathing apparatu"
@@ -2018,6 +2040,12 @@
  ],
  "washcloth": [
   "flannel"
+ ],
+ "washer": [
+  "washing machine"
+ ],
+ "washing machine": [
+  "washer"
  ],
  "water flea": [
   "cyclop"

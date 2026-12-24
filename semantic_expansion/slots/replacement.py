@@ -29,6 +29,7 @@ TYPES = {"H": "habitat", "F": "function", "O": "origin", "P": "period", "S": "st
 MOST_ANSWERS, LONGEST = 0.75, 12
 ALIKE = 0.8  # a joined request with this overlap of answers with another request says nothing new
 # These words say nothing about an answer, so they do not count as an echo.
+JOINED = ("with", "from", "without", "native", "found", "used", "made", "worn", "sold", "played", "eaten", "served", "known", "grown")
 PLAIN = {"with", "that", "from", "and", "the", "for", "its", "his", "her", "one", "two", "all", "not", "who", "whose", "have", "has", "are", "used", "made", "into", "onto", "over", "under"}
 # Heads that are too general to support a membership.
 GENERAL = {"object", "item", "thing", "piece", "part", "form", "kind", "type", "sort", "product", "figure", "structure", "device", "material", "group", "worker", "person", "body", "article", "component", "feature", "place", "animal", "plant", "food", "dish", "species", "breed", "variety", "relative", "work", "style", "way", "game", "design"}  # fmt: skip
@@ -249,7 +250,11 @@ def _requests(entry: Built, written: Sequence[tuple[str, str, list[str]]], alias
     for i, (a, first, names) in enumerate(alone):
         for b, second, more in alone[i + 1 :]:
             both = [n for n in names if n in more]
-            joined = f"{first} and {second}"
+            # Words after "that" or "who" stand last, and a bare adjective is not joined: "from Italy and that flies".
+            left, right = sorted((first, second), key=lambda x: x.split()[0] in ("that", "who"))
+            joined = f"{left} and {right}"
+            if left.split()[0] not in JOINED or right.split()[0] not in (*JOINED, "that", "who"):
+                continue
             if 2 <= len(both) < min(len(names), len(more)) and not re.search(r"\b(or|and)\b", f"{first} {second}") and len(f"{category} {joined}".split()) <= LONGEST:
                 add(a + b, joined, both, silent=True)
     # One of two properties. Only texts that begin with the same word are joined, so the request stays plain English.

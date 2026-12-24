@@ -1604,7 +1604,7 @@
   "an unusual plant": [
    "mistletoe",
    "dodder",
-   "corpse flower",
+   "titan arum",
    "rafflesia",
    "ghost pipe",
    "broomrape",
@@ -1612,8 +1612,7 @@
    "resurrection plant",
    "telegraph plant",
    "snow plant",
-   "toothwort",
-   "titan arum"
+   "toothwort"
   ]
  },
  "trees": {
@@ -2098,7 +2097,7 @@
   "a grain": [
    "wheat",
    "barley",
-   "rye whiskey",
+   "rye",
    "oats",
    "maize",
    "rice",
@@ -5319,7 +5318,7 @@
    "machine screw",
    "eye bolt",
    "brad",
-   "washing machine",
+   "washer",
    "cotter pin",
    "lag screw",
    "hook screw"
@@ -5524,7 +5523,7 @@
    "snowplow",
    "monster truck",
    "bucket truck",
-   "car carrier ship"
+   "car carrier"
   ],
   "a passenger road vehicle": [
    "double-decker bus",
@@ -5681,7 +5680,7 @@
    "stagecoach",
    "chariot",
    "hansom cab",
-   "conestoga wagon",
+   "covered wagon",
    "sleigh",
    "landau",
    "buggy",
@@ -7229,11 +7228,10 @@
    "mosaic mural",
    "chalk art",
    "tape art",
-   "wheatpaste",
+   "paste-up",
    "fresco",
    "sgraffito facade",
-   "tag",
-   "paste-up"
+   "tag"
   ],
   "a graphic or diagram": [
    "bar chart",
@@ -12390,7 +12388,6 @@
    "broomrape",
    "indian pipe",
    "toothwort",
-   "corpse flower",
    "witchweed",
    "dwarf mistletoe",
    "sandalwood",
@@ -12420,7 +12417,7 @@
    "maize",
    "barley",
    "oats",
-   "rye whiskey",
+   "rye",
    "sorghum",
    "pearl millet",
    "buckwheat",
@@ -15039,7 +15036,7 @@
   "a paintbrush": [
    "flat brush",
    "round brush",
-   "hazelnut",
+   "filbert",
    "fan brush",
    "rigger",
    "mop brush",
@@ -18347,7 +18344,7 @@
    "touring motorcycle",
    "sidecar motorcycle",
    "moped",
-   "tricycle",
+   "trike",
    "cruiser",
    "enduro motorcycle",
    "naked bike",
@@ -18854,7 +18851,7 @@
    "armature wire",
    "clay loop",
    "boasting chisel",
-   "jackhammer",
+   "pneumatic hammer",
    "modeling knife",
    "turntable stand"
   ],
