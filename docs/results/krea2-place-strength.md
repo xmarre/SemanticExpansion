@@ -110,6 +110,6 @@ Both strengths are possibly out of distribution. The third suffix token leaves i
 - No arm removes the suffix states without writing a name.
 - The random control exists at ×8 only.
 
-## Possible next step
+## Next step
 
-Not scheduled. The [minimum test](../experiments/krea2-swaps.md#smallest-sufficient-name-intervention) shortens the working intervention in depth, in steps and in tokens, and moves it to the category rows: 32 images.
+The added name rows serve as the positive reference. The next question is whether a generic prompt can bring out valid plants without supplied names. The [minimum test](../experiments/krea2-swaps.md#smallest-sufficient-name-intervention) of the name route has a fixed protocol and has not run. It is reopened when the mechanism that chooses a plant is established, or when token count, runtime cost or conditioning compatibility becomes a demonstrated bottleneck.

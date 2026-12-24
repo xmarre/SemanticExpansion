@@ -627,6 +627,8 @@ python -m semantic_expansion.interventions.run place --variant turbo <models> --
 
 ### Smallest sufficient name intervention
 
+**Status: protocol fixed, not run.** It is reopened when the mechanism that chooses a plant is established, or when token count, runtime cost or conditioning compatibility becomes a demonstrated bottleneck. Until then, the added name rows are the positive reference, and tests of a choice without names come first.
+
 Added name rows after block 7 in steps 2 to 7 give the plant in [5 of 8](../results/krea2-place-context.md) and keep good quality. Name states over suffix rows give [4 of 8](../results/krea2-place-strength.md) and cost quality. This plan makes the intervention smaller along one axis at a time. All arms act after block 7, the donor text is `tropical plants, <name>`, and the donor reads the image of the recipient.
 
 | Arm | Change against the added name rows | Question |
