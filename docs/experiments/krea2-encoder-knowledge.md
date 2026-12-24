@@ -1,58 +1,130 @@
-# Does Krea 2's frozen text encoder supply several kinds for a generic prompt?
+# Which kinds does Krea 2's frozen text encoder know, and can Krea 2 reach them?
 
-**Status: built and tested on a tiny random model. Not run on Qwen3-VL, and the run is not approved.** The prompts, limits and readings below are fixed before the run.
+**Status: approved by the project owner on 2026-12-24 for one run, not run yet.** Prompts, categories, metrics, limits and readings below are fixed before the run. No training, no images, no download.
 
 ## Why
 
-The [first learned slots](../results/krea2-semantic-slots.md) stored the names of their training categories and gave no kinds for new ones. The design assumes that the frozen encoder can supply kinds of an unseen category, and that a module only has to ask for them. This assumption was never measured. If it is wrong, more slot training in this encoder is pointless.
+The [first learned slots](../results/krea2-semantic-slots.md) stored the names of their training categories. For new categories they gave the category and no kind. The design assumes that the frozen encoder can supply kinds of an unseen category. This was never measured. The encoder is a [complete language model](../architecture/frozen-text-encoder.md), so it can be asked directly.
 
-No training, no images, no download. The command reads only the text encoder file and the tokenizer.
+The run separates three questions: does the encoder **know** the kinds, can it **choose** among them under Krea 2's conditioning, and is the choice **present in the layers** that Krea 2 reads?
 
-## Measurement
+## Conditions
 
-The encoder is a [complete language model](../architecture/frozen-text-encoder.md). The command continues each prompt with it.
+`P` is the generic prompt. *Before* means inside the user turn, before the closing template tokens. This is where the slots and all working added names stand. *After* means after the assistant header.
 
-| Form | Text | Purpose |
+| Condition | System text | Text | Position |
+|---|---|---|---|
+| `krea-place` | Krea 2 | `P,` | before |
+| `krea-cue` (**main**) | Krea 2 | `P, for example` | before |
+| `krea-cue-specifically` | Krea 2 | `P, specifically` | before |
+| `krea-cue-photo`, `krea-cue-light` | Krea 2 | `a photo of P, for example`; `P in soft morning light, for example` | before |
+| `krea-header` | Krea 2 | `P` | after |
+| `krea-ask` | Krea 2 | Instruction to name one member | after |
+| `chat-cue` | none | `P, for example` | before |
+| `chat-ask`, `chat-ask-other` | none | The instruction in two wordings | after |
+
+| Comparison | Isolates |
+|---|---|
+| `chat-cue` with `krea-cue` | Krea 2's system text |
+| `chat-ask` with `krea-ask` | The same, with an instruction |
+| `krea-ask` with `krea-cue` | Instruction and position together |
+| `krea-place` with `krea-cue` | The request |
+| `krea-cue` with its three variants | Wording and context |
+
+- 128 draws for each prompt at temperature 1, up to 12 tokens. No candidate list, no filter. An answer is the complete first phrase, so names of several tokens count as a whole.
+- `krea-header` gives a description. 40 tokens are read, and only the first listed name in it counts. Its value is a lower limit.
+- **List:** the most likely answer to a request for 20 members. It shows knowledge apart from the choice.
+- **Positive control:** the model is asked for each listed name, and for each name of another category, whether it is a member.
+
+## Categories
+
+| Group | Prompts | Role |
 |---|---|---|
-| `cue` (**decides**) | Krea 2's template, then `<prompt>, for example` | A request without a kind, at the place of the slots |
-| `place` | Krea 2's template, then `<prompt>,` | What comes at that place without a request |
-| `answer` | Chat question for one member of the category | A direct request, outside Krea 2's template |
-| `list` | Chat request for 20 members, most likely token each time | What the model knows, apart from how it chooses |
+| `dev` | The 12 development categories of the slot experiment | **Decides** |
+| `target` | `tropical plants`, `a geological formation` | Description. These are the prompts of the image tests |
+| `train` | 102 training categories, for `krea-cue` and `chat-ask` | Repetition with listed names only, as far as the time allows. Nothing is fitted here |
 
-- 64 draws for each prompt at temperature 1, up to 12 tokens. No draw is filtered.
-- Only the first phrase counts. A hit is a listed name inside it. The other category in the control is the next one in the list.
-- **`dev`:** the 12 development categories. They decide.
-- **`train`:** 102 more categories as a repetition. Nothing is fitted, so they are valid here. Categories in this group can overlap, so the control is less strict.
-- **`target`:** `tropical plants` and `a geological formation`, read with the concept lists of the image tests. Two prompts give a description and no verdict.
-- The 24 test categories of the slots and all held-out hierarchies are not read.
+Held-out hierarchies are not asked. The 24 test categories of the slots are used only in the check of the representation measure, where their states were read before.
+
+## Open vocabulary
+
+The word lists are a reference and not the permitted vocabulary. Every different answer outside them gets one label:
+
+| Label | Meaning |
+|---|---|
+| `valid` | A specific member of the category. The label also gives the **identity**, which joins spellings, plurals and synonyms |
+| `general` | The category itself, a broader group, or a description without a specific kind |
+| `wrong` | Not a member, or no name |
+| `unclear` | Ambiguous, or not known to the labeler. It never counts as valid |
+
+- **Taxonomic levels:** a label can name a broader identity (`king cobra` within `cobra`). If both occur, they count once.
+- A label can also reject an accidental match with the list.
+- The table for labeling shows category and answer in random order, without condition and frequency. The labels are committed before they are joined with the counts.
+- A language model writes the labels, and no person checks them. All results are therefore reported twice: with listed names only (lower limit), and with labels.
+
+## Metrics
+
+| Question | Metric |
+|---|---|
+| Valid kinds | Share of valid answers; number of different identities; identities outside the lists |
+| Concentration | Share of the dominant identity; probability that two draws agree (`collision`, no bias from the number of draws) |
+| Effective diversity | Exponential of the entropy over identities |
+| Lexical variation | The same value over phrases. The difference to identities is variation of words only |
+| Seeds | Agreement of the identity distributions of draws 1 to 64 and 65 to 128. It is the noise level for the next row |
+| Wording and context | Agreement of the identity distributions between `krea-cue` and every other condition |
+| Invalid answers | Shares of `general`, `wrong` and `unclear` |
+| Category | Listed names of the right category against listed names of another one |
+
+## States
+
+1. **Layers.** At the position where a name starts, each of the 12 taps is read through the final norm and the output matrix. The values are the agreement with the final next-token distribution, and the probability on first tokens of own and of other listed names. A low value at a tap does not prove absence, because the fusion can read it in another way.
+2. **Chosen names against working states.** Each name that `krea-cue` chose is read after the cue and in the form that works in images (`P, <name>`). A name is recognized if the second state is clearly nearer than any other listed name, with the limit of the slot experiment. By causality, the states of a sampled name equal those of the same text in a prompt, so this measures only the effect of the cue.
+3. **Check of the representation measure.** Each real name of the 36 categories that did not train is read as if the lists lacked it. If such names look like the states of the trained module, the earlier measure could not have noticed valid kinds outside the lists.
+4. **Training loss of a valid kind outside the targets.** The loss of the slot experiment for withheld real names, against the category average and the targets.
+
+**None of this shows that the image model receives an identity.** That needs images.
+
+## Decision rules
+
+- **Pass** of a condition on `dev`: at least 25% valid answers on average, at least 3 identities in the median category, and more hits in the lists of the right category than of another one (one-sided sign test over 12 categories, 5%).
+- **Narrow:** the dominant identity takes more than half of the valid answers in the median category.
+- **Known:** the list gives at least 5 valid names in the median category.
+- **Recognized** (positive control): at least 80% of listed names accepted and 80% of other names rejected.
+
+| Outcome, first match | Reading | Next step |
+|---|---|---|
+| `krea-place` passes and is not narrow | Access is open without a request | The missing part is only the use of the choice. Test the encoder's own distribution as a training target |
+| `krea-cue` passes and is not narrow | Access is open after a fixed request | The same, and slots have to learn the request. The cue text is the baseline |
+| `krea-cue` passes and is narrow | One dominant kind | A module must widen the choice |
+| `krea-ask` passes and is not narrow | Open only after the header with an instruction | Study the position and the interface first |
+| `chat-cue` passes and is not narrow | Krea 2's system text closes the access | Study the template first |
+| Only an instruction outside the template, or the list, works | Known, not accessible at the place of the slots | Interface before any training |
+| Nothing works, control recognized | Recognized but not produced | Other positive controls before a conclusion |
+| Nothing works, control failed | Undecided | The instrument is not valid |
+
+The outcome does not start training and does not make sampled names a method. A sampled name is [prompt expansion](../architecture/frozen-text-encoder.md#when-is-it-prompt-expansion), even if it stays inside the encoder.
+
+## Run
 
 ```
-python -m semantic_expansion.slots.knowledge --text-encoder <encoder.safetensors> --tokenizer <folder> --out <folder>
+python -m semantic_expansion.slots.knowledge measure --text-encoder <encoder.safetensors> --tokenizer <folder> --weights <turbo.safetensors> --slots <folder of the slot run> --minutes 7 --out <folder>
+python -m semantic_expansion.slots.knowledge judge --labels <labels.jsonl> --out <folder>
 ```
 
-Estimate: 4 to 8 minutes on the local GPU, below 15 GB. `progress.txt` shows the state, and `knowledge.json` holds all counts and all unlisted answers. The file hash is taken before and after.
+Estimate: 5 to 8 minutes, below 20 GB. The deciding parts run first. The repetition starts no further category after 7 minutes. The folder of the slot run is only read. The hashes of both model files are taken before and after.
 
-## Rules
+## Left out
 
-**Pass of a form:** the limits of the slot experiment. Mean hit rate at least 25%, at least 3 different listed names in the median category, and more hits than for the names of another category (one-sided sign test over 12 categories, 5%).
-
-**Narrow:** in the median category, one phrase takes more than half of the draws.
-
-**Known:** the list has at least 5 listed names in the median category.
-
-| Outcome on `dev` | Reading | Consequence |
-|---|---|---|
-| `cue` passes and is not narrow | The encoder makes a varied choice at the place of the slots after a fixed text | The knowledge and the choice are there. Train slots on the encoder's own answers for many more categories, or on its next-token distribution. Compare with the fixed cue text as baseline |
-| `cue` fails or is narrow, but `answer` passes or the names are known | Kinds are known, and the choice is narrow or needs a stronger request | A module has to add the choice. The names that the list gives beyond the draws show how much is missing |
-| Nothing passes and the names are not known | No evidence that the encoder supplies kinds | First read the unlisted answers. If they are no valid kinds either, close encoder slots |
-
-`place` has no consequence of its own. If it passes, the request is not needed.
+| Item | Reason |
+|---|---|
+| Full-precision encoder | The file is not available locally. The effect of FP8 on the probabilities stays unknown |
+| Exact probability of every name | 128 draws estimate the same distribution with complete names. A share below about 2% is not resolved |
+| Other temperatures | They change the distribution of the model. The question is its own distribution |
+| Labels for the repetition and for `krea-header` | The number of answers. Both report listed names only |
+| Learned vectors that trigger the choice | Needs training |
 
 ## Limits
 
-- **Listed names give a lower limit.** The lists hold 7 to 20 names for each category. Unlisted answers are stored and must be read before a negative conclusion. A reading by a language model is marked as such.
-- **A sampled name is prompt expansion**, even if it stays inside the encoder. This run measures the supply of kinds and tests no mechanism.
-- A name from the encoder can be one that Krea 2 cannot draw.
-- A pass does not show that learned vectors can trigger the same choice. It shows that a text can.
-- The FP8 file is expanded to bfloat16. The effect of this rounding on next-token probabilities is not measured.
-- `cue` and `answer` are one wording each. A failure rejects that wording only, and this is why the list is read too.
+- 12 categories decide. Each request form has one to four wordings, and a failure rejects those wordings only.
+- A pass shows that a text can trigger the choice. It does not show that learned vectors can.
+- The encoder can name kinds that Krea 2 cannot draw.
