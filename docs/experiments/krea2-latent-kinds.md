@@ -1,6 +1,6 @@
 # Are other plants already weakly present in a generic run?
 
-Status: design only. Nothing has run, and no tool is written.
+Status: stage 1 is approved, alone and without new images. Nothing has been measured yet. The later stages are not approved.
 
 **Result of the analysis: no inexpensive experiment separates the three explanations below.** A narrow form of the first one can be tested in stages. Its first stage needs no new image and can only stop the line or permit the next stage.
 
@@ -73,6 +73,24 @@ Fixed here, before any measurement:
 - **Power:** 14 against 9 needs an area under the curve of about 0.71 for p < 0.05, and more to beat the best of six directions. A real but moderate signal will often fail. A stop means `not detectable with these data`.
 - **Beside it, without a decision:** the spread of the component over seeds divided by the change that the name causes, for each missing plant against the three non-members.
 - **A pass is a correlation.** It permits stage 2 and supports no explanation. Overlap or a probe is never evidence of its own.
+
+### Stage 1, secondary analysis
+
+Fixed before the first measurement. Nothing here changes the primary value or the stop rules.
+
+- **Effect sizes:** area under the curve and standardized difference for Monstera and each of the six other directions, with bootstrap intervals over images. The difference to each control and to the best control has its own interval, and the best one is chosen again in every draw. Values are listed for each seed.
+- **What could be missed:** with 14 against 9 images, an area below about 0.79 is found with less than 80% probability by the rank test alone. The comparison with the best control needs more.
+- **Scene:** correlation of the component with the brightness of the upper image, the first two axes of the scene distances, the area of Monstera and the area of the tall default plant. The separation is repeated within images of the same marked scene (wall, forest, open sky), with labels shuffled inside each scene. If few pairs remain, the result says so.
+- **Other plants:** the separation is repeated within images with and without red foliage.
+- **Position:** Monstera and the tall default plant are marked in the images without knowledge of any model value. The projection at each position, centered over seeds, is compared inside and outside the marked region, for Monstera and for each control direction at the same places. The same region in images without Monstera shows what the place alone gives. The region of the tall plant shows if the direction follows leaves in general.
+
+| Pattern | Reading |
+|---|---|
+| Separation stays within equal scenes, and the projection is higher in the Monstera region than for the controls | Fits a readout of the plant. Still a correlation |
+| Separation disappears within equal scenes | The readout may follow the scene |
+| Separation without a difference between places | The readout does not point to the visible plant |
+
+**A failure ends this linear projection at blocks 8, 10 and 12 in steps 1 to 3.** It is no evidence that information about kinds is missing elsewhere in the model. **A pass permits only a proposal** for the smallest independently controlled causal test, and neither the later stages nor an adapter.
 
 ### Later stages
 
