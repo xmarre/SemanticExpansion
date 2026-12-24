@@ -1,8 +1,10 @@
 # Replacement training text: the data set and its checks
 
+**An independent review and a small amendment followed: [adjudication](krea2-replacement-text-review.md).**
+
 The [first training text](krea2-learned-feedback.md), written by the frozen encoder, did not pass. This text replaces it. A language model wrote it by [fixed rules](../experiments/krea2-replacement-text.md). It is supervision from outside the encoder.
 
-**All eight fixed limits are met in a reading by the writer itself. This is no independent review.** No training ran. The training needs an independent review and its own release.
+**All eight fixed limits are met in a reading by the writer itself and in an independent one.** Both readers are language models. This page describes the frozen text before any training.
 
 ## Data set
 

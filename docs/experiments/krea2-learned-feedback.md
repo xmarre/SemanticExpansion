@@ -4,7 +4,7 @@
 
 Design: [learned-feedback.md](../architecture/learned-feedback.md). Plan: `experiments/learned-feedback.json`. Commands: `python -m semantic_expansion.slots.learned_feedback`. No image is generated, nothing is downloaded or installed. No images.
 
-**Status: stopped after step 3.** The training text did not pass its fixed limits, and nothing was trained. Result: [krea2-learned-feedback.md](../results/krea2-learned-feedback.md).
+**Status:** the first training text did not pass its fixed limits ([result](../results/krea2-learned-feedback.md)). Steps 4 to 8 use the [replacement text](krea2-replacement-text.md) with its [amendment](../results/krea2-replacement-text-review.md).
 
 ## Order
 
@@ -170,6 +170,29 @@ The [replacement text](../results/krea2-replacement-text.md) takes the place of 
 | Constructor | 2,000 steps, or fewer if the time ends | 4 to 10 min |
 | Evaluation | As planned | 2 to 5 min |
 | **Sum** | | **10 to 25 min, limit 30** |
+
+## Supporting measurements, fixed before the training
+
+They change no verdict, no threshold, no checkpoint and no temperature. All of them read saved files on the CPU (`python -m semantic_expansion.slots.diagnosis`), except the recorded losses.
+
+| Measurement | Content |
+|---|---|
+| Strict and wide | Passing categories with listed kinds alone, and with the member check. The second is the fixed rule. The kinds behind a difference are listed |
+| Disputed pairs | Every clear kind outside the list of its category, without the arm, in a file of its own. A reader judges the ones that decide a category |
+| Kinds | Results for *seen*, *related* and *absent* kinds, and by the state of knowledge of the encoder: enumerated, recognized, only external |
+| Categories | Last word shared with a training category or not, known or new domain, number of trained kinds in the list, each far domain |
+| Reach | Share of the listed kinds of a group that at least one of 32 seeds gives. Without a preference, seen and new kinds have the same reach |
+| Contexts | Reach of the trained kinds by the number of their narrower requests |
+| Course of the selectors | Loss on new kinds of dev categories and on dev categories without a trained kind, after the right prompt and after another one, at every look. Gradient, training loss and seconds |
+| All categories | The choice in codes for all 1,222 categories, listed kinds alone. The 48 judged categories of each split stay the primary set |
+
+**What the nearest kind can show.** Every generated state is named by its nearest kind of the bank, and the bank holds the listed kinds of all categories. "Outside the list" therefore means *listed for another category*. A kind that no list holds cannot be found in this way, and no result here shows open discovery. Agreement of the encoder with such a pair is also no proof that it is right.
+
+**The loss that chooses the steps** uses only trained kinds in dev categories: 28 of 41 categories and 100 relations. It measures recombination of trained kinds and not new kinds.
+
+**The text of the training** is the [amended](../results/krea2-replacement-text-review.md) one.
+
+**The arm without a prompt** has input weights of zero, so it also ignores the prompts of the evaluation.
 
 ## Resources
 

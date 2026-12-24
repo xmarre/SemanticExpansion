@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from semantic_expansion.slots import replacement, replacement_report, supervision, teacher
+from semantic_expansion.slots import amendment, diagnosis, replacement, replacement_report, supervision, teacher
 
 NAMES = "stiletto/a, kris/bc, tanto/b, dirk/ac, kirpan/bc, poignard/a, jambiya/bc, pugio/c"
 
@@ -167,3 +167,32 @@ def test_training_reads_only_built_relations_and_no_withheld_name(stored):
         for text, _ in e.requests:
             parts = supervision.grams(teacher.key(text)) - supervision.grams(teacher.key(e.prompt))
             assert not parts & (hidden | phrases), text
+
+
+# The amendment
+
+
+def test_the_amendment_removes_only_listed_training_relations():
+    folder = replacement.SOURCES / "amendment-1"
+    frozen = teacher.load(json.loads((replacement.SOURCES / "frozen" / "entries.json").read_text("utf-8")))
+    changes = json.loads((folder / "changes.json").read_text("utf-8"))["changes"]
+    entries, gone = amendment.apply(frozen, changes)
+    assert json.loads(json.dumps(teacher.dump(entries))) == json.loads((folder / "entries.json").read_text("utf-8"))
+    changed = {c["category"] for c in changes}
+    for old, new in zip(frozen, entries, strict=True):
+        assert (old.prompt, old.split, old.domain) == (new.prompt, new.split, new.domain) and (old == new) == (old.prompt not in changed)
+        assert set(new.names) <= set(old.names) and set(new.withheld) <= set(old.withheld) and {t for t, _ in new.requests} <= {t for t, _ in old.requests}
+        assert old.split == "train" or old == new
+        assert old == new or len(new.names) >= teacher.LEAST
+    assert teacher.trained(entries) < teacher.trained(frozen) and gone
+    with pytest.raises(ValueError, match="only training"):
+        amendment.apply(frozen, [{"category": next(e.prompt for e in frozen if e.split == "near"), "remove": []}])
+
+
+def test_the_density_of_the_text_is_counted_by_kind():
+    entries = teacher.load(json.loads((replacement.SOURCES / "frozen" / "entries.json").read_text("utf-8")))
+    found = diagnosis.text(entries)
+    assert (found["trained kinds"], found["narrower requests"], found["relations of a kind and a narrower request"]) == (10074, 4328, 14746)
+    assert [found["kinds by narrower requests"][k] for k in ("0", "1")] == [1936, 4275]
+    assert [found["checkpoint selection"][k] for k in ("with a trained kind", "with at least 4 trained kinds", "relations")] == [28, 11, 100]
+    assert [found["test categories"][s]["last word of a training category"] for s in ("near", "far")] == [31, 26]

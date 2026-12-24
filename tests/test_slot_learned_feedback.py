@@ -7,7 +7,7 @@ import pytest
 import torch
 from torch.utils._python_dispatch import TorchDispatchMode
 
-from semantic_expansion.slots import alignment, controls, density, inventory, learned_feedback, loop, selection, supervision, teacher, train
+from semantic_expansion.slots import alignment, controls, density, diagnosis, inventory, learned_feedback, loop, selection, supervision, teacher, train
 from tests.test_slot_knowledge import Words
 from tests.test_slots import fusion_model
 
@@ -330,6 +330,16 @@ def test_a_stopped_run_continues_to_the_same_result(command, tmp_path, monkeypat
     main = report["selection"]["states | 5 categories | near | wording 0"]["trained"]
     assert main["answers"] == 2 * SMALL.seeds and main["domains"] == {"x": [main["categories_passing"], 2]} and set(report["construction"]["near names"]["by_exposure"]) <= {"related", "absent"}
     assert training["updates in total"] >= training["steps"] and training["different kinds"] >= training["effective kinds"] - 0.1
+    # The supporting measurements read the saved files alone and repeat the choices of the run.
+    assert diagnosis.main(["draws", "--out", str(tmp_path)]) == 0 and diagnosis.main(["read", "--out", str(tmp_path)]) == 0
+    stored = [r for r in json.loads((tmp_path / "answers.json").read_text()) if r["space"] == "codes" and r["split"] == "near" and r["arm"] == "trained"]
+    again = {(r["model"], r["category"], r["seed"]): r for r in json.loads((tmp_path / "all-draws.json").read_text())}
+    assert all((again[r["model"], r["category"], r["seed"]]["kind"], again[r["model"], r["category"], r["seed"]]["listed"]) == (r["kind"], r["listed"]) for r in stored)
+    found = json.loads((tmp_path / "diagnosis.json").read_text())
+    strict = found["strict and wide"]["states | 5 categories | near | trained | wording 0"]
+    assert strict["passing with listed kinds alone"] <= strict["passing with the member check"] == main["categories_passing"] and strict["accepted kinds that no list holds"] == 0
+    assert all("arm" not in r and "model" not in r for r in json.loads((tmp_path / "disputed.json").read_text()))
+    assert len(training["course"]) == len(training["loss on dev"]) and set(torch.load(tmp_path / "selectors-of-every-training.pt", weights_only=True)) == set(result["selection training"])
     assert judged["next"] and set(judged["B and C selection"]["5 categories"]) == {"train", "near", "far"}
     (tmp_path / "constructor.pt").unlink()
     calls = iter([1.0] + [-1.0] * 100)
@@ -586,3 +596,25 @@ def test_density_separates_crowded_and_free_kinds():
     assert out[0]["crowding"] < out[1]["crowding"] and out[0]["another_kind_is_nearer"] >= out[1]["another_kind_is_nearer"]
     assert out[1]["by_tokens"]["1"]["same_name"] > 0.95 and out[1]["by_crowding"][0]["nearest_other"] < out[1]["by_crowding"][-1]["nearest_other"]
     assert density.dimensions(torch.randn(4000, 8, generator=g)) > 7.5
+
+
+def test_a_description_of_dev_kinds_does_not_change_the_training(command, tmp_path):
+    assert command("run") == 0
+    s, codes = learned_feedback.load_states(tmp_path / "states.pt"), torch.load(tmp_path / "bank.pt", weights_only=True)["codes"].float()
+    relative = loop.Relative(**torch.load(tmp_path / "relative.pt", weights_only=True))
+    dev, known = s.of("dev") or s.of("near"), {k for k, u in zip(s.keys, s.used.tolist()) if u}
+    groups = learned_feedback.watch(s, dev)
+    assert all(s.keys[i] not in known for name in groups if name != "trained kinds" for r in groups[name].rows for i in r.tolist())
+    a, first = learned_feedback.select(SMALL, s, codes, relative, s.of("train"), dev, 30, 0)
+    b, second = learned_feedback.select(SMALL, s, codes, relative, s.of("train"), dev, 30, 0, watched=groups, keep=(kept := {}))
+    assert all(torch.equal(x, y) for x, y in zip(a.state_dict().values(), b.state_dict().values())) and first.get("loss on dev") == second.get("loss on dev")
+    assert kept and set(groups) <= set(second["course"][-1])
+
+
+def test_the_arm_without_a_prompt_ignores_the_prompt_in_the_evaluation(command, tmp_path):
+    assert command("run") == 0
+    kinds = {}
+    for r in json.loads((tmp_path / "answers.json").read_text()):
+        if r["space"] == "codes" and r["model"] == "no prompt" and r["arm"] == "trained":
+            kinds.setdefault(r["seed"], set()).add(r["kind"])
+    assert kinds and all(len(x) == 1 for x in kinds.values())

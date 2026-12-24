@@ -17,10 +17,12 @@ import argparse  # noqa: E402
 import atexit  # noqa: E402
 import json  # noqa: E402
 import math  # noqa: E402
+import platform  # noqa: E402
 import sys  # noqa: E402
 from collections import Counter, defaultdict  # noqa: E402
-from collections.abc import Callable, Mapping, Sequence  # noqa: E402
+from collections.abc import Callable, Collection, Mapping, Sequence  # noqa: E402
 from dataclasses import asdict, dataclass, fields  # noqa: E402
+from importlib import metadata  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 import torch  # noqa: E402
@@ -535,12 +537,14 @@ def construct(settings: Settings, second: loop.SecondPass, codes: loop.Codes, s:
     return module.eval()
 
 
-def contexts_of(s: States, chosen: Sequence[int], requests: bool) -> tuple[torch.Tensor, list[torch.Tensor]]:
+def contexts_of(s: States, chosen: Sequence[int], requests: bool, kinds: Collection[str] | None = None) -> tuple[torch.Tensor, list[torch.Tensor]]:
     """Every wording of a category with all its listed kinds, and every narrower request with its own kinds.
 
-    Only kinds that training sees count, also for other categories: a kind that never trains says nothing about the choice.
+    Only kinds that training sees count, also for other categories. The loss on dev categories therefore measures one
+    thing: does the selector give a new prompt the *trained* kinds that fit it? It says nothing about kinds that never
+    train, and a category without a trained kind has no part in it. ``kinds`` replaces the set for a description of these.
     """
-    known = {k for k, u in zip(s.keys, s.used.tolist()) if u}
+    known = {k for k, u in zip(s.keys, s.used.tolist()) if u} if kinds is None else kinds
     states, rows, members = [], [], defaultdict(list)
     for i, c in enumerate(s.category.tolist()):
         members[c].append(i)
@@ -557,13 +561,40 @@ def contexts_of(s: States, chosen: Sequence[int], requests: bool) -> tuple[torch
     return torch.cat(states)[full], [rows[i] for i in full]
 
 
-def select(settings: Settings, s: States, codes: torch.Tensor, relative: loop.Relative, chosen: Sequence[int], held: Sequence[int], steps: int, seed: int, requests: bool = True, blind: bool = False, again: bool = True, levels: int = 6, need: Callable[[], None] = lambda: None) -> tuple[selection.DiscreteSelector, dict]:
+@dataclass
+class Watched:
+    """Contexts of one group of dev relations. They describe a training and never choose its weights."""
+
+    states: torch.Tensor
+    rows: list[torch.Tensor]
+    categories: int
+
+
+def watch(s: States, held: Sequence[int]) -> dict[str, Watched]:
+    """Dev relations by what training knows: trained kinds, new kinds, and the categories without any trained kind.
+
+    The contexts of a category stand together, so half of the list further is another category.
+    """
+    known = {k for k, u in zip(s.keys, s.used.tolist()) if u}
+    new = set(s.keys) - known
+    without = [c for c in held if not known & {teacher.key(n) for n in s.entries[c].names}]
+    out = {}
+    for name, part, kinds in (("trained kinds", held, known), ("new kinds", held, new), ("categories without a trained kind", without, new)):
+        found = [x for x in (contexts_of(s, [c], True, kinds) for c in part) if x[1]]
+        if found:
+            out[name] = Watched(torch.cat([x for x, _ in found]), [r for _, rows in found for r in rows], len(found))
+    return out
+
+
+def select(settings: Settings, s: States, codes: torch.Tensor, relative: loop.Relative, chosen: Sequence[int], held: Sequence[int], steps: int, seed: int, requests: bool = True, blind: bool = False, again: bool = True, levels: int = 6, need: Callable[[], None] = lambda: None, watched: Mapping[str, Watched] | None = None, keep: dict | None = None) -> tuple[selection.DiscreteSelector, dict]:
     """Learn to choose a kind that fits the context, only from stored states. The encoder does not run.
 
     The code entries and the centre are the same for all prompts. A list of one category therefore gets no own output.
     Longer training stores the contexts and loses kinds. If the loss on the ``held`` categories was lowest before the last
     look, a second training with this number of steps follows. It ends with a small rate, and the better weights stay.
+    ``watched`` groups are only recorded. ``keep`` receives the best weights of every training, also of the one that loses.
     """
+    began = time.monotonic()
     device, g = codes.device, torch.Generator().manual_seed(seed)
     torch.manual_seed(seed)
     states, rows = contexts_of(s, chosen, requests)
@@ -582,6 +613,9 @@ def select(settings: Settings, s: States, codes: torch.Tensor, relative: loop.Re
     entries = torch.cat([book.write(x - middle) for x in codes.split(4096)])
     context = torch.cat([relative(x.to(device)) for x in states.split(4096)])
     model = selection.DiscreteSelector(context.shape[-1], book, settings.width, settings.dropout, middle).to(device)
+    if blind:
+        # A zero input gives these weights no gradient. At zero they also ignore the prompts of the evaluation.
+        torch.nn.init.zeros_(model.read[0].weight)
     optimizer = torch.optim.AdamW(model.parameters(), settings.select_rate, weight_decay=0.05, fused=device.type == "cuda")
     schedule = torch.optim.lr_scheduler.OneCycleLR(optimizer, 3 * settings.select_rate, steps)
     other, right = contexts_of(s, held, True) if held else (None, [])
@@ -591,6 +625,20 @@ def select(settings: Settings, s: States, codes: torch.Tensor, relative: loop.Re
         other, kinds = relative(other[some].to(device)), pick(*table([right[i] for i in some.tolist()]), torch.Generator().manual_seed(4))
         other = torch.zeros_like(other) if blind else other
         best = selection.Best(model, lambda m: m.loss(other, codes[kinds], torch.ones(kinds.shape, device=device), entries[kinds]))
+    views = {}
+    for name, w in (watched or {}).items():
+        x, kinds_seen = relative(w.states.to(device)), pick(*table(w.rows), torch.Generator().manual_seed(4))
+        views[name] = (torch.zeros_like(x) if blind else x, kinds_seen)
+
+    @torch.no_grad()
+    def describe() -> dict:
+        """The loss of each group after its own prompt, and after the prompt of another category."""
+        model.eval()
+        loss = lambda x, k: round(float(model.loss(x, codes[k], torch.ones(k.shape, device=device), entries[k])), 4)  # noqa: E731
+        out = {name: [loss(x, k), loss(x.roll(len(x) // 2, 0), k)] for name, (x, k) in views.items()}
+        model.train()
+        return out
+
     every, (choices, count) = max(steps // 25, 1), table(rows)
     numbers = {k: i for i, k in enumerate(dict.fromkeys(s.keys))}
     weight: Counter = Counter()
@@ -601,24 +649,37 @@ def select(settings: Settings, s: States, codes: torch.Tensor, relative: loop.Re
     data = {"steps": steps, "draws": steps * settings.select_batch * settings.targets, "categories": len(chosen), "contexts": len(rows), "narrower requests": len(rows) - 3 * len(chosen) if requests else 0,
             "different kinds": len(weight), "effective kinds": round(float((-(even * even.log()).sum()).exp()), 1), "contexts drawn for each category": round(steps * settings.select_batch / len(chosen), 1),
             "draws of each kind": round(steps * settings.select_batch * settings.targets / len(weight), 1), "draws of each context": round(steps * settings.select_batch / len(rows), 1)}  # fmt: skip
+    if views:
+        data["described groups"] = {name: {"categories": w.categories, "contexts": len(w.rows)} for name, w in watched.items()}
+    looks, total, norms, highest = [], torch.zeros((), device=device), torch.zeros((), device=device), torch.zeros((), device=device)
     for step in range(steps):
         c = torch.randint(len(rows), (settings.select_batch,), generator=g)
         kind = pick(choices[c], count[c], g)
         x = context[c.to(device)]
         optimizer.zero_grad(set_to_none=True)
-        model.loss(torch.zeros_like(x) if blind else x, codes[kind], torch.ones(kind.shape, device=device), entries[kind]).backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        loss = model.loss(torch.zeros_like(x) if blind else x, codes[kind], torch.ones(kind.shape, device=device), entries[kind])
+        loss.backward()
+        norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        total, norms, highest = total + loss.detach(), norms + norm, torch.maximum(highest, norm)
         optimizer.step()
         schedule.step()
         if (step + 1) % every == 0:
             need()
             if right:
                 best.look(step + 1)
+            values = [round(float(v), 4) for v in (total / every, norms / every, highest)]
+            if not all(map(math.isfinite, values)):
+                raise FloatingPointError(f"the training of the selector gave a value that is not finite at step {step + 1}")
+            looks.append({"step": step + 1, "training loss": values[0], "gradient": values[1], "largest gradient": values[2], **describe()})
+            total, norms, highest = torch.zeros_like(total), torch.zeros_like(norms), torch.zeros_like(highest)
+    data |= {"course": looks, "seconds": round(time.monotonic() - began, 2)}
+    if keep is not None:
+        keep["first training" if again else "second training"] = {k: v.detach().cpu().clone() for k, v in (best.weights if right and best.weights else model.state_dict()).items()}
     if not right:
         return model.eval(), {**data, "taken": steps, "updates in total": steps}
     first = {**data, "taken": best.step, "updates in total": steps, "loss on dev": best.curve}
     if again and best.step < best.curve[-1][0]:
-        shorter, second = select(settings, s, codes, relative, chosen, held, best.step, seed, requests, blind, False, levels, need)
+        shorter, second = select(settings, s, codes, relative, chosen, held, best.step, seed, requests, blind, False, levels, need, watched, keep)
         first["updates in total"] += best.step
         if second["loss"] < best.value:
             return shorter, {**first, "taken": second["taken"], "second training": second}
@@ -941,11 +1002,18 @@ def load_encoder(args) -> train.Encoder:
     return train.Encoder(text, train.load_fusion(args.weights, args.device))
 
 
+def transformers_version() -> str | None:
+    try:
+        return metadata.version("transformers")
+    except metadata.PackageNotFoundError:
+        return None
+
+
 def runtime(encoder: train.Encoder, second: loop.SecondPass) -> dict:
     """What really runs. Read from the loaded objects and not from the settings."""
     cuda = second.device.type == "cuda"
     return {
-        "device": torch.cuda.get_device_name() if cuda else "cpu", "encoder precision": str(second.dtype), "fusion precision": str(next(encoder.fusion.parameters()).dtype),
+        "device": torch.cuda.get_device_name() if cuda else "cpu", "software": {"python": platform.python_version(), "torch": torch.__version__, "cuda": torch.version.cuda, "transformers": transformers_version()}, "encoder precision": str(second.dtype), "fusion precision": str(next(encoder.fusion.parameters()).dtype),
         "encoder attention": second.model.config._attn_implementation, "sdpa kernels": {k: getattr(torch.backends.cuda, f"{k}_sdp_enabled")() for k in ("flash", "mem_efficient", "math")} if cuda else None,
         "trainable values in encoder and fusion": sum(p.numel() for m in (second.model, encoder.fusion) for p in m.parameters() if p.requires_grad),
         "fixed prompt length": second.longest, "activation checkpointing": second.save_memory,
@@ -1072,6 +1140,7 @@ def _run(args, settings: Settings, clock: Clock, checked: Mapping, timing: dict,
     train_states = torch.cat([s.place[train_rows].flatten(0, 1), s.asked[torch.isin(s.source, torch.tensor(train_rows))]])
     g = torch.Generator().manual_seed(2)
     relative = loop.Relative.fit(train_states[torch.randperm(len(train_states), generator=g)[:6000]].to(second.device))
+    torch.save({f.name: getattr(relative, f.name).cpu() for f in fields(relative)}, out / "relative.pt")
     selectors, main = {}, f"{sizes[-1]} categories"
     learn = lambda rows, steps, held, **more: select(settings, s, bank.table, relative, rows, held, steps, settings.seed, levels=levels, need=clock.need, **more)  # noqa: E731
     # One common limit for the steps of all arms, from the speed of this device and before any result.
@@ -1092,11 +1161,19 @@ def _run(args, settings: Settings, clock: Clock, checked: Mapping, timing: dict,
     arms["lists only"] = (train_rows, limit, {"requests": False})
     arms["no prompt"] = (train_rows, limit, {"blind": True})
     result |= {"main": main, "selection training": {}, "selection in codes": defaultdict(dict), "selection": defaultdict(dict), "wordings": {}, "construction": {}}
+    groups, kept = watch(s, s.of("dev")), {}
     for name, (rows, steps, more) in arms.items():
-        selectors[name], result["selection training"][name] = learn(rows, steps, s.of("dev"), **more)
+        kept[name] = {}
+        selectors[name], result["selection training"][name] = learn(rows, steps, s.of("dev"), watched=groups, keep=kept[name], **more)
         torch.save({k: m.state_dict() for k, m in selectors.items()}, out / "selectors.pt")
+        torch.save(kept, out / "selectors-of-every-training.pt")
+        log(f"selector trained: {name}")
     log("selection trained")
-    save_answers = lambda: (out / "answers.json").write_text(json.dumps(evaluation.answers))  # noqa: E731
+
+    def save_answers() -> None:
+        (out / "answers.json").write_text(json.dumps(evaluation.answers))
+        (out / "scores.json").write_text(json.dumps([[p, n, v] for (p, n), v in evaluation.scores.items()]))
+
     if chosen["dev"]:
         result["temperature in codes"] = evaluation.temperature_for(lambda t: evaluation.in_codes(selectors[main], relative, chosen["dev"], {"model": main, "split": "dev"}, ("trained",), t)["trained"])
     heat = result.get("temperature in codes", {"chosen": 1.0})["chosen"]

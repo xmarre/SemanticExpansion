@@ -1,0 +1,105 @@
+{
+ "base": "training/replacement/frozen/entries.json",
+ "rule": "Only relations of training categories are removed. No name is added, and no split, held-out category, withheld name or limit changes. A request that keeps fewer than two answers for training is removed.",
+ "changes": [
+  {
+   "category": "a stinging insect",
+   "remove": [
+    "red wood ant",
+    "carpenter ant",
+    "weaver ant"
+   ],
+   "finding": "H001, extended",
+   "reason": "These three ants belong to the subfamily Formicinae, which has no functional sting. They bite and spray formic acid.",
+   "source": [
+    "https://en.wikipedia.org/wiki/Formicinae",
+    "https://urbanentomology.ucr.edu/sites/default/files/2020-05/2005_klotz_et_al._adverse_reactions_to_ants_other_than_impor.pdf"
+   ]
+  },
+  {
+   "category": "a cuckoo or nightjar",
+   "remove": [
+    "oilbird"
+   ],
+   "finding": "H010",
+   "reason": "The oilbird is the only member of its own family and order. It is related to nightjars and is none of them.",
+   "source": [
+    "https://en.wikipedia.org/wiki/Oilbird"
+   ]
+  },
+  {
+   "category": "a paper type",
+   "remove": [
+    "vellum",
+    "parchment"
+   ],
+   "finding": "R122, extended",
+   "reason": "The request asks for what people wrote on before printing. In this sense both are prepared animal skin and no paper.",
+   "source": [
+    "https://www.archives.gov/preservation/formats/paper-vellum.html",
+    "https://en.wikipedia.org/wiki/Vellum"
+   ]
+  },
+  {
+   "category": "a drill bit",
+   "request": "a drill bit used for brick and stone",
+   "remove": [
+    "tile bit",
+    "glass bit"
+   ],
+   "finding": "R084, extended",
+   "reason": "Makers name glass, tile and ceramics as the use. Both stay in the category and leave only this request.",
+   "source": [
+    "https://www.irwin.de/uploads/eu/products/brochure/8_masonry_drilling.pdf",
+    "https://en.wikipedia.org/wiki/Drill_bit"
+   ]
+  },
+  {
+   "category": "a gym exercise",
+   "remove": [
+    "rowing machine"
+   ],
+   "finding": "L12",
+   "reason": "A device, no exercise. The name stays in the category for gym equipment.",
+   "source": [
+    "The text itself: the name also stands under \"a piece of gym equipment\"."
+   ]
+  },
+  {
+   "category": "a table game",
+   "remove": [
+    "darts",
+    "slot machine"
+   ],
+   "finding": "L35",
+   "reason": "Darts needs no table. A slot machine is a machine, and casinos separate it from table games. It stays in two other categories.",
+   "source": [
+    "https://en.wikipedia.org/wiki/Table_game"
+   ]
+  },
+  {
+   "category": "a traffic sign",
+   "remove": [
+    "billboard",
+    "traffic light"
+   ],
+   "finding": "L48",
+   "reason": "A billboard is advertising. A traffic light is a signal. Both stay in other categories.",
+   "source": [
+    "https://en.wikipedia.org/wiki/Traffic_sign"
+   ]
+  },
+  {
+   "category": "a pill or dosage form",
+   "remove": [
+    "injection vial",
+    "cream tube"
+   ],
+   "finding": "L01, two of three",
+   "reason": "Both are containers. The dosage form is the injection or the cream.",
+   "source": [
+    "https://en.wikipedia.org/wiki/Dosage_form"
+   ]
+  }
+ ]
+}
