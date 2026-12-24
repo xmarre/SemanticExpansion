@@ -1,0 +1,4 @@
+# Label for the one answer outside the word lists and the earlier labels, written by a language model before any count was known.
+# No person checked it. Format: see results/krea2-encoder-knowledge/labels.txt.
+## a coat or jacket
+v trench coat: trench
