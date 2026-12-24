@@ -149,7 +149,8 @@ A control can be weak and damaging at once. One label such as `weak` that replac
 | 2016 to 2047 | Confirmatory | Reserved for Stage 0, confirmation of selected arms |
 | 2048 to 2099 | Confirmatory | Reserved for later tests |
 | 2100 to 2103 | Calibration | Reserved for Stage 0 setup and strength |
-| 2104 to 2199 | Development | Reserved for later runs |
+| 2104 to 2119 | Development | Reserved for the image panel of semantic slots |
+| 2120 to 2199 | Development | Reserved for later runs |
 | 3000 to 3127 | Held-out | Reserved for one frozen candidate |
 
 - A seed outside the table is not free. Register it first.

@@ -1,7 +1,8 @@
 """Shared evaluation contract: version, seed registry, donor exclusion and held-out names.
 
-A plan states the contract version that it was written for. ``check_plan`` refuses a plan of another version, so an
-experiment cannot start from a branch that holds older rules. Rules in words: ``docs/evaluation-protocol.md``.
+A plan states the contract version that it was written for. ``check_plan`` refuses a plan that is newer than the branch,
+so an experiment cannot start from a branch that holds older rules. A new minor version only adds seeds, families or
+checks, so plans of earlier minor versions stay valid. A new major version changes rules and refuses older plans. Rules in words: ``docs/evaluation-protocol.md``.
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ from collections.abc import Collection, Iterable, Mapping, Sequence
 from functools import lru_cache
 from pathlib import Path
 
-VERSION = "2.1"
+VERSION = "2.2"
 ROOT = Path(__file__).resolve().parents[1]
 DATA = Path(__file__).resolve().parent / "contracts"
 PURPOSES = ("development", "calibration", "confirmatory", "heldout")
@@ -219,9 +220,16 @@ def load_hierarchies(root: Path = ROOT) -> dict[str, dict]:
 
 # Plans
 
+def _covers(version: object) -> bool:
+    """True for the same major version and an equal or earlier minor version."""
+    found = re.fullmatch(r"(\d+)\.(\d+)", version) if isinstance(version, str) else None
+    major, minor = map(int, VERSION.split("."))
+    return bool(found) and int(found[1]) == major and int(found[2]) <= minor
+
+
 def check_plan(plan: Mapping, hierarchies: Mapping[str, Mapping] | None = None) -> None:
     """Check the ``evaluation`` block of an experiment plan before anything runs."""
-    if plan.get("contract") != VERSION:
+    if not _covers(plan.get("contract")):
         raise ContractError(f"the plan needs contract {plan.get('contract')!r}, this branch has {VERSION!r}")
     if unknown := plan.keys() - PLAN_FIELDS:
         raise ContractError(f"unknown fields {sorted(unknown)}")

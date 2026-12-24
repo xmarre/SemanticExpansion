@@ -75,6 +75,9 @@ def test_frozen_stage_0_plan_passes():
 
 @pytest.mark.parametrize("changes, reason", [
     ({"contract": "1.0"}, "needs contract"),
+    ({"contract": "3.0"}, "needs contract"),
+    ({"contract": "2.99"}, "needs contract"),
+    ({"contract": None}, "needs contract"),
     ({"image_seeds": [40]}, "seed 40"),
     ({"image_seeds": [16], "paired_with": ["krea2-gap-check"]}, "seed 16"),
     ({"image_seeds": [2100]}, "reserved for calibration"),
@@ -93,3 +96,10 @@ def test_frozen_stage_0_plan_passes():
 def test_plan_that_breaks_the_contract_stops(changes, reason):
     with pytest.raises(c.ContractError, match=reason):
         c.check_plan(plan(**changes))
+
+
+def test_minor_versions_add_and_slots_have_their_seeds():
+    slots = plan(contract="2.1", experiment="krea2-semantic-slots", purpose="development", image_seeds=list(range(2104, 2120)))
+    c.check_plan(slots)
+    with pytest.raises(c.ContractError, match="no experiment yet"):
+        c.check_plan({**slots, "image_seeds": [2120]})
