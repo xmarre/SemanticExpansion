@@ -126,7 +126,7 @@ The missing plants must not be read with this instrument, because it does not wo
 
 ## Data
 
-`results/krea2-latent-kinds/`: components for all blocks and steps, labels, marked regions, the analysis, and the values at every position for the primary place. The position values of the other eight places are not in the repository because of their size, and only the numbers on the border at the late exception use them.
+`results/krea2-latent-kinds/`: components for all blocks and steps, labels, marked regions, the analysis, and the values at every position for the primary place. The position values of the other eight places are not in the repository because of their size, and only the numbers on the border at the late exception use them. A [recheck of all nine places](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-xf9uyd/docs/results/krea2-components-recheck.md) by the author of the measuring code agrees with the values here.
 
 ```
 python -m semantic_expansion.latent_kinds results/krea2-latent-kinds/components.turbo.json results/krea2-latent-kinds/monstera_labels.json --regions results/krea2-latent-kinds/regions.jsonl --positions results/krea2-latent-kinds/positions.block10-step2.npz --scenes results/krea2-scene-repetition --output results/krea2-latent-kinds/analysis_corrected.json
