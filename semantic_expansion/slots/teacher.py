@@ -6,7 +6,9 @@ The written lists are raw material. ``audit`` removes what it can detect and rep
 
 from __future__ import annotations
 
+import functools
 import hashlib
+import json
 import re
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Mapping, Sequence
@@ -16,6 +18,7 @@ from pathlib import Path
 from semantic_expansion.slots import inventory, supervision
 
 DOMAINS = inventory.ROOT / "training" / "feedback-domains.txt"
+SECOND_NAMES = inventory.ROOT / "training" / "replacement" / "built" / "second-names.json"
 USER, TURN = "<|im_start|>user\n", "<|im_end|>\n<|im_start|>assistant\n"
 CATEGORIES = USER + (
     'Topic: {d}. Write 30 general categories of visible things from this topic. Each category must have at least ten well-known kinds. '
@@ -189,7 +192,7 @@ def audit(
             holders[n].add(i)
     kept_entries = [entries[i] for i in sorted(chosen)]
     for e in kept_entries:
-        e.split = split_of(e, where[e.domain])
+        e.split = split_of(e, where.get(e.domain, "train"))
         if e.split != "train" and key(e.prompt) in before:
             if e.split == "far":
                 e.split = "drop"
@@ -240,7 +243,13 @@ def _clean_requests(entries: Sequence[Entry], tests: Sequence[Entry], removed: C
 def exposure(entries: Sequence[Entry]) -> supervision.Exposure:
     """Everything that training reads: names, category phrases and request texts of the training categories."""
     part = [e for e in entries if e.split == "train"]
-    return supervision.Exposure(trained(entries), [key(t) for e in part for t in (e.prompt, *(r for r, _ in e.requests))])
+    return supervision.Exposure(trained(entries), [key(t) for e in part for t in (e.prompt, *(r for r, _ in e.requests))], second_names())
+
+
+@functools.lru_cache(None)
+def second_names(path: Path = SECOND_NAMES) -> dict[str, list[str]]:
+    """Other names of a kind, by key. The list comes from WordNet and has no effect on training, only on the exposure report."""
+    return json.loads(path.read_text("utf-8")) if path.exists() else {}
 
 
 def trained(entries: Sequence[Entry]) -> set[str]:

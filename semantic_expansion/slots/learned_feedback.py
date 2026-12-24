@@ -248,7 +248,7 @@ def lists(args, encoder: train.Encoder, settings: Settings, clock: Clock, log: C
     where_from = {p: names for by in raw.values() for p, names in by.items()}
     order = sorted(where_from, key=lambda p: teacher.share("lists/" + p))
     # Near and far categories never train, so nobody reads requests for them.
-    asked = [p for p in order for d in (next(d for d, by in raw.items() if p in by),) if teacher.split_of(teacher.Entry(d, p, []), where[d]) in ("train", "dev")]
+    asked = [p for p in order for d in (next(d for d, by in raw.items() if p in by),) if teacher.split_of(teacher.Entry(d, p, []), where.get(d, "train")) in ("train", "dev")]
     choices, size = keep("choices.json", dict), 256
     for k in range(0, len(asked), size):
         if part := [p for p in asked[k : k + size] if p not in choices]:
@@ -323,8 +323,10 @@ def audit(args, tokenizer) -> dict:
     hierarchies = [json.loads(p.read_text("utf-8")) for p in sorted((contract.ROOT / "concepts").glob("*.json"))]
     before = [c.prompt for part in ("near", "far") for c in old[part]]
     fits = table("fits.json") if (args.out / "fits.json").exists() else None
-    entries, report = teacher.audit(read("raw.json"), table("belongs.json"), hierarchies, count, before, checked["limit"], read("choices.json"), fits)
-    report |= {"member check": checked, "answers were checked against their requests": fits is not None}
+    # Names of the replacement text are established before the encoder sees them. Its scores are reported and remove nothing.
+    established = (args.out / "inventories.json").exists()
+    entries, report = teacher.audit(read("raw.json"), table("belongs.json"), hierarchies, count, before, float("-inf") if established else checked["limit"], read("choices.json"), None if established else fits)
+    report |= {"member check": checked, "answers were checked against their requests": fits is not None, "the encoder removed names": not established}
     size = {k: v["categories"] for k, v in report["splits"].items()}
     report["ready"] = {
         "training categories": size["train"] >= NEEDED["train"], "near categories": size["near"] >= NEEDED["test"], "far categories": size["far"] >= NEEDED["test"],

@@ -24,6 +24,7 @@ from pathlib import Path
 from semantic_expansion.slots import inventory, teacher
 
 SOURCES = inventory.ROOT / "training" / "replacement"
+BUILT = SOURCES / "built"
 TYPES = {"H": "habitat", "F": "function", "O": "origin", "P": "period", "S": "structure", "B": "biology or physics", "C": "context of use", "Y": "style or class"}
 MOST_ANSWERS, LONGEST = 0.75, 12
 # These words say nothing about an answer, so they do not count as an echo.
@@ -212,19 +213,40 @@ def _requests(entry: Built, written: Sequence[tuple[str, str, list[str]]], alias
                 reject("request", category, reason, request=text, answers=answers)
             return
         used[frozenset(answers)] = text
-        entry.requests.append({"request": text, "types": types, "answers": answers})
+        entry.requests.append({"request": text, "types": types, "answers": [n for n in entry.names if n in answers]})
         if len(types) == 1:
             single.append((types, suffix, answers))
 
     for kind, suffix, answers in written:
         add(kind, suffix, answers)
     # Two properties at once. The answers are the names that have both, and they must be fewer than for each property.
-    for i, (a, first, names) in enumerate(list(single)):
-        for b, second, more in single[i + 1 :]:
+    alone = list(single)
+    for i, (a, first, names) in enumerate(alone):
+        for b, second, more in alone[i + 1 :]:
             both = [n for n in names if n in more]
             joined = f"{first} and {second}"
             if 2 <= len(both) < min(len(names), len(more)) and not re.search(r"\b(or|and)\b", f"{first} {second}") and len(f"{category} {joined}".split()) <= LONGEST:
                 add(a + b, joined, both, silent=True)
+    # One of two properties. Only texts that begin with the same word are joined, so the request stays plain English.
+    for i, (a, first, names) in enumerate(alone):
+        for b, second, more in alone[i + 1 :]:
+            either = [n for n in entry.names if n in names or n in more]
+            joined = f"{first} or {second}"
+            if len(either) > max(len(names), len(more)) and first.split()[0] == second.split()[0] and not re.search(r"\b(or|and)\b", f"{first} {second}") and len(f"{category} {joined}".split()) <= LONGEST:
+                add(f"{a}/{b}", joined, either, silent=True)
+
+
+def second_names(built: Sequence[Built], wordnet: WordNet) -> dict[str, list[str]]:
+    """By key, the names of the text that WordNet gives as other names of the same thing. Both directions."""
+    every = {teacher.key(n) for b in built for n in b.names}
+    out: dict[str, set[str]] = defaultdict(set)
+    for b in built:
+        for n in b.names:
+            k = teacher.key(n)
+            for other in ({teacher.key(a) for a in wordnet.aliases(n, b.category)} & every) - {k}:
+                out[k].add(other)
+                out[other].add(k)
+    return {k: sorted(v) for k, v in sorted(out.items())}
 
 
 def tables(built: Sequence[Built]) -> dict[str, dict]:
@@ -238,7 +260,8 @@ def tables(built: Sequence[Built]) -> dict[str, dict]:
 def summary(built: Sequence[Built], rejected: Sequence[Mapping]) -> dict:
     return {
         "categories": len(built), "names": sum(len(b.names) for b in built), "different names": len({teacher.key(n) for b in built for n in b.names}),
-        "requests": sum(len(b.requests) for b in built), "joined requests": sum(len(r["types"]) > 1 for b in built for r in b.requests),
+        "requests": sum(len(b.requests) for b in built), "requests with both of two properties": sum(len(r["types"]) == 2 for b in built for r in b.requests),
+        "requests with one of two properties": sum("/" in r["types"] for b in built for r in b.requests),
         "evidence": dict(Counter(e for b in built for e in b.evidence.values())),
         "rejected": {k: dict(Counter(re.sub(r"(second name) of .*", r"\1", r["reason"]) for r in rejected if r["kind"] == k)) for k in ("category", "name", "request", "answer")},
     }  # fmt: skip
@@ -251,11 +274,12 @@ def protected() -> set[tuple[str, ...]]:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--wordnet", type=Path, required=True, help="folder with index.noun and data.noun of WordNet 3.1")
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--out", type=Path, default=BUILT)
     args = parser.parse_args(argv)
-    built, rejected = build(sources(), protected(), WordNet(args.wordnet), None, withdrawn(), one_name())
+    wordnet = WordNet(args.wordnet)
+    built, rejected = build(sources(), protected(), wordnet, None, withdrawn(), one_name())
     args.out.mkdir(parents=True, exist_ok=True)
-    for name, data in {**tables(built), "rejected.json": rejected, "inventories.json": [vars(b) for b in built]}.items():
+    for name, data in {**tables(built), "rejected.json": rejected, "second-names.json": second_names(built, wordnet), "inventories.json": [vars(b) for b in built]}.items():
         (args.out / name).write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", "utf-8")
     print(json.dumps(summary(built, rejected), indent=1))
     return 0

@@ -87,6 +87,12 @@ def ends(key: str) -> list[str]:
     return [" ".join(own[i:]) for i in range(len(own))]
 
 
+def begins(key: str) -> list[str]:
+    """The key and all its shorter starts: "mango tree" gives "mango tree" and "mango"."""
+    own = key.split()
+    return [" ".join(own[:i]) for i in range(len(own), 0, -1)]
+
+
 def grams(key: str, longest: int = 6) -> set[str]:
     own = key.split()
     return {" ".join(own[i:j]) for i in range(len(own)) for j in range(i + 1, min(i + longest, len(own)) + 1)}
@@ -96,12 +102,14 @@ class Exposure:
     """How near is a name to everything that training reads?
 
     ``seen``: the same key is a training name. ``related``: another spelling, a broader or narrower name with the same
-    last words, or the name occurs in the text of a training prompt or request. ``absent``: none of these. Synonyms with
-    other words ("puma", "cougar") cannot be found by these rules.
+    last words, a name that begins with a whole training name or begins one ("mango", "mango tree"), or the name occurs in
+    the text of a training prompt or request. ``second`` holds other names of a kind ("puma", "cougar"), and a name with a
+    trained second name is related. ``absent``: none of these.
     """
 
-    def __init__(self, names: Collection[str], texts: Iterable[str] = ()):
-        self.names = set(names)
+    def __init__(self, names: Collection[str], texts: Iterable[str] = (), second: Mapping[str, Collection[str]] | None = None):
+        self.names, self.second = set(names), second or {}
+        self.begin = {b for k in self.names for b in begins(k)[1:]}
         self.forms = {f for k in self.names for f in _forms(k)}
         self.wider = {e for k in self.names for e in ends(k)[1:]}
         self.text = set().union(*(grams(t) for t in texts)) if texts else set()
@@ -109,7 +117,10 @@ class Exposure:
     def level(self, key: str) -> str:
         if key in self.names:
             return "seen"
-        near = not self.forms.isdisjoint(_forms(key)) or key in self.wider or key in self.text or any(e in self.names for e in ends(key)[1:])
+        near = (
+            not self.forms.isdisjoint(_forms(key)) or key in self.wider or key in self.begin or key in self.text
+            or any(e in self.names for e in (*ends(key)[1:], *begins(key)[1:])) or not self.names.isdisjoint(self.second.get(key, ()))
+        )  # fmt: skip
         return "related" if near else "absent"
 
 
