@@ -76,3 +76,39 @@ def test_scene_report_compares_equal_seeds():
     report = ec.scene_report(names, d)
     assert report["unchanged"]["distance_to_unchanged_same_seed"] == 0
     assert report["scenes"]["distance_to_unchanged_same_seed"] == report["scenes"]["spread"] == 10
+
+
+def test_a_listed_group_named_by_the_early_text_is_not_new():
+    result = run(None, plants={26: label("bromeliad"), 28: label("croton")})
+    arm = result["arms"]["plants"]["confirmed"]
+    assert arm["images_with_new"] == 2 and arm["corrected"]["images_with_new"] == 1
+    assert arm["corrected"]["named_by_the_early_text"] == {"26": ["tropical-plants.bromeliad"]}
+    assert (result["verdict"]["plants"], result["verdict_corrected"]["plants"]) == ("undecided", "fails")
+    # The same plant counts where the early text names another one, and in an arm without names.
+    assert run(None, plants={27: label("bromeliad")})["arms"]["plants"]["confirmed"]["corrected"]["images_with_new"] == 1
+    assert run({26: label("bromeliad")})["arms"]["scenes"]["confirmed"]["corrected"]["images_with_new"] == 1
+
+
+def test_a_weak_control_does_not_hide_its_damage():
+    bad = label()
+    bad["extra"]["technical_quality"] = "reduced"
+    result = run(None, random=dict.fromkeys(range(16, 23), bad), distance=0.02)
+    control = result["control"]
+    assert (control["strength"], control["damage_excessive"], control["fair"]) == ("weak", True, False)
+    assert result["properties"]["random"]["quality_reduced"] == 7
+    assert ec.control_properties(3.0, 0)["strength"] == "strong" and ec.control_properties(1.0, 3)["fair"]
+
+
+def test_new_plants_in_images_with_a_partly_kept_category_are_reported():
+    arm = run({16: label("papaya", category="partly")})["arms"]["scenes"]
+    assert arm["category"] == {"partly": 1, "yes": 15}
+    assert arm["confirmed"]["images_with_new"] == 0 and arm["confirmed"]["corrected"]["images_with_new_in_any_category_state"] == 1
+
+
+def test_the_stored_run_keeps_its_first_outcome_beside_the_corrected_one(tmp_path):
+    folder = Path(__file__).parents[1] / "results/krea2-early-composition"
+    ec.main([str(folder), "--output", str(tmp_path / "a.json")])
+    new, old = json.loads((tmp_path / "a.json").read_text("utf-8")), json.loads((folder / "analysis.json").read_text("utf-8"))
+    assert new["verdict"] == old["verdict"] == {"scenes": "fails", "random": "undecided", "plants": "undecided"}
+    assert new["verdict_corrected"] == {"scenes": "fails", "random": "undecided", "plants": "fails"}
+    assert new["comparisons"] == old["comparisons"] and new["control"]["damage_excessive"]

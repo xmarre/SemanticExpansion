@@ -80,10 +80,16 @@ def analyze(measured: Mapping, shown: Sequence[int], absent: Sequence[int]) -> d
         kind: round(stdev(row["mean"] for row in seeds.values()) / direction[kind]["named_change"], 3)
         for kind, seeds in measured["components"][BLOCK][STEP].items()
     }
+    # The direction is a contrast between names, and ``named_change`` is the whole change by one name along it. ``length`` is
+    # the contrasted change along the same direction. The two answer different questions, so both ratios are given.
+    contrasted = {
+        kind: round(stdev(row["mean"] for row in seeds.values()) / direction[kind]["length"], 3)
+        for kind, seeds in measured["components"][BLOCK][STEP].items() if "length" in direction[kind]
+    }  # fmt: skip
     return {
         "reading": "not_detectable" if any(stops.values()) else "permits_stage_2",
         "stops": stops, "primary": main, "split_cosine": {k: d["split_cosine"] for k, d in direction.items()},
-        "spread_over_named_change": spread, "non_members": list(NON_MEMBERS), "secondary": cells,
+        "spread_over_named_change": spread, "spread_over_contrasted_change": contrasted, "non_members": list(NON_MEMBERS), "secondary": cells,
     }  # fmt: skip
 
 
@@ -118,6 +124,58 @@ def effect_sizes(values: Mapping[str, Mapping[int, float]], shown: Sequence[int]
         "monstera_minus_best": round(area(*data[CALIBRATION]) - max(area(*data[k]) for k in controls), 3),
         "interval": interval(drawn[CALIBRATION] - best),
     }
+    return out
+
+
+def coupling(rows: Sequence[Sequence[float]], cosines: Sequence[Sequence[float]]) -> dict:
+    """How far the components of one cell are one shared quantity. ``rows`` is ``[seed, kind]``, calibration kind first."""
+    r, cosine = np.corrcoef(np.asarray(rows, float).T), np.asarray(cosines, float)
+    pairs = np.triu_indices(len(r), 1)
+    share = np.linalg.eigvalsh(r)[::-1] / len(r)
+    return {
+        "first_axis_share": round(float(share[0]), 3), "second_axis_share": round(float(share[1]), 3),
+        "median_abs_correlation": round(float(np.median(np.abs(r[pairs]))), 3), "max_abs_correlation": round(float(np.abs(r[pairs]).max()), 3),
+        "correlation_with_calibration": r[0].round(3).tolist(), "cosine_with_calibration": cosine[0].round(3).tolist(),
+        "pairs_more_correlated_than_their_directions": [int((np.abs(r[pairs]) > np.abs(cosine[pairs])).sum()), len(pairs[0])],
+    }  # fmt: skip
+
+
+def best_of_many(values: Mapping[str, Mapping[int, float]], shown: Sequence[int], absent: Sequence[int], draws: int = 20_000) -> dict:
+    """Chance that the best of all given values reaches the observed best area. Shuffled labels keep the values' dependence."""
+    x = np.array([[v[s] for s in (*shown, *absent)] for v in values.values()], float)
+    rank = np.array([[(np.sum(v < q) + np.sum(v <= q) + 1) / 2 for q in v] for v in x])
+    n, pairs, rng = len(shown), len(shown) * len(absent), np.random.default_rng(0)
+    areas = lambda pick: (rank[:, pick].sum(1) - n * (n + 1) / 2) / pairs  # noqa: E731
+    seen = areas(np.arange(n))
+    null = np.array([areas(rng.permutation(x.shape[1])[:n]) for _ in range(draws)])
+    p = lambda hits: round((int(hits.sum()) + 1) / (draws + 1), 3)  # noqa: E731
+    return {
+        "values": len(x), "best": list(values)[int(seen.argmax())], "area": round(float(seen.max()), 3),
+        "p_one_sided": p(null.max(1) >= seen.max() - 1e-9), "p_two_sided": p(np.abs(null - 0.5).max(1) >= np.abs(seen - 0.5).max() - 1e-9),
+    }  # fmt: skip
+
+
+def highest_positions(maps: Mapping[str, np.ndarray], seeds: Sequence[int], shown: Sequence[int], absent: Sequence[int], share: float = 0.05) -> dict:
+    """Where the highest positions lie, and what they separate, with and without the outer border and the mean over seeds."""
+    out = {}
+    for kind, raw in maps.items():
+        x = raw.astype(np.float64)
+        side = x.shape[1]
+        edge = np.zeros((side, side), bool)
+        edge[[0, -1]] = edge[:, [0, -1]] = True
+        edge, flat = edge.ravel(), x.reshape(len(x), -1)
+        count = int(np.ceil(share * flat.shape[1]))
+        row = {"uniform_border_share": round(float(edge.mean()), 4)}
+        for name, y in (("raw", flat), ("centered", flat - flat.mean(0))):
+            top = lambda z: dict(zip(seeds, np.sort(z, 1)[:, -count:].mean(1)))  # noqa: E731
+            separates = lambda v: round(area(np.array([v[s] for s in shown]), np.array([v[s] for s in absent])), 3)  # noqa: E731
+            row[name] = {
+                "border_share": round(float(edge[np.argsort(-y, 1)[:, :count]].mean()), 3),
+                "area": separates(top(y)), "area_without_border": separates(top(y[:, ~edge])),
+            }  # fmt: skip
+        row["mean_area"] = separates(dict(zip(seeds, flat.mean(1))))
+        row["mean_area_without_border"] = separates(dict(zip(seeds, flat[:, ~edge].mean(1))))
+        out[kind] = row
     return out
 
 
@@ -234,6 +292,7 @@ def secondary(measured: Mapping, groups: Mapping, regions: Mapping[int, dict], b
     return {
         "by_seed": {k: {str(s): round(v[s], 4) for s in seeds} for k, v in values.items()},
         "effect_sizes": effect_sizes(values, shown, absent), "detectable_area_rank_test": detectable_area(len(shown), len(absent)),
+        "images_in_correlations": len(used),
         "correlation_with_component": {k: {f: rank_correlation([v[s] for s in used], [x[s] for s in used]) for f, x in features.items()} for k, v in values.items()},
         "correlation_with_monstera_shown": {f: rank_correlation([float(s in shown) for s in used], [x[s] for s in used]) for f, x in features.items()},
         "within_scene": {k: within_groups(v, shown, absent, scene) for k, v in values.items()},
@@ -252,9 +311,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     groups = json.loads(args.labels.read_text("utf-8"))
-    measured = json.loads(args.measured.read_text("utf-8"))
-    measured = from_report(measured) if "cells" in measured or "measured" in measured else measured
+    report = json.loads(args.measured.read_text("utf-8"))
+    measured = from_report(report) if "cells" in report or "measured" in report else report
     result = analyze(measured, groups["shown"], groups["absent"])
+    if report.get("cells") and result["reading"] != "no_measurement":
+        if report["axes"]["kinds"][0] != CALIBRATION:
+            raise ValueError(f"the first kind must be {CALIBRATION}")
+        result["coupling"] = {
+            f"block {c['block']}, step {c['step']}, {name}": coupling(c[field], c["directions"]["cosine_between_kinds"])
+            for c in report["cells"] for name, field in (("mean", "components"), ("top", "highest"))
+        }  # fmt: skip
+        result["best_of_all_values"] = best_of_many({
+            f"block {b}, step {t}, {v}": {int(s): row[v] for s, row in kinds[CALIBRATION].items()}
+            for b, steps in measured["components"].items() for t, kinds in steps.items() for v in ("mean", "top")
+        }, groups["shown"], groups["absent"])  # fmt: skip
     if args.positions and result["reading"] != "no_measurement":
         lines = lambda path: [json.loads(x) for x in path.read_text("utf-8").splitlines() if x.strip()]  # noqa: E731
         z = np.load(args.positions)
@@ -265,10 +335,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         rows = {r["seed"]: i for i, r in index}
         d = np.load(args.scenes / "distances.npz")
         d = d[d.files[0]].astype(np.float64)[np.ix_([rows[s] for s in seeds], [rows[s] for s in seeds])]
+        maps = {k: cell[i].reshape(len(seeds), side, side) for i, k in enumerate(kinds)}
         result["secondary_analysis"] = secondary(
             measured, groups, {r["seed"]: r for r in lines(args.regions)}, {r["seed"]: r["bright_top"] for _, r in index},
-            dict(zip(seeds, scene_axes(d))), {k: cell[i].reshape(len(seeds), side, side) for i, k in enumerate(kinds)}, seeds,
+            dict(zip(seeds, scene_axes(d))), maps, seeds,
         )  # fmt: skip
+        result["highest_positions"] = highest_positions(maps, seeds, groups["shown"], groups["absent"])
     args.output.write_text(json.dumps(result, indent=1) + "\n", "utf-8")
     print(json.dumps({k: v for k, v in result.items() if k != "secondary"}, indent=1))
     return 0

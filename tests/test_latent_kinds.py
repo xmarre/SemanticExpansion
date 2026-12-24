@@ -103,3 +103,49 @@ def test_from_report_keeps_kinds_and_seeds_apart():
     assert out["components"]["10"]["2"]["pine"]["17"] == {"mean": 4, "top": 8}
     assert out["directions"]["10"]["2"]["pine"]["named_change"] == 2.5
     assert lk.analyze(lk.from_report({"measured": False, "replay": [{"seed": 16, "equal": True}]}), [16], [17])["reading"] == "no_measurement"
+
+
+def test_both_ratios_of_the_natural_spread_are_given():
+    data = measured(lambda s: -s)
+    for d in data["directions"]["10"]["2"].values():
+        d["length"] = 4.0
+    out = lk.analyze(data, SHOWN, ABSENT)
+    assert out["spread_over_named_change"]["monstera"] == pytest.approx(2 * out["spread_over_contrasted_change"]["monstera"], abs=2e-3)
+
+
+def test_coupling_shows_one_shared_quantity():
+    rng = np.random.default_rng(0)
+    shared = rng.normal(size=(24, 1))
+    rows = shared * [1, -1, 1] + 0.1 * rng.normal(size=(24, 3))
+    out = lk.coupling(rows, np.eye(3))
+    assert out["first_axis_share"] > 0.95 and out["correlation_with_calibration"][1] < -0.95
+    assert out["pairs_more_correlated_than_their_directions"] == [3, 3]
+
+
+def test_the_best_of_many_values_is_judged_as_the_best():
+    rng = np.random.default_rng(3)
+    values = {str(i): dict(enumerate(rng.normal(size=23))) for i in range(18)}
+    best = max(values, key=lambda k: lk.rank_test([values[k][s] for s in SHOWN], [values[k][s] for s in ABSENT])["area"])
+    out = lk.best_of_many(values, SHOWN, ABSENT, draws=2_000)
+    single = lk.rank_test([values[best][s] for s in SHOWN], [values[best][s] for s in ABSENT])
+    assert out["best"] == best and out["area"] == single["area"] and out["p_one_sided"] > 3 * single["p"]
+
+
+def test_a_border_that_is_high_in_every_image_is_found():
+    rng = np.random.default_rng(0)
+    maps = rng.normal(size=(23, 16, 16))
+    maps[:, 0] += 10
+    out = lk.highest_positions({"monstera": maps}, range(23), SHOWN, ABSENT)["monstera"]
+    assert out["raw"]["border_share"] == 1 and out["centered"]["border_share"] < 0.5
+
+
+def test_the_stored_measurement_keeps_its_stop(tmp_path):
+    root = Path(__file__).parents[1] / "results"
+    folder = root / "krea2-latent-kinds"
+    lk.main([str(folder / "components.turbo.json"), str(folder / "monstera_labels.json"), "--regions", str(folder / "regions.jsonl"),
+             "--positions", str(folder / "positions.block10-step2.npz"), "--scenes", str(root / "krea2-scene-repetition"), "--output", str(tmp_path / "o.json")])  # fmt: skip
+    new, old = json.loads((tmp_path / "o.json").read_text()), json.loads((folder / "analysis.json").read_text())
+    assert {k: new[k] for k in ("reading", "stops", "primary", "secondary", "spread_over_named_change")} == {
+        k: old[k] for k in ("reading", "stops", "primary", "secondary", "spread_over_named_change")
+    }  # fmt: skip
+    assert new["secondary_analysis"]["images_in_correlations"] == 23

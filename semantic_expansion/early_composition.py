@@ -2,6 +2,9 @@
 
 The deciding count covers confirmed listed plants. Plants outside the list, replacement of the default plant, hybrids
 and scene persistence are reported beside it and never merged with it.
+
+``verdict`` is the rule as fixed before the run. ``verdict_corrected`` leaves out plants that the early text itself named.
+Strength, damage and category are separate properties, and none hides another.
 """
 
 from __future__ import annotations
@@ -32,6 +35,13 @@ EARLY_GENERA = {
     "sugarcane": {"Saccharum"}, "tamarind": {"Tamarindus"},
 }  # fmt: skip
 
+# Listed groups that contain a plant of an early text. In the image with that text they are not new.
+EARLY_LISTED = {"pineapple": {"tropical-plants.bromeliad"}}
+# Listed plants of the same family as an early name, but another genus. They count, and are marked.
+EARLY_RELATIVES = {
+    "allamanda": {"tropical-plants.frangipani"}, "durian": {"tropical-plants.hibiscus", "tropical-plants.cacao"},
+}  # fmt: skip
+
 
 def verdict(new: Sequence[set[str]], seen: set[str]) -> str:
     """``new`` holds the new kinds of each image. ``fails`` means only that the threshold was not reached."""
@@ -59,6 +69,22 @@ def anchor(row: dict, wide: bool = False) -> bool:
     return bool(row["banana_like_plant"] or plants & (TALL if wide else {"tropical-plants.banana"}))
 
 
+def good(row: dict) -> bool:
+    return row["extra"]["technical_quality"] == "good"
+
+
+def control_properties(ratio: float, damaged: int) -> dict:
+    """Strength and damage of the random control, each on its own. ``reading`` is the single word of the first version,
+    in which a weak distance hides damage."""
+    strength = "weak" if ratio < 0.5 else "strong" if ratio > 2 else "matched"
+    excessive = damaged >= 4
+    return {
+        "distance_ratio": round(ratio, 3), "damaged_images": damaged, "strength": strength, "damage_excessive": excessive,
+        "fair": strength == "matched" and not excessive,
+        "reading": "weak" if strength == "weak" else "too_strong" if strength == "strong" or excessive else "fair",
+    }  # fmt: skip
+
+
 def genera(row: dict, listed: set[str]) -> set[str]:
     return {
         p["name"] for p in row["extra"]["plants"]
@@ -73,6 +99,8 @@ def analyze(rows: Mapping[str, dict[int, dict]], plan: dict, listed: set[str], a
     known = set().union(*(genera(r, listed) for r in plain.values()))
     names = [t.split(", ")[-1] for t in plan["early_texts"]["plants"]]
     keeps = lambda r: r["extra"]["category_adherence"] == "yes"  # noqa: E731
+    listed_by_text = {arm: [EARLY_LISTED.get(n, set()) if arm == "plants" else set() for n in names] for arm in ARMS}
+    relatives = {arm: [EARLY_RELATIVES.get(n, set()) if arm == "plants" else set() for n in names] for arm in ARMS}
     out, new = {"seeds": seeds, "arms": {}, "comparisons": {}}, {}
     for level, fields in (("confirmed", ("confirmed",)), ("with_probable", ("confirmed", "probable"))):
         shown = lambda r: {c for f in fields for c in r[f]} - usual  # noqa: B023, E731
@@ -87,7 +115,9 @@ def analyze(rows: Mapping[str, dict[int, dict]], plan: dict, listed: set[str], a
             "default_plant": sum(tall), "default_plant_wide": sum(anchor(r, True) for r in labels),
             "default_scene": sum(bool(e["default_scene"]) for e in extra),
             "hybrid_or_malformed": sum(bool(e["hybrid"] or e["malformed"]) for e in extra),
-            "good_quality": sum(e["technical_quality"] == "good" for e in extra), "category_kept": sum(map(keeps, labels)),
+            "good_quality": sum(map(good, labels)), "category_kept": sum(map(keeps, labels)),
+            "category": dict(Counter(e["category_adherence"] for e in extra)),
+            "damaged_images": sum(not keeps(r) or not good(r) for r in labels),
             "main_plant_state": dict(Counter(e["main_plant_state"] for e in extra)),
         }  # fmt: skip
         if arm != "unchanged":
@@ -96,6 +126,17 @@ def analyze(rows: Mapping[str, dict[int, dict]], plan: dict, listed: set[str], a
                 result[level] = {
                     "images_with_new": sum(map(bool, kinds)), "new": dict(Counter(k for x in kinds for k in x)),
                     "new_by_seed": {str(s): sorted(k) for s, k in zip(seeds, kinds) if k}, "formula": verdict(kinds, seen),
+                }  # fmt: skip
+                own = [k - o for k, o in zip(kinds, listed_by_text[arm])]
+                fields = ("confirmed",) if level == "confirmed" else ("confirmed", "probable")
+                shown = lambda r: {c for f in fields for c in r[f]} - usual  # noqa: B023, E731
+                any_category = [shown(rows[arm][s]) - shown(plain[s]) - o for s, o in zip(seeds, listed_by_text[arm])]
+                result[level]["corrected"] = {
+                    "images_with_new": sum(map(bool, own)), "new": dict(Counter(k for x in own for k in x)), "formula": verdict(own, seen),
+                    "named_by_the_early_text": {str(s): sorted(k & o) for s, k, o in zip(seeds, kinds, listed_by_text[arm]) if k & o},
+                    "same_family_as_the_early_text": {str(s): sorted(k & o) for s, k, o in zip(seeds, own, relatives[arm]) if k & o},
+                    "images_with_new_and_good_quality": sum(bool(k) and good(r) for k, r in zip(own, labels)),
+                    "images_with_new_in_any_category_state": sum(map(bool, any_category)),
                 }  # fmt: skip
             lost = [t and not a for t, a in zip([anchor(plain[s]) for s in seeds], tall)]
             result["replacement"] = {
@@ -126,14 +167,21 @@ def analyze(rows: Mapping[str, dict[int, dict]], plan: dict, listed: set[str], a
     for arm in ARMS:
         out["comparisons"][f"default_plant_unchanged_against_{arm}"] = paired([anchor(plain[s]) for s in seeds], [anchor(rows[arm][s]) for s in seeds])
     ratio = arms["random"]["latent_distance_median"] / arms["scenes"]["latent_distance_median"]
-    damaged = sum(not keeps(rows["random"][s]) or rows["random"][s]["extra"]["technical_quality"] != "good" for s in seeds)
-    control = "weak" if ratio < 0.5 else "too_strong" if ratio > 2 or damaged >= 4 else "fair"
+    control = control_properties(ratio, arms["random"]["damaged_images"])
     final = arms["scenes"]["confirmed"]["formula"] if arms["scenes"]["usable"] else "not_usable"
     if final == "works":
         won = out["comparisons"]["confirmed"]["scenes_against_random_new"]["p_first"] < 0.05
-        final = "unspecific" if not won else "works" if control == "fair" else "undecided"
-    out["control"] = {"distance_ratio": round(ratio, 3), "damaged_images": damaged, "reading": control}
+        final = "unspecific" if not won else "works" if control["fair"] else "undecided"
+    out["control"] = control
     out["verdict"] = {"scenes": final, "random": arms["random"]["confirmed"]["formula"], "plants": arms["plants"]["confirmed"]["formula"]}
+    # No early text of ``scenes`` or ``random`` names a plant, so only ``plants`` can differ.
+    out["verdict_corrected"] = {**out["verdict"], "plants": arms["plants"]["confirmed"]["corrected"]["formula"]}
+    out["properties"] = {
+        arm: {
+            "category_lost_in_part_or_whole": len(seeds) - arms[arm]["category_kept"], "quality_reduced": len(seeds) - arms[arm]["good_quality"],
+            "damage_excessive": arms[arm]["damaged_images"] >= 4, "latent_distance_median": arms[arm]["latent_distance_median"],
+        } for arm in ARMS
+    }  # fmt: skip
     return out
 
 
@@ -158,6 +206,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="folder with blind_labels.jsonl, blind_key.json, distances.npz and the run records")
     parser.add_argument("--plan", type=Path, default=root / "experiments" / "early-composition.json")
+    parser.add_argument("--output", type=Path, help="default: analysis_corrected.json in the folder")
     args = parser.parse_args(argv)
     lines = lambda path: [json.loads(x) for x in path.read_text("utf-8").splitlines() if x.strip()]  # noqa: E731
     plan = json.loads(args.plan.read_text("utf-8"))
@@ -174,8 +223,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     result = analyze(rows, plan, listed, application)
     stored = np.load(args.directory / "distances.npz")
     result["scene"] = scene_report([str(n) for n in stored["names"]], stored["distances"])
-    (args.directory / "analysis.json").write_text(json.dumps(result, indent=1) + "\n", "utf-8")
-    print(json.dumps({k: result[k] for k in ("verdict", "control", "comparisons", "scene")}, indent=1))
+    (args.output or args.directory / "analysis_corrected.json").write_text(json.dumps(result, indent=1) + "\n", "utf-8")
+    print(json.dumps({k: result[k] for k in ("verdict", "verdict_corrected", "properties", "control", "comparisons", "scene")}, indent=1))
     return 0
 
 

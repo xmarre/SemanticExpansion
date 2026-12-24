@@ -13,15 +13,14 @@ import numpy as np
 from semantic_expansion import scene_repetition
 
 CONTROL = "neutral"
-# Not accessible by name at the level confirmed, or already present in the generic images of the gap check.
-NOT_MISSING = {"monstera", "bird-of-paradise", "philodendron", "coconut-palm"}
 TALL = ("banana", "bird-of-paradise", "travellers-palm", "heliconia")
 ANCHORS = {"flag only": (), "rule": ("banana",), "wide": TALL}  # "rule" decides
 
 
-def missing_concepts(hierarchy: dict) -> set[str]:
-    prefix = hierarchy["hierarchy_id"] + "."
-    return {c["concept_id"] for c in hierarchy["concepts"] if not c["withheld"]} - {prefix + c for c in NOT_MISSING}
+def missing_concepts(hierarchy: dict, gap: dict) -> set[str]:
+    """Plants that the gap check draws by name and does not show in a generic image, at the label level of ``gap``."""
+    public = {c["concept_id"] for c in hierarchy["concepts"] if not c["withheld"]}
+    return public & set(gap["drawn_by_name"]) - set(gap["generic_clear"])
 
 
 def verdict(plants: dict[str, set[str]], anchor: int) -> str:
@@ -35,8 +34,12 @@ def verdict(plants: dict[str, set[str]], anchor: int) -> str:
     return "undecided"
 
 
-def analyze(rows: Sequence[dict], missing: set[str]) -> dict:
-    """``rows`` are four-level labels with an added ``context``."""
+def analyze(rows: Sequence[dict], missing: set[str], missing_lenient: set[str]) -> dict:
+    """``rows`` are four-level labels with an added ``context``.
+
+    ``missing`` is the set for confirmed plants, ``missing_lenient`` the one in which probable plants count everywhere:
+    in the named images, in the generic images and here.
+    """
     groups: dict[str, list[dict]] = defaultdict(list)
     for row in rows:
         groups[row["context"]].append(row)
@@ -50,7 +53,7 @@ def analyze(rows: Sequence[dict], missing: set[str]) -> dict:
             "confirmed": dict(confirmed.most_common()),
             "probable": dict(probable.most_common()),
             "missing_plants_confirmed": sorted(plants[context]),
-            "missing_plants_confirmed_or_probable": sorted((set(confirmed) | set(probable)) & missing),
+            "missing_plants_confirmed_or_probable": sorted((set(confirmed) | set(probable)) & missing_lenient),
             "anchor": {name: sum(_anchor(r, extra) for r in images) for name, extra in ANCHORS.items()},
             "plants_too_small": sum("too small" in r.get("note", "") for r in images),
         }
@@ -59,6 +62,7 @@ def analyze(rows: Sequence[dict], missing: set[str]) -> dict:
     lenient = {c: set(report[c]["missing_plants_confirmed_or_probable"]) for c in report}
     return {
         "verdict": verdict(plants, anchor["rule"]),
+        "missing_only_in_one_reading": {"confirmed": sorted(missing - missing_lenient), "with_probable": sorted(missing_lenient - missing)},
         "sensitivity": {
             "confirmed or probable": verdict(lenient, anchor["rule"]),
             **{f"anchor: {name}": verdict(plants, count) for name, count in anchor.items()},
@@ -101,6 +105,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("labels", type=Path)
     parser.add_argument("key", type=Path, help="JSON: run and image name to blind id")
+    parser.add_argument("--gap", type=Path, default=root / "results" / "krea2-gap-check", help="folder with analysis_v2.primary.json and analysis_v2.lenient.json")
     parser.add_argument("--distances", type=Path, help="scene distances with image names, .npz")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
@@ -110,7 +115,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error("labels and key do not hold the same images")
     rows = [{**labels[blind], "context": name.split(".")[-2]} for name, blind in key.items()]
     hierarchy = json.loads((root / "concepts" / "tropical-plants.json").read_text("utf-8"))
-    result = analyze(rows, missing_concepts(hierarchy))
+    missing = [missing_concepts(hierarchy, json.loads((args.gap / f"analysis_v2.{x}.json").read_text("utf-8"))) for x in ("primary", "lenient")]
+    result = analyze(rows, *missing)
     if args.distances:
         with np.load(args.distances) as stored:
             result["scene_distance"] = scene_report(stored["names"].tolist(), stored["distances"].astype(np.float64))
