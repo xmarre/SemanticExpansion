@@ -50,23 +50,31 @@ def save(states: dict, path: Path, index: int) -> None:
 
 
 def _held_out_scores(x: np.ndarray, y: np.ndarray, groups: np.ndarray, ridge: float):
-    """Return a function that maps targets to leave-one-group-out ridge predictions."""
-    x = x - x.mean(0)
-    x = x / np.where(x.std(0) > 0, x.std(0), 1.0)
-    kernel = x @ x.T
-    scale = np.trace(kernel) / len(x)
-    # The constant term acts as an intercept with a weak penalty.
-    kernel = kernel / (scale if scale > 0 else 1.0) + 100.0
-    hat = np.linalg.solve(kernel + ridge * np.eye(len(x)), kernel).T
-    members = [np.flatnonzero(groups == g) for g in np.unique(groups)]
-    inverses = [np.linalg.inv(np.eye(len(m)) - hat[np.ix_(m, m)]) for m in members]
+    """Return a function that maps targets ``(samples, classes)`` to leave-one-group-out ridge predictions.
+
+    Center, spread and scale of the features and the weight of each class come from the training samples of each fold.
+    Each class has equal weight in a fold, so that a frequent class does not win by frequency.
+    """
+    if len(np.unique(groups)) < 2:
+        raise ValueError("a held-out prediction needs at least two groups")
+    folds = []
+    for g in np.unique(groups):
+        out, rest = groups == g, groups != g
+        spread = x[rest].std(0)
+        z = (x - x[rest].mean(0)) / np.where(spread > 0, spread, 1.0)
+        inner, outer = z[rest] @ z[rest].T, z[out] @ z[rest].T
+        scale = np.trace(inner) / rest.sum()
+        scale = scale if scale > 0 else 1.0
+        # The constant term acts as an intercept with a weak penalty.
+        weights = np.linalg.solve(inner / scale + 100.0 + ridge * np.eye(rest.sum()), (outer / scale + 100.0).T).T
+        folds.append((out, rest, weights))
 
     def scores(targets: np.ndarray) -> np.ndarray:
-        residual = targets - hat @ targets
-        out = np.empty_like(targets)
-        for m, inverse in zip(members, inverses):
-            out[m] = targets[m] - inverse @ residual[m]
-        return out
+        result = np.empty(targets.shape, float)
+        for out, rest, weights in folds:
+            total = targets[rest].sum(0)
+            result[out] = weights @ (targets[rest] / np.where(total > 0, total, 1.0))
+        return result
 
     return scores
 
@@ -107,9 +115,7 @@ def predict(
     scores = _held_out_scores(x, y, group[keep], ridge)
 
     def accuracy(target: np.ndarray) -> float:
-        onehot = np.eye(len(kept_names))[target]
-        # Equal class weight, so that a frequent concept does not win by frequency.
-        return balanced_accuracy(target, scores(onehot / onehot.sum(0)).argmax(1))
+        return balanced_accuracy(target, scores(np.eye(len(kept_names))[target]).argmax(1))
 
     observed = accuracy(y)
     rng = np.random.default_rng(seed)

@@ -177,7 +177,11 @@ def _by_block(session: Session) -> dict[int, torch.Tensor]:
 
 
 def contrast(changes: torch.Tensor) -> torch.Tensor:
-    """Return for each kind the mean change over seeds minus the mean of this value over the other kinds."""
+    """Return for each kind the mean change over seeds minus the mean of this value over the other kinds.
+
+    The results sum to zero over the kinds. One kind therefore depends on the choice of the others, and some negative
+    cosines between kinds follow from the formula alone.
+    """
     mean = changes.mean(1)
     return mean - (mean.sum(0, keepdim=True) - mean) / (len(mean) - 1)
 
@@ -193,20 +197,53 @@ def directions(changes: torch.Tensor) -> tuple[torch.Tensor, dict]:
     units = whole / length[:, None]
     first, second = (contrast(part) for part in (changes[:, :half], changes[:, half:]))
     first, second = first / first.norm(dim=1, keepdim=True), second / second.norm(dim=1, keepdim=True)
-    # The second value uses only directions from the other half of the seeds.
+    # The next two values use only directions from the other half of the seeds. The first is the whole change by one name.
+    # The second is its contrasted change, and only this one can be compared with ``length``.
     held_out = torch.cat([torch.einsum("ksd,kd->ks", changes[:, :half], second), torch.einsum("ksd,kd->ks", changes[:, half:], first)], 1)
+    contrasted = ((contrast(changes[:, :half]) * second).sum(1) + (contrast(changes[:, half:]) * first).sum(1)) / 2
     along = torch.einsum("ksd,jd->ksj", changes, units)
+    raw, raw_halves = changes.mean(1), [changes[:, :half].mean(1), changes[:, half:].mean(1)]
+    cosine = torch.nn.functional.cosine_similarity
     return units, {
         "length": length.tolist(),
         "half_cosine": (first * second).sum(1).tolist(),
         "mean_change_along": along.mean(1).diagonal().tolist(),
         "mean_change_along_other_half": held_out.mean(1).tolist(),
+        "mean_contrast_along_other_half": contrasted.tolist(),
         "change_along": along.tolist(),
         "cosine_between_kinds": (units @ units.T).tolist(),
+        # The same without the contrast: the mean change by each name, whatever the other kinds are.
+        "raw_length": raw.norm(dim=1).tolist(),
+        "raw_half_cosine": cosine(*raw_halves, dim=1).tolist(),
+        "raw_cosine_between_kinds": cosine(raw[:, None], raw[None], dim=-1).tolist(),
     }
 
 
 def summary(values: torch.Tensor, share: float) -> tuple[torch.Tensor, torch.Tensor]:
-    """Return the mean over positions and the mean of the highest ``share`` of positions."""
+    """Return the mean over positions and the mean of the highest ``share`` of positions.
+
+    The highest positions are not centered: places that are high in every image count. ``positions`` separates them.
+    """
     count = max(1, math.ceil(share * values.shape[-1]))
     return values.double().mean(-1), values.double().topk(count, dim=-1).values.mean(-1)
+
+
+def positions(values: torch.Tensor, share: float, grid: tuple[int, int]) -> dict:
+    """Describe the highest ``share`` of positions of ``values`` ``(seeds, kinds, positions)`` with and without fixed places.
+
+    ``highest_centered`` first subtracts the mean over all given seeds at each position. ``border_share`` is the part of
+    the highest positions on the outer ring of the ``grid`` (rows, columns), for each kind, against ``border_expected``.
+    """
+    rows, columns = grid
+    if values.shape[0] < 2 or values.shape[-1] != rows * columns:
+        raise ValueError(f"needs two seeds and {rows}x{columns} positions, got {tuple(values.shape)}")
+    border = torch.zeros(rows, columns, dtype=torch.double, device=values.device)
+    border[[0, -1]] = border[:, [0, -1]] = 1
+    border, raw = border.flatten(), values.double()
+    centered = raw - raw.mean(0)
+    count = max(1, math.ceil(share * values.shape[-1]))
+    place = {name: border[x.topk(count, dim=-1).indices].mean((0, 2)).tolist() for name, x in (("raw", raw), ("centered", centered))}
+    return {
+        "highest_centered": centered.topk(count, dim=-1).values.mean(-1).tolist(),
+        "border_share": place, "border_expected": border.mean().item(),
+    }  # fmt: skip

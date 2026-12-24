@@ -11,7 +11,7 @@ import torch
 
 from semantic_expansion import records
 from semantic_expansion.backends import krea2 as k2
-from semantic_expansion.interventions import amplify, attention, checks, compile, components, design, geometry, namespace, probe, run, score
+from semantic_expansion.interventions import amplify, attention, checks, compile, components, design, geometry, namespace, probe, recheck, run, score
 from semantic_expansion.interventions.rows import PromptRows, plan_rows, stack_plans
 from semantic_expansion.interventions.session import AttentionCut, Capture, Session, Site, StateEdit, donor_lookup
 from semantic_expansion.interventions.values import row_writer, tap_permutation
@@ -368,14 +368,28 @@ def test_probe_finds_signal_and_accepts_noise():
 def test_probe_left_out_prediction_matches_refitting():
     rng = np.random.default_rng(1)
     x, y, groups = rng.normal(size=(12, 5)), rng.normal(size=(12, 1)), np.arange(12) // 3
+    y = np.abs(y)
     actual = probe._held_out_scores(x, y, groups, 1.0)(y)
-    z = (x - x.mean(0)) / x.std(0)
-    kernel = z @ z.T
-    kernel = kernel / (np.trace(kernel) / 12) + 100.0
     for g in range(4):
         out, rest = groups == g, groups != g
-        weights = np.linalg.solve(kernel[np.ix_(rest, rest)] + np.eye(rest.sum()), y[rest])
+        z = (x - x[rest].mean(0)) / x[rest].std(0)
+        kernel = z @ z.T
+        kernel = kernel / (np.trace(kernel[np.ix_(rest, rest)]) / rest.sum()) + 100.0
+        weights = np.linalg.solve(kernel[np.ix_(rest, rest)] + np.eye(rest.sum()), y[rest] / y[rest].sum(0))
         np.testing.assert_allclose(actual[out], kernel[np.ix_(out, rest)] @ weights, atol=1e-6)
+    with pytest.raises(ValueError, match="two groups"):
+        probe._held_out_scores(x, y, np.zeros(12), 1.0)
+
+
+def test_probe_prediction_uses_only_training_samples():
+    rng = np.random.default_rng(2)
+    x, y, groups = rng.normal(size=(12, 5)), np.eye(3)[np.arange(12) % 3], np.arange(12) // 3
+    before = probe._held_out_scores(x, y, groups, 1.0)(y)
+    # Another image of the left-out group and its label must not change the prediction for its neighbor.
+    x[1], y[1] = 1e3 * rng.normal(size=5), [1, 0, 0]
+    after = probe._held_out_scores(x, y, groups, 1.0)(y)
+    np.testing.assert_allclose(after[[0, 2]], before[[0, 2]], rtol=1e-9)
+    assert not np.allclose(after[3:], before[3:])
 
 
 def test_probe_storage_keeps_large_values(tmp_path):
@@ -1670,12 +1684,45 @@ def test_directions_leave_out_the_common_change_and_compare_halves():
     along = torch.tensor(found["change_along"])
     assert along.shape == (3, 8, 3)
     assert found["mean_change_along"] == pytest.approx([float(along[k, :, k].mean()) for k in range(3)])
+    # The whole change also holds what all names share. Only the contrasted change has the scale of the direction.
+    assert found["mean_contrast_along_other_half"] == pytest.approx(found["length"], rel=0.05)
+    assert recheck.contrast_along_other_half(found) == pytest.approx(found["mean_contrast_along_other_half"], rel=1e-6)
+    assert min(found["raw_length"]) > 10 * max(found["length"])
+    assert torch.tensor(found["raw_cosine_between_kinds"]).min() > 0.9 > 0 > torch.tensor(found["cosine_between_kinds"]).min()
     unrelated = torch.randn(3, 8, 400, generator=generator).double()
+    noisy = components.directions(unrelated)[1]
+    assert recheck.contrast_along_other_half(noisy) == pytest.approx(noisy["mean_contrast_along_other_half"], rel=1e-6)
     assert max(map(abs, components.directions(unrelated)[1]["half_cosine"])) < 0.4
     with pytest.raises(ValueError, match="no length"):
         components.directions(torch.ones(3, 8, 4).double())
     mean, highest = components.summary(torch.arange(100.0)[None, None], 0.05)
     assert mean.item() == 49.5 and highest.item() == 97
+
+
+def test_contrast_couples_unrelated_kinds():
+    changes = torch.eye(5, 32)[:, None].expand(5, 4, 32).double()
+    assert components.contrast(changes).sum(0).abs().max() < 1e-12
+    cosine = torch.tensor(components.directions(changes)[1]["cosine_between_kinds"])
+    assert cosine[0, 1:].tolist() == pytest.approx([-1 / 4] * 4)
+
+
+def test_highest_positions_separate_fixed_places_from_images():
+    generator = torch.Generator().manual_seed(0)
+    values = torch.randn(6, 2, 400, generator=generator) * 0.1
+    # The first kind has a border that is high in every image. One image has a high place inside.
+    grid = values.view(6, 2, 20, 20)
+    grid[:, 0, 0] += 50
+    grid[2, 0, 5, 4:14] += 5
+    found = components.positions(values, 0.025, (20, 20))
+    highest, centered = components.summary(values, 0.025)[1], torch.tensor(found["highest_centered"])
+    assert found["border_expected"] == pytest.approx(76 / 400)
+    assert found["border_share"]["raw"][0] == 1 and found["border_share"]["raw"][1] < 0.5
+    assert found["border_share"]["centered"][0] < 0.5
+    assert centered[:, 0].argmax() == 2 and centered[2, 0] > 4 and centered[[0, 1, 3, 4, 5], 0].max() < 1
+    assert highest[:, 0].min() > 49 and highest[2, 0] < 51
+    for wrong in (values[:1], values[..., :-1]):
+        with pytest.raises(ValueError, match="two seeds"):
+            components.positions(wrong, 0.025, (20, 20))
 
 
 def known_images(folder, sampler, seeds, size=2):
@@ -1734,6 +1781,18 @@ def test_components_measure_only_after_an_exact_replay(transformer, tmp_path, mo
     values = maps["projection"][1, 1].swapaxes(0, 1)
     np.testing.assert_allclose(values.mean(-1), cell["components"], rtol=1e-4, atol=1e-5)
     np.testing.assert_allclose(values.max(-1), cell["highest"], rtol=1e-5)
+    np.testing.assert_allclose((values - values.mean(0)).max(-1), cell["highest_centered"], rtol=1e-3, atol=1e-5)
+    # The stored files give the same values again, with the labels of the images added.
+    (tmp_path / "labels.json").write_text(json.dumps({"shown": [16, 18], "absent": [17, 19]}), "utf-8")
+    command = [str(out / "components.turbo.json"), str(out / "positions.turbo.npz"), "--labels", str(tmp_path / "labels.json"), "--output", str(tmp_path / "again.json")]
+    assert recheck.main(command) == 0
+    again = json.loads((tmp_path / "again.json").read_text("utf-8"))["cells"][3]
+    np.testing.assert_allclose(again["highest_centered"], cell["highest_centered"], atol=1e-3)
+    assert again["border_share"]["raw"] == pytest.approx(cell["border_share"]["raw"], abs=1e-4)
+    expected = cell["directions"]["mean_contrast_along_other_half"]
+    np.testing.assert_allclose(again["mean_contrast_along_other_half"], expected, rtol=1e-3, atol=1e-3)
+    area = np.mean([a > b for a in values[[0, 2], 0].mean(-1) for b in values[[1, 3], 0].mean(-1)])
+    assert again["separation"]["mean"]["monstera"]["area"] == pytest.approx(area)
     # Rebuild one direction and one projection without the tool.
     changes = components.Reader(sampler, "tropical plants", [1, 3], [1, 2]).changes([40, 41, 42, 43], list(plan["kinds"].values()), "block.00.text")
     unit = components.contrast(changes[3, 2])[1]

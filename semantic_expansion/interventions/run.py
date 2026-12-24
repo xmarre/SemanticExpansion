@@ -659,14 +659,18 @@ def run_components(args, root: Path, parser: argparse.ArgumentParser) -> int:
     report["axes"] = {
         "kinds": kinds, "direction_seeds": fit, "measured_seeds": measured,
         "change_along": "changed kind, direction seed, direction", "components": "measured seed, kind", "highest": "measured seed, kind",
+        "highest_centered": "measured seed, kind", "border_share": "kind",
     }  # fmt: skip
     report["cells"] = []
+    rows, columns = (n // PIXELS_PER_TOKEN for n in (sampler.config.height, sampler.config.width))
     for block, step in cells:
         mean, highest = components.summary(values[block, step], plan["highest_share"])
         report["cells"].append(
-            {"block": block, "step": step, "directions": built[block, step][1], "components": mean.tolist(), "highest": highest.tolist()}
-        )
-    rows, columns = (n // PIXELS_PER_TOKEN for n in (sampler.config.height, sampler.config.width))
+            {
+                "block": block, "step": step, "directions": built[block, step][1], "components": mean.tolist(), "highest": highest.tolist(),
+                **components.positions(values[block, step], plan["highest_share"], (rows, columns)),
+            }
+        )  # fmt: skip
     # Positions go from left to right, and then from the top row to the bottom row.
     maps = torch.stack([torch.stack([values[b, t].transpose(0, 1) for t in reader.steps]) for b in reader.blocks])
     np.savez_compressed(
