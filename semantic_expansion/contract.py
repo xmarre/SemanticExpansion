@@ -1,7 +1,8 @@
 """Shared evaluation contract: version, seed registry, donor exclusion and held-out names.
 
-A plan states the contract version that it was written for. ``check_plan`` refuses a plan of another version, so an
-experiment cannot start from a branch that holds older rules. Rules in words: ``docs/evaluation-protocol.md``.
+A plan states the contract version that it was written for. ``check_plan`` refuses a plan that is newer than the branch,
+so an experiment cannot start from a branch that holds older rules. A new minor version only adds seeds, families or
+checks, so plans of earlier minor versions stay valid. A new major version changes rules and refuses older plans. Rules in words: ``docs/evaluation-protocol.md``.
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ from collections.abc import Collection, Iterable, Mapping, Sequence
 from functools import lru_cache
 from pathlib import Path
 
-VERSION = "2.1"
+VERSION = "2.4"
 ROOT = Path(__file__).resolve().parents[1]
 DATA = Path(__file__).resolve().parent / "contracts"
 PURPOSES = ("development", "calibration", "confirmatory", "heldout")
@@ -124,6 +125,29 @@ def used_seeds(root: Path) -> dict[int, set[str]]:
     return found
 
 
+def unregistered_seeds(root: Path) -> dict[int, list[str]]:
+    """Committed seeds without a registered use, with the files that name them.
+
+    A plan in ``experiments`` may name reserved seeds of its own experiment before it runs. A result may not, because
+    its seeds are used and the registry must say so.
+    """
+    def planned(where: str, seed: int) -> bool:
+        path = root / where
+        if not where.startswith("experiments/") or path.suffix != ".json":
+            return False
+        plan = json.loads(path.read_text("utf-8"))
+        block = plan.get("evaluation") if isinstance(plan, dict) else None
+        return isinstance(block, dict) and block.get("experiment") in allocation(seed)["experiments"]
+
+    missing = {}
+    for seed, files in sorted(used_seeds(root).items()):
+        status = (allocation(seed) or {}).get("status")
+        bad = [] if status in ("used", "claimed") else sorted(f for f in files if status != "reserved" or not planned(f, seed))
+        if bad:
+            missing[seed] = bad
+    return missing
+
+
 # Donors
 
 def families(hierarchy: Mapping) -> dict:
@@ -219,9 +243,16 @@ def load_hierarchies(root: Path = ROOT) -> dict[str, dict]:
 
 # Plans
 
+def _covers(version: object) -> bool:
+    """True for the same major version and an equal or earlier minor version."""
+    found = re.fullmatch(r"(\d+)\.(\d+)", version) if isinstance(version, str) else None
+    major, minor = map(int, VERSION.split("."))
+    return bool(found) and int(found[1]) == major and int(found[2]) <= minor
+
+
 def check_plan(plan: Mapping, hierarchies: Mapping[str, Mapping] | None = None) -> None:
     """Check the ``evaluation`` block of an experiment plan before anything runs."""
-    if plan.get("contract") != VERSION:
+    if not _covers(plan.get("contract")):
         raise ContractError(f"the plan needs contract {plan.get('contract')!r}, this branch has {VERSION!r}")
     if unknown := plan.keys() - PLAN_FIELDS:
         raise ContractError(f"unknown fields {sorted(unknown)}")
@@ -266,8 +297,7 @@ def main(argv: list[str] | None = None) -> int:
             plan = json.loads(args.path.read_text("utf-8"))
             check_plan(plan.get("evaluation", {}))
         else:
-            missing = {s: sorted(w) for s, w in sorted(used_seeds(args.root).items()) if (allocation(s) or {}).get("status") not in ("used", "claimed")}
-            if missing:
+            if missing := unregistered_seeds(args.root):
                 raise ContractError(f"seeds without a registered use: {missing}")
     except (ContractError, OSError, json.JSONDecodeError) as error:
         print(error, file=sys.stderr)

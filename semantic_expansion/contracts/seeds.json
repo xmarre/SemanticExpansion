@@ -108,6 +108,16 @@
     },
     {
       "first": 2104,
+      "last": 2119,
+      "purpose": "development",
+      "status": "reserved",
+      "experiments": [
+        "krea2-semantic-slots"
+      ],
+      "note": "Image panel after training of semantic slots."
+    },
+    {
+      "first": 2120,
       "last": 2199,
       "purpose": "development",
       "status": "reserved",
