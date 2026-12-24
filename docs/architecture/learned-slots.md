@@ -14,8 +14,23 @@ Can a small trained module add a specific, valid kind to a generic Krea 2 prompt
 | Copied or sampled differences transfer | Rejected for linear differences, also with the true category centre |
 | **The frozen encoder supplies the kinds of an unseen category to a module trained on lists** | **Not supported.** Only the category itself carries over |
 | 102 categories are enough | Open. Not separable from a missing general operation |
+| The frozen encoder knows the kinds | Confirmed later, see below |
 
-**What changes.** The loss names the answer for each training category. That is enough to store a list, and nothing in it rewards the use of the encoder's own knowledge. More steps or a larger adapter address neither point. The next question is whether the encoder holds a usable choice of kinds at all. That needs an inference-only measurement and no training. If the choice is there, the encoder can supply targets for far more categories. The recommended step and its outcomes are in the [result](../results/krea2-semantic-slots.md#revised-assessment-and-next-step).
+**What changes.** The loss names the answer for each training category. That is enough to store a list, and nothing in it rewards the use of the encoder's own knowledge. More steps or a larger adapter address neither point. 
+
+### What the frozen encoder can supply
+
+A [measurement without training](../results/krea2-encoder-knowledge.md) followed:
+
+| Question | Answer |
+|---|---|
+| Does the encoder know the kinds? | Yes. 13 valid kinds per list in the median category |
+| Does it choose among them? | Narrowly. About 2 to 3 effective kinds when asked for one |
+| Can Krea 2's template reach them at the place of the slots? | Yes with a text request, depending on the wording. Hardly without one. The system text is not the barrier |
+| Is the choice in the taps that Krea 2 reads? | Only in the late ones, from tap 26 on |
+| Was the training loss right? | No. A valid name outside the targets costs 0.73, and the category average 0.37 |
+
+**Revised design rules.** (1) Use the encoder's knowledge as a set and not as a distribution. (2) Do not punish valid kinds outside the targets. (3) First find out whether the image model can use a row that has its identity only in the late taps. This decides between one pass and a design that feeds the choice back as a continuous input. The proposed test is in the [result](../results/krea2-encoder-knowledge.md#recommended-next-experiment).
 
 The rest of this report is the design before the run, with its estimates. Measured: 52 min of training for 2,000 steps, against an estimate of 15 to 35.
 

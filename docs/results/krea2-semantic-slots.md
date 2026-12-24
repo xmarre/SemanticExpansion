@@ -1,6 +1,6 @@
 # Learned semantic slots on Krea 2: first trained module
 
-**Result: the module learned its training names and did not transfer to unseen categories.** It carries the *category* of an unseen prompt over, but no specific kind. No image was generated. Protocol: [`krea2-semantic-slots.md`](../experiments/krea2-semantic-slots.md). Numbers, rounded: [`encoder-adapter.json`](../../results/krea2-semantic-slots/encoder-adapter.json) and [`first-part.json`](../../results/krea2-semantic-slots/first-part.json).
+**Result: the module learned its training names and did not transfer to unseen categories.** It carries the *category* of an unseen prompt over, but no listed kind. The measure cannot recognize a valid kind that the lists lack ([later check](krea2-encoder-knowledge.md#the-failed-module-again)), but the states also lie nearer to the category average than such names do. No image was generated. Protocol: [`krea2-semantic-slots.md`](../experiments/krea2-semantic-slots.md). Numbers, rounded: [`encoder-adapter.json`](../../results/krea2-semantic-slots/encoder-adapter.json) and [`first-part.json`](../../results/krea2-semantic-slots/first-part.json).
 
 ## Result of `encoder-adapter`
 
@@ -58,10 +58,10 @@ The fixed rule takes the step with the best development hit rate, which is step 
 |---|---|---|
 | Optimization failure | **Excluded** for the training task | Loss 0.84 to 0.16, below the category average (0.36). Finite values, no instability. The loss is almost flat after step 1,400 |
 | Training categories not learned | **Excluded** for names used in training, at 31% (evaluated) to 59% (last step). **Not learned as sets:** 2,246 hits in all training categories, and 0 on the withheld fifth of the names | Expected with this loss, which pulls every seed to a listed name and so away from withheld ones |
-| Diversity collapse | **Partial, not the main cause** | Seeds lie a third as far apart as real names, on seen categories too, where names are still reached. A collapse alone would give one clear kind. Here the states match no kind |
+| Diversity collapse | **Partial, not the main cause** | Seeds lie a third as far apart as real names, on seen categories too, where names are still reached. A collapse alone would give one clear kind. Here the states match no listed kind |
 | No transfer to unseen categories | **Shown** at step 500 for this module, list and loss | 0.8% and 0%, against 31% on seen categories |
 | Representation mismatch | **Not excluded, unlikely as main cause** | Real names pass the slot path (165 of 165). Most taps are in the range of real names. The first tap is 1.7 times too long, with 21% outside the range, and the last one has 10% outside |
-| Too little supervision (102 categories) | **Cannot be separated** from a missing general operation | Needs many more categories. See the next step |
+| Too little supervision (102 categories) | **Cannot be separated** from a missing general operation | Needs many more categories. The loss is also misaligned: a valid name outside the targets costs twice as much as the category average ([check](krea2-encoder-knowledge.md#the-failed-module-again)) |
 
 **Interpretation (hypothesis).** The module learned a lookup: category in, one of the listed names out. For an unknown category it has no list and falls back to a typical member. The frozen encoder processes the slot rows, but nothing in the loss makes the module use what the encoder knows about an unseen category.
 
@@ -81,9 +81,9 @@ The process itself used at most 14.1 GB allocated and 18.5 GB reserved. The larg
 
 - **Encoder slots that are trained on name lists are not worth more runs in this form.** The result does not reject learned slots in general.
 - **The three comparison arms are not recommended now.** `encoder-adapter-half` compares two values near zero on unseen categories, so it cannot show whether more categories help. `direct` can only store lists. `encoder-inputs` cannot store a list for each category and stays the only informative one, but it costs about an hour and has no positive sign.
-- **The open premise is the encoder itself.** The design assumes that the frozen language model can supply kinds of an unseen category. This was never measured.
+- **The open premise was the encoder itself.** The design assumes that the frozen language model can supply kinds of an unseen category.
 
-**Recommended: measure that premise first.** Let the frozen encoder continue generic prompts of the 12 development categories with its own output matrix, which is [present in the local file](../architecture/frozen-text-encoder.md). Count valid and different kinds against the lists. No training, no images, no download. Estimate: below 10 minutes on the GPU. It is built and not run: [protocol](../experiments/krea2-encoder-knowledge.md).
+**This premise is now measured: [the encoder knows many kinds and chooses few](krea2-encoder-knowledge.md).** That result holds the current recommendation. The plan before it was: Let the frozen encoder continue generic prompts of the 12 development categories with its own output matrix, which is [present in the local file](../architecture/frozen-text-encoder.md). Count valid and different kinds against the lists. No training, no images, no download. Estimate: below 10 minutes on the GPU. [Protocol](../experiments/krea2-encoder-knowledge.md).
 
 | Outcome | Consequence |
 |---|---|

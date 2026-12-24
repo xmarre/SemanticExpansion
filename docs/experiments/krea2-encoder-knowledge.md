@@ -1,6 +1,6 @@
 # Which kinds does Krea 2's frozen text encoder know, and can Krea 2 reach them?
 
-**Status: approved by the project owner on 2026-12-24 for one run, not run yet.** Prompts, categories, metrics, limits and readings below are fixed before the run. No training, no images, no download.
+**Status: complete (2026-12-24). [Result](../results/krea2-encoder-knowledge.md).** Prompts, categories, metrics, limits and readings below were fixed before the run. No training, no images, no download.
 
 ## Why
 
@@ -112,7 +112,7 @@ python -m semantic_expansion.slots.knowledge measure --text-encoder <encoder.saf
 python -m semantic_expansion.slots.knowledge judge --labels <labels.jsonl> --out <folder>
 ```
 
-Estimate: 5 to 8 minutes, below 20 GB. The deciding parts run first. The repetition starts no further category after 7 minutes. The folder of the slot run is only read. The hashes of both model files are taken before and after.
+Estimate before the run: 5 to 8 minutes, below 20 GB. Measured: 11.7 minutes, and the repetition did not start. The deciding parts run first. The repetition starts no further category after 7 minutes. The folder of the slot run is only read. The hashes of both model files are taken before and after.
 
 ## Left out
 
