@@ -50,19 +50,18 @@ A branch passes when `python -m semantic_expansion.contract files` prints `ok` a
 
 ## State after the corrections
 
-| Branch | Revision | Contract | Lacks from PR 1 | Lacks from PR 2 |
-|---|---|---|---|---|
-| PR 2 | `d360d08` | 2.1 | Contracts 2.2 to 2.4, documents | – |
-| PR 3 | `5c0bd33` | 2.1 | The same | `d360d08` |
-| PR 4 | `9641ca4` | 2.1 | The same | `d360d08` |
-| PR 5 | `3a95893` | 2.3 | Contract 2.4, documents | `d360d08` |
+| Branch | Revision | Contract | Open |
+|---|---|---|---|
+| PR 2 | `3a09510` | 2.4 | – |
+| PR 3 | `255f061` | 2.4 | – |
+| PR 4 | `a2760c2` | 2.4 | – |
+| PR 5 | `a365863` | 2.4 | Older literature matrix (30 lines against 90) and no `adapter-routes.md`. Lacks `d360d08` of PR 2. Both come with the next merge of PR 3 |
 
 - A plan for contract 2.1 stays valid in every later 2.x version. A plan for a later version stops on a branch with an older one.
-- **Older literature matrix.** PRs 2 to 5 hold 30 lines of `docs/literature/literature-matrix.md`, and PR 1 holds 90, with the corrected claims. They also lack `docs/architecture/adapter-routes.md` and the adjudication. Read these on PR 1 until the next merge.
 - Two conflicts had to be resolved on the dependent branches: three `README.md` files in `results/krea2-swaps/` (the version of PR 1 holds) and `semantic_expansion/baseline.py` (PR 4 keeps its `scene-settings` profile beside the sampling arms of PR 2).
 - PRs 2 and 3 refuse a new plan without an `evaluation` block. The baseline runner of PR 2 does so from `d360d08`: `run` accepts such a profile only if it is on the list `FINISHED`. The profiles `core` and `full` therefore cannot run until they have a block.
-- **Trial join of all five branches at these revisions, with contract 2.3 of PR 1:** no conflict in text. The file check, the seed check and the plan of PR 5 pass. 349 tests pass, 3 are skipped and one fails.
-- **The failing test shows a conflict in content.** `test_every_profile_is_finished_or_has_an_evaluation` finds the finished profile `scene-settings` of PR 4, which the list of PR 2 does not know. PR 4 adds it to `FINISHED` in `semantic_expansion/baseline.py` when it merges PR 2.
+- **Trial join of all five branches** at `d360d08`, `5c0bd33`, `9641ca4` and `3a95893`, with contract 2.3 of PR 1: no conflict in text. The file check, the seed check and the plan of PR 5 pass. 349 tests pass, 3 are skipped and one fails.
+- **The failing test showed a conflict in content.** `test_every_profile_is_finished_or_has_an_evaluation` found the finished profile `scene-settings` of PR 4, which the list of PR 2 did not know. PR 4 has since added it. The join was not repeated.
 
 ## Order of integration
 

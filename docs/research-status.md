@@ -69,7 +69,7 @@ All image results are for Turbo unless noted, with labels by one vision model th
 | Can a module learn states of valid kinds, and does this transfer to unseen categories? | It decides the main route | Learned slots, stages A and B |
 | Does the image model accept such states like name states? | States that look right can still fail | Learned slots, stage C |
 | Does the encoder's knowledge help, or do differences between kinds repeat across categories? | It decides between an encoder module and a simpler one | Arms `direct` and `encoder-inputs`, baseline `moved` |
-| Can a request without a name, such as "an uncommon kind", already bring other kinds? | It would be a cheap baseline that a module must beat | Phrase test |
+| Can a request without a name, such as "an uncommon kind", already bring other kinds? | It would be a cheap baseline that a module must beat | The phrase forms of stage C |
 | Do Raw, a longer hand-over, the public diversity adapter or noise add kinds? | It sets the strongest method to beat, and shows whether Raw can teach | Stage 0 |
 | Are explicit attributes, relations and exclusions kept? | Needed for any use | Constraint test after a pass in images |
 | How many small plants do the labels miss? | It limits every zero | Open naming by a person on a random sample |
@@ -99,7 +99,7 @@ Every entry is a **judgment** from the evidence above. No candidate was run on t
 | Generalization | Possible through the encoder | Best argument for it | Only if differences repeat | Unknown | Only if differences repeat | Unknown | Not aimed at kinds |
 | Probability of technical success | Medium on training categories, low to medium on unseen ones | Low to medium | Low | Medium on training categories | High on training categories, low on unseen ones | Low to medium | High for scenes, low for kinds |
 | Training data | 105 categories, about 1,440 names | Same | Same states, no training | Images of named prompts from the model itself | Same as E | As TC, with preservation prompts | Few images, or a public file |
-| Compute, estimated | 15 to 35 min per run | 15 to 35 min | None beyond the stored states | 4 to 15 h for a pilot | Within the 1 to 2 h for all arms | 4 to 15 h for a pilot | About 2 min of images for the public file |
+| Compute, estimated | 15 to 35 min per run | 15 to 35 min | None beyond the stored states | 4 to 15 h for a pilot | Within the 45 to 100 min of the three later arms | 4 to 15 h for a pilot | About 2 min of images for the public file |
 | Engineering effort | Low: written up to the image test | Low: same code | Low: same code | High | Low as control, medium for use | High | Low: written |
 | Cost at inference | One short encoder pass per prompt and seed | Same | Almost none | None per step if fixed, small with a code | Almost none | None after merging | None, or a switch after step 1 |
 | Raw and Turbo | Same architecture, transfer untested | Same | Fitted states are tied to one fusion | Separate check, and Raw is about 13 times slower | Tied to one fusion | As TC | Turbo only for the public file |
@@ -122,28 +122,26 @@ Every entry is a **judgment** from the evidence above. No candidate was run on t
 7. **What is the limiting factor?** The choice of a valid kind without a name, and its transfer to unseen categories. Transmission and rendering are shown for name states only, so the acceptance of generated states is part of the same uncertainty.
 8. **What can be retired?** Proof of weak natural traces before training, the linear readout, and Raw against Turbo as a measure of distillation. The demand of the review that the default plant must become rarer is not adopted.
 9. **What can be reused?** The gap checks, the 15 of 16 result as positive reference, the labels, the contracts and the stored images as paired baselines. Used seeds may serve paired development comparisons. They cannot confirm anything. The earlier fit over 337 names is not reusable, because it holds names from held-out categories.
-10. **Which experiment gives the most for its effort?** Stage A of the learned slots, then the free baselines on its states, then the arm `encoder-adapter`. No images. See below.
+10. **Which experiment gives the most for its effort?** Stage A of the learned slots with the free baselines on its states, then the arm `encoder-adapter`. No images. See below.
 
 ## Recommended sequence
 
 | Step | Content | Cost (estimate) | Continue if |
 |---|---|---|---|
-| 1 | **Stage A.** Encode the word lists and test whether the measure tells real names apart | 5 to 10 min GPU | At least 95% of the names are found again in another context, with a margin of at most 0.8 |
-| 2 | **Baselines without training** (`moved`, `gaussian`, `dictionary`) on the 12 development categories | CPU, minutes | `moved` fails. If it passes, read it once on the unseen categories and test it in images before any network |
-| 3 | **Arm `encoder-adapter`**, checked on development categories | 15 to 35 min GPU, below 25 GB | It reaches its training names |
-| 4 | **Other arms**, then one final reading of the 24 unseen categories | Rest of the 1 to 2 h | One arm passes, or is undecided |
-| 5 | **Phrase test** as a baseline, before or with step 6 | 80 images, about 8 min | Always |
-| 6 | **Image panel** of the slots (stage C) | 128 images, about 13 min | It beats both controls without damage |
-| 7 | **Stage 0**, parts 0 and 1 | 96 images, about 14 min plus loading | Its own rules |
+| 1 | **Stage A.** Encode the word lists and test whether the measure tells real names apart. Read the baselines `moved`, `gaussian` and `dictionary` on the 12 development categories | 8 to 14 min | At least 95% of the names are found again in another context, with a margin of at most 0.8, and `moved` fails. If `moved` passes, stop and test the copied difference first |
+| 2 | **Arm `encoder-adapter`**, with one final reading of the 24 unseen categories if it trained | 22 to 45 min, below 25 GB | It reaches at least 25% hits on training categories |
+| 3 | **The other three arms**, which explain the result of step 2 | 45 to 100 min | One arm passes, or is undecided |
+| 4 | **Image panel** (stage C): slots, two controls, the phrase `an uncommon kind` and a neutral phrase | 192 images, about 20 min | The slots beat both controls without damage, and bring more new kinds than the phrase |
+| 5 | **Stage 0**, parts 0 and 1 | 96 images, about 14 min plus loading | Its own rules |
 
-- **Steps 1 to 3 are the experiment to approve now.** Together they take an estimated 20 to 45 minutes of GPU time, without images and without a download. Step 3 trains a model, so it needs an explicit yes. Files read: the Turbo weights (text fusion only), the FP8 text encoder and the tokenizer.
-- If step 3 does not reach its training names, it says nothing about transfer. The protocol allows one longer run or one correction. The arm `encoder-inputs` can still pass alone.
-- Step 2 needs a small change: the command `evaluate` computes the baselines only together with a trained arm.
-- Step 5 has no registered seeds yet. Step 6 needs the connection from the slots to the image runner, which is not written.
+- **Steps 1 and 2 are the experiment to approve now.** Together they take an estimated 30 to 60 minutes, without images and without a download. Step 2 trains a model, so it needs an explicit yes. Files read: the Turbo weights (text fusion only), the FP8 text encoder and the tokenizer.
+- **An arm that did not train says nothing about transfer.** It does not read the unseen categories, and no other arm runs. A longer or corrected run needs its own approval. `encoder-inputs` is no exception, because it is the primary arm with the adapter fixed at zero. A pass of the smaller form is then unlikely, but it is not excluded.
+- The phrase is a baseline. If the slots do not beat it, a fixed text does as much, and nothing larger is trained. It can also run alone earlier. It then needs its own seeds.
+- Step 4 uses the seeds 2104 to 2119. The connection from the slots to the image runner is not written.
 - Stage 0 can move forward at any time. It must be complete before larger training. Its diversity adapter needs a download of 469 MB, and its other arms do not.
 - The test of early against late encoder layers is a diagnostic. It helps to explain a failure of `encoder-inputs` and holds up nothing.
 
-**A pass in steps 1 to 4 is a result about states and not about images.** SUBTEXT, the closest published method, was clearly weaker with a state loss alone than with added supervision through the image model.
+**A pass in steps 1 to 3 is a result about states and not about images.** SUBTEXT, the closest published method, was clearly weaker with a state loss alone than with added supervision through the image model.
 
 ## The independent review
 
