@@ -9,7 +9,7 @@ Can a small trained module add a specific, valid kind to a generic Krea 2 prompt
 3. **The target can be 12 times smaller without loss.** The image depends on an added token only through the output of the fusion projector: 2,560 values, not 30,720.
 4. **A generative loss does not solve transfer.** It prevents averaging. The exact optimum of flow matching on a finite list returns the list.
 5. **The stop rule must reward a match and not closeness.** An average of a category is nearer to its members than the members are to each other.
-6. **The first stages need no images** and do not depend on Stage 0. An estimated 1.5 to 2 hours on the local GPU decide whether an image test is worth running.
+6. **The first stages need no images** and do not depend on Stage 0. The first part, one arm with its encoding, takes an estimated 30 to 60 minutes on the local GPU. The other arms run only if this arm trained.
 7. **The most likely failure** is good results on training categories and none on unseen ones. The design makes that result readable.
 
 ## Start point
@@ -147,13 +147,14 @@ Values from the real layer shapes, without weights. Times are estimates for one 
 
 | Item | Value | Basis |
 |---|---|---|
-| Encoding | About 9,700 short prompts, 5 to 10 min | One prompt per pass, about 40 tokens |
+| Encoding | About 9,700 short prompts, 5 to 10 min. With hashes, tap statistics and baselines 8 to 14 min | One prompt per pass, about 40 tokens |
 | Stored states | Below 1 GB | 2,560 values per token |
 | Work per step | 21 × 10¹² operations | 8 categories × 32 seeds, forward and backward, computed on the real configuration |
 | Time per run | 15 to 35 min for 2,000 steps | Same work at a third of the nominal speed, and overhead |
 | Memory | Below 25 GB | 8 GB encoder in bfloat16, below 0.5 GB fusion, 8.5 GB activations for one category (upper estimate), optimizer |
-| Four arms | 1 to 2 h | Three encoder arms and the separate generator |
-| Images, only after a pass | 128, about 13 min | 6.1 s per image, measured on Turbo |
+| Primary arm, with its evaluations | 22 to 45 min | Loading and 6 evaluations of about 1 min |
+| Other three arms | 45 to 100 min | Two encoder arms and the separate generator |
+| Images, only after a pass | 192, about 20 min | 6.1 s per image, measured on Turbo |
 | Inference | One encoder pass over at most 4 rows, once per prompt and seed | Then 1 to 4 more text tokens in the image model |
 
 SUBTEXT needed 1.3 H100 hours for its state loss alone and 42 hours for the full loss on its smallest model, with 65,612 prompts. The time in the review (10 to 30 minutes for training) is plausible for a small head. It is no evidence that such a head transfers.
@@ -163,7 +164,7 @@ SUBTEXT needed 1.3 H100 hours for its state loss alone and 42 hours for the full
 | Claim | Status | Reason |
 |---|---|---|
 | A learned module is not blocked by the failed search for natural plant signals | Accepted | A module can add the choice itself |
-| The three conditions before training are already met | Partly | Gap and sufficiency are shown. Preservation of explicit constraints was not tested |
+| The three conditions before training are already met | Two of three | Gap and sufficiency are shown. Kept context was not tested. It is an exit condition of a feasibility test and does not block it ([gates](../research-contracts.md#gates-for-learned-modules)) |
 | Three slots of 12 × 2,560 values | Changed | 1 to 4 slots, 2,560 values each in the loss |
 | Flow matching or discrete codes avoid the average | Accepted | They do not give knowledge of unseen kinds |
 | Training needs no image model | Open | State loss alone was weaker in SUBTEXT |

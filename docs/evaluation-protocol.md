@@ -163,7 +163,7 @@ A control can be weak and damaging at once. One label such as `weak` that replac
 
 ## Acceptance of a mechanism
 
-Observational results show that a gap exists. They do not select a mechanism. Selection or training of an adapter needs a causal intervention that raises coverage under this protocol.
+Observational results show that a gap exists. They do not select a mechanism. The choice of a mechanism for use needs an intervention that raises coverage under this protocol. When a module may be trained is set by the [gates for learned modules](research-contracts.md#gates-for-learned-modules): a small feasibility test comes before such a result, and larger training comes after it.
 
 Conditions 1 and 2 use judge verdicts only when their support is sufficient. For wide generic scenes they use the blind labels.
 

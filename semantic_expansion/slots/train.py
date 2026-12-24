@@ -1,14 +1,17 @@
 """Encode the word lists, train slot modules on encoder states and apply the stop rule. No image is generated.
 
-Order: ``encode``, ``train``, ``evaluate``. ``evaluate`` reads the development categories unless ``--final`` is given.
+Order: ``encode``, ``train``, ``evaluate``. ``encode`` also reads the baselines that need no training. ``evaluate`` reads the development categories unless ``--final`` is given.
+The first arm of the plan runs alone. The other arms start only if it learned its training categories.
 All model files must be local. Protocol: ``docs/experiments/krea2-semantic-slots.md``.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
+import sys
 import time
 from collections import Counter, defaultdict
 from collections.abc import Callable, Sequence
@@ -17,12 +20,14 @@ from pathlib import Path
 
 import torch
 
+from semantic_expansion import contract, generate
 from semantic_expansion.backends import krea2
 from semantic_expansion.slots import evaluate as ev
 from semantic_expansion.slots import inventory
 from semantic_expansion.slots.baselines import Transition
 from semantic_expansion.slots.modules import DirectSlots, EncoderSlots, fused, fused_slots
 from semantic_expansion.slots.objective import assignment_loss, random_pair_loss
+from semantic_expansion.slots.statistics import Moments, summary
 
 OTHER_CONTEXT = "a quiet library"
 # Semantic seeds are not image seeds. Training draws below this value and evaluation from it upwards.
@@ -39,6 +44,7 @@ class Settings:
     categories: int = 8
     seeds: int = 32
     rate: float = 1e-4
+    adapter_rate: float = 1e-4
     objective: str = "assignment"
     train_categories: int | None = None
     check_every: int = 500
@@ -53,7 +59,7 @@ class Encoder:
         self.model = getattr(model, "language_model", model)
         self.tokenizer, self.fusion = text.tokenizer, fusion.requires_grad_(False)
         self.template = len(text.tokenizer(text.PREFIX).input_ids)
-        self.prefix = text.PREFIX
+        self.prefix, self.suffix = text.PREFIX, text.SUFFIX
 
     @property
     def device(self) -> torch.device:
@@ -63,18 +69,35 @@ class Encoder:
         return list(self.tokenizer(self.prefix + text).input_ids)
 
     @torch.no_grad()
+    def taps(self, text: str) -> torch.Tensor:
+        """Encoder states of every token after the template, ``(tokens, 12, dim)``."""
+        out = self.model(input_ids=torch.tensor([self.ids(text)], device=self.device), output_hidden_states=True)
+        return torch.stack([out.hidden_states[i] for i in krea2.TAP_LAYERS], dim=2)[0, self.template :]
+
+    @torch.no_grad()
+    def fuse(self, taps: torch.Tensor) -> torch.Tensor:
+        return fused(self.fusion, taps[None])[0].float().cpu()
+
     def states(self, text: str) -> torch.Tensor:
         """Fused state of every prompt token, ``(tokens, dim)``."""
-        out = self.model(input_ids=torch.tensor([self.ids(text)], device=self.device), output_hidden_states=True)
-        taps = torch.stack([out.hidden_states[i] for i in krea2.TAP_LAYERS], dim=2)
-        return fused(self.fusion, taps[:, self.template :])[0].float().cpu()
+        return self.fuse(self.taps(text))
 
-    def name(self, prompt: str, name: str) -> torch.Tensor:
+    def name(self, prompt: str, name: str, moments: Moments | None = None) -> torch.Tensor:
         """Fused states of the name in ``<prompt>, <name>``, without the comma."""
         head, full = self.ids(f"{prompt},"), self.ids(f"{prompt}, {name}")
         if full[: len(head)] != head:
             raise ValueError(f"{name!r} changes the tokens before it")
-        return self.states(f"{prompt}, {name}")[len(head) - self.template :]
+        taps = self.taps(f"{prompt}, {name}")[len(head) - self.template :]
+        if moments:
+            moments.add(taps)
+        return self.fuse(taps)
+
+    def measure_prompt(self, prompt: str, moments: dict[str, Moments]) -> None:
+        """Add the prompt tokens and each closing template token of an unchanged prompt to ``moments``."""
+        taps, count = self.taps(prompt + self.suffix), len(self.ids(prompt)) - self.template
+        moments["category"].add(taps[:count])
+        for i, row in enumerate(taps[count:]):
+            moments[f"suffix-{i}"].add(row[None])
 
 
 def load_fusion(source: Path, device, dtype=torch.bfloat16, config: dict | None = None) -> torch.nn.Module:
@@ -99,17 +122,32 @@ def load_fusion(source: Path, device, dtype=torch.bfloat16, config: dict | None 
     return fusion.eval()
 
 
-def encode(encoder: Encoder, splits: dict[str, list[inventory.Category]], log: Callable[[str], None] = print) -> dict:
-    """Read every name after every wording of its category, and once after an unrelated context."""
+def encode(
+    encoder: Encoder,
+    splits: dict[str, list[inventory.Category]],
+    log: Callable[[str], None] = print,
+    moments: dict[str, Moments] | None = None,
+) -> dict:
+    """Read every name after every wording of its category, and once after an unrelated context.
+
+    ``moments`` collects tap statistics for each token role from training categories and names that are not withheld.
+    """
     rows, started = {}, time.monotonic()
     todo = [(split, c) for split, categories in splits.items() for c in categories]
     for i, (split, c) in enumerate(todo):
-        wordings = inventory.wordings(c)
+        wordings, withheld = inventory.wordings(c), inventory.withheld_names(c) if split == "train" else ()
+        measure = moments if split == "train" else None
+        if measure is not None:
+            for w in wordings:
+                encoder.measure_prompt(w, measure)
         rows[c.prompt] = {
             "split": split,
-            "withheld": inventory.withheld_names(c) if split == "train" else (),
+            "withheld": withheld,
             "prompts": {w: encoder.states(w) for w in wordings},
-            "names": {n: {w: encoder.name(w, n) for w in wordings} for n in c.names},
+            "names": {
+                n: {w: encoder.name(w, n, measure["name"] if measure is not None and n not in withheld else None) for w in wordings}
+                for n in c.names
+            },
             "elsewhere": {n: encoder.name(OTHER_CONTEXT, n) for n in c.names},
         }
         left = (time.monotonic() - started) / (i + 1) * (len(todo) - i - 1)
@@ -151,8 +189,7 @@ class Trainer:
             raise ValueError(f"form must be 'encoder' or 'direct', got {settings.form!r}")
         names = [c for c, r in rows.items() if r["split"] == "train"]
         self.categories = names[: settings.train_categories]
-        self.lengths = Counter(len(next(iter(by.values()))) for c in self.categories for n, by in rows[c]["names"].items()
-                               if n not in rows[c]["withheld"])  # fmt: skip
+        self.lengths = name_lengths(rows, self.categories)
 
     def slots(self, wording: str, prompt: torch.Tensor, seeds: torch.Tensor, count: int) -> torch.Tensor:
         """Standardized slot states, ``(seeds, count, dim)``."""
@@ -165,8 +202,13 @@ class Trainer:
 
     def fit(self, log: Callable[[str], None] = print, check: Callable[[int], None] | None = None) -> None:
         s, started = self.settings, time.monotonic()
-        parameters = [p for p in self.module.parameters() if p.requires_grad]
-        optimizer = torch.optim.AdamW(parameters, lr=s.rate, weight_decay=0.01)
+        named = [(k, p) for k, p in self.module.named_parameters() if p.requires_grad]
+        parameters = [p for _, p in named]
+        rates = [
+            {"params": [p for k, p in named if not k.startswith("adapters.")], "lr": s.rate},
+            {"params": [p for k, p in named if k.startswith("adapters.")], "lr": s.adapter_rate},
+        ]
+        optimizer = torch.optim.AdamW([g for g in rates if g["params"]], weight_decay=0.01)
         choose = torch.Generator().manual_seed(s.seed)
         for step in range(s.steps):
             total = 0.0
@@ -206,6 +248,12 @@ class Trainer:
             count: self.slots(wording, prompt, semantic_seeds(first, n, self.settings.seed_dim), count).cpu()
             for count, first, n in shares(self.lengths, seeds, self.settings.slots)
         }
+
+
+def name_lengths(rows: dict, categories: Sequence[str]) -> Counter:
+    """How many names that training may see have each token count."""
+    return Counter(len(next(iter(by.values()))) for c in categories for n, by in rows[c]["names"].items()
+                   if n not in rows[c]["withheld"])  # fmt: skip
 
 
 def shares(lengths: Counter, seeds: int, slots: int) -> list[tuple[int, int, int]]:
@@ -288,27 +336,97 @@ def withheld_hits(rows: dict, trainer: Trainer, judge: Judge) -> dict:
             "share_of_names": sum(len(rows[c]["withheld"]) for c in trainer.categories) / total}  # fmt: skip
 
 
+def baseline_verdicts(rows: dict, lengths: Counter, slots: int, judge: Judge, unseen: Sequence[str], usual: dict) -> dict:
+    out = {}
+    for form in ("moved", "dictionary"):
+        draw = baseline_draws(rows, lengths, slots, judge, form)
+        out[form] = ev.verdict(judge.table(draw, unseen), judge.table(draw, unseen, shift=1), usual, judge.limits)
+    return out
+
+
+def untrained_baselines(rows: dict, judge: Judge, slots: int) -> dict:
+    """The transition operators on the development categories. They need encoder states only."""
+    lengths = name_lengths(rows, [c for c, r in rows.items() if r["split"] == "train"])
+    unseen = [c for c, r in rows.items() if r["split"] == "dev"]
+    draw = baseline_draws(rows, lengths, slots, judge, "gaussian")
+    usual = judge.table(draw, unseen)
+    return {
+        "gaussian": ev.verdict(usual, judge.table(draw, unseen, shift=1), usual, judge.limits),
+        **baseline_verdicts(rows, lengths, slots, judge, unseen, usual),
+    }
+
+
 def report(rows: dict, trainer: Trainer, judge: Judge, splits: Sequence[str]) -> dict:
     """Apply the stop rule to whole categories that training never saw."""
     slots, out = trainer.settings.slots, {"settings": asdict(trainer.settings), "limits": asdict(judge.limits)}
     seen = trainer.categories[:12]
     out["seen"] = judge.table(trainer.draw, seen)
     # A module that fails on its own training names says nothing about transfer.
-    out["trained"] = sum(s["hit_rate"] for s in out["seen"].values()) / len(seen) >= judge.limits.hit_rate
+    out["seen_hit_rate"] = sum(s["hit_rate"] for s in out["seen"].values()) / len(seen)
+    out["trained"] = out["seen_hit_rate"] >= judge.limits.hit_rate
     out["withheld_names"] = withheld_hits(rows, trainer, judge)
     for split in splits:
         unseen = [c for c, r in rows.items() if r["split"] == split]
         usual = judge.table(baseline_draws(rows, trainer.lengths, slots, judge, "gaussian"), unseen)
         own, control = judge.table(trainer.draw, unseen), judge.table(trainer.draw, unseen, shift=1)
         out[split] = {"verdict": ev.verdict(own, control, usual, judge.limits), "slots": own, "wrong_category": control}
-        for form in ("moved", "dictionary"):
-            draw = baseline_draws(rows, trainer.lengths, slots, judge, form)
-            table = judge.table(draw, unseen)
-            out[split][form] = ev.verdict(table, judge.table(draw, unseen, shift=1), usual, judge.limits)
+        out[split] |= baseline_verdicts(rows, trainer.lengths, slots, judge, unseen, usual)
     return out
 
 
-def main() -> None:
+class OrderError(RuntimeError):
+    """A command would break the order that the protocol fixes."""
+
+
+def check_order(command: str, arm: str, final: bool, arms: dict, out: Path) -> None:
+    """Refuse a run that the protocol does not allow yet, or not any more.
+
+    The unseen categories are read once for each arm, after all settings are fixed, and only for an arm that learned its
+    training categories. An untrained arm says nothing about transfer, so its later correction still needs them unread.
+    """
+    first, frozen = next(iter(arms)), out / "final-settings.json"
+    if frozen.exists() and json.loads(frozen.read_text()) != arms:
+        raise OrderError("the settings changed after the unseen categories were read; new test categories are needed")
+    if (out / f"{arm}.final.json").exists() and (final or command == "train"):
+        raise OrderError(f"the unseen categories were already read for {arm}")
+
+    def trained(name: str) -> bool:
+        file = out / f"{name}.dev.json"
+        found = json.loads(file.read_text()) if file.exists() else {}
+        # An evaluation of earlier settings does not count.
+        return found.get("trained", False) and found["settings"] == asdict(Settings(**arms[name]))
+
+    if arm != first and not trained(first):
+        raise OrderError(f"{first} has not learned its training categories, so {arm} would explain nothing")
+    if final and not trained(arm):
+        raise OrderError(f"{arm} has not learned its training categories in the evaluation without --final")
+
+
+def describe_run(args: argparse.Namespace) -> dict:
+    """Identify code, environment and files. A record holds no local path."""
+    commit, changed = generate.code_state(contract.ROOT)
+    return {
+        "code": {"commit": commit, "uncommitted_changes": changed},
+        "environment": {**generate.environment(), "torch": torch.__version__},
+        "words": hashlib.sha256(inventory.SOURCE.read_bytes()).hexdigest(),
+        "transformer": krea2.component_record(
+            "krea-2-turbo", str(args.weights), krea2.resolve_weight_files(args.weights), torch.bfloat16
+        ),
+        "text_encoder": krea2.component_record(
+            "Qwen3-VL-4B-Instruct", str(args.text_encoder), krea2.resolve_weight_files(args.text_encoder), torch.bfloat16,
+            allow_scaled_fp8=True,
+        ),
+    }  # fmt: skip
+
+
+def save_statistics(moments: dict[str, Moments], out: Path) -> None:
+    results = {role: m.result() for role, m in moments.items() if m.rows}
+    torch.save(results, out / "tap-statistics.pt")
+    table = {role: dict(zip(map(str, krea2.TAP_LAYERS), summary(r))) for role, r in results.items()}
+    (out / "tap-statistics.json").write_text(json.dumps(table, indent=1))
+
+
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("encode", "train", "evaluate"))
     parser.add_argument("--plan", type=Path, default=Path("experiments/semantic-slots.json"))
@@ -320,20 +438,49 @@ def main() -> None:
     parser.add_argument("--final", action="store_true", help="read the unseen test categories, once per finished arm")
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
+    plan = json.loads(args.plan.read_text("utf-8"))
+    arms, splits = plan["arms"], inventory.load()[0]
+    if args.command != "encode" and args.arm not in arms:
+        parser.error(f"--arm must be one of {', '.join(arms)}")
+    contract.check_files()
+    fit_names = [n for c in splits["train"] for n in c.names]
+    contract.check_plan({**plan["evaluation"], "fit_names": fit_names})
     args.out.mkdir(parents=True, exist_ok=True)
+    states = args.out / "states.pt"
 
     def log(text: str) -> None:
         print(text, flush=True)
         (args.out / "progress.txt").write_text(f"{args.command} {args.arm or ''}: {text}\n")
 
+    if args.command == "encode":
+        if states.exists():
+            raise FileExistsError(f"{states} exists; training runs depend on it")
+        (args.out / "run.json").write_text(json.dumps(describe_run(args), indent=1))
+    else:
+        try:
+            check_order(args.command, args.arm, args.final, arms, args.out)
+        except OrderError as error:
+            log(f"refused: {error}")
+            return 1
     text = krea2.TextEncoder.load(args.text_encoder, args.tokenizer, args.device)
     encoder = Encoder(text, load_fusion(args.weights, args.device))
-    states = args.out / "states.pt"
     if args.command == "encode":
-        torch.save(encode(encoder, inventory.load()[0], log), states)
-        return
+        moments: dict[str, Moments] = defaultdict(Moments)
+        rows = encode(encoder, splits, log, moments)
+        torch.save(rows, states)
+        save_statistics(moments, args.out)
+        try:
+            judge = Judge(rows, Settings.slots)
+        except ValueError as error:
+            log(f"stop: {error}")
+            return 1
+        (args.out / "gate.json").write_text(json.dumps({"margin": judge.limits.margin}))
+        baselines = untrained_baselines(rows, judge, Settings.slots)
+        (args.out / "baselines.dev.json").write_text(json.dumps(baselines, indent=1))
+        verdicts = ", ".join(f"{form} {v['verdict']} ({v['hit_rate']:.0%})" for form, v in baselines.items())
+        log(f"done, real names are separable, margin limit {judge.limits.margin:.2f}; baselines: {verdicts}")
+        return 0
     rows = torch.load(states, weights_only=True)
-    arms = json.loads(args.plan.read_text("utf-8"))["arms"]
     trainer = Trainer(Settings(**arms[args.arm]), encoder, rows)
     file = args.out / f"{args.arm}.pt"
     judge = Judge(rows, trainer.settings.slots)
@@ -341,24 +488,27 @@ def main() -> None:
         history = []
 
         def check(step: int) -> None:
-            verdict = report(rows, trainer, judge, ["dev"])["dev"]["verdict"]
-            history.append({"step": step, **verdict})
+            result = report(rows, trainer, judge, ["dev"])
+            history.append({"step": step, "seen_hit_rate": result["seen_hit_rate"], **result["dev"]["verdict"]})
             torch.save({k: p.detach().cpu() for k, p in trainer.module.state_dict().items() if ".base." not in k}, file.with_suffix(f".{step}.pt"))
             (args.out / f"{args.arm}.history.json").write_text(json.dumps(history, indent=1))
 
         trainer.fit(log, check)
-        best = max(history, key=lambda h: (h["hit_rate"], h["median_names"], -h["step"]))
+        best = max(history, key=lambda h: (h["hit_rate"], h["median_names"], h["seen_hit_rate"], -h["step"]))
         file.with_suffix(".json").write_text(json.dumps({"best_step": best["step"]}))
-        return
+        return 0
     step = json.loads(file.with_suffix(".json").read_text())["best_step"]
     # Only the frozen encoder layers inside the adapters may be missing from the file.
     left = trainer.module.load_state_dict(torch.load(file.with_suffix(f".{step}.pt"), weights_only=True), strict=False)
     if left.unexpected_keys or any(".base." not in k for k in left.missing_keys):
         raise ValueError(f"{file.stem} does not match the arm: {left}")
-    result = report(rows, trainer, judge, ["near", "far"] if args.final else ["dev"])
+    if args.final:
+        (args.out / "final-settings.json").write_text(json.dumps(arms, indent=1))
+    result = {"commit": generate.code_state(contract.ROOT)[0], **report(rows, trainer, judge, ["near", "far"] if args.final else ["dev"])}
     (args.out / f"{args.arm}.{'final' if args.final else 'dev'}.json").write_text(json.dumps({"step": step, **result}, indent=1))
-    log("done")
+    log(f"done, hit rate on seen categories {result['seen_hit_rate']:.0%}, trained: {result['trained']}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

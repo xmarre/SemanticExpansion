@@ -24,18 +24,26 @@
       2117,
       2118,
       2119
+    ],
+    "name_free_texts": [
+      "tropical plants, an uncommon kind",
+      "tropical plants, a nice picture",
+      "a geological formation, an uncommon kind",
+      "a geological formation, a nice picture"
     ]
   },
   "words": "training/slot-inventory.txt",
   "arms": {
     "encoder-adapter": {
       "form": "encoder",
-      "rank": 16
+      "rank": 16,
+      "rate": 0.001
     },
     "encoder-adapter-half": {
       "form": "encoder",
       "rank": 16,
-      "train_categories": 52
+      "train_categories": 52,
+      "rate": 0.001
     },
     "encoder-inputs": {
       "form": "encoder",
@@ -56,8 +64,20 @@
       "none",
       "slots",
       "wrong-category",
-      "random"
+      "random",
+      "phrase",
+      "neutral-phrase"
     ],
-    "semantic_seed_offset": 1000000
+    "semantic_seed_offset": 1000000,
+    "phrases": {
+      "tropical-plants": {
+        "phrase": "tropical plants, an uncommon kind",
+        "neutral-phrase": "tropical plants, a nice picture"
+      },
+      "landforms": {
+        "phrase": "a geological formation, an uncommon kind",
+        "neutral-phrase": "a geological formation, a nice picture"
+      }
+    }
   }
 }

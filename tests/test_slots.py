@@ -1,6 +1,7 @@
 """Contract tests for learned slots on tiny random models and synthetic states. They say nothing about Krea 2."""
 
 import json
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +16,7 @@ from semantic_expansion.slots import evaluate as ev
 from semantic_expansion.slots import inventory, train
 from semantic_expansion.slots.baselines import Transition
 from semantic_expansion.slots.modules import EncoderSlots, fused
+from semantic_expansion.slots.statistics import Moments, summary
 from semantic_expansion.slots.objective import assign, assignment_loss, cosine_cost, lowest_cost_columns, random_pair_loss
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,7 +45,7 @@ def fusion_model():
 class Text:
     """One token per word, with a short template."""
 
-    PREFIX = "describe : "
+    PREFIX, SUFFIX = "describe : ", " end answer"
 
     def __init__(self, model):
         self.text_encoder, self.words = model, {}
@@ -299,6 +301,78 @@ def test_transition_operator():
     assert any(torch.equal(draw("dictionary", 1)[0], t) for ts in targets for t in ts)
 
 
+def test_tap_statistics_match_a_direct_computation_and_leave_out_withheld_names(encoder):
+    x = torch.randn(300, 12, 6, generator=torch.Generator().manual_seed(0)) * torch.arange(1, 7) + 2
+    m = Moments()
+    for part in x.split(70):
+        m.add(part)
+    result = m.result()
+    torch.testing.assert_close(result["mean"], x.mean(0), atol=1e-4, rtol=1e-4)
+    torch.testing.assert_close(result["std"], x.std(0, correction=0), atol=1e-4, rtol=1e-4)
+    direct = torch.linalg.eigvalsh(torch.cov(x[:, 3].T, correction=0)).flip(0)
+    torch.testing.assert_close(result["spectrum"][3], direct, atol=1e-3, rtol=1e-3)
+    row = summary(result)[3]
+    assert row["rows"] == 300 and 1 < row["rank"] < 6 and row["length_mean"] == pytest.approx(float(x[:, 3].norm(dim=1).mean()), rel=1e-4)
+
+    moments = train.defaultdict(Moments)
+    rows = train.encode(encoder, tiny_splits(), lambda _: None, moments)
+    assert set(moments) == {"category", "name", "suffix-0", "suffix-1"}
+    # Each name of the tiny lists is one token.
+    used = sum((len(r["names"]) - len(r["withheld"])) * len(r["prompts"]) for r in rows.values() if r["split"] == "train")
+    assert moments["name"].rows == used
+    assert moments["suffix-0"].rows == sum(len(r["prompts"]) for r in rows.values() if r["split"] == "train")
+
+
+def test_the_adapter_arm_contains_the_arm_without_adapter(encoder):
+    """Equal start, seed and rate, so the adapter is the only difference between the two arms."""
+    rows = train.encode(encoder, tiny_splits(), log=lambda _: None)
+    plain = train.Trainer(train.Settings(form="encoder"), encoder, rows).module
+    adapted = train.Trainer(train.Settings(form="encoder", rank=2), encoder, rows).module
+    for (k, a), (_, b) in zip(plain.trainable().items(), adapted.trainable().items()):
+        assert torch.equal(a, b), k
+    arms = json.loads((ROOT / "experiments" / "semantic-slots.json").read_text("utf-8"))["arms"]
+    assert next(iter(arms)) == "encoder-adapter" and arms["encoder-adapter"]["rate"] == arms["encoder-inputs"]["rate"]
+
+
+def test_half_precision_path_gives_finite_gradients():
+    model, fusion = encoder_model().to(torch.bfloat16), fusion_model().to(torch.bfloat16)
+    model.rotary_emb = type(model.rotary_emb)(config=model.config)
+    encoder = train.Encoder(Text(model), fusion)
+    trainer = train.Trainer(train.Settings(form="encoder", rank=2, steps=2, categories=1, seeds=4), encoder, train.encode(encoder, tiny_splits(), lambda _: None))
+    trainer.fit(lambda _: None)
+    assert all(p.dtype == torch.float32 and p.isfinite().all() for p in trainer.module.trainable().values())
+
+
+def test_order_of_the_commands(tmp_path):
+    arms = {"first": {"form": "encoder"}, "second": {"form": "direct"}}
+    order = lambda command, arm, final=False, plan=arms: train.check_order(command, arm, final, plan, tmp_path)  # noqa: E731
+
+    def write(arm, trained, kind="dev"):
+        settings = train.asdict(train.Settings(**arms[arm]))
+        (tmp_path / f"{arm}.{kind}.json").write_text(json.dumps({"trained": trained, "settings": settings}))
+
+    def refused(*args, **kwargs):
+        with pytest.raises(train.OrderError):
+            order(*args, **kwargs)
+
+    order("train", "first")
+    refused("train", "second")
+    refused("evaluate", "first", True)
+    write("first", False)
+    refused("train", "second")
+    refused("evaluate", "first", True)
+    write("first", True)
+    order("train", "second")
+    order("evaluate", "first", True)
+    refused("evaluate", "first", True, {**arms, "first": {"form": "encoder", "steps": 8000}})
+    (tmp_path / "final-settings.json").write_text(json.dumps(arms))
+    write("first", True, "final")
+    refused("train", "first")
+    refused("evaluate", "first", True)
+    refused("train", "second", plan={**arms, "second": {"form": "direct", "rate": 1.0}})
+    order("train", "second")
+
+
 def test_commands_run_and_reload_the_chosen_step(encoder, monkeypatch, tmp_path):
     import sys
 
@@ -306,20 +380,28 @@ def test_commands_run_and_reload_the_chosen_step(encoder, monkeypatch, tmp_path)
     monkeypatch.setattr(train.krea2.TextEncoder, "load", lambda *a, **k: Text(encoder_model()))
     monkeypatch.setattr(train, "load_fusion", lambda *a, **k: fusion_model())
     monkeypatch.setattr(train.inventory, "load", lambda: (tiny_splits(), {}))
+    monkeypatch.setattr(train, "describe_run", lambda args: {})
+    # Tiny random models do not learn, and the order has its own test.
+    monkeypatch.setattr(train.ev, "Limits", partial(ev.Limits, hit_rate=0.0))
     # Fixed word ids, because each command builds its own tokenizer.
-    words = {w: i + 1 for i, w in enumerate(["describe", ":", ",", "a", "photo", "of", "in", "soft", "morning", "light", "quiet", "library"])}
+    words = {w: i + 1 for i, w in enumerate(["describe", ":", ",", "a", "photo", "of", "in", "soft", "morning", "light", "quiet", "library", "end", "answer"])}
     for p in "abcdefghij":
         for w in (p, f"{p}s", *(f"{p}{i}" for i in range(6))):
             words.setdefault(w, len(words) + 1)
     init = Text.__init__
     monkeypatch.setattr(Text, "__init__", lambda self, model: (init(self, model), self.words.update(words))[0])
     plan = tmp_path / "plan.json"
-    plan.write_text(json.dumps({"arms": {"x": dict(form="encoder", rank=2, steps=20, check_every=10, categories=1, seeds=4)}}))
+    evaluation = json.loads((ROOT / "experiments" / "semantic-slots.json").read_text("utf-8"))["evaluation"]
+    plan.write_text(json.dumps({"evaluation": evaluation, "arms": {"x": dict(form="encoder", rank=2, steps=20, check_every=10, categories=1, seeds=4)}}))
     common = ["--plan", str(plan), "--weights", "w", "--text-encoder", "e", "--tokenizer", "t", "--out", str(tmp_path), "--device", "cpu"]
     for command in (["encode"], ["train", "--arm", "x"], ["evaluate", "--arm", "x"], ["evaluate", "--arm", "x", "--final"]):
         monkeypatch.setattr(sys, "argv", ["train", *command, *common])
-        train.main()
+        assert train.main() == 0
+    assert train.main() == 1, "the unseen categories are read once"
+    assert {"run.json", "gate.json", "baselines.dev.json", "tap-statistics.json", "tap-statistics.pt"} <= {p.name for p in tmp_path.iterdir()}
     assert json.loads((tmp_path / "x.dev.json").read_text())["step"] in (10, 20)
     assert set(json.loads((tmp_path / "x.final.json").read_text())) >= {"near", "far"}
+    before, after = (json.loads((tmp_path / f).read_text()) for f in ("baselines.dev.json", "x.dev.json"))
+    assert before["moved"] == after["dev"]["moved"] and before["dictionary"] == after["dev"]["dictionary"]
     history = json.loads((tmp_path / "x.history.json").read_text())
     assert json.loads((tmp_path / "x.dev.json").read_text())["dev"]["verdict"]["hit_rate"] == max(h["hit_rate"] for h in history)

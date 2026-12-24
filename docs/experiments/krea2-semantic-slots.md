@@ -12,15 +12,18 @@ Does a small module, trained on names from some categories, produce states of se
 
 ## Stages
 
-| Stage | Content | New images | GPU time (estimate) | Decides |
+| Stage | Content | New images | Time (estimate) | Decides |
 |---|---|---|---|---|
-| A | Encode the word lists | 0 | 5 to 10 min | Can the measure tell real names apart at all? |
-| B | Train four arms on states, apply the stop rule | 0 | 1 to 2 h | Does anything transfer to unseen categories? |
-| C | Image panel, only after a pass or an undecided result | 128 | about 13 min | Do the states work in Turbo? |
+| A | Encode the word lists, store tap statistics, read the baselines without training | 0 | 8 to 14 min | Can the measure tell real names apart at all? Is a copied difference enough? |
+| B1 | Train `encoder-adapter` alone, apply the stop rule | 0 | 22 to 45 min | Does anything transfer to unseen categories? |
+| B2 | The other three arms, only if B1 learned its training categories | 0 | 45 to 100 min | Why does B1 pass or fail? |
+| C | Image panel, only after a pass or an undecided result | 192 | about 20 min | Do the states work in Turbo, and better than a phrase? |
 
-A and B do not depend on Stage 0 and can run before, after or between its parts. They must not share the GPU with an image run. C can also run first, but its comparison with other methods needs the Stage 0 result.
+**The first part is A and B1: 30 to 60 min.** It is complete in itself. B2 only explains its result. No time was measured. Each command writes the time that is left to `progress.txt`. If B1 shows more than 60 min in total after 100 steps, stop it and report.
 
-No download and no new package is needed for A and B. Files: the Turbo weights in bfloat16 (only the text fusion is read), the FP8 text encoder and the tokenizer, all local. Outputs go to one folder.
+A and B do not depend on Stage 0 and can run before, after or between its parts. They must not share the GPU with an image run. C can also run before Stage 0, but its comparison with other methods needs the Stage 0 result.
+
+No download and no new package is needed for A and B. Files: the Turbo weights in bfloat16 (only the text fusion is read), the FP8 text encoder and the tokenizer, all local. Outputs go to one folder (`--out`). The hash cache goes to `runs/` in the checkout.
 
 ## Arms
 
@@ -30,7 +33,7 @@ Plan: `experiments/semantic-slots.json`. All arms use 1 to 4 slots, 16 seed valu
 |---|---|---|
 | `encoder-adapter` (**primary**) | Frozen encoder and adapter of rank 16 on the slot rows | The candidate |
 | `encoder-adapter-half` | The same with 52 of 105 training categories | Does the number of categories limit transfer? |
-| `encoder-inputs` | Frozen encoder only. The module never receives the category | Excludes a stored list for each category |
+| `encoder-inputs` | Frozen encoder only. The module never receives the category | Excludes a stored list for each category. The same start, seed and rate as the primary arm, so the adapter is the only difference |
 | `direct` | Its own weights only | Is the encoder's knowledge needed? |
 
 Baselines without training, on the same states: `moved` (a difference between kind and category, copied from a training category), `gaussian` (sampled from the pooled covariance) and `dictionary` (names of the nearest training category).
@@ -41,7 +44,15 @@ Controls on every arm:
 - **Seen categories:** 12 training categories, to detect a run that did not train.
 - **Withheld names:** 20% of the names in training categories, never used in training or statistics.
 
-If time is short, run `encoder-adapter` first. The other arms explain its result and are of little use without it, except `encoder-inputs`, which can pass alone.
+### Order of the arms
+
+`encoder-adapter` runs alone first, with its final evaluation. The other arms run only if it **trained**: a hit rate of at least 25% on the seen categories. The commands enforce this order.
+
+- **All settings of all arms are fixed before the first `--final`.** That command stores them. A later change of any arm is refused, and so is a second reading of the unseen categories by the same arm.
+- **An arm that did not train does not read the unseen categories.** Its result there would say nothing about transfer, and a corrected run needs them unread.
+- **If the primary arm did not train, no other arm runs.** Stop and report. A longer or corrected run needs its own approval.
+- **`encoder-inputs` is no exception.** It is the primary arm with the adapter fixed at zero. If the larger form cannot reach even its training names, a pass of the smaller one is unlikely, and its failure would add nothing. One pattern changes this: a training loss that first falls and then rises, or that becomes unstable. Then the adapter is the suspect, and `encoder-inputs` is a sensible correction to propose.
+- **If the primary arm trained and failed on unseen categories, `encoder-inputs` is worth running.** It cannot store a list for each category, so it can pass where the primary arm learned the list.
 
 ## Stage A
 
@@ -49,9 +60,13 @@ If time is short, run `encoder-adapter` first. The other arms explain its result
 python -m semantic_expansion.slots.train encode --weights <turbo.safetensors> --text-encoder <encoder.safetensors> --tokenizer <folder>
 ```
 
-Each name is read after the 3 or 4 wordings of its category, and once after `a quiet library`.
+The command also writes `run.json` with the hashes of the files. Each name is read after the 3 or 4 wordings of its category, and once after `a quiet library`.
 
 **Gate.** The states read after `a quiet library` are matched to the states read after the category. At least 95% must find their own name, and the 95% limit of the margin must be at most 0.8. This limit is then the `margin` of the stop rule. If the gate fails, `train` and `evaluate` stop with an error before any training. Then the measure is unusable, and nothing follows about slots.
+
+**Baselines before training.** `moved`, `gaussian` and `dictionary` are read on the 12 development categories (`baselines.dev.json`). They need no trained arm. If `moved` passes, stop before Stage B and report: a copied difference may be enough, and it should be tested first.
+
+**Tap statistics.** The same pass stores what the [interface note](../architecture/injected-conditioning.md) lists as not measured: mean, deviation, length and covariance spectrum for each of the 12 taps. Token roles are kept apart: category tokens, name tokens and each of the 5 closing template tokens. Only training categories and names that are not withheld enter. `tap-statistics.pt` has about 3 MB, and `tap-statistics.json` holds a short table. No arm uses these values. The words repeat over wordings, so the number of rows is larger than the number of independent states, above all for the closing tokens. The difference between the FP8 and the full-precision encoder is not measured, because the second file is not available locally.
 
 ## Stage B
 
@@ -61,7 +76,7 @@ python -m semantic_expansion.slots.train evaluate --arm encoder-adapter <files> 
 python -m semantic_expansion.slots.train evaluate --arm encoder-adapter --final <files>  # unseen test categories, once
 ```
 
-The checkpoint is chosen every 500 steps on the 12 development categories. Settings may change only on that evidence. `--final` reads the 12 near and 12 far categories once for each arm, after all settings are fixed.
+The checkpoint is chosen every 500 steps on the 12 development categories. Settings may change only on that evidence, and only before the first `--final`. `--final` reads the 12 near and 12 far categories once for each arm.
 
 ### Measure
 
@@ -88,13 +103,13 @@ A failure stops this arm before any image. The states of `gaussian` are the refe
 
 | Seen categories | Withheld names | Near | Far | Reading | Next step |
 |---|---|---|---|---|---|
-| Hit rate below 25% | any | no pass | no pass | Not trained. Optimization, ignored seed or too little capacity. No statement about transfer | One longer run with 8,000 steps (1 to 2 h), or one correction chosen on training loss and development categories |
-| Hits | None | Fail | Fail | Only training names are reached: a stored list, or too few categories | Compare with the half-size arm. If the full arm is clearly better on development categories, more categories. Otherwise stop encoder slots |
+| Hit rate below 25% | any | not read | not read | Not trained. Optimization, ignored seed or too little capacity. No statement about transfer | Stop and report. Possible proposals, each with its own approval: one longer run with 8,000 steps (1 to 2 h), or one correction chosen on training loss and development categories |
+| Hits | None | Fail | Fail | Only training names are reached: a stored list, or too few categories | Run the other arms. Compare with the half-size arm. If the full arm is clearly better on development categories, more categories. Otherwise stop encoder slots |
 | Hits | Hits | Fail | Fail | Fills gaps inside known categories only | Not a general mechanism. Stop, or limit the claim |
 | Hits | any | Pass | Fail | Transfer inside known domains | Stage C on tropical plants only |
 | Hits | any | Pass | Pass | Transfer at the level of states | Stage C |
-| any | any | `encoder-inputs` passes | | The kinds come from the encoder, and no list is stored for a category | Prefer this arm |
-| any | any | `direct` passes, encoder arms do not | | Differences repeat across categories | Drop the encoder arm |
+| Hits | any | `encoder-inputs` passes | | The kinds come from the encoder, and no list is stored for a category | Prefer this arm |
+| Hits | any | `direct` passes, encoder arms do not | | Differences repeat across categories | Drop the encoder arm |
 | any | any | `moved` passes | | A copied difference is enough | Test `moved` in Stage C before any network |
 
 Failures that the table cannot separate alone: a representation mismatch shows as a high loss on training names at all steps. Unsuitable wording shows as a difference between the wordings of one training category. Both can be read from the stored states without a new run.
@@ -106,14 +121,16 @@ Runs only the best passed arm. **The connection to the image runner is not built
 | | |
 |---|---|
 | Prompts | `tropical plants` and `a geological formation`. Neither is a training category. Training has other plants, and no landform |
-| Forms | Unchanged; slots; slots of a wrong category (`a hat`); random directions with equal length per tap and token |
-| Images | 2 prompts × 4 forms × 16 seeds = 128 on Turbo in its native configuration |
+| Forms | Unchanged; slots; slots of a wrong category (`a hat`); random directions with equal length per tap and token; phrase (`<prompt>, an uncommon kind`); neutral phrase (`<prompt>, a nice picture`) |
+| Images | 2 prompts × 6 forms × 16 seeds = 192 on Turbo in its native configuration |
 | Seeds | 2104 to 2119, registered as development. Semantic seeds from 1,000,000 |
 | Positive reference | Real names through the same code path: earlier result 15 of 16. Before the panel, the path must reproduce these states exactly |
 
 **New kind:** a kind, on or off the list, that no unchanged image of the prompt shows in these or earlier seeds. A kind whose name is in the training words is a memorized mapping and has its own row. It does not count. Labels are blind and follow [visual-labeling.md](../visual-labeling.md), at both label levels.
 
 **Pass, for each prompt:** more pairs with a new kind than the wrong-category form **and** than the random form (one-sided exact McNemar over seeds, 5% each), at least 3 different new kinds, at most 3 of 16 images with a hybrid or bad quality, and at most 1 more image that leaves the category than in the unchanged form.
+
+**The phrase is a baseline that the module must beat.** It names no kind and has the same token count as the neutral phrase (3 tokens and the comma). Both texts are fixed here. If the slots pass but do not show more pairs with a new kind than the phrase (same test, 5%), they work, but a fixed text does as much. Then nothing larger is trained. The phrase itself counts as effective only against the neutral phrase.
 
 - If 50% of the slot images and none of the control images show a new kind, one comparison passes with probability 0.96. At 40% it is 0.84, and at 30% only 0.55. If the controls reach 10%, 50% passes with 0.67. A missed limit is therefore reported with counts and not as an absent effect.
 - Always report separately: missing listed kinds, valid unlisted kinds, the dominant kind, hybrids, quality and scene. The dominant kind may stay.
@@ -126,7 +143,25 @@ Runs only the best passed arm. **The connection to the image runner is not built
 | Pass | Fail, also for real names through the same path | Error in the path |
 | Undecided | Pass | The word lists were too short for the measure |
 
-Explicit constraints, such as `tropical plants in red pots on the left`, are tested only after a pass, with real name tokens as reference. No earlier test covers them, so the contract's third condition before adapter training is only partly met. Stages A and B do not touch image generation. The project owner decides whether they may start before this condition is met.
+## What must hold before and after
+
+The [gates for learned modules](../research-contracts.md#gates-for-learned-modules) treat this experiment as a small feasibility test.
+
+| Requirement | State |
+|---|---|
+| A measured gap that exceeds judge error | Met: [gap check](../results/krea2-gap-check.md) |
+| A sufficiency result with controls at the place of the module | Met: [added tokens](../results/krea2-added-tokens.md), 15 of 16 |
+| A frozen plan with an exit rule | This document and `experiments/semantic-slots.json` |
+| **Approval of the run** | **Open. Stage B trains a model, and Stage C generates images** |
+
+Kept context and quality is an **exit condition**, because it can only be measured on the module. Stage C covers quality and the category. Explicit constraints, such as `tropical plants in red pots on the left`, are tested after a pass in images, with real name tokens as reference. No earlier test covers them. Until then, larger training and any claim that the module works are excluded.
+
+### Tests that are not a condition for A and B
+
+| Test | Why it does not decide about A and B | Where it belongs |
+|---|---|---|
+| Phrase without a name | The arms are trained on states of real names and do not build on the phrase. If the phrase works, a module must still show more. If it fails, only this wording fails. A strong effect in several categories would favor `encoder-inputs`, which changes the order of the arms and not the need for them | Stage C, as baseline. It can also run earlier |
+| Only early or only late taps of a name | It would show which taps the image model needs. The loss already compares what the image model reads from all taps | Diagnostic, if `encoder-inputs` fails or states pass and images fail |
 
 ## Limits fixed in advance
 
@@ -135,4 +170,5 @@ Explicit constraints, such as `tropical plants in red pots on the left`, are tes
 - The lists hold 7 to 20 names for each category. A valid name outside the list counts as unlisted, so hit rates are lower limits.
 - All states come from the FP8 encoder and the fusion of Turbo.
 - A module can also learn a kind that Krea 2 cannot draw. Only Stage C shows this.
+- All arms use one initialization and one training seed. A small difference between two arms is not evidence.
 - Do not read `far` and `near` after a change of settings. New test categories are then needed.
