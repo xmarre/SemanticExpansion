@@ -56,8 +56,8 @@ A branch passes when `python -m semantic_expansion.contract files` prints `ok` a
 | PR 4 | `bc0d8b0` | 2.1, files equal | documents only | nothing |
 
 - Two conflicts had to be resolved on the dependent branches: three `README.md` files in `results/krea2-swaps/` (the version of PR 1 holds) and `semantic_expansion/baseline.py` (PR 4 keeps its `scene-settings` profile beside the sampling arms of PR 2).
-- **Trial join of all four branches at these revisions:** no conflict. The file check and the seed check pass. 308 tests pass and one fails. The failing test, `test_all_arms_run_in_one_command`, already fails on PR 2 alone: its test double lacks a new argument.
-- PR 3 refuses a new plan without an `evaluation` block. The baseline runner of PR 2 checks only the profiles that have one, so older profiles still start without a check.
+- **Trial join of all four branches at these revisions:** no conflict. The file check and the seed check pass. 308 tests pass and one fails. The failing test, `test_all_arms_run_in_one_command`, also failed on PR 2 alone, because its test double lacked a new argument. PR 2 corrects it at `d360d08`, where all 20 tests of `tests/test_baseline.py` pass. The trial join was not repeated with that revision.
+- PR 3 refuses a new plan without an `evaluation` block. From `d360d08`, the baseline runner of PR 2 does the same: `run` accepts a profile without the block only if it is on the list of finished profiles. The profiles `core` and `full` therefore cannot run until they have one. PR 3 and PR 4 receive both corrections when they next merge PR 2.
 
 ## Order of integration
 
