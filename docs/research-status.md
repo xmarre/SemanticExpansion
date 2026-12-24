@@ -147,7 +147,7 @@ The next table compares the candidates by criteria. **E** is the slot module wit
 - **Step 1 is the next run to approve.** It trains nothing, downloads nothing and makes no image.
 - Sampling names with the encoder is prompt expansion. Here it is an instrument and a source of training targets, and not the mechanism.
 - A list by the encoder shows what the language model can name. It does not show that Krea 2 can draw it, or that a module can use it without writing words.
-- The image seeds 2104 to 2119 were not used by the slot run and stay reserved for it.
+- The slot run made no image. Of its seeds, 2104 to 2107 have since been used by an encoder-layer test, and 2108 to 2119 stay reserved.
 
 ## The independent review
 

@@ -108,6 +108,16 @@
     },
     {
       "first": 2104,
+      "last": 2107,
+      "purpose": "development",
+      "status": "used",
+      "experiments": [
+        "krea2-semantic-slots"
+      ],
+      "note": "Encoder-layer transfer test, 32 images."
+    },
+    {
+      "first": 2108,
       "last": 2119,
       "purpose": "development",
       "status": "reserved",
