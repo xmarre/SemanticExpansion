@@ -64,10 +64,13 @@ Fixed here, before any measurement:
 
 - **Kinds:** Monstera (calibration), cacao, papaya and lantana (missing, and their added names work after block 7), tulip and saguaro (plants outside the category), bicycle (object).
 - **Separate seeds:** directions come from seeds 40 to 47, without images. The 24 seeds 16 to 39 are only measured.
-- **Component:** the mean change of the image rows by the name on equal latents, minus the mean over the other names. The measured rows are centered over seeds for the comparison between seeds.
+- **Replay:** the same batches as the gap check (4 images, from seed 16) and the same environment. If the images do not match the stored hashes, nothing is measured.
+- **Direction:** for each kind, block and step, the change of the image rows by the name on equal latents, averaged over all image positions and the 8 direction seeds, minus the mean of the same value over the other names.
+- **Component of a seed:** the image rows of the generic run, averaged over all positions and centered over the 24 seeds, projected on the direction at length 1. No named pass is needed for these seeds. A plant that fills a small part of the picture is diluted by this average, so the mean of the highest 5% of positions is a secondary value.
 - **Primary value:** after block 10 in step 2. Everything else is secondary and does not decide.
 - **Stop 1:** the direction of Monstera differs between two halves of the direction seeds (cosine below 0.5).
-- **Stop 2:** the Monstera component does not separate the 14 images from the 9 better than chance (one-sided rank test, p < 0.05), or one of the six other directions separates them at least as well. The probable image is left out. Only a strong separation can be detected with these numbers.
+- **Stop 2:** the Monstera component does not separate the 14 images from the 9 better than chance (one-sided rank test, p < 0.05), or one of the six other directions separates them at least as well **in the same direction**. The opposite direction does not count, because subtracting the mean over the other names puts a negative share of Monstera into each of them. The probable image is left out.
+- **Power:** 14 against 9 needs an area under the curve of about 0.71 for p < 0.05, and more to beat the best of six directions. A real but moderate signal will often fail. A stop means `not detectable with these data`.
 - **Beside it, without a decision:** the spread of the component over seeds divided by the change that the name causes, for each missing plant against the three non-members.
 - **A pass is a correlation.** It permits stage 2 and supports no explanation. Overlap or a probe is never evidence of its own.
 
