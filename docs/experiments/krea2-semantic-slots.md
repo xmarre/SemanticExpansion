@@ -1,6 +1,6 @@
 # Learned semantic slots: smallest experiment that can refute the idea
 
-**Status: Stage A and Stage B1 are approved by the project owner (2026-12-24). B2 and C are not approved.** The word lists, split, settings and thresholds in this version are fixed before the first run. Design reasons, sources and cost basis: [`learned-slots.md`](../architecture/learned-slots.md).
+**Status: Stage A and Stage B1 are approved by the project owner (2026-12-24). B2 and C are not approved.** The word lists, split, settings and thresholds in this version are fixed before the first run. Results so far: [`krea2-semantic-slots.md`](../results/krea2-semantic-slots.md). Design reasons, sources and cost basis: [`learned-slots.md`](../architecture/learned-slots.md).
 
 ## Question
 
@@ -17,9 +17,9 @@ Does a small module, trained on names from some categories, produce states of se
 | A | Encode the word lists, store tap statistics, read the baselines without training | 0 | 8 to 14 min | Can the measure tell real names apart at all? Is a copied difference enough? |
 | B1 | Train `encoder-adapter` alone, apply the stop rule | 0 | 22 to 45 min | Does anything transfer to unseen categories? |
 | B2 | The other three arms, only if B1 learned its training categories | 0 | 45 to 100 min | Why does B1 pass or fail? |
-| C | Image panel, only after a pass or an undecided result | 192 | about 20 min | Do the states work in Turbo, and better than a phrase? |
+| C | Image panel, only after a pass | 192 | about 20 min | Do the states work in Turbo, and better than a phrase? |
 
-**The first part is A and B1: 30 to 60 min.** It is complete in itself. B2 only explains its result. No time was measured. Each command writes the time that is left to `progress.txt`. `train` stops by itself after 100 steps if it would take more than 60 min.
+**The first part is A and B1: 30 to 60 min.** It is complete in itself. B2 only explains its result. Measured: A took 7 min, and B1 was projected at 62 min of training alone. Each command writes the time that is left to `progress.txt`. `train` stops by itself after 100 steps if it would take more than 60 min.
 
 A and B do not depend on Stage 0 and can run before, after or between its parts. They must not share the GPU with an image run. C can also run before Stage 0, but its comparison with other methods needs the Stage 0 result.
 
@@ -122,6 +122,8 @@ Near and far categories are judged separately. The category is the unit, 12 each
 | **Undecided** | No pass, and the unlisted share is at least 20 points above the `gaussian` baseline |
 | **Fail** | Otherwise |
 
+**"Undecided" does not open Stage C.** The baseline analysis showed, before any module was evaluated, that the unlisted share does not separate valid kinds from random states around the category centre ([result](../results/krea2-semantic-slots.md)).
+
 A failure stops this arm before any image. The states of `gaussian` are the reference for "fits the category but matches no name", because such states gave no missing listed plant in 0 of 16 images ([name space](../results/krea2-name-space.md)). This stop rests on that analogy. It does not prove that the image model could not use the states.
 
 ### Four separate properties
@@ -191,7 +193,6 @@ Runs only the best passed arm. **The connection to the image runner is not built
 | Pass | Pass | First evidence for a name-free mechanism, development level. Then explicit constraints, a confirmatory run on new seeds, Raw, and one use of the held-out hierarchies |
 | Pass | Fail, with the right category | The states resemble names but miss what the image model needs. Next: supervision through the image model with one fixed target per seed |
 | Pass | Fail, also for real names through the same path | Error in the path |
-| Undecided | Pass | The word lists were too short for the measure |
 
 ## What must hold before and after
 
@@ -202,7 +203,7 @@ The [gates for learned modules](../research-contracts.md#gates-for-learned-modul
 | A measured gap that exceeds judge error | Met: [gap check](../results/krea2-gap-check.md) |
 | A sufficiency result with controls at the place of the module | Met: [added tokens](../results/krea2-added-tokens.md), 15 of 16 |
 | A frozen plan with an exit rule | This document and `experiments/semantic-slots.json` |
-| **Approval of the run** | **Open. Stage B trains a model, and Stage C generates images** |
+| **Approval of the run** | Given for A and B1 on 2026-12-24. **Open for B2 and C** |
 
 Kept context and quality is an **exit condition**, because it can only be measured on the module. Stage C covers quality and the category. Explicit constraints, such as `tropical plants in red pots on the left`, are tested after a pass in images, with real name tokens as reference. No earlier test covers them. Until then, larger training and any claim that the module works are excluded.
 
