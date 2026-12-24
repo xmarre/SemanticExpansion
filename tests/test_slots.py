@@ -283,7 +283,7 @@ def test_training_lowers_the_loss_and_the_report_is_complete(encoder, settings, 
     trainer.fit(lines.append)
     assert distance() < before and "step 60/60" in lines[-1]
     result = train.report(rows, trainer, train.Judge(rows, 4), ["near", "far"])
-    assert set(result) == {"settings", "limits", "seen", "trained", "withheld_names", "near", "far"}
+    assert set(result) == {"settings", "limits", "seen", "seen_hit_rate", "trained", "withheld_names", "near", "far"}
     assert result["near"]["verdict"]["categories"] == 2
     json.dumps(result)
 
