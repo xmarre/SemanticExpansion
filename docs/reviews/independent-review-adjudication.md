@@ -55,7 +55,7 @@ An independent review examined the repository at five fixed revisions (branch `r
 | 11 | Branches with old contracts | New defect | Accepted |
 | 12 | Hand-over leaves the second Turbo step in place | Known limit | Accepted, no code defect |
 | 13 | Timestep rounded to bfloat16 | Known limit | Accepted, no deviation from the reference |
-| 14 | Attention mask in ComfyUI, positions, added tokens | Known limit | Partially accepted |
+| 14 | Attention mask in ComfyUI, positions, added tokens | Known limit | Accepted |
 | 15 | The coverage gap | Hypothesis | Accepted within its limits |
 | 16 | Missed labels as an explanation of the gap | Measurement limit | Accepted, and extended |
 | 17 | Blinding, repeated images, human check, second labeler | Known limit | Accepted |
@@ -148,8 +148,9 @@ The projection of generic image states on the direction of the Monstera name did
 - **Reproduction:** the scaled projections of every image and position add up to zero within 2 in a million. The directions alone, with states that vary equally everywhere, would give a first axis with 43% of the variance. The measured share is 67%.
 - **Status:** the dependence is accepted. **The mixed projection is rejected as a defect of the reported ratio:** a component is itself an uncontrasted projection, so the uncontrasted change is its matching unit. It would be wrong only in a comparison with the length of the direction, which no result makes.
 - **Revised interpretation:** some negative relations between kinds are certain in advance. The bicycle's 0.698 is mainly the mirror of Monstera's 0.349 and detects no bicycle. Projections that correlate far more than their directions do (−0.85 against −0.37) are still a finding about the states.
+- **Error in the review:** for tulip, lantana and bicycle it gives the two values in the opposite order to papaya. For tulip at block 10, step 2, the direction has length 89.0 and the whole change by the name is 30.7 along it. So about two thirds of this direction is the subtracted mean of the other names.
 - **Affected:** every comparison with a control direction. The stop holds without any control, because p is 0.89.
-- **Correction:** PR 3 stores contrasted and uncontrasted values with separate names.
+- **Correction:** PR 3 stores contrasted and uncontrasted values with separate names (`469f830`, `512c06d`).
 - **Implication:** six contrasts from the same mean are not six independent controls.
 
 ### 7. One shared axis
@@ -200,7 +201,7 @@ The projection of generic image states on the direction of the Monstera name did
 - **Reproduction:** the review's commit counts are exact. The analysis and the way to integrate are in [branch-integration.md](../branch-integration.md).
 - **Status:** accepted.
 - **Affected:** the ranking of label readings in documents on PR 4. The label data of PR 4 was produced with the current rules on PR 1, so no label is invalid.
-- **Correction:** a versioned contract with file hashes. A plan names its version, and a runner refuses to start on another one.
+- **Correction:** a versioned contract with file hashes. A plan names its version, and a runner refuses to start on another one. The runners of PR 2 and PR 3 call this check.
 - **Implication:** agreement between branches is checked by code and not by memory.
 
 ## Execution path
@@ -229,7 +230,7 @@ The projection of generic image states on the direction of the Monstera name did
 
 - **Review:** ComfyUI passes no attention mask, unlike the reference. Positions and added tokens match upstream.
 - **Reproduction:** in diffusers 0.43.0, the mask closes padding in the text refiner and in all blocks, attention output has no bias, and its gate acts before the output projection. This supports the linear split of attention contributions.
-- **Status:** the diffusers statements are accepted. The ComfyUI statement rests on the source notes of PR 3 ([conditioning interface](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-xf9uyd/docs/architecture/injected-conditioning.md)) and was not checked again here.
+- **Status:** accepted. The diffusers statements were checked here. The ComfyUI statement was confirmed by PR 3 in ComfyUI `0044fea`: `comfy/model_base.py` line 2923 does not pass the mask, and `comfy/ldm/krea2/model.py` calls the text fusion and the blocks with none (lines 351 and 391). The adjudicator could not reach that source. A test on PR 3, `tests/test_comfyui_parity.py`, shows that appended tokens equal tokens in open padding rows. The interface for a module is in its `docs/architecture/injected-conditioning.md`.
 - **Revised interpretation:** the missing mask is not wrong by itself, because ComfyUI sends no padding. It becomes wrong as soon as a module appends padded tokens.
 - **Implication:** a module for ComfyUI appends only tokens that shall be read.
 
@@ -344,7 +345,7 @@ By its own list of sources, the review read two of its most important papers onl
 - **Reproduction:** `contract.protected_names` finds them by name or last word. It also reports `rose` because of the desert rose, which is not counted here.
 - **Status:** accepted. The review did not report it.
 - **Affected:** no published result, because these categories were never generated. The fitted means and covariances are not usable for a method that is later tested on these three categories.
-- **Correction:** the plan check refuses such names. The rule in the contract now covers unrelated controls in a fit as well.
+- **Correction:** PR 3 states the limit in its protocol (`512c06d`). The plan check refuses such names. The rule in the contract now covers unrelated controls in a fit as well.
 - **Implication:** `desert-plants` is the only unseen category in a known domain. Keeping it clean matters more than any single fit.
 
 ## Errata to the review
@@ -382,7 +383,7 @@ By its own list of sources, the review read two of its most important papers onl
 - The part of distillation, guidance and first steps in the number of kinds.
 - Whether states from a learned generator work like name states.
 - The effect of timestep rounding on images.
-- Whether the frozen text encoder can supply the choice. The review's statements about its tied output matrix belong to that separate study and were not tested here.
+- Whether the frozen text encoder can supply the choice. The review's statements about its tied output matrix belong to a separate study (`docs/architecture/frozen-text-encoder.md` on PR 3) and were not tested here.
 
 ## Reproduce
 
