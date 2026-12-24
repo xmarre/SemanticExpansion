@@ -1,6 +1,6 @@
 # Adjudication of the independent review
 
-An independent review examined the repository at five fixed revisions (branch `review/gemini-independent-audit`, file `review/INDEPENDENT_REVIEW.md`, commit `c6cde60`). This document tests its consequential claims against source code and stored data. It also tests seven later corrections to the review, called errata here. Neither source was taken as authoritative.
+An independent review examined the repository at five fixed revisions (branch `review/gemini-independent-audit`, file `review/INDEPENDENT_REVIEW.md`, commit `c6cde60`). This document tests its consequential claims against source code and stored data. It also tests later corrections and qualifications of the review, called errata here. Neither source was taken as authoritative.
 
 | Branch | Reviewed revision |
 |---|---|
@@ -64,7 +64,7 @@ An independent review examined the repository at five fixed revisions (branch `r
 | 20 | Averages, Gaussian states, amplified differences | Hypothesis | Accepted |
 | 21 | "All three conditions for training were already met" | Roadmap | Partially accepted |
 | 22 | Stage 0 and Stage 1 of the review | Roadmap | Partially accepted |
-| 23 | Literature claims | Hypothesis | Unresolved here |
+| 23 | Literature claims | Hypothesis | Partially accepted |
 | 24 | Held-out names in an earlier fit | New defect | Found in this adjudication |
 
 ## Evaluation code
@@ -276,7 +276,7 @@ An earlier pass with looser criteria gave 19 of 21, and ti plant as clear in 8 i
 
 - **Review:** the tall plant is in 40 of 40 Turbo and 2 of 8 Raw images, so distillation collapses the output. The project missed this confound.
 - **Reproduction:** on the same seeds 0 to 7: Turbo 8, Raw 2, Raw without guidance 2, Raw followed by Turbo 7. Turbo against Raw gives 6 pairs to 0, p = 0.03 two-sided. The spread between seeds is 17.6 for Turbo, 19.4 for Raw, 23.4 without guidance and 17.6 for the mixed run.
-- **Status:** partially accepted. The difference is real for this plant and this scene. **It is no evidence about coverage:** in these pilot images Raw showed no more of the missing plants. It also mixes weights, number of steps, guidance and schedule. The pilot stated these limits.
+- **Status:** partially accepted. The difference is real for this plant and this scene. **It is no evidence about coverage:** in these pilot images Raw showed no more of the missing plants. It also mixes weights, number of steps, guidance and schedule, which the pilot stated. In addition, Raw had no post-training, so even at equal sampling a difference could come from post-training or from distillation ([source](../literature/literature-matrix.md#corrections-to-claims-about-this-literature)).
 - **Revised interpretation:** Turbo intensifies the default scene. Whether it reduces the number of kinds is open, with 8 Raw images as the only data.
 - **Implication:** the comparison deserves a direct test with coverage as the measure.
 
@@ -322,16 +322,20 @@ An earlier pass with looser criteria gave 19 of 21, and ti plant as clear in 8 i
 | `landforms` as an unseen category | It is a development category whose images shaped several rules | **Rejected.** Use the held-out categories |
 | Test the sampling baselines before a learned module | Both answer different questions: where a remedy is cheapest, and whether generated states work | Partially accepted. They can be prepared in parallel |
 
-The seventh erratum says that a difference between Raw and Turbo does not isolate distillation. Finding 18 confirms it.
-
 ### 23. Literature
 
-The review read two of its most important sources, on step-1 diversity and on coarse conditions in distillation, only as search extracts, by its own list of sources. The project judges their content in a separate evidence matrix. Until then these claims are **unresolved here** and support no design decision by themselves:
+By its own list of sources, the review read two of its most important papers only as search extracts. The literature work of the project checked the claims. Its [evidence matrix](../literature/literature-matrix.md#corrections-to-claims-about-this-literature) holds the sources, and this table only the consequence. The adjudicator did not read these sources again.
 
-- The adapter for Krea 2 Turbo works at the second step. Its page claims no effect on meaning.
-- Coarse conditions collapse subordinate modes during distillation.
-- A small bias in the first step restores most of the teacher's diversity. The measure is visual and says nothing about kinds.
-- Dead features and border features in other models explain the failed Monstera readout. This is an analogy. Finding 5 speaks against the border part.
+| Claim of the review | Verdict of the matrix | Consequence |
+|---|---|---|
+| Coarse conditions in distillation explain the collapse of generic categories in Turbo (arXiv:2612.35009) | Not supported. Other models, no diversity over seeds, and only a two-dimensional example of the collapse. Read as abstract and overview only | A motive for a test, not a cause |
+| A bias in the first step restores about 90% of the teacher's diversity (arXiv:2610.37110) | Holds for one model and an image distance. 56% for a video model | No evidence on kinds |
+| The first step cannot be trained, and this method acts on the same step as the Krea 2 adapter | Wrong. The method adapts the first step, the adapter the second | The two are different interventions |
+| The Krea 2 Turbo diversity adapter trains at 0.9567 and does not change meaning | Holds, by its model card. Nobody tested subordinate concepts | Worth one arm |
+| A paper used a broken baseline for annealed conditioning noise | Not shown. The numbers follow from the published formula | No reason to dismiss either |
+| Dead features and border features in other models explain the Monstera readout | Analogy only | Finding 5 speaks against the border part |
+
+**Status:** partially accepted. No claim about a cause in Krea 2 is supported by this literature.
 
 ### 24. Held-out names in an earlier fit
 
@@ -342,6 +346,22 @@ The review read two of its most important sources, on step-1 diversity and on co
 - **Affected:** no published result, because these categories were never generated. The fitted means and covariances are not usable for a method that is later tested on these three categories.
 - **Correction:** the plan check refuses such names. The rule in the contract now covers unrelated controls in a fit as well.
 - **Implication:** `desert-plants` is the only unseen category in a known domain. Keeping it clean matters more than any single fit.
+
+## Errata to the review
+
+| Erratum | Test | Status |
+|---|---|---|
+| Seeds 40 to 47 were used | Finding 22. The observed ranges 0 to 47 and 1000 to 1015 agree with a separate scan | Confirmed |
+| The Raw step at 0.90220 misses the hand-over by 0.00233 | Finding 12 | Confirmed. The existing split lands exactly |
+| The rules H0 and H1 overlap | Finding 22 | Confirmed. They also leave outcomes without a rule |
+| The limit of 10 of 16 for the tall plant is withdrawn | Finding 22 | Confirmed |
+| Failure on unseen categories does not confirm memorization | Finding 22 | Confirmed |
+| The memory and time estimates cover a small head only | Finding 22 | Confirmed as a limit. Not measured |
+| Contrast makes directions dependent | Finding 6, sum of zero | Confirmed |
+| Projections correlate more than the directions do | Finding 6 | Confirmed |
+| The part of the border in the failure is not established | Finding 5 | **Now tested:** none for the primary value |
+| Maps of block 10 say nothing about block 12 | Finding 5 | Correct, and **now measured** at block 12: 8.7%, area unchanged without the ring |
+| A stable direction is not a decoder, and a failed decoder does not show absence | Finding 8 | Confirmed as an argument |
 
 ## What changed in the shared contract
 
@@ -362,7 +382,7 @@ The review read two of its most important sources, on step-1 diversity and on co
 - The part of distillation, guidance and first steps in the number of kinds.
 - Whether states from a learned generator work like name states.
 - The effect of timestep rounding on images.
-- The verdicts on the literature claims.
+- Whether the frozen text encoder can supply the choice. The review's statements about its tied output matrix belong to that separate study and were not tested here.
 
 ## Reproduce
 
