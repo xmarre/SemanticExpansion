@@ -10,3 +10,6 @@
 - There are two reference images, `wall` and `forest`, with 32 pairs each. Pairs with one reference are not independent.
 - 24 pairs repeat a pair of the earlier set. `repeat_of` names it, and its label is carried over.
 - The labeler had seen the plant labels of these images. The pairs were compared at 666 px per image, so small changes in the background can be missed.
+- `added_object` is no evidence for the target plant.
+
+The branch that ran the experiment adds `key.json` and `pairs_key.json`, which map the hidden names to image ids, `verdicts.json`, which applies the fixed rule to confirmed plants, and `verdicts.with_probable.json` for confirmed or probable ones.

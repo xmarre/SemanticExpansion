@@ -149,12 +149,13 @@ A control can be weak and damaging at once. One label such as `weak` that replac
 | 2016 to 2047 | Confirmatory | Reserved for Stage 0, confirmation of selected arms |
 | 2048 to 2099 | Confirmatory | Reserved for later tests |
 | 2100 to 2103 | Calibration | Reserved for Stage 0 setup and strength |
-| 2104 to 2199 | Development | Reserved for later runs |
+| 2104 to 2119 | Development | Reserved for the image panel of semantic slots |
+| 2120 to 2199 | Development | Reserved for later runs |
 | 3000 to 3127 | Held-out | Reserved for one frozen candidate |
 
 - A seed outside the table is not free. Register it first.
 - Arms of one experiment share seeds on purpose, so that they can be compared as pairs. A development run may also pair with the seeds of an earlier experiment, and names it in `paired_with`.
-- A confirmatory or held-out result needs seeds whose images nobody has seen. After the run, the state changes to `used`.
+- A confirmatory or held-out result needs seeds whose images nobody has seen. After the run, the state changes to `used`. A committed plan may name reserved seeds of its own experiment. Committed results may name only seeds with the state `used` or `claimed`.
 - An arm that is selected because of its result on some seeds is confirmed on other seeds. Do not pool both sets for the confirmatory test.
 - New seeds alone do not make a test independent. Prompts, concepts, thresholds and the choice of site were developed on the older seeds, and a result with the same plants says nothing about other plants.
 - The registry holds the seeds that committed files name. A run that was never committed is not visible to it.
@@ -162,7 +163,7 @@ A control can be weak and damaging at once. One label such as `weak` that replac
 
 ## Acceptance of a mechanism
 
-Observational results show that a gap exists. They do not select a mechanism. Selection or training of an adapter needs a causal intervention that raises coverage under this protocol.
+Observational results show that a gap exists. They do not select a mechanism. The choice of a mechanism for use needs an intervention that raises coverage under this protocol. When a module may be trained is set by the [gates for learned modules](research-contracts.md#gates-for-learned-modules): a small feasibility test comes before such a result, and larger training comes after it.
 
 Conditions 1 and 2 use judge verdicts only when their support is sufficient. For wide generic scenes they use the blind labels.
 
