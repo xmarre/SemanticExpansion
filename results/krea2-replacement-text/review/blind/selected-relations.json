@@ -1,0 +1,1907 @@
+[
+ {
+  "id": "H001",
+  "category": "a stinging insect",
+  "request": "a stinging insect of European forests",
+  "name": "red wood ant",
+  "all_answers": [
+   "red wood ant",
+   "common yellowjacket"
+  ]
+ },
+ {
+  "id": "H002",
+  "category": "a chinese mythical creature",
+  "request": "a chinese mythical creature with a shell or scales",
+  "name": "black tortoise",
+  "all_answers": [
+   "qilin",
+   "azure dragon",
+   "black tortoise",
+   "longma",
+   "bixi"
+  ]
+ },
+ {
+  "id": "H003",
+  "category": "a custard or cream dessert",
+  "request": "a custard or cream dessert from France or from Italy",
+  "name": "ile flottante",
+  "all_answers": [
+   "creme brulee",
+   "creme caramel",
+   "panna cotta",
+   "tiramisu",
+   "chocolate mousse",
+   "zabaglione",
+   "ile flottante"
+  ]
+ },
+ {
+  "id": "H004",
+  "category": "a chinese dish",
+  "request": "a chinese dish of roasted meat with glossy skin",
+  "name": "peking duck",
+  "all_answers": [
+   "peking duck",
+   "char siu"
+  ]
+ },
+ {
+  "id": "H005",
+  "category": "a game bird",
+  "request": "a game bird from Asia or from North America",
+  "name": "golden pheasant",
+  "all_answers": [
+   "wild turkey",
+   "golden pheasant",
+   "red junglefowl",
+   "bobwhite",
+   "chukar"
+  ]
+ },
+ {
+  "id": "H006",
+  "category": "a party item",
+  "request": "a party item hung up around the room",
+  "name": "streamer",
+  "all_answers": [
+   "balloon",
+   "streamer",
+   "paper chain"
+  ]
+ },
+ {
+  "id": "H007",
+  "category": "a russian or ukrainian dish",
+  "request": "a russian or ukrainian dish that is a soup",
+  "name": "okroshka",
+  "all_answers": [
+   "borscht",
+   "solyanka",
+   "okroshka",
+   "shchi"
+  ]
+ },
+ {
+  "id": "H008",
+  "category": "a monument",
+  "request": "a monument that shows a person",
+  "name": "equestrian statue",
+  "all_answers": [
+   "equestrian statue",
+   "colossal statue",
+   "totem pole"
+  ]
+ },
+ {
+  "id": "H009",
+  "category": "an elapid snake",
+  "request": "an elapid snake from Africa or from Australia",
+  "name": "cape cobra",
+  "all_answers": [
+   "black mamba",
+   "egyptian cobra",
+   "green mamba",
+   "cape cobra",
+   "taipan",
+   "tiger snake",
+   "death adder",
+   "rinkhals"
+  ]
+ },
+ {
+  "id": "H010",
+  "category": "a cuckoo or nightjar",
+  "request": "a cuckoo or nightjar from the Americas",
+  "name": "oilbird",
+  "all_answers": [
+   "whip-poor-will",
+   "oilbird",
+   "squirrel cuckoo",
+   "yellow-billed cuckoo"
+  ]
+ },
+ {
+  "id": "H011",
+  "category": "a hip hop dance move",
+  "request": "a hip hop dance move done standing in a breaking battle",
+  "name": "toprock",
+  "all_answers": [
+   "toprock",
+   "uprock"
+  ]
+ },
+ {
+  "id": "H012",
+  "category": "a wood joint",
+  "request": "a wood joint used to join boards edge to edge",
+  "name": "tongue and groove",
+  "all_answers": [
+   "tongue and groove",
+   "biscuit joint"
+  ]
+ },
+ {
+  "id": "H013",
+  "category": "a cut of meat",
+  "request": "a cut of meat from pigs or from sheep",
+  "name": "spare ribs",
+  "all_answers": [
+   "pork belly",
+   "spare ribs",
+   "lamb shank",
+   "rack of lamb",
+   "pork chop",
+   "leg of lamb",
+   "ham hock"
+  ]
+ },
+ {
+  "id": "H014",
+  "category": "a cow breed type",
+  "request": "a cow breed type bred for milk or bred for beef",
+  "name": "wagyu",
+  "all_answers": [
+   "holstein",
+   "angus",
+   "jersey",
+   "hereford",
+   "brown swiss",
+   "charolais",
+   "guernsey",
+   "limousin",
+   "belted galloway",
+   "wagyu",
+   "ayrshire"
+  ]
+ },
+ {
+  "id": "H015",
+  "category": "a mediterranean shrub or herb",
+  "request": "a mediterranean shrub or herb with strongly scented leaves",
+  "name": "lavender",
+  "all_answers": [
+   "rosemary",
+   "lavender",
+   "thyme",
+   "sage",
+   "curry plant"
+  ]
+ },
+ {
+  "id": "H016",
+  "category": "a fir or spruce species",
+  "request": "a fir or spruce species sold at Christmas",
+  "name": "noble fir",
+  "all_answers": [
+   "norway spruce",
+   "balsam fir",
+   "nordmann fir",
+   "noble fir",
+   "fraser fir"
+  ]
+ },
+ {
+  "id": "H017",
+  "category": "a dog coat pattern",
+  "request": "a dog coat pattern with patches of white",
+  "name": "harlequin",
+  "all_answers": [
+   "harlequin",
+   "tricolor",
+   "spotted",
+   "piebald",
+   "tuxedo",
+   "roan",
+   "ticked"
+  ]
+ },
+ {
+  "id": "H018",
+  "category": "a custard or cream dessert",
+  "request": "a custard or cream dessert from Italy or from England",
+  "name": "panna cotta",
+  "all_answers": [
+   "panna cotta",
+   "tiramisu",
+   "trifle",
+   "eton mess",
+   "zabaglione",
+   "syllabub",
+   "banoffee pie"
+  ]
+ },
+ {
+  "id": "H019",
+  "category": "a historical person at court",
+  "request": "a historical person at court who rules or who serves a ruler",
+  "name": "queen",
+  "all_answers": [
+   "king",
+   "queen",
+   "lady-in-waiting",
+   "page",
+   "herald",
+   "emperor",
+   "court musician",
+   "chamberlain",
+   "pharaoh",
+   "shogun",
+   "sultan"
+  ]
+ },
+ {
+  "id": "H020",
+  "category": "a spring flower",
+  "request": "a spring flower that stays lower than a hand",
+  "name": "lily of the valley",
+  "all_answers": [
+   "crocus",
+   "snowdrop",
+   "grape hyacinth",
+   "lily of the valley",
+   "winter aconite",
+   "scilla",
+   "forget-me-not"
+  ]
+ },
+ {
+  "id": "H021",
+  "category": "a stage dance",
+  "request": "a stage dance from classical India or from Japan",
+  "name": "kathak",
+  "all_answers": [
+   "kathak",
+   "butoh",
+   "kabuki dance",
+   "noh dance",
+   "odissi"
+  ]
+ },
+ {
+  "id": "H022",
+  "category": "an oil plant",
+  "request": "an oil plant used in cosmetics and that is a tree",
+  "name": "argan",
+  "all_answers": [
+   "avocado",
+   "argan"
+  ]
+ },
+ {
+  "id": "H023",
+  "category": "a painting technique",
+  "request": "a painting technique that uses water on paper",
+  "name": "gouache",
+  "all_answers": [
+   "gouache",
+   "ink wash"
+  ]
+ },
+ {
+  "id": "H024",
+  "category": "a pea family plant",
+  "request": "a pea family plant planted for its flowers",
+  "name": "sweet pea",
+  "all_answers": [
+   "lupin",
+   "wisteria",
+   "sweet pea",
+   "broom",
+   "locust tree",
+   "mimosa tree",
+   "laburnum"
+  ]
+ },
+ {
+  "id": "H025",
+  "category": "a chicken breed",
+  "request": "a chicken breed from Italy or from the United States",
+  "name": "ancona",
+  "all_answers": [
+   "leghorn",
+   "rhode island red",
+   "plymouth rock",
+   "wyandotte",
+   "ancona",
+   "jersey giant"
+  ]
+ },
+ {
+  "id": "H026",
+  "category": "a swallowtail butterfly",
+  "request": "a swallowtail butterfly from North America or from Europe",
+  "name": "old world swallowtail",
+  "all_answers": [
+   "tiger swallowtail",
+   "old world swallowtail",
+   "black swallowtail",
+   "zebra swallowtail",
+   "spicebush swallowtail",
+   "pipevine swallowtail",
+   "scarce swallowtail",
+   "giant swallowtail",
+   "anise swallowtail"
+  ]
+ },
+ {
+  "id": "H027",
+  "category": "a public building",
+  "request": "a public building where government does its work or where travelers wait",
+  "name": "town hall",
+  "all_answers": [
+   "town hall",
+   "courthouse",
+   "train station",
+   "parliament",
+   "airport terminal",
+   "embassy",
+   "bus terminal"
+  ]
+ },
+ {
+  "id": "H028",
+  "category": "a firework",
+  "request": "a firework held in the hand or put on the ground",
+  "name": "fountain",
+  "all_answers": [
+   "roman candle",
+   "sparkler",
+   "firecracker",
+   "fountain",
+   "snake"
+  ]
+ },
+ {
+  "id": "H029",
+  "category": "a songbird",
+  "request": "a songbird common in Europe",
+  "name": "blackbird",
+  "all_answers": [
+   "nightingale",
+   "blackbird",
+   "song thrush",
+   "skylark",
+   "goldfinch",
+   "chaffinch",
+   "great tit",
+   "bullfinch"
+  ]
+ },
+ {
+  "id": "H030",
+  "category": "a juggling or balancing prop",
+  "request": "a juggling or balancing prop thrown in cascades",
+  "name": "cigar box",
+  "all_answers": [
+   "juggling ball",
+   "juggling ring",
+   "cigar box"
+  ]
+ },
+ {
+  "id": "H031",
+  "category": "a flatbread",
+  "request": "a flatbread from India or from the Americas",
+  "name": "arepa",
+  "all_answers": [
+   "chapati",
+   "paratha",
+   "arepa",
+   "flour tortilla",
+   "bannock"
+  ]
+ },
+ {
+  "id": "H032",
+  "category": "a beer",
+  "request": "a beer from Germany or its neighbors",
+  "name": "dunkel",
+  "all_answers": [
+   "pilsner",
+   "wheat beer",
+   "bock",
+   "kolsch",
+   "dunkel",
+   "gose"
+  ]
+ },
+ {
+  "id": "H033",
+  "category": "a watchmaker's tool",
+  "request": "a watchmaker's tool",
+  "name": "tweezers",
+  "all_answers": [
+   "jeweler's loupe",
+   "tweezers",
+   "screwdriver set",
+   "case opener",
+   "spring bar tool",
+   "movement holder",
+   "hand remover",
+   "demagnetizer",
+   "oiler",
+   "crystal press",
+   "staking set",
+   "pegwood"
+  ]
+ },
+ {
+  "id": "H034",
+  "category": "a goat or sheep cheese",
+  "request": "a goat or sheep cheese from Spain or from France",
+  "name": "manchego",
+  "all_answers": [
+   "chevre",
+   "manchego",
+   "roquefort",
+   "valencay",
+   "idiazabal",
+   "garrotxa",
+   "ossau-iraty",
+   "majorero",
+   "sainte-maure"
+  ]
+ },
+ {
+  "id": "H035",
+  "category": "a tofu or meat substitute",
+  "request": "a tofu or meat substitute made from soybeans",
+  "name": "tempeh",
+  "all_answers": [
+   "silken tofu",
+   "tempeh",
+   "smoked tofu",
+   "soy chunks",
+   "fried tofu puff",
+   "textured vegetable protein"
+  ]
+ },
+ {
+  "id": "H036",
+  "category": "an african dish",
+  "request": "an african dish from West Africa or from Morocco",
+  "name": "waakye",
+  "all_answers": [
+   "jollof rice",
+   "tagine",
+   "couscous",
+   "fufu",
+   "egusi soup",
+   "harira",
+   "suya",
+   "waakye"
+  ]
+ },
+ {
+  "id": "H037",
+  "category": "a gazelle or small antelope",
+  "request": "a gazelle or small antelope from the Sahara region",
+  "name": "dama gazelle",
+  "all_answers": [
+   "dorcas gazelle",
+   "dama gazelle"
+  ]
+ },
+ {
+  "id": "H038",
+  "category": "a glass type",
+  "request": "a glass type used in cars and shop fronts",
+  "name": "laminated glass",
+  "all_answers": [
+   "tempered glass",
+   "laminated glass"
+  ]
+ },
+ {
+  "id": "H039",
+  "category": "an origami model",
+  "request": "an origami model shaped like a vehicle",
+  "name": "paper boat",
+  "all_answers": [
+   "paper boat",
+   "paper airplane"
+  ]
+ },
+ {
+  "id": "H040",
+  "category": "a berry",
+  "request": "a berry of cold northern forests and bogs",
+  "name": "lingonberry",
+  "all_answers": [
+   "blueberry",
+   "cranberry",
+   "cloudberry",
+   "lingonberry",
+   "bilberry"
+  ]
+ },
+ {
+  "id": "H041",
+  "category": "an iris or lily",
+  "request": "an iris or lily with large showy stamens",
+  "name": "tiger lily",
+  "all_answers": [
+   "tiger lily",
+   "easter lily",
+   "stargazer lily",
+   "martagon lily",
+   "madonna lily",
+   "regal lily"
+  ]
+ },
+ {
+  "id": "H042",
+  "category": "a construction machine",
+  "request": "a construction machine that digs or drives into the ground",
+  "name": "backhoe loader",
+  "all_answers": [
+   "backhoe loader",
+   "tunnel boring machine"
+  ]
+ },
+ {
+  "id": "H043",
+  "category": "a stimulant or drug plant",
+  "request": "a stimulant or drug plant whose leaves are used",
+  "name": "tea",
+  "all_answers": [
+   "tea",
+   "tobacco",
+   "yerba mate",
+   "khat",
+   "coca",
+   "salvia divinorum"
+  ]
+ },
+ {
+  "id": "H044",
+  "category": "a festive main dish",
+  "request": "a festive main dish from poultry or from pork",
+  "name": "porchetta",
+  "all_answers": [
+   "roast turkey",
+   "roast goose",
+   "porchetta",
+   "glazed ham",
+   "stuffed duck",
+   "suckling pig",
+   "coq au vin",
+   "capon"
+  ]
+ },
+ {
+  "id": "H045",
+  "category": "a new world monkey",
+  "request": "a new world monkey that is tiny with claws on its fingers",
+  "name": "golden lion tamarin",
+  "all_answers": [
+   "golden lion tamarin",
+   "emperor tamarin",
+   "cotton-top tamarin",
+   "common marmoset"
+  ]
+ },
+ {
+  "id": "H046",
+  "category": "an optical illusion",
+  "request": "an optical illusion that can be seen in two ways",
+  "name": "young girl old woman",
+  "all_answers": [
+   "necker cube",
+   "rubin vase",
+   "rabbit-duck figure",
+   "young girl old woman"
+  ]
+ },
+ {
+  "id": "H047",
+  "category": "a small garden songbird",
+  "request": "a small garden songbird that hangs acrobatically from feeders",
+  "name": "blue tit",
+  "all_answers": [
+   "great tit",
+   "blue tit",
+   "chickadee",
+   "coal tit",
+   "tufted titmouse"
+  ]
+ },
+ {
+  "id": "H048",
+  "category": "a paper product for writing",
+  "request": "a paper product for writing for private thoughts and memories",
+  "name": "scrapbook",
+  "all_answers": [
+   "notebook",
+   "diary",
+   "scrapbook"
+  ]
+ },
+ {
+  "id": "H049",
+  "category": "a puzzle",
+  "request": "a puzzle that needs numbers",
+  "name": "nonogram",
+  "all_answers": [
+   "sudoku",
+   "nonogram"
+  ]
+ },
+ {
+  "id": "H050",
+  "category": "a good luck charm",
+  "request": "a good luck charm from Asia",
+  "name": "red envelope",
+  "all_answers": [
+   "maneki-neko",
+   "red envelope"
+  ]
+ },
+ {
+  "id": "H051",
+  "category": "a cave formation",
+  "request": "a cave formation that hangs down from above",
+  "name": "soda straw",
+  "all_answers": [
+   "soda straw",
+   "cave curtain"
+  ]
+ },
+ {
+  "id": "H052",
+  "category": "a snow or ice tool",
+  "request": "a snow or ice tool that clears paths and roofs",
+  "name": "snow brush",
+  "all_answers": [
+   "snow shovel",
+   "ice scraper",
+   "snow brush",
+   "snow pusher",
+   "salt spreader"
+  ]
+ },
+ {
+  "id": "H053",
+  "category": "a galaxy type",
+  "request": "a galaxy type that is small or faint",
+  "name": "dwarf galaxy",
+  "all_answers": [
+   "dwarf galaxy",
+   "ultra-diffuse galaxy"
+  ]
+ },
+ {
+  "id": "H054",
+  "category": "a stew",
+  "request": "a stew made with lamb or made with beef",
+  "name": "goulash",
+  "all_answers": [
+   "irish stew",
+   "pot-au-feu",
+   "hotpot",
+   "goulash",
+   "chili con carne",
+   "lancashire hotpot"
+  ]
+ },
+ {
+  "id": "H055",
+  "category": "a mask",
+  "request": "a mask that protects the wearer",
+  "name": "surgical mask",
+  "all_answers": [
+   "gas mask",
+   "surgical mask",
+   "scuba mask",
+   "hockey mask",
+   "welding mask"
+  ]
+ },
+ {
+  "id": "H056",
+  "category": "an electronic music style",
+  "request": "an electronic music style from Britain with broken beats",
+  "name": "drum and bass",
+  "all_answers": [
+   "dubstep",
+   "drum and bass",
+   "jungle",
+   "garage"
+  ]
+ },
+ {
+  "id": "H057",
+  "category": "a fortified place",
+  "request": "a fortified place made of concrete",
+  "name": "pillbox",
+  "all_answers": [
+   "pillbox",
+   "bunker"
+  ]
+ },
+ {
+  "id": "H058",
+  "category": "a barrier",
+  "request": "a barrier that keeps animals in",
+  "name": "electric fence",
+  "all_answers": [
+   "barbed wire",
+   "split-rail fence",
+   "electric fence",
+   "dry stone wall",
+   "cattle grid"
+  ]
+ },
+ {
+  "id": "H059",
+  "category": "a sword",
+  "request": "a sword made mainly for the thrust",
+  "name": "xiphos",
+  "all_answers": [
+   "rapier",
+   "xiphos",
+   "smallsword"
+  ]
+ },
+ {
+  "id": "H060",
+  "category": "a salad",
+  "request": "a salad with tomatoes from Mediterranean kitchens",
+  "name": "nicoise salad",
+  "all_answers": [
+   "greek salad",
+   "nicoise salad",
+   "caprese salad",
+   "panzanella"
+  ]
+ },
+ {
+  "id": "H061",
+  "category": "a wild berry",
+  "request": "a wild berry used in spirits or liqueurs",
+  "name": "juniper berry",
+  "all_answers": [
+   "rowan berry",
+   "elderberry",
+   "sloe",
+   "juniper berry"
+  ]
+ },
+ {
+  "id": "H062",
+  "category": "a lettuce or salad leaf",
+  "request": "a lettuce or salad leaf with a bitter or sharp taste",
+  "name": "frisee",
+  "all_answers": [
+   "arugula",
+   "radicchio",
+   "endive",
+   "frisee",
+   "watercress",
+   "mizuna"
+  ]
+ },
+ {
+  "id": "H063",
+  "category": "a lock",
+  "request": "a lock used in earlier centuries",
+  "name": "puzzle lock",
+  "all_answers": [
+   "warded lock",
+   "puzzle lock"
+  ]
+ },
+ {
+  "id": "H064",
+  "category": "a mouse or vole",
+  "request": "a mouse or vole that lives in fields and meadows",
+  "name": "bank vole",
+  "all_answers": [
+   "bank vole",
+   "harvest mouse"
+  ]
+ },
+ {
+  "id": "H065",
+  "category": "a grater or cutter",
+  "request": "a grater or cutter for cheese",
+  "name": "microplane zester",
+  "all_answers": [
+   "box grater",
+   "microplane zester"
+  ]
+ },
+ {
+  "id": "H066",
+  "category": "a warship",
+  "request": "a warship that protects other ships",
+  "name": "frigate",
+  "all_answers": [
+   "destroyer",
+   "frigate",
+   "minesweeper",
+   "corvette"
+  ]
+ },
+ {
+  "id": "H067",
+  "category": "a weasel relative",
+  "request": "a weasel relative that hunts in water",
+  "name": "sea otter",
+  "all_answers": [
+   "sea otter",
+   "river otter",
+   "american mink"
+  ]
+ },
+ {
+  "id": "H068",
+  "category": "a squirrel or chipmunk species",
+  "request": "a squirrel or chipmunk species from North America or from Asia",
+  "name": "groundhog",
+  "all_answers": [
+   "eastern gray squirrel",
+   "siberian chipmunk",
+   "indian giant squirrel",
+   "thirteen-lined ground squirrel",
+   "fox squirrel",
+   "prevost's squirrel",
+   "groundhog",
+   "eastern chipmunk",
+   "douglas squirrel"
+  ]
+ },
+ {
+  "id": "H069",
+  "category": "a bookbinding tool",
+  "request": "a bookbinding tool that cuts",
+  "name": "paring knife",
+  "all_answers": [
+   "paper trimmer",
+   "paring knife",
+   "board shears"
+  ]
+ },
+ {
+  "id": "H070",
+  "category": "a truck",
+  "request": "a truck used for a public service or rescue",
+  "name": "bucket truck",
+  "all_answers": [
+   "fire engine",
+   "garbage truck",
+   "tow truck",
+   "snowplow",
+   "bucket truck"
+  ]
+ },
+ {
+  "id": "H071",
+  "category": "a wild canine",
+  "request": "a wild canine found in Asia or found in Africa",
+  "name": "arctic fox",
+  "all_answers": [
+   "gray wolf",
+   "red fox",
+   "arctic fox",
+   "fennec",
+   "dhole",
+   "golden jackal",
+   "bat-eared fox",
+   "raccoon dog"
+  ]
+ },
+ {
+  "id": "H072",
+  "category": "an african or american garment",
+  "request": "an african or american garment from Latin America or from East Africa",
+  "name": "shuka",
+  "all_answers": [
+   "poncho",
+   "huipil",
+   "serape",
+   "kanga",
+   "shuka",
+   "pollera",
+   "ruana"
+  ]
+ },
+ {
+  "id": "H073",
+  "category": "an animation type",
+  "request": "an animation type made from drawn pictures or made with software",
+  "name": "pixel art animation",
+  "all_answers": [
+   "cel animation",
+   "anime",
+   "flip book",
+   "rotoscoping",
+   "pixel art animation",
+   "motion graphics",
+   "zoetrope strip"
+  ]
+ },
+ {
+  "id": "H074",
+  "category": "a french dish",
+  "request": "a french dish baked or grilled with cheese or cream",
+  "name": "gratin dauphinois",
+  "all_answers": [
+   "croque monsieur",
+   "quiche lorraine",
+   "gratin dauphinois"
+  ]
+ },
+ {
+  "id": "H075",
+  "category": "a rabbit breed",
+  "request": "a rabbit breed with hanging ears and that weighs under two kilograms",
+  "name": "mini lop",
+  "all_answers": [
+   "holland lop",
+   "mini lop"
+  ]
+ },
+ {
+  "id": "H076",
+  "category": "a military uniform item",
+  "request": "a military uniform item worn on the head or face",
+  "name": "beret",
+  "all_answers": [
+   "combat helmet",
+   "beret",
+   "gas mask",
+   "peaked cap"
+  ]
+ },
+ {
+  "id": "H077",
+  "category": "a roofing material",
+  "request": "a roofing material made of hard small plates or made of plants",
+  "name": "sod",
+  "all_answers": [
+   "clay tile",
+   "slate",
+   "thatch",
+   "wood shake",
+   "sod",
+   "concrete tile",
+   "palm leaf",
+   "pantile"
+  ]
+ },
+ {
+  "id": "H078",
+  "category": "a traffic sign",
+  "request": "a traffic sign that settles who drives first or that forbids something",
+  "name": "stop sign",
+  "all_answers": [
+   "stop sign",
+   "yield sign",
+   "speed limit sign",
+   "no entry sign"
+  ]
+ },
+ {
+  "id": "H079",
+  "category": "a traditional garment of asia",
+  "request": "a traditional garment of asia from South Asia or from Southeast Asia",
+  "name": "lehenga",
+  "all_answers": [
+   "sari",
+   "ao dai",
+   "sherwani",
+   "dhoti",
+   "sarong",
+   "lehenga",
+   "salwar kameez",
+   "longyi"
+  ]
+ },
+ {
+  "id": "H080",
+  "category": "a hand gesture",
+  "request": "a hand gesture that greets somebody",
+  "name": "wave",
+  "all_answers": [
+   "handshake",
+   "wave",
+   "high five",
+   "salute",
+   "namaste"
+  ]
+ },
+ {
+  "id": "H081",
+  "category": "a shark species",
+  "request": "a shark species dangerous to swimmers",
+  "name": "great white shark",
+  "all_answers": [
+   "great white shark",
+   "tiger shark",
+   "bull shark"
+  ]
+ },
+ {
+  "id": "H082",
+  "category": "a latin american sweet",
+  "request": "a latin american sweet rich in milk",
+  "name": "flan",
+  "all_answers": [
+   "tres leches cake",
+   "arroz con leche",
+   "flan"
+  ]
+ },
+ {
+  "id": "H083",
+  "category": "a viper",
+  "request": "a viper from the United States or from Asia",
+  "name": "saw-scaled viper",
+  "all_answers": [
+   "timber rattlesnake",
+   "sidewinder",
+   "copperhead",
+   "saw-scaled viper",
+   "russell's viper",
+   "cottonmouth",
+   "diamondback"
+  ]
+ },
+ {
+  "id": "H084",
+  "category": "an angel or heavenly being",
+  "request": "an angel or heavenly being that is female",
+  "name": "peri",
+  "all_answers": [
+   "valkyrie",
+   "houri",
+   "devi",
+   "peri"
+  ]
+ },
+ {
+  "id": "H085",
+  "category": "a cat coat pattern",
+  "request": "a cat coat pattern with stripes or spots of the wild type",
+  "name": "mackerel tabby",
+  "all_answers": [
+   "tabby",
+   "mackerel tabby",
+   "ticked tabby"
+  ]
+ },
+ {
+  "id": "H086",
+  "category": "a personal care tool",
+  "request": "a personal care tool for clean teeth or for removing a beard",
+  "name": "toothbrush",
+  "all_answers": [
+   "toothbrush",
+   "safety razor",
+   "electric shaver",
+   "dental floss",
+   "straight razor",
+   "water flosser"
+  ]
+ },
+ {
+  "id": "H087",
+  "category": "a gas",
+  "request": "a gas that burns or that is poisonous to breathe",
+  "name": "propane",
+  "all_answers": [
+   "methane",
+   "chlorine",
+   "hydrogen",
+   "propane",
+   "ammonia",
+   "acetylene",
+   "carbon monoxide"
+  ]
+ },
+ {
+  "id": "H088",
+  "category": "a road or junction type",
+  "request": "a road or junction type found in the mountains",
+  "name": "hairpin bend",
+  "all_answers": [
+   "hairpin bend",
+   "switchback road"
+  ]
+ },
+ {
+  "id": "H089",
+  "category": "a dim sum dish",
+  "request": "a dim sum dish with meat",
+  "name": "spare ribs",
+  "all_answers": [
+   "siu mai",
+   "char siu bao",
+   "chicken feet",
+   "xiaolongbao",
+   "potsticker",
+   "spare ribs"
+  ]
+ },
+ {
+  "id": "H090",
+  "category": "a tank or armored vehicle",
+  "request": "a tank or armored vehicle on tracks with a strong armored body",
+  "name": "light tank",
+  "all_answers": [
+   "main battle tank",
+   "light tank",
+   "heavy tank",
+   "tank destroyer",
+   "amphibious tank",
+   "bridge-laying tank"
+  ]
+ },
+ {
+  "id": "H091",
+  "category": "an engine",
+  "request": "an engine heated from outside its cylinder",
+  "name": "stirling engine",
+  "all_answers": [
+   "steam engine",
+   "stirling engine"
+  ]
+ },
+ {
+  "id": "H092",
+  "category": "a hunting dog",
+  "request": "a hunting dog that follows a trail by smell",
+  "name": "foxhound",
+  "all_answers": [
+   "bloodhound",
+   "foxhound"
+  ]
+ },
+ {
+  "id": "H093",
+  "category": "a middle eastern dish",
+  "request": "a middle eastern dish served as a dip or served as salad",
+  "name": "labneh",
+  "all_answers": [
+   "hummus",
+   "baba ganoush",
+   "tabbouleh",
+   "fattoush",
+   "labneh",
+   "muhammara"
+  ]
+ },
+ {
+  "id": "H094",
+  "category": "a writing system",
+  "request": "a writing system used for European languages or used in East Asia",
+  "name": "chinese characters",
+  "all_answers": [
+   "cyrillic",
+   "hangul",
+   "greek alphabet",
+   "chinese characters",
+   "latin alphabet",
+   "hiragana"
+  ]
+ },
+ {
+  "id": "H095",
+  "category": "a small frog species",
+  "request": "a small frog species from the rainforests of the Americas",
+  "name": "golden poison frog",
+  "all_answers": [
+   "red-eyed tree frog",
+   "strawberry poison frog",
+   "golden poison frog",
+   "blue poison dart frog",
+   "amazon milk frog",
+   "phantasmal poison frog"
+  ]
+ },
+ {
+  "id": "H096",
+  "category": "a ship part",
+  "request": "a ship part at the front",
+  "name": "bow",
+  "all_answers": [
+   "anchor",
+   "bow"
+  ]
+ },
+ {
+  "id": "H097",
+  "category": "a rhino or elephant relative",
+  "request": "a rhino or elephant relative from Africa or from Asia",
+  "name": "white rhinoceros",
+  "all_answers": [
+   "white rhinoceros",
+   "black rhinoceros",
+   "javan rhinoceros",
+   "indian rhinoceros",
+   "forest elephant"
+  ]
+ },
+ {
+  "id": "H098",
+  "category": "a starfish",
+  "request": "a starfish with more than ten arms",
+  "name": "crown-of-thorns starfish",
+  "all_answers": [
+   "crown-of-thorns starfish",
+   "sunflower sea star"
+  ]
+ },
+ {
+  "id": "H099",
+  "category": "a sauce",
+  "request": "a sauce from classic French cooking or from Asia",
+  "name": "hollandaise",
+  "all_answers": [
+   "hollandaise",
+   "bechamel",
+   "soy sauce",
+   "hoisin",
+   "teriyaki",
+   "fish sauce",
+   "bearnaise"
+  ]
+ },
+ {
+  "id": "H100",
+  "category": "a french pastry",
+  "request": "a french pastry with fruit",
+  "name": "tarte tatin",
+  "all_answers": [
+   "tarte tatin",
+   "chausson aux pommes",
+   "tartelette au citron"
+  ]
+ },
+ {
+  "id": "H101",
+  "category": "a desert cactus",
+  "request": "a desert cactus shaped like a ball",
+  "name": "golden barrel",
+  "all_answers": [
+   "golden barrel",
+   "peyote",
+   "bishop's cap",
+   "fishhook cactus"
+  ]
+ },
+ {
+  "id": "H102",
+  "category": "a pocket type",
+  "request": "a pocket type found on a suit jacket",
+  "name": "jetted pocket",
+  "all_answers": [
+   "welt pocket",
+   "flap pocket",
+   "jetted pocket",
+   "breast pocket",
+   "ticket pocket"
+  ]
+ },
+ {
+  "id": "H103",
+  "category": "a broadleaf tree",
+  "request": "a broadleaf tree valued for hard timber",
+  "name": "sugar maple",
+  "all_answers": [
+   "english oak",
+   "european beech",
+   "sugar maple"
+  ]
+ },
+ {
+  "id": "H104",
+  "category": "an otter or mink",
+  "request": "an otter or mink from South America or from North America",
+  "name": "sea otter",
+  "all_answers": [
+   "sea otter",
+   "giant otter",
+   "river otter",
+   "neotropical otter"
+  ]
+ },
+ {
+  "id": "H105",
+  "category": "an onion or garlic type",
+  "request": "an onion or garlic type that is a large round bulb",
+  "name": "yellow onion",
+  "all_answers": [
+   "yellow onion",
+   "red onion",
+   "vidalia",
+   "white onion"
+  ]
+ },
+ {
+  "id": "H106",
+  "category": "a ham",
+  "request": "a ham from Mediterranean countries",
+  "name": "prosciutto di parma",
+  "all_answers": [
+   "prosciutto di parma",
+   "jamon iberico",
+   "bayonne ham"
+  ]
+ },
+ {
+  "id": "H107",
+  "category": "a cichlid",
+  "request": "a cichlid from South America or from Central America",
+  "name": "firemouth",
+  "all_answers": [
+   "discus",
+   "oscar",
+   "jack dempsey",
+   "convict cichlid",
+   "green terror",
+   "ram cichlid",
+   "firemouth"
+  ]
+ },
+ {
+  "id": "H108",
+  "category": "a scorpionfish or anglerfish",
+  "request": "a scorpionfish or anglerfish that lures prey",
+  "name": "frogfish",
+  "all_answers": [
+   "frogfish",
+   "monkfish",
+   "batfish",
+   "warty frogfish"
+  ]
+ },
+ {
+  "id": "H109",
+  "category": "a layer cake or tart",
+  "request": "a layer cake or tart from Central Europe or from Britain",
+  "name": "black forest cake",
+  "all_answers": [
+   "black forest cake",
+   "sachertorte",
+   "victoria sponge",
+   "dobos torte",
+   "battenberg",
+   "bakewell tart",
+   "linzer torte"
+  ]
+ },
+ {
+  "id": "H110",
+  "category": "a facial expression",
+  "request": "a facial expression that shows mocking or contempt",
+  "name": "smirk",
+  "all_answers": [
+   "smirk",
+   "sneer"
+  ]
+ },
+ {
+  "id": "H111",
+  "category": "a spider",
+  "request": "a spider with a bite dangerous to people and from North America",
+  "name": "brown recluse",
+  "all_answers": [
+   "black widow",
+   "brown recluse"
+  ]
+ },
+ {
+  "id": "H112",
+  "category": "a turtle",
+  "request": "a turtle heavier than most men",
+  "name": "green sea turtle",
+  "all_answers": [
+   "green sea turtle",
+   "leatherback",
+   "hawksbill",
+   "loggerhead",
+   "galapagos tortoise"
+  ]
+ },
+ {
+  "id": "H113",
+  "category": "a baking tool",
+  "request": "a baking tool that holds batter in the oven",
+  "name": "muffin tin",
+  "all_answers": [
+   "muffin tin",
+   "loaf tin",
+   "bundt pan",
+   "springform pan"
+  ]
+ },
+ {
+  "id": "H114",
+  "category": "an optical phenomenon",
+  "request": "an optical phenomenon caused by air layers of different heat",
+  "name": "green flash",
+  "all_answers": [
+   "mirage",
+   "green flash",
+   "fata morgana"
+  ]
+ },
+ {
+  "id": "H115",
+  "category": "a legume",
+  "request": "a legume from the Americas or from East Asia",
+  "name": "black bean",
+  "all_answers": [
+   "kidney bean",
+   "black bean",
+   "pinto bean",
+   "soybean",
+   "mung bean",
+   "lima bean",
+   "adzuki bean",
+   "edamame",
+   "cannellini"
+  ]
+ },
+ {
+  "id": "H116",
+  "category": "a west african dish",
+  "request": "a west african dish based on meat",
+  "name": "yassa",
+  "all_answers": [
+   "suya",
+   "yassa"
+  ]
+ },
+ {
+  "id": "H117",
+  "category": "a caterpillar",
+  "request": "a caterpillar with bold rings or stripes",
+  "name": "monarch caterpillar",
+  "all_answers": [
+   "monarch caterpillar",
+   "swallowtail caterpillar"
+  ]
+ },
+ {
+  "id": "H118",
+  "category": "a root vegetable",
+  "request": "a root vegetable from the tropics",
+  "name": "yam",
+  "all_answers": [
+   "sweet potato",
+   "cassava",
+   "yam",
+   "taro"
+  ]
+ },
+ {
+  "id": "H119",
+  "category": "a carrot family plant",
+  "request": "a carrot family plant used for its dried seeds",
+  "name": "cumin",
+  "all_answers": [
+   "cumin",
+   "coriander",
+   "caraway",
+   "anise"
+  ]
+ },
+ {
+  "id": "H120",
+  "category": "an ape or lemur",
+  "request": "an ape or lemur from the forests of Africa or from Madagascar",
+  "name": "red ruffed lemur",
+  "all_answers": [
+   "gorilla",
+   "chimpanzee",
+   "bonobo",
+   "indri",
+   "sifaka",
+   "red ruffed lemur"
+  ]
+ },
+ {
+  "id": "H121",
+  "category": "a mustard or hot sauce",
+  "request": "a mustard or hot sauce from Asia",
+  "name": "sambal oelek",
+  "all_answers": [
+   "sriracha",
+   "sambal oelek",
+   "gochujang"
+  ]
+ },
+ {
+  "id": "H122",
+  "category": "an award",
+  "request": "an award given for film and television",
+  "name": "golden globe",
+  "all_answers": [
+   "oscar statuette",
+   "golden globe",
+   "emmy"
+  ]
+ },
+ {
+  "id": "H123",
+  "category": "a large household appliance",
+  "request": "a large household appliance for cooking",
+  "name": "cast-iron range",
+  "all_answers": [
+   "microwave oven",
+   "cast-iron range"
+  ]
+ },
+ {
+  "id": "H124",
+  "category": "a heath family shrub",
+  "request": "a heath family shrub with edible berries and from North America",
+  "name": "blueberry",
+  "all_answers": [
+   "blueberry",
+   "cranberry"
+  ]
+ },
+ {
+  "id": "H125",
+  "category": "a valley or low land",
+  "request": "a valley or low land that is narrow with steep walls",
+  "name": "gorge",
+  "all_answers": [
+   "gorge",
+   "ravine",
+   "gulch"
+  ]
+ },
+ {
+  "id": "H126",
+  "category": "a barbecue meat",
+  "request": "a barbecue meat from beef",
+  "name": "brisket",
+  "all_answers": [
+   "brisket",
+   "burnt ends",
+   "tri-tip",
+   "bulgogi",
+   "galbi"
+  ]
+ },
+ {
+  "id": "H127",
+  "category": "an elapid snake",
+  "request": "an elapid snake from Africa or from Australia",
+  "name": "green mamba",
+  "all_answers": [
+   "black mamba",
+   "egyptian cobra",
+   "green mamba",
+   "cape cobra",
+   "taipan",
+   "tiger snake",
+   "death adder",
+   "rinkhals"
+  ]
+ },
+ {
+  "id": "H128",
+  "category": "a rhino or elephant relative",
+  "request": "a rhino or elephant relative with a trunk",
+  "name": "mastodon",
+  "all_answers": [
+   "african bush elephant",
+   "asian elephant",
+   "forest elephant",
+   "woolly mammoth",
+   "mastodon",
+   "pygmy elephant"
+  ]
+ },
+ {
+  "id": "H129",
+  "category": "a soft cheese",
+  "request": "a soft cheese from France or from Italy",
+  "name": "mascarpone",
+  "all_answers": [
+   "brie",
+   "camembert",
+   "mozzarella",
+   "ricotta",
+   "burrata",
+   "munster",
+   "neufchatel",
+   "chaource",
+   "mascarpone",
+   "taleggio",
+   "reblochon"
+  ]
+ },
+ {
+  "id": "H130",
+  "category": "a hunting dog",
+  "request": "a hunting dog that carries shot ducks back",
+  "name": "golden retriever",
+  "all_answers": [
+   "golden retriever",
+   "labrador retriever",
+   "cocker spaniel"
+  ]
+ },
+ {
+  "id": "H131",
+  "category": "an african bush animal",
+  "request": "an african bush animal that hunts other creatures",
+  "name": "black-backed jackal",
+  "all_answers": [
+   "aardwolf",
+   "black-backed jackal",
+   "honey badger",
+   "secretary bird",
+   "caracal",
+   "puff adder"
+  ]
+ },
+ {
+  "id": "H132",
+  "category": "a human emotion",
+  "request": "a human emotion with a red face",
+  "name": "anger",
+  "all_answers": [
+   "anger",
+   "shame"
+  ]
+ },
+ {
+  "id": "H133",
+  "category": "a decorative technique",
+  "request": "a decorative technique that joins many small pieces",
+  "name": "stained glass work",
+  "all_answers": [
+   "inlay",
+   "marquetry",
+   "mosaic",
+   "intarsia",
+   "stained glass work"
+  ]
+ },
+ {
+  "id": "H134",
+  "category": "a dress",
+  "request": "a dress worn to evening parties and with a close fit",
+  "name": "little black dress",
+  "all_answers": [
+   "cocktail dress",
+   "little black dress"
+  ]
+ },
+ {
+  "id": "H135",
+  "category": "a parade element",
+  "request": "a parade element that is a person or group on foot",
+  "name": "marching band",
+  "all_answers": [
+   "marching band",
+   "baton twirler",
+   "honor guard",
+   "drum major",
+   "banner carrier",
+   "samba dancer",
+   "bagpipe player",
+   "cheerleader"
+  ]
+ },
+ {
+  "id": "H136",
+  "category": "a skewer or kebab",
+  "request": "a skewer or kebab from Turkey or the Caucasus",
+  "name": "doner kebab",
+  "all_answers": [
+   "shish kebab",
+   "doner kebab",
+   "shashlik",
+   "adana kebab"
+  ]
+ },
+ {
+  "id": "H137",
+  "category": "an oil plant",
+  "request": "an oil plant grown in fields each year",
+  "name": "rapeseed",
+  "all_answers": [
+   "sunflower",
+   "rapeseed",
+   "soybean",
+   "sesame",
+   "peanut",
+   "flax",
+   "safflower"
+  ]
+ },
+ {
+  "id": "H138",
+  "category": "an ancient artifact",
+  "request": "an ancient artifact from Mesopotamia",
+  "name": "cuneiform tablet",
+  "all_answers": [
+   "cuneiform tablet",
+   "cylinder seal"
+  ]
+ },
+ {
+  "id": "H139",
+  "category": "a chinese dish",
+  "request": "a chinese dish from the Cantonese south",
+  "name": "char siu",
+  "all_answers": [
+   "sweet and sour pork",
+   "char siu",
+   "wonton soup",
+   "chow mein",
+   "congee",
+   "lo mein"
+  ]
+ },
+ {
+  "id": "H140",
+  "category": "a martial artist",
+  "request": "a martial artist who strikes with kicks or who uses a weapon",
+  "name": "ninja",
+  "all_answers": [
+   "karateka",
+   "fencer",
+   "kung fu monk",
+   "taekwondo fighter",
+   "muay thai fighter",
+   "capoeirista",
+   "kendoka",
+   "ninja"
+  ]
+ },
+ {
+  "id": "H141",
+  "category": "a festive main dish",
+  "request": "a festive main dish from poultry",
+  "name": "roast goose",
+  "all_answers": [
+   "roast turkey",
+   "roast goose",
+   "stuffed duck",
+   "coq au vin",
+   "capon"
+  ]
+ },
+ {
+  "id": "H142",
+  "category": "a climbing knot",
+  "request": "a climbing knot tied around a metal ring",
+  "name": "clove hitch",
+  "all_answers": [
+   "clove hitch",
+   "munter hitch"
+  ]
+ },
+ {
+  "id": "H143",
+  "category": "an onion or garlic type",
+  "request": "an onion or garlic type used for its green leaves",
+  "name": "chives",
+  "all_answers": [
+   "leek",
+   "ramsons",
+   "chives",
+   "welsh onion"
+  ]
+ },
+ {
+  "id": "H144",
+  "category": "a gift",
+  "request": "a gift that can be worn",
+  "name": "jewelry",
+  "all_answers": [
+   "jewelry",
+   "scarf",
+   "engagement ring"
+  ]
+ },
+ {
+  "id": "H145",
+  "category": "a german or austrian dish",
+  "request": "a german or austrian dish from Austria or from southern Germany",
+  "name": "pretzel",
+  "all_answers": [
+   "wiener schnitzel",
+   "spaetzle",
+   "apfelstrudel",
+   "pretzel",
+   "tafelspitz",
+   "maultaschen",
+   "germknodel"
+  ]
+ },
+ {
+  "id": "H146",
+  "category": "a sculpture",
+  "request": "a sculpture attached to a building",
+  "name": "bas-relief",
+  "all_answers": [
+   "bas-relief",
+   "gargoyle"
+  ]
+ },
+ {
+  "id": "H147",
+  "category": "a large african animal",
+  "request": "a large african animal that weighs over half a ton",
+  "name": "white rhinoceros",
+  "all_answers": [
+   "african elephant",
+   "white rhinoceros",
+   "hippopotamus",
+   "african buffalo",
+   "forest elephant"
+  ]
+ },
+ {
+  "id": "H148",
+  "category": "an electronic music device",
+  "request": "an electronic music device that makes tones by itself",
+  "name": "synthesizer",
+  "all_answers": [
+   "synthesizer",
+   "theremin",
+   "modular synth",
+   "keytar"
+  ]
+ },
+ {
+  "id": "H149",
+  "category": "a vinegar or acid seasoning",
+  "request": "a vinegar or acid seasoning made from grain",
+  "name": "black vinegar",
+  "all_answers": [
+   "rice vinegar",
+   "malt vinegar",
+   "black vinegar"
+  ]
+ },
+ {
+  "id": "H150",
+  "category": "a religious building",
+  "request": "a religious building used by Christians or used by large crowds",
+  "name": "chapel",
+  "all_answers": [
+   "monastery",
+   "chapel",
+   "abbey",
+   "buddhist temple",
+   "sikh gurdwara",
+   "basilica",
+   "convent",
+   "baptistery"
+  ]
+ }
+]

@@ -1,0 +1,1157 @@
+[
+ {
+  "id": "L01",
+  "category": "a pill or dosage form",
+  "names": [
+   "tablet",
+   "capsule",
+   "syrup",
+   "ointment",
+   "eye drops",
+   "inhaler",
+   "suppository",
+   "transdermal patch",
+   "injection vial",
+   "effervescent tablet",
+   "nasal spray",
+   "gel cap",
+   "cream tube",
+   "powder sachet"
+  ]
+ },
+ {
+  "id": "L02",
+  "category": "a gymnastics skill or event",
+  "names": [
+   "balance beam",
+   "uneven bars",
+   "floor exercise",
+   "vault",
+   "pommel horse",
+   "still rings",
+   "parallel bars",
+   "handspring",
+   "cartwheel",
+   "back flip",
+   "high bar",
+   "round-off",
+   "split leap",
+   "rhythmic ribbon",
+   "aerial"
+  ]
+ },
+ {
+  "id": "L03",
+  "category": "a cephalopod",
+  "names": [
+   "common octopus",
+   "giant pacific octopus",
+   "blue-ringed octopus",
+   "mimic octopus",
+   "dumbo octopus",
+   "giant squid",
+   "humboldt squid",
+   "vampire squid",
+   "common cuttlefish",
+   "chambered nautilus",
+   "bobtail squid",
+   "european squid",
+   "flamboyant cuttlefish",
+   "colossal squid"
+  ]
+ },
+ {
+  "id": "L04",
+  "category": "a modern social dance",
+  "names": [
+   "swing",
+   "lindy hop",
+   "salsa",
+   "bachata",
+   "charleston",
+   "breakdance",
+   "merengue",
+   "twist",
+   "disco",
+   "popping",
+   "kizomba",
+   "jitterbug",
+   "krumping",
+   "locking",
+   "lambada"
+  ]
+ },
+ {
+  "id": "L05",
+  "category": "a hotel or restaurant worker",
+  "names": [
+   "receptionist",
+   "bellhop",
+   "chambermaid",
+   "head waiter",
+   "sous chef",
+   "concierge",
+   "dishwasher",
+   "doorman",
+   "sommelier",
+   "pastry chef",
+   "busboy",
+   "room service waiter",
+   "line cook",
+   "hostess"
+  ]
+ },
+ {
+  "id": "L06",
+  "category": "a grouper or snapper",
+  "names": [
+   "goliath grouper",
+   "red snapper",
+   "nassau grouper",
+   "mutton snapper",
+   "yellowtail snapper",
+   "black grouper",
+   "emperor red snapper",
+   "lane snapper",
+   "dusky grouper",
+   "cubera snapper",
+   "leopard grouper",
+   "mangrove snapper"
+  ]
+ },
+ {
+  "id": "L07",
+  "category": "a landscape",
+  "names": [
+   "rainforest",
+   "savanna",
+   "tundra",
+   "steppe",
+   "moorland",
+   "taiga",
+   "mangrove swamp",
+   "salt flat",
+   "prairie",
+   "wetland",
+   "karst plain",
+   "cloud forest",
+   "vineyard hills",
+   "heath",
+   "alpine meadow"
+  ]
+ },
+ {
+  "id": "L08",
+  "category": "a production site",
+  "names": [
+   "steel mill",
+   "sawmill",
+   "shipyard",
+   "brewery",
+   "textile mill",
+   "paper mill",
+   "forge",
+   "bakery plant",
+   "car assembly plant",
+   "glassworks",
+   "foundry",
+   "cannery",
+   "pottery studio",
+   "dairy plant",
+   "printing press room"
+  ]
+ },
+ {
+  "id": "L09",
+  "category": "an internal organ",
+  "names": [
+   "heart",
+   "liver",
+   "kidney",
+   "lung",
+   "stomach",
+   "brain",
+   "pancreas",
+   "spleen",
+   "bladder",
+   "small intestine",
+   "gallbladder",
+   "colon",
+   "uterus",
+   "esophagus",
+   "thyroid"
+  ]
+ },
+ {
+  "id": "L10",
+  "category": "a dog coat pattern",
+  "names": [
+   "brindle",
+   "merle",
+   "sable",
+   "harlequin",
+   "tricolor",
+   "spotted",
+   "saddle",
+   "black and tan",
+   "piebald",
+   "tuxedo",
+   "roan",
+   "ticked"
+  ]
+ },
+ {
+  "id": "L11",
+  "category": "a stage light or effect",
+  "names": [
+   "spotlight",
+   "par can",
+   "strobe light",
+   "fog machine",
+   "gobo projector",
+   "fresnel",
+   "moving head",
+   "snow machine",
+   "footlights",
+   "black light",
+   "confetti cannon",
+   "bubble machine",
+   "flame projector"
+  ]
+ },
+ {
+  "id": "L12",
+  "category": "a gym exercise",
+  "names": [
+   "push-up",
+   "squat",
+   "deadlift",
+   "bench press",
+   "pull-up",
+   "plank",
+   "lunge",
+   "kettlebell swing",
+   "burpee",
+   "bicep curl",
+   "crunch",
+   "leg press",
+   "dip",
+   "rowing machine",
+   "shoulder press"
+  ]
+ },
+ {
+  "id": "L13",
+  "category": "a massage or spa treatment",
+  "names": [
+   "hot stone massage",
+   "thai massage",
+   "facial mask",
+   "mud bath",
+   "sauna",
+   "cupping",
+   "foot reflexology",
+   "manicure",
+   "body wrap",
+   "deep tissue massage",
+   "whirlpool bath",
+   "steam bath",
+   "acupuncture",
+   "shiatsu",
+   "chemical peel"
+  ]
+ },
+ {
+  "id": "L14",
+  "category": "a magic user or healer",
+  "names": [
+   "witch",
+   "wizard",
+   "druid",
+   "shaman",
+   "alchemist",
+   "sorceress",
+   "voodoo priest",
+   "warlock",
+   "fortune teller",
+   "medicine man",
+   "enchantress",
+   "sangoma",
+   "sage",
+   "illusionist"
+  ]
+ },
+ {
+  "id": "L15",
+  "category": "a swiss or alpine dish",
+  "names": [
+   "cheese fondue",
+   "raclette",
+   "rosti",
+   "tartiflette",
+   "kasespatzle",
+   "alplermagronen",
+   "speckknodel",
+   "polenta",
+   "zuger kirschtorte",
+   "canederli"
+  ]
+ },
+ {
+  "id": "L16",
+  "category": "a serving dish",
+  "names": [
+   "tureen",
+   "gravy boat",
+   "cake stand",
+   "cheese board",
+   "butter dish",
+   "salad bowl",
+   "chafing dish",
+   "lazy susan",
+   "tiered tray",
+   "sugar bowl",
+   "chip and dip platter",
+   "casserole dish",
+   "soup terrine",
+   "bread basket"
+  ]
+ },
+ {
+  "id": "L17",
+  "category": "a burger or hot dog",
+  "names": [
+   "cheeseburger",
+   "chili dog",
+   "veggie burger",
+   "hamburger",
+   "corn dog",
+   "bacon burger",
+   "new york hot dog",
+   "chicken burger",
+   "slider",
+   "patty melt",
+   "sloppy joe",
+   "smash burger"
+  ]
+ },
+ {
+  "id": "L18",
+  "category": "an air sport item",
+  "names": [
+   "round parachute",
+   "ram-air parachute",
+   "wingsuit",
+   "hang glider",
+   "reserve chute",
+   "drogue chute",
+   "altimeter",
+   "jumpsuit",
+   "skydiving helmet",
+   "tandem harness",
+   "kite"
+  ]
+ },
+ {
+  "id": "L19",
+  "category": "a pea family plant",
+  "names": [
+   "soybean",
+   "clover",
+   "lupin",
+   "wisteria",
+   "peanut",
+   "lentil",
+   "alfalfa",
+   "sweet pea",
+   "chickpea",
+   "broom",
+   "vetch",
+   "locust tree",
+   "mimosa tree",
+   "licorice",
+   "laburnum"
+  ]
+ },
+ {
+  "id": "L20",
+  "category": "an otter or mink",
+  "names": [
+   "sea otter",
+   "giant otter",
+   "river otter",
+   "american mink",
+   "eurasian otter",
+   "marine otter",
+   "african clawless otter",
+   "european mink",
+   "smooth-coated otter",
+   "neotropical otter",
+   "hairy-nosed otter",
+   "southern river otter"
+  ]
+ },
+ {
+  "id": "L21",
+  "category": "a keyboard instrument",
+  "names": [
+   "grand piano",
+   "upright piano",
+   "harpsichord",
+   "pipe organ",
+   "synthesizer",
+   "accordion",
+   "clavichord",
+   "celesta",
+   "hammond organ",
+   "melodica",
+   "electric piano",
+   "harmonium",
+   "keytar",
+   "virginal",
+   "toy piano"
+  ]
+ },
+ {
+  "id": "L22",
+  "category": "a ray or skate",
+  "names": [
+   "manta ray",
+   "stingray",
+   "eagle ray",
+   "electric ray",
+   "sawfish",
+   "thornback ray",
+   "cownose ray",
+   "guitarfish",
+   "blue-spotted stingray",
+   "devil ray",
+   "common skate",
+   "butterfly ray",
+   "round ray"
+  ]
+ },
+ {
+  "id": "L23",
+  "category": "a sea snail",
+  "names": [
+   "queen conch",
+   "common periwinkle",
+   "triton's trumpet",
+   "money cowrie",
+   "tiger cowrie",
+   "whelk",
+   "common limpet",
+   "textile cone",
+   "murex",
+   "violet sea snail",
+   "auger"
+  ]
+ },
+ {
+  "id": "L24",
+  "category": "a belt or strap",
+  "names": [
+   "leather belt",
+   "obi",
+   "cummerbund",
+   "suspenders",
+   "garter",
+   "tool belt",
+   "utility belt",
+   "karate belt",
+   "weightlifting belt",
+   "webbing belt",
+   "champion belt",
+   "sash",
+   "cartridge belt",
+   "seat belt",
+   "sam browne belt"
+  ]
+ },
+ {
+  "id": "L25",
+  "category": "a skin condition",
+  "names": [
+   "acne",
+   "eczema",
+   "psoriasis",
+   "freckles",
+   "vitiligo",
+   "wart",
+   "hives",
+   "birthmark",
+   "blister",
+   "sunburn",
+   "ringworm",
+   "mole",
+   "rosacea",
+   "scar",
+   "dandruff"
+  ]
+ },
+ {
+  "id": "L26",
+  "category": "a fork or eating tool",
+  "names": [
+   "dinner fork",
+   "dessert fork",
+   "fondue fork",
+   "carving fork",
+   "chopsticks",
+   "spork",
+   "oyster fork",
+   "pickle fork",
+   "corn holder",
+   "salad fork",
+   "snail tongs",
+   "cocktail fork",
+   "lobster pick",
+   "toasting fork"
+  ]
+ },
+ {
+  "id": "L27",
+  "category": "a galaxy type",
+  "names": [
+   "spiral galaxy",
+   "elliptical galaxy",
+   "barred spiral",
+   "irregular galaxy",
+   "lenticular galaxy",
+   "ring galaxy",
+   "dwarf galaxy",
+   "starburst galaxy",
+   "seyfert galaxy",
+   "radio galaxy",
+   "grand design spiral",
+   "ultra-diffuse galaxy"
+  ]
+ },
+ {
+  "id": "L28",
+  "category": "a fire safety device",
+  "names": [
+   "smoke alarm",
+   "fire alarm bell",
+   "fire door",
+   "emergency exit sign",
+   "heat detector",
+   "sprinkler system",
+   "escape ladder",
+   "pull station",
+   "fire curtain",
+   "strobe light",
+   "foam extinguisher",
+   "sand bucket",
+   "water mist nozzle",
+   "dry riser"
+  ]
+ },
+ {
+  "id": "L29",
+  "category": "a brooch or pin",
+  "names": [
+   "cameo",
+   "safety pin",
+   "stick pin",
+   "lapel pin",
+   "penannular brooch",
+   "hatpin",
+   "enamel pin",
+   "fibula",
+   "corsage pin",
+   "kilt pin",
+   "bar brooch"
+  ]
+ },
+ {
+  "id": "L30",
+  "category": "a crown shape",
+  "names": [
+   "royal crown",
+   "ducal coronet",
+   "mural crown",
+   "papal tiara",
+   "laurel crown",
+   "baron's coronet",
+   "imperial crown",
+   "naval crown",
+   "crown of thorns",
+   "earl's coronet",
+   "radiant crown"
+  ]
+ },
+ {
+  "id": "L31",
+  "category": "a painting technique",
+  "names": [
+   "watercolor",
+   "oil painting",
+   "fresco",
+   "tempera",
+   "gouache",
+   "encaustic",
+   "ink wash",
+   "acrylic pour",
+   "impasto",
+   "glazing",
+   "sgraffito",
+   "palette knife painting",
+   "airbrush",
+   "spray paint stencil",
+   "grisaille"
+  ]
+ },
+ {
+  "id": "L32",
+  "category": "a whisky or brandy",
+  "names": [
+   "single malt scotch",
+   "bourbon",
+   "cognac",
+   "irish whiskey",
+   "rye whiskey",
+   "armagnac",
+   "calvados",
+   "japanese whisky",
+   "tennessee whiskey",
+   "grappa",
+   "pisco",
+   "blended scotch",
+   "slivovitz",
+   "kirsch",
+   "canadian whisky"
+  ]
+ },
+ {
+  "id": "L33",
+  "category": "a pig breed",
+  "names": [
+   "berkshire",
+   "duroc",
+   "tamworth",
+   "hampshire",
+   "large white",
+   "landrace",
+   "mangalica",
+   "gloucestershire old spots",
+   "meishan",
+   "iberian pig",
+   "pietrain"
+  ]
+ },
+ {
+  "id": "L34",
+  "category": "a punctuation mark or character",
+  "names": [
+   "question mark",
+   "exclamation mark",
+   "comma",
+   "semicolon",
+   "ampersand",
+   "asterisk",
+   "hashtag",
+   "quotation mark",
+   "at sign",
+   "ellipsis",
+   "colon",
+   "apostrophe",
+   "percent sign",
+   "period",
+   "slash"
+  ]
+ },
+ {
+  "id": "L35",
+  "category": "a table game",
+  "names": [
+   "billiards",
+   "foosball",
+   "air hockey",
+   "ping pong",
+   "darts",
+   "snooker",
+   "pinball",
+   "shuffleboard",
+   "craps",
+   "roulette",
+   "bagatelle",
+   "carrom",
+   "slot machine",
+   "jenga"
+  ]
+ },
+ {
+  "id": "L36",
+  "category": "a sandwich",
+  "names": [
+   "blt",
+   "reuben",
+   "croque monsieur",
+   "banh mi",
+   "panini",
+   "grilled cheese",
+   "cubano",
+   "submarine",
+   "muffuletta",
+   "pastrami on rye",
+   "monte cristo",
+   "po' boy",
+   "french dip",
+   "cucumber sandwich"
+  ]
+ },
+ {
+  "id": "L37",
+  "category": "a crystal or gem formation",
+  "names": [
+   "geode",
+   "quartz cluster",
+   "salt crystal",
+   "bismuth crystal",
+   "snowflake",
+   "selenite blade",
+   "pyrite cube",
+   "frost flower"
+  ]
+ },
+ {
+  "id": "L38",
+  "category": "a gazelle or small antelope",
+  "names": [
+   "thomson's gazelle",
+   "impala",
+   "springbok",
+   "gerenuk",
+   "dik-dik",
+   "steenbok",
+   "blackbuck",
+   "dorcas gazelle",
+   "goitered gazelle",
+   "oribi",
+   "grant's gazelle",
+   "dama gazelle",
+   "suni"
+  ]
+ },
+ {
+  "id": "L39",
+  "category": "a horned or armored dinosaur",
+  "names": [
+   "triceratops",
+   "ankylosaurus",
+   "stegosaurus",
+   "styracosaurus",
+   "protoceratops",
+   "pachyrhinosaurus",
+   "euoplocephalus",
+   "kentrosaurus",
+   "centrosaurus",
+   "psittacosaurus",
+   "sauropelta",
+   "torosaurus",
+   "nodosaurus",
+   "chasmosaurus"
+  ]
+ },
+ {
+  "id": "L40",
+  "category": "a marten or polecat",
+  "names": [
+   "pine marten",
+   "sable",
+   "ferret",
+   "fisher",
+   "european polecat",
+   "stone marten",
+   "marbled polecat",
+   "yellow-throated marten",
+   "steppe polecat",
+   "american marten"
+  ]
+ },
+ {
+  "id": "L41",
+  "category": "a cushion or bedding item",
+  "names": [
+   "duvet",
+   "pillow",
+   "mattress",
+   "fitted sheet",
+   "bolster",
+   "electric blanket",
+   "throw pillow",
+   "weighted blanket",
+   "bedspread",
+   "sleeping bag",
+   "body pillow",
+   "mosquito net",
+   "afghan"
+  ]
+ },
+ {
+  "id": "L42",
+  "category": "a sweater",
+  "names": [
+   "cardigan",
+   "aran sweater",
+   "turtleneck",
+   "hoodie",
+   "fair isle sweater",
+   "v-neck",
+   "christmas jumper",
+   "sweatshirt",
+   "crewneck",
+   "cable-stitch pullover",
+   "guernsey",
+   "cowichan sweater",
+   "twinset"
+  ]
+ },
+ {
+  "id": "L43",
+  "category": "a historical warrior",
+  "names": [
+   "samurai",
+   "viking",
+   "knight",
+   "spartan hoplite",
+   "roman legionary",
+   "ninja",
+   "gladiator",
+   "mongol horseman",
+   "aztec jaguar warrior",
+   "crusader",
+   "zulu warrior",
+   "musketeer",
+   "landsknecht",
+   "celtic warrior"
+  ]
+ },
+ {
+  "id": "L44",
+  "category": "a surface covering",
+  "names": [
+   "ceramic tile",
+   "hardwood parquet",
+   "linoleum",
+   "wallpaper",
+   "wainscoting",
+   "terrazzo",
+   "cork flooring",
+   "mosaic tile",
+   "stucco",
+   "shiplap",
+   "carpet tile",
+   "vinyl flooring",
+   "zellige",
+   "flagstone"
+  ]
+ },
+ {
+  "id": "L45",
+  "category": "a kind of timber",
+  "names": [
+   "oak",
+   "mahogany",
+   "ebony",
+   "teak",
+   "walnut",
+   "maple",
+   "cedar",
+   "balsa",
+   "cherry",
+   "birch",
+   "rosewood",
+   "spruce",
+   "beech"
+  ]
+ },
+ {
+  "id": "L46",
+  "category": "a tulip type",
+  "names": [
+   "fringed tulip",
+   "triumph tulip",
+   "darwin hybrid",
+   "double late tulip",
+   "kaufmanniana",
+   "greigii",
+   "fosteriana",
+   "single early tulip",
+   "rembrandt tulip"
+  ]
+ },
+ {
+  "id": "L47",
+  "category": "an aircraft part",
+  "names": [
+   "propeller",
+   "cockpit",
+   "landing gear",
+   "rudder",
+   "aileron",
+   "jet engine",
+   "fuselage",
+   "winglet",
+   "elevator",
+   "nose cone",
+   "tail fin",
+   "cargo door",
+   "ejection seat",
+   "pitot tube"
+  ]
+ },
+ {
+  "id": "L48",
+  "category": "a traffic sign",
+  "names": [
+   "stop sign",
+   "yield sign",
+   "traffic light",
+   "speed limit sign",
+   "no entry sign",
+   "railroad crossing sign",
+   "pedestrian crossing sign",
+   "one-way sign",
+   "detour sign",
+   "school zone sign",
+   "parking sign",
+   "billboard",
+   "milestone",
+   "roundabout sign",
+   "dead end sign"
+  ]
+ },
+ {
+  "id": "L49",
+  "category": "a tarot card",
+  "names": [
+   "the fool",
+   "the magician",
+   "high priestess",
+   "the empress",
+   "the emperor",
+   "wheel of fortune",
+   "the hanged man",
+   "death",
+   "the star",
+   "the moon",
+   "the sun",
+   "the devil",
+   "the hermit",
+   "strength"
+  ]
+ },
+ {
+  "id": "L50",
+  "category": "an electricity experiment or device",
+  "names": [
+   "van de graaff generator",
+   "tesla coil",
+   "plasma globe",
+   "leyden jar",
+   "voltaic pile",
+   "lemon battery",
+   "electromagnet",
+   "jacob's ladder",
+   "faraday cage",
+   "galvanometer",
+   "dynamo",
+   "crookes tube"
+  ]
+ },
+ {
+  "id": "L51",
+  "category": "a bathroom cosmetic",
+  "names": [
+   "eau de cologne",
+   "bath bomb",
+   "bubble bath",
+   "bar soap",
+   "essential oil",
+   "shower gel",
+   "bath salts",
+   "body lotion",
+   "solid perfume",
+   "body scrub",
+   "shampoo",
+   "hair conditioner",
+   "talcum powder",
+   "perfume roll-on",
+   "hair mask"
+  ]
+ },
+ {
+  "id": "L52",
+  "category": "an aquarium fish",
+  "names": [
+   "goldfish",
+   "guppy",
+   "neon tetra",
+   "betta",
+   "angelfish",
+   "discus",
+   "zebra danio",
+   "corydoras",
+   "swordtail",
+   "common pleco",
+   "oscar",
+   "koi",
+   "molly",
+   "kuhli loach"
+  ]
+ },
+ {
+  "id": "L53",
+  "category": "a constrictor snake",
+  "names": [
+   "boa constrictor",
+   "green anaconda",
+   "reticulated python",
+   "emerald tree boa",
+   "carpet python",
+   "rosy boa",
+   "african rock python",
+   "yellow anaconda",
+   "cuban boa"
+  ]
+ },
+ {
+  "id": "L54",
+  "category": "a pakistani or bengali dish",
+  "names": [
+   "haleem",
+   "biryani",
+   "seekh kebab",
+   "macher jhol",
+   "chapli kebab",
+   "rasgulla",
+   "karahi",
+   "shorshe ilish",
+   "luchi",
+   "mishti doi",
+   "puchka"
+  ]
+ },
+ {
+  "id": "L55",
+  "category": "a screwdriver or wrench",
+  "names": [
+   "adjustable wrench",
+   "socket wrench",
+   "allen key",
+   "torque wrench",
+   "phillips screwdriver",
+   "flathead screwdriver",
+   "pipe wrench",
+   "impact driver",
+   "torx key",
+   "basin wrench",
+   "lug wrench",
+   "precision screwdriver",
+   "monkey wrench",
+   "strap wrench"
+  ]
+ },
+ {
+  "id": "L56",
+  "category": "a creative professional",
+  "names": [
+   "painter",
+   "sculptor",
+   "ballet dancer",
+   "opera singer",
+   "street musician",
+   "actor",
+   "stand-up comedian",
+   "violinist",
+   "rapper",
+   "tango dancer",
+   "dj",
+   "breakdancer",
+   "conductor",
+   "poet",
+   "photographer"
+  ]
+ },
+ {
+  "id": "L57",
+  "category": "a solar system body",
+  "names": [
+   "mercury",
+   "venus",
+   "mars",
+   "jupiter",
+   "saturn",
+   "uranus",
+   "neptune",
+   "titan",
+   "europa",
+   "ganymede",
+   "io",
+   "phobos",
+   "triton",
+   "pluto",
+   "deimos"
+  ]
+ },
+ {
+  "id": "L58",
+  "category": "a cleaning machine",
+  "names": [
+   "upright vacuum",
+   "robot vacuum",
+   "pressure washer",
+   "steam cleaner",
+   "carpet shampooer",
+   "dishwasher",
+   "floor polisher",
+   "handheld vacuum",
+   "street sweeper",
+   "wet-dry vacuum",
+   "washing machine",
+   "window robot",
+   "ultrasonic cleaner",
+   "leaf vacuum"
+  ]
+ },
+ {
+  "id": "L59",
+  "category": "an armadillo or pangolin",
+  "names": [
+   "nine-banded armadillo",
+   "giant armadillo",
+   "three-banded armadillo",
+   "chinese pangolin",
+   "ground pangolin",
+   "giant pangolin",
+   "sunda pangolin",
+   "six-banded armadillo",
+   "indian pangolin",
+   "philippine pangolin"
+  ]
+ },
+ {
+  "id": "L60",
+  "category": "a room in a home",
+  "names": [
+   "kitchen",
+   "bathroom",
+   "bedroom",
+   "living room",
+   "attic",
+   "basement",
+   "dining room",
+   "nursery",
+   "laundry room",
+   "walk-in closet",
+   "home library",
+   "garage",
+   "sunroom",
+   "pantry",
+   "game room"
+  ]
+ }
+]

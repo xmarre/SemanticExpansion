@@ -113,7 +113,6 @@
    "pygmy goat",
    "nigerian dwarf",
    "la mancha",
-   "kiko",
    "girgentana"
   ],
   "a pig breed": [
@@ -128,8 +127,7 @@
    "gloucestershire old spots",
    "meishan",
    "iberian pig",
-   "pietrain",
-   "large black"
+   "pietrain"
   ],
   "a rabbit breed": [
    "angora rabbit",
@@ -137,7 +135,6 @@
    "netherland dwarf",
    "holland lop",
    "english lop",
-   "lionhead",
    "rex",
    "dutch rabbit",
    "californian",
@@ -219,7 +216,6 @@
    "indri",
    "sifaka",
    "aye-aye",
-   "mouse lemur",
    "red ruffed lemur"
   ],
   "an antelope": [
@@ -275,13 +271,11 @@
    "white rhinoceros",
    "hippopotamus",
    "african buffalo",
-   "plains zebra",
    "nile crocodile",
    "spotted hyena",
    "okapi",
    "forest elephant",
    "warthog",
-   "leopard tortoise",
    "aardvark",
    "mountain gorilla"
   ],
@@ -309,12 +303,10 @@
    "fox squirrel",
    "southern flying squirrel",
    "indian giant squirrel",
-   "siberian chipmunk",
    "california ground squirrel",
    "prevost's squirrel",
    "arctic ground squirrel",
    "douglas squirrel",
-   "yellow-bellied marmot",
    "japanese giant flying squirrel"
   ],
   "a marine mammal": [
@@ -385,14 +377,12 @@
    "pine marten",
    "sea otter",
    "river otter",
-   "european badger",
    "honey badger",
    "wolverine",
    "american mink",
    "fisher",
    "polecat",
    "sable",
-   "giant otter",
    "american badger"
   ],
   "a small night mammal": [
@@ -555,7 +545,6 @@
    "common buzzard",
    "kestrel",
    "goshawk",
-   "sparrowhawk",
    "harpy eagle",
    "gyrfalcon",
    "secretary bird",
@@ -574,11 +563,9 @@
    "lappet-faced vulture"
   ],
   "a nocturnal bird of prey": [
-   "snowy owl",
    "great horned owl",
    "tawny owl",
    "little owl",
-   "burrowing owl",
    "great gray owl",
    "eurasian eagle-owl",
    "elf owl",
@@ -675,7 +662,6 @@
   "a farm bird": [
    "rhode island red",
    "leghorn",
-   "silkie",
    "brahma",
    "muscovy duck",
    "pekin duck",
@@ -765,7 +751,6 @@
    "gila monster",
    "frilled lizard",
    "thorny devil",
-   "veiled chameleon",
    "leopard gecko",
    "green anole",
    "common wall lizard",
@@ -805,10 +790,8 @@
   ],
   "a frog": [
    "american bullfrog",
-   "common toad",
    "red-eyed tree frog",
    "goliath frog",
-   "cane toad",
    "fire-bellied toad",
    "glass frog",
    "surinam toad",
@@ -816,23 +799,7 @@
    "common spadefoot",
    "african clawed frog",
    "european tree frog",
-   "wood frog",
-   "tomato frog"
-  ],
-  "a salamander": [
-   "axolotl",
-   "fire salamander",
-   "tiger salamander",
-   "hellbender",
-   "chinese giant salamander",
-   "olm",
-   "great crested newt",
-   "smooth newt",
-   "eastern newt",
-   "red-backed salamander",
-   "mudpuppy",
-   "alpine newt",
-   "japanese fire-bellied newt"
+   "wood frog"
   ],
   "a plant-eating dinosaur": [
    "triceratops",
@@ -1051,10 +1018,8 @@
    "cabbage white",
    "glasswing",
    "queen alexandra's birdwing",
-   "zebra longwing",
    "mourning cloak",
    "small tortoiseshell",
-   "orange oakleaf",
    "eastern tiger swallowtail"
   ],
   "a moth": [
@@ -1072,17 +1037,14 @@
    "peppered moth"
   ],
   "a stinging insect": [
-   "leafcutter ant",
    "army ant",
    "bullet ant",
    "carpenter ant",
    "weaver ant",
    "red wood ant",
-   "honeypot ant",
    "european hornet",
    "common yellowjacket",
    "asian giant hornet",
-   "tarantula hawk",
    "paper wasp",
    "potter wasp",
    "pharaoh ant"
@@ -1095,7 +1057,6 @@
    "great green bush-cricket",
    "katydid",
    "praying mantis",
-   "orchid mantis",
    "giant weta",
    "stick insect",
    "american cockroach",
@@ -1128,7 +1089,6 @@
    "broad-bodied chaser",
    "southern hawker",
    "azure damselfly",
-   "halloween pennant",
    "ebony jewelwing",
    "beautiful demoiselle",
    "blue dasher"
@@ -1168,19 +1128,15 @@
   ],
   "a bee species": [
    "western honey bee",
-   "giant honey bee",
    "buff-tailed bumblebee",
    "red mason bee",
    "violet carpenter bee",
    "common carder bee",
    "leafcutter bee",
-   "stingless bee",
    "blue-banded bee",
    "orchid bee",
-   "sweat bee",
    "eastern honey bee",
    "wool carder bee",
-   "teddy bear bee",
    "rusty patched bumblebee"
   ]
  },
@@ -1193,8 +1149,6 @@
    "sydney funnel-web",
    "redback",
    "european garden spider",
-   "wasp spider",
-   "zebra jumping spider",
    "golden silk orb-weaver",
    "mexican redknee",
    "goldenrod crab spider",
@@ -1208,7 +1162,6 @@
    "harvestman",
    "whip scorpion",
    "pseudoscorpion",
-   "camel spider",
    "red spider mite",
    "tailless whip scorpion",
    "bark scorpion",
@@ -1255,19 +1208,15 @@
    "money cowrie",
    "tiger cowrie",
    "whelk",
-   "red abalone",
    "common limpet",
-   "geography cone",
    "textile cone",
    "murex",
-   "moon snail",
    "violet sea snail",
    "auger"
   ],
   "a bivalve": [
    "giant clam",
    "blue mussel",
-   "pacific oyster",
    "king scallop",
    "geoduck",
    "razor clam",
@@ -1306,22 +1255,18 @@
    "crystal jellyfish",
    "barrel jellyfish",
    "cannonball jellyfish",
-   "blue blubber",
    "sea wasp"
   ],
   "a coral or sea anemone": [
    "brain coral",
    "elkhorn coral",
    "staghorn coral",
-   "precious red coral",
    "sea fan",
    "bubble coral",
    "sun coral",
-   "table coral",
    "fire coral",
    "snakelocks anemone",
    "beadlet anemone",
-   "magnificent anemone",
    "carpet anemone",
    "mushroom coral",
    "dead man's fingers"
@@ -1330,18 +1275,15 @@
    "common starfish",
    "crown-of-thorns",
    "blue linckia",
-   "sunflower sea star",
    "bat star",
    "brittle star",
    "basket star",
    "feather star",
    "purple sea urchin",
    "sand dollar",
-   "slate pencil urchin",
    "edible sea urchin",
    "sea cucumber",
-   "sea potato",
-   "flower urchin"
+   "sea potato"
   ],
   "a worm": [
    "common earthworm",
@@ -1388,9 +1330,7 @@
    "badger sett",
    "bear den",
    "weaver bird nest",
-   "prairie dog town",
-   "mud dauber nest",
-   "swallow's nest"
+   "mud dauber nest"
   ],
   "a shelter for farm animals": [
    "stable",
@@ -1401,11 +1341,8 @@
    "sheepfold",
    "rabbit hutch",
    "goat shed",
-   "milking parlor",
    "kennel",
-   "aviary",
-   "cattery",
-   "hen battery"
+   "aviary"
   ],
   "a seashell": [
    "nautilus shell",
@@ -1494,11 +1431,9 @@
    "dog rose",
    "rugosa rose",
    "gallica rose",
-   "moss rose",
    "climbing rose",
    "rambler",
    "miniature rose",
-   "cabbage rose",
    "china rose",
    "sweet briar",
    "grandiflora"
@@ -1541,7 +1476,6 @@
    "edelweiss",
    "stemless gentian",
    "alpine aster",
-   "houseleek",
    "purple saxifrage",
    "moss campion",
    "alpenrose",
@@ -1592,14 +1526,10 @@
    "cape sundew",
    "common butterwort",
    "bladderwort",
-   "cobra lily",
    "waterwheel plant",
    "portuguese sundew",
-   "dewy pine",
-   "corkscrew plant",
    "white trumpet",
-   "mexican butterwort",
-   "albany plant"
+   "mexican butterwort"
   ],
   "an unusual plant": [
    "mistletoe",
@@ -1620,7 +1550,6 @@
    "english oak",
    "european beech",
    "silver birch",
-   "sycamore maple",
    "horse chestnut",
    "common ash",
    "sugar maple",
@@ -1761,10 +1690,8 @@
    "ghost plant",
    "kalanchoe",
    "pencil cactus",
-   "zebra plant",
    "stonecrop",
-   "hens and chicks",
-   "panda plant"
+   "hens and chicks"
   ],
   "a desert cactus": [
    "golden barrel",
@@ -1772,13 +1699,11 @@
    "san pedro",
    "peyote",
    "christmas cactus",
-   "moon cactus",
    "queen of the night",
    "bishop's cap",
    "cardon",
    "dragon fruit cactus",
    "fishhook cactus",
-   "peruvian apple",
    "senita",
    "rat tail cactus"
   ],
@@ -1800,7 +1725,6 @@
  "grasses and non flowering plants": {
   "a grassy plant": [
    "common reed",
-   "bamboo grass",
    "pampas grass",
    "sugar cane",
    "marram grass",
@@ -1825,8 +1749,6 @@
    "sheet moss",
    "map lichen",
    "common orange lichen",
-   "oakmoss",
-   "dog lichen",
    "liverwort",
    "wolf lichen",
    "iceland moss"
@@ -2026,7 +1948,6 @@
    "ramsons",
    "white onion",
    "pearl onion",
-   "elephant garlic",
    "garlic chives",
    "welsh onion"
   ],
@@ -2075,8 +1996,7 @@
    "black krim",
    "brandywine",
    "charlotte",
-   "plum tomato",
-   "green zebra"
+   "plum tomato"
   ],
   "a nut": [
    "walnut",
@@ -2189,8 +2109,7 @@
    "honey fungus",
    "straw mushroom",
    "beech mushroom",
-   "cremini",
-   "hedgehog mushroom"
+   "cremini"
   ],
   "a poisonous mushroom": [
    "death cap",
@@ -2304,7 +2223,6 @@
    "tarte tatin",
    "bakewell tart",
    "fraisier",
-   "key lime pie",
    "linzer torte"
   ],
   "a cake": [
@@ -2465,7 +2383,6 @@
    "pulpo a la gallega",
    "bacalhau a bras",
    "caldo verde",
-   "francesinha",
    "fabada",
    "salmorejo",
    "cataplana",
@@ -2540,7 +2457,6 @@
   "a japanese dish": [
    "nigiri sushi",
    "sashimi",
-   "ramen noodles",
    "tempura",
    "okonomiyaki",
    "takoyaki",
@@ -2612,10 +2528,7 @@
    "feijoada",
    "lomo saltado",
    "arepas",
-   "pao de queijo",
-   "asado",
    "bandeja paisa",
-   "jerk chicken",
    "ropa vieja",
    "moqueca",
    "anticuchos",
@@ -2643,12 +2556,10 @@
    "jollof rice",
    "tagine",
    "couscous",
-   "bunny chow",
    "bobotie",
    "doro wat",
    "fufu",
    "egusi soup",
-   "pastilla",
    "harira",
    "suya",
    "koshari",
@@ -2700,7 +2611,6 @@
    "bigos",
    "holubtsi",
    "langos",
-   "olivier salad",
    "solyanka",
    "varenyky",
    "chicken paprikash",
@@ -2718,8 +2628,6 @@
    "rakfisk",
    "karjalanpiirakka",
    "lohikeitto",
-   "flaeskesteg",
-   "farikal",
    "kalakukko",
    "frikadeller"
   ],
@@ -2772,8 +2680,7 @@
    "som tam",
    "panzanella",
    "wedge salad",
-   "tuna salad",
-   "larb"
+   "tuna salad"
   ],
   "a sandwich": [
    "blt",
@@ -2788,7 +2695,6 @@
    "pastrami on rye",
    "monte cristo",
    "po' boy",
-   "torta",
    "french dip",
    "cucumber sandwich"
   ],
@@ -2928,8 +2834,7 @@
    "manti",
    "kreplach",
    "har gow",
-   "semmelknodel",
-   "bao bun"
+   "semmelknodel"
   ],
   "a street food": [
    "falafel",
@@ -2945,7 +2850,6 @@
    "pani puri",
    "corn dog",
    "kebab skewer",
-   "bao bun",
    "gozleme"
   ],
   "a breakfast food": [
@@ -2954,7 +2858,6 @@
    "porridge",
    "muesli",
    "granola",
-   "bagel with lox",
    "french toast",
    "corn flakes",
    "congee",
@@ -3230,7 +3133,6 @@
    "iced tea",
    "energy drink",
    "cream soda",
-   "elderflower cordial",
    "bubble tea",
    "horchata",
    "kombucha",
@@ -3264,7 +3166,6 @@
    "golden milk",
    "spiced cider",
    "atole",
-   "sahlep",
    "hot buttered rum",
    "cafe mocha"
   ],
@@ -3299,7 +3200,6 @@
    "cremant",
    "pinot grigio",
    "sancerre",
-   "lambrusco",
    "sekt"
   ],
   "a fortified or sweet wine": [
@@ -3315,36 +3215,27 @@
    "vin santo",
    "banyuls",
    "late harvest riesling",
-   "muscat de rivesaltes",
-   "beerenauslese"
+   "muscat de rivesaltes"
   ],
   "a lager or pale beer": [
    "pilsner",
    "helles",
-   "dunkel",
    "vienna lager",
    "bock",
-   "schwarzbier",
    "american lager",
    "kolsch",
    "marzen",
-   "rice lager",
-   "doppelbock",
-   "zwickel"
+   "rice lager"
   ],
   "an ale or stout": [
-   "india pale ale",
    "irish stout",
    "porter",
-   "saison",
    "brown ale",
    "imperial stout",
-   "tripel",
    "wheat ale",
    "milk stout",
    "scotch ale",
    "dubbel",
-   "barleywine",
    "bitter",
    "oatmeal stout"
   ],
@@ -3409,7 +3300,6 @@
    "paloma",
    "dark and stormy",
    "cuba libre",
-   "tommy's margarita",
    "zombie",
    "hurricane",
    "tequila slammer",
@@ -3432,16 +3322,6 @@
    "rob roy",
    "mulled wine"
   ],
-  "an alcohol-free cocktail": [
-   "shirley temple",
-   "virgin mojito",
-   "roy rogers",
-   "virgin mary",
-   "arnold palmer",
-   "nojito",
-   "cinderella",
-   "virgin pina colada"
-  ],
   "an espresso drink": [
    "cappuccino",
    "latte",
@@ -3455,7 +3335,6 @@
    "affogato",
    "doppio",
    "latte macchiato",
-   "espresso con panna",
    "breve"
   ],
   "a black tea": [
@@ -3467,24 +3346,18 @@
    "lapsang souchong",
    "keemun",
    "nilgiri",
-   "masala chai",
    "lady grey",
    "yunnan red",
    "irish breakfast",
-   "golden monkey",
-   "russian caravan"
+   "golden monkey"
   ],
   "a green or oolong tea": [
-   "sencha",
    "matcha",
    "gunpowder tea",
-   "jasmine tea",
    "longjing",
    "genmaicha",
-   "hojicha",
    "gyokuro",
    "tieguanyin",
-   "bancha",
    "biluochun",
    "da hong pao",
    "kukicha",
@@ -3596,7 +3469,6 @@
    "nakiri",
    "steak knife",
    "tomato knife",
-   "turning knife",
    "yanagiba",
    "carving knife",
    "mezzaluna"
@@ -3628,7 +3500,6 @@
    "wine cooler",
    "range hood",
    "microwave oven",
-   "wood-fired oven",
    "water heater",
    "cast-iron range"
   ],
@@ -3718,7 +3589,6 @@
    "thermos",
    "baby bottle",
    "perfume bottle",
-   "soda siphon",
    "demijohn",
    "sports bottle",
    "ink bottle",
@@ -3892,8 +3762,7 @@
    "headlamp",
    "gas lantern",
    "laser pointer",
-   "campfire",
-   "firefly jar"
+   "campfire"
   ],
   "a clock": [
    "grandfather clock",
@@ -3919,17 +3788,13 @@
    "dress watch",
    "smartwatch",
    "digital watch",
-   "hunter-case watch",
    "field watch",
    "skeleton watch",
    "railroad watch",
    "tourbillon",
-   "nurse's fob watch",
-   "moonphase watch",
-   "calculator watch"
+   "nurse's fob watch"
   ],
   "a mirror": [
-   "cheval mirror",
    "hand mirror",
    "vanity mirror",
    "sunburst mirror",
@@ -3966,7 +3831,6 @@
    "gabbeh",
    "turkmen carpet",
    "bear skin rug",
-   "rag rug",
    "navajo rug",
    "flokati",
    "oushak rug",
@@ -4017,7 +3881,6 @@
    "tumble dryer",
    "garment steamer",
    "washtub",
-   "detergent box",
    "sock hanger"
   ],
   "a bathroom item": [
@@ -4067,7 +3930,6 @@
    "ikebana dish",
    "terrarium",
    "strawberry pot",
-   "raised bed",
    "amphora vase",
    "cachepot"
   ],
@@ -4117,7 +3979,6 @@
    "cam lock",
    "electronic keypad lock",
    "puzzle lock",
-   "wheel clamp",
    "luggage lock"
   ],
   "a stationery item": [
@@ -4205,15 +4066,12 @@
    "extension ladder",
    "rope ladder",
    "escalator",
-   "library ladder",
    "attic ladder",
    "fire escape",
-   "grand staircase",
    "hook ladder",
    "stile",
    "step stool",
-   "fish ladder",
-   "floating stairs"
+   "fish ladder"
   ],
   "a childcare item": [
    "stroller",
@@ -4346,8 +4204,7 @@
    "jutti",
    "babouche",
    "slide",
-   "fisherman sandal",
-   "uwabaki"
+   "fisherman sandal"
   ],
   "a boot": [
    "cowboy boot",
@@ -4377,7 +4234,6 @@
    "track spike",
    "bowling shoe",
    "cycling cleat",
-   "inline skate",
    "baseball cleat",
    "wrestling shoe"
   ]
@@ -4433,7 +4289,6 @@
    "crinoline dress"
   ],
   "a skirt": [
-   "pencil skirt",
    "miniskirt",
    "tutu",
    "pleated skirt",
@@ -4444,7 +4299,6 @@
    "hoop skirt",
    "grass skirt",
    "tennis skirt",
-   "poodle skirt",
    "hobble skirt",
    "bubble skirt",
    "wrap skirt"
@@ -4491,7 +4345,6 @@
    "fair isle sweater",
    "v-neck",
    "christmas jumper",
-   "sweater vest",
    "icelandic lopapeysa",
    "sweatshirt",
    "crewneck",
@@ -4596,13 +4449,11 @@
    "rain poncho",
    "dive suit",
    "knee pads",
-   "space suit",
-   "chainsaw trousers"
+   "space suit"
   ],
   "a traditional garment of asia": [
    "kimono",
    "sari",
-   "hanbok",
    "ao dai",
    "qipao",
    "sherwani",
@@ -4622,15 +4473,12 @@
    "kilt",
    "sarafan",
    "fustanella",
-   "flamenco dress",
    "bunad",
    "vyshyvanka",
    "aran sweater",
    "trachten jacket",
-   "gakti",
    "breton shirt",
-   "folk vest",
-   "kosovorotka"
+   "folk vest"
   ],
   "an african or american garment": [
    "dashiki",
@@ -4727,7 +4575,6 @@
    "mood ring",
    "puzzle ring",
    "cocktail ring",
-   "poison ring",
    "thumb ring",
    "solitaire",
    "papal ring",
@@ -4738,14 +4585,12 @@
    "hoop earring",
    "stud",
    "drop earring",
-   "chandelier earring",
    "ear cuff",
    "huggie",
    "threader",
    "plug",
    "dangle",
    "clip-on",
-   "jacket earring",
    "barbell",
    "creole",
    "tassel earring",
@@ -4771,15 +4616,13 @@
    "safety pin",
    "stick pin",
    "lapel pin",
-   "campaign button",
    "penannular brooch",
    "hatpin",
    "enamel pin",
    "fibula",
    "corsage pin",
    "kilt pin",
-   "bar brooch",
-   "luckenbooth"
+   "bar brooch"
   ],
   "a pair of glasses": [
    "aviators",
@@ -4801,15 +4644,10 @@
   "a scarf or shawl": [
    "pashmina",
    "bandana",
-   "infinity scarf",
-   "silk square",
    "boa",
    "ascot",
-   "keffiyeh",
    "stole",
-   "football scarf",
    "mantilla",
-   "shemagh",
    "rebozo",
    "snood",
    "neckerchief",
@@ -4825,10 +4663,8 @@
    "clip-on tie",
    "string tie",
    "white bow tie",
-   "kipper tie",
    "jabot",
-   "regimental tie",
-   "sailor neckerchief"
+   "regimental tie"
   ],
   "a glove": [
    "boxing glove",
@@ -4861,8 +4697,7 @@
    "tabi",
    "no-show socks",
    "thigh-highs",
-   "slipper socks",
-   "pop socks"
+   "slipper socks"
   ],
   "a hair accessory": [
    "scrunchie",
@@ -5159,7 +4994,6 @@
    "sheep shears",
    "grindstone",
    "cider press",
-   "seed fiddle",
    "cheese press"
   ],
   "a construction machine": [
@@ -5254,7 +5088,6 @@
    "stevenson screen",
    "doppler radar",
    "thermograph",
-   "sunshine recorder",
    "windsock",
    "radiosonde",
    "wind profiler",
@@ -5274,7 +5107,6 @@
    "spyglass",
    "stereoscope",
    "night vision goggles",
-   "theater binoculars",
    "zoetrope"
   ],
   "an engine": [
@@ -5604,7 +5436,6 @@
    "jetpack",
    "gas balloon",
    "tiltrotor",
-   "wingsuit",
    "blimp",
    "ornithopter",
    "paramotor"
@@ -5737,8 +5568,7 @@
    "tank destroyer",
    "scout car",
    "mine clearing vehicle",
-   "military motorcycle",
-   "war chariot"
+   "military motorcycle"
   ],
   "a spacecraft": [
    "space shuttle",
@@ -5854,7 +5684,6 @@
    "level crossing gate",
    "luggage trolley",
    "runway light",
-   "water column",
    "departure board"
   ]
  },
@@ -5915,16 +5744,12 @@
    "smartphone",
    "payphone",
    "flip phone",
-   "candlestick phone",
    "cordless phone",
    "satellite phone",
-   "brick phone",
    "wall phone",
    "speakerphone",
    "foldable phone",
    "field telephone",
-   "princess phone",
-   "slider phone",
    "emergency phone"
   ],
   "a communication device": [
@@ -5994,13 +5819,10 @@
    "audio interface"
   ],
   "a display device": [
-   "crt television",
-   "flat-screen tv",
    "projector",
    "e-reader",
    "jumbotron",
    "oled display",
-   "billboard display",
    "green monochrome monitor",
    "portable television",
    "touchscreen kiosk",
@@ -6073,8 +5895,7 @@
    "cash register",
    "time clock",
    "scanner",
-   "telex machine",
-   "desktop calculator"
+   "telex machine"
   ],
   "a medical device": [
    "stethoscope",
@@ -6152,7 +5973,6 @@
    "dirk",
    "kris",
    "bowie knife",
-   "main gauche",
    "tanto",
    "jambiya",
    "kukri",
@@ -6222,7 +6042,6 @@
    "bombard",
    "mortar",
    "sapper's mine",
-   "greek fire siphon",
    "springald",
    "culverin"
   ],
@@ -6252,7 +6071,6 @@
    "anti-aircraft gun",
    "railway gun",
    "naval gun",
-   "falconet",
    "coastal gun",
    "mountain gun",
    "siege mortar"
@@ -6270,24 +6088,19 @@
    "brigandine",
    "lamellar vest",
    "tassets",
-   "cuisses",
-   "bevor",
-   "couter"
+   "cuisses"
   ],
   "a shield": [
    "round shield",
    "kite shield",
    "buckler",
    "scutum",
-   "heater shield",
    "hoplon",
    "targe",
    "pavise",
    "tower shield",
    "riot shield",
-   "adarga",
    "pelta",
-   "parma",
    "zulu shield",
    "rotella"
   ],
@@ -6351,7 +6164,6 @@
    "menhir",
    "bone needle",
    "grinding stone",
-   "stone circle",
    "obsidian blade",
    "antler harpoon",
    "bone flute",
@@ -6397,7 +6209,6 @@
    "triumphal arch",
    "legionary standard",
    "toga",
-   "mosaic floor",
    "thermae",
    "forum",
    "hypocaust",
@@ -6542,8 +6353,7 @@
    "bluing",
    "hammered copper",
    "enamel",
-   "tarnish",
-   "sandblasting"
+   "tarnish"
   ]
  },
  "materials": {
@@ -6573,8 +6383,7 @@
    "glulam",
    "cross-laminated timber",
    "parquet",
-   "blockboard",
-   "wood wool panel"
+   "blockboard"
   ],
   "a glass type": [
    "stained glass",
@@ -6673,8 +6482,7 @@
    "carpet tile",
    "vinyl flooring",
    "zellige",
-   "flagstone",
-   "pebble dash"
+   "flagstone"
   ]
  },
  "weather, sky and space": {
@@ -6751,8 +6559,6 @@
    "milky way",
    "comet",
    "lightning",
-   "bioluminescent bay",
-   "firefly swarm",
    "zodiacal light",
    "st elmo's fire",
    "lunar eclipse",
@@ -6819,7 +6625,6 @@
    "whirlpool galaxy",
    "ring nebula",
    "sombrero galaxy",
-   "eagle nebula",
    "triangulum galaxy",
    "helix nebula",
    "large magellanic cloud",
@@ -6839,8 +6644,7 @@
    "estuary",
    "canal",
    "strait",
-   "puddle",
-   "oasis pool"
+   "puddle"
   ],
   "a river feature": [
    "rapids",
@@ -6921,21 +6725,16 @@
    "torch flame",
    "firestorm",
    "funeral pyre",
-   "blowtorch flame",
    "crown fire",
-   "ember bed",
    "blast furnace fire"
   ],
   "some smoke": [
    "smog",
    "mushroom cloud",
-   "chimney smoke",
    "incense smoke",
    "volcanic ash plume",
    "exhaust fumes",
    "cigarette smoke",
-   "smoke ring",
-   "smoke signal",
    "wildfire haze",
    "factory plume"
   ],
@@ -6999,7 +6798,6 @@
    "seascape",
    "nude",
    "battle scene",
-   "vanitas",
    "cityscape",
    "genre scene",
    "altarpiece",
@@ -7451,8 +7249,7 @@
    "zulu warrior",
    "musketeer",
    "landsknecht",
-   "celtic warrior",
-   "persian immortal"
+   "celtic warrior"
   ],
   "a modern soldier": [
    "paratrooper",
@@ -7614,7 +7411,6 @@
    "branding",
    "temporary tattoo",
    "neck rings",
-   "ear gauging",
    "face glitter"
   ],
   "a group of people": [
@@ -7900,8 +7696,7 @@
    "saltbox roof",
    "conical roof",
    "sawtooth roof",
-   "barrel vault",
-   "butterfly roof"
+   "barrel vault"
   ],
   "an architectural style": [
    "gothic",
@@ -8129,7 +7924,6 @@
    "yurei",
    "tengu",
    "wraith",
-   "phantom ship",
    "imp",
    "asura",
    "la llorona"
@@ -8237,15 +8031,12 @@
    "wizard staff"
   ],
   "a science fiction object": [
-   "lightsaber",
    "ray gun",
    "time machine",
    "flying saucer",
-   "teleporter",
    "cyborg",
    "android",
    "hovercar",
-   "jetpack",
    "death ray",
    "holodeck",
    "cryosleep pod",
@@ -8432,7 +8223,6 @@
    "circus big top",
    "geodesic tent",
    "pup tent",
-   "beer tent",
    "bedouin tent",
    "rooftop tent",
    "lavvu",
@@ -8447,7 +8237,6 @@
    "spinner lure",
    "artificial fly",
    "bobber",
-   "tackle box",
    "gill net",
    "trawl net",
    "spear gun",
@@ -8472,8 +8261,7 @@
    "kinara",
    "sugar skull",
    "mistletoe sprig",
-   "diwali lamp",
-   "dreidel"
+   "diwali lamp"
   ],
   "a festival": [
    "carnival",
@@ -8521,7 +8309,6 @@
    "bengal fire",
    "peony shell",
    "ground spinner",
-   "chrysanthemum shell",
    "willow shell",
    "snake"
   ],
@@ -8551,7 +8338,6 @@
    "beeswax candle",
    "scented candle",
    "candlestick",
-   "floating candle",
    "paschal candle",
    "menorah",
    "birthday candle",
@@ -8638,7 +8424,6 @@
    "olympic medal",
    "golden globe",
    "military cross",
-   "winner's jersey",
    "silver star",
    "emmy",
    "stanley cup"
@@ -8674,7 +8459,6 @@
    "archtop",
    "double-neck guitar",
    "baritone guitar",
-   "travel guitar",
    "guitarron",
    "seven-string guitar",
    "pedal steel"
@@ -8689,7 +8473,6 @@
    "bugle",
    "alphorn",
    "baritone horn",
-   "piccolo trumpet",
    "natural horn",
    "vuvuzela",
    "bass trombone"
@@ -8808,7 +8591,6 @@
    "conductor's baton",
    "mallet",
    "guitar strap",
-   "brush sticks",
    "reed"
   ]
  },
@@ -8952,7 +8734,6 @@
   "a yoga pose": [
    "downward dog",
    "tree pose",
-   "warrior pose",
    "cobra pose",
    "lotus pose",
    "child's pose",
@@ -9025,7 +8806,6 @@
    "motogp",
    "speedway",
    "endurance racing",
-   "monster truck show",
    "drifting",
    "hill climb",
    "superbike racing",
@@ -9079,8 +8859,7 @@
    "port de bras",
    "chaines",
    "cabriole",
-   "developpe",
-   "assemble"
+   "developpe"
   ],
   "a modern social dance": [
    "swing",
@@ -9127,7 +8906,6 @@
    "flamenco dress",
    "jazz shoe",
    "wrap skirt",
-   "character shoe",
    "dance sneaker"
   ],
   "a hip hop dance move": [
@@ -9177,7 +8955,6 @@
    "metal bending",
    "needle through balloon",
    "vanishing elephant",
-   "zig zag cabinet",
    "french drop"
   ],
   "a circus performer": [
@@ -9201,7 +8978,6 @@
    "juggling ball",
    "diabolo",
    "poi",
-   "fire torch",
    "unicycle",
    "stilts",
    "devil sticks",
@@ -9211,7 +8987,6 @@
    "cigar box",
    "contact ball",
    "fire fan",
-   "flower stick",
    "hula hoop"
   ],
   "an aerial or acrobatic apparatus": [
@@ -9233,7 +9008,6 @@
   ],
   "a comic performer": [
    "whiteface clown",
-   "auguste",
    "tramp clown",
    "mime",
    "jester",
@@ -9241,7 +9015,6 @@
    "pierrot",
    "ventriloquist",
    "stand-up comedian",
-   "slapstick duo",
    "impressionist",
    "hospital clown",
    "improv actor",
@@ -9507,8 +9280,7 @@
    "jack",
    "gonfanon",
    "ensign",
-   "labarum",
-   "khorugv"
+   "labarum"
   ],
   "a crown shape": [
    "royal crown",
@@ -9521,9 +9293,7 @@
    "naval crown",
    "crown of thorns",
    "earl's coronet",
-   "radiant crown",
-   "civic crown",
-   "iron crown"
+   "radiant crown"
   ]
  },
  "masks and puppets": {
@@ -9539,7 +9309,6 @@
    "death mask",
    "plague doctor mask",
    "welding mask",
-   "volto",
    "carnival half mask",
    "oni mask",
    "luchador mask"
@@ -9553,7 +9322,6 @@
    "bunraku doll",
    "glove puppet",
    "rod puppet",
-   "punch and judy",
    "muppet",
    "wayang kulit",
    "water puppet",
@@ -9571,8 +9339,7 @@
    "zanni",
    "phantom of the opera",
    "zorro",
-   "il capitano",
-   "bauta wearer"
+   "il capitano"
   ],
   "a protective face covering": [
    "welding mask",
@@ -9640,8 +9407,7 @@
    "slate mine",
    "drift mine",
    "shaft mine",
-   "silver mine",
-   "slope mine"
+   "silver mine"
   ],
   "a cave formation": [
    "stalagmite",
@@ -9655,8 +9421,6 @@
    "moonmilk",
    "gypsum flower",
    "cave popcorn",
-   "cave bacon",
-   "frostwork",
    "boxwork",
    "shelfstone"
   ],
@@ -9816,20 +9580,13 @@
   ],
   "an operation": [
    "appendectomy",
-   "heart bypass",
    "cataract surgery",
-   "hip replacement",
    "cesarean section",
-   "kidney transplant",
    "tonsillectomy",
-   "knee arthroscopy",
    "rhinoplasty",
    "facelift",
-   "liver transplant",
    "spinal fusion",
-   "liposuction",
-   "valve replacement",
-   "breast augmentation"
+   "liposuction"
   ],
   "an internal organ": [
    "heart",
@@ -9895,7 +9652,6 @@
    "urologist",
    "oral surgeon",
    "gastroenterologist",
-   "ent doctor",
    "anesthesiologist"
   ]
  },
@@ -9941,14 +9697,9 @@
    "comb honey",
    "bee pollen",
    "mead",
-   "honey candy",
-   "wax candle",
-   "bee venom cream",
    "creamed honey",
    "lip balm",
-   "furniture polish",
-   "bee bread",
-   "honey vinegar"
+   "bee bread"
   ],
   "a bee dwelling": [
    "langstroth hive",
@@ -9962,8 +9713,7 @@
    "bumblebee box",
    "mud hive",
    "clay tube hive",
-   "dadant hive",
-   "horizontal hive"
+   "dadant hive"
   ],
   "a plant visited for nectar": [
    "white clover",
@@ -9992,7 +9742,6 @@
    "forager",
    "pupa",
    "scout bee",
-   "swarm cluster",
    "capped brood",
    "undertaker bee",
    "laying worker"
@@ -10011,8 +9760,7 @@
    "hydraulic platform",
    "wildland engine",
    "horse-drawn steam pumper",
-   "hose reel cart",
-   "fire bike"
+   "hose reel cart"
   ],
   "a piece of firefighting equipment": [
    "fire hose",
@@ -10064,7 +9812,6 @@
    "ear protection"
   ],
   "a fire extinguisher or agent": [
-   "water extinguisher",
    "foam",
    "dry powder",
    "carbon dioxide",
@@ -10075,8 +9822,6 @@
    "water mist",
    "aqueous foam",
    "fire blanket",
-   "backpack water pump",
-   "sprinkler water",
    "clean agent gas"
   ]
  },
@@ -10095,7 +9840,6 @@
    "accordion fold",
    "limp vellum binding",
    "wire-o binding",
-   "secret belgian binding",
    "screw post binding"
   ],
   "a kind of book": [
@@ -10123,10 +9867,7 @@
    "chinese brush",
    "reed pen",
    "blotting paper",
-   "quill knife",
    "parallel pen",
-   "light pad",
-   "oblique pen holder",
    "rice paper",
    "paperweight",
    "brush rest"
@@ -10152,7 +9893,6 @@
    "spine",
    "dust jacket",
    "endpaper",
-   "bookmark ribbon",
    "title page",
    "cover",
    "index",
@@ -10162,14 +9902,12 @@
    "table of contents",
    "bookplate",
    "hinge",
-   "fore-edge",
-   "slipcase"
+   "fore-edge"
   ],
   "a bookbinding tool": [
    "bone folder",
    "awl",
    "book press",
-   "sewing frame",
    "binding needle",
    "backing hammer",
    "paper trimmer",
@@ -10193,7 +9931,6 @@
    "secretary hand",
    "humanist minuscule",
    "chancery hand",
-   "sutterlin",
    "bastarda",
    "roundhand",
    "insular script"
@@ -10211,7 +9948,6 @@
    "squid ink",
    "silver ink",
    "stamp pad ink",
-   "bokujuu",
    "pigment ink"
   ],
   "a book cover finish": [
@@ -10227,8 +9963,7 @@
    "paper boards",
    "foil stamping",
    "goatskin",
-   "embossing",
-   "wooden boards"
+   "embossing"
   ]
  },
  "theater scenery and stage equipment": {
@@ -10310,7 +10045,6 @@
    "footlights",
    "black light",
    "confetti cannon",
-   "laser projector",
    "bubble machine",
    "flame projector"
   ],
@@ -10379,8 +10113,7 @@
    "spoolie brush",
    "airbrush gun",
    "blending brush",
-   "lip brush",
-   "vanity case"
+   "lip brush"
   ],
   "a makeup look": [
    "smoky eye",
@@ -10412,7 +10145,6 @@
    "matte nails",
    "chrome nails",
    "oval nails",
-   "nail stickers",
    "marble nails",
    "dip powder nails"
   ],
@@ -10494,7 +10226,6 @@
    "metallic lipstick",
    "lip oil",
    "lip plumper",
-   "glitter topper",
    "lip mask",
    "cream lipstick"
   ]
@@ -10678,7 +10409,6 @@
    "jackrabbit",
    "mountain hare",
    "pygmy rabbit",
-   "volcano rabbit",
    "european rabbit",
    "marsh rabbit",
    "cape hare",
@@ -10709,9 +10439,7 @@
    "gerenuk",
    "dik-dik",
    "steenbok",
-   "duiker",
    "blackbuck",
-   "klipspringer",
    "dorcas gazelle",
    "goitered gazelle",
    "oribi",
@@ -10756,17 +10484,12 @@
    "rhesus macaque",
    "japanese macaque",
    "hamadryas baboon",
-   "olive baboon",
    "mandrill",
-   "gelada",
    "barbary macaque",
    "chacma baboon",
    "long-tailed macaque",
    "drill",
-   "lion-tailed macaque",
-   "crested macaque",
-   "yellow baboon",
-   "guinea baboon"
+   "crested macaque"
   ],
   "a new world monkey": [
    "howler monkey",
@@ -10790,7 +10513,6 @@
    "aye-aye",
    "indri",
    "slow loris",
-   "mouse lemur",
    "sifaka",
    "slender loris",
    "red ruffed lemur",
@@ -10842,7 +10564,6 @@
    "marbled polecat",
    "yellow-throated marten",
    "steppe polecat",
-   "zorilla",
    "american marten"
   ],
   "a mongoose or civet": [
@@ -10865,7 +10586,6 @@
    "harvest mouse",
    "wood mouse",
    "water vole",
-   "spiny mouse",
    "meadow vole",
    "grasshopper mouse",
    "white-footed mouse"
@@ -10875,16 +10595,12 @@
    "guinea pig",
    "chinchilla",
    "gerbil",
-   "fancy rat",
    "degu",
    "roborovski hamster",
    "campbell's hamster",
    "winter white hamster",
    "chinese hamster",
-   "fancy mouse",
-   "prairie dog",
-   "sugar glider",
-   "african pygmy dormouse"
+   "prairie dog"
   ],
   "a bat species": [
    "vampire bat",
@@ -10952,7 +10668,6 @@
    "hyrax"
   ],
   "a wild equine": [
-   "plains zebra",
    "grevy's zebra",
    "mountain zebra",
    "african wild ass",
@@ -10964,17 +10679,6 @@
    "somali wild ass",
    "khur",
    "tarpan"
-  ],
-  "a llama relative or camel": [
-   "alpaca",
-   "vicuna",
-   "guanaco",
-   "dromedary",
-   "bactrian camel",
-   "suri alpaca",
-   "huacaya alpaca",
-   "wild bactrian camel",
-   "racing camel"
   ],
   "a wild cattle species": [
    "american bison",
@@ -10999,9 +10703,7 @@
    "babirusa",
    "bushpig",
    "red river hog",
-   "giant forest hog",
    "collared peccary",
-   "bearded pig",
    "visayan warty pig",
    "pygmy hog",
    "white-lipped peccary",
@@ -11032,7 +10734,6 @@
    "water shrew",
    "star-nosed mole",
    "long-eared hedgehog",
-   "african pygmy hedgehog",
    "moonrat",
    "etruscan shrew",
    "desert hedgehog",
@@ -11057,16 +10758,13 @@
   "an armadillo or pangolin": [
    "nine-banded armadillo",
    "giant armadillo",
-   "pink fairy armadillo",
    "three-banded armadillo",
    "chinese pangolin",
    "ground pangolin",
    "giant pangolin",
    "sunda pangolin",
    "six-banded armadillo",
-   "tree pangolin",
    "indian pangolin",
-   "hairy armadillo",
    "philippine pangolin"
   ]
  },
@@ -11074,7 +10772,6 @@
   "a hawk or buzzard": [
    "red-tailed hawk",
    "goshawk",
-   "sparrowhawk",
    "cooper's hawk",
    "common buzzard",
    "harris's hawk",
@@ -11140,7 +10837,6 @@
   ],
   "an auk or cormorant": [
    "razorbill",
-   "common guillemot",
    "great cormorant",
    "european shag",
    "little auk",
@@ -11187,7 +10883,6 @@
   ],
   "a thrush or flycatcher": [
    "blackbird",
-   "european robin",
    "song thrush",
    "nightingale",
    "fieldfare",
@@ -11225,7 +10920,6 @@
    "alpine swift",
    "tree swallow",
    "chimney swift",
-   "crag martin",
    "palm swift",
    "edible-nest swiftlet",
    "violet-green swallow",
@@ -11256,9 +10950,7 @@
    "passenger pigeon",
    "victoria crowned pigeon",
    "turtle dove",
-   "diamond dove",
    "nicobar pigeon",
-   "stock dove",
    "fantail pigeon",
    "homing pigeon",
    "dodo",
@@ -11274,10 +10966,8 @@
    "ruffed grouse",
    "ptarmigan",
    "silver pheasant",
-   "red junglefowl",
    "lady amherst's pheasant",
    "himalayan monal",
-   "great argus",
    "prairie chicken",
    "willow grouse"
   ],
@@ -11300,15 +10990,10 @@
   ],
   "a cuckoo or nightjar": [
    "common cuckoo",
-   "greater roadrunner",
    "european nightjar",
    "whip-poor-will",
    "great spotted cuckoo",
-   "tawny frogmouth",
-   "common potoo",
-   "smooth-billed ani",
    "asian koel",
-   "common nighthawk",
    "channel-billed cuckoo",
    "oilbird",
    "squirrel cuckoo",
@@ -11318,19 +11003,13 @@
  },
  "reptile and fish groups": {
   "a constrictor snake": [
-   "ball python",
-   "burmese python",
    "boa constrictor",
    "green anaconda",
    "reticulated python",
    "emerald tree boa",
    "carpet python",
-   "green tree python",
-   "rainbow boa",
    "rosy boa",
    "african rock python",
-   "blood python",
-   "sand boa",
    "yellow anaconda",
    "cuban boa"
   ],
@@ -11347,7 +11026,6 @@
    "krait",
    "taipan",
    "tiger snake",
-   "brown snake",
    "death adder",
    "rinkhals"
   ],
@@ -11365,7 +11043,6 @@
    "cottonmouth",
    "horned desert viper",
    "diamondback",
-   "rhinoceros viper",
    "fer-de-lance"
   ],
   "a gecko": [
@@ -11375,28 +11052,20 @@
    "day gecko",
    "leaf-tailed gecko",
    "flying gecko",
-   "gargoyle gecko",
    "african fat-tailed gecko",
    "mourning gecko",
    "moorish gecko",
    "golden gecko"
   ],
   "an iguanian lizard": [
-   "veiled chameleon",
-   "panther chameleon",
    "green iguana",
    "marine iguana",
-   "jackson's chameleon",
    "desert iguana",
-   "parson's chameleon",
    "rhinoceros iguana",
-   "pygmy chameleon",
    "land iguana",
    "fiji banded iguana",
    "blue iguana",
-   "carpet chameleon",
-   "chuckwalla",
-   "common chameleon"
+   "chuckwalla"
   ],
   "a skink or monitor lizard": [
    "blue-tongued skink",
@@ -11410,8 +11079,6 @@
    "sandfish",
    "emerald tree monitor",
    "shingleback",
-   "crocodile skink",
-   "crocodile monitor",
    "prehensile-tailed skink"
   ],
   "a tortoise": [
@@ -11426,7 +11093,6 @@
    "greek tortoise",
    "radiated tortoise",
    "star tortoise",
-   "pancake tortoise",
    "marginated tortoise",
    "gopher tortoise",
    "ploughshare tortoise"
@@ -11453,12 +11119,9 @@
    "white's tree frog",
    "strawberry poison frog",
    "golden poison frog",
-   "glass frog",
    "european tree frog",
    "gray tree frog",
    "blue poison dart frog",
-   "waxy monkey frog",
-   "flying frog",
    "green tree frog",
    "bumblebee poison frog",
    "barking tree frog",
@@ -11468,7 +11131,6 @@
   "a toad or ground frog": [
    "cane toad",
    "common toad",
-   "american bullfrog",
    "fire-bellied toad",
    "natterjack",
    "spadefoot",
@@ -11476,11 +11138,8 @@
    "leopard frog",
    "midwife toad",
    "pacman frog",
-   "african bullfrog",
-   "green toad",
    "goliath frog",
-   "wood frog",
-   "tomato frog"
+   "wood frog"
   ],
   "a salmonid fish": [
    "rainbow trout",
@@ -11500,7 +11159,6 @@
    "taimen"
   ],
   "a carp or catfish": [
-   "koi",
    "wels catfish",
    "channel catfish",
    "grass carp",
@@ -11509,7 +11167,6 @@
    "silver carp",
    "blue catfish",
    "corydoras",
-   "plecostomus",
    "bighead carp",
    "electric catfish",
    "crucian carp",
@@ -11528,7 +11185,6 @@
    "bigeye tuna",
    "chub mackerel",
    "blackfin tuna",
-   "frigate mackerel",
    "little tunny"
   ],
   "a ray or skate": [
@@ -11546,42 +11202,22 @@
    "butterfly ray",
    "round ray"
   ],
-  "a reef butterfly or angelfish": [
-   "emperor angelfish",
-   "queen angelfish",
-   "copperband butterflyfish",
-   "raccoon butterflyfish",
-   "french angelfish",
-   "longnose butterflyfish",
-   "flame angelfish",
-   "regal angelfish",
-   "threadfin butterflyfish",
-   "coral beauty",
-   "banded butterflyfish",
-   "gray angelfish",
-   "foureye butterflyfish"
-  ],
   "a wrasse or clownfish": [
    "cleaner wrasse",
    "ocellaris clownfish",
    "napoleon wrasse",
-   "tomato clownfish",
-   "bird wrasse",
    "maroon clownfish",
    "six-line wrasse",
    "clark's anemonefish",
    "ballan wrasse",
-   "pink skunk clownfish",
    "cuckoo wrasse",
    "percula clownfish",
    "hogfish",
    "moon wrasse"
   ],
   "a cichlid": [
-   "freshwater angelfish",
    "discus",
    "oscar",
-   "electric yellow",
    "tilapia",
    "jack dempsey",
    "frontosa",
@@ -11590,7 +11226,6 @@
    "green terror",
    "ram cichlid",
    "demasoni",
-   "severum",
    "firemouth"
   ],
   "a small aquarium schooling fish": [
@@ -11647,11 +11282,9 @@
    "muskellunge",
    "yellow perch",
    "walleye",
-   "zander",
    "european perch",
    "chain pickerel",
    "amur pike",
-   "ruffe",
    "sauger",
    "redfin pickerel"
   ],
@@ -11691,22 +11324,6 @@
   ]
  },
  "insects and small sea life": {
-  "a ladybug or leaf beetle": [
-   "seven-spot ladybird",
-   "colorado potato beetle",
-   "harlequin ladybird",
-   "two-spot ladybird",
-   "dogbane beetle",
-   "tortoise beetle",
-   "asparagus beetle",
-   "twenty-two-spot ladybird",
-   "rosemary beetle",
-   "cucumber beetle",
-   "viburnum leaf beetle",
-   "mealybug destroyer",
-   "vedalia beetle",
-   "lily beetle"
-  ],
   "a scarab or stag beetle": [
    "hercules beetle",
    "dung beetle",
@@ -11716,13 +11333,7 @@
    "rhinoceros beetle",
    "rose chafer",
    "june bug",
-   "elephant beetle",
-   "cockchafer",
-   "giraffe stag beetle",
-   "atlas beetle",
-   "christmas beetle",
-   "rainbow stag beetle",
-   "sacred scarab"
+   "cockchafer"
   ],
   "a swallowtail butterfly": [
    "tiger swallowtail",
@@ -11747,14 +11358,12 @@
    "blue morpho",
    "small tortoiseshell",
    "mourning cloak",
-   "owl butterfly",
    "comma",
    "viceroy",
    "purple emperor",
    "postman butterfly",
    "map butterfly",
-   "zebra longwing",
-   "malay lacewing"
+   "zebra longwing"
   ],
   "a large moth": [
    "luna moth",
@@ -11805,13 +11414,11 @@
    "milkweed bug"
   ],
   "a wasp": [
-   "european hornet",
    "yellowjacket",
    "paper wasp",
    "cuckoo wasp",
    "ichneumon wasp",
    "mud dauber",
-   "tarantula hawk",
    "asian giant hornet",
    "fig wasp",
    "potter wasp",
@@ -11842,13 +11449,11 @@
    "wolf spider",
    "jumping spider",
    "huntsman spider",
-   "cobalt blue tarantula",
    "crab spider",
    "chilean rose tarantula",
    "raft spider",
    "pinktoe tarantula",
    "lynx spider",
-   "greenbottle blue",
    "wandering spider",
    "desert blonde tarantula"
   ],
@@ -11859,14 +11464,11 @@
    "cellar spider",
    "false widow",
    "redback",
-   "wasp spider",
    "spiny orb-weaver",
    "funnel-web spider",
    "bolas spider",
    "bowl and doily spider",
-   "st andrew's cross spider",
-   "brown widow",
-   "cross spider"
+   "st andrew's cross spider"
   ],
   "a crab species": [
    "fiddler crab",
@@ -11885,13 +11487,9 @@
   ],
   "a sea gastropod": [
    "spanish dancer",
-   "blue dragon",
    "sea hare",
-   "geography cone",
-   "lettuce sea slug",
    "queen conch",
    "abalone",
-   "sea bunny",
    "triton's trumpet",
    "limpet",
    "periwinkle",
@@ -11902,15 +11500,11 @@
   ],
   "an octopus or cuttlefish": [
    "blue-ringed octopus",
-   "mimic octopus",
    "giant pacific octopus",
-   "dumbo octopus",
    "common cuttlefish",
-   "flamboyant cuttlefish",
    "common octopus",
    "broadclub cuttlefish",
    "blanket octopus",
-   "pharaoh cuttlefish",
    "dwarf cuttlefish",
    "caribbean reef octopus"
   ],
@@ -11923,7 +11517,6 @@
    "chocolate chip sea star",
    "ochre sea star",
    "cushion star",
-   "bloody henry",
    "royal starfish"
   ],
   "a coral species": [
@@ -11933,13 +11526,11 @@
    "mushroom coral",
    "sea fan",
    "leather coral",
-   "table coral",
    "fire coral",
    "pillar coral",
    "bubble coral",
    "organ pipe coral",
    "sea whip",
-   "carnation coral",
    "sun coral"
   ]
  },
@@ -11952,7 +11543,6 @@
    "silver maple",
    "paperbark maple",
    "field maple",
-   "sycamore maple",
    "vine maple",
    "amur maple",
    "bigleaf maple",
@@ -12048,11 +11638,9 @@
    "blue flag"
   ],
   "a tulip type": [
-   "parrot tulip",
    "fringed tulip",
    "triumph tulip",
    "darwin hybrid",
-   "lily-flowered tulip",
    "double late tulip",
    "viridiflora tulip",
    "kaufmanniana",
@@ -12088,7 +11676,6 @@
    "black-eyed susan",
    "aster",
    "gerbera",
-   "artichoke thistle",
    "edelweiss",
    "calendula",
    "cosmos",
@@ -12153,7 +11740,6 @@
    "parsnip",
    "poison hemlock",
    "caraway",
-   "giant hogweed",
    "anise",
    "chervil",
    "lovage"
@@ -12215,7 +11801,6 @@
    "sweet woodruff",
    "creeping jenny",
    "bugleweed",
-   "clover lawn",
    "irish moss",
    "lily of the valley",
    "sedum mat",
@@ -12261,7 +11846,6 @@
    "yew",
    "hawthorn",
    "beech",
-   "leylandii",
    "holly",
    "laurel",
    "firethorn",
@@ -12438,7 +12022,6 @@
    "trident maple",
    "satsuki",
    "cherry blossom",
-   "jade plant",
    "hinoki cypress",
    "larch",
    "apple",
@@ -12490,7 +12073,6 @@
    "raspberry",
    "crowberry",
    "sea buckthorn",
-   "hawthorn berry",
    "dewberry"
   ],
   "a poisonous berry": [
@@ -12498,13 +12080,10 @@
    "holly berry",
    "yew berry",
    "mistletoe berry",
-   "ivy berry",
    "pokeweed",
    "black bryony",
    "white baneberry",
-   "privet berry",
    "lords-and-ladies",
-   "honeysuckle berry",
    "daphne berry",
    "snowberry"
   ]
@@ -12516,12 +12095,8 @@
    "conference",
    "anjou",
    "asian pear",
-   "comice",
-   "packham",
    "seckel",
-   "forelle",
    "concorde pear",
-   "abate fetel",
    "chinese quince",
    "common quince",
    "nashi"
@@ -12531,7 +12106,6 @@
    "rainier",
    "morello",
    "damson",
-   "mirabelle",
    "greengage",
    "montmorency",
    "santa rosa plum",
@@ -12552,25 +12126,8 @@
    "seville orange",
    "cara cara",
    "bergamot",
-   "dekopon",
    "moro",
    "murcott"
-  ],
-  "a peach or apricot type": [
-   "white peach",
-   "nectarine",
-   "donut peach",
-   "yellow peach",
-   "blenheim",
-   "clingstone peach",
-   "freestone peach",
-   "moorpark",
-   "hunza",
-   "elberta",
-   "tilton",
-   "redhaven",
-   "goldcot",
-   "vineyard peach"
   ],
   "a melon": [
    "cantaloupe",
@@ -12614,7 +12171,6 @@
    "black krim",
    "grape tomato",
    "green zebra",
-   "campari",
    "cherokee purple",
    "moneymaker",
    "sungold",
@@ -12627,14 +12183,12 @@
    "yukon gold",
    "maris piper",
    "king edward",
-   "red pontiac",
    "fingerling",
    "vitelotte",
    "charlotte",
    "desiree",
    "purple majesty",
    "kennebec",
-   "all blue",
    "norland",
    "bintje"
   ],
@@ -12646,13 +12200,11 @@
    "lamb's lettuce",
    "radicchio",
    "endive",
-   "oak leaf",
    "frisee",
    "lollo rosso",
    "watercress",
    "mizuna",
-   "mache",
-   "batavia"
+   "mache"
   ],
   "a cabbage": [
    "savoy cabbage",
@@ -12662,12 +12214,9 @@
    "bok choy",
    "pointed cabbage",
    "brussels sprout",
-   "conehead",
    "kale",
    "tatsoi",
-   "january king",
-   "choy sum",
-   "spring greens"
+   "choy sum"
   ],
   "an onion or garlic type": [
    "yellow onion",
@@ -12676,7 +12225,6 @@
    "spring onion",
    "leek",
    "pearl onion",
-   "elephant garlic",
    "vidalia",
    "ramsons",
    "white onion",
@@ -12744,12 +12292,7 @@
    "cornichon",
    "picual",
    "bread and butter pickle",
-   "nicoise",
-   "pickled onion",
-   "gordal",
-   "half-sour pickle",
-   "cerignola",
-   "gaeta"
+   "gordal"
   ],
   "a dried fruit": [
    "raisin",
@@ -12859,9 +12402,7 @@
    "twice-cooked pork",
    "jianbing",
    "dry-fried green beans",
-   "biang biang noodles",
-   "ants climbing a tree",
-   "jiaozi"
+   "biang biang noodles"
   ],
   "a persian or iraqi dish": [
    "chelo kebab",
@@ -12926,8 +12467,7 @@
    "chapati",
    "sukuma wiki",
    "matoke",
-   "githeri",
-   "mandazi"
+   "githeri"
   ],
   "a west african dish": [
    "jollof rice",
@@ -12955,7 +12495,6 @@
    "varenyky",
    "shashlik",
    "okroshka",
-   "olivier salad",
    "kulebyaka",
    "chicken kiev",
    "syrniki",
@@ -12974,7 +12513,6 @@
    "trdelnik",
    "paczki",
    "barszcz",
-   "vepro knedlo zelo",
    "kluski",
    "kolache",
    "sernik"
@@ -12989,7 +12527,6 @@
    "sarma",
    "ajvar",
    "halaszle",
-   "fisherman's soup",
    "pljeskavica",
    "shopska salad",
    "tarator",
@@ -13004,9 +12541,7 @@
    "kaiserschmarrn",
    "kasespatzle",
    "alplermagronen",
-   "nusstorte",
    "speckknodel",
-   "capuns",
    "polenta",
    "zuger kirschtorte",
    "canederli"
@@ -13022,8 +12557,6 @@
    "stroopwafel",
    "erwtensoep",
    "speculaas",
-   "kibbeling",
-   "hutspot",
    "oliebollen",
    "kroket"
   ],
@@ -13047,7 +12580,6 @@
    "bacalhau a bras",
    "caldo verde",
    "pastel de nata",
-   "francesinha",
    "sardinhas assadas",
    "cataplana",
    "arroz de marisco",
@@ -13056,8 +12588,7 @@
    "bifana",
    "arroz doce",
    "polvo a lagareiro",
-   "leitao",
-   "pao de lo"
+   "leitao"
   ],
   "a spanish tapa": [
    "patatas bravas",
@@ -13104,8 +12635,7 @@
    "pachamanca",
    "tiradito",
    "papa a la huancaina",
-   "humitas",
-   "saltena"
+   "humitas"
   ],
   "a colombian or venezuelan dish": [
    "arepa",
@@ -13118,9 +12648,6 @@
    "empanada",
    "lechona",
    "patacones",
-   "tequenos",
-   "bunuelos",
-   "asado negro",
    "changua"
   ],
   "a caribbean dish": [
@@ -13151,7 +12678,6 @@
    "dirty rice",
    "boudin",
    "blackened catfish",
-   "muffuletta",
    "king cake",
    "oysters rockefeller"
   ],
@@ -13172,7 +12698,6 @@
    "gefilte fish",
    "latkes",
    "brisket",
-   "bagel with lox",
    "kugel",
    "rugelach",
    "cholent",
@@ -13192,15 +12717,12 @@
    "haupia",
    "lomi salmon",
    "plate lunch",
-   "malasada",
-   "kokoda",
    "hangi",
    "laulau",
    "pavlova",
    "shave ice"
   ],
   "a pakistani or bengali dish": [
-   "nihari",
    "haleem",
    "biryani",
    "seekh kebab",
@@ -13211,9 +12733,7 @@
    "shorshe ilish",
    "luchi",
    "mishti doi",
-   "saag",
-   "puchka",
-   "chitol muitha"
+   "puchka"
   ],
   "a south indian dish": [
    "masala dosa",
@@ -13222,7 +12742,6 @@
    "rasam",
    "vada",
    "uttapam",
-   "hyderabadi biryani",
    "appam",
    "avial",
    "medu vada",
@@ -13246,8 +12765,7 @@
    "paratha",
    "rajma",
    "samosa",
-   "matar paneer",
-   "roti"
+   "matar paneer"
   ]
  },
  "dish types": {
@@ -13272,16 +12790,11 @@
    "american pancake",
    "crepe",
    "blini",
-   "dosa",
-   "okonomiyaki",
    "dutch baby",
-   "injera",
    "latke",
    "pannenkoek",
-   "hotteok",
    "scallion pancake",
    "buckwheat galette",
-   "jianbing",
    "dorayaki",
    "johnnycake"
   ],
@@ -13298,7 +12811,6 @@
    "capricciosa",
    "detroit-style pizza",
    "white pizza",
-   "pizza al taglio",
    "california pizza"
   ],
   "a curry": [
@@ -13307,7 +12819,6 @@
    "vindaloo",
    "massaman curry",
    "japanese curry",
-   "katsu curry",
    "tikka masala",
    "red curry",
    "madras curry",
@@ -13348,8 +12859,7 @@
    "spring roll",
    "potsticker",
    "custard bun",
-   "spare ribs",
-   "mango pudding"
+   "spare ribs"
   ],
   "a burger or hot dog": [
    "cheeseburger",
@@ -13400,15 +12910,12 @@
   ],
   "a meatball or patty": [
    "swedish meatball",
-   "kofta",
    "falafel",
    "italian polpette",
    "albondigas",
    "konigsberger klopse",
-   "crab cake",
    "frikadelle",
    "lion's head",
-   "keftedes",
    "veggie patty",
    "tsukune",
    "salisbury steak",
@@ -13417,14 +12924,11 @@
   ],
   "a doughnut or fried dough": [
    "glazed doughnut",
-   "churro",
    "beignet",
    "jelly doughnut",
-   "funnel cake",
    "boston cream",
    "cruller",
    "berliner",
-   "youtiao",
    "malasada",
    "bombolone",
    "loukoumades",
@@ -13441,7 +12945,6 @@
    "rocher",
    "fudge",
    "chocolate coin",
-   "mendiant",
    "chocolate bunny",
    "bark",
    "ganache square",
@@ -13523,7 +13026,6 @@
    "marshmallow chick",
    "paska bread",
    "jelly bean",
-   "carrot cake",
    "chocolate bunny",
    "glazed ham"
   ],
@@ -13532,14 +13034,12 @@
    "brioche bun",
    "hot cross bun",
    "hamburger bun",
-   "bao bun",
    "dinner roll",
    "ciabatta roll",
    "pretzel roll",
    "milk bread roll",
    "cinnamon roll",
    "bolillo",
-   "melonpan",
    "steamed bun"
   ],
   "a loaf of bread": [
@@ -13556,8 +13056,7 @@
    "white sandwich loaf",
    "fougasse",
    "pain de campagne",
-   "vollkornbrot",
-   "altamura"
+   "vollkornbrot"
   ]
  },
  "cheese, meat and pantry": {
@@ -13574,7 +13073,6 @@
    "maytag blue",
    "cashel blue",
    "saint agur",
-   "valdeon",
    "bavaria blu"
   ],
   "a soft cheese": [
@@ -13621,7 +13119,6 @@
    "pecorino romano",
    "crottin de chavignol",
    "idiazabal",
-   "humboldt fog",
    "garrotxa",
    "ossau-iraty",
    "majorero",
@@ -13630,7 +13127,6 @@
   ],
   "a ham": [
    "prosciutto di parma",
-   "jamon serrano",
    "black forest ham",
    "jamon iberico",
    "virginia ham",
@@ -13640,7 +13136,6 @@
    "bayonne ham",
    "smithfield ham",
    "jinhua ham",
-   "san daniele",
    "cooked ham",
    "speck"
   ],
@@ -13685,7 +13180,6 @@
    "sweetbreads",
    "foie gras",
    "chicken liver pate",
-   "tongue sandwich",
    "menudo",
    "andouillette",
    "black pudding",
@@ -13797,10 +13291,7 @@
    "honey mustard",
    "gochujang",
    "buffalo sauce",
-   "sweet bavarian mustard",
-   "peri-peri sauce",
-   "chili crisp",
-   "salsa macha"
+   "sweet bavarian mustard"
   ],
   "a pasta sauce": [
    "carbonara",
@@ -13830,8 +13321,6 @@
    "mayonnaise",
    "bordelaise",
    "aioli",
-   "supreme",
-   "choron",
    "mousseline",
    "remoulade",
    "robert"
@@ -13876,7 +13365,6 @@
    "tempeh",
    "smoked tofu",
    "veggie burger",
-   "tofu skin",
    "soy chunks",
    "jackfruit pulled meat",
    "falafel",
@@ -13989,7 +13477,6 @@
    "porkpie hat",
    "bowler",
    "akubra",
-   "floppy hat",
    "slouch hat",
    "pith helmet"
   ],
@@ -14001,8 +13488,6 @@
    "bicorne",
    "tricorne hat",
    "slouch hat",
-   "steel helmet",
-   "czapka",
    "forage cap",
    "pickelhaube"
   ],
@@ -14019,7 +13504,6 @@
    "bridal veil",
    "biretta",
    "burqa",
-   "tudong",
    "nun's veil",
    "doppa"
   ],
@@ -14080,27 +13564,23 @@
    "tea-length dress",
    "princess gown",
    "trumpet gown",
-   "mini dress",
    "boho gown",
    "two-piece gown",
    "slip gown",
    "pantsuit"
   ],
   "a period dress": [
-   "robe a la francaise",
    "crinoline gown",
    "bustle dress",
    "flapper dress",
    "empire gown",
    "tudor gown",
-   "new look dress",
    "chiton",
    "peplos",
    "regency dress",
    "mantua",
    "cottage dress",
    "drop-waist dress",
-   "houppelande",
    "stola"
   ],
   "a men's formal accessory": [
@@ -14128,7 +13608,6 @@
    "ankle bootie",
    "court shoe",
    "kitten heel",
-   "peep-toe",
    "platform sandal",
    "t-strap",
    "d'orsay pump",
@@ -14178,7 +13657,6 @@
    "plimsoll",
    "trail shoe",
    "chunky sneaker",
-   "canvas shoe",
    "cross-trainer",
    "platform sneaker",
    "court shoe",
@@ -14210,7 +13688,6 @@
    "school bag",
    "stuff sack",
    "sling bag",
-   "haul bag",
    "kit bag",
    "waist pack",
    "rolltop bag",
@@ -14220,7 +13697,6 @@
    "bifold wallet",
    "coin purse",
    "card holder",
-   "money clip",
    "glasses case",
    "cigarette case",
    "key pouch",
@@ -14239,16 +13715,13 @@
    "wayfarer",
    "browline",
    "rimless",
-   "oversized",
    "rectangular frame",
    "clubmaster",
    "half-rim",
-   "butterfly frame",
    "horn-rimmed",
    "geometric frame"
   ],
   "a jewelry chain": [
-   "rope chain",
    "cable chain",
    "curb chain",
    "box chain",
@@ -14256,7 +13729,6 @@
    "figaro chain",
    "herringbone chain",
    "byzantine chain",
-   "wheat chain",
    "ball chain",
    "singapore chain",
    "omega chain",
@@ -14291,9 +13763,6 @@
    "cluster setting",
    "flush setting",
    "solitaire",
-   "bar setting",
-   "cathedral setting",
-   "invisible setting",
    "claw setting"
   ],
   "a fabric weave": [
@@ -14370,10 +13839,8 @@
    "pedestal table",
    "drop-leaf table",
    "gateleg table",
-   "nesting tables",
    "console table",
    "end table",
-   "farmhouse table",
    "extension table",
    "bistro table",
    "tulip table",
@@ -14426,10 +13893,8 @@
    "etagere",
    "revolving bookcase",
    "wall-mounted shelf",
-   "picture ledge",
    "magazine rack",
-   "pantry shelf",
-   "shoe rack"
+   "pantry shelf"
   ],
   "a chest or trunk": [
    "blanket chest",
@@ -14469,13 +13934,10 @@
    "recessed light",
    "wall sconce",
    "flush mount light",
-   "picture light",
    "lantern pendant",
-   "sputnik chandelier",
    "swing-arm light",
    "cove light",
    "cluster pendant",
-   "fluorescent tube",
    "tiffany pendant"
   ],
   "a light bulb": [
@@ -14484,7 +13946,6 @@
    "halogen bulb",
    "compact fluorescent",
    "edison bulb",
-   "candle bulb",
    "globe bulb",
    "reflector bulb",
    "neon lamp",
@@ -14630,7 +14091,6 @@
    "ice cream scoop",
    "measuring spoon",
    "serving spoon",
-   "caviar spoon",
    "absinthe spoon",
    "basting spoon",
    "dessert spoon",
@@ -14672,8 +14132,6 @@
   ],
   "a wine glass": [
    "champagne flute",
-   "bordeaux glass",
-   "burgundy glass",
    "coupe",
    "port glass",
    "sherry copita",
@@ -14681,7 +14139,6 @@
    "tulip glass",
    "stemless glass",
    "goblet",
-   "balloon glass",
    "dessert wine glass",
    "rummer"
   ],
@@ -14693,12 +14150,8 @@
    "tulip glass",
    "brandy snifter",
    "tankard",
-   "yard glass",
    "chalice",
-   "willi becher",
-   "boot glass",
    "dimpled mug",
-   "stange",
    "thistle glass",
    "nonic glass"
   ],
@@ -14708,12 +14161,9 @@
    "old fashioned glass",
    "margarita glass",
    "hurricane glass",
-   "copper mug",
    "shot glass",
    "collins glass",
    "coupe",
-   "tiki mug",
-   "nick and nora",
    "sling glass",
    "irish coffee glass",
    "julep cup"
@@ -14724,13 +14174,9 @@
    "espresso machine",
    "drip machine",
    "chemex",
-   "vacuum siphon",
    "percolator",
-   "cezve",
    "aeropress",
    "pod machine",
-   "cold brew jar",
-   "pour-over cone",
    "neapolitan flip pot"
   ],
   "a tea utensil": [
@@ -14747,7 +14193,6 @@
    "tetsubin",
    "tea bowl",
    "tea cozy",
-   "chasen stand",
    "tea pet"
   ],
   "a bottle or flask type": [
@@ -14768,7 +14213,6 @@
    "swing-top bottle"
   ],
   "a corkscrew or opener": [
-   "waiter's friend",
    "winged corkscrew",
    "can opener",
    "bottle opener",
@@ -14777,9 +14221,7 @@
    "electric corkscrew",
    "jar opener",
    "crown cap lifter",
-   "twin-prong puller",
-   "champagne saber",
-   "wall-mounted opener"
+   "champagne saber"
   ],
   "a cleaning brush": [
    "toilet brush",
@@ -14866,13 +14308,9 @@
    "shaving brush",
    "shaving cream",
    "aftershave",
-   "styptic pencil",
    "shaving bowl",
-   "leather strop",
-   "alum block",
    "cartridge razor",
-   "beard trimmer",
-   "foam mug"
+   "beard trimmer"
   ],
   "a hair styling tool": [
    "curling iron",
@@ -14910,7 +14348,6 @@
    "car key",
    "key card",
    "hex key",
-   "bit key",
    "master key",
    "padlock key",
    "piano key",
@@ -14918,7 +14355,6 @@
    "tubular key",
    "church door key",
    "winding key",
-   "smart key",
    "valet key"
   ],
   "a bell": [
@@ -14934,7 +14370,6 @@
    "bicycle bell",
    "wind chime",
    "school bell",
-   "cat bell",
    "alarm bell"
   ],
   "a trash or recycling container": [
@@ -14949,7 +14384,6 @@
    "diaper pail",
    "skip",
    "bottle bank",
-   "paper basket",
    "trash can"
   ],
   "a garden ornament": [
@@ -15026,7 +14460,6 @@
    "conte crayon",
    "wax crayon",
    "watercolor pencil",
-   "carpenter's pencil",
    "chalk",
    "grease pencil",
    "silverpoint stylus",
@@ -15192,7 +14625,6 @@
    "spirochete",
    "cholera vibrio",
    "cyanobacteria",
-   "tuberculosis bacillus",
    "helicobacter pylori",
    "listeria",
    "borrelia",
@@ -15286,7 +14718,6 @@
    "adhesive bandage",
    "gauze pad",
    "elastic bandage",
-   "triangular sling",
    "plaster cast",
    "tourniquet",
    "butterfly closure",
@@ -15310,7 +14741,6 @@
    "ankle brace",
    "cervical collar",
    "shoe lift",
-   "running blade",
    "rollator",
    "arm sling"
   ],
@@ -15490,7 +14920,6 @@
    "aa lava",
    "lapilli",
    "volcanic glass thread",
-   "fumarole gas",
    "block lava"
   ],
   "a glacial landform": [
@@ -15520,7 +14949,6 @@
    "inselberg",
    "seif dune",
    "playa",
-   "reg",
    "ventifact",
    "arroyo",
    "blowout",
@@ -15551,7 +14979,6 @@
    "river valley",
    "basin",
    "dale",
-   "slot gorge",
    "glacial trough",
    "polder",
    "delta plain",
@@ -15569,7 +14996,6 @@
    "river island",
    "archipelago",
    "skerry",
-   "floating island",
    "private island",
    "islet",
    "sandbank"
@@ -15614,7 +15040,6 @@
    "alpine meadow",
    "heath",
    "veld",
-   "fynbos",
    "hay meadow",
    "cerrado",
    "chaparral",
@@ -15634,7 +15059,6 @@
    "heat lightning",
    "elf",
    "bead lightning",
-   "spider lightning",
    "volcanic lightning"
   ],
   "a wind": [
@@ -15660,10 +15084,8 @@
    "monsoon rain",
    "freezing rain",
    "shower",
-   "hail shower",
    "mist",
    "sleet",
-   "sun shower",
    "acid rain",
    "wintry mix",
    "torrential rain",
@@ -15677,10 +15099,8 @@
    "capped column",
    "simple prism",
    "fernlike dendrite",
-   "bullet rosette",
    "twelve-branched star",
    "rimed crystal",
-   "triangular crystal",
    "graupel"
   ],
   "a galaxy type": [
@@ -15717,15 +15137,11 @@
   "a telescope or observatory": [
    "refractor",
    "reflector telescope",
-   "radio dish",
    "space telescope",
    "solar observatory",
    "schmidt camera",
    "dobsonian",
-   "interferometer array",
    "x-ray satellite",
-   "neutrino detector",
-   "planetarium projector",
    "cassegrain",
    "spotting scope"
   ],
@@ -15907,7 +15323,6 @@
    "cardioid",
    "lemniscate",
    "arc",
-   "square wave",
    "koch curve"
   ],
   "a fractal or mathematical figure": [
@@ -15958,7 +15373,6 @@
   ],
   "a warning symbol": [
    "biohazard sign",
-   "radiation trefoil",
    "skull and crossbones",
    "high voltage sign",
    "flammable sign",
@@ -15976,7 +15390,6 @@
    "star of david",
    "crescent and star",
    "om",
-   "yin and yang",
    "dharma wheel",
    "menorah",
    "ichthys",
@@ -16030,7 +15443,6 @@
    "gift card",
    "bitcoin",
    "traveler's check",
-   "cowrie shell",
    "casino chip",
    "subway token",
    "debit card",
@@ -16274,8 +15686,7 @@
    "pixel art animation",
    "sand animation",
    "motion graphics",
-   "zoetrope strip",
-   "lego film"
+   "zoetrope strip"
   ],
   "a film genre": [
    "western",
@@ -16303,7 +15714,6 @@
    "webcomic",
    "bande dessinee",
    "picture book",
-   "single-panel cartoon",
    "photo novel",
    "storyboard",
    "underground comix",
@@ -16336,11 +15746,9 @@
    "romance novel",
    "textbook",
    "biography",
-   "science fiction novel",
    "picture book",
    "bible",
    "dictionary",
-   "thriller novel",
    "self-help book",
    "bedtime story"
   ],
@@ -16408,7 +15816,6 @@
    "rokurokubi",
    "yuki-onna",
    "baku",
-   "ryu",
    "kasa-obake",
    "jorogumo"
   ],
@@ -16466,10 +15873,8 @@
    "guardian angel",
    "fallen angel",
    "valkyrie",
-   "apsara",
    "houri",
    "deva",
-   "putto",
    "gandharva",
    "devi",
    "peri"
@@ -16708,7 +16113,6 @@
    "magnetic tiles",
    "lincoln logs",
    "model airplane",
-   "ship in a bottle",
    "dollhouse",
    "k'nex",
    "slot car track",
@@ -16851,7 +16255,6 @@
    "salchow",
    "biellmann spin",
    "throw jump",
-   "spiral sequence",
    "layback spin",
    "flip jump",
    "spread eagle",
@@ -16863,7 +16266,6 @@
    "kickflip",
    "grind",
    "nose slide",
-   "fifty-fifty",
    "heelflip",
    "half-pipe spin",
    "indy grab",
@@ -16966,8 +16368,7 @@
    "starter",
    "scorekeeper",
    "ringside judge",
-   "race marshal",
-   "video assistant"
+   "race marshal"
   ],
   "a snow sport item": [
    "alpine skis",
@@ -17114,7 +16515,6 @@
    "drag race",
    "obstacle race",
    "hurdles race",
-   "greyhound race",
    "soapbox derby",
    "camel race",
    "motorcycle race"
@@ -17220,7 +16620,6 @@
    "krar",
    "kalimba",
    "algaita",
-   "oud",
    "agogo bell"
   ],
   "a middle eastern musical instrument": [
@@ -17405,18 +16804,6 @@
    "treetop walk",
    "paddle boat pond"
   ],
-  "a zoo or aquarium enclosure": [
-   "aviary",
-   "monkey island",
-   "shark tank",
-   "insectarium",
-   "elephant enclosure",
-   "touch pool",
-   "seal basin",
-   "lion pit",
-   "jellyfish cylinder",
-   "savanna exhibit"
-  ],
   "a hotel or lodging type": [
    "motel",
    "hostel",
@@ -17504,10 +16891,8 @@
    "twisted column",
    "pilaster",
    "caryatid",
-   "obelisk pillar",
    "engaged column",
    "lotus column",
-   "cluster pier",
    "telamon",
    "palm column",
    "memorial column"
@@ -17523,9 +16908,7 @@
    "cloister vault",
    "oval dome",
    "pendentive dome",
-   "melon dome",
    "sail vault",
-   "net vault",
    "muqarnas vault"
   ],
   "a staircase": [
@@ -17539,8 +16922,6 @@
    "fire escape",
    "alternating tread stairs",
    "u-shaped stairs",
-   "attic ladder stairs",
-   "stone steps",
    "curved staircase",
    "escalator"
   ],
@@ -17562,7 +16943,6 @@
    "popcorn ceiling"
   ],
   "a balcony or porch": [
-   "juliet balcony",
    "veranda",
    "loggia",
    "front porch",
@@ -17573,8 +16953,6 @@
    "terrace",
    "widow's walk",
    "mashrabiya",
-   "sleeping porch",
-   "roof terrace",
    "engawa",
    "stoop"
   ],
@@ -17588,7 +16966,6 @@
    "ashlar",
    "rubble masonry",
    "cyclopean masonry",
-   "soldier course",
    "dry stone",
    "polygonal masonry",
    "header bond",
@@ -17619,7 +16996,6 @@
    "dojo",
    "onsen",
    "zen garden",
-   "kominka farmhouse",
    "bell pavilion",
    "tatami room",
    "sento"
@@ -17776,11 +17152,9 @@
    "pan head",
    "flat countersunk head",
    "button head",
-   "allen socket",
    "carriage head",
    "thumb screw",
    "security star",
-   "pozidriv",
    "lag bolt head"
   ],
   "a drill bit": [
@@ -17791,7 +17165,6 @@
    "forstner bit",
    "step bit",
    "countersink bit",
-   "auger bit",
    "tile bit",
    "brad point bit",
    "diamond core bit",
@@ -17835,14 +17208,12 @@
   "a pocket or outdoor knife": [
    "swiss army knife",
    "bowie knife",
-   "multitool",
    "hunting knife",
    "butterfly knife",
    "switchblade",
    "dive knife",
    "survival knife",
    "penknife",
-   "fillet knife",
    "opinel",
    "throwing knife",
    "stockman knife",
@@ -17856,7 +17227,6 @@
    "post hole digger",
    "trenching shovel",
    "mattock",
-   "bulb planter",
    "coal scoop",
    "hoe",
    "digging fork",
@@ -17870,13 +17240,8 @@
    "bow rake",
    "hand cultivator",
    "dutch hoe",
-   "garden fork",
-   "rotary tiller",
-   "lawn aerator",
    "soil sieve",
-   "weed puller",
    "dandelion fork",
-   "collinear hoe",
    "broadfork",
    "hand rake"
   ],
@@ -18014,7 +17379,6 @@
    "alligator clip",
    "rca connector",
    "ethernet plug",
-   "lightning connector",
    "xlr connector",
    "coaxial connector",
    "wire nut",
@@ -18085,8 +17449,7 @@
    "studio headphones",
    "true wireless earbuds",
    "neckband earphones",
-   "call center headset",
-   "aviation headset"
+   "call center headset"
   ],
   "a loudspeaker or amplifier": [
    "bookshelf speaker",
@@ -18096,7 +17459,6 @@
    "guitar amplifier",
    "tower speaker",
    "bluetooth speaker",
-   "horn speaker",
    "pa system",
    "studio monitor",
    "stage monitor",
@@ -18112,11 +17474,9 @@
    "shotgun microphone",
    "headset microphone",
    "usb microphone",
-   "boom microphone",
    "wireless handheld microphone",
    "vintage broadcast microphone",
-   "contact microphone",
-   "throat microphone"
+   "contact microphone"
   ],
   "a music playback device": [
    "record player",
@@ -18160,7 +17520,6 @@
    "receipt printer",
    "mimeograph",
    "thermal printer",
-   "fax machine",
    "line printer",
    "risograph"
   ],
@@ -18192,7 +17551,6 @@
    "nickel-metal hydride cell",
    "phone battery",
    "zinc-carbon cell",
-   "lantern battery",
    "hearing aid battery"
   ],
   "a display or sign technology": [
@@ -18205,7 +17563,6 @@
    "electronic paper",
    "flip-dot board",
    "hologram",
-   "projector screen",
    "oled panel",
    "nixie tube",
    "plasma panel"
@@ -18263,10 +17620,8 @@
    "muscle car",
    "roadster",
    "hot rod",
-   "bubble car",
    "vintage limousine",
    "touring car",
-   "microcar",
    "pony car",
    "lowrider",
    "brass era car",
@@ -18280,12 +17635,10 @@
    "disc wheel",
    "training wheel",
    "waterwheel",
-   "mag wheel",
    "wire wheel",
    "cartwheel",
    "caster",
-   "solid wooden wheel",
-   "tension wheel"
+   "solid wooden wheel"
   ],
   "a van or bus type": [
    "camper van",
@@ -18465,8 +17818,7 @@
    "outrigger canoe",
    "umiak",
    "paddleboard",
-   "skiff",
-   "rafting boat"
+   "skiff"
   ],
   "a sailboat type": [
    "catamaran",
@@ -18494,7 +17846,6 @@
    "center console boat",
    "crab boat",
    "drifter",
-   "sport fisherman",
    "whaling boat",
    "gillnetter",
    "fly fishing drift boat",
@@ -18651,7 +18002,6 @@
    "tiltrotor"
   ],
   "a military aircraft type": [
-   "fighter jet",
    "strategic bomber",
    "attack helicopter",
    "reconnaissance plane",
@@ -18664,7 +18014,6 @@
    "torpedo bomber",
    "night fighter",
    "drone",
-   "early warning plane",
    "triplane fighter"
   ],
   "a helicopter or drone type": [
@@ -18709,8 +18058,7 @@
    "jumpsuit",
    "skydiving helmet",
    "tandem harness",
-   "kite",
-   "base canopy"
+   "kite"
   ],
   "an astronaut's item": [
    "space suit",
@@ -18719,7 +18067,6 @@
    "freeze-dried food pouch",
    "tether",
    "urine collection device",
-   "golden visor",
    "mission patch",
    "space pen",
    "manned maneuvering unit"
@@ -18735,7 +18082,6 @@
    "infantry fighting vehicle",
    "self-propelled howitzer",
    "armored car",
-   "flame tank",
    "half-track",
    "amphibious tank",
    "mine-resistant truck",
@@ -18802,7 +18148,6 @@
    "swage block",
    "hot chisel",
    "fuller",
-   "hardy tool",
    "forge blower",
    "slack tub",
    "punch",
@@ -18814,15 +18159,13 @@
    "blowpipe",
    "pontil rod",
    "jacks",
-   "wooden block",
    "marver",
    "glory hole furnace",
    "annealing oven",
    "diamond shears",
    "wet newspaper pad",
    "graphite paddle",
-   "crucible pot",
-   "gathering iron"
+   "crucible pot"
   ],
   "a potter's tool": [
    "potter's wheel",
@@ -18852,12 +18195,10 @@
    "clay loop",
    "boasting chisel",
    "pneumatic hammer",
-   "modeling knife",
-   "turntable stand"
+   "modeling knife"
   ],
   "a stonemason's tool": [
    "bolster",
-   "pitching tool",
    "bush hammer",
    "trowel",
    "plumb line",
@@ -18876,7 +18217,6 @@
    "last",
    "lasting pliers",
    "skiving knife",
-   "waxed thread",
    "burnisher",
    "cobbler's hammer",
    "heel rasp",
@@ -18893,9 +18233,7 @@
    "mallet",
    "head knife",
    "saddler's clam",
-   "stamp set",
    "strap cutter",
-   "hole punch",
    "slicker",
    "stitching pony",
    "creaser"
@@ -18922,15 +18260,13 @@
    "screwdriver set",
    "case opener",
    "spring bar tool",
-   "timegrapher",
    "movement holder",
    "hand remover",
    "demagnetizer",
    "oiler",
    "crystal press",
    "staking set",
-   "pegwood",
-   "finger cots"
+   "pegwood"
   ],
   "an electrician's tool": [
    "voltage tester",
@@ -18945,8 +18281,7 @@
    "soldering iron",
    "circuit finder",
    "cable ripper",
-   "knockout punch",
-   "label maker"
+   "knockout punch"
   ],
   "a plumber's tool": [
    "pipe wrench",
@@ -18986,7 +18321,6 @@
    "pinking shears",
    "tailor's chalk",
    "dress form",
-   "pressing ham",
    "thimble",
    "buttonhole scissors",
    "sleeve board",
@@ -19022,28 +18356,10 @@
    "bar spoon",
    "ice tongs",
    "mixing glass",
-   "pourer",
    "fine mesh strainer",
    "ice bucket",
    "citrus press",
-   "lewis bag",
-   "bar mat",
-   "channel knife"
-  ],
-  "a barista's item": [
-   "tamper",
-   "portafilter",
-   "knock box",
-   "espresso grinder",
-   "gooseneck kettle",
-   "puck screen",
-   "latte art pen",
-   "thermometer",
-   "group head brush",
-   "distribution tool",
-   "cupping spoon",
-   "coffee scale",
-   "frothing wand"
+   "bar mat"
   ],
   "a baker's tool": [
    "rolling pin",
@@ -19101,7 +18417,6 @@
    "rose stripper",
    "wrapping paper",
    "ribbon",
-   "pin frog",
    "wreath frame",
    "water tube",
    "flower food",
@@ -19123,8 +18438,7 @@
    "sounding line",
    "parallel ruler",
    "dumpy level",
-   "cross-staff",
-   "logline"
+   "cross-staff"
   ],
   "a cowboy's item": [
    "lasso",
@@ -19136,7 +18450,6 @@
    "branding iron",
    "bedroll",
    "six-shooter",
-   "tin coffee pot",
    "western saddle",
    "bolo tie",
    "boot jack",
@@ -19157,8 +18470,7 @@
    "gold doubloon",
    "grappling hook",
    "boarding axe",
-   "rum barrel",
-   "striped shirt"
+   "rum barrel"
   ],
   "a detective or spy gadget": [
    "magnifying glass",
@@ -19168,12 +18480,9 @@
    "bug",
    "lock pick",
    "night vision goggles",
-   "invisible ink",
    "false mustache",
    "cipher disk",
    "poison pen",
-   "evidence bag",
-   "parabolic microphone",
    "pen recorder"
   ]
  },
@@ -19205,11 +18514,9 @@
    "oval brooch",
    "spectacle helmet",
    "arm ring",
-   "hack silver",
    "bone comb",
    "seax",
    "dragon figurehead",
-   "spindle whorl",
    "penannular brooch"
   ],
   "a samurai object": [
@@ -19217,12 +18524,8 @@
    "wakizashi",
    "kabuto",
    "yumi",
-   "menpo",
    "naginata",
-   "do cuirass",
    "tanto",
-   "war fan",
-   "sashimono banner",
    "sode",
    "tabi",
    "jinbaori",
@@ -19322,7 +18625,6 @@
    "birch bark letter",
    "oracle bone",
    "slate board",
-   "vellum codex",
    "stone stele",
    "bronze plate",
    "silk scroll"
@@ -19341,7 +18643,6 @@
    "flat iron",
    "oil lamp",
    "chamber pot",
-   "bread toaster fork",
    "ice cream crank"
   ],
   "an old communication object": [
@@ -19351,7 +18652,6 @@
    "rotary telephone",
    "signal fire",
    "wax-sealed letter",
-   "morse lamp",
    "teleprinter",
    "pager",
    "post horn",
@@ -19372,7 +18672,6 @@
    "drachma",
    "silver thaler",
    "guinea coin",
-   "tea brick",
    "spade money",
    "florin",
    "obol"
@@ -19500,7 +18799,6 @@
    "luchador",
    "capoeirista",
    "kendoka",
-   "mma fighter",
    "ninja"
   ],
   "a musician": [
@@ -19578,7 +18876,6 @@
    "klemheist",
    "double fisherman's",
    "girth hitch",
-   "water knot",
    "autoblock",
    "overhand loop",
    "flat overhand bend",
@@ -19602,14 +18899,10 @@
   ],
   "a necktie knot": [
    "four-in-hand",
-   "pratt",
-   "eldredge",
    "trinity",
    "bow knot",
-   "van wijk",
    "kelvin",
    "oriental",
-   "balthus",
    "ascot knot",
    "cafe knot",
    "victoria"
@@ -19623,15 +18916,12 @@
    "lotus",
    "bow tie fold",
    "elephant",
-   "envelope fold",
    "crown fold",
-   "cutlery pouch",
    "bunny fold"
   ],
   "an origami model": [
    "paper boat",
    "jumping frog",
-   "lotus flower",
    "fortune teller",
    "masu box",
    "samurai hat",
@@ -19646,9 +18936,7 @@
  "more animals": {
   "a triggerfish or puffer": [
    "clown triggerfish",
-   "picasso triggerfish",
    "porcupinefish",
-   "dog-faced puffer",
    "queen triggerfish",
    "titan triggerfish",
    "spotted puffer",
@@ -19660,13 +18948,11 @@
   "a grouper or snapper": [
    "goliath grouper",
    "red snapper",
-   "coral trout",
    "nassau grouper",
    "mutton snapper",
    "yellowtail snapper",
    "black grouper",
    "emperor red snapper",
-   "potato cod",
    "lane snapper",
    "dusky grouper",
    "cubera snapper",
@@ -19676,15 +18962,11 @@
   "a scorpionfish or anglerfish": [
    "lionfish",
    "stonefish",
-   "humpback anglerfish",
    "devil scorpionfish",
    "leafy scorpionfish",
    "frogfish",
    "monkfish",
-   "zebra lionfish",
-   "deep-sea football fish",
    "batfish",
-   "dwarf lionfish",
    "rhinopias",
    "warty frogfish"
   ],
@@ -19698,7 +18980,6 @@
    "domino damsel",
    "garibaldi",
    "three-stripe damsel",
-   "shrimp goby",
    "azure damsel"
   ],
   "a shark species": [
@@ -19714,7 +18995,6 @@
    "mako",
    "lemon shark",
    "leopard shark",
-   "zebra shark",
    "megamouth",
    "blacktip reef shark"
   ],
@@ -19740,21 +19020,18 @@
    "norway lobster",
    "pistol shrimp",
    "european lobster",
-   "louisiana crawfish",
    "harlequin shrimp",
    "ghost shrimp",
    "whiteleg shrimp"
   ],
   "a clam or shell species": [
    "giant clam",
-   "pacific oyster",
    "blue mussel",
    "bay scallop",
    "razor clam",
    "cockle",
    "pearl oyster",
    "geoduck",
-   "thorny oyster",
    "quahog",
    "zebra mussel",
    "fan mussel",
@@ -19766,7 +19043,6 @@
    "field cricket",
    "katydid",
    "mole cricket",
-   "desert locust",
    "meadow grasshopper",
    "great green bush-cricket",
    "wart-biter",
@@ -19788,24 +19064,8 @@
    "violin mantis",
    "titan stick insect",
    "carolina mantis",
-   "jungle nymph",
    "spiny flower mantis",
    "lord howe stick insect"
-  ],
-  "a longhorn or jewel beetle": [
-   "titan beetle",
-   "asian longhorn",
-   "emerald ash borer",
-   "rosalia longicorn",
-   "harlequin beetle",
-   "giant jewel beetle",
-   "musk beetle",
-   "sabertooth longhorn",
-   "golden buprestid",
-   "wasp beetle",
-   "great capricorn beetle",
-   "flame buprestid",
-   "two-lined chestnut borer"
   ],
   "a caterpillar": [
    "woolly bear",
@@ -19818,24 +19078,8 @@
    "swallowtail caterpillar",
    "puss caterpillar",
    "inchworm",
-   "gypsy moth caterpillar",
-   "cinnabar caterpillar",
    "hickory horned devil",
    "fall armyworm"
-  ],
-  "a scorpion or centipede": [
-   "emperor scorpion",
-   "deathstalker",
-   "giant desert centipede",
-   "bark scorpion",
-   "amazonian giant centipede",
-   "fat-tailed scorpion",
-   "flat rock scorpion",
-   "asian forest scorpion",
-   "stone centipede",
-   "red scorpion of india",
-   "vietnamese centipede",
-   "blue tiger centipede"
   ],
   "a squirrel or chipmunk species": [
    "red squirrel",
@@ -19845,8 +19089,6 @@
    "indian giant squirrel",
    "thirteen-lined ground squirrel",
    "fox squirrel",
-   "alpine marmot",
-   "black-tailed prairie dog",
    "prevost's squirrel",
    "arctic ground squirrel",
    "groundhog",
@@ -19879,7 +19121,6 @@
    "spotted quoll",
    "honey possum",
    "bilby",
-   "greater glider",
    "eastern quoll",
    "feathertail glider",
    "bandicoot",
@@ -19894,13 +19135,8 @@
    "tiger salamander",
    "olm",
    "red-backed salamander",
-   "great crested newt",
    "hellbender",
-   "alpine newt",
-   "mudpuppy",
-   "marbled salamander",
-   "smooth newt",
-   "emperor newt"
+   "marbled salamander"
   ],
   "a mild snake species": [
    "corn snake",
@@ -19913,8 +19149,7 @@
    "aesculapian snake",
    "rough green snake",
    "dice snake",
-   "gopher snake",
-   "viperine snake"
+   "gopher snake"
   ],
   "a sheep breed type": [
    "merino",
@@ -19982,7 +19217,6 @@
    "ghost orchid",
    "miltoniopsis",
    "early purple orchid",
-   "dracula orchid",
    "spider orchid"
   ],
   "a prairie or meadow wildflower": [
@@ -20046,7 +19280,6 @@
    "broom",
    "mastic",
    "sage",
-   "tree heather",
    "strawberry tree",
    "curry plant",
    "spurge",
@@ -20127,7 +19360,6 @@
    "ergot",
    "corn smut",
    "slime mold",
-   "noble rot",
    "aspergillus",
    "candida",
    "late blight"
@@ -20145,8 +19377,7 @@
    "minestrone",
    "tom yum noodles",
    "leberknodelsuppe",
-   "beef noodle soup",
-   "frittatensuppe"
+   "beef noodle soup"
   ],
   "a cream or thick soup": [
    "tomato soup",
@@ -20226,7 +19457,6 @@
    "zuppa inglese",
    "panforte",
    "sfogliatella",
-   "bonet",
    "crostata"
   ],
   "a turkish or arab sweet": [
@@ -20238,15 +19468,12 @@
    "qatayef",
    "lokma",
    "maamoul",
-   "barazek",
    "kadaif",
-   "umm ali",
    "luqaimat",
    "ghraybeh",
    "sutlac"
   ],
   "a chinese or korean sweet": [
-   "mooncake",
    "tanghulu",
    "hotteok",
    "bingsu",
@@ -20254,10 +19481,7 @@
    "dragon's beard candy",
    "yakgwa",
    "osmanthus jelly",
-   "red bean soup",
-   "almond tofu",
    "dasik",
-   "mango pomelo sago",
    "sesame ball",
    "songpyeon"
   ],
@@ -20281,7 +19505,6 @@
    "bratwurst",
    "weisswurst",
    "frankfurter",
-   "currywurst",
    "blutwurst",
    "leberwurst",
    "knackwurst",
@@ -20291,7 +19514,6 @@
    "teewurst",
    "nuremberg sausage",
    "landjager",
-   "cervelat",
    "pinkel"
   ],
   "a dry-cured or spanish sausage": [
@@ -20308,8 +19530,7 @@
    "sobrasada",
    "longaniza",
    "milano salami",
-   "biltong",
-   "droewors"
+   "biltong"
   ],
   "a festive main dish": [
    "roast turkey",
@@ -20353,7 +19574,6 @@
    "gochujang",
    "teriyaki",
    "ponzu",
-   "sambal",
    "sweet chili sauce",
    "tamarind paste",
    "shrimp paste",
@@ -20389,10 +19609,8 @@
    "salted cod",
    "rollmops",
    "smoked eel",
-   "salmon roe",
    "bottarga",
-   "smoked mackerel",
-   "gravlax"
+   "smoked mackerel"
   ],
   "an edible seaweed": [
    "nori",
@@ -20419,9 +19637,7 @@
    "maitake",
    "king trumpet",
    "nameko",
-   "paddy straw",
    "shimeji",
-   "snow fungus",
    "pink oyster",
    "wine cap",
    "chestnut mushroom"
@@ -20471,7 +19687,6 @@
    "cannonball",
    "somersault",
    "tuck jump",
-   "high dive",
    "pike dive",
    "hop",
    "handspring"
@@ -20480,17 +19695,10 @@
    "handshake",
    "hug",
    "bow",
-   "kiss on the cheek",
-   "fist bump",
    "wave",
    "curtsy",
    "salute",
    "high five",
-   "namaste",
-   "hat tip",
-   "air kiss",
-   "nose rub",
-   "hand kiss",
    "nod"
   ]
  },
@@ -20524,7 +19732,6 @@
    "bird perch",
    "cuttlebone",
    "hay rack",
-   "laser pointer",
    "tunnel toy",
    "cat flap"
   ],
@@ -20556,8 +19763,7 @@
    "pigsty",
    "vivarium",
    "paddock",
-   "birdcage",
-   "ant farm"
+   "birdcage"
   ],
   "a trap or catching device": [
    "mousetrap",
@@ -20583,11 +19789,9 @@
    "grain silo",
    "corn crib",
    "silage clamp",
-   "potato clamp",
    "grain bin",
    "root cellar",
-   "granary",
-   "drying rack"
+   "granary"
   ],
   "a crop field or plantation": [
    "wheat field",
@@ -20620,9 +19824,7 @@
    "bonded warehouse",
    "self-storage unit",
    "wine cellar",
-   "oil tank",
-   "carport",
-   "train shed"
+   "carport"
   ],
   "a small outdoor building": [
    "garden shed",
@@ -20658,7 +19860,6 @@
   "a cooking place": [
    "galley kitchen",
    "open kitchen",
-   "restaurant kitchen",
    "outdoor kitchen",
    "farmhouse kitchen",
    "food truck galley",
@@ -20735,7 +19936,6 @@
    "bitumen felt",
    "palm leaf",
    "corrugated iron",
-   "glass pane",
    "pantile"
   ],
   "a door hardware item": [
@@ -20817,7 +20017,6 @@
    "pressure sensor",
    "motion detector",
    "wine thermometer",
-   "thermal camera",
    "thermocouple"
   ],
   "an electricity experiment or device": [
@@ -20857,28 +20056,14 @@
    "bismuth crystal",
    "snowflake",
    "selenite blade",
-   "amethyst cathedral",
    "pyrite cube",
    "frost flower"
   ]
  },
  "sound, image and signs": {
-  "a hand signal or sign": [
-   "thumbs up",
-   "referee time-out sign",
-   "peace sign",
-   "sign language letter",
-   "hitchhiking thumb",
-   "scuba ok sign",
-   "pointing",
-   "hang loose",
-   "rock horns"
-  ],
   "a sign or notice board": [
    "billboard",
    "road sign",
-   "neon sign",
-   "chalkboard menu",
    "open sign",
    "for sale sign",
    "bulletin board",
@@ -20926,9 +20111,7 @@
    "collage frame",
    "oval frame",
    "shadow box",
-   "frameless clip frame",
    "baroque frame",
-   "floating frame",
    "metal frame",
    "passe-partout",
    "locket frame"
@@ -21088,9 +20271,7 @@
    "miner's helmet",
    "hairnet",
    "police cap",
-   "judge's wig",
    "pith helmet",
-   "firefighter helmet",
    "pilot's cap",
    "conductor cap"
   ],
@@ -21176,13 +20357,11 @@
    "screen printing frame",
    "etching press",
    "rotary press",
-   "lithography stone press",
    "gutenberg press",
    "risograph",
    "flexographic press",
    "hand proofing press",
    "label printer",
-   "large format printer",
    "mimeograph",
    "platen press"
   ],
@@ -21226,15 +20405,13 @@
    "flip-flops",
    "poncho",
    "sarong",
-   "umbrella hat",
    "board shorts",
    "sun hat",
    "rain hat",
    "cover-up dress",
    "waders",
    "water shoes",
-   "sou'wester",
-   "straw bag"
+   "sou'wester"
   ],
   "a workwear item": [
    "chef's apron",

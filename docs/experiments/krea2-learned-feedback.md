@@ -157,6 +157,20 @@ If the choice does not transfer:
 
 **Success does not show why.** Input, data, loss, rows and trainable part all differ from the first trained module. In particular, a success at both sizes does not identify the loss as the earlier fault, and a success only with many categories does not show that the first module lacked only data.
 
+## Training text from outside the encoder
+
+The [replacement text](../results/krea2-replacement-text.md) takes the place of the text of process 1. It holds fewer names and contexts than planned: 14,006 names, 1,222 categories and 5,180 requests. Architecture, arms, evaluation and stop rules do not change. New estimate for process 2, not measured for this workload:
+
+| Part | Work | Estimate |
+|---|---|---|
+| Loading | | 0.5 to 1 min |
+| Expectations and teacher states | About 9,000 prompts and 16,600 names | 0.5 to 1.5 min |
+| Codes, selectors | As planned, limited to 7 min for all arms | 3 to 7 min |
+| Compilation | | 0.2 to 0.5 min |
+| Constructor | 2,000 steps, or fewer if the time ends | 4 to 10 min |
+| Evaluation | As planned | 2 to 5 min |
+| **Sum** | | **10 to 25 min, limit 30** |
+
 ## Resources
 
 Estimates for one RTX PRO 6000. **Not measured for this workload.** The basis is the [speed campaign](https://github.com/xmarre/SemanticExpansion/pull/6): 1,024 slot rows forward and backward take 0.16 s of kernel time, compiled, with a fixed shape. This corresponds to about 16,000 tokens per second forward. Text generation was not measured in batches, so these lines are the least certain.

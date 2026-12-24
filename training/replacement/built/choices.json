@@ -278,10 +278,6 @@
    "la mancha",
    "girgentana"
   ],
-  "a goat breed raised for meat": [
-   "boer",
-   "kiko"
-  ],
   "a goat breed with African ancestry": [
    "nubian",
    "pygmy goat"
@@ -289,12 +285,6 @@
   "a goat breed that stays knee high": [
    "pygmy goat",
    "nigerian dwarf"
-  ],
-  "a goat breed raised for soft fiber or raised for meat": [
-   "angora",
-   "cashmere goat",
-   "boer",
-   "kiko"
   ]
  },
  "a pig breed": {
@@ -302,13 +292,11 @@
    "berkshire",
    "tamworth",
    "large white",
-   "gloucestershire old spots",
-   "large black"
+   "gloucestershire old spots"
   ],
   "a pig breed with a dark coat": [
    "berkshire",
-   "iberian pig",
-   "large black"
+   "iberian pig"
   ],
   "a pig breed developed in the United States": [
    "duroc",
@@ -324,10 +312,6 @@
    "vietnamese pot-bellied pig",
    "meishan"
   ],
-  "a pig breed from England and with a dark coat": [
-   "berkshire",
-   "large black"
-  ],
   "a pig breed from England or from continental Europe": [
    "berkshire",
    "tamworth",
@@ -336,8 +320,7 @@
    "mangalica",
    "gloucestershire old spots",
    "iberian pig",
-   "pietrain",
-   "large black"
+   "pietrain"
   ],
   "a pig breed from England or from Asia": [
    "berkshire",
@@ -345,8 +328,7 @@
    "large white",
    "vietnamese pot-bellied pig",
    "gloucestershire old spots",
-   "meishan",
-   "large black"
+   "meishan"
   ],
   "a pig breed from continental Europe or from Asia": [
    "landrace",
@@ -367,7 +349,6 @@
   "a rabbit breed that weighs under two kilograms": [
    "netherland dwarf",
    "holland lop",
-   "lionhead",
    "mini lop"
   ],
   "a rabbit breed with hanging ears": [
@@ -578,12 +559,7 @@
   "an ape or lemur from Madagascar": [
    "indri",
    "sifaka",
-   "mouse lemur",
    "red ruffed lemur"
-  ],
-  "an ape or lemur active at night": [
-   "aye-aye",
-   "mouse lemur"
   ],
   "an ape or lemur from the forests of Africa or from Madagascar": [
    "gorilla",
@@ -591,7 +567,6 @@
    "bonobo",
    "indri",
    "sifaka",
-   "mouse lemur",
    "red ruffed lemur"
   ],
   "an ape or lemur from Southeast Asia or from Madagascar": [
@@ -600,7 +575,6 @@
    "siamang",
    "indri",
    "sifaka",
-   "mouse lemur",
    "red ruffed lemur"
   ]
  },
@@ -716,9 +690,7 @@
    "giraffe",
    "white rhinoceros",
    "african buffalo",
-   "plains zebra",
    "warthog",
-   "leopard tortoise",
    "aardvark"
   ],
   "a large african animal that weighs over half a ton": [
@@ -730,6 +702,16 @@
   ],
   "a large african animal of dense rainforest": [
    "okapi",
+   "mountain gorilla"
+  ],
+  "a large african animal of the savanna or of dense rainforest": [
+   "african elephant",
+   "giraffe",
+   "white rhinoceros",
+   "african buffalo",
+   "okapi",
+   "warthog",
+   "aardvark",
    "mountain gorilla"
   ]
  },
@@ -817,8 +799,7 @@
    "southern flying squirrel",
    "california ground squirrel",
    "arctic ground squirrel",
-   "douglas squirrel",
-   "yellow-bellied marmot"
+   "douglas squirrel"
   ],
   "a squirrel with a skin fold for gliding": [
    "southern flying squirrel",
@@ -830,10 +811,8 @@
    "japanese giant flying squirrel"
   ],
   "a squirrel that sleeps in burrows": [
-   "siberian chipmunk",
    "california ground squirrel",
-   "arctic ground squirrel",
-   "yellow-bellied marmot"
+   "arctic ground squirrel"
   ],
   "a squirrel from Asia and that lives in trees by day": [
    "indian giant squirrel",
@@ -1004,11 +983,9 @@
   "a weasel relative that hunts in water": [
    "sea otter",
    "river otter",
-   "american mink",
-   "giant otter"
+   "american mink"
   ],
   "a weasel relative that digs strongly": [
-   "european badger",
    "honey badger",
    "american badger"
   ],
@@ -1023,12 +1000,10 @@
    "river otter",
    "american mink",
    "fisher",
-   "sable",
-   "giant otter"
+   "sable"
   ],
   "a weasel relative that climbs trees or that digs strongly": [
    "pine marten",
-   "european badger",
    "honey badger",
    "fisher",
    "sable",
@@ -1037,10 +1012,8 @@
   "a weasel relative that hunts in water or that digs strongly": [
    "sea otter",
    "river otter",
-   "european badger",
    "honey badger",
    "american mink",
-   "giant otter",
    "american badger"
   ]
  },
@@ -1365,17 +1338,10 @@
   "a bird of prey smaller than a chicken or very slim": [
    "peregrine falcon",
    "kestrel",
-   "sparrowhawk",
-   "gyrfalcon"
-  ],
-  "a bird of prey that dives or hovers in open country": [
-   "peregrine falcon",
-   "kestrel",
    "gyrfalcon"
   ],
   "a bird of prey that hunts inside forests": [
    "goshawk",
-   "sparrowhawk",
    "harpy eagle"
   ],
   "a bird of prey from Africa": [
@@ -1404,14 +1370,11 @@
  },
  "a nocturnal bird of prey": {
   "a nocturnal bird of prey of the far north": [
-   "snowy owl",
    "great gray owl",
    "boreal owl"
   ],
   "a nocturnal bird of prey found in the Americas": [
-   "snowy owl",
    "great horned owl",
-   "burrowing owl",
    "great gray owl",
    "elf owl",
    "spectacled owl"
@@ -1430,7 +1393,6 @@
   ],
   "a nocturnal bird of prey no taller than a hand or two": [
    "little owl",
-   "burrowing owl",
    "elf owl",
    "boreal owl"
   ]
@@ -1826,7 +1788,6 @@
   ],
   "a lizard that climbs in trees": [
    "green iguana",
-   "veiled chameleon",
    "green anole",
    "green basilisk"
   ],
@@ -1838,7 +1799,6 @@
    "green iguana",
    "gila monster",
    "thorny devil",
-   "veiled chameleon",
    "leopard gecko",
    "green anole",
    "green basilisk",
@@ -1927,52 +1887,12 @@
  "a frog": {
   "a frog that grows very large": [
    "american bullfrog",
-   "goliath frog",
-   "cane toad"
-  ],
-  "a frog native to Europe": [
-   "common toad",
-   "common spadefoot"
+   "goliath frog"
   ],
   "a frog from Latin America": [
    "red-eyed tree frog",
-   "cane toad",
    "glass frog",
    "strawberry poison frog"
-  ],
-  "a frog from Africa or Madagascar": [
-   "goliath frog",
-   "tomato frog"
-  ]
- },
- "a salamander": {
-  "a salamander that keeps its gills for life": [
-   "axolotl",
-   "olm",
-   "mudpuppy"
-  ],
-  "a salamander from North America": [
-   "axolotl",
-   "tiger salamander",
-   "hellbender",
-   "eastern newt",
-   "red-backed salamander",
-   "mudpuppy"
-  ],
-  "a salamander native to Europe": [
-   "fire salamander",
-   "olm",
-   "great crested newt",
-   "smooth newt",
-   "alpine newt"
-  ],
-  "a salamander that grows longer than an arm": [
-   "hellbender",
-   "chinese giant salamander"
-  ],
-  "a salamander from North America and that keeps its gills for life": [
-   "axolotl",
-   "mudpuppy"
   ]
  },
  "a plant-eating dinosaur": {
@@ -2450,12 +2370,7 @@
   ],
   "a butterfly from Latin America": [
    "blue morpho",
-   "glasswing",
-   "zebra longwing"
-  ],
-  "a butterfly from tropical Asia or the Pacific": [
-   "queen alexandra's birdwing",
-   "orange oakleaf"
+   "glasswing"
   ]
  },
  "a moth": {
@@ -2498,15 +2413,11 @@
  },
  "a stinging insect": {
   "a stinging insect from the Americas": [
-   "leafcutter ant",
    "army ant",
-   "bullet ant",
-   "tarantula hawk"
+   "bullet ant"
   ],
   "a stinging insect that lives in huge colonies of wingless workers": [
-   "leafcutter ant",
    "army ant",
-   "honeypot ant",
    "pharaoh ant"
   ],
   "a stinging insect with a painful sting": [
@@ -2514,7 +2425,6 @@
    "european hornet",
    "common yellowjacket",
    "asian giant hornet",
-   "tarantula hawk",
    "paper wasp"
   ],
   "a stinging insect known for its skilled nest building": [
@@ -2527,10 +2437,6 @@
   "a stinging insect of European forests": [
    "red wood ant",
    "common yellowjacket"
-  ],
-  "a stinging insect from the Americas and with a painful sting": [
-   "bullet ant",
-   "tarantula hawk"
   ]
  },
  "a grasshopper or its relative": {
@@ -2557,7 +2463,6 @@
   ],
   "a grasshopper or its relative shaped like a part of a plant": [
    "praying mantis",
-   "orchid mantis",
    "stick insect"
   ]
  },
@@ -2626,7 +2531,6 @@
   "a dragonfly or damselfly found in North America": [
    "globe skimmer",
    "common green darner",
-   "halloween pennant",
    "ebony jewelwing",
    "blue dasher"
   ]
@@ -2703,8 +2607,6 @@
  "a bee species": {
   "a bee species that lives in large colonies with wax combs": [
    "western honey bee",
-   "giant honey bee",
-   "stingless bee",
    "eastern honey bee"
   ],
   "a bee species native to Europe": [
@@ -2716,11 +2618,6 @@
    "leafcutter bee",
    "wool carder bee"
   ],
-  "a bee species from tropical Asia": [
-   "giant honey bee",
-   "stingless bee",
-   "eastern honey bee"
-  ],
   "a bee species that pollinates garden and field crops": [
    "buff-tailed bumblebee",
    "red mason bee",
@@ -2728,35 +2625,8 @@
    "common carder bee",
    "leafcutter bee"
   ],
-  "a bee species from Australia": [
-   "blue-banded bee",
-   "teddy bear bee"
-  ],
   "a bee species from the Americas": [
    "orchid bee",
-   "sweat bee",
-   "rusty patched bumblebee"
-  ],
-  "a bee species from tropical Asia or from Australia": [
-   "giant honey bee",
-   "stingless bee",
-   "blue-banded bee",
-   "eastern honey bee",
-   "teddy bear bee"
-  ],
-  "a bee species from tropical Asia or from the Americas": [
-   "giant honey bee",
-   "stingless bee",
-   "orchid bee",
-   "sweat bee",
-   "eastern honey bee",
-   "rusty patched bumblebee"
-  ],
-  "a bee species from Australia or from the Americas": [
-   "blue-banded bee",
-   "orchid bee",
-   "sweat bee",
-   "teddy bear bee",
    "rusty patched bumblebee"
   ]
  },
@@ -2784,11 +2654,9 @@
   ],
   "a spider that builds round webs": [
    "european garden spider",
-   "wasp spider",
    "golden silk orb-weaver"
   ],
   "a spider that hunts without a web": [
-   "zebra jumping spider",
    "goldenrod crab spider",
    "raft spider"
   ],
@@ -2806,8 +2674,6 @@
   ],
   "a spider that builds round webs or that hunts without a web": [
    "european garden spider",
-   "wasp spider",
-   "zebra jumping spider",
    "golden silk orb-weaver",
    "goldenrod crab spider",
    "raft spider"
@@ -2826,7 +2692,6 @@
   ],
   "an arachnid from dry deserts": [
    "deathstalker",
-   "camel spider",
    "bark scorpion",
    "fat-tailed scorpion"
   ],
@@ -2946,8 +2811,7 @@
  "a sea snail": {
   "a sea snail eaten by people": [
    "queen conch",
-   "whelk",
-   "red abalone"
+   "whelk"
   ],
   "a sea snail whose shell people collect": [
    "queen conch",
@@ -2966,19 +2830,12 @@
    "triton's trumpet",
    "money cowrie",
    "tiger cowrie",
-   "geography cone",
    "textile cone",
    "auger"
   ],
-  "a sea snail with a bowl shaped shell": [
-   "red abalone",
-   "common limpet"
-  ],
   "a sea snail that hunts other animals": [
-   "geography cone",
    "textile cone",
-   "murex",
-   "moon snail"
+   "murex"
   ]
  },
  "a bivalve": {
@@ -2992,7 +2849,6 @@
   ],
   "a bivalve eaten as seafood": [
    "blue mussel",
-   "pacific oyster",
    "king scallop",
    "geoduck",
    "razor clam",
@@ -3003,7 +2859,6 @@
   ],
   "a bivalve that fixes itself to hard ground": [
    "blue mussel",
-   "pacific oyster",
    "pearl oyster",
    "zebra mussel",
    "pen shell"
@@ -3017,10 +2872,6 @@
    "common cockle",
    "quahog",
    "manila clam"
-  ],
-  "a bivalve eaten as seafood and that fixes itself to hard ground": [
-   "blue mussel",
-   "pacific oyster"
   ],
   "a bivalve that is very large or that can swim": [
    "giant clam",
@@ -3038,7 +2889,6 @@
   ],
   "a bivalve that fixes itself to hard ground or that can swim": [
    "blue mussel",
-   "pacific oyster",
    "king scallop",
    "pearl oyster",
    "zebra mussel",
@@ -3099,10 +2949,6 @@
    "box jellyfish",
    "irukandji",
    "sea wasp"
-  ],
-  "a jellyfish from warm shallow water": [
-   "upside-down jellyfish",
-   "blue blubber"
   ]
  },
  "a coral or sea anemone": {
@@ -3120,12 +2966,7 @@
   ],
   "a coral or sea anemone that grows in branches or plates": [
    "elkhorn coral",
-   "staghorn coral",
-   "table coral"
-  ],
-  "a coral or sea anemone used for jewelry or decoration": [
-   "precious red coral",
-   "sea fan"
+   "staghorn coral"
   ],
   "a coral or sea anemone without a hard skeleton": [
    "sea fan",
@@ -3134,10 +2975,6 @@
   "a coral or sea anemone from European shores": [
    "snakelocks anemone",
    "beadlet anemone"
-  ],
-  "a coral or sea anemone often home to clownfish": [
-   "magnificent anemone",
-   "carpet anemone"
   ]
  },
  "an echinoderm": {
@@ -3150,14 +2987,7 @@
    "edible sea urchin",
    "sea potato"
   ],
-  "an echinoderm from tropical reefs": [
-   "crown-of-thorns",
-   "blue linckia",
-   "slate pencil urchin",
-   "flower urchin"
-  ],
   "an echinoderm from the Pacific coast of America": [
-   "sunflower sea star",
    "bat star",
    "purple sea urchin"
   ],
@@ -3168,39 +2998,18 @@
   ],
   "an echinoderm covered with spines": [
    "purple sea urchin",
-   "slate pencil urchin",
-   "edible sea urchin",
-   "flower urchin"
+   "edible sea urchin"
   ],
   "an echinoderm that lives on or in sand": [
    "sea cucumber",
    "sea potato"
   ],
-  "an echinoderm from Europe or from tropical reefs": [
-   "common starfish",
-   "crown-of-thorns",
-   "blue linckia",
-   "slate pencil urchin",
-   "edible sea urchin",
-   "sea potato",
-   "flower urchin"
-  ],
   "an echinoderm from Europe or from the Pacific coast of America": [
    "common starfish",
-   "sunflower sea star",
    "bat star",
    "purple sea urchin",
    "edible sea urchin",
    "sea potato"
-  ],
-  "an echinoderm from tropical reefs or from the Pacific coast of America": [
-   "crown-of-thorns",
-   "blue linckia",
-   "sunflower sea star",
-   "bat star",
-   "purple sea urchin",
-   "slate pencil urchin",
-   "flower urchin"
   ]
  },
  "a worm": {
@@ -3275,8 +3084,7 @@
    "rabbit warren",
    "anthill",
    "mole hill",
-   "badger sett",
-   "prairie dog town"
+   "badger sett"
   ],
   "an animal home seen on the African savanna": [
    "termite mound",
@@ -3290,15 +3098,13 @@
   "an animal home with hatching young high above the ground": [
    "eagle's eyrie",
    "wasp nest",
-   "weaver bird nest",
-   "swallow's nest"
+   "weaver bird nest"
   ]
  },
  "a shelter for farm animals": {
   "a shelter for farm animals for large animals": [
    "stable",
-   "cowshed",
-   "milking parlor"
+   "cowshed"
   ],
   "a shelter for farm animals for medium sized animals": [
    "pigsty",
@@ -3307,29 +3113,24 @@
   ],
   "a shelter for farm animals for birds": [
    "chicken coop",
-   "dovecote",
-   "hen battery"
+   "dovecote"
   ],
   "a shelter for farm animals for small animals or pets": [
    "rabbit hutch",
-   "kennel",
-   "cattery"
+   "kennel"
   ],
   "a shelter for farm animals for large animals or for birds": [
    "stable",
    "cowshed",
    "chicken coop",
-   "dovecote",
-   "milking parlor",
-   "hen battery"
+   "dovecote"
   ],
   "a shelter for farm animals for medium sized animals or for birds": [
    "pigsty",
    "chicken coop",
    "dovecote",
    "sheepfold",
-   "goat shed",
-   "hen battery"
+   "goat shed"
   ]
  },
  "a seashell": {
@@ -3493,10 +3294,6 @@
    "floribunda",
    "miniature rose"
   ],
-  "a garden rose used to make perfume oil": [
-   "damask rose",
-   "cabbage rose"
-  ],
   "a garden rose that grows wild in hedges or on coasts": [
    "dog rose",
    "rugosa rose",
@@ -3605,14 +3402,12 @@
    "edelweiss",
    "stemless gentian",
    "alpine aster",
-   "houseleek",
    "purple saxifrage",
    "moss campion",
    "alpine forget-me-not",
    "primula auricula"
   ],
   "an alpine flower that grows as a cushion or rosette": [
-   "houseleek",
    "purple saxifrage",
    "moss campion",
    "lewisia"
@@ -3710,12 +3505,10 @@
   "a carnivorous plant of wet bogs": [
    "venus flytrap",
    "common sundew",
-   "cobra lily",
    "white trumpet"
   ],
   "a carnivorous plant from North America": [
    "venus flytrap",
-   "cobra lily",
    "white trumpet",
    "mexican butterwort"
   ],
@@ -3724,12 +3517,7 @@
    "cape sundew",
    "common butterwort",
    "portuguese sundew",
-   "dewy pine",
    "mexican butterwort"
-  ],
-  "a carnivorous plant that catches tiny water animals": [
-   "bladderwort",
-   "corkscrew plant"
   ]
  },
  "an unusual plant": {
@@ -3770,7 +3558,6 @@
  "a broadleaf tree": {
   "a broadleaf tree native to Europe": [
    "english oak",
-   "sycamore maple",
    "horse chestnut",
    "common ash",
    "small-leaved lime",
@@ -4082,22 +3869,19 @@
    "string of pearls",
    "haworthia",
    "kalanchoe",
-   "pencil cactus",
-   "zebra plant"
+   "pencil cactus"
   ],
   "a succulent that grows on upright stems": [
    "jade plant",
    "crown of thorns",
    "kalanchoe",
-   "pencil cactus",
-   "panda plant"
+   "pencil cactus"
   ],
   "a succulent that forms a rosette": [
    "houseleek",
    "echeveria",
    "haworthia",
    "ghost plant",
-   "zebra plant",
    "hens and chicks"
   ],
   "a succulent from Mexico": [
@@ -4109,10 +3893,6 @@
    "jade plant",
    "kalanchoe",
    "pencil cactus"
-  ],
-  "a succulent from southern Africa and that forms a rosette": [
-   "haworthia",
-   "zebra plant"
   ],
   "a succulent from Mexico and that forms a rosette": [
    "echeveria",
@@ -4126,8 +3906,18 @@
    "haworthia",
    "ghost plant",
    "kalanchoe",
+   "pencil cactus"
+  ],
+  "a succulent that grows on upright stems or that forms a rosette": [
+   "jade plant",
+   "houseleek",
+   "echeveria",
+   "haworthia",
+   "crown of thorns",
+   "ghost plant",
+   "kalanchoe",
    "pencil cactus",
-   "zebra plant"
+   "hens and chicks"
   ]
  },
  "a desert cactus": {
@@ -4142,7 +3932,6 @@
   "a desert cactus shaped like a ball": [
    "golden barrel",
    "peyote",
-   "moon cactus",
    "bishop's cap",
    "fishhook cactus"
   ],
@@ -4150,14 +3939,12 @@
    "old man cactus",
    "san pedro",
    "cardon",
-   "peruvian apple",
    "senita"
   ],
   "a desert cactus with large showy flowers": [
    "christmas cactus",
    "queen of the night",
    "dragon fruit cactus",
-   "peruvian apple",
    "rat tail cactus"
   ],
   "a desert cactus from Mexico and that grows as tall columns": [
@@ -4242,7 +4029,6 @@
   ],
   "a moss or lichen that hangs or grows on branches": [
    "old man's beard",
-   "oakmoss",
    "wolf lichen"
   ],
   "a moss or lichen that grows on bare stone": [
@@ -4250,7 +4036,6 @@
    "common orange lichen"
   ],
   "a moss or lichen collected for perfume and dye": [
-   "oakmoss",
    "wolf lichen",
    "iceland moss"
   ]
@@ -4648,8 +4433,7 @@
    "shallot",
    "garlic",
    "white onion",
-   "pearl onion",
-   "elephant garlic"
+   "pearl onion"
   ],
   "an onion relative typical of French sauces": [
    "shallot",
@@ -4776,8 +4560,7 @@
    "san marzano",
    "black krim",
    "brandywine",
-   "plum tomato",
-   "green zebra"
+   "plum tomato"
   ],
   "a potato or tomato variety that is very small": [
    "cherry tomato",
@@ -5050,8 +4833,7 @@
    "black truffle",
    "white truffle",
    "milk cap",
-   "honey fungus",
-   "hedgehog mushroom"
+   "honey fungus"
   ],
   "a mushroom sold as food that grows underground": [
    "black truffle",
@@ -5384,8 +5166,7 @@
   ],
   "a layer cake or tart popular in the United States": [
    "carrot cake",
-   "lemon meringue pie",
-   "key lime pie"
+   "lemon meringue pie"
   ],
   "a layer cake or tart from Central Europe or from Britain": [
    "black forest cake",
@@ -5737,7 +5518,6 @@
   "a spanish or portuguese dish from Portugal": [
    "bacalhau a bras",
    "caldo verde",
-   "francesinha",
    "cataplana",
    "piri-piri chicken"
   ]
@@ -6116,16 +5896,10 @@
   ],
   "a latin american dish from Brazil": [
    "feijoada",
-   "pao de queijo",
    "moqueca",
    "coxinha"
   ],
-  "a latin american dish baked dough eaten with cheese": [
-   "arepas",
-   "pao de queijo"
-  ],
   "a latin american dish from the Caribbean": [
-   "jerk chicken",
    "ropa vieja",
    "ackee and saltfish"
   ],
@@ -6133,7 +5907,6 @@
    "ceviche",
    "feijoada",
    "lomo saltado",
-   "pao de queijo",
    "moqueca",
    "anticuchos",
    "coxinha",
@@ -6142,7 +5915,6 @@
   "a latin american dish from Peru or from the Caribbean": [
    "ceviche",
    "lomo saltado",
-   "jerk chicken",
    "ropa vieja",
    "anticuchos",
    "ackee and saltfish",
@@ -6150,8 +5922,6 @@
   ],
   "a latin american dish from Brazil or from the Caribbean": [
    "feijoada",
-   "pao de queijo",
-   "jerk chicken",
    "ropa vieja",
    "moqueca",
    "ackee and saltfish",
@@ -6212,11 +5982,9 @@
   "an african dish from Morocco": [
    "tagine",
    "couscous",
-   "pastilla",
    "harira"
   ],
   "an african dish from South Africa": [
-   "bunny chow",
    "bobotie",
    "chakalaka"
   ],
@@ -6230,14 +5998,12 @@
    "couscous",
    "fufu",
    "egusi soup",
-   "pastilla",
    "harira",
    "suya",
    "waakye"
   ],
   "an african dish from West Africa or from South Africa": [
    "jollof rice",
-   "bunny chow",
    "bobotie",
    "fufu",
    "egusi soup",
@@ -6257,9 +6023,7 @@
   "an african dish from Morocco or from South Africa": [
    "tagine",
    "couscous",
-   "bunny chow",
    "bobotie",
-   "pastilla",
    "harira",
    "chakalaka"
   ],
@@ -6267,12 +6031,10 @@
    "tagine",
    "couscous",
    "doro wat",
-   "pastilla",
    "harira",
    "kitfo"
   ],
   "an african dish from South Africa or from Ethiopia": [
-   "bunny chow",
    "bobotie",
    "doro wat",
    "chakalaka",
@@ -6400,13 +6162,11 @@
   ],
   "a scandinavian dish from Denmark": [
    "smorrebrod",
-   "flaeskesteg",
    "frikadeller"
   ],
   "a scandinavian dish from Norway": [
    "lutefisk",
-   "rakfisk",
-   "farikal"
+   "rakfisk"
   ],
   "a scandinavian dish from Finland": [
    "karjalanpiirakka",
@@ -6418,10 +6178,6 @@
    "pickled herring",
    "surstromming"
   ],
-  "a scandinavian dish with fish and from Norway": [
-   "lutefisk",
-   "rakfisk"
-  ],
   "a scandinavian dish with fish and from Finland": [
    "lohikeitto",
    "kalakukko"
@@ -6432,7 +6188,6 @@
    "pickled herring",
    "janssons frestelse",
    "surstromming",
-   "flaeskesteg",
    "frikadeller"
   ],
   "a scandinavian dish from Sweden or from Norway": [
@@ -6441,8 +6196,7 @@
    "pickled herring",
    "janssons frestelse",
    "surstromming",
-   "rakfisk",
-   "farikal"
+   "rakfisk"
   ],
   "a scandinavian dish from Sweden or from Finland": [
    "gravlax",
@@ -6457,15 +6211,12 @@
    "smorrebrod",
    "lutefisk",
    "rakfisk",
-   "flaeskesteg",
-   "farikal",
    "frikadeller"
   ],
   "a scandinavian dish from Denmark or from Finland": [
    "smorrebrod",
    "karjalanpiirakka",
    "lohikeitto",
-   "flaeskesteg",
    "kalakukko",
    "frikadeller"
   ],
@@ -6474,7 +6225,6 @@
    "rakfisk",
    "karjalanpiirakka",
    "lohikeitto",
-   "farikal",
    "kalakukko"
   ]
  },
@@ -6908,8 +6658,7 @@
    "momo",
    "wonton",
    "shumai",
-   "har gow",
-   "bao bun"
+   "har gow"
   ],
   "a dumpling from Eastern Europe": [
    "pierogi",
@@ -6943,8 +6692,7 @@
   ],
   "a street food from East or Southeast Asia": [
    "takoyaki",
-   "satay skewer",
-   "bao bun"
+   "satay skewer"
   ],
   "a street food served on a stick": [
    "satay skewer",
@@ -7625,10 +7373,6 @@
    "spiced cider",
    "hot buttered rum"
   ],
-  "a hot sweet drink based on milk": [
-   "eggnog",
-   "sahlep"
-  ],
   "a hot sweet drink with alcohol": [
    "mulled wine",
    "hot toddy",
@@ -7641,8 +7385,7 @@
   ],
   "a hot sweet drink from Asia": [
    "chai latte",
-   "golden milk",
-   "sahlep"
+   "golden milk"
   ]
  },
  "a cooking pot": {
@@ -7775,10 +7518,6 @@
    "nakiri",
    "mezzaluna"
   ],
-  "a kitchen knife with a very short blade": [
-   "paring knife",
-   "turning knife"
-  ],
   "a kitchen knife with a serrated edge": [
    "bread knife",
    "steak knife",
@@ -7836,7 +7575,6 @@
   ],
   "a large household appliance for cooking": [
    "microwave oven",
-   "wood-fired oven",
    "cast-iron range"
   ],
   "a large household appliance that gives strong heat": [
@@ -7844,7 +7582,6 @@
    "induction cooktop",
    "gas stove",
    "microwave oven",
-   "wood-fired oven",
    "cast-iron range"
   ],
   "a large household appliance placed in a laundry corner": [
@@ -8020,8 +7757,7 @@
   ],
   "a bottle that holds liquid under pressure or a cork": [
    "wine bottle",
-   "champagne bottle",
-   "soda siphon"
+   "champagne bottle"
   ],
   "a bottle carried in a bag or pocket": [
    "thermos",
@@ -8340,11 +8076,9 @@
  "a watch": {
   "a watch with an electronic display": [
    "smartwatch",
-   "digital watch",
-   "calculator watch"
+   "digital watch"
   ],
   "a watch hung on a chain or pin": [
-   "hunter-case watch",
    "railroad watch",
    "nurse's fob watch"
   ],
@@ -8355,15 +8089,10 @@
   "a watch admired for fine mechanics": [
    "chronograph",
    "skeleton watch",
-   "tourbillon",
-   "moonphase watch"
+   "tourbillon"
   ]
  },
  "a mirror": {
-  "a mirror tall enough to show a whole person": [
-   "cheval mirror",
-   "pier glass"
-  ],
   "a mirror for looking at the face": [
    "hand mirror",
    "vanity mirror",
@@ -8638,15 +8367,13 @@
    "jardiniere",
    "terrarium",
    "strawberry pot",
-   "raised bed",
    "cachepot"
   ],
   "a vase or planter placed outdoors": [
    "urn planter",
    "hanging planter",
    "window box",
-   "strawberry pot",
-   "raised bed"
+   "strawberry pot"
   ]
  },
  "a door": {
@@ -8729,10 +8456,6 @@
   "a lock used in earlier centuries": [
    "warded lock",
    "puzzle lock"
-  ],
-  "a lock that protects a vehicle": [
-   "bicycle u-lock",
-   "wheel clamp"
   ],
   "a lock built into a panel": [
    "pin tumbler lock",
@@ -8886,23 +8609,18 @@
  "a climbing structure": {
   "a climbing structure built into a building": [
    "spiral staircase",
-   "escalator",
-   "grand staircase",
-   "floating stairs"
+   "escalator"
   ],
   "a climbing structure that a person can carry or shift": [
    "stepladder",
    "extension ladder",
    "rope ladder",
-   "library ladder",
    "hook ladder",
    "step stool"
   ],
   "a climbing structure with a fixed flight of steps": [
    "spiral staircase",
-   "fire escape",
-   "grand staircase",
-   "floating stairs"
+   "fire escape"
   ],
   "a climbing structure that hangs or folds down": [
    "rope ladder",
@@ -9143,13 +8861,11 @@
   "an open shoe from Japan": [
    "geta",
    "zori",
-   "waraji",
-   "uwabaki"
+   "waraji"
   ],
   "an open shoe worn inside a building": [
    "bedroom slipper",
-   "babouche",
-   "uwabaki"
+   "babouche"
   ],
   "an open shoe from the Mediterranean or North Africa": [
    "gladiator sandal",
@@ -9168,8 +8884,7 @@
    "bedroom slipper",
    "babouche",
    "slide",
-   "fisherman sandal",
-   "uwabaki"
+   "fisherman sandal"
   ]
  },
  "a boot": {
@@ -9221,10 +8936,6 @@
   "a sports shoe worn by dancers": [
    "ballet pointe shoe",
    "tap shoe"
-  ],
-  "a sports shoe that glides or rolls": [
-   "ice skate",
-   "inline skate"
   ],
   "a sports shoe worn on an indoor court or lane": [
    "basketball shoe",
@@ -9348,10 +9059,6 @@
   ]
  },
  "a skirt": {
-  "a skirt that is tight around the legs": [
-   "pencil skirt",
-   "hobble skirt"
-  ],
   "a skirt that ends far above the knee": [
    "miniskirt",
    "tennis skirt"
@@ -9359,8 +9066,7 @@
   "a skirt worn for dancing": [
    "tutu",
    "circle skirt",
-   "grass skirt",
-   "poodle skirt"
+   "grass skirt"
   ],
   "a skirt from traditional dress": [
    "kilt",
@@ -9369,7 +9075,6 @@
   ],
   "a skirt that was a fashion of the past": [
    "hoop skirt",
-   "poodle skirt",
    "hobble skirt"
   ]
  },
@@ -9449,7 +9154,6 @@
    "aran sweater",
    "turtleneck",
    "v-neck",
-   "sweater vest",
    "crewneck",
    "cable-stitch pullover",
    "guernsey"
@@ -9666,8 +9370,7 @@
  "a protective garment": {
   "a protective garment worn on building sites and in workshops": [
    "high-visibility vest",
-   "welding apron",
-   "chainsaw trousers"
+   "welding apron"
   ],
   "a protective garment worn when handling chemicals": [
    "hazmat suit",
@@ -9759,17 +9462,11 @@
   ],
   "a traditional garment of europe from Russia or Ukraine": [
    "sarafan",
-   "vyshyvanka",
-   "kosovorotka"
-  ],
-  "a traditional garment of europe from the far north": [
-   "bunad",
-   "gakti"
+   "vyshyvanka"
   ],
   "a traditional garment of europe worn mainly by women": [
    "dirndl",
    "sarafan",
-   "flamenco dress",
    "bunad"
   ],
   "a traditional garment of europe worn as a skirt by men": [
@@ -10006,7 +9703,6 @@
   ],
   "an earring that hangs below the lobe": [
    "drop earring",
-   "chandelier earring",
    "dangle",
    "tassel earring"
   ],
@@ -10065,23 +9761,17 @@
   ],
   "a brooch or pin worn on a jacket by officials or fans": [
    "lapel pin",
-   "campaign button",
    "enamel pin"
   ],
   "a brooch or pin known from the ancient or medieval world": [
    "penannular brooch",
-   "fibula",
-   "luckenbooth"
+   "fibula"
   ],
   "a brooch or pin that holds cloth together": [
    "safety pin",
    "penannular brooch",
    "fibula",
    "kilt pin"
-  ],
-  "a brooch or pin from Scotland": [
-   "kilt pin",
-   "luckenbooth"
   ],
   "a brooch or pin worn with formal dress": [
    "cameo",
@@ -10128,21 +9818,13 @@
    "boa",
    "stole"
   ],
-  "a scarf or shawl from the Middle East": [
-   "keffiyeh",
-   "shemagh"
-  ],
   "a scarf or shawl that covers the hair": [
    "bandana",
-   "keffiyeh",
    "mantilla",
-   "shemagh",
    "headscarf"
   ],
   "a scarf or shawl worn against winter cold": [
    "pashmina",
-   "infinity scarf",
-   "football scarf",
    "snood"
   ]
  },
@@ -10165,7 +9847,6 @@
    "four-in-hand",
    "skinny tie",
    "clip-on tie",
-   "kipper tie",
    "regimental tie"
   ]
  },
@@ -10216,8 +9897,7 @@
    "tube socks",
    "tabi",
    "no-show socks",
-   "slipper socks",
-   "pop socks"
+   "slipper socks"
   ],
   "a kind of hosiery worn for sport": [
    "ankle socks",
@@ -10927,8 +10607,7 @@
    "monocular",
    "refracting telescope",
    "rifle scope",
-   "spyglass",
-   "theater binoculars"
+   "spyglass"
   ],
   "an optical device that enlarges small things": [
    "magnifying glass",
@@ -11498,12 +11177,10 @@
   ],
   "a flying machine without any motor": [
    "hang glider",
-   "paraglider",
-   "wingsuit"
+   "paraglider"
   ],
   "a flying machine worn on the back or body": [
    "jetpack",
-   "wingsuit",
    "paramotor"
   ],
   "a flying machine filled with gas": [
@@ -11911,8 +11588,7 @@
    "buffer stop",
    "railroad switch",
    "turntable",
-   "level crossing gate",
-   "water column"
+   "level crossing gate"
   ],
   "a railway or airport object found where planes land": [
    "control tower",
@@ -12004,23 +11680,17 @@
  "a telephone": {
   "a telephone used in homes decades ago": [
    "rotary phone",
-   "candlestick phone",
-   "wall phone",
-   "princess phone"
+   "wall phone"
   ],
   "a telephone carried in the hand outdoors": [
    "smartphone",
    "flip phone",
    "satellite phone",
-   "brick phone",
-   "foldable phone",
-   "slider phone"
+   "foldable phone"
   ],
   "a telephone joined to the wall by a cord": [
    "rotary phone",
-   "payphone",
-   "candlestick phone",
-   "princess phone"
+   "payphone"
   ]
  },
  "a communication device": {
@@ -12096,14 +11766,12 @@
  },
  "a display device": {
   "a display device that is thin and digital": [
-   "flat-screen tv",
    "e-reader",
    "oled display",
    "curved monitor"
   ],
   "a display device seen in public places": [
    "jumbotron",
-   "billboard display",
    "touchscreen kiosk",
    "video wall",
    "split-flap display"
@@ -12317,7 +11985,6 @@
  "a dagger or short blade": {
   "a dagger or short blade used by knights and duelists in Europe": [
    "stiletto",
-   "main gauche",
    "rondel dagger",
    "misericorde"
   ],
@@ -12546,8 +12213,7 @@
   ],
   "an artillery piece from the early age of gunpowder": [
    "culverin",
-   "bombard",
-   "falconet"
+   "bombard"
   ],
   "an artillery piece that lobs shells in a high arc": [
    "howitzer",
@@ -12568,8 +12234,7 @@
   ],
   "a piece of armor that protects the arm or hand": [
    "gauntlet",
-   "vambrace",
-   "couter"
+   "vambrace"
   ],
   "a piece of armor that protects the leg or foot": [
    "greaves",
@@ -12580,17 +12245,9 @@
    "chainmail hauberk",
    "brigandine",
    "lamellar vest"
-  ],
-  "a piece of armor that protects the neck or chin": [
-   "gorget",
-   "bevor"
   ]
  },
  "a shield": {
-  "a shield carried by medieval horsemen": [
-   "kite shield",
-   "heater shield"
-  ],
   "a shield that is small and light": [
    "buckler",
    "targe",
@@ -12599,8 +12256,7 @@
   "a shield from Greece and Rome": [
    "scutum",
    "hoplon",
-   "pelta",
-   "parma"
+   "pelta"
   ],
   "a shield that covers most of the body": [
    "scutum",
@@ -12612,7 +12268,6 @@
    "buckler",
    "hoplon",
    "targe",
-   "parma",
    "rotella"
   ]
  },
@@ -12735,7 +12390,6 @@
   "a stone age object built of huge stones": [
    "dolmen",
    "menhir",
-   "stone circle",
    "passage tomb"
   ],
   "a stone age object used for hunting": [
@@ -13107,8 +12761,7 @@
   "a metal finish made by working the surface itself": [
    "brushed steel",
    "mirror polish",
-   "hammered copper",
-   "sandblasting"
+   "hammered copper"
   ],
   "a metal finish seen on old statues and roofs": [
    "patina",
@@ -13372,8 +13025,7 @@
    "wallpaper",
    "wainscoting",
    "stucco",
-   "shiplap",
-   "pebble dash"
+   "shiplap"
   ],
   "a surface covering made of wood or cork": [
    "wainscoting",
@@ -13381,8 +13033,7 @@
   ],
   "a surface covering applied wet and left to dry": [
    "terrazzo",
-   "stucco",
-   "pebble dash"
+   "stucco"
   ],
   "a surface covering laid in small squares": [
    "ceramic tile",
@@ -13551,11 +13202,6 @@
    "comet",
    "fireball"
   ],
-  "a natural light at night made by living things": [
-   "bioluminescent bay",
-   "firefly swarm",
-   "foxfire"
-  ],
   "a natural light at night that comes from the upper air": [
    "aurora borealis",
    "meteor shower",
@@ -13674,7 +13320,6 @@
   ],
   "a deep-sky object where new stars are born": [
    "orion nebula",
-   "eagle nebula",
    "lagoon nebula"
   ],
   "a deep-sky object far outside our Milky Way": [
@@ -13713,8 +13358,7 @@
   "a body of water enclosed by land on all sides": [
    "pond",
    "reservoir",
-   "puddle",
-   "oasis pool"
+   "puddle"
   ],
   "a body of water made by people": [
    "reservoir",
@@ -13872,12 +13516,10 @@
   ],
   "a fire used for warmth or cooking": [
    "campfire",
-   "hearth fire",
-   "ember bed"
+   "hearth fire"
   ],
   "a fire found in industry": [
    "gas flare",
-   "blowtorch flame",
    "blast furnace fire"
   ],
   "a fire that destroys towns": [
@@ -13888,23 +13530,16 @@
  "some smoke": {
   "some smoke typical of polluted cities": [
    "smog",
-   "chimney smoke",
    "exhaust fumes",
    "factory plume"
   ],
   "some smoke made by a person": [
    "incense smoke",
-   "cigarette smoke",
-   "smoke ring",
-   "smoke signal"
+   "cigarette smoke"
   ],
   "some smoke that comes from a natural event": [
    "volcanic ash plume",
    "wildfire haze"
-  ],
-  "some smoke released by engines and machines": [
-   "chimney smoke",
-   "exhaust fumes"
   ]
  },
  "a type of ground": {
@@ -14984,8 +14619,7 @@
   "a historical warrior from antiquity": [
    "spartan hoplite",
    "roman legionary",
-   "gladiator",
-   "persian immortal"
+   "gladiator"
   ],
   "a historical warrior who fought on horseback": [
    "samurai",
@@ -15022,8 +14656,7 @@
    "roman legionary",
    "ninja",
    "gladiator",
-   "mongol horseman",
-   "persian immortal"
+   "mongol horseman"
   ],
   "a historical warrior from Asia or from the age of gunpowder": [
    "samurai",
@@ -15038,8 +14671,7 @@
    "spartan hoplite",
    "roman legionary",
    "gladiator",
-   "crusader",
-   "persian immortal"
+   "crusader"
   ],
   "a historical warrior from medieval Europe or from the age of gunpowder": [
    "viking",
@@ -15053,8 +14685,7 @@
    "roman legionary",
    "gladiator",
    "musketeer",
-   "landsknecht",
-   "persian immortal"
+   "landsknecht"
   ]
  },
  "a modern soldier": {
@@ -15406,8 +15037,7 @@
    "tattoo",
    "piercing",
    "scarification",
-   "branding",
-   "ear gauging"
+   "branding"
   ],
   "a body decoration that washes off": [
    "henna",
@@ -15424,10 +15054,6 @@
    "lipstick",
    "bindi",
    "kohl"
-  ],
-  "a body decoration that pierces or stretches the skin": [
-   "lip plate",
-   "ear gauging"
   ],
   "a body decoration from India": [
    "henna",
@@ -15993,8 +15619,7 @@
    "dome",
    "flat roof",
    "green roof",
-   "barrel vault",
-   "butterfly roof"
+   "barrel vault"
   ],
   "a roof with a round shape and without a ridge": [
    "dome",
@@ -16464,10 +16089,6 @@
    "djinn",
    "asura"
   ],
-  "a supernatural being that rides or travels": [
-   "headless horseman",
-   "phantom ship"
-  ],
   "a supernatural being without a solid body": [
    "poltergeist",
    "white lady",
@@ -16700,16 +16321,13 @@
  },
  "a science fiction object": {
   "a science fiction object used as a weapon": [
-   "lightsaber",
    "ray gun",
    "death ray"
   ],
   "a science fiction object that moves people": [
    "time machine",
    "flying saucer",
-   "teleporter",
    "hovercar",
-   "jetpack",
    "space elevator"
   ],
   "a science fiction object shaped like a person": [
@@ -16721,10 +16339,6 @@
    "flying saucer",
    "cryosleep pod",
    "warp drive"
-  ],
-  "a science fiction object that sends persons to another place or age": [
-   "time machine",
-   "teleporter"
   ]
  },
  "a board game": {
@@ -17053,7 +16667,6 @@
   "a tent put up for events with many guests": [
    "marquee",
    "circus big top",
-   "beer tent",
    "pop-up canopy"
   ],
   "a tent that sets up fast with poles or hinges": [
@@ -17103,10 +16716,6 @@
    "tinsel",
    "nutcracker",
    "mistletoe sprig"
-  ],
-  "a holiday decoration from Jewish tradition": [
-   "menorah",
-   "dreidel"
   ],
   "a holiday decoration that gives light": [
    "menorah",
@@ -17184,7 +16793,6 @@
    "aerial shell",
    "mortar",
    "peony shell",
-   "chrysanthemum shell",
    "willow shell"
   ],
   "a firework held in the hand or put on the ground": [
@@ -17210,7 +16818,6 @@
    "mortar",
    "peony shell",
    "ground spinner",
-   "chrysanthemum shell",
    "willow shell"
   ]
  },
@@ -17240,8 +16847,7 @@
  "a candle or candleholder": {
   "a candle or candleholder that is small and round": [
    "tealight",
-   "votive candle",
-   "floating candle"
+   "votive candle"
   ],
   "a candle or candleholder that holds one or more flames upright": [
    "candelabra",
@@ -17258,7 +16864,6 @@
   "a candle or candleholder lit in a garden or bath": [
    "tealight",
    "scented candle",
-   "floating candle",
    "citronella candle"
   ],
   "a candle or candleholder tall and thin": [
@@ -17457,7 +17062,6 @@
   "an award given in sport": [
    "championship belt",
    "olympic medal",
-   "winner's jersey",
    "stanley cup"
   ],
   "an award given to soldiers": [
@@ -17485,7 +17089,6 @@
    "purple heart",
    "olympic medal",
    "military cross",
-   "winner's jersey",
    "silver star",
    "stanley cup"
   ]
@@ -17582,8 +17185,7 @@
  "a brass instrument": {
   "a brass instrument with a high voice and valves": [
    "trumpet",
-   "flugelhorn",
-   "piccolo trumpet"
+   "flugelhorn"
   ],
   "a brass instrument with a deep voice": [
    "tuba",
@@ -17847,10 +17449,6 @@
    "capo",
    "rosin",
    "guitar strap"
-  ],
-  "a music accessory for players of drums": [
-   "mallet",
-   "brush sticks"
   ],
   "a music accessory that helps keep time or pitch": [
    "metronome",
@@ -18173,7 +17771,6 @@
  "a yoga pose": {
   "a yoga pose done standing": [
    "tree pose",
-   "warrior pose",
    "triangle pose",
    "mountain pose",
    "half moon pose"
@@ -18198,12 +17795,10 @@
   ],
   "a yoga pose that stretches the legs": [
    "downward dog",
-   "warrior pose",
    "triangle pose"
   ],
   "a yoga pose done standing or done sitting": [
    "tree pose",
-   "warrior pose",
    "lotus pose",
    "triangle pose",
    "boat pose",
@@ -18212,7 +17807,6 @@
   ],
   "a yoga pose that bends the back or that stretches the legs": [
    "downward dog",
-   "warrior pose",
    "cobra pose",
    "triangle pose",
    "bridge pose",
@@ -18349,7 +17943,6 @@
   "a motor sport from the United States": [
    "drag racing",
    "nascar",
-   "monster truck show",
    "indycar racing"
   ],
   "a motor sport famous for a single long race": [
@@ -18469,8 +18062,7 @@
    "grand jete",
    "entrechat",
    "pas de chat",
-   "cabriole",
-   "assemble"
+   "cabriole"
   ],
   "a ballet step done slowly with control": [
    "plie",
@@ -18492,8 +18084,7 @@
    "entrechat",
    "pas de chat",
    "chaines",
-   "cabriole",
-   "assemble"
+   "cabriole"
   ]
  },
  "a modern social dance": {
@@ -18631,10 +18222,6 @@
    "linking rings",
    "cups and balls",
    "metal bending"
-  ],
-  "a stage magic trick that makes a person or beast disappear": [
-   "vanishing elephant",
-   "zig zag cabinet"
   ]
  },
  "a circus performer": {
@@ -18693,7 +18280,6 @@
  "a juggling or balancing prop": {
   "a juggling or balancing prop thrown in cascades": [
    "juggling ball",
-   "fire torch",
    "juggling ring",
    "cigar box"
   ],
@@ -18997,8 +18583,7 @@
  "a mask": {
   "a mask from Italian carnival and theater": [
    "venetian mask",
-   "plague doctor mask",
-   "volto"
+   "plague doctor mask"
   ],
   "a mask from Japan": [
    "noh mask",
@@ -19024,11 +18609,6 @@
   ],
   "a mask used on a stage": [
    "noh mask",
-   "kabuki mask",
-   "volto"
-  ],
-  "a mask from Japan and used on a stage": [
-   "noh mask",
    "kabuki mask"
   ],
   "a mask worn in sport and that protects the wearer": [
@@ -19040,7 +18620,6 @@
   "a puppet moved by a hand inside it": [
    "sock puppet",
    "finger puppet",
-   "punch and judy",
    "paper bag puppet"
   ],
   "a puppet from Asian theater": [
@@ -19055,14 +18634,8 @@
    "wayang kulit",
    "water puppet"
   ],
-  "a puppet made by children at home": [
-   "sock puppet",
-   "finger puppet",
-   "paper bag puppet"
-  ],
   "a puppet used in comedy shows": [
    "ventriloquist's dummy",
-   "punch and judy",
    "muppet"
   ]
  },
@@ -19122,8 +18695,7 @@
   ],
   "a kind of mine defined by the way into the ground": [
    "drift mine",
-   "shaft mine",
-   "slope mine"
+   "shaft mine"
   ],
   "a kind of mine for precious metal or stones": [
    "gold mine",
@@ -19147,8 +18719,7 @@
   ],
   "a cave formation that hangs down from above": [
    "soda straw",
-   "cave curtain",
-   "cave bacon"
+   "cave curtain"
   ],
   "a cave formation formed by water over a surface": [
    "flowstone",
@@ -19355,36 +18926,14 @@
   ]
  },
  "an operation": {
-  "an operation on a vital organ": [
-   "heart bypass",
-   "kidney transplant",
-   "liver transplant",
-   "valve replacement"
-  ],
-  "an operation on joints or the spine": [
-   "hip replacement",
-   "knee arthroscopy"
-  ],
   "an operation chosen mostly for looks": [
    "rhinoplasty",
    "facelift",
-   "liposuction",
-   "breast augmentation"
+   "liposuction"
   ],
   "an operation that removes a part of the body": [
    "appendectomy",
    "tonsillectomy"
-  ],
-  "an operation often needed by older people": [
-   "heart bypass",
-   "cataract surgery",
-   "hip replacement",
-   "knee arthroscopy",
-   "valve replacement"
-  ],
-  "an operation done with a donated organ": [
-   "kidney transplant",
-   "liver transplant"
   ]
  },
  "an internal organ": {
@@ -19490,19 +19039,12 @@
   "a bee product eaten or drunk for its sweetness or flavor": [
    "comb honey",
    "mead",
-   "honey candy",
-   "creamed honey",
-   "honey vinegar"
+   "creamed honey"
   ],
   "a bee product used on skin or in medicine": [
    "royal jelly",
    "propolis",
-   "bee venom cream",
    "lip balm"
-  ],
-  "a bee product made of wax": [
-   "beeswax",
-   "furniture polish"
   ],
   "a bee product that bees feed to their young": [
    "royal jelly",
@@ -19606,8 +19148,7 @@
    "coptic stitch",
    "japanese stab binding",
    "long stitch",
-   "sewn board binding",
-   "secret belgian binding"
+   "sewn board binding"
   ],
   "a bookbinding style held by a coil": [
    "comb binding",
@@ -19632,8 +19173,7 @@
    "spiral binding",
    "comb binding",
    "accordion fold",
-   "wire-o binding",
-   "secret belgian binding"
+   "wire-o binding"
   ],
   "a bookbinding style held by visible thread or held by a coil": [
    "coptic stitch",
@@ -19641,8 +19181,7 @@
    "long stitch",
    "comb binding",
    "sewn board binding",
-   "wire-o binding",
-   "secret belgian binding"
+   "wire-o binding"
   ]
  },
  "a kind of book": {
@@ -19678,8 +19217,7 @@
   "a calligraphy tool used for Western scripts": [
    "pointed nib",
    "broad-edge nib",
-   "parallel pen",
-   "oblique pen holder"
+   "parallel pen"
   ],
   "a calligraphy tool used in East Asia": [
    "ink stone",
@@ -19690,12 +19228,10 @@
   ],
   "a calligraphy tool that supports or protects the sheet": [
    "blotting paper",
-   "light pad",
    "paperweight"
   ],
   "a calligraphy tool that holds or carries ink": [
    "reed pen",
-   "quill knife",
    "brush rest"
   ],
   "a calligraphy tool used for Western scripts or used in East Asia": [
@@ -19705,7 +19241,6 @@
    "ink stick",
    "chinese brush",
    "parallel pen",
-   "oblique pen holder",
    "rice paper",
    "brush rest"
   ]
@@ -19760,8 +19295,7 @@
   "a part of a book on the outside": [
    "spine",
    "dust jacket",
-   "cover",
-   "slipcase"
+   "cover"
   ],
   "a part of a book printed inside": [
    "title page",
@@ -19771,7 +19305,6 @@
    "table of contents"
   ],
   "a part of a book that helps a reader find a place": [
-   "bookmark ribbon",
    "index",
    "table of contents"
   ],
@@ -19783,8 +19316,7 @@
   "a part of a book that protects the pages": [
    "dust jacket",
    "endpaper",
-   "cover",
-   "slipcase"
+   "cover"
   ]
  },
  "a piece of stage equipment": {
@@ -19961,8 +19493,7 @@
   ],
   "a makeup tool for storage or carrying": [
    "compact mirror",
-   "makeup palette",
-   "vanity case"
+   "makeup palette"
   ]
  },
  "a makeup look": {
@@ -20007,7 +19538,6 @@
    "ombre nails",
    "matte nails",
    "chrome nails",
-   "nail stickers",
    "marble nails"
   ],
   "a nail style that ends in a narrow tip": [
@@ -20201,10 +19731,6 @@
    "ducal coronet",
    "baron's coronet",
    "earl's coronet"
-  ],
-  "a crown shape made of leaves": [
-   "laurel crown",
-   "civic crown"
   ]
  },
  "a protective face covering": {
@@ -20523,8 +20049,7 @@
   "a lipstick or lip product with much shine": [
    "lip gloss",
    "metallic lipstick",
-   "lip oil",
-   "glitter topper"
+   "lip oil"
   ],
   "a lipstick or lip product that cares for dry skin": [
    "lip balm",
@@ -20980,7 +20505,6 @@
    "cottontail",
    "jackrabbit",
    "pygmy rabbit",
-   "volcano rabbit",
    "marsh rabbit",
    "brush rabbit"
   ],
@@ -21045,15 +20569,11 @@
   "a gazelle or small antelope from southern Africa": [
    "springbok",
    "steenbok",
-   "duiker",
-   "klipspringer",
    "oribi"
   ],
   "a gazelle or small antelope that is no taller than a dog": [
    "dik-dik",
    "steenbok",
-   "duiker",
-   "klipspringer",
    "suni"
   ],
   "a gazelle or small antelope from Asia": [
@@ -21069,9 +20589,7 @@
   "a gazelle or small antelope from southern Africa or from Asia": [
    "springbok",
    "steenbok",
-   "duiker",
    "blackbuck",
-   "klipspringer",
    "goitered gazelle",
    "oribi"
   ]
@@ -21129,18 +20647,13 @@
    "rhesus macaque",
    "japanese macaque",
    "long-tailed macaque",
-   "lion-tailed macaque",
    "crested macaque"
   ],
   "a macaque or baboon from Africa south of the Sahara or Ethiopia": [
    "hamadryas baboon",
-   "olive baboon",
    "mandrill",
-   "gelada",
    "chacma baboon",
-   "drill",
-   "yellow baboon",
-   "guinea baboon"
+   "drill"
   ],
   "a macaque or baboon with a bright colored face or bottom": [
    "hamadryas baboon",
@@ -21149,17 +20662,11 @@
   ],
   "a macaque or baboon that lives in cold mountains": [
    "japanese macaque",
-   "gelada",
    "barbary macaque"
   ],
   "a macaque or baboon that lives in rainforest": [
    "mandrill",
    "drill",
-   "lion-tailed macaque",
-   "crested macaque"
-  ],
-  "a macaque or baboon from Asia and that lives in rainforest": [
-   "lion-tailed macaque",
    "crested macaque"
   ]
  },
@@ -21199,7 +20706,6 @@
   "a lemur or loris that is active at night": [
    "aye-aye",
    "slow loris",
-   "mouse lemur",
    "slender loris",
    "potto",
    "bush baby",
@@ -21363,23 +20869,7 @@
   "a hamster or pet rodent as long as a hand or more": [
    "guinea pig",
    "chinchilla",
-   "fancy rat",
    "prairie dog"
-  ],
-  "a hamster or pet rodent smaller than a thumb is long": [
-   "roborovski hamster",
-   "african pygmy dormouse"
-  ],
-  "a hamster or pet rodent from South America or from Asia": [
-   "golden hamster",
-   "guinea pig",
-   "chinchilla",
-   "gerbil",
-   "degu",
-   "roborovski hamster",
-   "campbell's hamster",
-   "winter white hamster",
-   "chinese hamster"
   ]
  },
  "a bat species": {
@@ -21505,7 +20995,6 @@
  },
  "a wild equine": {
   "a wild equine from Africa": [
-   "plains zebra",
    "grevy's zebra",
    "mountain zebra",
    "quagga",
@@ -21519,7 +21008,6 @@
    "khur"
   ],
   "a wild equine with stripes": [
-   "plains zebra",
    "grevy's zebra",
    "mountain zebra",
    "quagga"
@@ -21534,33 +21022,6 @@
    "kiang",
    "przewalski's horse",
    "kulan"
-  ]
- },
- "a llama relative or camel": {
-  "a llama relative or camel domesticated and kept in South America": [
-   "alpaca",
-   "suri alpaca",
-   "huacaya alpaca"
-  ],
-  "a llama relative or camel that is wild": [
-   "vicuna",
-   "guanaco"
-  ],
-  "a llama relative or camel with a hump": [
-   "dromedary",
-   "bactrian camel",
-   "wild bactrian camel",
-   "racing camel"
-  ],
-  "a llama relative or camel valued for fine wool": [
-   "alpaca",
-   "vicuna",
-   "suri alpaca",
-   "huacaya alpaca"
-  ],
-  "a llama relative or camel used to carry loads": [
-   "dromedary",
-   "bactrian camel"
   ]
  },
  "a wild cattle species": {
@@ -21591,12 +21052,10 @@
   "a wild pig from Africa": [
    "warthog",
    "bushpig",
-   "red river hog",
-   "giant forest hog"
+   "red river hog"
   ],
   "a wild pig from Asia": [
    "babirusa",
-   "bearded pig",
    "visayan warty pig",
    "pygmy hog",
    "javan warty pig"
@@ -21629,8 +21088,6 @@
    "babirusa",
    "bushpig",
    "red river hog",
-   "giant forest hog",
-   "bearded pig",
    "visayan warty pig",
    "pygmy hog",
    "javan warty pig"
@@ -21639,7 +21096,6 @@
    "warthog",
    "bushpig",
    "red river hog",
-   "giant forest hog",
    "collared peccary",
    "white-lipped peccary",
    "chacoan peccary"
@@ -21647,7 +21103,6 @@
   "a wild pig from Asia or from the Americas": [
    "babirusa",
    "collared peccary",
-   "bearded pig",
    "visayan warty pig",
    "pygmy hog",
    "white-lipped peccary",
@@ -21729,7 +21184,6 @@
   "an insect-eating mammal covered with spines and able to roll up": [
    "european hedgehog",
    "long-eared hedgehog",
-   "african pygmy hedgehog",
    "desert hedgehog"
   ],
   "an insect-eating mammal from Africa or Madagascar": [
@@ -21782,10 +21236,8 @@
   "an armadillo or pangolin from the Americas": [
    "nine-banded armadillo",
    "giant armadillo",
-   "pink fairy armadillo",
    "three-banded armadillo",
-   "six-banded armadillo",
-   "hairy armadillo"
+   "six-banded armadillo"
   ],
   "an armadillo or pangolin from Asia": [
    "chinese pangolin",
@@ -21795,15 +21247,13 @@
   ],
   "an armadillo or pangolin from Africa": [
    "ground pangolin",
-   "giant pangolin",
-   "tree pangolin"
+   "giant pangolin"
   ],
   "an armadillo or pangolin covered with hard scales of horn": [
    "chinese pangolin",
    "ground pangolin",
    "giant pangolin",
    "sunda pangolin",
-   "tree pangolin",
    "indian pangolin",
    "philippine pangolin"
   ],
@@ -21816,13 +21266,10 @@
   "an armadillo or pangolin from the Americas or from Africa": [
    "nine-banded armadillo",
    "giant armadillo",
-   "pink fairy armadillo",
    "three-banded armadillo",
    "ground pangolin",
    "giant pangolin",
-   "six-banded armadillo",
-   "tree pangolin",
-   "hairy armadillo"
+   "six-banded armadillo"
   ]
  },
  "a hawk or buzzard": {
@@ -21838,7 +21285,6 @@
   "a hawk or buzzard used in falconry": [
    "red-tailed hawk",
    "goshawk",
-   "sparrowhawk",
    "harris's hawk"
   ],
   "a hawk or buzzard that hunts low over wetlands and fields": [
@@ -21847,24 +21293,18 @@
   ],
   "a hawk or buzzard from Europe": [
    "goshawk",
-   "sparrowhawk",
    "common buzzard",
    "honey buzzard",
    "marsh harrier",
    "black kite"
   ],
   "a hawk or buzzard that catches small birds in flight": [
-   "sparrowhawk",
    "cooper's hawk",
    "sharp-shinned hawk"
   ],
   "a hawk or buzzard from North America and used in falconry": [
    "red-tailed hawk",
    "harris's hawk"
-  ],
-  "a hawk or buzzard used in falconry and from Europe": [
-   "goshawk",
-   "sparrowhawk"
   ]
  },
  "a falcon": {
@@ -21976,7 +21416,6 @@
  "an auk or cormorant": {
   "an auk or cormorant from the auk family": [
    "razorbill",
-   "common guillemot",
    "little auk",
    "great auk",
    "black guillemot",
@@ -21995,7 +21434,6 @@
   ],
   "an auk or cormorant that breeds on Atlantic cliffs": [
    "razorbill",
-   "common guillemot",
    "european shag",
    "little auk"
   ]
@@ -22106,10 +21544,6 @@
    "common swift",
    "chimney swift"
   ],
-  "a swallow or swift that nests in banks or cliffs": [
-   "alpine swift",
-   "crag martin"
-  ],
   "a swallow or swift from the Americas": [
    "purple martin",
    "tree swallow",
@@ -22194,8 +21628,7 @@
    "rock dove",
    "wood pigeon",
    "collared dove",
-   "turtle dove",
-   "stock dove"
+   "turtle dove"
   ],
   "a pigeon relative no longer alive": [
    "passenger pigeon",
@@ -22210,10 +21643,8 @@
   "a pheasant or grouse from Asia": [
    "golden pheasant",
    "silver pheasant",
-   "red junglefowl",
    "lady amherst's pheasant",
-   "himalayan monal",
-   "great argus"
+   "himalayan monal"
   ],
   "a pheasant or grouse from the grouse group": [
    "black grouse",
@@ -22227,8 +21658,7 @@
   "a pheasant or grouse with a very long tail": [
    "common pheasant",
    "golden pheasant",
-   "lady amherst's pheasant",
-   "great argus"
+   "lady amherst's pheasant"
   ],
   "a pheasant or grouse that lives in the far north": [
    "black grouse",
@@ -22249,17 +21679,14 @@
   ],
   "a pheasant or grouse from Asia and with a very long tail": [
    "golden pheasant",
-   "lady amherst's pheasant",
-   "great argus"
+   "lady amherst's pheasant"
   ],
   "a pheasant or grouse from Asia or from North America": [
    "golden pheasant",
    "ruffed grouse",
    "silver pheasant",
-   "red junglefowl",
    "lady amherst's pheasant",
    "himalayan monal",
-   "great argus",
    "prairie chicken"
   ]
  },
@@ -22327,77 +21754,33 @@
  },
  "a cuckoo or nightjar": {
   "a cuckoo or nightjar from the Americas": [
-   "greater roadrunner",
    "whip-poor-will",
-   "common potoo",
-   "smooth-billed ani",
-   "common nighthawk",
    "oilbird",
    "squirrel cuckoo",
    "yellow-billed cuckoo"
-  ],
-  "a cuckoo or nightjar from Australia": [
-   "tawny frogmouth",
-   "channel-billed cuckoo"
   ],
   "a cuckoo or nightjar that is active at night": [
    "european nightjar",
    "whip-poor-will",
-   "tawny frogmouth",
-   "common potoo",
-   "common nighthawk",
    "oilbird"
-  ],
-  "a cuckoo or nightjar from the Americas or from Australia": [
-   "greater roadrunner",
-   "whip-poor-will",
-   "tawny frogmouth",
-   "smooth-billed ani",
-   "channel-billed cuckoo",
-   "oilbird",
-   "squirrel cuckoo",
-   "yellow-billed cuckoo"
   ]
  },
  "a constrictor snake": {
-  "a constrictor snake from Asia": [
-   "burmese python",
-   "reticulated python",
-   "blood python"
-  ],
   "a constrictor snake from South America": [
    "boa constrictor",
    "green anaconda",
    "emerald tree boa",
-   "rainbow boa",
    "yellow anaconda"
   ],
   "a constrictor snake that grows longer than five meters": [
-   "burmese python",
    "green anaconda",
    "reticulated python",
    "african rock python"
   ],
   "a constrictor snake kept as a pet": [
-   "ball python",
    "boa constrictor",
    "carpet python",
-   "rosy boa",
-   "sand boa"
-  ],
-  "a constrictor snake from Asia and that grows longer than five meters": [
-   "burmese python",
-   "reticulated python"
-  ],
-  "a constrictor snake from Asia or from South America": [
-   "burmese python",
-   "boa constrictor",
-   "green anaconda",
-   "reticulated python",
-   "emerald tree boa",
-   "rainbow boa",
-   "blood python",
-   "yellow anaconda"
+   "rosy boa"
   ]
  },
  "an elapid snake": {
@@ -22417,7 +21800,6 @@
   "an elapid snake from Australia": [
    "taipan",
    "tiger snake",
-   "brown snake",
    "death adder"
   ],
   "an elapid snake that spreads a hood": [
@@ -22461,7 +21843,6 @@
    "krait",
    "taipan",
    "tiger snake",
-   "brown snake",
    "death adder"
   ],
   "an elapid snake from Africa or from Australia": [
@@ -22471,7 +21852,6 @@
    "cape cobra",
    "taipan",
    "tiger snake",
-   "brown snake",
    "death adder",
    "rinkhals"
   ]
@@ -22480,8 +21860,7 @@
   "a viper from Africa": [
    "gaboon viper",
    "puff adder",
-   "horned desert viper",
-   "rhinoceros viper"
+   "horned desert viper"
   ],
   "a viper from the United States": [
    "timber rattlesnake",
@@ -22511,16 +21890,14 @@
    "copperhead",
    "cottonmouth",
    "horned desert viper",
-   "diamondback",
-   "rhinoceros viper"
+   "diamondback"
   ],
   "a viper from Africa or from Asia": [
    "gaboon viper",
    "puff adder",
    "saw-scaled viper",
    "russell's viper",
-   "horned desert viper",
-   "rhinoceros viper"
+   "horned desert viper"
   ],
   "a viper from the United States or from Asia": [
    "timber rattlesnake",
@@ -22537,7 +21914,6 @@
    "leopard gecko",
    "tokay gecko",
    "crested gecko",
-   "gargoyle gecko",
    "african fat-tailed gecko"
   ],
   "a gecko from Asia": [
@@ -22547,8 +21923,7 @@
   ],
   "a gecko from Madagascar or New Caledonia": [
    "crested gecko",
-   "leaf-tailed gecko",
-   "gargoyle gecko"
+   "leaf-tailed gecko"
   ],
   "a gecko seen on walls near lamps": [
    "tokay gecko",
@@ -22556,62 +21931,11 @@
   ]
  },
  "an iguanian lizard": {
-  "an iguanian lizard with a shooting tongue": [
-   "veiled chameleon",
-   "panther chameleon",
-   "jackson's chameleon",
-   "parson's chameleon",
-   "pygmy chameleon",
-   "carpet chameleon",
-   "common chameleon"
-  ],
-  "an iguanian lizard from the iguana family group": [
-   "green iguana",
-   "marine iguana",
-   "desert iguana",
-   "rhinoceros iguana",
-   "land iguana",
-   "fiji banded iguana",
-   "blue iguana",
-   "chuckwalla"
-  ],
-  "an iguanian lizard from Madagascar": [
-   "panther chameleon",
-   "parson's chameleon",
-   "carpet chameleon"
-  ],
   "an iguanian lizard from an island": [
    "marine iguana",
    "rhinoceros iguana",
    "fiji banded iguana",
    "blue iguana"
-  ],
-  "an iguanian lizard with a horn or helmet on its head": [
-   "veiled chameleon",
-   "jackson's chameleon",
-   "rhinoceros iguana"
-  ],
-  "an iguanian lizard from the iguana family group or from Madagascar": [
-   "panther chameleon",
-   "green iguana",
-   "marine iguana",
-   "desert iguana",
-   "parson's chameleon",
-   "rhinoceros iguana",
-   "land iguana",
-   "fiji banded iguana",
-   "blue iguana",
-   "carpet chameleon",
-   "chuckwalla"
-  ],
-  "an iguanian lizard from Madagascar or from an island": [
-   "panther chameleon",
-   "marine iguana",
-   "parson's chameleon",
-   "rhinoceros iguana",
-   "fiji banded iguana",
-   "blue iguana",
-   "carpet chameleon"
   ]
  },
  "a skink or monitor lizard": {
@@ -22621,7 +21945,6 @@
    "fire skink",
    "sandfish",
    "shingleback",
-   "crocodile skink",
    "prehensile-tailed skink"
   ],
   "a skink or monitor lizard from the monitor family": [
@@ -22630,8 +21953,7 @@
    "perentie",
    "water monitor",
    "savannah monitor",
-   "emerald tree monitor",
-   "crocodile monitor"
+   "emerald tree monitor"
   ],
   "a skink or monitor lizard from Australia": [
    "blue-tongued skink",
@@ -22648,8 +21970,7 @@
    "komodo dragon",
    "nile monitor",
    "perentie",
-   "water monitor",
-   "crocodile monitor"
+   "water monitor"
   ],
   "a skink or monitor lizard from the skink family and from Australia": [
    "blue-tongued skink",
@@ -22671,7 +21992,6 @@
    "fire skink",
    "sandfish",
    "shingleback",
-   "crocodile skink",
    "prehensile-tailed skink"
   ],
   "a skink or monitor lizard from the monitor family or from Australia": [
@@ -22682,8 +22002,7 @@
    "water monitor",
    "savannah monitor",
    "emerald tree monitor",
-   "shingleback",
-   "crocodile monitor"
+   "shingleback"
   ],
   "a skink or monitor lizard from the monitor family or from Africa": [
    "komodo dragon",
@@ -22693,8 +22012,7 @@
    "savannah monitor",
    "fire skink",
    "sandfish",
-   "emerald tree monitor",
-   "crocodile monitor"
+   "emerald tree monitor"
   ],
   "a skink or monitor lizard from Australia or from Africa": [
    "blue-tongued skink",
@@ -22713,8 +22031,7 @@
   ],
   "a tortoise from mainland Africa": [
    "sulcata tortoise",
-   "leopard tortoise",
-   "pancake tortoise"
+   "leopard tortoise"
   ],
   "a tortoise from the Mediterranean region": [
    "hermann's tortoise",
@@ -22735,14 +22052,12 @@
    "leopard tortoise",
    "hermann's tortoise",
    "greek tortoise",
-   "pancake tortoise",
    "marginated tortoise"
   ],
   "a tortoise from mainland Africa or from North America": [
    "sulcata tortoise",
    "leopard tortoise",
    "desert tortoise",
-   "pancake tortoise",
    "gopher tortoise"
   ],
   "a tortoise from the Mediterranean region or from North America": [
@@ -22804,15 +22119,9 @@
    "red-eyed tree frog",
    "strawberry poison frog",
    "golden poison frog",
-   "glass frog",
    "blue poison dart frog",
-   "waxy monkey frog",
    "amazon milk frog",
    "phantasmal poison frog"
-  ],
-  "a small frog species with see-through skin or webbed gliding feet": [
-   "glass frog",
-   "flying frog"
   ]
  },
  "a toad or ground frog": {
@@ -22822,26 +22131,18 @@
   ],
   "a toad or ground frog larger than a hand": [
    "cane toad",
-   "american bullfrog",
-   "african bullfrog",
    "goliath frog"
   ],
   "a toad or ground frog from Europe": [
    "common toad",
    "natterjack",
-   "midwife toad",
-   "green toad"
-  ],
-  "a toad or ground frog with bright red or orange color": [
-   "fire-bellied toad",
-   "tomato frog"
+   "midwife toad"
   ],
   "a toad or ground frog from North America or from Europe": [
    "common toad",
    "natterjack",
    "leopard frog",
    "midwife toad",
-   "green toad",
    "wood frog"
   ]
  },
@@ -22878,21 +22179,14 @@
    "channel catfish",
    "blue catfish",
    "corydoras",
-   "plecostomus",
    "electric catfish",
    "bristlenose pleco"
   ],
-  "a carp or catfish kept in ponds for its beauty": [
-   "koi",
-   "goldfish"
-  ],
   "a carp or catfish kept in a tropical tank": [
    "corydoras",
-   "plecostomus",
    "bristlenose pleco"
   ],
   "a carp or catfish from Asia": [
-   "koi",
    "grass carp",
    "goldfish",
    "silver carp",
@@ -22926,8 +22220,7 @@
   "a tuna or mackerel small enough for a frying pan": [
    "atlantic mackerel",
    "bonito",
-   "chub mackerel",
-   "frigate mackerel"
+   "chub mackerel"
   ],
   "a tuna or mackerel sold as tuna and sold in tins": [
    "yellowfin tuna",
@@ -22964,34 +22257,10 @@
    "guitarfish"
   ]
  },
- "a reef butterfly or angelfish": {
-  "a reef butterfly or angelfish mostly blue or yellow": [
-   "queen angelfish",
-   "longnose butterflyfish",
-   "regal angelfish"
-  ],
-  "a reef butterfly or angelfish from the Caribbean": [
-   "queen angelfish",
-   "french angelfish",
-   "banded butterflyfish",
-   "gray angelfish",
-   "foureye butterflyfish"
-  ],
-  "a reef butterfly or angelfish from the Indian and Pacific Ocean": [
-   "emperor angelfish",
-   "copperband butterflyfish",
-   "raccoon butterflyfish",
-   "longnose butterflyfish",
-   "flame angelfish",
-   "regal angelfish",
-   "threadfin butterflyfish"
-  ]
- },
  "a wrasse or clownfish": {
   "a wrasse or clownfish from the wrasse family": [
    "cleaner wrasse",
    "napoleon wrasse",
-   "bird wrasse",
    "six-line wrasse",
    "ballan wrasse",
    "cuckoo wrasse",
@@ -23000,10 +22269,8 @@
   ],
   "a wrasse or clownfish that lives among stinging tentacles": [
    "ocellaris clownfish",
-   "tomato clownfish",
    "maroon clownfish",
    "clark's anemonefish",
-   "pink skunk clownfish",
    "percula clownfish"
   ],
   "a wrasse or clownfish that can grow longer than an arm": [
@@ -23021,15 +22288,12 @@
  },
  "a cichlid": {
   "a cichlid from South America": [
-   "freshwater angelfish",
    "discus",
    "oscar",
    "green terror",
-   "ram cichlid",
-   "severum"
+   "ram cichlid"
   ],
   "a cichlid from the great lakes of East Africa": [
-   "electric yellow",
    "frontosa",
    "demasoni"
   ],
@@ -23038,25 +22302,18 @@
    "convict cichlid",
    "firemouth"
   ],
-  "a cichlid with a tall flat body": [
-   "freshwater angelfish",
-   "discus",
-   "severum"
-  ],
   "a cichlid with bright yellow or blue color": [
    "frontosa",
    "ram cichlid",
    "demasoni"
   ],
   "a cichlid from South America or from Central America": [
-   "freshwater angelfish",
    "discus",
    "oscar",
    "jack dempsey",
    "convict cichlid",
    "green terror",
    "ram cichlid",
-   "severum",
    "firemouth"
   ]
  },
@@ -23174,14 +22431,8 @@
   "a pike or perch from the perch family": [
    "yellow perch",
    "walleye",
-   "zander",
    "european perch",
-   "ruffe",
    "sauger"
-  ],
-  "a pike or perch from Europe": [
-   "zander",
-   "ruffe"
   ],
   "a pike or perch from North America": [
    "muskellunge",
@@ -23196,14 +22447,6 @@
   "a pike or perch from the perch family and from North America": [
    "yellow perch",
    "walleye",
-   "sauger"
-  ],
-  "a pike or perch from Europe or from North America": [
-   "muskellunge",
-   "yellow perch",
-   "walleye",
-   "zander",
-   "ruffe",
    "sauger"
   ]
  },
@@ -23261,85 +22504,22 @@
    "wahoo"
   ]
  },
- "a ladybug or leaf beetle": {
-  "a ladybug or leaf beetle from the ladybug family": [
-   "seven-spot ladybird",
-   "harlequin ladybird",
-   "two-spot ladybird",
-   "twenty-two-spot ladybird",
-   "mealybug destroyer",
-   "vedalia beetle"
-  ],
-  "a ladybug or leaf beetle that chews plants": [
-   "colorado potato beetle",
-   "dogbane beetle",
-   "tortoise beetle",
-   "asparagus beetle",
-   "rosemary beetle",
-   "cucumber beetle",
-   "viburnum leaf beetle",
-   "lily beetle"
-  ],
-  "a ladybug or leaf beetle with yellow and black stripes": [
-   "colorado potato beetle",
-   "cucumber beetle"
-  ],
-  "a ladybug or leaf beetle helpful against garden pests": [
-   "seven-spot ladybird",
-   "two-spot ladybird",
-   "mealybug destroyer",
-   "vedalia beetle"
-  ],
-  "a ladybug or leaf beetle from Asia or Australia": [
-   "harlequin ladybird",
-   "mealybug destroyer",
-   "vedalia beetle"
-  ],
-  "a ladybug or leaf beetle with a metallic shine": [
-   "dogbane beetle",
-   "tortoise beetle",
-   "rosemary beetle"
-  ]
- },
  "a scarab or stag beetle": {
   "a scarab or stag beetle with horns": [
    "hercules beetle",
-   "rhinoceros beetle",
-   "elephant beetle",
-   "atlas beetle"
-  ],
-  "a scarab or stag beetle with jaws like antlers": [
-   "european stag beetle",
-   "giraffe stag beetle",
-   "rainbow stag beetle"
+   "rhinoceros beetle"
   ],
   "a scarab or stag beetle with a metallic or rainbow shine": [
    "japanese beetle",
-   "rose chafer",
-   "christmas beetle"
+   "rose chafer"
   ],
   "a scarab or stag beetle among the heaviest insects": [
    "hercules beetle",
-   "goliath beetle",
-   "elephant beetle",
-   "atlas beetle"
+   "goliath beetle"
   ],
   "a scarab or stag beetle seen in early summer evenings": [
    "june bug",
    "cockchafer"
-  ],
-  "a scarab or stag beetle from tropical America": [
-   "hercules beetle",
-   "elephant beetle"
-  ],
-  "a scarab or stag beetle with horns or with jaws like antlers": [
-   "hercules beetle",
-   "european stag beetle",
-   "rhinoceros beetle",
-   "elephant beetle",
-   "giraffe stag beetle",
-   "atlas beetle",
-   "rainbow stag beetle"
   ]
  },
  "a swallowtail butterfly": {
@@ -23383,7 +22563,6 @@
   ],
   "a brush-footed butterfly from tropical America": [
    "blue morpho",
-   "owl butterfly",
    "postman butterfly"
   ],
   "a brush-footed butterfly mostly orange": [
@@ -23478,7 +22657,6 @@
  },
  "a wasp": {
   "a wasp that lives in colonies with a queen": [
-   "european hornet",
    "yellowjacket",
    "paper wasp",
    "asian giant hornet",
@@ -23490,13 +22668,11 @@
   ],
   "a wasp that catches spiders or beetles for its young": [
    "mud dauber",
-   "tarantula hawk",
    "potter wasp",
    "cicada killer",
    "sand wasp"
   ],
   "a wasp with black and yellow bands": [
-   "european hornet",
    "paper wasp",
    "asian giant hornet",
    "cicada killer",
@@ -23543,9 +22719,7 @@
   "a hunting spider large and hairy": [
    "goliath birdeater",
    "mexican redknee",
-   "cobalt blue tarantula",
    "pinktoe tarantula",
-   "greenbottle blue",
    "desert blonde tarantula"
   ],
   "a hunting spider that chases prey on the ground": [
@@ -23559,20 +22733,16 @@
   "a web spider that spins a round wheel web": [
    "garden orb-weaver",
    "golden silk orb-weaver",
-   "wasp spider",
-   "st andrew's cross spider",
-   "cross spider"
+   "st andrew's cross spider"
   ],
   "a web spider whose bite is dangerous for people": [
    "black widow",
    "redback",
-   "funnel-web spider",
-   "brown widow"
+   "funnel-web spider"
   ],
   "a web spider with bands or bright colors": [
    "garden orb-weaver",
    "golden silk orb-weaver",
-   "wasp spider",
    "spiny orb-weaver",
    "st andrew's cross spider"
   ]
@@ -23615,12 +22785,9 @@
  "a sea gastropod": {
   "a sea gastropod without a shell and brightly marked": [
    "spanish dancer",
-   "blue dragon",
-   "sea bunny",
    "chocolate chip nudibranch"
   ],
   "a sea gastropod with a hard shell": [
-   "geography cone",
    "queen conch",
    "triton's trumpet",
    "limpet",
@@ -23636,59 +22803,32 @@
    "common whelk"
   ],
   "a sea gastropod collected for its beautiful shell": [
-   "geography cone",
    "queen conch",
    "triton's trumpet",
    "tiger cowrie"
-  ],
-  "a sea gastropod with a dangerous poison": [
-   "blue dragon",
-   "geography cone"
-  ],
-  "a sea gastropod that uses sunlight like a plant": [
-   "lettuce sea slug",
-   "sheep sea slug"
   ]
  },
  "an octopus or cuttlefish": {
   "an octopus or cuttlefish with eight arms": [
    "blue-ringed octopus",
-   "mimic octopus",
    "giant pacific octopus",
    "common octopus",
    "caribbean reef octopus"
   ],
   "an octopus or cuttlefish with a hard inner bone": [
    "common cuttlefish",
-   "flamboyant cuttlefish",
    "broadclub cuttlefish",
-   "pharaoh cuttlefish",
    "dwarf cuttlefish"
-  ],
-  "an octopus or cuttlefish from the deep or open ocean": [
-   "dumbo octopus",
-   "blanket octopus"
-  ],
-  "an octopus or cuttlefish with a dangerous poison": [
-   "blue-ringed octopus",
-   "flamboyant cuttlefish"
   ],
   "an octopus or cuttlefish from the Indian Ocean or Pacific reefs": [
    "blue-ringed octopus",
-   "mimic octopus",
-   "flamboyant cuttlefish",
-   "broadclub cuttlefish",
-   "pharaoh cuttlefish"
+   "broadclub cuttlefish"
   ]
  },
  "a starfish": {
   "a starfish with more than ten arms": [
    "crown-of-thorns starfish",
    "sunflower sea star"
-  ],
-  "a starfish from the North Atlantic": [
-   "common starfish",
-   "bloody henry"
   ],
   "a starfish with a short puffy body": [
    "bat star",
@@ -23716,7 +22856,6 @@
   ],
   "a coral species with bright red or orange color": [
    "organ pipe coral",
-   "carnation coral",
    "sun coral"
   ],
   "a coral species with a rounded massive shape and from the Caribbean": [
@@ -23937,27 +23076,18 @@
   ]
  },
  "a tulip type": {
-  "a tulip type with cut or ruffled petal edges": [
-   "parrot tulip",
-   "fringed tulip"
-  ],
   "a tulip type close to a wild species": [
    "kaufmanniana",
    "greigii",
    "fosteriana"
   ],
   "a tulip type with an unusual shape or number of petals": [
-   "parrot tulip",
    "fringed tulip",
    "double late tulip"
   ],
   "a tulip type that opens early in spring": [
    "kaufmanniana",
    "fosteriana"
-  ],
-  "a tulip type with streaks or green marks": [
-   "parrot tulip",
-   "rembrandt tulip"
   ]
  },
  "a rose type": {
@@ -24100,10 +23230,6 @@
    "coriander",
    "caraway",
    "anise"
-  ],
-  "a carrot family plant dangerous to touch or eat": [
-   "poison hemlock",
-   "giant hogweed"
   ]
  },
  "a pea family plant": {
@@ -24186,7 +23312,6 @@
  "a ground cover plant": {
   "a ground cover plant that people can walk on": [
    "creeping thyme",
-   "clover lawn",
    "irish moss",
    "dichondra"
   ],
@@ -24254,7 +23379,6 @@
    "boxwood",
    "privet",
    "yew",
-   "leylandii",
    "holly",
    "laurel",
    "firethorn",
@@ -24583,8 +23707,7 @@
   ],
   "a bonsai tree kept inside in cold countries": [
    "chinese elm",
-   "ficus",
-   "jade plant"
+   "ficus"
   ]
  },
  "a tree with autumn color": {
@@ -24703,23 +23826,11 @@
    "yew berry",
    "black bryony",
    "lords-and-ladies",
-   "honeysuckle berry",
    "daphne berry"
   ],
   "a poisonous berry that is black": [
    "deadly nightshade",
-   "ivy berry",
-   "pokeweed",
-   "privet berry"
-  ],
-  "a poisonous berry found on climbing plants": [
-   "ivy berry",
-   "black bryony",
-   "honeysuckle berry"
-  ],
-  "a poisonous berry found on climbing plants and that is bright red": [
-   "black bryony",
-   "honeysuckle berry"
+   "pokeweed"
   ],
   "a poisonous berry that is white or that is bright red": [
    "holly berry",
@@ -24727,27 +23838,21 @@
    "mistletoe berry",
    "black bryony",
    "lords-and-ladies",
-   "honeysuckle berry",
    "daphne berry",
    "snowberry"
   ],
   "a poisonous berry that is white or that is black": [
    "deadly nightshade",
    "mistletoe berry",
-   "ivy berry",
    "pokeweed",
-   "privet berry",
    "snowberry"
   ],
   "a poisonous berry that is bright red or that is black": [
    "deadly nightshade",
    "holly berry",
    "yew berry",
-   "ivy berry",
    "pokeweed",
-   "privet berry",
    "lords-and-ladies",
-   "honeysuckle berry",
    "daphne berry"
   ]
  },
@@ -24757,12 +23862,8 @@
    "bosc",
    "conference",
    "anjou",
-   "comice",
-   "packham",
    "seckel",
-   "forelle",
-   "concorde pear",
-   "abate fetel"
+   "concorde pear"
   ],
   "a pear or quince from East Asia": [
    "chinese quince",
@@ -24770,16 +23871,13 @@
   ],
   "a pear or quince with brown or red skin": [
    "bosc",
-   "forelle",
    "concorde pear",
    "nashi"
   ],
   "a pear or quince with green or yellow skin": [
    "bartlett",
    "conference",
-   "anjou",
-   "packham",
-   "abate fetel"
+   "anjou"
   ]
  },
  "a plum or cherry": {
@@ -24799,7 +23897,6 @@
   ],
   "a plum or cherry traditional in European orchards": [
    "damson",
-   "mirabelle",
    "greengage",
    "victoria plum",
    "italian prune",
@@ -24811,48 +23908,12 @@
    "clementine",
    "satsuma",
    "tangerine",
-   "dekopon",
    "murcott"
   ],
   "an orange or mandarin with red or pink flesh": [
    "blood orange",
    "cara cara",
    "moro"
-  ],
-  "an orange or mandarin smaller than a tennis ball": [
-   "clementine",
-   "satsuma",
-   "tangerine",
-   "murcott"
-  ]
- },
- "a peach or apricot type": {
-  "a peach or apricot type with fuzzy skin": [
-   "white peach",
-   "donut peach",
-   "yellow peach",
-   "clingstone peach",
-   "freestone peach",
-   "elberta",
-   "redhaven",
-   "vineyard peach"
-  ],
-  "a peach or apricot type that is an apricot": [
-   "blenheim",
-   "moorpark",
-   "hunza",
-   "tilton",
-   "goldcot"
-  ],
-  "a peach or apricot type with pale flesh": [
-   "white peach",
-   "donut peach",
-   "vineyard peach"
-  ],
-  "a peach or apricot type whose pit comes off easily": [
-   "freestone peach",
-   "elberta",
-   "redhaven"
   ]
  },
  "a melon": {
@@ -24959,14 +24020,12 @@
   ],
   "a potato variety with dark flesh": [
    "vitelotte",
-   "purple majesty",
-   "all blue"
+   "purple majesty"
   ],
   "a potato variety with red skin or with dark flesh": [
    "vitelotte",
    "desiree",
    "purple majesty",
-   "all blue",
    "norland"
   ]
  },
@@ -24981,14 +24040,11 @@
   ],
   "a lettuce or salad leaf with red or purple leaves": [
    "radicchio",
-   "oak leaf",
    "lollo rosso"
   ],
   "a lettuce or salad leaf with loose curly leaves": [
-   "oak leaf",
    "frisee",
-   "lollo rosso",
-   "batavia"
+   "lollo rosso"
   ],
   "a lettuce or salad leaf with tiny tender leaves": [
    "arugula",
@@ -25010,15 +24066,13 @@
    "red cabbage",
    "napa cabbage",
    "white cabbage",
-   "pointed cabbage",
-   "january king"
+   "pointed cabbage"
   ],
   "a cabbage with loose open leaves": [
    "bok choy",
    "kale",
    "tatsoi",
-   "choy sum",
-   "spring greens"
+   "choy sum"
   ],
   "a cabbage shredded for salads or fermented": [
    "red cabbage",
@@ -25045,7 +24099,6 @@
    "welsh onion"
   ],
   "an onion or garlic type made of separate cloves": [
-   "elephant garlic",
    "softneck garlic",
    "hardneck garlic"
   ]
@@ -25145,41 +24198,18 @@
    "castelvetrano",
    "manzanilla",
    "picual",
-   "nicoise",
-   "gordal",
-   "cerignola",
-   "gaeta"
+   "gordal"
   ],
   "an olive or pickle made from small cucumbers": [
    "dill pickle",
    "gherkin",
    "cornichon",
-   "bread and butter pickle",
-   "half-sour pickle"
-  ],
-  "an olive or pickle from Italy": [
-   "castelvetrano",
-   "cerignola",
-   "gaeta"
+   "bread and butter pickle"
   ],
   "an olive or pickle from Spain": [
    "manzanilla",
    "picual",
    "gordal"
-  ],
-  "an olive or pickle laid on hamburgers or beside pate": [
-   "dill pickle",
-   "gherkin",
-   "cornichon",
-   "bread and butter pickle"
-  ],
-  "an olive or pickle from Italy or from Spain": [
-   "castelvetrano",
-   "manzanilla",
-   "picual",
-   "gordal",
-   "cerignola",
-   "gaeta"
   ]
  },
  "a dried fruit": {
@@ -25323,19 +24353,13 @@
    "dan dan noodles",
    "hot pot",
    "twice-cooked pork",
-   "dry-fried green beans",
-   "ants climbing a tree"
+   "dry-fried green beans"
   ],
   "an inland chinese dish from the north": [
    "peking duck",
    "zhajiangmian",
    "jianbing",
-   "biang biang noodles",
-   "jiaozi"
-  ],
-  "an inland chinese dish with noodles": [
-   "zhajiangmian",
-   "ants climbing a tree"
+   "biang biang noodles"
   ]
  },
  "a persian or iraqi dish": {
@@ -25410,8 +24434,7 @@
   "an east african dish based on flour or grain": [
    "injera",
    "ugali",
-   "chapati",
-   "mandazi"
+   "chapati"
   ],
   "an east african dish based on meat": [
    "doro wat",
@@ -25482,10 +24505,6 @@
    "zurek",
    "barszcz"
   ],
-  "a polish or czech dish based on pork": [
-   "kotlet schabowy",
-   "vepro knedlo zelo"
-  ],
   "a polish or czech dish that is sweet": [
    "trdelnik",
    "paczki",
@@ -25505,8 +24524,7 @@
   ],
   "a hungarian or balkan dish with paprika": [
    "goulash",
-   "halaszle",
-   "fisherman's soup"
+   "halaszle"
   ],
   "a hungarian or balkan dish baked in layers of dough": [
    "burek",
@@ -25534,7 +24552,6 @@
   ],
   "a swiss or alpine dish that is sweet": [
    "kaiserschmarrn",
-   "nusstorte",
    "zuger kirschtorte"
   ]
  },
@@ -25550,23 +24567,16 @@
    "stamppot",
    "waterzooi",
    "stoofvlees",
-   "erwtensoep",
-   "hutspot"
+   "erwtensoep"
   ],
   "a belgian or dutch dish fried in hot fat": [
    "bitterballen",
-   "kibbeling",
    "oliebollen",
    "kroket"
-  ],
-  "a belgian or dutch dish with fish or shellfish": [
-   "moules-frites",
-   "kibbeling"
   ],
   "a belgian or dutch dish sold at street stalls": [
    "waffle",
    "poffertjes",
-   "kibbeling",
    "oliebollen",
    "kroket"
   ]
@@ -25615,15 +24625,9 @@
   ],
   "a portuguese dish that is sweet": [
    "pastel de nata",
-   "arroz doce",
-   "pao de lo"
-  ],
-  "a portuguese dish eaten as a quick lunch in a cafe": [
-   "francesinha",
-   "bifana"
+   "arroz doce"
   ],
   "a portuguese dish with pork or chicken": [
-   "francesinha",
    "feijoada",
    "bifana",
    "leitao"
@@ -25699,8 +24703,7 @@
    "anticuchos",
    "cuy",
    "arroz con pollo",
-   "pachamanca",
-   "saltena"
+   "pachamanca"
   ],
   "a peruvian or andean dish with potatoes": [
    "lomo saltado",
@@ -25711,8 +24714,7 @@
   "a peruvian or andean dish typical of the high mountains": [
    "cuy",
    "pachamanca",
-   "humitas",
-   "saltena"
+   "humitas"
   ],
   "a peruvian or andean dish with meat or with potatoes": [
    "lomo saltado",
@@ -25723,8 +24725,7 @@
    "arroz con pollo",
    "salchipapas",
    "pachamanca",
-   "papa a la huancaina",
-   "saltena"
+   "papa a la huancaina"
   ]
  },
  "a colombian or venezuelan dish": {
@@ -25738,8 +24739,7 @@
    "bandeja paisa",
    "pabellon criollo",
    "hallaca",
-   "lechona",
-   "asado negro"
+   "lechona"
   ],
   "a colombian or venezuelan dish that is a soup": [
    "ajiaco",
@@ -25748,9 +24748,7 @@
   ],
   "a colombian or venezuelan dish fried in oil": [
    "empanada",
-   "patacones",
-   "tequenos",
-   "bunuelos"
+   "patacones"
   ]
  },
  "a caribbean dish": {
@@ -25792,16 +24790,11 @@
    "jambalaya",
    "crawfish etouffee"
   ],
-  "a cajun or creole dish eaten between bread": [
-   "po' boy",
-   "muffuletta"
-  ],
   "a cajun or creole dish with pork or sausage": [
    "gumbo",
    "jambalaya",
    "dirty rice",
-   "boudin",
-   "muffuletta"
+   "boudin"
   ]
  },
  "a tex-mex dish": {
@@ -25850,8 +24843,7 @@
  "a hawaiian or pacific dish": {
   "a hawaiian or pacific dish made with raw or salted fish": [
    "poke",
-   "lomi salmon",
-   "kokoda"
+   "lomi salmon"
   ],
   "a hawaiian or pacific dish with meat": [
    "loco moco",
@@ -25861,14 +24853,12 @@
   ],
   "a hawaiian or pacific dish that is sweet": [
    "haupia",
-   "malasada",
    "pavlova",
    "shave ice"
   ]
  },
  "a pakistani or bengali dish": {
   "a pakistani or bengali dish with meat": [
-   "nihari",
    "haleem",
    "biryani",
    "seekh kebab",
@@ -25877,23 +24867,20 @@
   ],
   "a pakistani or bengali dish with fish": [
    "macher jhol",
-   "shorshe ilish",
-   "chitol muitha"
+   "shorshe ilish"
   ],
   "a pakistani or bengali dish that is sweet": [
    "rasgulla",
    "mishti doi"
   ],
   "a pakistani or bengali dish with meat or with fish": [
-   "nihari",
    "haleem",
    "biryani",
    "seekh kebab",
    "macher jhol",
    "chapli kebab",
    "karahi",
-   "shorshe ilish",
-   "chitol muitha"
+   "shorshe ilish"
   ]
  },
  "a south indian dish": {
@@ -25921,7 +24908,6 @@
    "puttu"
   ],
   "a south indian dish that comes as a full rice plate": [
-   "hyderabadi biryani",
    "bisi bele bath",
    "pongal"
   ],
@@ -26011,20 +24997,11 @@
  "a pancake": {
   "a pancake that is large and thin": [
    "crepe",
-   "dosa",
    "pannenkoek",
-   "buckwheat galette",
-   "jianbing"
-  ],
-  "a pancake raised with yeast or sour batter": [
-   "blini",
-   "injera"
+   "buckwheat galette"
   ],
   "a pancake from East Asia": [
-   "okonomiyaki",
-   "hotteok",
    "scallion pancake",
-   "jianbing",
    "dorayaki"
   ]
  },
@@ -26035,8 +25012,7 @@
    "quattro formaggi",
    "sicilian pizza",
    "marinara",
-   "capricciosa",
-   "pizza al taglio"
+   "capricciosa"
   ],
   "a pizza from the United States": [
    "pepperoni pizza",
@@ -26048,8 +25024,7 @@
   "a pizza that is thick or cut in squares": [
    "deep-dish pizza",
    "sicilian pizza",
-   "detroit-style pizza",
-   "pizza al taglio"
+   "detroit-style pizza"
   ],
   "a pizza without meat": [
    "margherita pizza",
@@ -26148,8 +25123,7 @@
   ],
   "a dim sum dish that is sweet": [
    "sesame ball",
-   "custard bun",
-   "mango pudding"
+   "custard bun"
   ]
  },
  "a burger or hot dog": {
@@ -26258,11 +25232,6 @@
   ]
  },
  "a meatball or patty": {
-  "a meatball or patty from Turkey or its neighbors": [
-   "kofta",
-   "keftedes",
-   "cig kofte"
-  ],
   "a meatball or patty from Germany or Scandinavia": [
    "swedish meatball",
    "konigsberger klopse",
@@ -26273,7 +25242,6 @@
    "tsukune"
   ],
   "a meatball or patty that is flat": [
-   "crab cake",
    "frikadelle",
    "veggie patty",
    "salisbury steak",
@@ -26287,10 +25255,6 @@
    "boston cream",
    "old-fashioned doughnut"
   ],
-  "a doughnut or fried dough from Asia or Africa": [
-   "youtiao",
-   "mandazi"
-  ],
   "a doughnut or fried dough from Italy or Greece": [
    "bombolone",
    "loukoumades",
@@ -26301,11 +25265,6 @@
    "boston cream",
    "berliner",
    "bombolone"
-  ],
-  "a doughnut or fried dough long like a stick": [
-   "churro",
-   "cruller",
-   "youtiao"
   ]
  },
  "a chocolate confection": {
@@ -26331,18 +25290,12 @@
    "praline",
    "gianduja",
    "rocher",
-   "mendiant",
    "bark"
   ],
   "a chocolate confection that is flat": [
    "chocolate coin",
-   "mendiant",
    "bark",
    "mint thin"
-  ],
-  "a chocolate confection with nuts and that is flat": [
-   "mendiant",
-   "bark"
   ]
  },
  "an ice cream flavor": {
@@ -26488,8 +25441,7 @@
    "simnel cake",
    "colomba",
    "tsoureki",
-   "paska bread",
-   "carrot cake"
+   "paska bread"
   ],
   "an easter food sold as candy": [
    "marshmallow chick",
@@ -26515,13 +25467,10 @@
    "brioche bun",
    "hot cross bun",
    "milk bread roll",
-   "cinnamon roll",
-   "melonpan"
+   "cinnamon roll"
   ],
   "a bread roll or bun from East Asia": [
-   "bao bun",
    "milk bread roll",
-   "melonpan",
    "steamed bun"
   ]
  },
@@ -26539,8 +25488,7 @@
   ],
   "a loaf of bread from Italy": [
    "ciabatta",
-   "focaccia",
-   "altamura"
+   "focaccia"
   ],
   "a loaf of bread from France or from Italy": [
    "baguette",
@@ -26548,8 +25496,7 @@
    "brioche",
    "focaccia",
    "fougasse",
-   "pain de campagne",
-   "altamura"
+   "pain de campagne"
   ]
  },
  "a blue cheese": {
@@ -26563,10 +25510,6 @@
    "stilton",
    "shropshire blue",
    "cashel blue"
-  ],
-  "a blue cheese from Spain": [
-   "cabrales",
-   "valdeon"
   ],
   "a blue cheese that is soft and creamy": [
    "gorgonzola",
@@ -26586,14 +25529,6 @@
   "a blue cheese from France and made from cow milk": [
    "bleu d'auvergne",
    "fourme d'ambert"
-  ],
-  "a blue cheese from France or from Spain": [
-   "roquefort",
-   "cabrales",
-   "bleu d'auvergne",
-   "fourme d'ambert",
-   "saint agur",
-   "valdeon"
   ]
  },
  "a soft cheese": {
@@ -26686,7 +25621,6 @@
    "chevre",
    "valencay",
    "crottin de chavignol",
-   "humboldt fog",
    "garrotxa",
    "majorero",
    "sainte-maure"
@@ -26751,10 +25685,8 @@
  "a ham": {
   "a ham from Mediterranean countries": [
    "prosciutto di parma",
-   "jamon serrano",
    "jamon iberico",
-   "bayonne ham",
-   "san daniele"
+   "bayonne ham"
   ],
   "a ham that is smoked": [
    "black forest ham",
@@ -26767,21 +25699,14 @@
   ],
   "a ham from Italy": [
    "prosciutto di parma",
-   "san daniele",
    "speck"
   ],
   "a ham served in thin raw slices": [
    "prosciutto di parma",
-   "jamon serrano",
    "jamon iberico",
    "westphalian ham",
    "bayonne ham",
-   "san daniele",
    "speck"
-  ],
-  "a ham from Mediterranean countries and from Italy": [
-   "prosciutto di parma",
-   "san daniele"
   ],
   "a ham served in thin raw slices and that is smoked": [
    "westphalian ham",
@@ -26789,18 +25714,15 @@
   ],
   "a ham from Mediterranean countries or from the United States": [
    "prosciutto di parma",
-   "jamon serrano",
    "jamon iberico",
    "virginia ham",
    "bayonne ham",
-   "smithfield ham",
-   "san daniele"
+   "smithfield ham"
   ],
   "a ham from the United States or from Italy": [
    "prosciutto di parma",
    "virginia ham",
    "smithfield ham",
-   "san daniele",
    "speck"
   ]
  },
@@ -27113,15 +26035,12 @@
    "harissa",
    "sambal oelek",
    "gochujang",
-   "buffalo sauce",
-   "peri-peri sauce",
-   "salsa macha"
+   "buffalo sauce"
   ],
   "a mustard or hot sauce from Asia": [
    "sriracha",
    "sambal oelek",
-   "gochujang",
-   "chili crisp"
+   "gochujang"
   ],
   "a mustard or hot sauce from Europe": [
    "dijon mustard",
@@ -27130,9 +26049,7 @@
   ],
   "a mustard or hot sauce that contains visible seeds or bits": [
    "whole grain mustard",
-   "sweet bavarian mustard",
-   "chili crisp",
-   "salsa macha"
+   "sweet bavarian mustard"
   ],
   "a mustard or hot sauce from Asia or from Europe": [
    "dijon mustard",
@@ -27140,8 +26057,7 @@
    "english mustard",
    "sambal oelek",
    "gochujang",
-   "sweet bavarian mustard",
-   "chili crisp"
+   "sweet bavarian mustard"
   ]
  },
  "a pasta sauce": {
@@ -27192,8 +26108,7 @@
    "bechamel",
    "veloute",
    "espagnole",
-   "mornay",
-   "supreme"
+   "mornay"
   ],
   "a classic french sauce served cold": [
    "mayonnaise",
@@ -27294,7 +26209,6 @@
    "silken tofu",
    "tempeh",
    "smoked tofu",
-   "tofu skin",
    "soy chunks",
    "fried tofu puff",
    "textured vegetable protein"
@@ -27315,7 +26229,6 @@
    "silken tofu",
    "seitan",
    "tempeh",
-   "tofu skin",
    "fried tofu puff"
   ]
  },
@@ -27366,14 +26279,12 @@
    "cava",
    "asti spumante",
    "cremant",
-   "lambrusco",
    "sekt"
   ],
   "a white or sparkling wine from Italy": [
    "prosecco",
    "asti spumante",
-   "pinot grigio",
-   "lambrusco"
+   "pinot grigio"
   ],
   "a white or sparkling wine from France": [
    "champagne",
@@ -27387,8 +26298,7 @@
   ],
   "a white or sparkling wine with bubbles and from Italy": [
    "prosecco",
-   "asti spumante",
-   "lambrusco"
+   "asti spumante"
   ],
   "a white or sparkling wine from Italy or from France": [
    "champagne",
@@ -27397,8 +26307,7 @@
    "asti spumante",
    "cremant",
    "pinot grigio",
-   "sancerre",
-   "lambrusco"
+   "sancerre"
   ]
  },
  "a fortified or sweet wine": {
@@ -27417,8 +26326,7 @@
    "tokaji",
    "moscato d'asti",
    "vin santo",
-   "late harvest riesling",
-   "beerenauslese"
+   "late harvest riesling"
   ],
   "a fortified or sweet wine from Portugal or Spain": [
    "sherry",
@@ -27451,18 +26359,9 @@
   "a lager or pale beer from Germany or Bohemia": [
    "pilsner",
    "helles",
-   "dunkel",
    "bock",
-   "schwarzbier",
    "kolsch",
-   "marzen",
-   "doppelbock",
-   "zwickel"
-  ],
-  "a lager or pale beer that is dark": [
-   "dunkel",
-   "schwarzbier",
-   "doppelbock"
+   "marzen"
   ],
   "a lager or pale beer that is golden and light": [
    "pilsner",
@@ -27473,8 +26372,7 @@
   ],
   "a lager or pale beer brewed strong for Lent or autumn festivals": [
    "bock",
-   "marzen",
-   "doppelbock"
+   "marzen"
   ]
  },
  "an ale or stout": {
@@ -27485,26 +26383,17 @@
    "milk stout",
    "oatmeal stout"
   ],
-  "an ale or stout from Belgium": [
-   "saison",
-   "tripel",
-   "dubbel"
-  ],
   "an ale or stout from Britain or Ireland": [
-   "india pale ale",
    "porter",
    "brown ale",
    "milk stout",
    "scotch ale",
-   "barleywine",
    "bitter"
   ],
   "an ale or stout very strong in alcohol": [
    "imperial stout",
-   "tripel",
    "scotch ale",
-   "dubbel",
-   "barleywine"
+   "dubbel"
   ]
  },
  "a whisky or brandy": {
@@ -27653,8 +26542,7 @@
    "margarita",
    "daiquiri",
    "paloma",
-   "dark and stormy",
-   "tommy's margarita"
+   "dark and stormy"
   ],
   "a rum or tequila cocktail born in Cuba": [
    "mojito",
@@ -27704,34 +26592,11 @@
    "irish coffee"
   ]
  },
- "an alcohol-free cocktail": {
-  "an alcohol-free cocktail with mint and lime": [
-   "virgin mojito",
-   "nojito"
-  ],
-  "an alcohol-free cocktail red from grenadine or tomato": [
-   "shirley temple",
-   "roy rogers",
-   "virgin mary"
-  ],
-  "an alcohol-free cocktail with fruit juice": [
-   "shirley temple",
-   "arnold palmer",
-   "cinderella",
-   "virgin pina colada"
-  ],
-  "an alcohol-free cocktail named after a person": [
-   "shirley temple",
-   "roy rogers",
-   "arnold palmer"
-  ]
- },
  "an espresso drink": {
   "an espresso drink served in a very small cup": [
    "macchiato",
    "ristretto",
-   "doppio",
-   "espresso con panna"
+   "doppio"
   ],
   "an espresso drink mixed with much milk": [
    "cappuccino",
@@ -27762,8 +26627,7 @@
   "a black tea from India": [
    "darjeeling",
    "assam",
-   "nilgiri",
-   "masala chai"
+   "nilgiri"
   ],
   "a black tea from China": [
    "lapsang souchong",
@@ -27774,7 +26638,6 @@
   "a black tea with added flavor or spices": [
    "earl grey",
    "lapsang souchong",
-   "masala chai",
    "lady grey"
   ],
   "a black tea sold as a blend for the morning": [
@@ -27785,7 +26648,6 @@
    "assam",
    "english breakfast",
    "ceylon tea",
-   "masala chai",
    "irish breakfast"
   ],
   "a black tea from India or from China": [
@@ -27794,24 +26656,19 @@
    "lapsang souchong",
    "keemun",
    "nilgiri",
-   "masala chai",
    "yunnan red",
    "golden monkey"
   ]
  },
  "a green or oolong tea": {
   "a green or oolong tea from Japan": [
-   "sencha",
    "matcha",
    "genmaicha",
-   "hojicha",
    "gyokuro",
-   "bancha",
    "kukicha"
   ],
   "a green or oolong tea from mainland China": [
    "gunpowder tea",
-   "jasmine tea",
    "longjing",
    "tieguanyin",
    "biluochun",
@@ -27824,13 +26681,11 @@
   ],
   "a green or oolong tea ground or mixed with other things": [
    "matcha",
-   "jasmine tea",
    "genmaicha"
   ],
   "a green or oolong tea roasted": [
    "longjing",
    "genmaicha",
-   "hojicha",
    "da hong pao"
   ]
  },
@@ -28109,8 +26964,7 @@
   ],
   "a brimmed hat worn against strong sun": [
    "panama hat",
-   "sombrero",
-   "floppy hat"
+   "sombrero"
   ]
  },
  "a military hat": {
@@ -28124,13 +26978,11 @@
    "bearskin",
    "bicorne",
    "tricorne hat",
-   "czapka",
    "pickelhaube"
   ],
   "a military hat from before the First World War": [
    "bicorne",
    "tricorne hat",
-   "czapka",
    "pickelhaube"
   ]
  },
@@ -28141,7 +26993,6 @@
    "chador",
    "taqiyah",
    "burqa",
-   "tudong",
    "doppa"
   ],
   "a veil or religious headwear worn in the Catholic Church": [
@@ -28156,7 +27007,6 @@
    "wimple",
    "chador",
    "taqiyah",
-   "tudong",
    "nun's veil"
   ],
   "a veil or religious headwear that covers the face": [
@@ -28233,10 +27083,6 @@
    "sheath",
    "trumpet gown",
    "slip gown"
-  ],
-  "a wedding dress style that shows the lower legs": [
-   "tea-length dress",
-   "mini dress"
   ]
  },
  "a period dress": {
@@ -28250,7 +27096,6 @@
    "stola"
   ],
   "a period dress with a wide stiff skirt": [
-   "robe a la francaise",
    "crinoline gown",
    "bustle dress",
    "tudor gown",
@@ -28358,10 +27203,6 @@
    "high-top",
    "basketball shoe"
   ],
-  "a sneaker type that is simple with a rubber sole": [
-   "plimsoll",
-   "canvas shoe"
-  ],
   "a sneaker type with a thick or raised sole": [
    "chunky sneaker",
    "platform sneaker"
@@ -28417,7 +27258,6 @@
  "a wallet or small case": {
   "a wallet or small case for cash and bank cards": [
    "bifold wallet",
-   "money clip",
    "trifold wallet"
   ],
   "a wallet or small case that is flat and often of metal": [
@@ -28439,10 +27279,6 @@
    "aviator",
    "rimless"
   ],
-  "an eyeglass frame that is wider at the top corners": [
-   "cat-eye",
-   "butterfly frame"
-  ],
   "an eyeglass frame with a dark heavy upper line": [
    "clubmaster",
    "horn-rimmed"
@@ -28450,9 +27286,7 @@
  },
  "a jewelry chain": {
   "a jewelry chain that looks twisted or braided": [
-   "rope chain",
    "byzantine chain",
-   "wheat chain",
    "singapore chain"
   ],
   "a jewelry chain made of flat large links": [
@@ -28503,7 +27337,6 @@
   "a gem setting that lifts one stone up high": [
    "prong setting",
    "solitaire",
-   "cathedral setting",
    "claw setting"
   ],
   "a gem setting with metal all around the stone": [
@@ -28514,8 +27347,7 @@
    "pave",
    "channel setting",
    "halo setting",
-   "cluster setting",
-   "invisible setting"
+   "cluster setting"
   ]
  },
  "a fabric weave": {
@@ -28604,7 +27436,6 @@
  "a dining or side table": {
   "a dining or side table where many people can eat": [
    "trestle table",
-   "farmhouse table",
    "extension table",
    "refectory table"
   ],
@@ -28615,7 +27446,6 @@
    "card table"
   ],
   "a dining or side table small enough for a corner or wall": [
-   "nesting tables",
    "end table",
    "demilune table",
    "tea table"
@@ -28676,8 +27506,7 @@
  "a shelf or bookcase": {
   "a shelf or bookcase fixed without legs": [
    "floating shelf",
-   "wall-mounted shelf",
-   "picture ledge"
+   "wall-mounted shelf"
   ],
   "a shelf or bookcase that stands on the floor": [
    "ladder shelf",
@@ -28688,8 +27517,7 @@
   "a shelf or bookcase for something else than books": [
    "spice rack",
    "magazine rack",
-   "pantry shelf",
-   "shoe rack"
+   "pantry shelf"
   ],
   "a shelf or bookcase that fits an odd place": [
    "corner shelf",
@@ -28753,13 +27581,11 @@
    "chandelier",
    "pendant light",
    "lantern pendant",
-   "sputnik chandelier",
    "cluster pendant",
    "tiffany pendant"
   ],
   "a ceiling or wall light fixed to a vertical surface": [
    "wall sconce",
-   "picture light",
    "swing-arm light"
   ],
   "a ceiling or wall light hidden or level with the surface": [
@@ -28769,18 +27595,15 @@
   ],
   "a ceiling or wall light that directs light on something": [
    "track lighting",
-   "picture light",
    "swing-arm light"
   ],
   "a ceiling or wall light with many bulbs": [
    "chandelier",
    "track lighting",
-   "sputnik chandelier",
    "cluster pendant"
   ],
   "a ceiling or wall light with many bulbs and that hangs down": [
    "chandelier",
-   "sputnik chandelier",
    "cluster pendant"
   ]
  },
@@ -29050,7 +27873,6 @@
   ],
   "a spoon not made of plain steel": [
    "wooden spoon",
-   "caviar spoon",
    "chinese soup spoon"
   ]
  },
@@ -29134,11 +27956,6 @@
    "coupe",
    "tulip glass"
   ],
-  "a wine glass with a wide bowl for reds": [
-   "bordeaux glass",
-   "burgundy glass",
-   "balloon glass"
-  ],
   "a wine glass that is small for strong sweet drinks": [
    "port glass",
    "sherry copita",
@@ -29167,8 +27984,7 @@
   "a cocktail glass with a stem and an open top": [
    "martini glass",
    "margarita glass",
-   "coupe",
-   "nick and nora"
+   "coupe"
   ],
   "a cocktail glass that is tall and straight": [
    "highball",
@@ -29178,7 +27994,6 @@
   "a cocktail glass for tropical drinks": [
    "margarita glass",
    "hurricane glass",
-   "tiki mug",
    "sling glass"
   ],
   "a cocktail glass that is short": [
@@ -29187,7 +28002,6 @@
    "julep cup"
   ],
   "a cocktail glass made of metal or with a handle": [
-   "copper mug",
    "irish coffee glass",
    "julep cup"
   ]
@@ -29196,15 +28010,12 @@
   "a coffee maker heated on a stove": [
    "moka pot",
    "percolator",
-   "cezve",
    "neapolitan flip pot"
   ],
   "a coffee maker used by hand without electric power": [
    "french press",
    "chemex",
-   "aeropress",
-   "cold brew jar",
-   "pour-over cone"
+   "aeropress"
   ],
   "a coffee maker from Italy": [
    "moka pot",
@@ -29213,9 +28024,7 @@
   ],
   "a coffee maker mostly made of glass": [
    "french press",
-   "chemex",
-   "vacuum siphon",
-   "pour-over cone"
+   "chemex"
   ],
   "a coffee maker that needs electricity": [
    "espresso machine",
@@ -29225,8 +28034,7 @@
   "a coffee maker that makes coffee drop by drop through paper": [
    "drip machine",
    "chemex",
-   "aeropress",
-   "pour-over cone"
+   "aeropress"
   ]
  },
  "a tea utensil": {
@@ -29245,8 +28053,7 @@
    "matcha whisk",
    "kyusu",
    "tetsubin",
-   "tea bowl",
-   "chasen stand"
+   "tea bowl"
   ],
   "a tea utensil from China or from Japan": [
    "gaiwan",
@@ -29255,7 +28062,6 @@
    "yixing pot",
    "tetsubin",
    "tea bowl",
-   "chasen stand",
    "tea pet"
   ]
  },
@@ -29285,19 +28091,12 @@
  },
  "a corkscrew or opener": {
   "a corkscrew or opener for removing a cork from wine": [
-   "waiter's friend",
    "winged corkscrew",
    "lever corkscrew",
-   "electric corkscrew",
-   "twin-prong puller"
+   "electric corkscrew"
   ],
   "a corkscrew or opener for removing metal caps": [
    "bottle opener",
-   "church key",
-   "wall-mounted opener"
-  ],
-  "a corkscrew or opener that folds into a pocket": [
-   "waiter's friend",
    "church key"
   ]
  },
@@ -29432,12 +28231,7 @@
   "a razor or shaving item that makes or spreads lather": [
    "shaving brush",
    "shaving cream",
-   "shaving bowl",
-   "foam mug"
-  ],
-  "a razor or shaving item used on the skin afterwards": [
-   "styptic pencil",
-   "alum block"
+   "shaving bowl"
   ]
  },
  "a hair styling tool": {
@@ -29494,19 +28288,16 @@
  "a key": {
   "a key of an old type": [
    "skeleton key",
-   "bit key",
    "church door key"
   ],
   "a key for a vehicle": [
    "car key",
    "key fob",
-   "smart key",
    "valet key"
   ],
   "a key that contains electronics": [
    "key card",
-   "key fob",
-   "smart key"
+   "key fob"
   ],
   "a key used by many doors or guests": [
    "key card",
@@ -29523,8 +28314,7 @@
    "hex key",
    "piano key",
    "key fob",
-   "winding key",
-   "smart key"
+   "winding key"
   ]
  },
  "a bell": {
@@ -29535,8 +28325,7 @@
   "a bell worn by an animal or harness": [
    "cowbell",
    "sleigh bell",
-   "jingle bell",
-   "cat bell"
+   "jingle bell"
   ],
   "a bell that warns or calls people": [
    "ship's bell",
@@ -29547,8 +28336,7 @@
   "a bell that a hand can hold": [
    "sleigh bell",
    "dinner bell",
-   "jingle bell",
-   "cat bell"
+   "jingle bell"
   ]
  },
  "a trash or recycling container": {
@@ -29562,8 +28350,7 @@
   "a trash or recycling container kept inside a room": [
    "wastepaper basket",
    "pedal bin",
-   "diaper pail",
-   "paper basket"
+   "diaper pail"
   ],
   "a trash or recycling container for things that are used again": [
    "recycling bin",
@@ -29705,7 +28492,6 @@
    "graphite pencil",
    "colored pencil",
    "watercolor pencil",
-   "carpenter's pencil",
    "carbon pencil"
   ],
   "a pencil or drawing tool that is a bare stick of color": [
@@ -29718,10 +28504,6 @@
    "conte crayon",
    "wax crayon",
    "chalk"
-  ],
-  "a pencil or drawing tool for technical or building work": [
-   "mechanical pencil",
-   "carpenter's pencil"
   ],
   "a pencil or drawing tool known to the old masters": [
    "charcoal stick",
@@ -29991,7 +28773,6 @@
    "salmonella",
    "lactobacillus",
    "anthrax bacillus",
-   "tuberculosis bacillus",
    "listeria"
   ],
   "a bacterium shaped like a sphere": [
@@ -30012,7 +28793,6 @@
    "staphylococcus",
    "lactobacillus",
    "anthrax bacillus",
-   "tuberculosis bacillus",
    "listeria",
    "pneumococcus"
   ]
@@ -30217,12 +28997,10 @@
   ],
   "a bandage or dressing made of long or wide cloth": [
    "elastic bandage",
-   "triangular sling",
    "compression wrap"
   ],
   "a bandage or dressing for a broken or hurt arm": [
    "elastic bandage",
-   "triangular sling",
    "plaster cast"
   ],
   "a bandage or dressing that stops heavy bleeding": [
@@ -30247,8 +29025,7 @@
   ],
   "an orthopedic aid that replaces a limb": [
    "prosthetic leg",
-   "prosthetic hand",
-   "running blade"
+   "prosthetic hand"
   ]
  },
  "a diagnostic device": {
@@ -30595,8 +29372,7 @@
   ],
   "a desert landform that is flat": [
    "salt pan",
-   "playa",
-   "reg"
+   "playa"
   ],
   "a desert landform made of solid rock": [
    "yardang",
@@ -30641,7 +29417,6 @@
   "a valley or low land that is narrow with steep walls": [
    "gorge",
    "ravine",
-   "slot gorge",
    "gulch"
   ],
   "a valley or low land formed by a river": [
@@ -30742,8 +29517,7 @@
  "a grassland or open country": {
   "a grassland or open country from Africa": [
    "savanna",
-   "veld",
-   "fynbos"
+   "veld"
   ],
   "a grassland or open country from the Americas": [
    "prairie",
@@ -30767,7 +29541,6 @@
   ],
   "a grassland or open country with shrubs": [
    "heath",
-   "fynbos",
    "cerrado",
    "chaparral",
    "moor"
@@ -30781,7 +29554,6 @@
    "prairie",
    "pampas",
    "veld",
-   "fynbos",
    "cerrado",
    "chaparral",
    "llanos"
@@ -30808,8 +29580,7 @@
   ],
   "a lightning or electrical phenomenon that spreads sideways through the sky": [
    "forked lightning",
-   "sheet lightning",
-   "spider lightning"
+   "sheet lightning"
   ]
  },
  "a wind": {
@@ -30846,7 +29617,6 @@
   ],
   "a rain or wet weather with ice in it": [
    "freezing rain",
-   "hail shower",
    "sleet",
    "wintry mix"
   ],
@@ -30854,10 +29624,6 @@
    "drizzle",
    "mist",
    "fog drip"
-  ],
-  "a rain or wet weather that comes and goes quickly": [
-   "shower",
-   "sun shower"
   ],
   "a rain or wet weather dangerous for roads or forests": [
    "freezing rain",
@@ -30869,10 +29635,6 @@
   "a snow crystal that is a flat star with arms": [
    "stellar dendrite",
    "fernlike dendrite"
-  ],
-  "a snow crystal with long columns": [
-   "needle",
-   "bullet rosette"
   ],
   "a snow crystal with six sides and few details": [
    "sectored plate",
@@ -30960,10 +29722,6 @@
    "dobsonian",
    "cassegrain",
    "spotting scope"
-  ],
-  "a telescope or observatory that studies one special source": [
-   "solar observatory",
-   "neutrino detector"
   ]
  },
  "a satellite or probe type": {
@@ -31295,8 +30053,7 @@
   "a curve or line figure that repeats again and again": [
    "sine wave",
    "zigzag",
-   "cycloid",
-   "square wave"
+   "cycloid"
   ],
   "a curve or line figure described by the cut of a cone": [
    "parabola",
@@ -31307,10 +30064,6 @@
    "cardioid",
    "lemniscate",
    "koch curve"
-  ],
-  "a curve or line figure seen in sound or electric signals": [
-   "sine wave",
-   "square wave"
   ]
  },
  "a fractal or mathematical figure": {
@@ -31392,7 +30145,6 @@
  "a warning symbol": {
   "a warning symbol placed on dangerous substances": [
    "biohazard sign",
-   "radiation trefoil",
    "skull and crossbones",
    "flammable sign",
    "corrosive sign",
@@ -31405,7 +30157,6 @@
   ],
   "a warning symbol placed in a laboratory": [
    "biohazard sign",
-   "radiation trefoil",
    "flammable sign",
    "laser hazard sign",
    "corrosive sign"
@@ -31417,7 +30168,6 @@
   ],
   "a warning symbol placed on dangerous substances or placed beside a road": [
    "biohazard sign",
-   "radiation trefoil",
    "skull and crossbones",
    "flammable sign",
    "corrosive sign",
@@ -31428,7 +30178,6 @@
   ],
   "a warning symbol placed beside a road or placed in a laboratory": [
    "biohazard sign",
-   "radiation trefoil",
    "flammable sign",
    "laser hazard sign",
    "corrosive sign",
@@ -31567,10 +30316,6 @@
    "gift card",
    "casino chip",
    "subway token"
-  ],
-  "a means of payment used in earlier trade": [
-   "gold bar",
-   "cowrie shell"
   ],
   "a means of payment made of plastic or made of paper": [
    "banknote",
@@ -31994,8 +30739,7 @@
    "claymation",
    "cutout animation",
    "puppet animation",
-   "sand animation",
-   "lego film"
+   "sand animation"
   ],
   "an animation type made from drawn pictures": [
    "cel animation",
@@ -32056,7 +30800,6 @@
   "a comic or picture story printed in newspapers": [
    "comic strip",
    "political cartoon",
-   "single-panel cartoon",
    "sunday comics page"
   ],
   "a comic or picture story as long as a whole book": [
@@ -32074,8 +30817,7 @@
   ],
   "a comic or picture story with only one or a few pictures": [
    "comic strip",
-   "political cartoon",
-   "single-panel cartoon"
+   "political cartoon"
   ]
  },
  "a video game type": {
@@ -32111,13 +30853,7 @@
   ],
   "a book genre read for entertainment by adults": [
    "detective novel",
-   "romance novel",
-   "science fiction novel",
-   "thriller novel"
-  ],
-  "a book genre with crime or danger": [
-   "detective novel",
-   "thriller novel"
+   "romance novel"
   ]
  },
  "a poster style": {
@@ -32207,8 +30943,7 @@
  "a japanese mythical being": {
   "a japanese mythical being that lives in rivers or the sea": [
    "kappa",
-   "umibozu",
-   "ryu"
+   "umibozu"
   ],
   "a japanese mythical being that looks like an animal": [
    "kitsune",
@@ -32339,25 +31074,15 @@
    "fallen angel"
   ],
   "an angel or heavenly being from India": [
-   "apsara",
    "deva",
    "gandharva",
    "devi"
   ],
   "an angel or heavenly being that is female": [
    "valkyrie",
-   "apsara",
    "houri",
    "devi",
    "peri"
-  ],
-  "an angel or heavenly being who makes music or dances": [
-   "apsara",
-   "gandharva"
-  ],
-  "an angel or heavenly being from India and that is female": [
-   "apsara",
-   "devi"
   ],
   "an angel or heavenly being from Bible tradition or from India": [
    "archangel",
@@ -32365,7 +31090,6 @@
    "seraph",
    "guardian angel",
    "fallen angel",
-   "apsara",
    "deva",
    "gandharva",
    "devi"
@@ -32761,13 +31485,11 @@
   "a construction or model toy that copies a real means of transport": [
    "model train set",
    "model airplane",
-   "ship in a bottle",
    "slot car track"
   ],
   "a construction or model toy made of wood": [
    "building blocks",
    "lincoln logs",
-   "ship in a bottle",
    "tinkertoy"
   ],
   "a construction or model toy that moves by itself": [
@@ -33031,7 +31753,6 @@
   ],
   "a figure skating element that flows over the ice on an edge": [
    "death spiral",
-   "spiral sequence",
    "spread eagle"
   ],
   "a figure skating element that takes off from the back edge": [
@@ -33050,7 +31771,6 @@
   "a skateboard or snowboard trick along a rail or edge": [
    "grind",
    "nose slide",
-   "fifty-fifty",
    "boardslide",
    "backside tail slide"
   ],
@@ -33229,10 +31949,6 @@
   "a referee or sports official seen at a race": [
    "timekeeper",
    "starter"
-  ],
-  "a referee or sports official seen at a soccer match": [
-   "linesman",
-   "video assistant"
   ],
   "a referee or sports official seen at a boxing match": [
    "timekeeper",
@@ -33466,7 +32182,6 @@
   "a race type run by animals": [
    "horse race",
    "sled dog race",
-   "greyhound race",
    "camel race"
   ],
   "a race type on wheels": [
@@ -33487,7 +32202,6 @@
   ],
   "a race type with betting": [
    "horse race",
-   "greyhound race",
    "camel race"
   ],
   "a race type run on foot or run by animals": [
@@ -33498,7 +32212,6 @@
    "sled dog race",
    "obstacle race",
    "hurdles race",
-   "greyhound race",
    "camel race"
   ]
  },
@@ -33613,8 +32326,7 @@
   "an african musical instrument with strings": [
    "kora",
    "ngoni",
-   "krar",
-   "oud"
+   "krar"
   ],
   "an african musical instrument that is shaken": [
    "shekere",
@@ -33994,30 +32706,6 @@
    "treetop walk"
   ]
  },
- "a zoo or aquarium enclosure": {
-  "a zoo or aquarium enclosure filled with water": [
-   "shark tank",
-   "touch pool",
-   "seal basin",
-   "jellyfish cylinder"
-  ],
-  "a zoo or aquarium enclosure for large mammals": [
-   "monkey island",
-   "elephant enclosure",
-   "seal basin",
-   "lion pit",
-   "savanna exhibit"
-  ],
-  "a zoo or aquarium enclosure behind glass": [
-   "shark tank",
-   "insectarium",
-   "jellyfish cylinder"
-  ],
-  "a zoo or aquarium enclosure for animals that climb or fly": [
-   "aviary",
-   "monkey island"
-  ]
- },
  "a hotel or lodging type": {
   "a hotel or lodging type cheap and shared with other guests": [
    "hostel",
@@ -34175,24 +32863,20 @@
   "a dome or vault that rises over a round or oval plan": [
    "onion dome",
    "saucer dome",
-   "pendentive dome",
-   "melon dome"
+   "pendentive dome"
   ],
   "a dome or vault that covers a long hall": [
    "barrel vault",
    "groin vault",
    "rib vault",
-   "fan vault",
-   "net vault"
+   "fan vault"
   ],
   "a dome or vault found in Gothic churches": [
    "rib vault",
-   "fan vault",
-   "net vault"
+   "fan vault"
   ],
   "a dome or vault found in Islamic or Eastern buildings": [
    "onion dome",
-   "melon dome",
    "muqarnas vault"
   ],
   "a dome or vault made from many small flat or curved faces": [
@@ -34210,15 +32894,12 @@
   "a staircase that is straight": [
    "fire escape",
    "alternating tread stairs",
-   "attic ladder stairs",
-   "stone steps",
    "escalator"
   ],
   "a staircase that saves space": [
    "spiral staircase",
    "winder stairs",
-   "alternating tread stairs",
-   "attic ladder stairs"
+   "alternating tread stairs"
   ],
   "a staircase that impresses visitors": [
    "grand staircase",
@@ -34226,28 +32907,14 @@
    "split staircase",
    "curved staircase"
   ],
-  "a staircase outside a building": [
-   "fire escape",
-   "stone steps"
-  ],
   "a staircase that turns around a bend or that is straight": [
    "spiral staircase",
    "helical staircase",
    "winder stairs",
    "fire escape",
    "alternating tread stairs",
-   "attic ladder stairs",
-   "stone steps",
    "curved staircase",
    "escalator"
-  ],
-  "a staircase that turns around a bend or that saves space": [
-   "spiral staircase",
-   "helical staircase",
-   "winder stairs",
-   "alternating tread stairs",
-   "attic ladder stairs",
-   "curved staircase"
   ],
   "a staircase that turns around a bend or that impresses visitors": [
    "spiral staircase",
@@ -34263,8 +32930,6 @@
    "winder stairs",
    "fire escape",
    "alternating tread stairs",
-   "attic ladder stairs",
-   "stone steps",
    "escalator"
   ],
   "a staircase that is straight or that impresses visitors": [
@@ -34273,8 +32938,6 @@
    "split staircase",
    "fire escape",
    "alternating tread stairs",
-   "attic ladder stairs",
-   "stone steps",
    "curved staircase",
    "escalator"
   ],
@@ -34285,7 +32948,6 @@
    "split staircase",
    "winder stairs",
    "alternating tread stairs",
-   "attic ladder stairs",
    "curved staircase"
   ]
  },
@@ -34323,15 +32985,10 @@
   ]
  },
  "a balcony or porch": {
-  "a balcony or porch too small to stand on": [
-   "juliet balcony",
-   "french balcony"
-  ],
   "a balcony or porch for sleeping or eating outdoors": [
    "screened porch",
    "deck",
-   "terrace",
-   "roof terrace"
+   "terrace"
   ],
   "a balcony or porch with a roof on columns": [
    "veranda",
@@ -34350,7 +33007,6 @@
    "flemish bond",
    "english bond",
    "stack bond",
-   "soldier course",
    "header bond"
   ],
   "a brick or stone pattern laid with natural blocks": [
@@ -34431,7 +33087,6 @@
    "machiya",
    "minka",
    "ryokan",
-   "kominka farmhouse",
    "tatami room"
   ]
  },
@@ -34648,9 +33303,7 @@
    "slotted",
    "torx",
    "square drive",
-   "allen socket",
-   "security star",
-   "pozidriv"
+   "security star"
   ],
   "a screw or bolt head turned from outside with a wrench": [
    "hex head",
@@ -34671,7 +33324,6 @@
    "spade bit",
    "hole saw",
    "forstner bit",
-   "auger bit",
    "brad point bit"
   ],
   "a drill bit used for brick and stone": [
@@ -34685,7 +33337,6 @@
    "spade bit",
    "hole saw",
    "forstner bit",
-   "auger bit",
    "diamond core bit"
   ],
   "a drill bit for metal": [
@@ -34699,7 +33350,6 @@
    "hole saw",
    "forstner bit",
    "step bit",
-   "auger bit",
    "diamond core bit",
    "center drill"
   ]
@@ -34755,7 +33405,6 @@
  "a pocket or outdoor knife": {
   "a pocket or outdoor knife that folds": [
    "swiss army knife",
-   "multitool",
    "butterfly knife",
    "switchblade",
    "penknife",
@@ -34767,13 +33416,11 @@
    "hunting knife",
    "dive knife",
    "survival knife",
-   "fillet knife",
    "throwing knife",
    "skinning knife"
   ],
   "a pocket or outdoor knife used on fish or game": [
    "hunting knife",
-   "fillet knife",
    "skinning knife"
   ],
   "a pocket or outdoor knife with several blades or tools": [
@@ -34818,22 +33465,13 @@
   ]
  },
  "a rake or soil tool": {
-  "a rake or soil tool that cuts weeds just below the surface": [
-   "dutch hoe",
-   "collinear hoe"
-  ],
   "a rake or soil tool that loosens the ground": [
    "hand cultivator",
-   "garden fork",
-   "rotary tiller",
-   "lawn aerator",
    "broadfork"
   ],
   "a rake or soil tool for removing unwanted plants": [
    "dutch hoe",
-   "weed puller",
-   "dandelion fork",
-   "collinear hoe"
+   "dandelion fork"
   ],
   "a rake or soil tool for leaves and smooth beds": [
    "leaf rake",
@@ -35086,7 +33724,6 @@
    "usb plug",
    "hdmi plug",
    "ethernet plug",
-   "lightning connector",
    "displayport"
   ],
   "an electrical connector used for sound equipment": [
@@ -35212,8 +33849,7 @@
    "noise-canceling headphones",
    "gaming headset",
    "on-ear headphones",
-   "studio headphones",
-   "aviation headset"
+   "studio headphones"
   ],
   "a headphone or earphone that sits in the ear canal": [
    "earbuds",
@@ -35222,8 +33858,7 @@
   ],
   "a headphone or earphone with a microphone arm": [
    "gaming headset",
-   "call center headset",
-   "aviation headset"
+   "call center headset"
   ]
  },
  "a loudspeaker or amplifier": {
@@ -35255,13 +33890,11 @@
   ],
   "a microphone worn by the speaker": [
    "lavalier",
-   "headset microphone",
-   "throat microphone"
+   "headset microphone"
   ],
   "a microphone used in film and television": [
    "lavalier",
-   "shotgun microphone",
-   "boom microphone"
+   "shotgun microphone"
   ],
   "a microphone used by singers on stage": [
    "dynamic microphone",
@@ -35271,10 +33904,6 @@
   "a microphone used by people at a home computer": [
    "headset microphone",
    "usb microphone"
-  ],
-  "a microphone that picks up vibration from a body or object": [
-   "contact microphone",
-   "throat microphone"
   ],
   "a microphone used in recording rooms or used by singers on stage": [
    "condenser microphone",
@@ -35379,7 +34008,6 @@
    "nine-volt battery",
    "d cell",
    "zinc-carbon cell",
-   "lantern battery",
    "hearing aid battery"
   ],
   "a battery that can be charged again": [
@@ -35528,10 +34156,6 @@
    "pony car",
    "lowrider"
   ],
-  "a classic car style that is very small": [
-   "bubble car",
-   "microcar"
-  ],
   "a classic car style with an open top": [
    "roadster",
    "touring car",
@@ -35550,13 +34174,11 @@
  "a wheel or rim": {
   "a wheel or rim with thin metal rods": [
    "spoked wheel",
-   "wire wheel",
-   "tension wheel"
+   "wire wheel"
   ],
   "a wheel or rim for cars": [
    "alloy wheel",
    "steel wheel",
-   "mag wheel",
    "wire wheel"
   ],
   "a wheel or rim from the time before motors": [
@@ -35568,8 +34190,7 @@
   "a wheel or rim for bicycles": [
    "spoked wheel",
    "disc wheel",
-   "training wheel",
-   "tension wheel"
+   "training wheel"
   ],
   "a wheel or rim for cars or for bicycles": [
    "spoked wheel",
@@ -35577,9 +34198,7 @@
    "steel wheel",
    "disc wheel",
    "training wheel",
-   "mag wheel",
-   "wire wheel",
-   "tension wheel"
+   "wire wheel"
   ]
  },
  "a van or bus type": {
@@ -35816,8 +34435,7 @@
    "dugout canoe",
    "outrigger canoe",
    "umiak",
-   "paddleboard",
-   "rafting boat"
+   "paddleboard"
   ],
   "a rowing or paddle boat moved with oars": [
    "rowboat",
@@ -35841,8 +34459,7 @@
   ],
   "a rowing or paddle boat used on wild water": [
    "canoe",
-   "kayak",
-   "rafting boat"
+   "kayak"
   ]
  },
  "a sailboat type": {
@@ -35895,7 +34512,6 @@
   "a fishing boat used for fun with a rod": [
    "bass boat",
    "center console boat",
-   "sport fisherman",
    "fly fishing drift boat"
   ],
   "a fishing boat for shellfish": [
@@ -36158,8 +34774,7 @@
    "reconnaissance plane",
    "transport plane",
    "trainer jet",
-   "tanker plane",
-   "early warning plane"
+   "tanker plane"
   ]
  },
  "a helicopter or drone type": {
@@ -36214,8 +34829,7 @@
    "round parachute",
    "ram-air parachute",
    "reserve chute",
-   "drogue chute",
-   "base canopy"
+   "drogue chute"
   ],
   "an air sport item worn on the body": [
    "wingsuit",
@@ -36233,8 +34847,7 @@
   "an astronaut's item worn outside the craft": [
    "space suit",
    "moon boots",
-   "space helmet",
-   "golden visor"
+   "space helmet"
   ],
   "an astronaut's item used inside the station every day": [
    "freeze-dried food pouch",
@@ -36245,10 +34858,6 @@
    "moon boots",
    "tether",
    "manned maneuvering unit"
-  ],
-  "an astronaut's item worn on the head": [
-   "space helmet",
-   "golden visor"
   ]
  },
  "a tank or armored vehicle": {
@@ -36261,12 +34870,10 @@
    "light tank",
    "heavy tank",
    "tank destroyer",
-   "flame tank",
    "amphibious tank",
    "bridge-laying tank"
   ],
   "a tank or armored vehicle with a special task for engineers": [
-   "flame tank",
    "mine-resistant truck",
    "bridge-laying tank"
   ],
@@ -36278,7 +34885,6 @@
    "light tank",
    "heavy tank",
    "tank destroyer",
-   "flame tank",
    "half-track",
    "armored train"
   ]
@@ -36363,8 +34969,7 @@
  "a blacksmith's tool": {
   "a blacksmith's tool on which hot iron is shaped": [
    "anvil",
-   "swage block",
-   "hardy tool"
+   "swage block"
   ],
   "a blacksmith's tool struck or used to strike": [
    "forging hammer",
@@ -36379,13 +34984,8 @@
   ]
  },
  "a glassblower's tool": {
-  "a glassblower's tool that is a long rod": [
-   "blowpipe",
-   "gathering iron"
-  ],
   "a glassblower's tool for shaping the soft mass": [
    "jacks",
-   "wooden block",
    "diamond shears",
    "wet newspaper pad",
    "graphite paddle"
@@ -36464,7 +35064,6 @@
  "a stonemason's tool": {
   "a stonemason's tool that splits or cuts blocks": [
    "bolster",
-   "pitching tool",
    "brick hammer",
    "feather and wedge",
    "stone saw"
@@ -36482,22 +35081,16 @@
   ],
   "a stonemason's tool that is struck or strikes": [
    "bolster",
-   "pitching tool",
    "bush hammer",
    "brick hammer",
    "dummy mallet"
   ],
   "a stonemason's tool that splits a block": [
-   "pitching tool",
    "feather and wedge",
    "stone saw"
   ]
  },
  "a shoemaker's tool": {
-  "a shoemaker's tool needed for sewing": [
-   "awl",
-   "waxed thread"
-  ],
   "a shoemaker's tool with a sharp blade": [
    "skiving knife",
    "clicking knife",
@@ -36530,7 +35123,6 @@
   ],
   "a leatherworker's tool that decorates or smooths": [
    "edge beveler",
-   "stamp set",
    "slicker",
    "creaser"
   ],
@@ -36576,10 +35168,6 @@
   ]
  },
  "a watchmaker's tool": {
-  "a watchmaker's tool for touching very small parts": [
-   "tweezers",
-   "finger cots"
-  ],
   "a watchmaker's tool that removes or sets tiny pins and pointers": [
    "tweezers",
    "spring bar tool"
@@ -36647,7 +35235,6 @@
    "hem gauge"
   ],
   "a tailor's item for ironing": [
-   "pressing ham",
    "sleeve board",
    "clapper"
   ],
@@ -36655,10 +35242,6 @@
    "pinking shears",
    "buttonhole scissors",
    "seam ripper"
-  ],
-  "a tailor's item with the form of a body part": [
-   "pressing ham",
-   "sleeve board"
   ]
  },
  "a hairdresser's item": {
@@ -36698,33 +35281,7 @@
   ],
   "a bartender's item for frozen cubes": [
    "ice tongs",
-   "ice bucket",
-   "lewis bag"
-  ]
- },
- "a barista's item": {
-  "a barista's item used around the ground coffee in the machine": [
-   "tamper",
-   "portafilter",
-   "knock box",
-   "puck screen",
-   "distribution tool"
-  ],
-  "a barista's item for foam and milk": [
-   "latte art pen",
-   "thermometer"
-  ],
-  "a barista's item for milk": [
-   "latte art pen",
-   "thermometer",
-   "frothing wand"
-  ],
-  "a barista's item held in the hand": [
-   "tamper",
-   "latte art pen",
-   "group head brush",
-   "distribution tool",
-   "cupping spoon"
+   "ice bucket"
   ]
  },
  "a baker's tool": {
@@ -36789,7 +35346,6 @@
    "floral foam",
    "florist wire",
    "floral tape",
-   "pin frog",
    "wreath frame"
   ],
   "a florist's supply for making the bunch look like a gift": [
@@ -36831,10 +35387,6 @@
    "total station",
    "octant",
    "cross-staff"
-  ],
-  "a surveyor's or sailor's instrument for depth or speed at sea": [
-   "sounding line",
-   "logline"
   ]
  },
  "a cowboy's item": {
@@ -36854,7 +35406,6 @@
   ],
   "a cowboy's item for nights on the trail": [
    "bedroll",
-   "tin coffee pot",
    "canteen"
   ],
   "a cowboy's item used to control cattle": [
@@ -36877,8 +35428,7 @@
   ],
   "a pirate's item worn as clothing": [
    "eye patch",
-   "tricorne hat",
-   "striped shirt"
+   "tricorne hat"
   ],
   "a pirate's item that belongs to a rich catch": [
    "treasure chest",
@@ -36895,17 +35445,11 @@
  "a detective or spy gadget": {
   "a detective or spy gadget used at the scene of a crime": [
    "magnifying glass",
-   "fingerprint powder",
-   "evidence bag"
+   "fingerprint powder"
   ],
   "a detective or spy gadget that records other people in secret": [
    "hidden camera",
-   "bug",
-   "parabolic microphone"
-  ],
-  "a detective or spy gadget for secret messages": [
-   "invisible ink",
-   "cipher disk"
+   "bug"
   ],
   "a detective or spy gadget for seeing more than the eye": [
    "magnifying glass",
@@ -36953,8 +35497,7 @@
   ],
   "a viking object from daily life at home": [
    "drinking horn",
-   "bone comb",
-   "spindle whorl"
+   "bone comb"
   ],
   "a viking object made of wood": [
    "longship",
@@ -36971,8 +35514,6 @@
   ],
   "a samurai object that protects the body or face": [
    "kabuto",
-   "menpo",
-   "do cuirass",
    "sode",
    "kote"
   ],
@@ -37116,15 +35657,13 @@
   ],
   "an ancient writing surface made from an animal": [
    "parchment scroll",
-   "oracle bone",
-   "vellum codex"
+   "oracle bone"
   ]
  },
  "an old household gadget": {
   "an old household gadget for making food or drink": [
    "butter churn",
    "coffee grinder",
-   "bread toaster fork",
    "ice cream crank"
   ],
   "an old household gadget for cloth and laundry": [
@@ -37144,7 +35683,6 @@
   "an old communication object that is seen from far away": [
    "semaphore tower",
    "signal fire",
-   "morse lamp",
    "heliograph"
   ],
   "an old communication object heard instead of seen": [
@@ -37165,8 +35703,7 @@
   "a currency of the past that was not made of metal": [
    "cowrie shell",
    "stone wheel money",
-   "wampum",
-   "tea brick"
+   "wampum"
   ],
   "a currency of the past replaced by the euro": [
    "french franc",
@@ -37189,7 +35726,6 @@
   ],
   "a currency of the past from China or the Pacific": [
    "stone wheel money",
-   "tea brick",
    "spade money"
   ]
  },
@@ -37332,8 +35868,7 @@
   "a martial artist who wears gloves": [
    "boxer",
    "kickboxer",
-   "muay thai fighter",
-   "mma fighter"
+   "muay thai fighter"
   ],
   "a martial artist who trains in a Japanese art": [
    "karateka",
@@ -37357,14 +35892,6 @@
    "kendoka",
    "ninja"
   ],
-  "a martial artist who wears gloves or who strikes with kicks": [
-   "boxer",
-   "karateka",
-   "taekwondo fighter",
-   "muay thai fighter",
-   "capoeirista",
-   "mma fighter"
-  ],
   "a martial artist who wears gloves or who uses a weapon": [
    "boxer",
    "kickboxer",
@@ -37372,7 +35899,6 @@
    "kung fu monk",
    "muay thai fighter",
    "kendoka",
-   "mma fighter",
    "ninja"
   ],
   "a martial artist who strikes with kicks or who uses a weapon": [
@@ -37531,7 +36057,6 @@
   ],
   "a climbing knot that joins two ends": [
    "double fisherman's",
-   "water knot",
    "flat overhand bend"
   ],
   "a climbing knot that forms a loop or that joins two ends": [
@@ -37539,7 +36064,6 @@
    "alpine butterfly",
    "bowline",
    "double fisherman's",
-   "water knot",
    "flat overhand bend"
   ]
  },
@@ -37574,22 +36098,16 @@
  "a necktie knot": {
   "a necktie knot that is small and simple": [
    "four-in-hand",
-   "pratt",
    "kelvin",
    "oriental",
    "victoria"
   ],
   "a necktie knot with an unusual decorative pattern": [
-   "eldredge",
    "trinity",
-   "van wijk",
    "cafe knot"
   ],
   "a necktie knot that is named after a person": [
-   "pratt",
-   "van wijk",
    "kelvin",
-   "balthus",
    "victoria"
   ],
   "a necktie knot that is not made with a long tie": [
@@ -37603,22 +36121,9 @@
    "candle fold",
    "crown fold"
   ],
-  "a napkin or towel fold that holds something": [
-   "pocket fold",
-   "envelope fold",
-   "cutlery pouch"
-  ],
   "a napkin or towel fold shaped like an animal": [
    "elephant",
    "bunny fold"
-  ],
-  "a napkin or towel fold that stands upright or that holds something": [
-   "bishop's hat",
-   "pocket fold",
-   "candle fold",
-   "envelope fold",
-   "crown fold",
-   "cutlery pouch"
   ]
  },
  "an origami model": {
@@ -37644,14 +36149,12 @@
  "a triggerfish or puffer": {
   "a triggerfish or puffer with a locking back spine": [
    "clown triggerfish",
-   "picasso triggerfish",
    "queen triggerfish",
    "titan triggerfish",
    "redtooth triggerfish"
   ],
   "a triggerfish or puffer that swells up like a ball": [
    "porcupinefish",
-   "dog-faced puffer",
    "spotted puffer",
    "fugu",
    "burrfish"
@@ -37665,10 +36168,8 @@
  "a grouper or snapper": {
   "a grouper or snapper with thick lips": [
    "goliath grouper",
-   "coral trout",
    "nassau grouper",
    "black grouper",
-   "potato cod",
    "dusky grouper",
    "leopard grouper"
   ],
@@ -37688,28 +36189,18 @@
    "stonefish",
    "devil scorpionfish",
    "leafy scorpionfish",
-   "zebra lionfish",
-   "dwarf lionfish",
    "rhinopias"
   ],
   "a scorpionfish or anglerfish that lures prey": [
-   "humpback anglerfish",
    "frogfish",
    "monkfish",
-   "deep-sea football fish",
    "batfish",
    "warty frogfish"
   ],
   "a scorpionfish or anglerfish with venomous fins": [
    "lionfish",
    "stonefish",
-   "devil scorpionfish",
-   "zebra lionfish",
-   "dwarf lionfish"
-  ],
-  "a scorpionfish or anglerfish of the deep sea": [
-   "humpback anglerfish",
-   "monkfish"
+   "devil scorpionfish"
   ],
   "a scorpionfish or anglerfish that looks like a stone or plant": [
    "leafy scorpionfish",
@@ -37722,8 +36213,7 @@
   "a goby or damselfish from the goby group": [
    "firefish",
    "neon goby",
-   "yellow watchman goby",
-   "shrimp goby"
+   "yellow watchman goby"
   ],
   "a goby or damselfish from the damsel family": [
    "sergeant major",
@@ -37751,8 +36241,7 @@
   "a shark species that rests on the sea floor": [
    "nurse shark",
    "wobbegong",
-   "leopard shark",
-   "zebra shark"
+   "leopard shark"
   ],
   "a shark species that filters tiny food from the water": [
    "whale shark",
@@ -37771,8 +36260,7 @@
   "a shark species with spots or stripes": [
    "tiger shark",
    "whale shark",
-   "leopard shark",
-   "zebra shark"
+   "leopard shark"
   ]
  },
  "a jellyfish species": {
@@ -37796,7 +36284,6 @@
    "tiger prawn",
    "norway lobster",
    "european lobster",
-   "louisiana crawfish",
    "whiteleg shrimp"
   ],
   "a lobster or shrimp species without large claws": [
@@ -37812,7 +36299,6 @@
  },
  "a clam or shell species": {
   "a clam or shell species eaten by people": [
-   "pacific oyster",
    "blue mussel",
    "bay scallop",
    "razor clam",
@@ -37830,11 +36316,9 @@
   ],
   "a clam or shell species from tropical seas": [
    "giant clam",
-   "pearl oyster",
-   "thorny oyster"
+   "pearl oyster"
   ],
   "a clam or shell species that fixes itself to rocks or ropes": [
-   "pacific oyster",
    "blue mussel",
    "zebra mussel"
   ]
@@ -37842,7 +36326,6 @@
  "a grasshopper or cricket species": {
   "a grasshopper or cricket species with short feelers": [
    "migratory locust",
-   "desert locust",
    "lubber grasshopper",
    "spur-throated grasshopper"
   ],
@@ -37851,10 +36334,6 @@
    "mole cricket",
    "camel cricket",
    "tree cricket"
-  ],
-  "a grasshopper or cricket species that damages crops in swarms": [
-   "migratory locust",
-   "desert locust"
   ],
   "a grasshopper or cricket species with very long feelers": [
    "katydid",
@@ -37886,7 +36365,6 @@
    "leaf insect",
    "indian stick insect",
    "titan stick insect",
-   "jungle nymph",
    "lord howe stick insect"
   ],
   "a mantis or stick insect that looks like a leaf or flower": [
@@ -37896,27 +36374,7 @@
   "a mantis or stick insect longer than a hand": [
    "giant prickly stick insect",
    "titan stick insect",
-   "jungle nymph",
    "lord howe stick insect"
-  ]
- },
- "a longhorn or jewel beetle": {
-  "a longhorn or jewel beetle with very long feelers": [
-   "titan beetle",
-   "asian longhorn",
-   "rosalia longicorn",
-   "harlequin beetle",
-   "musk beetle",
-   "sabertooth longhorn",
-   "wasp beetle",
-   "great capricorn beetle"
-  ],
-  "a longhorn or jewel beetle with a metallic body": [
-   "emerald ash borer",
-   "giant jewel beetle",
-   "golden buprestid",
-   "flame buprestid",
-   "two-lined chestnut borer"
   ]
  },
  "a caterpillar": {
@@ -37924,19 +36382,16 @@
    "woolly bear",
    "processionary caterpillar",
    "saddleback caterpillar",
-   "puss caterpillar",
-   "gypsy moth caterpillar"
+   "puss caterpillar"
   ],
   "a caterpillar that damages crops or trees": [
    "tomato hornworm",
    "cabbage looper",
-   "gypsy moth caterpillar",
    "fall armyworm"
   ],
   "a caterpillar with bold rings or stripes": [
    "monarch caterpillar",
-   "swallowtail caterpillar",
-   "cinnabar caterpillar"
+   "swallowtail caterpillar"
   ],
   "a caterpillar with stinging hairs": [
    "processionary caterpillar",
@@ -37947,30 +36402,7 @@
    "woolly bear",
    "tomato hornworm",
    "silkworm",
-   "cinnabar caterpillar",
    "hickory horned devil"
-  ]
- },
- "a scorpion or centipede": {
-  "a scorpion or centipede with claws and a curved tail": [
-   "emperor scorpion",
-   "deathstalker",
-   "bark scorpion",
-   "flat rock scorpion",
-   "asian forest scorpion",
-   "red scorpion of india"
-  ],
-  "a scorpion or centipede with a sting that can kill people": [
-   "bark scorpion",
-   "fat-tailed scorpion",
-   "red scorpion of india"
-  ],
-  "a scorpion or centipede with many pairs of legs": [
-   "giant desert centipede",
-   "amazonian giant centipede",
-   "stone centipede",
-   "vietnamese centipede",
-   "blue tiger centipede"
   ]
  },
  "a squirrel or chipmunk species": {
@@ -37985,8 +36417,6 @@
   ],
   "a squirrel or chipmunk species that digs burrows": [
    "thirteen-lined ground squirrel",
-   "alpine marmot",
-   "black-tailed prairie dog",
    "arctic ground squirrel",
    "groundhog",
    "california ground squirrel"
@@ -37995,7 +36425,6 @@
    "eastern gray squirrel",
    "thirteen-lined ground squirrel",
    "fox squirrel",
-   "black-tailed prairie dog",
    "groundhog",
    "eastern chipmunk",
    "douglas squirrel"
@@ -38015,7 +36444,6 @@
   ],
   "a squirrel or chipmunk species from North America and that digs burrows": [
    "thirteen-lined ground squirrel",
-   "black-tailed prairie dog",
    "groundhog"
   ],
   "a squirrel or chipmunk species from North America or from Asia": [
@@ -38024,7 +36452,6 @@
    "indian giant squirrel",
    "thirteen-lined ground squirrel",
    "fox squirrel",
-   "black-tailed prairie dog",
    "prevost's squirrel",
    "groundhog",
    "eastern chipmunk",
@@ -38079,7 +36506,6 @@
    "sugar glider",
    "common brushtail",
    "honey possum",
-   "greater glider",
    "cuscus"
   ]
  },
@@ -38088,38 +36514,18 @@
    "axolotl",
    "giant japanese salamander",
    "olm",
-   "hellbender",
-   "mudpuppy"
-  ],
-  "a salamander species from Europe": [
-   "fire salamander",
-   "alpine newt",
-   "smooth newt"
+   "hellbender"
   ],
   "a salamander species from North America": [
    "axolotl",
    "tiger salamander",
    "red-backed salamander",
    "hellbender",
-   "mudpuppy",
    "marbled salamander"
   ],
   "a salamander species with bright yellow or orange marks": [
    "fire salamander",
-   "tiger salamander",
-   "alpine newt",
-   "emperor newt"
-  ],
-  "a salamander species from Europe or from North America": [
-   "axolotl",
-   "fire salamander",
-   "tiger salamander",
-   "red-backed salamander",
-   "hellbender",
-   "alpine newt",
-   "mudpuppy",
-   "marbled salamander",
-   "smooth newt"
+   "tiger salamander"
   ]
  },
  "a mild snake species": {
@@ -38136,8 +36542,7 @@
    "grass snake",
    "smooth snake",
    "aesculapian snake",
-   "dice snake",
-   "viperine snake"
+   "dice snake"
   ]
  },
  "a sheep breed type": {
@@ -38239,8 +36644,7 @@
    "cattleya",
    "oncidium",
    "masdevallia",
-   "miltoniopsis",
-   "dracula orchid"
+   "miltoniopsis"
   ],
   "an orchid genus or type that grows in European or northern soil": [
    "lady's slipper",
@@ -38446,10 +36850,6 @@
    "wonton soup",
    "udon soup",
    "beef noodle soup"
-  ],
-  "a noodle soup from Austria or Bavaria": [
-   "leberknodelsuppe",
-   "frittatensuppe"
   ]
  },
  "a cream or thick soup": {
@@ -38557,8 +36957,7 @@
   ],
   "an italian dessert eaten with a spoon from a small dish": [
    "panna cotta",
-   "zabaglione",
-   "bonet"
+   "zabaglione"
   ],
   "an italian dessert with nuts or almonds": [
    "torta caprese",
@@ -38606,26 +37005,18 @@
   ],
   "a turkish or arab sweet baked as a small dry cookie": [
    "maamoul",
-   "barazek",
    "ghraybeh"
-  ],
-  "a turkish or arab sweet eaten with a spoon": [
-   "umm ali",
-   "sutlac"
   ],
   "a turkish or arab sweet with nuts or sesame": [
    "baklava",
    "halva",
    "qatayef",
-   "maamoul",
-   "barazek"
+   "maamoul"
   ]
  },
  "a chinese or korean sweet": {
   "a chinese or korean sweet from China": [
-   "mooncake",
    "tangyuan",
-   "red bean soup",
    "sesame ball"
   ],
   "a chinese or korean sweet from Korea": [
@@ -38636,12 +37027,10 @@
    "songpyeon"
   ],
   "a chinese or korean sweet from China or from Korea": [
-   "mooncake",
    "hotteok",
    "bingsu",
    "tangyuan",
    "yakgwa",
-   "red bean soup",
    "dasik",
    "sesame ball",
    "songpyeon"
@@ -38665,7 +37054,6 @@
  "a german sausage": {
   "a german sausage fried or grilled": [
    "bratwurst",
-   "currywurst",
    "thuringer",
    "nuremberg sausage"
   ],
@@ -38781,7 +37169,6 @@
   ],
   "an asian sauce or paste that burns the tongue": [
    "gochujang",
-   "sambal",
    "sweet chili sauce",
    "xo sauce",
    "doubanjiang"
@@ -38819,8 +37206,7 @@
   ],
   "a canned or preserved fish from Scandinavia": [
    "pickled herring",
-   "salted cod",
-   "gravlax"
+   "salted cod"
   ]
  },
  "an edible seaweed": {
@@ -38878,10 +37264,6 @@
    "king trumpet",
    "nameko",
    "shimeji"
-  ],
-  "a cultivated mushroom with a soft or jelly body": [
-   "nameko",
-   "snow fungus"
   ],
   "a cultivated mushroom grown on wood": [
    "shiitake",
@@ -38949,7 +37331,6 @@
   ],
   "a jump or flip that ends in water": [
    "cannonball",
-   "high dive",
    "pike dive"
   ]
  },
@@ -38957,25 +37338,14 @@
   "a way of greeting in which two people touch": [
    "handshake",
    "hug",
-   "kiss on the cheek",
-   "fist bump",
-   "high five",
-   "nose rub",
-   "hand kiss"
+   "high five"
   ],
   "a way of greeting in which people keep apart": [
    "bow",
    "wave",
    "curtsy",
    "salute",
-   "namaste",
-   "hat tip",
    "nod"
-  ],
-  "a way of greeting seen as old-fashioned": [
-   "curtsy",
-   "hat tip",
-   "hand kiss"
   ]
  },
  "a dog accessory": {
@@ -39002,13 +37372,11 @@
    "litter box",
    "scratching post",
    "feather wand",
-   "catnip mouse",
-   "laser pointer"
+   "catnip mouse"
   ],
   "a small pet accessory for play and hunting games": [
    "feather wand",
-   "catnip mouse",
-   "laser pointer"
+   "catnip mouse"
   ],
   "a small pet accessory bought for rodents or rabbits": [
    "hamster wheel",
@@ -39050,8 +37418,7 @@
   "an animal shelter or enclosure made of glass": [
    "terrarium",
    "aquarium",
-   "vivarium",
-   "ant farm"
+   "vivarium"
   ]
  },
  "a trap or catching device": {
@@ -39101,7 +37468,6 @@
   ],
   "a crop storage form kept below ground or under soil": [
    "silage clamp",
-   "potato clamp",
    "root cellar"
   ],
   "a crop storage form that keeps animal feed for winter": [
@@ -39135,29 +37501,15 @@
   "a warehouse or storage building for vehicles": [
    "hangar",
    "garage",
-   "carport",
-   "train shed"
+   "carport"
   ],
   "a warehouse or storage building rented by private people": [
    "garage",
    "self-storage unit"
   ],
-  "a warehouse or storage building for liquids": [
-   "wine cellar",
-   "oil tank"
-  ],
   "a warehouse or storage building beside water or tracks": [
    "grain elevator",
-   "boathouse",
-   "train shed"
-  ],
-  "a warehouse or storage building for vehicles or for liquids": [
-   "hangar",
-   "garage",
-   "wine cellar",
-   "oil tank",
-   "carport",
-   "train shed"
+   "boathouse"
   ]
  },
  "a small outdoor building": {
@@ -39448,8 +37800,7 @@
   ],
   "a thermometer or sensor type that works without touching": [
    "infrared thermometer",
-   "motion detector",
-   "thermal camera"
+   "motion detector"
   ],
   "a thermometer or sensor type used in cooking": [
    "meat probe",
@@ -39517,10 +37868,6 @@
    "snowflake",
    "frost flower"
   ],
-  "a crystal or gem formation found inside hollow rock": [
-   "geode",
-   "amethyst cathedral"
-  ],
   "a crystal or gem formation with a square or stepped form": [
    "salt crystal",
    "bismuth crystal",
@@ -39528,35 +37875,12 @@
   ],
   "a crystal or gem formation made of silica": [
    "geode",
-   "quartz cluster",
-   "amethyst cathedral"
-  ]
- },
- "a hand signal or sign": {
-  "a hand signal or sign used for friendly or cheerful feeling": [
-   "thumbs up",
-   "peace sign",
-   "hang loose",
-   "rock horns"
-  ],
-  "a hand signal or sign used in sport or under water": [
-   "referee time-out sign",
-   "scuba ok sign"
-  ],
-  "a hand signal or sign used by the road": [
-   "hitchhiking thumb",
-   "pointing"
-  ],
-  "a hand signal or sign popular with musicians and surfers": [
-   "hang loose",
-   "rock horns"
+   "quartz cluster"
   ]
  },
  "a sign or notice board": {
   "a sign or notice board that attracts customers": [
    "billboard",
-   "neon sign",
-   "chalkboard menu",
    "open sign",
    "sandwich board"
   ],
@@ -39566,13 +37890,11 @@
    "warning sign"
   ],
   "a sign or notice board that changes its content often": [
-   "chalkboard menu",
    "bulletin board",
    "scoreboard",
    "departure board"
   ],
   "a sign or notice board that gives light": [
-   "neon sign",
    "open sign",
    "exit sign",
    "scoreboard",
@@ -39580,8 +37902,6 @@
   ],
   "a sign or notice board that attracts customers or that gives light": [
    "billboard",
-   "neon sign",
-   "chalkboard menu",
    "open sign",
    "sandwich board",
    "exit sign",
@@ -39640,11 +37960,6 @@
    "digital photo frame",
    "collage frame",
    "shadow box"
-  ],
-  "a photo or picture frame that is modern and plain": [
-   "frameless clip frame",
-   "floating frame",
-   "metal frame"
   ],
   "a photo or picture frame that is not square": [
    "oval frame",
@@ -39829,8 +38144,7 @@
   "a work hat against injury": [
    "hard hat",
    "welding cap",
-   "miner's helmet",
-   "firefighter helmet"
+   "miner's helmet"
   ],
   "a work hat worn where food is made": [
    "chef's toque",
@@ -39849,8 +38163,7 @@
   ],
   "a work hat that is hard": [
    "miner's helmet",
-   "pith helmet",
-   "firefighter helmet"
+   "pith helmet"
   ]
  },
  "a pest control item": {
@@ -40012,7 +38325,6 @@
   ],
   "a printing machine or press used by artists for small editions": [
    "etching press",
-   "lithography stone press",
    "hand proofing press"
   ],
   "a printing machine or press that prints from raised type": [
@@ -40092,7 +38404,6 @@
    "water shoes"
   ],
   "a rainwear or beachwear item worn on the head": [
-   "umbrella hat",
    "sun hat",
    "rain hat",
    "sou'wester"

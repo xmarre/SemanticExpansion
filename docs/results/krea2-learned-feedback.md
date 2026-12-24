@@ -76,6 +76,8 @@ Two results of the design work stay valid: the parts are judged apart, and the s
 
 ## Recommended next step
 
+**Steps 1 to 4 are done:** [the replacement text and its checks](krea2-replacement-text.md). The training did not run.
+
 **Replace the source of the text and keep the rest of the experiment.** Categories, members and requests are written by a stronger language model and checked without a GPU. The project allows external sources as supervision. The runtime path still has no list and no name. The teacher states still come from the frozen encoder.
 
 1. About 1,150 categories with at least eight established kinds each.

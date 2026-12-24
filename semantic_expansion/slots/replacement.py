@@ -69,9 +69,9 @@ def sources(folder: Path = SOURCES) -> list[Source]:
     return [s for f in sorted(folder.glob("[0-9]*.txt")) for s in parse(f.read_text("utf-8").splitlines(), f.name)]
 
 
-def withdrawn(file: Path = SOURCES / "withdrawn.txt") -> dict[tuple[str, str], str]:
-    """Reasons for the names that the second reading took out, by category without its article and by name."""
-    rows = [[x.strip() for x in line.split("::")] for line in file.read_text("utf-8").splitlines() if line.strip() and not line.startswith("#")]
+def withdrawn(files: Sequence[Path] = (SOURCES / "withdrawn.txt", SOURCES / "unsupported.txt")) -> dict[tuple[str, str], str]:
+    """Reasons for the names that a later check took out, by category without its article and by name."""
+    rows = [[x.strip() for x in line.split("::")] for file in files for line in file.read_text("utf-8").splitlines() if line.strip() and not line.startswith("#")]
     return {(teacher.key(category), teacher.key(name)): reason for category, names, reason in rows for name in names.split(",")}
 
 
@@ -190,10 +190,11 @@ def build(found: Sequence[Source], phrases: Collection[tuple[str, ...]], wordnet
             name, k = renamed[written_as], teacher.key(renamed[written_as])
             aliases = (wordnet.aliases(name, s.category) if wordnet else set()) | ({written_as} - {name})
             twin = next((n for q, n in kept.items() if q in {teacher.key(a) for a in aliases}), None)
-            first = (own, teacher.key(written_as))
+            # A list of withdrawn names can hold the written or the kept name.
+            first = next((x for x in ((own, teacher.key(written_as)), (own, k)) if x in out_again), None)
             open_.discard(first)
             reason = (
-                f"second reading: {out_again[first]}" if first in out_again
+                f"withdrawn: {out_again[first]}" if first
                 else "empty or the category itself" if set(k.split()) <= set(own.split())
                 else "not plain text" if not re.fullmatch(r"[A-Za-z][A-Za-z' -]*", name) or len(name.split()) > teacher.WORDS
                 else "a concept of the evaluation" if inventory.conflicts(name, phrases)

@@ -1,10 +1,11 @@
 """The builder of the replacement training text: its rules, and the text that is stored."""
 
+import hashlib
 import json
 
 import pytest
 
-from semantic_expansion.slots import replacement, replacement_report, teacher
+from semantic_expansion.slots import replacement, replacement_report, supervision, teacher
 
 NAMES = "stiletto/a, kris/bc, tanto/b, dirk/ac, kirpan/bc, poignard/a, jambiya/bc, pugio/c"
 
@@ -46,7 +47,7 @@ def test_a_request_needs_two_answers_and_not_nearly_all():
 
 def test_withdrawn_and_second_names_leave_with_a_reason():
     (entry,), rejected = built(f"a dagger :: {NAMES}, main gauche, poniard :: ", out_again={("dagger", "main gauche"): "a test"}, same={"poniard": "poignard"})
-    assert len(entry.names) == 8 and [(r["name"], r["reason"]) for r in rejected] == [("main gauche", "second reading: a test"), ("poignard", "written twice")]
+    assert len(entry.names) == 8 and [(r["name"], r["reason"]) for r in rejected] == [("main gauche", "withdrawn: a test"), ("poignard", "written twice")]
     with pytest.raises(ValueError, match="no inventory holds"):
         built(f"a dagger :: {NAMES} :: ", out_again={("dagger", "sabre"): "a test"})
 
@@ -136,3 +137,33 @@ def test_a_training_request_needs_two_answers_that_may_train():
     strict = teacher.audit(raw, {}, [], lambda p, n: 1, limit=float("-inf"), choices=choices, answers=2)[0]
     free = teacher.audit(raw, {}, [], lambda p, n: 1, limit=float("-inf"), choices=choices)[0]
     assert sum(len(e.requests) for e in free if e.split == "train") > 0 == sum(len(e.requests) for e in strict if e.split == "train")
+
+
+# The frozen text
+
+
+def test_the_frozen_files_are_unchanged():
+    manifest = json.loads((replacement.SOURCES / "frozen" / "manifest.json").read_text())
+    root = replacement.inventory.ROOT
+    changed = [name for name, value in manifest["sha256"].items() if hashlib.sha256((root / name).read_bytes()).hexdigest() != value]
+    assert manifest["sha256"] and not changed
+
+
+def test_training_reads_only_built_relations_and_no_withheld_name(stored):
+    built = {b["category"]: b for b in stored}
+    entries = teacher.load(json.loads((replacement.SOURCES / "frozen" / "entries.json").read_text()))
+    train = [e for e in entries if e.split == "train"]
+    assert len(train) >= 1000 and all(sum(e.split == s for e in entries) >= 48 for s in ("near", "far"))
+    lower = lambda names: {n.lower() for n in names}  # noqa: E731
+    for e in entries:
+        requests = {r["request"]: r["answers"] for r in built[e.prompt]["requests"]}
+        assert lower(e.names) <= lower(built[e.prompt]["names"]) and not e.drawn
+        for text, names in e.requests:
+            assert lower(names) <= lower(requests[text])
+            assert e.split != "train" or sum(n not in e.withheld for n in names) >= 2
+    hidden = {teacher.key(n) for e in entries for n in e.names} - teacher.trained(entries)
+    phrases = {teacher.key(e.prompt) for e in entries if e.split in ("near", "far")}
+    for e in train:
+        for text, _ in e.requests:
+            parts = supervision.grams(teacher.key(text)) - supervision.grams(teacher.key(e.prompt))
+            assert not parts & (hidden | phrases), text
