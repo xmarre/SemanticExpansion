@@ -22,8 +22,6 @@ krea2 = [
     "transformers>=4.57.1",
 ]
 
-slots = ["scipy>=1.11"]
-
 [tool.setuptools.packages.find]
 include = ["semantic_expansion*"]
 

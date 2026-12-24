@@ -1,7 +1,7 @@
 # domain | generic prompt | specific names
 animals | a dog | border collie, dachshund, dalmatian, greyhound, pug, beagle, poodle, siberian husky, great dane, chihuahua, corgi, bulldog, shar pei, afghan hound, saint bernard, basset hound, samoyed, rottweiler, whippet, bloodhound
 animals | a cat breed | siamese, persian, maine coon, sphynx, scottish fold, bengal, ragdoll, russian blue, manx, abyssinian, norwegian forest cat, devon rex, birman, munchkin cat, tonkinese, burmese cat
-animals | a horse breed | clydesdale, arabian horse, appaloosa, shetland pony, friesian, haflinger, palomino, percheron, mustang horse, lipizzaner, andalusian, icelandic horse, shire horse, fjord horse, akhal-teke, pinto horse
+animals | a horse breed | clydesdale, arabian horse, appaloosa, shetland pony, friesian, haflinger, palomino, percheron, mustang horse, lipizzaner, andalusian, icelandic horse, shire horse, akhal-teke, pinto horse
 animals | a wild cat | lion, tiger, leopard, cheetah, jaguar, snow leopard, lynx, ocelot, serval, caracal, puma, clouded leopard, sand cat, bobcat, margay, pallas cat
 animals | a bear | polar bear, grizzly bear, giant panda, black bear, sun bear, sloth bear, spectacled bear, kodiak bear
 animals | a monkey or ape | gorilla, chimpanzee, orangutan, baboon, mandrill, capuchin, marmoset, howler monkey, gibbon, proboscis monkey, spider monkey, golden lion tamarin, macaque, squirrel monkey, colobus, bonobo
@@ -20,30 +20,30 @@ animals | a farm animal | cow, pig, sheep, goat, donkey, alpaca, water buffalo, 
 sea life | a tropical fish | clownfish, angelfish, blue tang, lionfish, betta fish, discus, neon tetra, moorish idol, mandarin fish, parrotfish, triggerfish, butterflyfish, guppy, pufferfish, wrasse, damselfish
 sea life | a shark | great white shark, hammerhead shark, whale shark, tiger shark, nurse shark, blue shark, thresher shark, goblin shark, leopard shark, basking shark, bull shark, mako shark, wobbegong, zebra shark
 sea life | a game fish | salmon, trout, tuna, swordfish, marlin, pike, carp, catfish, bass, perch, sturgeon, barracuda, mahi-mahi, sailfish, walleye, tarpon
-sea life | a crustacean | lobster, crab, shrimp, crayfish, hermit crab, horseshoe crab, barnacle, krill, mantis shrimp, coconut crab, spider crab, fiddler crab, king crab, langoustine
+sea life | a crustacean | lobster, crab, shrimp, crayfish, hermit crab, horseshoe crab, barnacle, krill, mantis shrimp, spider crab, fiddler crab, king crab, langoustine
 sea life | a mollusk | octopus, squid, cuttlefish, nautilus, garden snail, slug, scallop, oyster, mussel, clam, conch, cowrie, abalone, giant clam, sea slug, limpet
-sea life | a jellyfish or coral | moon jellyfish, box jellyfish, lion's mane jellyfish, portuguese man o' war, brain coral, staghorn coral, sea anemone, sea fan, tube coral, comb jelly, table coral, fire coral
+sea life | a jellyfish or coral | moon jellyfish, box jellyfish, portuguese man o' war, brain coral, staghorn coral, sea anemone, sea fan, tube coral, comb jelly, table coral, fire coral
 sea life | a deep-sea creature | anglerfish, vampire squid, giant isopod, dumbo octopus, viperfish, gulper eel, blobfish, barreleye, sea cucumber, tube worm, hatchetfish, frilled shark
 sea life | a creature of a tide pool | starfish, sea urchin, sand dollar, seahorse, brittle star, moray eel, stingray, manta ray, sea star, sculpin, chiton, pipefish
 insects | an insect | ladybug, grasshopper, praying mantis, dragonfly, cicada, stick insect, honeybee, wasp, ant, termite, earwig, cricket, firefly, lacewing, mayfly, katydid
 insects | a beetle | stag beetle, rhinoceros beetle, scarab, dung beetle, hercules beetle, weevil, jewel beetle, longhorn beetle, goliath beetle, tiger beetle, click beetle, bombardier beetle
-insects | a butterfly or moth | monarch butterfly, swallowtail, blue morpho, peacock butterfly, luna moth, atlas moth, painted lady, red admiral, hawk moth, glasswing, brimstone butterfly, death's-head hawkmoth, birdwing, emperor moth
+insects | a butterfly or moth | monarch butterfly, swallowtail, blue morpho, luna moth, atlas moth, painted lady, red admiral, hawk moth, glasswing, brimstone butterfly, death's-head hawkmoth, birdwing, emperor moth
 insects | an arachnid | tarantula, scorpion, jumping spider, black widow, orb weaver, wolf spider, harvestman, tick, crab spider, trapdoor spider, whip scorpion, huntsman spider
 insects | a caterpillar or larva | hornworm, woolly bear caterpillar, silkworm, inchworm, saddleback caterpillar, antlion larva, mealworm, monarch caterpillar, puss moth caterpillar, tent caterpillar
-plants | a garden flower | tulip, rose, daffodil, sunflower, dahlia, peony, iris, lily, marigold, zinnia, foxglove, lupin, hollyhock, snapdragon, pansy, petunia, cornflower, delphinium, crocus, hyacinth
-plants | a wildflower | poppy, bluebell, daisy, dandelion, buttercup, thistle, clover, cowslip, forget-me-not, columbine, yarrow, queen anne's lace, fireweed, harebell, edelweiss, gentian
+plants | a garden flower | tulip, daffodil, sunflower, dahlia, peony, iris, lily, marigold, zinnia, foxglove, lupin, hollyhock, snapdragon, pansy, petunia, cornflower, delphinium, crocus, hyacinth
+plants | a wildflower | poppy, bluebell, daisy, dandelion, buttercup, thistle, clover, cowslip, forget-me-not, columbine, yarrow, fireweed, harebell, edelweiss, gentian
 plants | a deciduous tree | oak, maple, birch, beech, willow, elm, ash tree, poplar, sycamore, horse chestnut, ginkgo, linden, aspen, alder, hornbeam, plane tree, tulip tree
-plants | a conifer | pine, spruce, fir, cedar, redwood, cypress, larch, juniper, yew, sequoia, hemlock tree, monkey puzzle tree, douglas fir, bald cypress
+plants | a conifer | spruce, fir, cedar, redwood, cypress, larch, juniper, yew, sequoia, hemlock tree, monkey puzzle tree, douglas fir, bald cypress
 plants | a flowering shrub | hydrangea, azalea, rhododendron, camellia, lilac, forsythia, gardenia, magnolia, wisteria, honeysuckle, jasmine, buddleia, viburnum, spirea, weigela, mock orange
 plants | a kitchen herb | rosemary, basil, thyme, sage, mint, parsley, coriander, dill, oregano, chives, tarragon, lavender, bay leaf, lemongrass, chervil, marjoram
 plants | a water plant | water lily, cattail, lotus, duckweed, water hyacinth, papyrus, bulrush, pickerelweed, frogbit, water lettuce, arrowhead plant, marsh marigold, mangrove, horsetail
 plants | a carnivorous or parasitic plant | venus flytrap, sundew, butterwort, bladderwort, cobra lily, mistletoe, dodder, rafflesia, ghost plant, broomrape
 plants | a cereal or field crop | wheat, barley, rye, oats, corn, rice, millet, sorghum, rapeseed, cotton plant, flax, hemp, sugar cane, soybean, buckwheat, alfalfa
 plants | an autumn plant | heather, aster, chrysanthemum, sedum, japanese anemone, pampas grass, goldenrod, witch hazel, spindle tree, rowan, sumac, cyclamen
-food | a fruit | apple, pear, orange, strawberry, grape, watermelon, pineapple, mango, kiwi, peach, plum, cherry, pomegranate, dragon fruit, fig, lemon, starfruit, lychee, persimmon, apricot, durian, rambutan
+food | a fruit | apple, orange, strawberry, grape, watermelon, mango, kiwi, peach, plum, cherry, pomegranate, dragon fruit, fig, lemon, starfruit, lychee, persimmon, apricot, rambutan
 food | a berry | blueberry, raspberry, blackberry, gooseberry, cranberry, redcurrant, elderberry, mulberry, cloudberry, blackcurrant, lingonberry, boysenberry, goji berry, sea buckthorn
 food | a vegetable | carrot, broccoli, tomato, eggplant, bell pepper, cauliflower, artichoke, asparagus, beetroot, cucumber, radish, leek, pumpkin, kale, zucchini, celery, brussels sprouts, turnip, fennel bulb, romanesco
-food | a cheese | brie, cheddar, gouda, blue cheese, parmesan, feta, mozzarella, camembert, swiss cheese, manchego, goat cheese, halloumi, edam, burrata, pecorino, munster cheese
+food | a cheese | brie, cheddar, gouda, blue cheese, parmesan, feta, mozzarella, camembert, manchego, goat cheese, halloumi, edam, burrata, pecorino, munster cheese
 food | a loaf of bread | baguette, ciabatta, focaccia, sourdough, naan, pita, challah, brioche, rye bread, cornbread, tortilla, bagel, pretzel, injera, soda bread, croissant
 food | a pasta shape | spaghetti, penne, farfalle, ravioli, fusilli, lasagna sheets, tortellini, macaroni, orecchiette, conchiglie, rigatoni, tagliatelle, gnocchi, orzo, linguine, cannelloni
 food | a dessert | tiramisu, cheesecake, creme brulee, macarons, eclair, apple pie, chocolate mousse, panna cotta, baklava, pavlova, trifle, cannoli, profiteroles, churros, banoffee pie, key lime pie, black forest cake, gulab jamun
@@ -54,10 +54,10 @@ food | a cocktail | martini, mojito, margarita, pina colada, old fashioned, cosm
 food | a hot drink | espresso, cappuccino, matcha, hot chocolate, masala chai, turkish coffee, mulled wine, latte, bubble tea, mint tea, earl grey, yerba mate
 food | a nut or seed | walnut, almond, pistachio, cashew, hazelnut, peanut, pecan, brazil nut, macadamia, chestnut, pine nuts, sunflower seeds, acorn, sesame seeds
 food | a spice | cinnamon sticks, star anise, saffron, turmeric, cloves, nutmeg, black pepper, vanilla pods, cardamom, paprika, ginger root, dried chili, cumin seeds, juniper berries
-food | a breakfast | pancakes, waffles, fried eggs, granola, porridge, omelette, french toast, eggs benedict, full english breakfast, shakshuka, congee, avocado toast, muesli, crepes
+food | a breakfast | pancakes, waffles, granola, porridge, omelette, french toast, full english breakfast, shakshuka, congee, avocado toast, muesli, crepes
 food | a candy | lollipop, gummy bears, candy cane, licorice, cotton candy, jelly beans, marshmallow, fudge, chocolate truffle, nougat, toffee, turkish delight, rock candy, marzipan
 vehicles | a car | convertible, limousine, pickup truck, sports car, station wagon, hatchback, jeep, minivan, hot rod, muscle car, dune buggy, formula one car, vintage roadster, microcar, sedan, hearse
-vehicles | a working vehicle | bulldozer, excavator, fire engine, ambulance, garbage truck, cement mixer, tractor, combine harvester, forklift, dump truck, snowplow, steamroller, crane truck, tow truck, backhoe, street sweeper
+vehicles | a working vehicle | bulldozer, excavator, fire engine, ambulance, garbage truck, cement mixer, tractor, combine harvester, forklift, dump truck, snowplow, steamroller, tow truck, backhoe, street sweeper
 vehicles | a two-wheeled vehicle | road bicycle, scooter, cruiser motorcycle, penny-farthing, mountain bike, moped, tandem bicycle, dirt bike, electric scooter, chopper motorcycle, bmx bike, segway, rickshaw, cargo bike
 vehicles | an aircraft | biplane, helicopter, airliner, fighter jet, hot air balloon, glider, seaplane, airship, hang glider, stealth bomber, gyrocopter, propeller plane, triplane, drone, paraglider, tiltrotor
 vehicles | a train | steam locomotive, bullet train, monorail, tram, subway train, freight train, diesel locomotive, cable car, funicular, maglev, rack railway, handcar
@@ -76,8 +76,8 @@ tools | a fishing or hunting item | fishing rod, fishing net, lobster trap, bow 
 weapons | a sword | katana, rapier, claymore, scimitar, gladius, cutlass, saber, longsword, falchion, broadsword, khopesh, zweihander, foil, wakizashi
 weapons | a historical weapon | mace, halberd, trident, battle axe, war hammer, spear, flail, longbow, musket, catapult, trebuchet, cannon, ballista, javelin, morning star, nunchaku
 weapons | a piece of armor | plate armor, chainmail, samurai armor, great helm, gauntlet, breastplate, round shield, kite shield, morion helmet, lamellar armor, greaves, buckler
-household | a table | coffee table, dining table, billiard table, picnic table, folding table, dressing table, console table, drafting table, workbench, card table, nesting tables, changing table
-household | a lamp | lava lamp, chandelier, desk lamp, floor lamp, paper lantern, oil lamp, tiffany lamp, candelabra, street lamp, flashlight, neon sign, hurricane lantern, sconce, salt lamp
+household | a table | coffee table, dining table, billiard table, picnic table, dressing table, console table, drafting table, workbench, card table, nesting tables, changing table
+household | a lamp | lava lamp, chandelier, floor lamp, paper lantern, oil lamp, tiffany lamp, candelabra, street lamp, flashlight, neon sign, hurricane lantern, sconce, salt lamp
 household | a bed | bunk bed, four-poster bed, canopy bed, hammock, futon, sleigh bed, murphy bed, waterbed, crib, daybed, air mattress, loft bed
 household | a storage container | treasure chest, wicker basket, wooden crate, barrel, suitcase, mason jar, cardboard box, amphora, steamer trunk, jewelry box, milk churn, tin can, jerrycan, toolbox
 household | a clock | grandfather clock, cuckoo clock, alarm clock, hourglass, pocket watch, wristwatch, digital clock, water clock, astronomical clock, stopwatch, carriage clock, mantel clock
@@ -85,13 +85,13 @@ household | a kitchen appliance | toaster, blender, microwave oven, refrigerator
 household | a cooking pot or pan | frying pan, wok, dutch oven, tagine, saucepan, cauldron, pressure cooker, paella pan, fondue pot, griddle, casserole dish, stockpot, grill pan, bundt pan
 household | a drinking vessel | wine glass, teacup, beer stein, champagne flute, coffee mug, goblet, shot glass, tankard, drinking horn, martini glass, brandy snifter, tumbler, thermos flask, paper cup, canteen
 household | a cleaning tool | broom, mop, vacuum cleaner, feather duster, bucket, sponge, scrub brush, dustpan, squeegee, toilet brush, carpet beater, washboard
-household | a window covering or screen | venetian blinds, roller blind, roman shade, plantation shutters, folding screen, shoji screen, bead curtain, awning
+household | a window covering or screen | venetian blinds, roller blind, roman shade, plantation shutters, shoji screen, bead curtain, awning
 household | a houseware for flowers | terracotta pot, glass vase, hanging planter, window box, porcelain vase, bonsai pot, jardiniere, bud vase, terrarium, watering globe
-household | a piece of storage furniture | bookcase, wardrobe, chest of drawers, filing cabinet, sideboard, china cabinet, nightstand, roll-top desk, apothecary cabinet, coat rack, locker, pantry shelf
+household | a piece of storage furniture | bookcase, wardrobe, chest of drawers, filing cabinet, sideboard, china cabinet, nightstand, apothecary cabinet, coat rack, locker, pantry shelf
 clothing | a hat | top hat, fedora, beret, baseball cap, bowler hat, sombrero, cowboy hat, beanie, fez, sun hat, tricorne, pith helmet, bucket hat, turban, ushanka, straw boater, deerstalker
 clothing | a shoe | high heels, sneakers, sandals, loafers, cowboy boots, ballet flats, clogs, hiking boots, moccasins, flip-flops, wellington boots, brogues, espadrilles, platform shoes, slippers, combat boots
 clothing | a dress | wedding dress, cocktail dress, ball gown, sundress, kimono, sari, qipao, flapper dress, wrap dress, shirt dress, dirndl, hanbok, flamenco dress, maxi dress
-clothing | a coat or jacket | trench coat, leather jacket, parka, denim jacket, tuxedo jacket, bomber jacket, poncho, duffle coat, raincoat, down jacket, cape, blazer, peacoat, varsity jacket
+clothing | a coat or jacket | trench coat, leather jacket, parka, tuxedo jacket, bomber jacket, poncho, duffle coat, raincoat, down jacket, cape, blazer, peacoat, varsity jacket
 clothing | a bag | backpack, handbag, tote bag, briefcase, messenger bag, clutch purse, duffel bag, satchel, fanny pack, drawstring bag, doctor's bag, saddlebag
 clothing | a piece of jewelry | pearl necklace, diamond ring, brooch, hoop earrings, charm bracelet, tiara, cufflinks, locket, signet ring, anklet, choker, bangle, cameo, pendant
 clothing | a pair of trousers or a skirt | blue jeans, leggings, kilt, cargo pants, bell-bottoms, pencil skirt, tutu, jodhpurs, pleated skirt, bermuda shorts, sarong, overalls, harem pants, miniskirt
@@ -103,7 +103,7 @@ materials | a metal object finish | polished brass, rusted iron, brushed steel, 
 materials | a kind of wood | walnut wood, ebony, bamboo, driftwood, plywood, cork, mahogany, teak, rosewood, birch bark, burl wood, zebrawood
 materials | a kind of glass | stained glass, frosted glass, sea glass, murano glass, fused glass, etched glass, bottle glass, mirror glass, bubble glass, crackle glass
 people | a craftsperson at work | blacksmith, potter, carpenter, weaver, glassblower, shoemaker, tailor, stonemason, luthier, bookbinder, basket maker, watchmaker, silversmith, wood carver
-people | a professional at work | surgeon, firefighter, chef, farmer, pilot, scuba diver, barber, judge, librarian, welder, beekeeper, archaeologist, teacher, lighthouse keeper, florist, butcher
+people | a professional at work | surgeon, firefighter, chef, farmer, pilot, scuba diver, barber, judge, librarian, welder, beekeeper, archaeologist, teacher, florist, butcher
 people | a historical warrior | samurai, viking, roman legionary, spartan hoplite, medieval knight, ninja, gladiator, mongol archer, aztec eagle warrior, musketeer, crusader, janissary, landsknecht, zulu warrior
 people | a performer | ballerina, clown, magician, mime, juggler, trapeze artist, opera singer, fire eater, puppeteer, stilt walker, flamenco dancer, sword swallower, contortionist, tightrope walker
 myth | a mythical creature | dragon, unicorn, griffin, phoenix, minotaur, centaur, mermaid, kraken, pegasus, sphinx, cerberus, hydra, chimera, basilisk serpent, manticore, yeti, faun, jackalope
@@ -114,20 +114,20 @@ art | a sculpture | marble bust, bronze statue, wire sculpture, ice sculpture, s
 art | a handicraft | origami, macrame, mosaic, quilling, scrimshaw, papier-mache, felted animal, beadwork, pottery bowl, stained wood inlay, paper cutout, corn dolly
 art | a graphic image | pencil sketch, comic strip, blueprint, woodcut, linocut, pixel art, silhouette portrait, infographic, engraving, botanical illustration, caricature, line drawing, isometric illustration
 art | a photograph type | macro photograph, aerial photograph, infrared photograph, long exposure photograph, daguerreotype, polaroid, double exposure, underwater photograph, x-ray image, fisheye photograph, sepia photograph, cyanotype
-play | a toy | teddy bear, yo-yo, rubik's cube, toy train, rocking horse, spinning top, kite, jack-in-the-box, matryoshka doll, slinky, rubber duck, wooden blocks, dollhouse, marbles, rag doll, toy soldier
+play | a toy | teddy bear, yo-yo, rubik's cube, toy train, spinning top, kite, jack-in-the-box, matryoshka doll, slinky, rubber duck, wooden blocks, dollhouse, marbles, rag doll, toy soldier
 play | a board or table game | chess set, checkers, backgammon, go board, dominoes, mahjong tiles, playing cards, dice, jigsaw puzzle, dartboard, foosball table, pinball machine, mancala, chinese checkers
 play | a piece of playground equipment | swing set, slide, seesaw, sandbox, monkey bars, merry-go-round, climbing dome, spring rider, rope net, zip line, trampoline, tire swing
-play | a fairground attraction | ferris wheel, roller coaster, carousel, bumper cars, haunted house ride, drop tower, swing ride, log flume, helter skelter, shooting gallery, cotton candy stand, pirate ship ride
+play | a fairground attraction | ferris wheel, roller coaster, carousel, bumper cars, drop tower, swing ride, log flume, helter skelter, shooting gallery, cotton candy stand, pirate ship ride
 technology | a computer or console | laptop, mainframe computer, desktop computer, arcade cabinet, handheld game console, tablet computer, server rack, supercomputer, typewriter, pocket calculator, abacus, smartwatch
-technology | a camera | polaroid camera, dslr camera, folding camera, movie camera, pinhole camera, twin-lens reflex camera, action camera, security camera, box camera, camcorder, view camera, rangefinder camera
+technology | a camera | polaroid camera, dslr camera, movie camera, pinhole camera, twin-lens reflex camera, action camera, security camera, box camera, camcorder, view camera, rangefinder camera
 technology | a telephone or radio | rotary phone, smartphone, flip phone, payphone, walkie-talkie, candlestick telephone, vintage radio, satellite phone, telegraph key, ham radio, boombox, transistor radio
 technology | an audio device | record player, cassette player, jukebox, headphones, gramophone, reel-to-reel recorder, microphone, loudspeaker, mixing console, music box, megaphone, earbuds
 technology | a machine for energy | wind turbine, solar panel, water wheel, steam engine, nuclear cooling tower, diesel generator, hydroelectric dam, oil pump jack, power transformer, tesla coil
 weather | a kind of cloud | cumulus clouds, cirrus clouds, cumulonimbus cloud, lenticular cloud, mammatus clouds, stratus clouds, wall cloud, altocumulus clouds, contrails, shelf cloud, noctilucent clouds
 weather | a weather event | thunderstorm, tornado, blizzard, rainbow, hailstorm, sandstorm, dense fog, hurricane, monsoon rain, ice storm, waterspout, dust devil, aurora borealis, sun halo
-celebration | a holiday decoration | christmas tree, jack-o'-lantern, menorah, easter eggs, advent wreath, paper dragon, pinata, nutcracker, tinsel garland, sugar skull, diwali lamps, party balloons, maypole, snow globe
+celebration | a holiday decoration | christmas tree, jack-o'-lantern, menorah, advent wreath, paper dragon, pinata, nutcracker, tinsel garland, sugar skull, diwali lamps, party balloons, maypole, snow globe
 celebration | fireworks and lights | sparkler, roman candle, sky lantern, catherine wheel, bonfire, fairy lights, laser show, torch flame, peony firework, tiki torch
-celebration | a cake | wedding cake, birthday cake, cupcakes, bundt cake, swiss roll, carrot cake, red velvet cake, gingerbread house, king cake, yule log cake, sachertorte, angel food cake
+celebration | a cake | wedding cake, birthday cake, cupcakes, bundt cake, swiss roll, carrot cake, king cake, yule log cake, sachertorte, angel food cake
 music | a string instrument | violin, cello, harp, acoustic guitar, banjo, mandolin, sitar, ukulele, lute, electric guitar, double bass, balalaika, koto, zither, hurdy-gurdy, erhu
 music | a wind instrument | flute, trumpet, saxophone, clarinet, tuba, bagpipes, trombone, french horn, oboe, pan flute, harmonica, didgeridoo, ocarina, bassoon, recorder, alphorn
 music | a percussion instrument | drum kit, xylophone, tambourine, bongo drums, gong, timpani, triangle, maracas, djembe, castanets, steelpan, cymbals, cajon, tabla, glockenspiel
@@ -138,5 +138,5 @@ sport | a water sport | surfing, kayaking, water polo, windsurfing, diving, wate
 sport | an athletics or combat sport | boxing, fencing, judo, sumo wrestling, pole vault, javelin throw, hurdles, archery, high jump, shot put, kendo, gymnastics rings, weightlifting, taekwondo
 maritime | a boat | canoe, gondola, catamaran, tugboat, rowboat, speedboat, houseboat, sailboat, dinghy, fishing trawler, inflatable raft, yacht, airboat, dhow, junk ship, coracle
 maritime | a ship | aircraft carrier, container ship, cruise ship, submarine, viking longship, galleon, icebreaker, oil tanker, battleship, paddle steamer, clipper ship, trireme, hovercraft, lightship
-maritime | an item on a ship | anchor, ship's wheel, life buoy, porthole, crow's nest, figurehead, ship's bell, lifeboat, foghorn, oar, mooring rope, signal flags
+maritime | an item on a ship | anchor, ship's wheel, life buoy, porthole, figurehead, ship's bell, lifeboat, foghorn, oar, mooring rope, signal flags
 maritime | a knot | bowline, reef knot, noose, monkey's fist, figure-eight knot, clove hitch, sheet bend, hangman's knot, carrick bend, square lashing

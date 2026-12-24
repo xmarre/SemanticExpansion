@@ -292,6 +292,8 @@ def report(rows: dict, trainer: Trainer, judge: Judge, splits: Sequence[str]) ->
     slots, out = trainer.settings.slots, {"settings": asdict(trainer.settings), "limits": asdict(judge.limits)}
     seen = trainer.categories[:12]
     out["seen"] = judge.table(trainer.draw, seen)
+    # A module that fails on its own training names says nothing about transfer.
+    out["trained"] = sum(s["hit_rate"] for s in out["seen"].values()) / len(seen) >= judge.limits.hit_rate
     out["withheld_names"] = withheld_hits(rows, trainer, judge)
     for split in splits:
         unseen = [c for c, r in rows.items() if r["split"] == split]
@@ -348,7 +350,10 @@ def main() -> None:
         file.with_suffix(".json").write_text(json.dumps({"best_step": best["step"]}))
         return
     step = json.loads(file.with_suffix(".json").read_text())["best_step"]
-    trainer.module.load_state_dict(torch.load(file.with_suffix(f".{step}.pt"), weights_only=True), strict=False)
+    # Only the frozen encoder layers inside the adapters may be missing from the file.
+    left = trainer.module.load_state_dict(torch.load(file.with_suffix(f".{step}.pt"), weights_only=True), strict=False)
+    if left.unexpected_keys or any(".base." not in k for k in left.missing_keys):
+        raise ValueError(f"{file.stem} does not match the arm: {left}")
     result = report(rows, trainer, judge, ["near", "far"] if args.final else ["dev"])
     (args.out / f"{args.arm}.{'final' if args.final else 'dev'}.json").write_text(json.dumps({"step": step, **result}, indent=1))
     log("done")

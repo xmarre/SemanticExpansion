@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+import numpy as np
 import pytest
 import torch
 from transformers import DynamicCache, Qwen3VLTextModel
@@ -14,7 +15,7 @@ from semantic_expansion.slots import evaluate as ev
 from semantic_expansion.slots import inventory, train
 from semantic_expansion.slots.baselines import Transition
 from semantic_expansion.slots.modules import EncoderSlots, fused
-from semantic_expansion.slots.objective import assign, assignment_loss, cosine_cost, random_pair_loss
+from semantic_expansion.slots.objective import assign, assignment_loss, cosine_cost, lowest_cost_columns, random_pair_loss
 
 ROOT = Path(__file__).resolve().parents[1]
 FUSION = dict(
@@ -72,7 +73,11 @@ def test_no_protected_concept_is_a_target():
     names = [n for categories in splits.values() for c in categories for n in c.names]
     assert contract.protected_names(names, contract.load_hierarchies().values()) == {}
     phrases = inventory.protected_phrases(contract.load_hierarchies().values())
-    assert not [n for n in names if inventory.conflicts(n, phrases)] and removed
+    assert not [n for n in names if inventory.conflicts(n, phrases)] and not removed
+    # Relatives of listed plants would mix training on a family with a general effect.
+    for h in contract.load_hierarchies().values():
+        if h["split"] == "development":
+            assert contract.names_listed(", ".join(names), h) == [], h["hierarchy_id"]
     for name in ("a saguaro", "moth orchids", "blue jay feather", "eagle", "Rocking Chair"):
         assert inventory.conflicts(name, phrases), name
     assert not inventory.conflicts("violin", phrases)
@@ -110,6 +115,16 @@ def test_every_target_gets_the_same_number_of_seeds():
     assert assign(cost)[5] == 2
     with pytest.raises(ValueError):
         assign(torch.rand(5, 4))
+
+
+def test_assignment_has_the_lowest_total_cost():
+    from itertools import permutations
+
+    for seed in range(30):
+        cost = np.random.default_rng(seed).normal(size=(6, 6))
+        best = min(sum(cost[i, j] for i, j in enumerate(p)) for p in permutations(range(6)))
+        columns = lowest_cost_columns(cost)
+        assert sorted(columns) == list(range(6)) and cost[range(6), columns].sum() == pytest.approx(best)
 
 
 def test_assignment_separates_seeds_and_random_pairs_average_them():
@@ -253,7 +268,7 @@ def test_training_lowers_the_loss_and_the_report_is_complete(encoder, settings, 
     losses = [float(line.split("loss ")[1].split(",")[0]) for line in lines]
     assert losses[-1] < losses[0]
     result = train.report(rows, trainer, train.Judge(rows, 4), ["near", "far"])
-    assert set(result) == {"settings", "limits", "seen", "withheld_names", "near", "far"}
+    assert set(result) == {"settings", "limits", "seen", "trained", "withheld_names", "near", "far"}
     assert result["near"]["verdict"]["categories"] == 2
     json.dumps(result)
 
@@ -269,3 +284,29 @@ def test_transition_operator():
     pooled = operator.deviations.float()
     torch.testing.assert_close(deviations.T @ deviations / 4000, pooled.T @ pooled / len(pooled), atol=0.12, rtol=0)
     assert any(torch.equal(draw("dictionary", 1)[0], t) for ts in targets for t in ts)
+
+
+def test_commands_run_and_reload_the_chosen_step(encoder, monkeypatch, tmp_path):
+    import sys
+
+    monkeypatch.setattr(train.Judge, "_margin", lambda self: 0.6)
+    monkeypatch.setattr(train.krea2.TextEncoder, "load", lambda *a, **k: Text(encoder_model()))
+    monkeypatch.setattr(train, "load_fusion", lambda *a, **k: fusion_model())
+    monkeypatch.setattr(train.inventory, "load", lambda: (tiny_splits(), {}))
+    # Fixed word ids, because each command builds its own tokenizer.
+    words = {w: i + 1 for i, w in enumerate(["describe", ":", ",", "a", "photo", "of", "in", "soft", "morning", "light", "quiet", "library"])}
+    for p in "abcdefghij":
+        for w in (p, f"{p}s", *(f"{p}{i}" for i in range(6))):
+            words.setdefault(w, len(words) + 1)
+    init = Text.__init__
+    monkeypatch.setattr(Text, "__init__", lambda self, model: (init(self, model), self.words.update(words))[0])
+    plan = tmp_path / "plan.json"
+    plan.write_text(json.dumps({"arms": {"x": dict(form="encoder", rank=2, steps=500, categories=1, seeds=4)}}))
+    common = ["--plan", str(plan), "--weights", "w", "--text-encoder", "e", "--tokenizer", "t", "--out", str(tmp_path), "--device", "cpu"]
+    for command in (["encode"], ["train", "--arm", "x"], ["evaluate", "--arm", "x"], ["evaluate", "--arm", "x", "--final"]):
+        monkeypatch.setattr(sys, "argv", ["train", *command, *common])
+        train.main()
+    assert json.loads((tmp_path / "x.dev.json").read_text())["step"] == 500
+    assert set(json.loads((tmp_path / "x.final.json").read_text())) >= {"near", "far"}
+    history = json.loads((tmp_path / "x.history.json").read_text())
+    assert json.loads((tmp_path / "x.dev.json").read_text())["dev"]["verdict"]["hit_rate"] == history[-1]["hit_rate"]
