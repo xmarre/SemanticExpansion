@@ -1,6 +1,8 @@
 # Does the image side offer other plants when it stops reading the category?
 
-Status: on hold. The run was not approved, no image exists and the runner is not written.
+Status: exploratory diagnostic, not run. No image exists and the runner is not written.
+
+**Main problem of interpretation:** the test removes the text that establishes botanical identity. A failure is therefore hard to read, because the model may simply lack the text that it needs to finish any plant. Loss of the default plant would not show access to other kinds. A test that keeps `tropical plants` in the text is preferred ([design](krea2-latent-kinds.md)).
 
 ## Where a choice without a name could still come from
 
@@ -13,21 +15,21 @@ Named states bring out a plant, but the name makes the choice. The table covers 
 | Differences between seeds in the text rows | Enlarged: 2 of 32 against 4 of 32 for a random push, in steps 0 to 1 only. In later steps the differences overlap with an unrelated object as much as with plant names | Weak |
 | A Gaussian or linear space of plant names | 0 of 16, blends and unreal plants. The source is derived from names | This construction failed |
 | Removing the default plant by constructed states | 18 images without it, no new listed plant | Not enough by itself |
-| **The image rows, when no text names or implies a kind** | None | **Yes, untested** |
+| The image rows, with weaker or missing category text | None | Yes |
 | The text encoder's own language model | The complete language model is in the encoder file. It could draw a kind by itself | Yes, see below |
 
-One pattern connects the results. **The generic text is one fixed state for all seeds, and in steps 2 to 7 that state is enough to bring the default plant.** A choice then needs either less of that state, so that the image side decides, or a different state for each image.
+One pattern connects the results. **The generic text is one fixed state for all seeds, and in steps 2 to 7 that state is enough to bring the default plant.** This does not show where a kind is selected. A choice may need either less of that state, so that the image side decides, or a different state for each image.
 
-## Candidates, ranked
+## Candidates
 
-| Rank | Test | Cost | What a failure rules out | Expected information |
+| No. | Test | Cost | What a failure rules out | Expected information |
 |---|---|---|---|---|
-| 1 | **Late reading:** generic text in steps 0 to 1, no category text in steps 2 to 7 | 32 images, about 8 minutes | The image side as a source of other kinds in this form. It is the last untested source without a name inside the image model | Highest. Each outcome changes the next step |
+| 1 | **Late reading:** generic text in steps 0 to 1, no category text in steps 2 to 7 | 32 images, about 8 minutes | Little by itself, because the category is missing too | Moderate. Only a success is easy to read |
 | 2 | **Encoder's own draw:** the language model of the text encoder continues the generic prompt, and its sampled states go in as added rows | A text-only measurement first, a few minutes and no images | The encoder as a source of varied kinds | Useful as a reference, but the outcome is fairly predictable, because added name states already work. The kind becomes an explicit name inside the encoder, so this is close to prompt expansion and not clearly within the goal of the project |
 | 3 | Enlarge seed differences after block 7 in steps 2 to 7 | 64 images | One place and strength | Low. The differences show no preference for plants |
 | 4 | Raw as source of the composition | 16 or more images, 87 GiB for both models | One hand-over point | Low after the composition result |
 
-Stored data cannot replace test 1. No run has removed the generic text from the later steps. The stored states hold text rows only, for seeds without images.
+No run has removed the generic text from the later steps. The stored states hold text rows only, for seeds without images.
 
 ## Design of the test
 
