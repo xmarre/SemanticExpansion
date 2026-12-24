@@ -1,0 +1,78 @@
+import json
+from pathlib import Path
+
+import numpy as np
+
+from semantic_expansion import early_composition as ec
+
+PLAN = json.loads((Path(__file__).parents[1] / "experiments/early-composition.json").read_text("utf-8"))
+SEEDS = range(16, 32)
+
+
+def label(*confirmed, probable=(), tall=True, scene=True, plants=(), category="yes"):
+    return {
+        "confirmed": [f"tropical-plants.{c}" for c in confirmed], "probable": [f"tropical-plants.{c}" for c in probable],
+        "banana_like_plant": tall,
+        "extra": {
+            "plants": [{"name": n, "level": "confirmed", "rank": "genus", "tropical": "yes"} for n in plants],
+            "default_scene": scene, "hybrid": False, "malformed": False, "technical_quality": "good",
+            "category_adherence": category, "main_plant_state": "real_unidentified",
+        },
+    }  # fmt: skip
+
+
+def run(scenes, random=None, plants=None, plain=None, distance=0.05):
+    fill = lambda given: {s: (given or {}).get(s, label()) for s in SEEDS}
+    rows = {"unchanged": fill(plain), "scenes": fill(scenes), "random": fill(random), "plants": fill(plants)}
+    application = {a: {s: {"latent_distance": distance if a == "random" else 0.05} for s in SEEDS} for a in ec.ARMS}
+    return ec.analyze(rows, PLAN, {"Monstera"}, application)
+
+
+FIVE = dict(zip(SEEDS, (label("papaya"), label("cacao"), label("hibiscus"), label("lantana"), label("papaya"))))
+
+
+def test_verdicts():
+    assert run({16: label("papaya")})["verdict"]["scenes"] == "fails"
+    assert run(FIVE)["verdict"]["scenes"] == "works"
+    assert run(FIVE, random=FIVE)["verdict"]["scenes"] == "unspecific"
+    assert run({s: label("papaya") for s in range(16, 21)})["verdict"]["scenes"] == "mode_replacement"
+    assert run({s: label("croton") for s in (16, 17)})["verdict"]["scenes"] == "undecided"
+
+
+def test_a_gain_over_an_unfair_control_is_undecided():
+    for distance, reading in ((0.02, "weak"), (0.11, "too_strong")):
+        result = run(FIVE, distance=distance)
+        assert (result["control"]["reading"], result["verdict"]["scenes"]) == (reading, "undecided")
+
+
+def test_usual_plants_plants_of_the_unchanged_image_and_lost_categories_do_not_count():
+    result = run({16: label("monstera"), 17: label("croton"), 18: label("papaya", category="no")}, plain={17: label("croton")})
+    assert result["arms"]["scenes"]["confirmed"]["images_with_new"] == 0
+
+
+def test_replacement_groups_cover_every_image_once():
+    groups = run({16: label("papaya"), 17: label("papaya", tall=False), 18: label(tall=False), 19: label(scene=False)})
+    assert groups["arms"]["scenes"]["replacement"] == {
+        "new_beside_default": 1, "new_without_default": 1, "default_plant_or_scene_lost_without_new": 2, "neither": 12,
+    }  # fmt: skip
+
+
+def test_the_early_name_does_not_count_outside_the_list():
+    found = {16: label(plants=["Allamanda", "Monstera"]), 17: label(plants=["Allamanda"])}
+    assert run(None, plants=found)["arms"]["plants"]["outside_list"]["images"] == 1
+
+
+def test_every_early_name_has_a_genus():
+    assert {t.split(", ")[1] for t in PLAN["early_texts"]["plants"]} == set(ec.EARLY_GENERA)
+
+
+def test_paired_test():
+    assert ec.paired([True] * 5 + [False], [False] * 6) == {"only_first": 5, "only_second": 0, "p_first": 0.0312, "p_two_sided": 0.0625}
+
+
+def test_scene_report_compares_equal_seeds():
+    names = [f"{arm}.s{s}" for arm in ("unchanged", *ec.ARMS) for s in range(3)]
+    d = np.full((12, 12), 10.0) - 10 * np.eye(12)
+    report = ec.scene_report(names, d)
+    assert report["unchanged"]["distance_to_unchanged_same_seed"] == 0
+    assert report["scenes"]["distance_to_unchanged_same_seed"] == report["scenes"]["spread"] == 10
