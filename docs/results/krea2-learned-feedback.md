@@ -2,7 +2,7 @@
 
 1. **The training stopped at its fixed check of the text.** Three of the eight criteria for the sampled text failed. No selector and no constructor was trained, and no teacher state was computed.
 2. **The question is still open.** This result says nothing about selection or construction. It concerns the text that the frozen encoder wrote as supervision.
-3. **The cause is the design of the text step.** The instruction asked for requests that differ in size, color or shape. The encoder then answers with the request itself ("a flail with a bright red head" → "red flail"). Also, a third of the category lists has mostly invented or wrong names.
+3. **The cause is the design of the text step.** The instruction asked for requests that differ in size, color or shape. The encoder then answers with the request itself ("a flail with a bright red head" → "red flail"). Also, 17 of the 60 read category lists are at least half invented or wrong.
 4. **The encoder cannot repair this text itself.** Its own membership score separates right from wrong names only weakly (0.62, and 0.5 is chance).
 
 Protocol: [`krea2-learned-feedback.md`](../experiments/krea2-learned-feedback.md). Data: [`results/krea2-learned-feedback/`](../../results/krea2-learned-feedback/).
