@@ -1,0 +1,1191 @@
+{
+ "all": {
+  "dev names | 128 | own": {
+   "names": 464,
+   "categories": 41,
+   "nearest is right": 0.9569,
+   "right and inside the ratio limit": 0,
+   "inside the distance limit": 0,
+   "ratio": 0.8105,
+   "distance": 0.4784,
+   "conditioning cosine": 0.9763,
+   "conditioning error": 0.2234
+  },
+  "near names | 128 | own": {
+   "names": 553,
+   "categories": 48,
+   "nearest is right": 0.9349,
+   "right and inside the ratio limit": 0,
+   "inside the distance limit": 0,
+   "ratio": 0.815,
+   "distance": 0.4763,
+   "conditioning cosine": 0.9759,
+   "conditioning error": 0.2261
+  },
+  "far names | 128 | own": {
+   "names": 592,
+   "categories": 48,
+   "nearest is right": 0.978,
+   "right and inside the ratio limit": 0,
+   "inside the distance limit": 0,
+   "ratio": 0.8259,
+   "distance": 0.4931,
+   "conditioning cosine": 0.9744,
+   "conditioning error": 0.2314
+  },
+  "withheld names | 128 | own": {
+   "names": 92,
+   "categories": 41,
+   "nearest is right": 0.9239,
+   "right and inside the ratio limit": 0,
+   "inside the distance limit": 0,
+   "ratio": 0.7908,
+   "distance": 0.4544,
+   "conditioning cosine": 0.9761,
+   "conditioning error": 0.2224
+  },
+  "seen names | 128 | own": {
+   "names": 553,
+   "categories": 48,
+   "nearest is right": 0.9982,
+   "right and inside the ratio limit": 0.0163,
+   "inside the distance limit": 0.0163,
+   "ratio": 0.7158,
+   "distance": 0.3926,
+   "conditioning cosine": 0.9796,
+   "conditioning error": 0.2067
+  },
+  "dev names | 512 | own": {
+   "names": 464,
+   "categories": 41,
+   "nearest is right": 0.9655,
+   "right and inside the ratio limit": 0,
+   "inside the distance limit": 0,
+   "ratio": 0.588,
+   "distance": 0.3281,
+   "conditioning cosine": 0.9826,
+   "conditioning error": 0.1912
+  },
+  "near names | 512 | own": {
+   "names": 553,
+   "categories": 48,
+   "nearest is right": 0.9675,
+   "right and inside the ratio limit": 0,
+   "inside the distance limit": 0,
+   "ratio": 0.6019,
+   "distance": 0.325,
+   "conditioning cosine": 0.9823,
+   "conditioning error": 0.193
+  },
+  "far names | 512 | own": {
+   "names": 592,
+   "categories": 48,
+   "nearest is right": 0.9899,
+   "right and inside the ratio limit": 0,
+   "inside the distance limit": 0,
+   "ratio": 0.6124,
+   "distance": 0.3386,
+   "conditioning cosine": 0.9811,
+   "conditioning error": 0.1975
+  },
+  "withheld names | 512 | own": {
+   "names": 92,
+   "categories": 41,
+   "nearest is right": 0.9674,
+   "right and inside the ratio limit": 0,
+   "inside the distance limit": 0,
+   "ratio": 0.5717,
+   "distance": 0.3029,
+   "conditioning cosine": 0.9828,
+   "conditioning error": 0.1891
+  },
+  "seen names | 512 | own": {
+   "names": 553,
+   "categories": 48,
+   "nearest is right": 1,
+   "right and inside the ratio limit": 0.1049,
+   "inside the distance limit": 0.0886,
+   "ratio": 0.3923,
+   "distance": 0.1958,
+   "conditioning cosine": 0.989,
+   "conditioning error": 0.1527
+  },
+  "dev names | all | own": {
+   "names": 464,
+   "categories": 41,
+   "nearest is right": 0.9784,
+   "right and inside the ratio limit": 0.5022,
+   "inside the distance limit": 0.4871,
+   "ratio": 0.1469,
+   "distance": 0.0738,
+   "conditioning cosine": 0.9946,
+   "conditioning error": 0.1092
+  },
+  "near names | all | own": {
+   "names": 553,
+   "categories": 48,
+   "nearest is right": 0.9729,
+   "right and inside the ratio limit": 0.4738,
+   "inside the distance limit": 0.4647,
+   "ratio": 0.2645,
+   "distance": 0.1466,
+   "conditioning cosine": 0.9923,
+   "conditioning error": 0.1297
+  },
+  "far names | all | own": {
+   "names": 592,
+   "categories": 48,
+   "nearest is right": 0.9899,
+   "right and inside the ratio limit": 0.5017,
+   "inside the distance limit": 0.4814,
+   "ratio": 0.1611,
+   "distance": 0.0657,
+   "conditioning cosine": 0.9944,
+   "conditioning error": 0.1096
+  },
+  "withheld names | all | own": {
+   "names": 92,
+   "categories": 41,
+   "nearest is right": 0.9783,
+   "right and inside the ratio limit": 0.5435,
+   "inside the distance limit": 0.5326,
+   "ratio": 0.1268,
+   "distance": 0.0478,
+   "conditioning cosine": 0.996,
+   "conditioning error": 0.0903
+  },
+  "seen names | all | own": {
+   "names": 553,
+   "categories": 48,
+   "nearest is right": 1,
+   "right and inside the ratio limit": 1,
+   "inside the distance limit": 1,
+   "ratio": 0.0066,
+   "distance": 0.0031,
+   "conditioning cosine": 0.9998,
+   "conditioning error": 0.0221
+  }
+ },
+ "by tokens": {
+  "dev names | 128 | own": {
+   "1": {
+    "names": 25,
+    "categories": 12,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.6652,
+    "distance": 0.4218,
+    "conditioning cosine": 0.9795,
+    "conditioning error": 0.2091
+   },
+   "2": {
+    "names": 233,
+    "categories": 40,
+    "nearest is right": 0.9914,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.7684,
+    "distance": 0.4436,
+    "conditioning cosine": 0.9781,
+    "conditioning error": 0.2126
+   },
+   "3": {
+    "names": 133,
+    "categories": 39,
+    "nearest is right": 0.9925,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.8516,
+    "distance": 0.5077,
+    "conditioning cosine": 0.9748,
+    "conditioning error": 0.2316
+   },
+   "3 or more": {
+    "names": 206,
+    "categories": 40,
+    "nearest is right": 0.9126,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.8754,
+    "distance": 0.5384,
+    "conditioning cosine": 0.9732,
+    "conditioning error": 0.2402
+   },
+   "4": {
+    "names": 52,
+    "categories": 29,
+    "nearest is right": 0.9615,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.9131,
+    "distance": 0.5771,
+    "conditioning cosine": 0.9711,
+    "conditioning error": 0.2544
+   },
+   "5 or 6": {
+    "names": 21,
+    "categories": 14,
+    "nearest is right": 0.2857,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.9284,
+    "distance": 0.7063,
+    "conditioning cosine": 0.9546,
+    "conditioning error": 0.3152
+   }
+  },
+  "near names | 128 | own": {
+   "1": {
+    "names": 33,
+    "categories": 19,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.6747,
+    "distance": 0.4235,
+    "conditioning cosine": 0.9786,
+    "conditioning error": 0.2074
+   },
+   "2": {
+    "names": 263,
+    "categories": 47,
+    "nearest is right": 0.9924,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.7648,
+    "distance": 0.4463,
+    "conditioning cosine": 0.978,
+    "conditioning error": 0.2132
+   },
+   "3": {
+    "names": 172,
+    "categories": 48,
+    "nearest is right": 0.936,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.8585,
+    "distance": 0.5019,
+    "conditioning cosine": 0.9751,
+    "conditioning error": 0.2321
+   },
+   "3 or more": {
+    "names": 257,
+    "categories": 48,
+    "nearest is right": 0.8677,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.8797,
+    "distance": 0.5322,
+    "conditioning cosine": 0.9733,
+    "conditioning error": 0.2395
+   },
+   "4": {
+    "names": 60,
+    "categories": 35,
+    "nearest is right": 0.9,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.913,
+    "distance": 0.5761,
+    "conditioning cosine": 0.9716,
+    "conditioning error": 0.2518
+   },
+   "5 or 6": {
+    "names": 25,
+    "categories": 14,
+    "nearest is right": 0.32,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.9608,
+    "distance": 0.7106,
+    "conditioning cosine": 0.9534,
+    "conditioning error": 0.3298
+   }
+  },
+  "far names | 128 | own": {
+   "1": {
+    "names": 62,
+    "categories": 24,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.7417,
+    "distance": 0.4543,
+    "conditioning cosine": 0.9744,
+    "conditioning error": 0.2315
+   },
+   "2": {
+    "names": 300,
+    "categories": 48,
+    "nearest is right": 0.9933,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.7962,
+    "distance": 0.4625,
+    "conditioning cosine": 0.9763,
+    "conditioning error": 0.2192
+   },
+   "3": {
+    "names": 171,
+    "categories": 45,
+    "nearest is right": 0.9766,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.8646,
+    "distance": 0.5365,
+    "conditioning cosine": 0.9726,
+    "conditioning error": 0.2419
+   },
+   "3 or more": {
+    "names": 230,
+    "categories": 47,
+    "nearest is right": 0.9522,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.8775,
+    "distance": 0.5541,
+    "conditioning cosine": 0.9711,
+    "conditioning error": 0.2481
+   },
+   "4": {
+    "names": 48,
+    "categories": 28,
+    "nearest is right": 0.9583,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.9188,
+    "distance": 0.6184,
+    "conditioning cosine": 0.9684,
+    "conditioning error": 0.2628
+   },
+   "5 or 6": {
+    "names": 11,
+    "categories": 10,
+    "nearest is right": 0.5455,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.9665,
+    "distance": 0.7888,
+    "conditioning cosine": 0.9462,
+    "conditioning error": 0.3454
+   }
+  },
+  "withheld names | 128 | own": {
+   "1": {
+    "names": 4,
+    "categories": 4,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.7063,
+    "distance": 0.4466,
+    "conditioning cosine": 0.9739,
+    "conditioning error": 0.2336
+   },
+   "2": {
+    "names": 50,
+    "categories": 32,
+    "nearest is right": 0.98,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.757,
+    "distance": 0.4267,
+    "conditioning cosine": 0.9776,
+    "conditioning error": 0.2159
+   },
+   "3": {
+    "names": 29,
+    "categories": 21,
+    "nearest is right": 0.931,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.8482,
+    "distance": 0.4861,
+    "conditioning cosine": 0.9754,
+    "conditioning error": 0.227
+   },
+   "3 or more": {
+    "names": 38,
+    "categories": 26,
+    "nearest is right": 0.8421,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.8752,
+    "distance": 0.4904,
+    "conditioning cosine": 0.9748,
+    "conditioning error": 0.2284
+   },
+   "4": {
+    "names": 5,
+    "categories": 5,
+    "nearest is right": 0.6,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.9004,
+    "distance": 0.5868,
+    "conditioning cosine": 0.9711,
+    "conditioning error": 0.2447
+   },
+   "5 or 6": {
+    "names": 4,
+    "categories": 4,
+    "nearest is right": 0.5,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.9453,
+    "distance": 0.7162,
+    "conditioning cosine": 0.9537,
+    "conditioning error": 0.3136
+   }
+  },
+  "seen names | 128 | own": {
+   "1": {
+    "names": 42,
+    "categories": 19,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.4475,
+    "distance": 0.2264,
+    "conditioning cosine": 0.987,
+    "conditioning error": 0.1644
+   },
+   "2": {
+    "names": 258,
+    "categories": 47,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.717,
+    "distance": 0.3869,
+    "conditioning cosine": 0.9804,
+    "conditioning error": 0.201
+   },
+   "3": {
+    "names": 175,
+    "categories": 48,
+    "nearest is right": 0.9943,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.7454,
+    "distance": 0.4253,
+    "conditioning cosine": 0.9772,
+    "conditioning error": 0.2231
+   },
+   "3 or more": {
+    "names": 253,
+    "categories": 48,
+    "nearest is right": 0.996,
+    "right and inside the ratio limit": 0.0356,
+    "inside the distance limit": 0.0356,
+    "ratio": 0.7329,
+    "distance": 0.4128,
+    "conditioning cosine": 0.9778,
+    "conditioning error": 0.2199
+   },
+   "4": {
+    "names": 57,
+    "categories": 32,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.719,
+    "distance": 0.4045,
+    "conditioning cosine": 0.9778,
+    "conditioning error": 0.2204
+   },
+   "5 or 6": {
+    "names": 21,
+    "categories": 11,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0.4286,
+    "inside the distance limit": 0.4286,
+    "ratio": 0.3045,
+    "distance": 0.1961,
+    "conditioning cosine": 0.9891,
+    "conditioning error": 0.1566
+   }
+  },
+  "dev names | 512 | own": {
+   "1": {
+    "names": 25,
+    "categories": 12,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.4552,
+    "distance": 0.2575,
+    "conditioning cosine": 0.9876,
+    "conditioning error": 0.1595
+   },
+   "2": {
+    "names": 233,
+    "categories": 40,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.5209,
+    "distance": 0.282,
+    "conditioning cosine": 0.9852,
+    "conditioning error": 0.1755
+   },
+   "3": {
+    "names": 133,
+    "categories": 39,
+    "nearest is right": 0.9925,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.6613,
+    "distance": 0.3864,
+    "conditioning cosine": 0.9793,
+    "conditioning error": 0.2092
+   },
+   "3 or more": {
+    "names": 206,
+    "categories": 40,
+    "nearest is right": 0.9223,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.7149,
+    "distance": 0.4127,
+    "conditioning cosine": 0.9766,
+    "conditioning error": 0.222
+   },
+   "4": {
+    "names": 52,
+    "categories": 29,
+    "nearest is right": 0.9808,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.8143,
+    "distance": 0.5214,
+    "conditioning cosine": 0.9717,
+    "conditioning error": 0.2531
+   },
+   "5 or 6": {
+    "names": 21,
+    "categories": 14,
+    "nearest is right": 0.3333,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.9253,
+    "distance": 0.6427,
+    "conditioning cosine": 0.9643,
+    "conditioning error": 0.2789
+   }
+  },
+  "near names | 512 | own": {
+   "1": {
+    "names": 33,
+    "categories": 19,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.4145,
+    "distance": 0.2472,
+    "conditioning cosine": 0.9878,
+    "conditioning error": 0.1641
+   },
+   "2": {
+    "names": 263,
+    "categories": 47,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.5188,
+    "distance": 0.2904,
+    "conditioning cosine": 0.9849,
+    "conditioning error": 0.1757
+   },
+   "3": {
+    "names": 172,
+    "categories": 48,
+    "nearest is right": 0.9942,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.658,
+    "distance": 0.3802,
+    "conditioning cosine": 0.9798,
+    "conditioning error": 0.2069
+   },
+   "3 or more": {
+    "names": 257,
+    "categories": 48,
+    "nearest is right": 0.93,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.7217,
+    "distance": 0.4178,
+    "conditioning cosine": 0.9774,
+    "conditioning error": 0.2197
+   },
+   "4": {
+    "names": 60,
+    "categories": 35,
+    "nearest is right": 0.9667,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.7887,
+    "distance": 0.504,
+    "conditioning cosine": 0.9726,
+    "conditioning error": 0.2464
+   },
+   "5 or 6": {
+    "names": 25,
+    "categories": 14,
+    "nearest is right": 0.4,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.9457,
+    "distance": 0.6156,
+    "conditioning cosine": 0.9657,
+    "conditioning error": 0.2831
+   }
+  },
+  "far names | 512 | own": {
+   "1": {
+    "names": 62,
+    "categories": 24,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.4831,
+    "distance": 0.2779,
+    "conditioning cosine": 0.9841,
+    "conditioning error": 0.1821
+   },
+   "2": {
+    "names": 300,
+    "categories": 48,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.5691,
+    "distance": 0.3029,
+    "conditioning cosine": 0.9834,
+    "conditioning error": 0.1845
+   },
+   "3": {
+    "names": 171,
+    "categories": 45,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.7085,
+    "distance": 0.4209,
+    "conditioning cosine": 0.9769,
+    "conditioning error": 0.2221
+   },
+   "3 or more": {
+    "names": 230,
+    "categories": 47,
+    "nearest is right": 0.9739,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.742,
+    "distance": 0.4376,
+    "conditioning cosine": 0.9751,
+    "conditioning error": 0.2298
+   },
+   "4": {
+    "names": 48,
+    "categories": 28,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.84,
+    "distance": 0.5533,
+    "conditioning cosine": 0.9682,
+    "conditioning error": 0.2579
+   },
+   "5 or 6": {
+    "names": 11,
+    "categories": 10,
+    "nearest is right": 0.4545,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.927,
+    "distance": 0.6787,
+    "conditioning cosine": 0.964,
+    "conditioning error": 0.2798
+   }
+  },
+  "withheld names | 512 | own": {
+   "1": {
+    "names": 4,
+    "categories": 4,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.4318,
+    "distance": 0.2595,
+    "conditioning cosine": 0.9859,
+    "conditioning error": 0.1875
+   },
+   "2": {
+    "names": 50,
+    "categories": 32,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.523,
+    "distance": 0.2704,
+    "conditioning cosine": 0.9853,
+    "conditioning error": 0.1791
+   },
+   "3": {
+    "names": 29,
+    "categories": 21,
+    "nearest is right": 0.9655,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.6311,
+    "distance": 0.3623,
+    "conditioning cosine": 0.9814,
+    "conditioning error": 0.1948
+   },
+   "3 or more": {
+    "names": 38,
+    "categories": 26,
+    "nearest is right": 0.9211,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.6906,
+    "distance": 0.3745,
+    "conditioning cosine": 0.9806,
+    "conditioning error": 0.204
+   },
+   "4": {
+    "names": 5,
+    "categories": 5,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.8775,
+    "distance": 0.4833,
+    "conditioning cosine": 0.974,
+    "conditioning error": 0.2317
+   },
+   "5 or 6": {
+    "names": 4,
+    "categories": 4,
+    "nearest is right": 0.5,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.9427,
+    "distance": 0.6588,
+    "conditioning cosine": 0.9681,
+    "conditioning error": 0.2703
+   }
+  },
+  "seen names | 512 | own": {
+   "1": {
+    "names": 42,
+    "categories": 19,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0.9286,
+    "inside the distance limit": 0.7619,
+    "ratio": 0.1093,
+    "distance": 0.0541,
+    "conditioning cosine": 0.9969,
+    "conditioning error": 0.0822
+   },
+   "2": {
+    "names": 258,
+    "categories": 47,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.3943,
+    "distance": 0.1948,
+    "conditioning cosine": 0.9894,
+    "conditioning error": 0.1486
+   },
+   "3": {
+    "names": 175,
+    "categories": 48,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.4637,
+    "distance": 0.2373,
+    "conditioning cosine": 0.9863,
+    "conditioning error": 0.1711
+   },
+   "3 or more": {
+    "names": 253,
+    "categories": 48,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0.0751,
+    "inside the distance limit": 0.0672,
+    "ratio": 0.4262,
+    "distance": 0.2154,
+    "conditioning cosine": 0.9876,
+    "conditioning error": 0.1655
+   },
+   "4": {
+    "names": 57,
+    "categories": 32,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0.0526,
+    "inside the distance limit": 0,
+    "ratio": 0.3353,
+    "distance": 0.1729,
+    "conditioning cosine": 0.9895,
+    "conditioning error": 0.1527
+   },
+   "5 or 6": {
+    "names": 21,
+    "categories": 11,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0.7619,
+    "inside the distance limit": 0.8095,
+    "ratio": 0.0989,
+    "distance": 0.0415,
+    "conditioning cosine": 0.9964,
+    "conditioning error": 0.088
+   }
+  },
+  "dev names | all | own": {
+   "1": {
+    "names": 25,
+    "categories": 12,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.2949,
+    "distance": 0.1612,
+    "conditioning cosine": 0.9922,
+    "conditioning error": 0.1304
+   },
+   "2": {
+    "names": 233,
+    "categories": 40,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 1,
+    "inside the distance limit": 0.97,
+    "ratio": 0.0663,
+    "distance": 0.0325,
+    "conditioning cosine": 0.9979,
+    "conditioning error": 0.0677
+   },
+   "3": {
+    "names": 133,
+    "categories": 39,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.4305,
+    "distance": 0.2537,
+    "conditioning cosine": 0.9836,
+    "conditioning error": 0.1849
+   },
+   "3 or more": {
+    "names": 206,
+    "categories": 40,
+    "nearest is right": 0.9515,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.496,
+    "distance": 0.2822,
+    "conditioning cosine": 0.9812,
+    "conditioning error": 0.1998
+   },
+   "4": {
+    "names": 52,
+    "categories": 29,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.7141,
+    "distance": 0.4471,
+    "conditioning cosine": 0.9746,
+    "conditioning error": 0.2373
+   },
+   "5 or 6": {
+    "names": 21,
+    "categories": 14,
+    "nearest is right": 0.5238,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.933,
+    "distance": 0.605,
+    "conditioning cosine": 0.9682,
+    "conditioning error": 0.2683
+   }
+  },
+  "near names | all | own": {
+   "1": {
+    "names": 33,
+    "categories": 19,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.2847,
+    "distance": 0.1594,
+    "conditioning cosine": 0.9915,
+    "conditioning error": 0.1337
+   },
+   "2": {
+    "names": 263,
+    "categories": 47,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0.9962,
+    "inside the distance limit": 0.9772,
+    "ratio": 0.0679,
+    "distance": 0.035,
+    "conditioning cosine": 0.9978,
+    "conditioning error": 0.0688
+   },
+   "3": {
+    "names": 172,
+    "categories": 48,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.437,
+    "distance": 0.2489,
+    "conditioning cosine": 0.9843,
+    "conditioning error": 0.1807
+   },
+   "3 or more": {
+    "names": 257,
+    "categories": 48,
+    "nearest is right": 0.9416,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.4918,
+    "distance": 0.2829,
+    "conditioning cosine": 0.9818,
+    "conditioning error": 0.1983
+   },
+   "4": {
+    "names": 60,
+    "categories": 35,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.6885,
+    "distance": 0.4424,
+    "conditioning cosine": 0.975,
+    "conditioning error": 0.2363
+   },
+   "5 or 6": {
+    "names": 25,
+    "categories": 14,
+    "nearest is right": 0.4,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.9066,
+    "distance": 0.5769,
+    "conditioning cosine": 0.9682,
+    "conditioning error": 0.2718
+   }
+  },
+  "far names | all | own": {
+   "1": {
+    "names": 62,
+    "categories": 24,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.3306,
+    "distance": 0.1844,
+    "conditioning cosine": 0.9893,
+    "conditioning error": 0.1486
+   },
+   "2": {
+    "names": 300,
+    "categories": 48,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0.99,
+    "inside the distance limit": 0.95,
+    "ratio": 0.0819,
+    "distance": 0.0385,
+    "conditioning cosine": 0.9974,
+    "conditioning error": 0.0728
+   },
+   "3": {
+    "names": 171,
+    "categories": 45,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.4746,
+    "distance": 0.2769,
+    "conditioning cosine": 0.9814,
+    "conditioning error": 0.198
+   },
+   "3 or more": {
+    "names": 230,
+    "categories": 47,
+    "nearest is right": 0.9739,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.5232,
+    "distance": 0.2935,
+    "conditioning cosine": 0.9799,
+    "conditioning error": 0.2087
+   },
+   "4": {
+    "names": 48,
+    "categories": 28,
+    "nearest is right": 0.9792,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.7262,
+    "distance": 0.4744,
+    "conditioning cosine": 0.9728,
+    "conditioning error": 0.2415
+   },
+   "5 or 6": {
+    "names": 11,
+    "categories": 10,
+    "nearest is right": 0.5455,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.9342,
+    "distance": 0.6381,
+    "conditioning cosine": 0.9686,
+    "conditioning error": 0.259
+   }
+  },
+  "withheld names | all | own": {
+   "1": {
+    "names": 4,
+    "categories": 4,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.2878,
+    "distance": 0.1727,
+    "conditioning cosine": 0.9903,
+    "conditioning error": 0.147
+   },
+   "2": {
+    "names": 50,
+    "categories": 32,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 1,
+    "inside the distance limit": 0.98,
+    "ratio": 0.0661,
+    "distance": 0.0342,
+    "conditioning cosine": 0.9977,
+    "conditioning error": 0.0675
+   },
+   "3": {
+    "names": 29,
+    "categories": 21,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.4326,
+    "distance": 0.2157,
+    "conditioning cosine": 0.9864,
+    "conditioning error": 0.1731
+   },
+   "3 or more": {
+    "names": 38,
+    "categories": 26,
+    "nearest is right": 0.9474,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.4672,
+    "distance": 0.249,
+    "conditioning cosine": 0.9843,
+    "conditioning error": 0.1819
+   },
+   "4": {
+    "names": 5,
+    "categories": 5,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.6847,
+    "distance": 0.3871,
+    "conditioning cosine": 0.9779,
+    "conditioning error": 0.2077
+   },
+   "5 or 6": {
+    "names": 4,
+    "categories": 4,
+    "nearest is right": 0.5,
+    "right and inside the ratio limit": 0,
+    "inside the distance limit": 0,
+    "ratio": 0.8981,
+    "distance": 0.6203,
+    "conditioning cosine": 0.9705,
+    "conditioning error": 0.2591
+   }
+  },
+  "seen names | all | own": {
+   "1": {
+    "names": 42,
+    "categories": 19,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 1,
+    "inside the distance limit": 1,
+    "ratio": 0.001,
+    "distance": 0.0005,
+    "conditioning cosine": 1.0,
+    "conditioning error": 0.0093
+   },
+   "2": {
+    "names": 258,
+    "categories": 47,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 1,
+    "inside the distance limit": 1,
+    "ratio": 0.0062,
+    "distance": 0.0029,
+    "conditioning cosine": 0.9998,
+    "conditioning error": 0.0211
+   },
+   "3": {
+    "names": 175,
+    "categories": 48,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 1,
+    "inside the distance limit": 1,
+    "ratio": 0.0117,
+    "distance": 0.006,
+    "conditioning cosine": 0.9996,
+    "conditioning error": 0.0311
+   },
+   "3 or more": {
+    "names": 253,
+    "categories": 48,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 1,
+    "inside the distance limit": 1,
+    "ratio": 0.0089,
+    "distance": 0.005,
+    "conditioning cosine": 0.9996,
+    "conditioning error": 0.029
+   },
+   "4": {
+    "names": 57,
+    "categories": 32,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 1,
+    "inside the distance limit": 1,
+    "ratio": 0.0029,
+    "distance": 0.0016,
+    "conditioning cosine": 0.9999,
+    "conditioning error": 0.0179
+   },
+   "5 or 6": {
+    "names": 21,
+    "categories": 11,
+    "nearest is right": 1,
+    "right and inside the ratio limit": 1,
+    "inside the distance limit": 1,
+    "ratio": 0.0007,
+    "distance": 0.0003,
+    "conditioning cosine": 1.0,
+    "conditioning error": 0.0104
+   }
+  }
+ }
+}
