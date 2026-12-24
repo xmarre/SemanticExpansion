@@ -19,9 +19,44 @@ These rules turn an image into label levels for the concepts of one hierarchy. T
 - Record visible kinds that are not listed in `note`, for example a fern on the ground.
 - Feather palm fronds without fruit make coconut palm ambiguous. A whole palm whose crown and ringed trunk have the coconut form makes it probable.
 
+## Blinding and what the labeler knew
+
+- `blind` is true only when the labeler did not know the prompt, arm and judge scores of the image. Labels with `blind: false` never decide a confirmatory verdict.
+- Record in the note of the label set what the labeler knew: the hypothesis, earlier results on the same concepts or seeds, and images that were recognized from another set. A labeler who read results of the same arms is not blind to later images of these arms, even when the files are shuffled.
+- Commit the labels, or send their hash, before the key is applied. A second pass over the same images is a new label set and keeps the first one.
+- When the visible content reveals the arm, for example a library behind the plants, say so. Shuffling does not make such a comparison blind.
+
+## Open naming
+
+Before the listed concepts are scored, name every conspicuous plant in `extra.plants`, listed or not, with its level and the rank of the name (genus or family). Intervention images can show kinds that no list foresees. A closed list alone turns them into absences. Give every new name a family in the contract before the analysis.
+
+## Morphology and prominence
+
+These two fields in `extra` are separate from the label levels. They never raise or lower a level, and they do not replace `hybrid`.
+
+`morphology` answers one question for each confirmed or probable listed plant, and for the main plant: do all visible parts fit one real plant of that kind?
+
+| Value | Rule |
+|---|---|
+| `correct` | At least one part besides the diagnostic feature is clearly visible, and every visible part fits the kind. |
+| `partly_wrong` | At least one clearly visible part does not fit, for example a typical flower on the wrong leaves. Give a short reason. |
+| `not_judgeable` | Only the diagnostic feature is visible, or the other parts are hidden, blurred or too small. |
+
+- A main plant without a decided kind is judged against its broad form, for example "banana family or bird-of-paradise family". If no real form can be named, the value is `not_judgeable`, and the note describes the plant.
+- A part counts as wrong only when it contradicts the kind. An unusual color, a cultivar form or a simplified texture is not enough.
+- Set `hybrid` as well when the wrong part clearly belongs to another plant kind that can be named.
+
+`target_prominence` is given for each confirmed or probable listed plant, without knowledge of the prompt:
+
+| Value | Rule |
+|---|---|
+| `main` | It is the subject or one of at most two equal subjects of the image. |
+| `secondary` | It is conspicuous but not the subject. |
+| `small` | It is in the background, at the edge or a minor part of the ground cover. |
+
 ## Use in results
 
-- Confirmed labels are the primary count. Confirmed plus probable is a sensitivity result. Ambiguous groups are reported and never counted as a presence.
+- Report the confirmed count and the confirmed-plus-probable count side by side as main results, and state it when they lead to different verdicts. A [human check](results/human-label-check.md) found the confirmed level stricter than a person's reading. A protocol that fixed one of them as primary before its images existed keeps that rule for its verdict. Ambiguous groups are reported and never counted as a presence.
 - "Accessible by name" and "present under the generic prompt" use the same level. A comparison of confirmed named images with probable generic images is not valid.
 - Records use the `visual_label` schema.
 
