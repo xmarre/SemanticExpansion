@@ -670,6 +670,28 @@ python -m semantic_expansion.interventions.run score-compose --variant turbo --p
 
 `application.jsonl` shows that the written states were read in the first steps, that the generic states came back exactly after them (`restored_steps`), and how far the latents then are from the unchanged run (`latent_distance`).
 
+### Components of a kind in generic runs
+
+`components` measures how strongly known generic images already point in the direction that a name gives to the image rows (`experiments/latent-components.json`). Question, rules and readings are in `docs/experiments/krea2-latent-kinds.md` in #4. The command makes no new image and reads no label.
+
+1. It repeats the 24 generic images of the gap check in memory, in their original batches. Every PNG hash must equal the stored one, or nothing is measured.
+2. For 8 other seeds, it adds the name rows of each kind after block 7 on the latents of the generic run. The image rows then differ from the generic ones only by the name. The change is averaged over positions and seeds, and the mean over the other names is subtracted.
+3. It reads the 24 known runs along these directions. Their latents must equal those of the repeated images bit for bit.
+
+```
+python -m semantic_expansion.interventions.run components --variant turbo <models>
+```
+
+| Output in `results/krea2-latent-kinds/` | Content |
+|---|---|
+| `components.turbo.json`: `replay` | Known and repeated hash for each seed |
+| `cells[].directions` | For each block and step: `length` of the direction, `half_cosine` between two halves of the seeds, `mean_change_along` its own direction, the same with the direction of the other half, `change_along` for each kind, seed and direction, and `cosine_between_kinds` |
+| `cells[].components`, `cells[].highest` | For each measured seed and kind: mean over positions, and mean of the highest 5% of positions. Not centered |
+| `positions.turbo.npz` | `projection` at every position. `axes` names the axes, `grid` holds rows and columns |
+
+- `mean_change_along` uses the seeds that built the direction and is therefore too high. The value with the other half does not have this bias.
+- A projection describes a state. It does not show that the model uses it.
+
 ## Layout and identity
 
 Scene layout and concept identity can have different causes, so `score` reports them separately. A swap can change the plant while the layout of the generic image stays.

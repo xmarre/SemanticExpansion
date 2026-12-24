@@ -4,8 +4,9 @@
 ``added`` appends name states from other prompts to the generic prompt. ``name-space`` appends states that are
 reconstructed or sampled from other names. ``amplify`` enlarges the noise-dependent part of the text states inside
 the image transformer. ``place`` puts states of named runs into generic runs at chosen places. ``compose`` replaces only
-the text of the first steps by another text for each seed. ``run`` repeats the check, stops if the tools fail at the sites of the plan,
-and generates every arm. It can be repeated to continue. ``capture`` generates unchanged images and keeps
+the text of the first steps by another text for each seed. ``components`` repeats known generic
+images and measures their image rows along the directions that names cause. ``run`` repeats the check, stops if the
+tools fail at the sites of the plan, and generates every arm. It can be repeated to continue. ``capture`` generates unchanged images and keeps
 their internal states. ``probe`` predicts the judged concepts from those states. ``score`` compares judged
 arms with their controls.
 All models are local files. No command downloads anything. See ``docs/experiments/krea2-swaps.md``.
@@ -15,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 from collections.abc import Sequence
 from datetime import datetime, timedelta
 from functools import lru_cache
@@ -22,7 +24,7 @@ from pathlib import Path
 
 from semantic_expansion import generate, records
 from semantic_expansion.baseline import ARMS, Krea2Sampler, load_hierarchies, named_concepts
-from semantic_expansion.interventions import amplify, design, namespace, probe, score
+from semantic_expansion.interventions import amplify, components, design, namespace, probe, score
 from semantic_expansion.interventions.attention import AttentionPlan
 from semantic_expansion.interventions.checks import blocking
 from semantic_expansion.interventions.rows import PromptRows
@@ -36,6 +38,7 @@ AMPLIFY_ID = "krea2-amplify"
 PLACE_ID = "krea2-place"
 COMPOSITION_ID = "krea2-early-composition"
 CAPTURE_ID = "krea2-natural-flow"
+COMPONENTS_ID = "krea2-latent-kinds"
 
 
 def load_plan(path: Path, hierarchies: Sequence[dict]) -> tuple[dict, list[tuple[design.Pair, dict]]]:
@@ -544,11 +547,143 @@ def run_composition(args, root: Path, parser: argparse.ArgumentParser) -> int:
     return 0
 
 
+class WorkProgress:
+    """Write a progress file for a run without images. The unit of work is one full model call for one image."""
+
+    def __init__(self, path: Path, total: float):
+        self.path, self.total, self.done, self.began, self.phase = path, total, 0.0, time.perf_counter(), "starting"
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.write()
+
+    def tick(self, work: float) -> None:
+        self.done += work
+        self.write()
+
+    def start(self, phase: str) -> None:
+        self.phase = phase
+        self.write()
+        print(phase, flush=True)
+
+    def write(self) -> None:
+        elapsed = time.perf_counter() - self.began
+        lines = [f"phase: {self.phase}", f"done: {100 * min(self.done / self.total, 1):.0f}%"]
+        if self.done:
+            lines.append(f"time left: about {timedelta(seconds=round(max(self.total - self.done, 0) * elapsed / self.done))}")
+        lines.append(f"updated: {datetime.now():%Y-%m-%d %H:%M:%S}")
+        self.path.write_text("\n".join(lines) + "\n", "utf-8")
+
+
+def known_batches(folder: Path, prompt_id: str, text: str) -> list[list[dict]]:
+    """Return the image records of one prompt in their original batches."""
+    prompt = next(p for p in records.load("prompt", folder / "prompts.jsonl") if p["prompt_id"] == prompt_id)
+    if prompt["text"] != text:
+        raise records.RecordError(f"the known images use {prompt['text']!r} and not {text!r}")
+    found: dict[str, list[dict]] = {}
+    for image in records.load("image", folder / "images.jsonl"):
+        if image["prompt_id"] == prompt_id:
+            found.setdefault(image["batch_id"], []).append(image)
+    batches = [sorted(batch, key=lambda i: i["batch_index"]) for batch in found.values()]
+    if not batches or any(len(b) != b[0]["batch_size"] or any(i["status"] != "ok" for i in b) for b in batches):
+        raise records.RecordError(f"the known images of {prompt_id} are missing, failed or shared their batch with other prompts")
+    return batches
+
+
+def run_components(args, root: Path, parser: argparse.ArgumentParser) -> int:
+    """Repeat known generic images, build one direction for each name and measure the known runs along them."""
+    import numpy as np
+    import torch
+
+    from semantic_expansion.backends.krea2 import PIXELS_PER_TOKEN
+
+    if args.tokenizer is not None and not args.tokenizer.is_dir():
+        parser.error(f"{args.tokenizer} is not a local folder")
+    plan = json.loads(args.plan.read_text("utf-8"))
+    kinds, names = list(plan["kinds"]), list(plan["kinds"].values())
+    h = next(h for h in load_hierarchies(args.concepts, ["development"]) if h["hierarchy_id"] == plan["hierarchy_id"])
+    generic, group = h["generic_prompt"], h["hierarchy_id"]
+    batches = known_batches(args.known, f"{group}.generic", generic)
+    measured, fit = [i["seed"] for b in batches for i in b], list(plan["direction_seeds"])
+    if set(measured) & set(fit) or len(set(fit)) != len(fit):
+        parser.error("the seeds of the directions must be different and not among the measured seeds")
+    folder, stem = args.results / COMPONENTS_ID, f"components.{args.variant}"
+    if (folder / f"{stem}.json").exists():
+        parser.error(f"{folder / stem}.json exists. A second measurement needs another results folder")
+    sampler = InterventionSampler(ARMS[f"{args.variant}-native"], {args.variant: args.weights}, args.text_encoder, args.tokenizer, args.vae)
+    pair = design.Pair(f"{group}.{kinds[0]}", generic, names[0], names[0], names[0])
+    if stop := blocking(check_pair(sampler, pair, args), [plan["site"]]):
+        print(f"stopped before the replay: failed {stop}", flush=True)
+        return 1
+
+    batch, depth = plan["batch_size"], len(sampler.transformer.transformer_blocks)
+    prefix = int(plan["site"].split(".")[1]) + 1
+    paired = len(names) * len(plan["steps"]) * (prefix + max(plan["blocks"]) + 1) / depth
+    until = max(plan["steps"]) + 1
+    progress = WorkProgress(
+        args.runs / f"{COMPONENTS_ID}.{args.variant}.progress.txt",
+        len(measured) * (sampler.config.steps + until) + len(fit) * (until + paired),
+    )
+    print(f"progress file: {progress.path.resolve()}", flush=True)
+    reader = components.Reader(sampler, generic, plan["blocks"], plan["steps"], progress.tick)
+    cells = [(b, t) for b in reader.blocks for t in reader.steps]
+
+    progress.start("repeating the known images")
+    replay = []
+    for known in batches:
+        hashes = reader.replay([i["seed"] for i in known])
+        replay += [{"seed": i["seed"], "known": i["sha256"], "repeated": h, "equal": h == i["sha256"]} for i, h in zip(known, hashes)]
+    known_manifest = json.loads((args.known / "manifest.json").read_text("utf-8"))
+    manifest = sampler.manifest_for(COMPONENTS_ID, f"{COMPONENTS_ID}.{args.variant}", [*measured, *fit], root)
+    report = {
+        "manifest": manifest, "plan": plan, "generic": generic, "measured_seeds": measured, "replay": replay,
+        "known_runtime": {"model": known_manifest["model"], "runtime": known_manifest["runtime"]},
+        "measured": all(row["equal"] for row in replay),
+    }  # fmt: skip
+    folder.mkdir(parents=True, exist_ok=True)
+
+    def save() -> None:
+        (folder / f"{stem}.json").write_text(json.dumps(report, indent=1, allow_nan=False) + "\n", "utf-8")
+
+    if not report["measured"]:
+        save()
+        progress.start("stopped: a repeated image differs from the known one, so nothing was measured")
+        return 1
+
+    progress.start("building the directions")
+    parts = [reader.changes(fit[i : i + batch], names, plan["site"]) for i in range(0, len(fit), batch)]
+    built = {cell: components.directions(torch.cat([p[cell] for p in parts], 1)) for cell in cells}
+    progress.start("measuring the known runs")
+    read = [reader.projections([i["seed"] for i in known], {cell: units for cell, (units, _) in built.items()}) for known in batches]
+    values = {cell: torch.cat([r[cell] for r in read]) for cell in cells}
+    if not all(v.isfinite().all() for v in values.values()):
+        raise RuntimeError("a projection is not finite")
+    report["axes"] = {
+        "kinds": kinds, "direction_seeds": fit, "measured_seeds": measured,
+        "change_along": "changed kind, direction seed, direction", "components": "measured seed, kind", "highest": "measured seed, kind",
+    }  # fmt: skip
+    report["cells"] = []
+    for block, step in cells:
+        mean, highest = components.summary(values[block, step], plan["highest_share"])
+        report["cells"].append(
+            {"block": block, "step": step, "directions": built[block, step][1], "components": mean.tolist(), "highest": highest.tolist()}
+        )
+    rows, columns = (n // PIXELS_PER_TOKEN for n in (sampler.config.height, sampler.config.width))
+    # Positions go from left to right, and then from the top row to the bottom row.
+    maps = torch.stack([torch.stack([values[b, t].transpose(0, 1) for t in reader.steps]) for b in reader.blocks])
+    np.savez_compressed(
+        folder / f"positions.{args.variant}.npz", projection=maps.numpy(), axes=np.array(["block", "step", "kind", "seed", "position"]),
+        block=np.array(reader.blocks), step=np.array(reader.steps), kind=np.array(kinds), seed=np.array(measured),
+        grid=np.array([rows, columns]),
+    )  # fmt: skip
+    save()
+    progress.start("finished")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("check", "plan", "run", "capture", "added", "name-space", "amplify", "place", "compose"):
+    for name in ("check", "plan", "run", "capture", "added", "name-space", "amplify", "place", "compose", "components"):
         p = sub.add_parser(name)
         p.add_argument("--tokenizer", type=Path, required=name in ("plan", "compose"), help="local Qwen tokenizer folder")
         p.add_argument("--concepts", type=Path, default=root / "concepts")
@@ -567,6 +702,9 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--plan", type=Path, default=root / "experiments" / default)
         if name == "compose":
             p.add_argument("--plan", type=Path, default=root / "experiments" / "early-composition.json")
+        if name == "components":
+            p.add_argument("--plan", type=Path, default=root / "experiments" / "latent-components.json")
+            p.add_argument("--known", type=Path, default=root / "results" / "krea2-gap-check", help="records of the images to repeat")
         if name == "capture":
             p.add_argument("--hierarchies", nargs="+", required=True)
             p.add_argument("--seeds", type=int, default=64)
@@ -650,6 +788,8 @@ def main(argv: list[str] | None = None) -> int:
         return run_place(args, root, parser)
     if args.command == "compose":
         return run_composition(args, root, parser)
+    if args.command == "components":
+        return run_components(args, root, parser)
     if args.command in ("added", "name-space"):
         return run_added(args, root, parser)
     if args.tokenizer is not None and not args.tokenizer.is_dir():

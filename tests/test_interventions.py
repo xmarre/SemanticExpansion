@@ -1,6 +1,7 @@
 """Contract tests on tiny randomly initialised models. They show that the tools do what they claim, not that Krea 2
 responds in any particular way."""
 
+import hashlib
 import json
 from dataclasses import replace
 
@@ -10,7 +11,7 @@ import torch
 
 from semantic_expansion import records
 from semantic_expansion.backends import krea2 as k2
-from semantic_expansion.interventions import amplify, attention, checks, compile, design, geometry, namespace, probe, run, score
+from semantic_expansion.interventions import amplify, attention, checks, compile, components, design, geometry, namespace, probe, run, score
 from semantic_expansion.interventions.rows import PromptRows, plan_rows, stack_plans
 from semantic_expansion.interventions.session import AttentionCut, Capture, Session, Site, StateEdit, donor_lookup
 from semantic_expansion.interventions.values import row_writer, tap_permutation
@@ -1602,3 +1603,163 @@ def test_minimum_plan_builds_distinct_arms():
     assert len({r["intervention_id"] for r in made}) == 4
     for record in made:
         records.validate("intervention", record, record["intervention_id"])
+
+
+class ComponentSampler:
+    """The parts of a sampler that the component measurement uses, on the tiny model."""
+
+    config, dtype, device, uncond = CONFIG, torch.float32, "cpu", None
+    text = type("Text", (), {"encode": staticmethod(encode)})
+    rows_of = staticmethod(rows_of)
+
+    def __init__(self, transformer):
+        self.transformer = transformer
+        self.decoder = type("Decoder", (), {"decode": staticmethod(self.decode)})
+        self.decoded = 0
+
+    def decode(self, latents, config):
+        from PIL import Image
+
+        self.decoded += len(latents)
+        return [Image.fromarray((x[:, :3].sigmoid() * 255).byte().numpy()[None].repeat(2, 0)) for x in latents]
+
+    def manifest_for(self, experiment, run_id, seeds, root):
+        return {"run_id": run_id, "seeds": seeds}
+
+
+def test_changes_equal_a_direct_comparison_on_equal_latents(transformer):
+    """Compare the shortened passes with complete runs that change only one step."""
+    names, seeds = ["a heliconia", "a bicycle"], [4, 5]
+    reader = components.Reader(ComponentSampler(transformer), PAIR.generic, [2, 3], [1, 2])
+    found = reader.changes(seeds, names, "block.01.text")
+    assert set(found) == {(b, t) for b in (2, 3) for t in (1, 2)} and found[2, 1].shape[:2] == (2, 2)
+    plain = generic_images(transformer, seeds)
+    for k, name in enumerate(names):
+        pair = design.Pair("plants.x", PAIR.generic, name, name, name)
+        for step in (1, 2):
+            place = {"site": "block.01.text", "first_step": step, "last_step": step, "groups": ["name"], "donor_image": "recipient"}
+            record = design.place_records(pair, {"generic": rows_of(PAIR.generic, PAIR.generic), "name": rows_of(PAIR.generic, pair.text("name"))}, [place, {**place, "groups": ["category", "suffix"]}])[0]
+            recorder = attention.AttentionRecorder({g: [] for g in ("category", "name", "suffix")}, [2, 3], [step])
+            compile.denoise_with(
+                record, transformer, encode, rows_of, [PAIR.generic] * 2, seeds, CONFIG, None, torch.float32, "cpu",
+                application=[], recorder=recorder,
+            )  # fmt: skip
+            for block in (2, 3):
+                expected = (recorder.images[block].float() - plain[block, step].float()).mean(1).double()
+                torch.testing.assert_close(found[block, step][k], expected, atol=1e-5, rtol=1e-3)
+                assert expected.norm() > 1e-4
+
+
+def generic_images(transformer, seeds):
+    noise, cond = k2.initial_noise(seeds, CONFIG, torch.float32, "cpu"), encode([PAIR.generic] * len(seeds))
+    captures = [Capture(f"block.{b:02d}.image") for b in range(4)]
+    with torch.no_grad(), Session(transformer, cond, captures=captures) as session:
+        k2.denoise(session, noise, CONFIG.sigmas(), CONFIG, cond)
+    return {(int(site[6:8]), step): state for (site, _, step), state in session.states.items()}
+
+
+def test_directions_leave_out_the_common_change_and_compare_halves():
+    generator = torch.Generator().manual_seed(0)
+    common, own = torch.randn(1, 1, 32, generator=generator) * 50, torch.eye(3, 32)[:, None] * 4
+    noise = torch.randn(3, 8, 32, generator=generator) * 0.05
+    units, found = components.directions((common + own + noise).double())
+    # Each contrast is its own axis minus half of the two others.
+    expected = own[:, 0] - (own.sum(0) - own[:, 0]) / 2
+    assert ((units * expected).sum(1) / expected.norm(dim=1)).min() > 0.99 and min(found["half_cosine"]) > 0.98
+    assert found["length"] == pytest.approx(expected.norm(dim=1).tolist(), rel=0.05)
+    along = torch.tensor(found["change_along"])
+    assert along.shape == (3, 8, 3)
+    assert found["mean_change_along"] == pytest.approx([float(along[k, :, k].mean()) for k in range(3)])
+    unrelated = torch.randn(3, 8, 400, generator=generator).double()
+    assert max(map(abs, components.directions(unrelated)[1]["half_cosine"])) < 0.4
+    with pytest.raises(ValueError, match="no length"):
+        components.directions(torch.ones(3, 8, 4).double())
+    mean, highest = components.summary(torch.arange(100.0)[None, None], 0.05)
+    assert mean.item() == 49.5 and highest.item() == 97
+
+
+def known_images(folder, sampler, seeds, size=2):
+    """Write the records of generic images as a finished run leaves them."""
+    folder.mkdir()
+    rows = []
+    for start in range(0, len(seeds), size):
+        batch = seeds[start : start + size]
+        noise = k2.initial_noise(batch, CONFIG, torch.float32, "cpu")
+        latents = k2.denoise(sampler.transformer, noise, CONFIG.sigmas(), CONFIG, encode(["tropical plants"] * size))
+        for index, (seed, picture) in enumerate(zip(batch, sampler.decode(latents, CONFIG))):
+            picture.save(folder / "x.png")
+            row = {**image("known", "tropical-plants.generic", seed), "batch_id": f"b{batch[0]}", "batch_size": size, "batch_index": index}
+            rows.append({**row, "sha256": hashlib.sha256((folder / "x.png").read_bytes()).hexdigest()})
+    (folder / "x.png").unlink()
+    records.append("image", folder / "images.jsonl", rows)
+    source = run.Path(run.__file__).parents[2] / "results" / "krea2-gap-check"
+    prompt = json.loads((source / "prompts.jsonl").read_text("utf-8").splitlines()[0])
+    (folder / "prompts.jsonl").write_text(json.dumps(prompt) + "\n", "utf-8")
+    (folder / "manifest.json").write_text((source / "manifest.json").read_text("utf-8"), "utf-8")
+    return rows
+
+
+@pytest.mark.parametrize("matches", [True, False])
+def test_components_measure_only_after_an_exact_replay(transformer, tmp_path, monkeypatch, matches):
+    sampler = ComponentSampler(transformer)
+    with torch.no_grad():
+        rows = known_images(tmp_path / "known", sampler, [16, 17, 18, 19])
+    if not matches:
+        rows[2]["sha256"] = "0" * 64
+        (tmp_path / "known" / "images.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
+    sampler.decoded = 0
+    monkeypatch.setattr(run, "InterventionSampler", lambda *a: sampler)
+    monkeypatch.setattr(run, "check_pair", lambda *a: [])
+    plan = json.loads((run.Path(run.__file__).parents[2] / "experiments" / "latent-components.json").read_text("utf-8"))
+    plan.update(site="block.00.text", blocks=[1, 3], steps=[1, 2], direction_seeds=[40, 41, 42, 43], batch_size=2)
+    (tmp_path / "plan.json").write_text(json.dumps(plan), "utf-8")
+    flags = [f for name in ("weights", "text-encoder", "vae") for f in (f"--{name}", "x")]
+    paths = ["--plan", str(tmp_path / "plan.json"), "--known", str(tmp_path / "known"), "--runs", str(tmp_path / "runs"), "--results", str(tmp_path / "out")]
+    assert run.main(["components", "--variant", "turbo", *flags, *paths]) == (0 if matches else 1)
+    # Only the known images are decoded, and none is saved.
+    assert sampler.decoded == 4 and not list(tmp_path.rglob("*.png"))
+    out = tmp_path / "out" / "krea2-latent-kinds"
+    found = json.loads((out / "components.turbo.json").read_text("utf-8"))
+    assert [r["equal"] for r in found["replay"]] == [True, True, matches, True]
+    progress = (tmp_path / "runs" / "krea2-latent-kinds.turbo.progress.txt").read_text("utf-8")
+    if not matches:
+        assert "cells" not in found and not list(out.glob("*.npz")) and "stopped" in progress
+        return
+    assert "finished" in progress and "done: 100%" in progress
+    maps = np.load(out / "positions.turbo.npz")
+    assert maps["axes"].tolist() == ["block", "step", "kind", "seed", "position"] and maps["projection"].shape == (2, 2, 7, 4, 16)
+    cell = found["cells"][3]
+    assert (cell["block"], cell["step"]) == (3, 2)
+    assert maps["seed"].tolist() == [16, 17, 18, 19] and maps["grid"].tolist() == [4, 4] and maps["kind"].tolist() == list(plan["kinds"])
+    values = maps["projection"][1, 1].swapaxes(0, 1)
+    np.testing.assert_allclose(values.mean(-1), cell["components"], rtol=1e-4, atol=1e-5)
+    np.testing.assert_allclose(values.max(-1), cell["highest"], rtol=1e-5)
+    # Rebuild one direction and one projection without the tool.
+    changes = components.Reader(sampler, "tropical plants", [1, 3], [1, 2]).changes([40, 41, 42, 43], list(plan["kinds"].values()), "block.00.text")
+    unit = components.contrast(changes[3, 2])[1]
+    noise, cond = k2.initial_noise([18, 19], CONFIG, torch.float32, "cpu"), encode(["tropical plants"] * 2)
+    with torch.no_grad(), Session(transformer, cond, captures=[Capture("block.03.image")]) as session:
+        k2.denoise(session, noise, CONFIG.sigmas(), CONFIG, cond)
+    expected = session.states["block.03.image", "cond", 2].double() @ (unit / unit.norm())
+    np.testing.assert_allclose(values[2:, 1], expected.numpy(), rtol=1e-3, atol=1e-4)
+
+
+def test_measured_latents_must_equal_the_replay(transformer):
+    reader = components.Reader(ComponentSampler(transformer), PAIR.generic, [1], [1])
+    reader.replay([1, 2])
+    units = {(1, 1): torch.eye(2, transformer.config.attention_head_dim * transformer.config.num_attention_heads)}
+    reader.projections([1, 2], units)
+    reader.started[2, 1][0, 0] += 1e-3
+    with pytest.raises(RuntimeError, match="seed 2"):
+        reader.projections([1, 2], units)
+
+
+def test_component_plan_uses_no_held_out_concept():
+    root = run.Path(run.__file__).parents[2]
+    plan = json.loads((root / "experiments" / "latent-components.json").read_text("utf-8"))
+    batches = run.known_batches(root / "results" / "krea2-gap-check", "tropical-plants.generic", "tropical plants")
+    assert [i["seed"] for b in batches for i in b] == list(range(16, 40)) and {len(b) for b in batches} == {4}
+    assert not set(plan["direction_seeds"]) & set(range(16, 40))
+    others = [json.loads(p.read_text("utf-8")) for p in (root / "concepts").glob("*.json")]
+    closed = {c["prompt_name"] for h in others for c in h["concepts"] if h["split"] != "development" or c["withheld"]}
+    assert not closed & set(plan["kinds"].values())
