@@ -132,6 +132,8 @@ No images, no gradient training. Protocol: [`krea2-continuous-feedback.md`](../e
 
 ## Recommended next experiment
 
+**Done since:** [the broad reconstruction](krea2-reconstruction.md). A general rule exists for single words, and not yet for names. The plan below is kept as it was.
+
 **Can a general rule from prediction to input vector be found at all?** Repeat only the reconstruction, with broad data and no selection. Inference only, no images, no gradient training. It needs approval.
 
 - **Fit:** the same closed form on about 20,000 different announced words from the vocabulary, instead of 2,377 tokens from names. A second closed-form fit with fixed random nonlinear features tests whether linearity is the limit.

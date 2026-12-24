@@ -1,6 +1,6 @@
 # Can one general rule turn a prediction into an input vector?
 
-**Status: fixed before the run, not run.** Code: `semantic_expansion/slots/reconstruct.py`. Inference and closed-form fits only: no images, no gradient training, no downloads.
+**Status: complete (2026-12-24). [Result](../results/krea2-reconstruction.md).** Fixed before the run. No reader question passed for names, because the control `average` holds the target itself. Code: `semantic_expansion/slots/reconstruct.py`. Inference and closed-form fits only: no images, no gradient training, no downloads.
 
 ## Why
 
