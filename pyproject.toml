@@ -18,7 +18,7 @@ dev = ["pytest>=8"]
 include = ["semantic_expansion*"]
 
 [tool.setuptools.package-data]
-semantic_expansion = ["schemas/*.json"]
+semantic_expansion = ["schemas/*.json", "contracts/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

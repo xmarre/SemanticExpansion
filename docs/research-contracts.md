@@ -27,11 +27,36 @@ Rules that the schema cannot express:
 - Methods that couple the samples of a batch, such as contextual repulsion, make those images dependent. Resample batches for intervals, and compare methods at equal batch size.
 - Record failed samples with `status: failed`. They stay in the denominator.
 
+## Contract version
+
+The shared rules have a version, now 2.0. It covers the evaluation protocol, the visual label rules, these contracts, the concept lists, the schemas, the seed registry and the donor families. `semantic_expansion/contracts/manifest.json` holds their hashes.
+
+Every new experiment plan has an `evaluation` block:
+
+```json
+{
+  "contract": "2.0",
+  "experiment": "krea2-stage-0",
+  "purpose": "calibration",
+  "hierarchies": ["tropical-plants"],
+  "image_seeds": [2100, 2101, 2102, 2103],
+  "donors": {"tropical-plants": ["tropical-plants.cacao"]},
+  "fit_names": []
+}
+```
+
+- The runner calls `contract.check_files()` and `contract.check_plan(plan["evaluation"])` before it loads a model. The command `python -m semantic_expansion.contract plan <file>` does the same.
+- The check stops when the branch has another version, a shared file differs from the manifest, a seed is not registered for this purpose, a donor has no family, or a fitted name belongs to a withheld, validation or held-out concept.
+- A runner that does not call the check is not protected. A branch without `semantic_expansion/contract.py` holds an older contract and must take the current one from its base before it runs or labels anything new.
+- Change shared files only on the branch that owns them. Each change gets a new version number and a new manifest (`python -m semantic_expansion.contract write-manifest`). Other branches take the files unchanged.
+- A new experiment id in the seed registry or a new family is such a change too.
+
 ## Code layout
 
 | Path | Content |
 |---|---|
 | `semantic_expansion/records.py`, `schemas/` | Shared records |
+| `semantic_expansion/contract.py`, `contracts/` | Contract version, seed registry, donor families and plan check |
 | `semantic_expansion/judge/`, `metrics.py` | Judge, calibration and coverage statistics |
 | `semantic_expansion/backends/` | Model-specific generation code |
 | `semantic_expansion/interventions/` | Internal interventions |
@@ -94,7 +119,7 @@ Report each level separately. A gain at one level is not evidence for the next.
 | Unseen domain | `transfer_level: unseen_domain` |
 | Other checkpoint, precision or architecture | Same prompts and seeds, different `model` in the manifest |
 
-Do not use the names, images or states of withheld concepts to build or tune an intervention.
+Do not use the names, images or states of withheld concepts to build or tune an intervention. The same holds for the names in validation and held-out hierarchies, also when they only serve as unrelated controls in a fit.
 
 The judge is also a leakage path. Its decision rule is fitted on real photos of development hierarchies only, then frozen. Photos of the other hierarchies only measure its error. Do not refit the rule after generated images of a validation or held-out hierarchy have been judged.
 
