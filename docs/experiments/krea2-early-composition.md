@@ -1,6 +1,6 @@
 # Can Turbo choose another plant when no name is supplied?
 
-Status: run approved, no image exists. The runner is not written yet. The readings and the report list were amended before the first image. Arms, texts, seeds and thresholds did not change.
+Status: run approved, no image exists. The runner is `interventions.run compose` in [PR 3](https://github.com/xmarre/SemanticExpansion/pull/3). The readings and the report list were amended before the first image. Arms, texts, seeds and thresholds did not change.
 
 In every test that brings out a chosen plant, a name supplies the choice. This document compares three possible sources of a choice without a name, and fixes one test of 48 Turbo images. The intervention results are in [PR 3](https://github.com/xmarre/SemanticExpansion/pull/3).
 
@@ -54,6 +54,7 @@ Recipient: `tropical plants`. The states before fusion (`taps`) are replaced in 
 
 - The next module reads exactly the written state in steps 0 and 1, and the unchanged generic state from step 2 on.
 - Record the distance between the image latents at the start of step 2 and those of the unchanged run at the same seed, relative to the unchanged latents. The state change is matched, and its effect on the image is not. If the median for `random` is below half of that for `scenes`, the control is weak and a gain over it stays undecided.
+- `random` matches the length of the change and not the length of the state. A generic state plus a random vector is usually longer than a scene state and lies outside the natural states, so it can also be the stronger disturbance. The control is too strong if its median distance is above twice that of `scenes`, or if at least 4 of its 16 images do not have good quality or do not keep the category. A gain over it then stays undecided as well. The run also records the token lengths.
 
 ## Labels
 
@@ -107,7 +108,8 @@ No arm is added and no seeds are added, unless the result raises a specific caus
 ## Limits
 
 - 0 of 16 allows a true rate of up to 17%, and 1 of 16 up to 26% (one-sided 95% bounds). A small effect can be missed, but it would not be a useful mechanism by itself.
-- `scenes` removes the category from the first steps and varies the composition at the same time. This run does not separate the two.
+- `scenes` removes the category from the first steps and varies the composition at the same time. This run does not separate the two. An empty early text and one fixed scene for all seeds would.
+- `scenes` holds natural text states, and `random` does not. A gain over `random` therefore does not show that the content of the scenes matters.
 - A failure holds for these texts, steps 0 to 1 and Turbo. It does not rule out the first two steps as a place for other interventions. Raw has 52 steps and can divide them differently.
 - Success shows what an intervention can do. It does not show how the unmodified model chooses, and it supports no adapter by itself. Plants brought out by name states are a positive reference for interventions, not a semantic expansion mechanism.
 - One category, one labeler, scaled FP8 text encoder.
