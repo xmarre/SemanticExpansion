@@ -1,0 +1,20 @@
+{
+  "evaluation": {
+    "contract": "2.4",
+    "experiment": "krea2-semantic-slots",
+    "purpose": "development",
+    "hierarchies": [],
+    "image_seeds": []
+  },
+  "settings": {
+    "form": "joint",
+    "rows": 4,
+    "steps": 2000,
+    "categories": 8,
+    "names": 8,
+    "sizes": [128, 512, 2048],
+    "select_steps": 4000,
+    "seeds": 32,
+    "judged": 48
+  }
+}

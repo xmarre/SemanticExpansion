@@ -1,0 +1,321 @@
+"""Contract tests for learned feedback on tiny random models and synthetic states. They say nothing about Krea 2."""
+
+import json
+import math
+from dataclasses import replace
+
+import pytest
+import torch
+
+from semantic_expansion.slots import alignment, controls, inventory, learned_feedback, loop, selection, teacher, train
+from tests.test_slot_knowledge import Words
+from tests.test_slots import fusion_model
+
+SMALL = learned_feedback.Settings(steps=6, categories=2, names=3, sizes=(3,), select_steps=30, select_batch=4, entries=8, levels=2, seeds=4, judged=3, kinds=2)
+
+
+@pytest.fixture(scope="module")
+def encoder():
+    return train.Encoder(Words(), fusion_model())
+
+
+# Second pass
+
+
+PROMPTS = ["a snake,", "a photo of a fish in water,", "a dog,"]
+NAMES = ["king cobra", "guppy", "great big dog"]
+
+
+def test_prompts_of_different_lengths_share_a_batch_without_a_change(encoder):
+    second = loop.SecondPass(encoder)
+    states, counts, closing = second.names(PROMPTS, NAMES)
+    assert counts.tolist() == [2, 1, 3]
+    tail = len(second.end)
+    for i, (p, n) in enumerate(zip(PROMPTS, NAMES)):
+        alone = encoder.states(f"{p} {n}" + encoder.suffix)[-tail - counts[i] :]
+        assert torch.allclose(torch.cat([states[i, : counts[i]], closing[i]]), alone, atol=1e-5)
+        assert not states[i, counts[i] :].any()
+    assert not torch.allclose(states[0, 0], states[1, 0], atol=1e-2)
+    # A fixed length for compilation adds padding and changes nothing.
+    wide = loop.SecondPass(encoder, longest=20).names(PROMPTS, NAMES)
+    assert torch.allclose(wide[0], states, atol=1e-5)
+    with pytest.raises(ValueError, match="more than 2"):
+        loop.SecondPass(encoder, longest=2).read(PROMPTS)
+
+
+def test_the_place_is_the_last_position_after_the_prompt(encoder):
+    place = loop.Place(encoder)
+    together, alone = place(PROMPTS), torch.cat([place([p]) for p in PROMPTS])
+    assert together.shape == (3, len(loop.DEPTHS), 16) and torch.allclose(together, alone, atol=1e-5)
+    out = encoder.model(input_ids=torch.tensor([encoder.ids(PROMPTS[0] + loop.PLACE)]))
+    assert torch.allclose(together[0, -1], out.last_hidden_state[0, -1], atol=1e-5)
+
+
+@pytest.mark.parametrize("form", ["joint", "single", "recurrent"])
+def test_only_the_constructor_learns_and_rows_have_the_usual_length(encoder, form):
+    second = loop.SecondPass(encoder)
+    module = loop.Constructor(8, 16, second.table.float().mean(0), 2.5, form=form, width=32, taps=(8, 11))
+    code = selection.unit(torch.randn(3, 8, generator=torch.Generator().manual_seed(0)))
+    rows = module(code, second=second, prompts=PROMPTS)
+    assert rows.shape == (3, 1 if form == "single" else 4, 16) and torch.allclose(rows.norm(dim=-1), torch.full(rows.shape[:2], 2.5))
+    states, closing = second(PROMPTS, rows)
+    names, counts, usual = second.names(PROMPTS, NAMES)
+    parts = loop.construction_loss(states, closing, names, counts, usual, torch.eye(3, dtype=torch.bool))
+    sum(parts.values()).backward()
+    assert all(p.grad is not None and p.grad.isfinite().all() for p in module.parameters()) and all(p.grad is None for p in encoder.model.parameters())
+
+
+def test_the_last_row_reaches_only_later_states(encoder):
+    second = loop.SecondPass(encoder)
+    rows = torch.randn(3, 4, 16, generator=torch.Generator().manual_seed(0))
+    changed = rows.clone()
+    changed[:, -1] += 1
+    (a, end_a), (b, end_b) = second(PROMPTS, rows), second(PROMPTS, changed)
+    assert torch.allclose(a[:, :3], b[:, :3], atol=1e-6) and not torch.allclose(a[:, 3], b[:, 3], atol=1e-3) and not torch.allclose(end_a, end_b, atol=1e-3)
+
+
+# Names of any length
+
+
+def brute(cost):
+    k, n = cost.shape
+    best = math.inf
+
+    def walk(i, j, total, count):
+        nonlocal best
+        total, count = total + float(cost[i, j]), count + 1
+        if (i, j) == (k - 1, n - 1):
+            best = min(best, (total, count)) if best is not math.inf else (total, count)
+            return
+        for a, b in ((1, 1), (1, 0), (0, 1)):
+            if i + a < k and j + b < n:
+                walk(i + a, j + b, total, count)
+
+    walk(0, 0, 0.0, 0)
+    return best[0] / best[1]
+
+
+def test_alignment_is_the_cheapest_monotone_path():
+    g = torch.Generator().manual_seed(0)
+    cost = torch.rand(6, 4, 3, generator=g)
+    lengths = torch.tensor([3, 2, 1, 3, 2, 1])
+    weight = alignment.path(cost, lengths)
+    assert torch.allclose(weight.sum((1, 2)), torch.ones(6)) and all(not w[:, n:].any() for w, n in zip(weight, lengths))
+    for c, w, n in zip(cost, weight, lengths):
+        assert float((c * w).sum()) == pytest.approx(brute(c[:, :n]), abs=1e-6)
+
+
+def test_fixed_rows_can_hold_shorter_names_and_a_blend_is_specific_to_none():
+    g = torch.Generator().manual_seed(0)
+    names = [torch.randn(n, 64, generator=g) for n in (1, 2, 3, 4)]
+    padded, counts = alignment.pad(names)
+    stretched = torch.stack([s[[0, 0, 0, 0]] if len(s) == 1 else s[[0, 0, 1, 1]] if len(s) == 2 else s[[0, 1, 2, 2]] if len(s) == 3 else s for s in names])
+    table = alignment.table(stretched, padded, counts)
+    assert table.diagonal().abs().max() < 1e-6 and table.fill_diagonal_(1).min() > 0.5
+    closing, same = torch.randn(4, 2, 64, generator=g), torch.eye(4, dtype=torch.bool)
+    good = loop.construction_loss(stretched, closing, padded, counts, closing, same)
+    average = loop.construction_loss(stretched.mean(0).expand(4, -1, -1), closing.mean(0).expand(4, -1, -1), padded, counts, closing, same)
+    assert all(good[k] < average[k] for k in good) and good["specific"] < 0.01
+    # An average pays the logarithm of the number of names, whatever its distance is.
+    assert float(average["specific"]) / 0.2 >= math.log(4) - 0.5
+
+
+# Codes and context
+
+
+def test_codes_keep_kinds_and_not_only_categories():
+    g = torch.Generator().manual_seed(0)
+    category = torch.arange(20).repeat_interleave(8)
+    pooled = 10 * torch.randn(20, 64, generator=g)[category] + torch.randn(160, 64, generator=g)
+    codes = loop.Codes.fit(pooled, category, between=8, within=24)
+    a, b = codes(pooled), codes(pooled + 0.1 * torch.randn(160, 64, generator=g))
+    assert ((b @ a.T).argmax(1) == torch.arange(160)).float().mean() > 0.95
+    states, counts = alignment.pad([torch.ones(1, 4), torch.tensor([[1.0] * 4, [3.0] * 4])])
+    assert loop.Codes.pool(states, counts).tolist() == [[1.0] * 8, [2.0] * 4 + [3.0] * 4]
+
+
+def test_relative_states_remove_the_part_that_the_place_adds():
+    g = torch.Generator().manual_seed(0)
+    own, shared = torch.randn(40, 2, 8, generator=g), 50 * torch.randn(1, 2, 8, generator=g)
+    a, b = loop.Relative.fit(own + shared, 12), loop.Relative.fit(own, 12)
+    assert torch.allclose(a(own + shared).abs(), b(own).abs(), atol=2e-2) and a(own + shared).shape == (40, 12)
+
+
+# Choice
+
+
+def test_a_code_combination_reads_back_and_one_seed_gives_one_kind():
+    g = torch.Generator().manual_seed(0)
+    kinds = selection.unit(torch.randn(6, 5, 16, generator=g))
+    middle = kinds.mean(1, keepdim=True)
+    book = selection.Codebook(16, 3, 16).fit((kinds - middle).flatten(0, 1), g)
+    read = book.read(book.write(kinds - middle)) + middle
+    assert torch.nn.functional.cosine_similarity(read, kinds, dim=-1).min() > 0.9
+    torch.manual_seed(0)
+    model, context, mask = selection.DiscreteSelector(6, book, 64, 0.0), torch.eye(6), torch.ones(6, 5, dtype=torch.bool)
+    mask[0, 3:] = False
+    optimizer = torch.optim.Adam(model.parameters(), 3e-3)
+    for _ in range(300):
+        optimizer.zero_grad()
+        model.loss(context, kinds, mask).backward()
+        optimizer.step()
+    model.eval()
+    seeds = torch.rand(1, 200, 3, generator=g).expand(6, -1, -1)
+    with torch.no_grad():
+        drawn = model(context, seeds)
+        assert torch.equal(drawn, model(context, seeds))
+    distance = selection.gap(drawn, kinds)
+    found = distance.argmin(-1)
+    share = torch.stack([torch.bincount(f, minlength=5) / 200 for f in found])
+    # Every listed kind is drawn, no masked kind, and no average between them.
+    assert distance.amin(-1).median() < 0.5 and share[1:].min() > 0.1 and share[0, 3:].max() < 0.05
+
+
+def test_a_critic_sees_blends_that_a_distance_accepts():
+    g = torch.Generator().manual_seed(0)
+    torch.manual_seed(0)
+    kinds = selection.unit(selection.unit(torch.randn(48, 1, 16, generator=g)) + selection.unit(torch.randn(5, 16, generator=g))[torch.stack([torch.randperm(5, generator=g) for _ in range(48)])])
+    mask = torch.ones(48, 5, dtype=torch.bool)
+    critic, context = selection.Critic(16, 16, 64), kinds.mean(1)
+    optimizer = torch.optim.Adam(critic.parameters(), 2e-3)
+    for _ in range(400):
+        c = torch.randperm(40, generator=g)[:16]
+        optimizer.zero_grad()
+        selection.critic_loss(critic, context[c], kinds[c], mask[c], g).backward()
+        optimizer.step()
+    test = kinds[40:]
+
+    def rank(x):
+        blends = selection.unit(x + x.roll(1, 1))
+        with torch.no_grad():
+            return float((critic.real(x).flatten()[:, None] > critic.real(blends).flatten()[None]).float().mean())
+
+    # New categories are harder than those of the fit. The critic is therefore no proof of validity by itself.
+    assert rank(kinds[:40]) > 0.9 and rank(test) > 0.65
+    # The estimate is unbiased, so equal sets give a value below zero.
+    assert selection.energy(test, test.clone()).max() < 0 < selection.energy(test.mean(1, keepdim=True).expand(-1, 5, -1), test).min()
+
+
+# Teacher data
+
+
+def raw_lists():
+    where = teacher.domains()
+    train_domains, far = [d for d, s in where.items() if s == "train"], [d for d, s in where.items() if s == "far"]
+    letter = lambda i: chr(97 + i // 26) + chr(97 + i % 26)  # noqa: E731
+    raw = {d: {f"a {letter(i)}thing": [f"{letter(i)}kind{letter(j)}" for j in range(12)]} for i, d in enumerate(train_domains[:80])}
+    raw |= {d: {f"a {letter(200 + i)}thing": [f"{letter(200 + i)}kind{letter(j)}" for j in range(12)]} for i, d in enumerate(far[:5])}
+    return raw
+
+
+def test_the_audit_removes_bad_names_and_keeps_test_data_apart():
+    hierarchies = [json.loads(p.read_text("utf-8")) for p in sorted((inventory.ROOT / "concepts").glob("*.json"))]
+    raw = raw_lists()
+    first, second, *_ = raw
+    good = next(iter(raw[first].values()))
+    prompt = next(iter(raw[first]))
+    good += ["Monstera", "aakindAA", prompt[2:], "x9", "one two three four five", "stranger"]
+    raw[second]["a copy"] = list(good[:11]) + ["another"]
+    scores = {(p, n): 0.0 if n == "stranger" else 1.0 for by in raw.values() for p, names in by.items() for n in names}
+    entries, report = teacher.audit(raw, scores, hierarchies, lambda p, n: len(n.split()), limit=0.5)
+    removed = report["removed"]["name"]
+    assert removed["protected"] >= 1 and removed["not a member"] >= 1 and removed["written twice"] >= 1 and removed["same as the category"] == 1 and removed["too long"] == 1
+    assert report["removed"]["category"]["same members as another"] == 1 and "a copy" not in [e.prompt for e in entries]
+    known = teacher.trained(entries)
+    assert not known & {teacher.key(n) for e in entries for n in e.withheld} and any(e.withheld for e in entries)
+    assert {e.split for e in entries} == {"train", "dev", "near", "far"}
+    assert not known & {teacher.key(n) for e in entries if e.split in ("near", "far") for n in e.names}
+    assert teacher.load(json.loads(json.dumps(teacher.dump(entries)))) == entries
+    # A category that an earlier experiment tested cannot be a near test category again.
+    near = next(e.prompt for e in entries if e.split == "near")
+    again, _ = teacher.audit(raw, scores, hierarchies, lambda p, n: 1, read_before=[near], limit=0.5)
+    assert next(e.split for e in again if e.prompt == near) == "train"
+
+
+def test_overlap_with_a_test_category_removes_the_training_category():
+    raw = raw_lists()
+    far = next(d for d in raw if teacher.domains()[d] == "far")
+    own = next(iter(raw[far].values()))
+    victim = next(d for d in raw if teacher.domains()[d] == "train" and teacher.share(teacher.key(next(iter(raw[d])))) > 0.09)
+    prompt = next(iter(raw[victim]))
+    raw[victim][prompt] = own[:4] + raw[victim][prompt][:8]
+    scores = {(p, n): 1.0 for by in raw.values() for p, names in by.items() for n in names}
+    entries, report = teacher.audit(raw, scores, [], lambda p, n: 1)
+    assert prompt not in [e.prompt for e in entries] and report["removed"]["category"]["shares members with a test category"] == 1
+
+
+def test_written_lists_and_exposures():
+    assert teacher.lines("1. King Cobra (large)\n- **python**\n* boa: a snake\npyth") == ["King Cobra", "python", "boa"]
+    assert teacher.lines("one\ntwo<|im_end|>") == ["one", "two"]
+    assert teacher.phrase("A musical instrument") == "a musical instrument" and teacher.phrase("dogs") is None and teacher.phrase("a kind of thing that is very long") is None
+    entries = [teacher.Entry("x", f"a {i}", [f"n{i}-{j}" for j in range(10)], "train") for i in range(100)]
+    assert teacher.exposures(entries, 2000, 8, 8) == {"categories": 100, "different_names": 1000, "steps": 2000, "draws_per_category": 160.0, "draws_per_name": 128.0}
+    sets = teacher.nested(entries, (10, 50, 500))
+    assert list(sets) == [10, 50] and sets[50][:10] == sets[10]
+
+
+# Command
+
+
+def tiny_entries():
+    make = lambda p, split, n=6: teacher.Entry("x", f"a {p}", [f"{p}{i}" if i % 2 else f"{p}{i} big" for i in range(n)], split, [f"{p}1", f"{p}3"] if split == "train" else [])  # noqa: E731
+    return [make(p, "train") for p in "abcde"] + [make(p, "near") for p in "fg"] + [make(p, "far") for p in "hi"]
+
+
+@pytest.fixture
+def command(monkeypatch, tmp_path):
+    # The tiny tokenizer numbers new words in the order of their use, so all commands share one.
+    words = Words()
+    monkeypatch.setattr(learned_feedback.krea2.TextEncoder, "load", lambda *a, **k: words)
+    monkeypatch.setattr(learned_feedback.train, "load_fusion", lambda *a, **k: fusion_model())
+    monkeypatch.setattr(learned_feedback, "load_plan", lambda path: (SMALL, {}))
+    (tmp_path / "entries.json").write_text(json.dumps(teacher.dump(tiny_entries())))
+    (tmp_path / "audit.json").write_text(json.dumps({"member check": {"limit": 0.0}}))
+    file = str(tmp_path / "x")
+    return lambda name, *more: learned_feedback.main([name, "--text-encoder", file, "--weights", file, "--tokenizer", file, "--device", "cpu", "--out", str(tmp_path), "--code-limit", "0", "--reserve", "0", *more])
+
+
+def test_a_stopped_run_continues_to_the_same_result(command, tmp_path, monkeypatch):
+    assert command("run") == 0
+    whole = torch.load(tmp_path / "constructor.pt", weights_only=True)
+    result = json.loads((tmp_path / "result.json").read_text())
+    assert set(result["selection"]) == {"3 categories", "3 categories, equal exposure", "5 categories", "no prompt"} and result["main"] == "5 categories"
+    assert set(result["selection"]["5 categories"]["near"]) == set(learned_feedback.ARMS) and set(result["encoder words"]) == {"near", "far"}
+    assert {r["arm"] for r in result["construction"]["near names"]} == {"trained", "sibling", "random code", "untrained"}
+    assert command("judge") == 0
+    judged = json.loads((tmp_path / "judged.json").read_text())
+    assert judged["next"] and set(judged["B and C selection"]["5 categories"]) == {"train", "near", "far"}
+    (tmp_path / "constructor.pt").unlink()
+    calls = iter([True] + [False] * 100)
+    monkeypatch.setattr(learned_feedback.transfer.Budget, "allows_batch", lambda self: next(calls))
+    monkeypatch.setattr(learned_feedback, "CHECK_EVERY", 3)
+    command("run")
+    assert torch.load(tmp_path / "constructor.pt", weights_only=True)["step"] == 3
+    monkeypatch.setattr(learned_feedback.transfer.Budget, "allows_batch", lambda self: True)
+    command("run")
+    again = torch.load(tmp_path / "constructor.pt", weights_only=True)
+    assert again["step"] == 6 and all(torch.allclose(again["module"][k], v, atol=1e-6) for k, v in whole["module"].items())
+
+
+def test_lists_and_audit_run_on_text_of_the_encoder(command, tmp_path, monkeypatch):
+    monkeypatch.setattr(learned_feedback.Writer, "__call__", lambda self, rows, steps, **k: ["A dog\nA cat\nA bird<|im_end|>" if steps == 400 else "\n".join(f"{chr(97 + i)}kind" for i in range(12)) + "<|im_end|>"] * len(rows))
+    command("lists", "--categories", "30")
+    raw = json.loads((tmp_path / "raw.json").read_text())
+    assert sum(map(len, raw.values())) == 3 and len(json.loads((tmp_path / "belongs.json").read_text())["scores"]) == 36
+    with pytest.raises(FileExistsError):
+        command("lists")
+
+
+def test_batched_text_equals_single_text(encoder):
+    writer = learned_feedback.Writer(encoder)
+    rows = [writer.embed(t) for t in ("a snake", "a photo of a fish in water", "a dog")]
+    assert writer(rows, 5) == [writer([r], 5)[0] for r in rows]
+    member = learned_feedback.Member(encoder)
+    pairs = [("a snake", "king cobra"), ("a fish", "guppy"), ("a snake", "python")]
+    together = member(pairs)
+    assert all(together[p] == pytest.approx(member([p])[p], abs=1e-4) for p in pairs)
+    head = learned_feedback.CHECK_HEAD + " a snake\nName: king cobra" + teacher.TURN
+    out = encoder.model(input_ids=torch.tensor([list(encoder.tokenizer(head).input_ids)])).last_hidden_state[0, -1].float() @ writer.table.float().T
+    expected = out[member.yes].logsumexp(-1) - out[member.no].logsumexp(-1)
+    assert together["a snake", "king cobra"] == pytest.approx(float(expected), abs=1e-4)
+    assert replace(SMALL, form="single").form == "single"
