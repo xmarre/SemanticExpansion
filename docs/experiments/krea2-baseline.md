@@ -30,7 +30,7 @@ Source facts from [krea-ai/krea-2](https://github.com/krea-ai/krea-2) at `db3984
 - Quantized transformers are rejected. They can change internal representations, and their effect on this measurement is unknown. A scaled FP8 text encoder is accepted and expanded to bfloat16, but its rounding error stays in the text conditioning. Such a run is marked `native_config: false`. The main result needs the full-precision encoder, or a measurement that shows equal results.
 - The rotary frequencies of the text encoder stay in float32, as in diffusers and ComfyUI. Krea's `inference.py` casts the whole encoder to bfloat16, which by PyTorch's module rules also rounds these frequencies. The effect on images is not measured.
 - Noise comes from a CPU generator per image in float32 and is then cast. Krea's script draws bfloat16 noise on the GPU. The distribution is the same up to rounding, but a seed gives a different image than in Krea's script or in ComfyUI.
-- The timestep is rounded to bfloat16 before its embedding, as in Krea's script and diffusers. ComfyUI embeds it in float32. ComfyUI also uses `mu = 1.15` for both models by default, so its default Raw schedule at 1024×1024 differs from Krea's.
+- The timestep is rounded to bfloat16 before its embedding, as in Krea's script and diffusers. ComfyUI embeds it in float32. The shift is at most 1.72 of 1000 for Turbo (step 2) and 1.90 for Raw. The first step is exact. The [Stage 0 protocol](krea2-stage0.md#schedules) lists the values. The effect on images is not measured. ComfyUI also uses `mu = 1.15` for both models by default, so its default Raw schedule at 1024×1024 differs from Krea's.
 
 ## Prompts
 
@@ -52,7 +52,7 @@ Krea's expansion prompt tells the language model not to invent specific details.
 |---|---|---|
 | `raw-native`, `turbo-native` | yes | Main result, each compared with its own explicit prompts |
 | `raw-g0`, `raw-g1`, `raw-g2` | no | Effect of guidance. Lower guidance is known to widen distributions, so a later mechanism must beat it |
-| `raw-then-turbo` | no | Raw covers the first Turbo noise interval, from sigma 1 to 0.957, and Turbo continues. Tests whether the first distilled step narrows the distribution. The hand-over matches sigma because the two time shifts differ |
+| `raw-then-turbo` | no | Raw covers the noise interval of Turbo step 0, from sigma 1 to 0.956724, in 6 Raw steps, and Turbo runs its steps 1 to 7. The boundary is inserted into Raw's schedule, so the last Raw step is shorter. Tests whether the first distilled step narrows the distribution. The hand-over matches sigma because the two time shifts differ |
 
 A Raw–Turbo difference combines weights, step count and guidance. `raw-native` against `turbo-native` does not isolate distillation. `raw-g0` removes the guidance difference but takes Raw outside its documented settings.
 
