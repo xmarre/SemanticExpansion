@@ -93,14 +93,16 @@ class RowPlan:
     mask: torch.Tensor
 
 
-def plan_rows(recipient: PromptRows, donor: PromptRows, groups: Sequence[str], into: str | None = None) -> RowPlan:
+def plan_rows(recipient: PromptRows, donor: PromptRows, groups: Sequence[str], into: str | None = None, last: int | None = None) -> RowPlan:
     """Take ``groups`` from the donor. ``("all",)`` takes every row and the donor mask.
 
     The transformer has no text order, so name tokens can use any free row. With ``into`` they replace the first rows of
-    that recipient group instead, without their comma. Then the token count and the mask stay.
+    that recipient group instead, without their comma. Then the token count and the mask stay. ``last`` keeps only the last tokens of the name.
     """
     if recipient.text_len != donor.text_len:
         raise ValueError("both prompts must have the same padded length")
+    if last is not None and (tuple(groups) != ("name",) or not 0 < last < donor.n_name):
+        raise ValueError(f"last selects some of {donor.n_name} name tokens, got {last} for {tuple(groups)}")
     before, source = recipient.mask(), torch.arange(recipient.text_len)
     if tuple(groups) == ("all",):
         select = torch.ones_like(before)
@@ -109,7 +111,7 @@ def plan_rows(recipient: PromptRows, donor: PromptRows, groups: Sequence[str], i
         raise ValueError(f"groups must be ('all',) or a selection of {GROUPS}, got {tuple(groups)}")
     select, mask = torch.zeros_like(before), before.clone()
     if into is not None:
-        slots, new = recipient.rows(into), donor.rows("name")[1:]
+        slots, new = recipient.rows(into), donor.rows("name")[1:][-(last or 0) :]
         if tuple(groups) != ("name",) or not 0 < len(new) <= len(slots):
             raise ValueError(f"only name tokens can replace {into} tokens, and {len(new)} must fit in {len(slots)}")
         select[slots[: len(new)]] = True
@@ -117,6 +119,7 @@ def plan_rows(recipient: PromptRows, donor: PromptRows, groups: Sequence[str], i
         return RowPlan(select, source, select & ~before, mask)
     for group in groups:
         old, new = recipient.rows(group), donor.rows(group)
+        new = new[-last:] if last is not None else new
         if group == "name":
             free = range(recipient.n_category + recipient.n_name, recipient.text_len - SUFFIX_LEN)
             slots = [*old, *free][: len(new)]

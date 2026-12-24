@@ -1,0 +1,356 @@
+{
+  "runs": {
+    "tropical-plants.cacao.block.07.text.generic-from-name-category-suffix-a4-steps2-7-recipientimage": {
+      "n": 2,
+      "added": [
+        "tropical-plants.cacao"
+      ],
+      "target": {
+        "tropical-plants.cacao": 0
+      },
+      "others": {
+        "tropical-plants.calathea": 1
+      },
+      "new": {
+        "tropical-plants.calathea": 1
+      },
+      "images_with_any_added": 0,
+      "banana_like_plant": 2,
+      "clear_by_seed": {
+        "16": [
+          "tropical-plants.calathea"
+        ],
+        "17": []
+      }
+    },
+    "tropical-plants.cacao.block.07.text.generic-from-name-category-suffix-a8-steps2-7-recipientimage": {
+      "n": 2,
+      "added": [
+        "tropical-plants.cacao"
+      ],
+      "target": {
+        "tropical-plants.cacao": 0
+      },
+      "others": {},
+      "new": {},
+      "images_with_any_added": 0,
+      "banana_like_plant": 2,
+      "clear_by_seed": {
+        "16": [],
+        "17": []
+      }
+    },
+    "tropical-plants.cacao.block.07.text.generic-from-name-category-suffix-random-a8-steps2-7-recipientimage": {
+      "n": 2,
+      "added": [
+        "tropical-plants.cacao"
+      ],
+      "target": {
+        "tropical-plants.cacao": 0
+      },
+      "others": {},
+      "new": {},
+      "images_with_any_added": 0,
+      "banana_like_plant": 2,
+      "clear_by_seed": {
+        "16": [],
+        "17": []
+      }
+    },
+    "tropical-plants.cacao.block.07.text.generic-from-name-name-steps2-7-into-suffix-recipientimage": {
+      "n": 2,
+      "added": [
+        "tropical-plants.cacao"
+      ],
+      "target": {
+        "tropical-plants.cacao": 2
+      },
+      "others": {
+        "tropical-plants.croton": 1
+      },
+      "new": {
+        "tropical-plants.croton": 1
+      },
+      "images_with_any_added": 2,
+      "banana_like_plant": 0,
+      "clear_by_seed": {
+        "16": [
+          "tropical-plants.cacao",
+          "tropical-plants.croton"
+        ],
+        "17": [
+          "tropical-plants.cacao"
+        ]
+      }
+    },
+    "tropical-plants.lantana.block.07.text.generic-from-name-category-suffix-a4-steps2-7-recipientimage": {
+      "n": 2,
+      "added": [
+        "tropical-plants.lantana"
+      ],
+      "target": {
+        "tropical-plants.lantana": 0
+      },
+      "others": {},
+      "new": {},
+      "images_with_any_added": 0,
+      "banana_like_plant": 2,
+      "clear_by_seed": {
+        "16": [],
+        "17": []
+      }
+    },
+    "tropical-plants.lantana.block.07.text.generic-from-name-category-suffix-a8-steps2-7-recipientimage": {
+      "n": 2,
+      "added": [
+        "tropical-plants.lantana"
+      ],
+      "target": {
+        "tropical-plants.lantana": 0
+      },
+      "others": {},
+      "new": {},
+      "images_with_any_added": 0,
+      "banana_like_plant": 2,
+      "clear_by_seed": {
+        "16": [],
+        "17": []
+      }
+    },
+    "tropical-plants.lantana.block.07.text.generic-from-name-category-suffix-random-a8-steps2-7-recipientimage": {
+      "n": 2,
+      "added": [
+        "tropical-plants.lantana"
+      ],
+      "target": {
+        "tropical-plants.lantana": 0
+      },
+      "others": {},
+      "new": {},
+      "images_with_any_added": 0,
+      "banana_like_plant": 2,
+      "clear_by_seed": {
+        "16": [],
+        "17": []
+      }
+    },
+    "tropical-plants.lantana.block.07.text.generic-from-name-name-steps2-7-into-suffix-recipientimage": {
+      "n": 2,
+      "added": [
+        "tropical-plants.lantana"
+      ],
+      "target": {
+        "tropical-plants.lantana": 0
+      },
+      "others": {},
+      "new": {},
+      "images_with_any_added": 0,
+      "banana_like_plant": 2,
+      "clear_by_seed": {
+        "16": [],
+        "17": []
+      }
+    },
+    "tropical-plants.moth-orchid.block.07.text.generic-from-name-category-suffix-a4-steps2-7-recipientimage": {
+      "n": 2,
+      "added": [
+        "tropical-plants.moth-orchid"
+      ],
+      "target": {
+        "tropical-plants.moth-orchid": 0
+      },
+      "others": {
+        "tropical-plants.calathea": 1,
+        "tropical-plants.croton": 1
+      },
+      "new": {
+        "tropical-plants.calathea": 1,
+        "tropical-plants.croton": 1
+      },
+      "images_with_any_added": 0,
+      "banana_like_plant": 2,
+      "clear_by_seed": {
+        "16": [
+          "tropical-plants.calathea",
+          "tropical-plants.croton"
+        ],
+        "17": []
+      }
+    },
+    "tropical-plants.moth-orchid.block.07.text.generic-from-name-category-suffix-a8-steps2-7-recipientimage": {
+      "n": 2,
+      "added": [
+        "tropical-plants.moth-orchid"
+      ],
+      "target": {
+        "tropical-plants.moth-orchid": 0
+      },
+      "others": {
+        "tropical-plants.calathea": 1
+      },
+      "new": {
+        "tropical-plants.calathea": 1
+      },
+      "images_with_any_added": 0,
+      "banana_like_plant": 2,
+      "clear_by_seed": {
+        "16": [
+          "tropical-plants.calathea"
+        ],
+        "17": []
+      }
+    },
+    "tropical-plants.moth-orchid.block.07.text.generic-from-name-category-suffix-random-a8-steps2-7-recipientimage": {
+      "n": 2,
+      "added": [
+        "tropical-plants.moth-orchid"
+      ],
+      "target": {
+        "tropical-plants.moth-orchid": 0
+      },
+      "others": {},
+      "new": {},
+      "images_with_any_added": 0,
+      "banana_like_plant": 2,
+      "clear_by_seed": {
+        "16": [],
+        "17": []
+      }
+    },
+    "tropical-plants.moth-orchid.block.07.text.generic-from-name-name-steps2-7-into-suffix-recipientimage": {
+      "n": 2,
+      "added": [
+        "tropical-plants.moth-orchid"
+      ],
+      "target": {
+        "tropical-plants.moth-orchid": 0
+      },
+      "others": {},
+      "new": {},
+      "images_with_any_added": 0,
+      "banana_like_plant": 2,
+      "clear_by_seed": {
+        "16": [],
+        "17": []
+      }
+    },
+    "tropical-plants.papaya.block.07.text.generic-from-name-category-suffix-a4-steps2-7-recipientimage": {
+      "n": 2,
+      "added": [
+        "tropical-plants.papaya"
+      ],
+      "target": {
+        "tropical-plants.papaya": 0
+      },
+      "others": {},
+      "new": {},
+      "images_with_any_added": 0,
+      "banana_like_plant": 2,
+      "clear_by_seed": {
+        "16": [],
+        "17": []
+      }
+    },
+    "tropical-plants.papaya.block.07.text.generic-from-name-category-suffix-a8-steps2-7-recipientimage": {
+      "n": 2,
+      "added": [
+        "tropical-plants.papaya"
+      ],
+      "target": {
+        "tropical-plants.papaya": 0
+      },
+      "others": {},
+      "new": {},
+      "images_with_any_added": 0,
+      "banana_like_plant": 2,
+      "clear_by_seed": {
+        "16": [],
+        "17": []
+      }
+    },
+    "tropical-plants.papaya.block.07.text.generic-from-name-category-suffix-random-a8-steps2-7-recipientimage": {
+      "n": 2,
+      "added": [
+        "tropical-plants.papaya"
+      ],
+      "target": {
+        "tropical-plants.papaya": 0
+      },
+      "others": {},
+      "new": {},
+      "images_with_any_added": 0,
+      "banana_like_plant": 2,
+      "clear_by_seed": {
+        "16": [],
+        "17": []
+      }
+    },
+    "tropical-plants.papaya.block.07.text.generic-from-name-name-steps2-7-into-suffix-recipientimage": {
+      "n": 2,
+      "added": [
+        "tropical-plants.papaya"
+      ],
+      "target": {
+        "tropical-plants.papaya": 2
+      },
+      "others": {},
+      "new": {},
+      "images_with_any_added": 2,
+      "banana_like_plant": 2,
+      "clear_by_seed": {
+        "16": [
+          "tropical-plants.papaya"
+        ],
+        "17": [
+          "tropical-plants.papaya"
+        ]
+      }
+    }
+  },
+  "rule": {
+    "block.07.text.steps2-7.category+suffix.x4.recipient-image": {
+      "shown": 0,
+      "n": 8,
+      "by_plant": {
+        "tropical-plants.cacao": 0,
+        "tropical-plants.lantana": 0,
+        "tropical-plants.moth-orchid": 0,
+        "tropical-plants.papaya": 0
+      },
+      "verdict": "no transfer shown"
+    },
+    "block.07.text.steps2-7.category+suffix.x8.recipient-image": {
+      "shown": 0,
+      "n": 8,
+      "by_plant": {
+        "tropical-plants.cacao": 0,
+        "tropical-plants.lantana": 0,
+        "tropical-plants.moth-orchid": 0,
+        "tropical-plants.papaya": 0
+      },
+      "verdict": "no transfer shown"
+    },
+    "block.07.text.steps2-7.category+suffix.random.x8.recipient-image": {
+      "shown": 0,
+      "n": 8,
+      "by_plant": {
+        "tropical-plants.cacao": 0,
+        "tropical-plants.lantana": 0,
+        "tropical-plants.moth-orchid": 0,
+        "tropical-plants.papaya": 0
+      },
+      "verdict": "no transfer shown"
+    },
+    "block.07.text.steps2-7.name.into-suffix.recipient-image": {
+      "shown": 4,
+      "n": 8,
+      "by_plant": {
+        "tropical-plants.cacao": 2,
+        "tropical-plants.lantana": 0,
+        "tropical-plants.moth-orchid": 0,
+        "tropical-plants.papaya": 2
+      },
+      "verdict": "partial"
+    }
+  }
+}

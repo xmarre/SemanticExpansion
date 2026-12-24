@@ -1432,7 +1432,7 @@ def test_strength_plan_measures_attention_and_builds_distinct_arms(tmp_path, mon
     plan = ["--plan", str(run.Path(run.__file__).parents[2] / "experiments" / "place-strength.json")]
     assert run.main(["place", "--variant", "turbo", *flags, *plan, "--runs", str(tmp_path), "--results", str(tmp_path / "results")]) == 0
     assert len(order) == len(set(order)) == 1 + 8 + 16
-    assert (tmp_path / "results" / "krea2-place" / "attention.turbo.json").read_text("utf-8") == "[]\n"
+    assert (tmp_path / "results" / "krea2-place" / "attention.place-strength.turbo.json").read_text("utf-8") == "[]\n"
 
 
 SCENE_PLAN = {
@@ -1562,3 +1562,43 @@ def test_latent_distance_compares_with_the_unchanged_run(transformer):
     assert min(sampler._latent_distance([PAIR.generic] * 2, [1, 2], latents[2])) > 0
     same = k2.denoise(transformer, latents[0], CONFIG.sigmas()[:3], CONFIG, encode([PAIR.generic] * 2))
     assert sampler._latent_distance([PAIR.generic] * 2, [1, 2], same) == [0, 0]
+
+
+def test_last_name_tokens_are_selected():
+    name = ROWS["name"].rows("name")
+    added = plan_rows(ROWS["generic"], ROWS["name"], ("name",), last=1)
+    assert added.source[added.select].tolist() == name[-1:] and int(added.mask.sum()) == ROWS["generic"].count + 1
+    moved = plan_rows(ROWS["generic"], ROWS["name"], ("name",), "category", 1)
+    assert moved.source[moved.select].tolist() == name[-1:] and torch.equal(moved.mask, ROWS["generic"].mask())
+    for wrong in (0, len(name)):
+        with pytest.raises(ValueError, match="last selects"):
+            plan_rows(ROWS["generic"], ROWS["name"], ("name",), last=wrong)
+
+
+def test_added_rows_close_after_a_block(transformer):
+    def run_with(**fields):
+        groups = {g: ROWS["name"].rows(g) for g in ("category", "name", "suffix")}
+        recorder = attention.AttentionRecorder(groups, [1, 2, 3], [0, 1, 2])
+        record = context_place(0, 1, site="block.00.text", donor_image="recipient", **fields)
+        out = compile.denoise_with(
+            record, transformer, encode, rows_of, [PAIR.generic] * 2, [1, 2], CONFIG, None, torch.float32, "cpu",
+            application=[], recorder=recorder,
+        )  # fmt: skip
+        return out, {(r["block"], r["step"]): r["weight"] for r in recorder.rows if r["group"] == "name" and r["sample"] == 0}
+
+    open_all, seen = run_with()
+    assert min(seen[b, s] for b in (1, 2, 3) for s in (0, 1)) > 0
+    closed, seen = run_with(until_block=2)
+    assert min(seen[b, s] for b in (1, 2) for s in (0, 1)) > 0 and max(seen[3, s] for s in (0, 1, 2)) == 0 == seen[1, 2]
+    assert not torch.allclose(open_all, closed, atol=1e-5)
+    with pytest.raises(ValueError, match="can be closed"):
+        run_with(until_block=0)
+
+
+def test_minimum_plan_builds_distinct_arms():
+    plan = json.loads((run.Path(run.__file__).parents[2] / "experiments" / "place-minimum.json").read_text("utf-8"))
+    four = {"generic": PromptRows("g", 3, 0), "name": PromptRows("n", 3, 5)}
+    made = design.place_records(PAIR, four, plan["places"])
+    assert len({r["intervention_id"] for r in made}) == 4
+    for record in made:
+        records.validate("intervention", record, record["intervention_id"])

@@ -201,7 +201,7 @@ def _state_edit(
         if p["donor_draw"] == "single" and len(texts) != 1:
             raise ValueError("a single donor needs exactly one donor text")
         chosen = [texts[donor_index(p["semantic_seed"], s, len(texts))] for s in seeds]
-        plans = [plan_rows(recipient, rows_of(context, t), groups, p.get("into")) for t in chosen]
+        plans = [plan_rows(recipient, rows_of(context, t), groups, p.get("into"), p.get("name_tokens")) for t in chosen]
         if reads == "recipient":
             live.append(LiveDonor(transformer, encode([texts[0]]), site, steps))
         else:
@@ -274,6 +274,12 @@ def denoise_with(
     elif record["kind"] == "state_swap":
         shared = (record, transformer, encode, rows_of, seeds, config, uncond, dtype, device)
         edits = [_added_rows(*shared, name_states) if p.get("donor_form") else _state_edit(*shared, None if application is None else watch, live)]
+        if (until := p.get("until_block")) is not None:
+            # From the next block on, the text mask is that of the recipient again, so added rows are out of reach.
+            if Site.parse(record["site"]["name"]).order >= 100 + until or edits[0].mask is None:
+                raise ValueError(f"no rows added before block {until} can be closed after it")
+            mask = rows_of(p["generic_text"], p["recipient_text"]).mask()[None].expand(len(seeds), -1).to(device)
+            edits.append(StateEdit(f"block.{until:02d}.text", None, mask, edits[0].steps))
     elif record["kind"] == "activation_addition":
         if references is None:
             raise ValueError("amplification needs reference states")

@@ -475,7 +475,7 @@ def run_place(args, root: Path, parser: argparse.ArgumentParser) -> int:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(found, indent=2) + "\n", "utf-8")
         print("geometry written", flush=True)
-    attention_path = args.results / PLACE_ID / f"attention.{args.variant}.json"
+    attention_path = args.results / PLACE_ID / f"attention.{args.plan.stem}.{args.variant}.json"
 
     measured = None
 

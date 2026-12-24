@@ -219,7 +219,8 @@ def place_records(pair: Pair, rows: Mapping[str, PromptRows], places: Sequence[M
     ``groups`` of a place selects text tokens. Without it, every row is replaced. With ``donor_context`` the donor reads
     the name after that context instead of the generic words. With ``donor_image`` = ``recipient`` it reads the name on
     the image rows of the generic run and not on those of its own run. ``strength`` and ``mode`` are those of
-    ``row_writer``. ``into`` writes the name tokens over the tokens of a group of the generic prompt.
+    ``row_writer``. ``into`` writes the name tokens over the tokens of a group of the generic prompt. ``name_tokens`` keeps
+    only the last tokens of the name. ``until_block`` closes the text mask of added rows after that block.
 
     The arms differ only in the place, so each one is a control for the others.
     """
@@ -232,6 +233,10 @@ def place_records(pair: Pair, rows: Mapping[str, PromptRows], places: Sequence[M
             record["intervention_id"] += f"-into-{place['into']}"
             record["parameters"]["into"] = place["into"]
             record["held_fixed"] |= {"token_count": "matched", "attention_mask": "matched"}
+        for key, label in (("name_tokens", "last"), ("until_block", "until")):
+            if key in place:
+                record["intervention_id"] += f"-{label}{place[key]}"
+                record["parameters"][key] = place[key]
         context, image = place.get("donor_context"), place.get("donor_image", "own")
         if context:
             record["intervention_id"] += "-othercontext"

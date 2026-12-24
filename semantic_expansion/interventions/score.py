@@ -301,6 +301,8 @@ def added_report(runs: Path, prefix: str, labels: Path, usual: Sequence[str] = (
             if parameters["groups"] != ["all"]:
                 place += "." + "+".join(parameters["groups"])
             place += f".into-{parameters['into']}" if parameters.get("into") else ""
+            place += f".last{parameters['name_tokens']}" if parameters.get("name_tokens") else ""
+            place += f".until{parameters['until_block']}" if parameters.get("until_block") else ""
             place += f".{parameters['mode']}" if parameters.get("mode", "donor") != "donor" else ""
             place += f".x{parameters['strength']:g}" if parameters.get("strength", 1.0) != 1.0 else ""
             place += ".other-context" if parameters.get("donor_context") else ""

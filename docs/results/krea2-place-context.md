@@ -72,4 +72,4 @@ Every count is the same with probable plants, because no target is probable.
 
 ## Next decisive step
 
-The [strength test](../experiments/krea2-swaps.md#strength-and-content-of-the-prompts-own-tokens) enlarges the copied change, writes name states over existing tokens, and measures the attention: 32 images.
+The [strength test](krea2-place-strength.md) is done. A copied change of up to eight times gives 0 of 8. Name states over the suffix tokens give 4 of 8 with reduced quality.

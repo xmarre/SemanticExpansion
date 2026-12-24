@@ -625,6 +625,38 @@ Amended before any image existed: the instrumentation check, the reading of ×4 
 python -m semantic_expansion.interventions.run place --variant turbo <models> --plan experiments/place-strength.json
 ```
 
+### Smallest sufficient name intervention
+
+Added name rows after block 7 in steps 2 to 7 give the plant in [5 of 8](../results/krea2-place-context.md) and keep good quality. Name states over suffix rows give [4 of 8](../results/krea2-place-strength.md) and cost quality. This plan makes the intervention smaller along one axis at a time. All arms act after block 7, the donor text is `tropical plants, <name>`, and the donor reads the image of the recipient.
+
+| Arm | Change against the added name rows | Question |
+|---|---|---|
+| Depth | The name rows can be read in blocks 8 to 11 only. From block 12 on, the text mask is that of the generic prompt | Is the plant taken up in these blocks? |
+| Steps | Steps 2 to 4 only | Are the last three steps needed? |
+| Tokens | Only the last name token | Does one token carry the name? It is the only one that has read the whole name |
+| Rows | The last three name tokens replace the three category rows. Token count, text mask and suffix rows stay | Can existing rows carry a plant without loss of quality? |
+
+4 arms × 4 plants × 2 seeds = **32 images** (`experiments/place-minimum.json`), seeds 16 and 17. Controls from earlier runs: added name rows (5 of 8), and name states over suffix rows (4 of 8). The counting rule, both label levels, morphology, quality, contamination, scene and the application record are those of the strength test. The attention is recorded in all arms.
+
+Fixed before the first image, for each arm:
+
+| Pattern | Consequence |
+|---|---|
+| 4 of 8 or more | The smaller form keeps most of the effect. It replaces the full form in the next step, which joins the smaller forms that worked |
+| 2 or 3 of 8 | Transfer, but weaker. The full form stays the reference on this axis |
+| 0 or 1 of 8 | No transfer shown with the smaller form. The part that was removed stays in the intervention |
+
+- **Reading of the depth arm.** The name can also pass through the category and suffix rows, which read the name rows in blocks 8 to 11 and stay open later. A success shows that direct reading after block 11 is not needed. It does not show that later blocks do nothing with the name. The arm is read only if the recorded attention weight of the name rows is above 0 in blocks 8 and 10 and exactly 0 from block 12 on.
+- **Reading of the token arm.** Cacao and papaya end in the same word, `tree`. If the last token gives the right plant for both, it carries what the encoder has read before it, and not only its own word.
+- **Reading of the row arm.** It removes the category states. If quality is good, at least 4 of 8 plants appear and the scene stays, the category rows are a possible place for a change without added tokens. A name state in an existing row does not show that the generic state holds the plant. If the arm fails, the lost category states and the missing name tokens stay open as causes.
+- **Quality.** A plant in a damaged image counts for identity and is reported apart. An arm with 4 or more images of reduced or bad quality is no usable form.
+- 8 images per arm do not separate 4 of 8 from 5 of 8. The arms rank forms for the next step and support no equality claim.
+- All states come from names. This test cannot show how a generic prompt could choose a plant, and no controller or adapter follows from it.
+
+```
+python -m semantic_expansion.interventions.run place --variant turbo <models> --plan experiments/place-minimum.json
+```
+
 ### Other text in the first steps
 
 `compose` replaces the text of the first steps by another text for each seed, and later steps read the unchanged generic text (`experiments/early-composition.json`). It checks the token counts before it loads a model. `score-compose` applies the coverage rule and the paired test against the random control.
