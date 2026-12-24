@@ -18,9 +18,11 @@ from dataclasses import dataclass, replace
 from importlib import metadata
 from pathlib import Path
 
-from semantic_expansion import generate, records
+from semantic_expansion import contract, generate, records
+from semantic_expansion.annealing import ANNEALINGS, Annealing, match_scale
 
 EXPERIMENT_ID = "krea2-baseline"
+CALIBRATION_SEEDS = range(2100, 2104)
 EXPANDER_PROMPT_COMMIT = "db3984fbc6e13b34c0064990fc2d95ac64d00058"
 EXPANDER_PROMPT_URL = f"https://raw.githubusercontent.com/krea-ai/krea-2/{EXPANDER_PROMPT_COMMIT}/docs/expansion.txt"
 NATIVE_SOURCE = "krea-ai/krea-2 README and sampling.py at " + EXPANDER_PROMPT_COMMIT
@@ -38,6 +40,8 @@ class Profile:
     first_seed: int = 0
     include_withheld: bool = True
     paraphrases: tuple[int, ...] | None = None  # None: every paraphrase of the hierarchy
+    # Experiment and purpose for the seed registry. The run stops when the registry does not assign the seeds to them.
+    evaluation: tuple[str, str] | None = None
 
 
 PROFILES = {
@@ -56,21 +60,35 @@ PROFILES = {
     # The main measurement at the lowest cost: 8 images per name, split over two wordings.
     "core": Profile(64, 16, 4, 4, 32, name_first_seeds=0),
     "full": Profile(64, 32, 8, 4, 64),
+    # Sampling comparison of docs/experiments/krea2-stage0.md: screen, calibration, reading check, and confirmation.
+    "stage0-dev": Profile(4, 0, 0, 0, 0, first_seed=2100, evaluation=("krea2-stage-0", "calibration")),
+    "stage0-screen": Profile(16, 0, 0, 0, 0, first_seed=2000, evaluation=("krea2-stage-0", "confirmatory")),
+    "stage0-reference": Profile(
+        0, 0, 0, 0, 8, first_seed=2000, max_concepts=0, include_withheld=False, evaluation=("krea2-stage-0", "confirmatory")
+    ),
+    "stage0-confirm": Profile(32, 0, 0, 0, 0, first_seed=2016, evaluation=("krea2-stage-0", "confirmatory")),
 }
 
 
 @dataclass(frozen=True)
 class Arm:
-    """``first`` runs from sigma 1 to the end of the first ``variant`` step, then ``variant`` continues."""
+    """``first`` covers the noise intervals of the first ``handover`` steps of ``variant``, then ``variant`` continues.
+
+    ``adapter_steps`` is the number of first steps with the adapter given by ``--adapter``. ``annealing`` perturbs the
+    text states in each step.
+    """
 
     variant: str
     guidance: float | None = None
     first: str | None = None
     note: str = ""
+    handover: int = 1
+    adapter_steps: int = 0
+    annealing: Annealing | None = None
 
     @property
     def native(self) -> bool:
-        return self.guidance is None and self.first is None
+        return self.guidance is None and self.first is None and not self.adapter_steps and self.annealing is None
 
 
 ARMS = {
@@ -84,6 +102,19 @@ ARMS = {
         first="raw",
         note="Diagnostic: Raw with guidance covers the noise interval of the first Turbo step, then Turbo continues",
     ),
+    "raw-then-turbo-2": Arm(
+        "turbo",
+        first="raw",
+        handover=2,
+        note="Diagnostic: Raw with guidance covers the noise intervals of the first two Turbo steps, then Turbo continues",
+    ),
+    "turbo-sda": Arm(
+        "turbo", adapter_steps=2, note="F16/krea2-turbo-sda at strength 1 in steps 0 and 1, as its model card requires"
+    ),
+    **{
+        f"turbo-{name}": Arm("turbo", annealing=annealing, note=f"Condition-annealed sampling, {annealing}")
+        for name, annealing in ANNEALINGS.items()
+    },
 }
 
 
@@ -169,8 +200,9 @@ def build_prompts(hierarchies: Sequence[dict], profile: Profile, expansions: dic
             ):
                 add(h, f"{context.replace('-', '')}.{slug}", text, "explicit", context,
                     seeds_of(count), concept_id=cid)  # fmt: skip
+        known = h if profile.include_withheld else {**h, "concepts": pick_concepts(h, None, include_withheld=False)}
         for seed in seeds_of(profile.expanded_seeds):
-            add(h, f"oracle.{seed}", oracle_list_text(h, seed), "expanded", "oracle-list", [seed],
+            add(h, f"oracle.{seed}", oracle_list_text(known, seed), "expanded", "oracle-list", [seed],
                 expansion_source="rule: three listed concepts drawn uniformly without replacement, SHA-256 seeded")  # fmt: skip
         rows = {row["seed"]: row for row in expansions.get(h["hierarchy_id"], [])}
         if rows:
@@ -203,7 +235,9 @@ class Krea2Sampler:
     """All models of one arm, resident on the GPU."""
 
     def __init__(self, arm: Arm, weights: dict[str, str], text_encoder: str, tokenizer: str | None, vae: str,
-                 allow_download: bool = False, device: str = "cuda"):  # fmt: skip
+                 allow_download: bool = False, device: str = "cuda", adapter: str | None = None,
+                 states: Path | None = None):  # fmt: skip
+        """``states`` is a folder for the latents at each hand-over. Arms that share a first segment then share them."""
         import torch
 
         from semantic_expansion.backends import krea2 as k2
@@ -229,6 +263,28 @@ class Krea2Sampler:
         self.text = k2.TextEncoder.load(te_path, Path(tokenizer) if tokenizer else te_path, device, self.dtype)
         self.decoder = k2.Decoder.load(vae_path, device, self.dtype)
         self.uncond = self.text.encode([""])
+        self.states = states
+        self.adapter = None
+        if arm.adapter_steps:
+            from semantic_expansion.backends.lora import Lora
+
+            if adapter is None:
+                raise ValueError("this arm needs --adapter")
+            self.adapter = Lora.load(Path(adapter), self.transformer)
+        self.annealing, self.annealing_match = arm.annealing, None
+        self.model_id = {n: c["sha256"] for n, c in (*self.components.items(), ("first", self.first_component)) if c}
+
+    def _schedule(self, sigmas) -> dict:
+        """The exact sigmas, and the timesteps that the model receives after the cast to its dtype."""
+        return {"sigmas": sigmas.tolist(), "model_timesteps": sigmas[:-1].to(self.dtype).float().tolist()}
+
+    def match_annealing(self, prompt: str, seeds: Sequence[int]) -> None:
+        """Give the shared noise form the same strength at the fused text as the independent form."""
+        if self.annealing and self.annealing.structure == "shared":
+            target, cond = replace(self.annealing, structure="independent"), self.text.encode([prompt])
+            self.annealing, self.annealing_match = match_scale(
+                self.transformer, cond, self.annealing, target, self.config.sigmas().tolist(), seeds
+            )
 
     def _describe(self, variant: str, weights: dict[str, str]) -> dict:
         files = self.k2.resolve_weight_files(weights[variant])
@@ -239,14 +295,63 @@ class Krea2Sampler:
         cond = self.text.encode(texts)
         latents = k2.initial_noise(seeds, self.config, self.dtype, self.device)
         if self.first_config:
-            boundary = float(sigmas[1])
-            head, _ = k2.split_sigmas(self.first_config.sigmas(), boundary)
-            latents = k2.denoise(self.first_transformer, latents, head, self.first_config, cond, self.uncond)
-            sigmas = sigmas[1:]
-        latents = k2.denoise(self.transformer, latents, sigmas, self.config, cond, self.uncond)
+            latents = self._first_segments(texts, seeds, latents, cond)
+            sigmas = sigmas[self.arm.handover :]
+        if self.adapter:
+            split = self.arm.adapter_steps
+            with self.adapter.active():
+                latents = k2.denoise(self.transformer, latents, sigmas[: split + 1], self.config, cond, self.uncond)
+            sigmas = sigmas[split:]
+        if self.annealing:
+            for i in range(len(sigmas) - 1):
+                noisy = self.annealing.apply(cond, float(sigmas[i]), seeds, i)
+                latents = k2.denoise(self.transformer, latents, sigmas[i : i + 2], self.config, noisy)
+        else:
+            latents = k2.denoise(self.transformer, latents, sigmas, self.config, cond, self.uncond)
         finite = latents.isfinite().flatten(1).all(1).tolist()
         images = self.decoder.decode(latents.nan_to_num(), self.config)
         return [image if ok else None for image, ok in zip(images, finite)]
+
+    def _first_segments(self, texts: Sequence[str], seeds: Sequence[int], latents, cond):
+        """Run the first model to the hand-over. Store and reuse the exact latents at every boundary."""
+        from safetensors.torch import load_file, save_file
+
+        segments = self.k2.handover_segments(self.first_config.sigmas(), self.config.sigmas(), self.arm.handover)
+        for number, segment in enumerate(segments, 1):
+            path = None
+            if self.states is not None:
+                schedule = [s.tolist() for s in segments[:number]]
+                # Batch composition can change GPU rounding, so a state belongs to its batch.
+                parts = [list(texts), list(seeds), schedule, self.first_config.guidance, self.model_id]
+                key = hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()[:24]
+                path = self.states / f"{key}.safetensors"
+            loaded = path is not None and path.exists()
+            if loaded:
+                latents = load_file(path, device=str(self.device))["latents"]
+            else:
+                latents = self.k2.denoise(self.first_transformer, latents, segment, self.first_config, cond, self.uncond)
+                if path is not None:
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    temporary = path.with_suffix(".tmp")
+                    save_file({"latents": latents.contiguous().cpu()}, temporary)
+                    temporary.replace(path)
+            if self.states is None:
+                continue
+            with (self.states / "handovers.jsonl").open("a", encoding="utf-8", newline="\n") as log:
+                for text, seed, value in zip(texts, seeds, latents.float().cpu()):
+                    row = {
+                        "arm_handover": self.arm.handover,
+                        "state": path.name,
+                        "text": text,
+                        "seed": seed,
+                        "sigma": float(segment[-1]),
+                        "loaded": loaded,
+                        "sha256": hashlib.sha256(value.numpy().tobytes()).hexdigest(),
+                        "mean": round(float(value.mean()), 6),
+                        "std": round(float(value.std()), 6),
+                    }
+                    log.write(json.dumps(row) + "\n")
+        return latents
 
     def manifest(self, run_id: str, seeds: Sequence[int], root: Path) -> dict:
         torch, config = self.torch, self.config
@@ -269,17 +374,26 @@ class Krea2Sampler:
             "native_config": self.arm.native and not quantized_encoder,
             "justification": self.arm.note + ("; deviation: FP8 text encoder expanded to bfloat16" if quantized_encoder else ""),
         }
+        sigmas = config.sigmas()[self.arm.handover if self.first_config else 0 :]
+        extra = {"evaluations_per_image": (len(sigmas) - 1) * (2 if config.guidance else 1)}
         if self.first_config:
-            head, _ = self.k2.split_sigmas(self.first_config.sigmas(), float(config.sigmas()[1]))
-            sampling["steps"] = len(head) - 1 + config.steps - 1
-            sampling["extra"] = {
-                "first_segment": {
-                    "transformer": self.first_component,
-                    "sigmas": [round(float(s), 6) for s in head],
-                    "guidance": self.first_config.guidance,
-                    "mu": self.first_config.resolved_mu,
-                }
+            segments = self.k2.handover_segments(self.first_config.sigmas(), config.sigmas(), self.arm.handover)
+            head = torch.cat([segments[0], *(s[1:] for s in segments[1:])])
+            sampling["steps"] = len(head) - 1 + len(sigmas) - 1
+            extra["evaluations_per_image"] += (len(head) - 1) * (2 if self.first_config.guidance else 1)
+            extra["first_segment"] = {
+                "transformer": self.first_component,
+                **self._schedule(head),
+                "inserted_sigmas": [float(s[-1]) for s in segments],
+                "guidance": self.first_config.guidance,
+                "mu": self.first_config.resolved_mu,
             }
+        extra.update(self._schedule(sigmas))
+        if self.arm.adapter_steps:
+            extra["adapter_steps"] = self.arm.adapter_steps
+        if self.annealing:
+            extra["annealing"] = {**self.annealing.record(sigmas.tolist()), "match": self.annealing_match}
+        sampling["extra"] = extra
         return {
             "schema_version": "1.0",
             "run_id": run_id,
@@ -287,7 +401,8 @@ class Krea2Sampler:
             "created_at": generate.now(),
             "code_commit": commit,
             "code_dirty": dirty,
-            "model": {"family": "krea2", "variant": self.arm.variant, **self.components, "adapters": []},
+            "model": {"family": "krea2", "variant": self.arm.variant, **self.components,
+                      "adapters": [self.adapter.record] if self.adapter else []},
             "sampling": sampling,
             "runtime": {
                 "engine": "semantic_expansion.backends.krea2",
@@ -375,6 +490,8 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--turbo", help="Turbo transformer: safetensors file or folder")
             p.add_argument("--tokenizer", help="Qwen tokenizer folder; needed for a single text encoder file")
             p.add_argument("--vae", required=True, help="Qwen-Image VAE: ComfyUI file or model folder")
+            p.add_argument("--adapter", help="LoRA file for arms with adapter steps")
+            p.add_argument("--states", type=Path, help="folder for hand-over latents, shared by the hand-over arms")
             p.add_argument("--batch-size", type=int, default=4)
             p.add_argument("--runs", type=Path, default=root / "runs")
             p.add_argument("--results", type=Path, default=root / "results")
@@ -404,6 +521,14 @@ def main(argv: list[str] | None = None) -> int:
     expansions = load_expansions(args.expansions)
     prompts = [p for h, name in designs for p in build_prompts([h], PROFILES[name], expansions)]
     seeds = sorted({s for p in prompts for s in p["seeds"]})
+    for h, name in designs:
+        if evaluation := PROFILES[name].evaluation:
+            used = sorted({s for p in prompts if p["hierarchy_id"] == h["hierarchy_id"] for s in p["seeds"]})
+            contract.check_files()
+            contract.check_plan(
+                {"contract": contract.VERSION, "experiment": evaluation[0], "purpose": evaluation[1],
+                 "hierarchies": [h["hierarchy_id"]], "image_seeds": used}
+            )  # fmt: skip
     if args.command == "plan":
         counts: dict[str, int] = {}
         for prompt in prompts:
@@ -415,13 +540,19 @@ def main(argv: list[str] | None = None) -> int:
     needed = {v for name in args.arms for v in (ARMS[name].variant, ARMS[name].first) if v} - weights.keys()
     if needed:
         parser.error(f"these arms need --{' and --'.join(sorted(needed))}")
+    if not args.adapter and any(ARMS[name].adapter_steps for name in args.arms):
+        parser.error("these arms need --adapter")
     total = sum(len(p["seeds"]) for p in prompts)
     for name in args.arms:
         run_id = f"{EXPERIMENT_ID}.{label}.{name}"
         run_dir = args.runs / run_id
         run_dir.mkdir(parents=True, exist_ok=True)
         generate.write_progress(run_dir, run_id, 0, total, [], "loading models", args.batch_size)
-        sampler = Krea2Sampler(ARMS[name], weights, args.text_encoder, args.tokenizer, args.vae, args.allow_download)
+        sampler = Krea2Sampler(ARMS[name], weights, args.text_encoder, args.tokenizer, args.vae, args.allow_download, adapter=args.adapter, states=args.states)
+        if ARMS[name].annealing:
+            if len(hierarchies) != 1:
+                parser.error("annealed arms run on one hierarchy at a time")
+            sampler.match_annealing(hierarchies[0]["generic_prompt"], CALIBRATION_SEEDS)
         generate.run(run_dir, sampler.manifest(run_id, seeds, root), prompts, sampler, args.batch_size)
         generate.contact_sheet(run_dir, run_dir / "sheets")
         print(json.dumps(generate.collect(run_dir, args.results), indent=2))

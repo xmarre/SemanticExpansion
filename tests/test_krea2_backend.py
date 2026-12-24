@@ -242,3 +242,106 @@ def test_component_record_does_not_publish_local_paths(tmp_path, monkeypatch):
     save_file({"a": torch.ones(1)}, file)
     record = k2.component_record("m", str(file), [file], torch.bfloat16)
     assert record["source"] == "local:w.safetensors" and record["precision"] == "f32"
+
+
+# Hand-over, adapter and annealing arms
+
+
+def test_handover_segments_keep_exact_boundaries_and_share_a_prefix():
+    raw, turbo = (k2.NATIVE_CONFIGS[v].sigmas() for v in ("raw", "turbo"))
+    one, two = k2.handover_segments(raw, turbo, 1), k2.handover_segments(raw, turbo, 2)
+    assert torch.equal(one[0], two[0])
+    assert [len(s) - 1 for s in two] == [6, 6]
+    assert [float(s[-1]) for s in two] == [float(turbo[1]), float(turbo[2])] and float(two[1][0]) == float(turbo[1])
+    # The nearest Raw sigma is another value and stays beyond the boundary.
+    assert float(raw[11]) < float(turbo[2]) < float(raw[10])
+    head, _ = k2.split_sigmas(raw, float(turbo[1]))
+    assert torch.equal(one[0], head)
+    for steps in (0, 8):
+        with pytest.raises(ValueError):
+            k2.handover_segments(raw, turbo, steps)
+
+
+def adapter_state(transformer, prefix="transformer."):
+    g = torch.Generator().manual_seed(3)
+    state = {}
+    for name, module in transformer.named_modules():
+        if isinstance(module, torch.nn.Linear):
+            state[f"{prefix}{name}.lora_A.weight"] = torch.randn(2, module.in_features, generator=g)
+            state[f"{prefix}{name}.lora_B.weight"] = torch.randn(module.out_features, 2, generator=g) * 0.1
+    return state
+
+
+def test_adapter_equals_merged_weights_and_leaves_no_trace(transformer, tmp_path):
+    import copy
+
+    from semantic_expansion.backends.lora import Lora, read_pairs
+
+    state = adapter_state(transformer)
+    file = tmp_path / "adapter.safetensors"
+    save_file(state, file)
+    with pytest.raises(ValueError, match="not a known adapter"):
+        Lora.load(file, transformer)
+    lora = Lora.load(file, transformer, known={k2.sha256_file(file): "test"})
+    merged = copy.deepcopy(transformer)
+    for name, (down, up, scale) in read_pairs(state).items():
+        merged.get_submodule(name).weight.data += scale * up @ down
+    config = k2.SamplingConfig(steps=2, guidance=0.0, mu=1.15, width=64, height=64)
+    noise, cond = k2.initial_noise([5], config, torch.float32, "cpu"), conditioning(1, 7)
+    before = k2.denoise(transformer, noise, config.sigmas(), config, cond)
+    with lora.active():
+        on = k2.denoise(transformer, noise, config.sigmas(), config, cond)
+    torch.testing.assert_close(on, k2.denoise(merged, noise, config.sigmas(), config, cond), rtol=1e-4, atol=1e-4)
+    assert not torch.allclose(on, before)
+    assert torch.equal(k2.denoise(transformer, noise, config.sigmas(), config, cond), before)
+
+
+def test_adapter_rejects_unknown_tensors_and_shapes(transformer):
+    from semantic_expansion.backends.lora import Lora, read_pairs
+
+    state = adapter_state(transformer)
+    with pytest.raises(ValueError, match="unexpected"):
+        read_pairs({**state, "transformer.img_in.dora_scale": torch.ones(1)})
+    assert read_pairs({**state, "transformer.img_in.alpha": torch.tensor(1.0)})["img_in"][2] == 0.5
+    with pytest.raises(ValueError, match="do not fit"):
+        Lora("x", "0" * 64, {"img_in": (torch.ones(2, 3), torch.ones(4, 2), 1.0)}, transformer)
+    with pytest.raises(ValueError, match="not a linear layer"):
+        Lora("x", "0" * 64, {"absent": (torch.ones(2, 3), torch.ones(4, 2), 1.0)}, transformer)
+
+
+@pytest.mark.parametrize("structure", ["independent", "shared"])
+def test_annealing_rule(structure):
+    from semantic_expansion.annealing import Annealing
+
+    rule, cond = Annealing(structure, 0.6, 0.9, 0.25), conditioning(1, 7)
+    assert [rule.gamma(s) for s in (1.0, 0.9, 0.6, 0.0)] == [0, 0, 1, 1] and rule.gamma(0.75) == pytest.approx(0.5)
+    assert rule.apply(cond, 0.5, [1], 0) is cond
+    pair = rule.apply(cond, 0.75, [1, 2], 3)
+    assert torch.equal(pair.embeds[1:], rule.apply(cond, 0.75, [2], 3).embeds)
+    assert not torch.equal(pair.embeds[0], pair.embeds[1])
+    assert not torch.equal(rule.apply(cond, 0.75, [1], 4).embeds[0], pair.embeds[0])
+    # Padding stays, and the statistics of the valid tokens are kept.
+    assert torch.equal(pair.embeds[0, 7:], cond.embeds[0, 7:])
+    axes = (0, 2) if structure == "shared" else (0, 1, 2)
+    for statistic in (torch.mean, torch.std):
+        torch.testing.assert_close(statistic(pair.embeds[0, :7], axes), statistic(cond.embeds[0, :7], axes), atol=1e-5, rtol=1e-4)
+    # With g = 0 no text is left, and the scale has no effect.
+    other = Annealing(structure, 0.6, 0.9, 2.0)
+    a, b = rule.apply(cond, 1.0, [1], 0).embeds, other.apply(cond, 1.0, [1], 0).embeds
+    assert torch.equal(a, b)
+    if structure == "shared":
+        z = (a[0, :7] - a[0, :7].mean((0, 2), keepdim=True)) / a[0, :7].std((0, 2), keepdim=True)
+        torch.testing.assert_close(z[:, 0], z[:, 2], atol=1e-4, rtol=1e-4)
+
+
+def test_shared_noise_is_matched_at_the_fused_text(transformer):
+    from semantic_expansion.annealing import Annealing, match_scale
+
+    target = Annealing("independent", 0.6, 0.9, 0.25)
+    sigmas = k2.NATIVE_CONFIGS["turbo"].sigmas().tolist()
+    found, record = match_scale(transformer, conditioning(1, 7), Annealing("shared", 0.6, 0.9, 0.25), target, sigmas, [1, 2])
+    steps = record["matched_steps"]
+    assert steps == [3, 4, 5][: len(steps)] and record["change"][-1] == 0
+    mean = {k: sum(record[k][i] for i in steps) for k in ("target_change", "change")}
+    assert mean["change"] == pytest.approx(mean["target_change"], rel=0.02)
+    assert found.structure == "shared"
