@@ -174,8 +174,10 @@ class Choices:
         return context, near.gather(1, torch.multinomial(weight, self.targets, True, generator=g))
 
     def batch(self, size: int) -> tuple[torch.Tensor, torch.Tensor]:
-        context, kinds = self.new(size) if self.stored is None else (x[torch.randint(len(self.stored[0]), (size,), generator=self.g)] for x in self.stored)
-        return context, kinds
+        if self.stored is None:
+            return self.new(size)
+        rows = torch.randint(len(self.stored[0]), (size,), generator=self.g)
+        return self.stored[0][rows], self.stored[1][rows]
 
 
 def distill(w: World, count: int | None, steps: int, seed: int, groups: int | None = None, batch: int = 256) -> tuple[torch.nn.Module, torch.Tensor, torch.Tensor]:
