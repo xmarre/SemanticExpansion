@@ -29,13 +29,13 @@ Rules that the schema cannot express:
 
 ## Contract version
 
-The shared rules have a version, now 2.0. It covers the evaluation protocol, the visual label rules, these contracts, the concept lists, the schemas, the seed registry and the donor families. `semantic_expansion/contracts/manifest.json` holds their hashes.
+The shared rules have a version, now 2.1. It covers the evaluation protocol, the visual label rules, these contracts, the concept lists, the schemas, the seed registry and the donor families. `semantic_expansion/contracts/manifest.json` holds their hashes.
 
 Every new experiment plan has an `evaluation` block:
 
 ```json
 {
-  "contract": "2.0",
+  "contract": "2.1",
   "experiment": "krea2-stage-0",
   "purpose": "calibration",
   "hierarchies": ["tropical-plants"],
@@ -125,6 +125,14 @@ The judge is also a leakage path. Its decision rule is fitted on real photos of 
 
 Keep these five sets apart in every report: concepts known to exist, concepts that explicit prompts render, concepts that generic prompts express, concepts that an intervention reaches, and concepts that training added. The explicit-prompt set is a lower bound on what the model knows.
 
-## Gate before adapter training
+## Gates for learned modules
 
-Training starts only after all three exist: a measured gap between explicit and generic prompts that exceeds judge error, a sufficiency result with its controls at a named site, and a check that the change preserves context and quality.
+| Step | Needs |
+|---|---|
+| Design, code, tests with synthetic data | Nothing |
+| Small reversible feasibility test, labeled exploratory | A measured gap between explicit and generic prompts that exceeds judge error, a sufficiency result with its controls at a named site, a frozen plan with an exit rule, and approval of the run |
+| Larger training, or any claim that a module works | In addition: the module itself keeps explicit concepts, context and quality within the limits of the evaluation protocol, on concepts that its supervision did not contain |
+
+- Whether context and quality survive can only be measured on the module. It is therefore an exit condition of the feasibility test and not an entry condition.
+- Evidence that generic runs already hold weak traces of a concept is not a requirement. A module may add a choice that the unchanged run does not make, as long as the unchanged model can draw the concept by name.
+- A module that reproduces the names of its supervision shows a memorized mapping. See the levels above.
