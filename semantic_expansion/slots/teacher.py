@@ -28,7 +28,7 @@ MEMBERS = USER + (
     "One name per line, no numbers, no explanations."
 ) + TURN  # fmt: skip
 VARIANTS = USER + (
-    "Request: {p}. Write 8 longer requests that narrow this request a little by something visible, such as size, color, shape, place or use. "
+    "Request: {p}. Write {n} longer requests that narrow this request a little by something visible, such as size, color, shape, place or use. "
     'Do not name a specific kind. Examples for "a dog": "a small dog with long hair", "a dog that guards sheep". '
     "One request per line, no numbers, no explanations."
 ) + TURN  # fmt: skip

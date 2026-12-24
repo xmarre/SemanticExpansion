@@ -60,7 +60,7 @@ class Settings:
     select_batch: int = 128
     targets: int = 8  # kinds for each context of a batch
     select_rate: float = 1e-3
-    dropout: float = 0.1
+    dropout: float = 0.3
     width: int = 1024
     # evaluation
     temperatures: tuple[float, ...] = (1.0, 0.7, 0.5)  # the dev categories choose one
@@ -195,7 +195,7 @@ def categories_and_members(args, write: Writer, where: Mapping[str, str], log: C
 def requests_and_choices(write: Writer, where_from: Mapping[str, Sequence[str]], settings: Settings, log: Callable[[str], None]) -> dict:
     """Narrower requests, and what the encoder itself chooses for each of them. They vary the context of the choice."""
     prompts, texts = list(where_from), []
-    for p, t in zip(prompts, write([write.embed(teacher.VARIANTS.format(p=p)) for p in prompts], 160)):
+    for p, t in zip(prompts, write([write.embed(teacher.VARIANTS.format(p=p, n=settings.requests + 2)) for p in prompts], 20 * (settings.requests + 2))):
         good = dict.fromkeys(v for x in teacher.lines(t) if (v := teacher.request(x, p, where_from[p])))
         texts += [(p, v) for v in list(good)[: settings.requests]]
     log(f"{len(texts)} requests written")
@@ -264,7 +264,7 @@ class States:
     again: torch.Tensor  # names that training does not use, after another wording
     again_rows: torch.Tensor  # their rows
     place: torch.Tensor  # (categories, wordings, depths, D)
-    asked: torch.Tensor  # (requests, depths, D), the expectation after each narrower request of a training category
+    asked: torch.Tensor  # (requests, depths, D), the expectation after each narrower request of a training or dev category
     given: list[list[int]]  # rows of the kinds that belong to each request
     source: torch.Tensor  # category of each request
     mean: torch.Tensor
@@ -281,13 +281,13 @@ def wordings(prompt: str) -> tuple[str, ...]:
 
 def read_states(encoder: train.Encoder, entries: list[teacher.Entry], log: Callable[[str], None], batch: int = 384) -> States:
     second, place = loop.SecondPass(encoder), loop.Place(encoder)
-    # Drawn kinds of test categories are not read here. The lists of these categories stay as they are.
+    # Only training categories read their drawn kinds. The lists of the others stay as they are.
     pairs = [(i, n) for i, e in enumerate(entries) for n in (*e.names, *(e.drawn if e.split == "train" else ()))]
     where = {x: k for k, x in enumerate(pairs)}
     category = torch.tensor([i for i, _ in pairs])
     texts = [w for e in entries for w in wordings(e.prompt)]
     expected = torch.cat([place(texts[k : k + batch]).cpu() for k in range(0, len(texts), batch)]).unflatten(0, (len(entries), -1))
-    asked = [(i, text, [where[i, n] for n in names if n not in e.withheld]) for i, e in enumerate(entries) if e.split == "train" for text, names in e.requests]
+    asked = [(i, text, [where[i, n] for n in names if n not in e.withheld and (i, n) in where]) for i, e in enumerate(entries) if e.split in ("train", "dev") for text, names in e.requests]
     asked = [x for x in asked if x[2]]
     read = [place([t for _, t, _ in asked[k : k + batch]]).cpu() for k in range(0, len(asked), batch)]
     log("expectations read")
@@ -412,28 +412,43 @@ def construct(settings: Settings, second: loop.SecondPass, codes: loop.Codes, s:
 
 
 def contexts_of(s: States, chosen: Sequence[int], requests: bool) -> tuple[torch.Tensor, list[torch.Tensor]]:
-    """Every wording of a category with all its listed kinds, and every narrower request with its own kinds."""
+    """Every wording of a category with all its listed kinds, and every narrower request with its own kinds.
+
+    Only kinds that training sees count, also for other categories: a kind that never trains says nothing about the choice.
+    """
+    known = {k for k, u in zip(s.keys, s.used.tolist()) if u}
     states, rows = [], []
     for c in chosen:
         listed = {teacher.key(n) for n in s.entries[c].names}
-        own = [i for i in ((s.category == c) & s.used).nonzero()[:, 0].tolist() if s.keys[i] in listed]
+        own = [i for i in (s.category == c).nonzero()[:, 0].tolist() if s.keys[i] in listed & known and s.names[i] not in s.entries[c].withheld]
         states.append(s.place[c])
         rows += [torch.tensor(own)] * len(s.place[c])
     if requests and len(s.asked):
         mine = torch.isin(s.source, torch.tensor(list(chosen)))
         states.append(s.asked[mine])
-        rows += [torch.tensor(s.given[i]) for i in mine.nonzero()[:, 0].tolist()]
-    return torch.cat(states), rows
+        rows += [torch.tensor([k for k in s.given[i] if s.keys[k] in known], dtype=torch.long) for i in mine.nonzero()[:, 0].tolist()]
+    full = [i for i, r in enumerate(rows) if len(r)]
+    return torch.cat(states)[full], [rows[i] for i in full]
 
 
-def select(settings: Settings, s: States, codes: torch.Tensor, relative: loop.Relative, chosen: Sequence[int], steps: int, seed: int, requests: bool = True, blind: bool = False) -> selection.DiscreteSelector:
+def select(settings: Settings, s: States, codes: torch.Tensor, relative: loop.Relative, chosen: Sequence[int], held: Sequence[int], steps: int, seed: int, requests: bool = True, blind: bool = False) -> tuple[selection.DiscreteSelector, dict]:
     """Learn to choose a kind that fits the context, only from stored states. The encoder does not run.
 
     The code entries and the centre are the same for all prompts. A list of one category therefore gets no own output.
+    The weights with the lowest loss on the ``held`` categories stay, because longer training stores the contexts.
     """
     device, g = codes.device, torch.Generator().manual_seed(seed)
     torch.manual_seed(seed)
     states, rows = contexts_of(s, chosen, requests)
+
+    def table(rows: list[torch.Tensor]) -> tuple[torch.Tensor, torch.Tensor]:
+        most = max(map(len, rows))
+        return torch.stack([torch.nn.functional.pad(r, (0, most - len(r))) for r in rows]), torch.tensor([len(r) for r in rows])
+
+    def pick(table: torch.Tensor, count: torch.Tensor, g: torch.Generator) -> torch.Tensor:
+        # Kinds are drawn evenly from the set of the context.
+        return table.gather(1, (torch.rand(len(count), settings.targets, generator=g) * count[:, None]).long()).to(device)
+
     known = codes[torch.cat(rows).unique().to(device)]
     middle = known.mean(0)
     book = selection.Codebook(codes.shape[1], settings.levels, settings.entries).to(device).fit(known - middle, torch.Generator(device).manual_seed(seed))
@@ -442,19 +457,29 @@ def select(settings: Settings, s: States, codes: torch.Tensor, relative: loop.Re
     model = selection.DiscreteSelector(context.shape[-1], book, settings.width, settings.dropout, middle).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), settings.select_rate, weight_decay=0.05)
     schedule = torch.optim.lr_scheduler.OneCycleLR(optimizer, 3 * settings.select_rate, steps)
-    most = max(map(len, rows))
-    table, count = torch.stack([torch.nn.functional.pad(r, (0, most - len(r))) for r in rows]), torch.tensor([len(r) for r in rows])
-    for _ in range(steps):
+    other, right = contexts_of(s, held, True) if held else (None, [])
+    if right:
+        # The same contexts and kinds judge every arm.
+        some = torch.randperm(len(right), generator=torch.Generator().manual_seed(3))[:2048]
+        other, kinds = relative(other[some].to(device)), pick(*table([right[i] for i in some.tolist()]), torch.Generator().manual_seed(4))
+        other = torch.zeros_like(other) if blind else other
+        best = selection.Best(model, lambda m: m.loss(other, codes[kinds], torch.ones(kinds.shape, device=device), entries[kinds]))
+    every, (choices, count) = max(steps // 25, 1), table(rows)
+    for step in range(steps):
         c = torch.randint(len(rows), (settings.select_batch,), generator=g)
-        # Kinds are drawn evenly from the set of the context.
-        kind = table[c].gather(1, (torch.rand(len(c), settings.targets, generator=g) * count[c][:, None]).long()).to(device)
+        kind = pick(choices[c], count[c], g)
         x = context[c.to(device)]
         optimizer.zero_grad(set_to_none=True)
         model.loss(torch.zeros_like(x) if blind else x, codes[kind], torch.ones(kind.shape, device=device), entries[kind]).backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         optimizer.step()
         schedule.step()
-    return model.eval()
+        if right and (step + 1) % every == 0:
+            best.look(step + 1)
+    if not right:
+        return model.eval(), {"steps": steps, "taken": steps}
+    best.restore()
+    return model.eval(), {"steps": steps, "taken": best.step, "loss on dev": best.curve}
 
 
 # Evaluation
@@ -739,7 +764,7 @@ def run(args, settings: Settings) -> dict:
     # Selection first. It is cheap, needs no second pass, and is the larger risk.
     train_rows = sorted(s.of("train"), key=lambda c: teacher.share("order/" + s.entries[c].prompt))
     sizes = [n for n in settings.sizes if n < len(train_rows)] + [len(train_rows)]
-    train_states = torch.cat([s.place[train_rows].flatten(0, 1), s.asked])
+    train_states = torch.cat([s.place[train_rows].flatten(0, 1), s.asked[torch.isin(s.source, torch.tensor(train_rows))]])
     g = torch.Generator().manual_seed(2)
     relative = loop.Relative.fit(train_states[torch.randperm(len(train_states), generator=g)[:6000]].to(second.device))
     selectors, main = {}, f"{sizes[-1]} categories"
@@ -751,7 +776,7 @@ def run(args, settings: Settings) -> dict:
     arms["lists only"] = (train_rows, settings.select_steps, {"requests": False})
     arms["no prompt"] = (train_rows, settings.select_steps, {"blind": True})
     for name, (rows, steps, more) in arms.items():
-        selectors[name] = select(settings, s, bank.table, relative, rows, steps, settings.seed, **more)
+        selectors[name], result.setdefault("selection training", {})[name] = select(settings, s, bank.table, relative, rows, s.of("dev"), steps, settings.seed, **more)
     torch.save({k: m.state_dict() for k, m in selectors.items()}, out / "selectors.pt")
     log("selection trained")
 

@@ -282,7 +282,9 @@ def test_the_plan_follows_the_contract():
 def tiny_entries():
     make = lambda p, split, n=6: teacher.Entry("x", f"a {p}", [f"{p}{i}" if i % 2 else f"{p}{i} big" for i in range(n)], split, withheld=[f"{p}1", f"{p}3"] if split == "train" else [],
                                                        drawn=[f"{p}9"], requests=[(f"a small {p}", [f"{p}9", f"{p}1"]), (f"a {p} in water", [f"{p}0 big"])])  # noqa: E731
-    return [make(p, "train") for p in "abcde"] + [make("j", "dev")] + [make(p, "near") for p in "fg"] + [make(p, "far") for p in "hi"]
+    # The dev category shares kinds with training categories, because only such kinds can judge the steps of the selector.
+    dev = teacher.Entry("x", "a j", ["a0 big", "b2 big", "c4 big", "j1", "j2", "j3"], "dev", requests=[("a small j", ["a0 big", "j9"]), ("a j in water", ["j1"])])
+    return [make(p, "train") for p in "abcde"] + [dev] + [make(p, "near") for p in "fg"] + [make(p, "far") for p in "hi"]
 
 
 @pytest.fixture
@@ -306,6 +308,8 @@ def test_a_stopped_run_continues_to_the_same_result(command, tmp_path, monkeypat
     assert set(result["selection"]["5 categories"]["near"]) == set(learned_feedback.ARMS) and set(result["encoder words"]) == {"near", "far"}
     assert {r["arm"] for r in result["construction"]["near names"]} == {"trained", "sibling", "random code", "untrained"}
     assert result["temperature"]["chosen"] in SMALL.temperatures and result["main"] in result["selection"]
+    training = result["selection training"][result["main"]]
+    assert training["taken"] == min(training["loss on dev"], key=lambda x: x[1])[0]
     assert command("judge") == 0
     judged = json.loads((tmp_path / "judged.json").read_text())
     assert judged["next"] and set(judged["B and C selection"]["5 categories"]) == {"train", "near", "far"}
@@ -368,3 +372,29 @@ def test_compiled_layers_give_the_same_states_and_gradients(encoder):
     second.layers = [torch.compile(layer, backend="aot_eager", fullgraph=True) for layer in second.plain[:3]] + list(second.plain[3:])
     traced = second(read, rows)[0]
     assert torch.allclose(traced, plain, atol=1e-5) and torch.allclose(torch.autograd.grad(traced.square().sum(), rows)[0], first, atol=1e-4)
+
+
+def test_steps_are_judged_by_kinds_that_training_knows():
+    entries = tiny_entries()
+    pairs = [(i, n) for i, e in enumerate(entries) for n in e.names]
+    where = {x: k for k, x in enumerate(pairs)}
+    used = torch.tensor([entries[i].split == "train" and n not in entries[i].withheld for i, n in pairs])
+    empty = torch.zeros(0)
+    dev = next(i for i, e in enumerate(entries) if e.split == "dev")
+    asked = [[where[dev, "a0 big"], where[dev, "j1"]], [where[dev, "j1"]]]
+    s = learned_feedback.States(entries, torch.tensor([i for i, _ in pairs]), [n for _, n in pairs], [teacher.key(n) for _, n in pairs], used, empty, empty, empty, empty, empty,
+                                torch.zeros(len(entries), 3, 2, 4), torch.ones(2, 2, 4), asked, torch.tensor([dev, dev]), empty, empty)  # fmt: skip
+    states, rows = learned_feedback.contexts_of(s, [dev], True)
+    # Three wordings with the known kinds of the list, and the only request that has a known kind.
+    assert len(states) == len(rows) == 4 and [pairs[i][1] for i in rows[0].tolist()] == ["a0 big", "b2 big", "c4 big"]
+    assert states[-1].eq(1).all() and rows[-1].tolist() == [where[dev, "a0 big"]]
+
+
+def test_best_weights_come_back():
+    model = torch.nn.Linear(1, 1, bias=False)
+    best = selection.Best(model, lambda m: (m.weight - 2).square().sum())
+    for step, value in enumerate((0.0, 1.5, 4.0), 1):
+        model.weight.data.fill_(value)
+        best.look(step)
+    best.restore()
+    assert best.step == 2 and model.weight.item() == 1.5 and model.training

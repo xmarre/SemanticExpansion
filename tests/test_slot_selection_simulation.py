@@ -25,6 +25,6 @@ def test_the_context_holds_the_kinds_and_withheld_kinds_are_in_no_list():
 
 
 def test_every_study_runs_on_few_steps(monkeypatch, tmp_path):
-    monkeypatch.setattr(sim, "JOBS", {"contexts": [(64, 8, 3), (None, None, 3)], "objectives": [(40, o, 3) for o in ("assignment", "energy+critic", "codes")], "blind": [(40, "codes", 3)]})
+    monkeypatch.setattr(sim, "JOBS", {"contexts": [(64, 8, "set", 3), (64, 8, "set", 3, 4096, True), (64, None, "list", 3), (None, None, "draws", 3)], "objectives": [(40, o, 3) for o in ("assignment", "energy+critic", "codes")], "blind": [(40, "codes", 3)]})
     for study in sim.JOBS:
         assert sim.main([study, "--seeds", "1", "--out", str(tmp_path / study)]) == 0

@@ -172,6 +172,26 @@ class Codebook(nn.Module):
         return sum(self.table[level][entries[..., level]] for level in range(len(self.table)))
 
 
+class Best:
+    """Keep the weights with the lowest loss on held-out contexts. Longer training stores the contexts and loses kinds."""
+
+    def __init__(self, model: nn.Module, loss):
+        self.model, self.loss, self.value, self.step, self.weights, self.curve = model, loss, torch.inf, 0, None, []
+
+    @torch.no_grad()
+    def look(self, step: int) -> None:
+        mode = self.model.training
+        value = float(self.loss(self.model.eval()))
+        self.model.train(mode)
+        self.curve.append((step, round(value, 4)))
+        if value < self.value:
+            self.value, self.step, self.weights = value, step, {k: v.detach().clone() for k, v in self.model.state_dict().items()}
+
+    def restore(self) -> None:
+        if self.weights is not None:
+            self.model.load_state_dict(self.weights)
+
+
 class DiscreteSelector(nn.Module):
     """Choose a kind as a sum of code entries, one level after the other, plus a predicted category centre.
 

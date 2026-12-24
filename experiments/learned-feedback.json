@@ -23,8 +23,8 @@
     "steps": 2000,
     "categories": 8,
     "names": 8,
-    "requests": 6,
-    "answers": 12,
+    "requests": 12,
+    "answers": 8,
     "sizes": [
       512
     ],

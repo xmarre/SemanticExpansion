@@ -44,11 +44,11 @@ def standard(w: World, train: int) -> torch.Tensor:
     return (w.context - seen.mean(0)) / seen.std(0)
 
 
-def world(seed: int, categories: int, dominance: float = 1.0) -> World:
+def world(seed: int, categories: int, kinds: int = POOL, dominance: float = 1.0) -> World:
     g = torch.Generator().manual_seed(seed)
-    areas = unit(torch.randn(POOL // 64, CODE, generator=g))
-    pool = unit(areas.repeat_interleave(64, 0) + unit(torch.randn(POOL, CODE, generator=g)))
-    around = pool[torch.randint(POOL, (categories,), generator=g)]
+    areas = unit(torch.randn(kinds // 64, CODE, generator=g))
+    pool = unit(areas.repeat_interleave(64, 0) + unit(torch.randn(kinds, CODE, generator=g)))
+    around = pool[torch.randint(kinds, (categories,), generator=g)]
     identity = (unit(around + 0.7 * unit(torch.randn(categories, CODE, generator=g))) @ pool.T).topk(KINDS, 1).indices
     identity = identity.gather(1, torch.rand(categories, KINDS, generator=g).argsort(1))
     # Kinds that no list may hold go to the unlisted half.
@@ -150,9 +150,13 @@ class Choices:
     A context is a new mixture of 16 kinds that lie near each other. Its targets are kinds drawn with the weights of the
     mixture. ``count`` limits the number of different contexts, and ``None`` never repeats one. With ``groups``, contexts
     are small variations of this number of places.
+
+    ``teacher``: ``draws`` takes kinds with the weights of the context. ``set`` takes evenly from the different kinds of 12
+    draws, as the real data do. ``list`` takes evenly from a random half of the valid kinds, whatever their weights are.
     """
 
-    def __init__(self, w: World, count: int | None, seed: int, groups: int | None = None, targets: int = 4):
+    def __init__(self, w: World, count: int | None, seed: int, groups: int | None = None, teacher: str = "draws", targets: int = 4):
+        self.teacher = teacher
         self.g, self.w, self.targets = torch.Generator().manual_seed(seed + 100), w, targets
         self.pool = w.pool[torch.arange(len(w.pool)) % 5 != 0]
         self.patterns = w.pattern(self.pool)
@@ -171,7 +175,13 @@ class Choices:
         near = (place @ self.pool.T).topk(KINDS, 1).indices
         weight = torch.randn(size, KINDS, generator=g).softmax(-1)
         context = torch.einsum("ck,ckd->cd", weight, self.patterns[near]) + 0.05 * torch.randn(size, CONTEXT, generator=g)
-        return context, near.gather(1, torch.multinomial(weight, self.targets, True, generator=g))
+        if self.teacher == "draws":
+            share = weight
+        elif self.teacher == "set":
+            share = torch.zeros_like(weight).scatter(1, torch.multinomial(weight, 12, True, generator=g), 1.0)
+        else:
+            share = torch.zeros_like(weight).scatter(1, torch.rand(size, KINDS, generator=g).argsort(1)[:, : KINDS // 2], 1.0)
+        return context, near.gather(1, torch.multinomial(share, self.targets, True, generator=g))
 
     def batch(self, size: int) -> tuple[torch.Tensor, torch.Tensor]:
         if self.stored is None:
@@ -180,10 +190,11 @@ class Choices:
         return self.stored[0][rows], self.stored[1][rows]
 
 
-def distill(w: World, count: int | None, steps: int, seed: int, groups: int | None = None, batch: int = 256) -> tuple[torch.nn.Module, torch.Tensor, torch.Tensor]:
-    """Learn the choice itself. Returns the model and the units of its context."""
+def distill(w: World, count: int | None, steps: int, seed: int, groups: int | None = None, teacher: str = "draws", stop: bool = False, batch: int = 256) -> tuple[torch.nn.Module, torch.Tensor, torch.Tensor, int]:
+    """Learn the choice itself. Returns the model, the units of its context and the step of its weights. With ``stop``,
+    these are the weights with the lowest loss on 1,024 other contexts."""
     torch.manual_seed(seed)
-    source = Choices(w, count, seed, groups)
+    source = Choices(w, count, seed, groups, teacher)
     start = source.new(4096)[0]
     mean, std, middle = start.mean(0), start.std(0), source.pool.mean(0)
     book = selection.Codebook(CODE, 6, 64).fit(source.pool - middle, source.g)
@@ -191,13 +202,19 @@ def distill(w: World, count: int | None, steps: int, seed: int, groups: int | No
     entries = book.write(source.pool - middle)
     optimizer = torch.optim.AdamW(model.parameters(), 1e-3, weight_decay=0.01)
     schedule = torch.optim.lr_scheduler.OneCycleLR(optimizer, 3e-3, steps)
-    for _ in range(steps):
+    held, right = source.new(1024)
+    held = (held - mean) / std
+    best = selection.Best(model, lambda m: m.loss(held, source.pool[right], torch.ones(right.shape), entries[right]))
+    for step in range(steps):
         context, kinds = source.batch(batch)
         optimizer.zero_grad()
         model.loss((context - mean) / std, source.pool[kinds], torch.ones(kinds.shape), entries[kinds]).backward()
         optimizer.step()
         schedule.step()
-    return model.eval(), mean, std
+        if stop and (step + 1) % max(steps // 25, 1) == 0:
+            best.look(step + 1)
+    best.restore()
+    return model.eval(), mean, std, best.step or steps
 
 
 @torch.no_grad()
@@ -265,12 +282,12 @@ def run(seed: int, train: int, objective: str, steps: int, blind: bool = False) 
     return out
 
 
-def run_contexts(seed: int, count: int | None, groups: int | None, steps: int) -> dict:
+def run_contexts(seed: int, count: int | None, groups: int | None, teacher: str, steps: int, kinds: int = POOL, stop: bool = False) -> dict:
     """The kinds of the test categories never appear together in training, and every fifth kind never appears at all."""
-    w = world(seed, 512 + UNSEEN)
-    model, *units = distill(w, count, steps, seed, groups)
+    w = world(seed, 512 + UNSEEN, kinds)
+    model, *units, taken = distill(w, count, steps, seed, groups, teacher, stop)
     unseen = list(range(512, 512 + UNSEEN))
-    out = {"seed": seed, "contexts": count, "places": groups, "objective": "own choice", "steps": steps, "reference": reference(w, unseen)}
+    out = {"seed": seed, "kinds": kinds, "contexts": count, "places": groups, "teacher": teacher, "steps": steps, "stop": stop, "taken": taken, "reference": reference(w, unseen)}
     out |= {f"unseen, temperature {t}": test(model, w, unseen, 512, units=units, temperature=t) for t in (0.7, 0.5)}
     return out | {"unseen": test(model, w, unseen, 512, units=units), "unseen, other context": test(model, w, unseen, 512, 1, units=units)}
 
@@ -278,7 +295,10 @@ def run_contexts(seed: int, count: int | None, groups: int | None, steps: int) -
 JOBS = {
     # The choice itself as the teacher: how many different contexts does the general operation need? The third job has as
     # many contexts as the second, but only 2,048 places, as requests that vary a category.
-    "contexts": [(2048, None, 2500), (16384, None, 2500), (16384, 2048, 2500), (131072, None, 2500), (None, None, 2500)],
+    "contexts": [(2048, None, "draws", 2500), (16384, None, "draws", 2500), (16384, 2048, "draws", 2500), (131072, None, "draws", 2500), (None, None, "draws", 2500),
+                 (16384, 2048, "set", 2500), (2048, None, "list", 2500), (16384, None, "list", 2500), (None, None, "draws", 2500, 32768),
+                 (16384, 2048, "set", 2500, POOL, True), (49152, 3072, "set", 2500), (49152, 3072, "set", 2500, POOL, True),
+                 (None, None, "draws", 8000, 32768)],
     # One list for each category: which objective gives clear kinds?
     "objectives": [(n, o, 2000) for n in (128, 2048) for o in ("assignment", "energy", "energy+critic", "codes")],
     # Breadth at equal steps, and at equal exposure of each category.
