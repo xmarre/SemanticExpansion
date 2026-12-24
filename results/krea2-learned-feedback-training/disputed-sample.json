@@ -1,0 +1,1082 @@
+[
+{
+"id": 0,
+"category": "a juggling or balancing prop",
+"split": "far",
+"kind": "aerial strap"
+},
+{
+"id": 1,
+"category": "a blacksmith's tool",
+"split": "near",
+"kind": "planishing hammer"
+},
+{
+"id": 2,
+"category": "a men's formal accessory",
+"split": "near",
+"kind": "sailor collar"
+},
+{
+"id": 3,
+"category": "a bee product",
+"split": "far",
+"kind": "caviar"
+},
+{
+"id": 4,
+"category": "a tuna or mackerel",
+"split": "near",
+"kind": "smoked mackerel"
+},
+{
+"id": 5,
+"category": "a running bird",
+"split": "near",
+"kind": "tree sparrow"
+},
+{
+"id": 6,
+"category": "a dancewear item",
+"split": "far",
+"kind": "opera pump"
+},
+{
+"id": 7,
+"category": "a heel or shoe shape",
+"split": "near",
+"kind": "jodhpur boot"
+},
+{
+"id": 8,
+"category": "a cave animal",
+"split": "far",
+"kind": "rock hyrax"
+},
+{
+"id": 9,
+"category": "a mask",
+"split": "far",
+"kind": "truck scale"
+},
+{
+"id": 10,
+"category": "a harmless snake",
+"split": "near",
+"kind": "norland"
+},
+{
+"id": 11,
+"category": "a running bird",
+"split": "near",
+"kind": "red footed falcon"
+},
+{
+"id": 12,
+"category": "a german or austrian dish",
+"split": "near",
+"kind": "trdelnik"
+},
+{
+"id": 13,
+"category": "a home security item",
+"split": "near",
+"kind": "candle"
+},
+{
+"id": 14,
+"category": "a calligraphy tool",
+"split": "far",
+"kind": "calligraphy pen"
+},
+{
+"id": 15,
+"category": "a bathroom cosmetic",
+"split": "far",
+"kind": "soda cup"
+},
+{
+"id": 16,
+"category": "a perfume note",
+"split": "far",
+"kind": "turtleneck"
+},
+{
+"id": 17,
+"category": "a bookbinding style",
+"split": "far",
+"kind": "draco"
+},
+{
+"id": 18,
+"category": "a type of stage",
+"split": "far",
+"kind": "half round log"
+},
+{
+"id": 19,
+"category": "a prairie or meadow wildflower",
+"split": "near",
+"kind": "indian pipe"
+},
+{
+"id": 20,
+"category": "a hunting dog",
+"split": "near",
+"kind": "pomeranian"
+},
+{
+"id": 21,
+"category": "a parade element",
+"split": "near",
+"kind": "water slide"
+},
+{
+"id": 22,
+"category": "a makeup tool",
+"split": "far",
+"kind": "highlighter"
+},
+{
+"id": 23,
+"category": "a bee colony member",
+"split": "far",
+"kind": "red mason bee"
+},
+{
+"id": 24,
+"category": "a screwdriver or wrench",
+"split": "near",
+"kind": "insulated screwdriver"
+},
+{
+"id": 25,
+"category": "a parade element",
+"split": "near",
+"kind": "cowrie shell"
+},
+{
+"id": 26,
+"category": "a cave animal",
+"split": "far",
+"kind": "common wombat"
+},
+{
+"id": 27,
+"category": "a skin care product",
+"split": "far",
+"kind": "glycerin soap"
+},
+{
+"id": 28,
+"category": "a theater worker or role",
+"split": "far",
+"kind": "line cook"
+},
+{
+"id": 29,
+"category": "a heraldic tincture",
+"split": "far",
+"kind": "rainbow"
+},
+{
+"id": 30,
+"category": "a quarried product",
+"split": "far",
+"kind": "honey strainer"
+},
+{
+"id": 31,
+"category": "a moss or lichen",
+"split": "near",
+"kind": "pneumococcu"
+},
+{
+"id": 32,
+"category": "a perfume note",
+"split": "far",
+"kind": "kirsch"
+},
+{
+"id": 33,
+"category": "a lab tool",
+"split": "far",
+"kind": "galvanometer"
+},
+{
+"id": 34,
+"category": "a food container",
+"split": "near",
+"kind": "beer mug"
+},
+{
+"id": 35,
+"category": "a heel or shoe shape",
+"split": "near",
+"kind": "slipper"
+},
+{
+"id": 36,
+"category": "a type of cave",
+"split": "far",
+"kind": "floodplain"
+},
+{
+"id": 37,
+"category": "a quarried product",
+"split": "far",
+"kind": "circle skirt"
+},
+{
+"id": 38,
+"category": "a scenery element",
+"split": "far",
+"kind": "tholo"
+},
+{
+"id": 39,
+"category": "a nail style",
+"split": "far",
+"kind": "suspiro limeno"
+},
+{
+"id": 40,
+"category": "a men's formal accessory",
+"split": "near",
+"kind": "mandarin collar"
+},
+{
+"id": 41,
+"category": "a chemistry demonstration",
+"split": "far",
+"kind": "sheepshank"
+},
+{
+"id": 42,
+"category": "a bookbinding style",
+"split": "far",
+"kind": "comic book"
+},
+{
+"id": 43,
+"category": "a piece of laboratory glassware",
+"split": "far",
+"kind": "tempered glass"
+},
+{
+"id": 44,
+"category": "a photography prop or support",
+"split": "near",
+"kind": "carabiner"
+},
+{
+"id": 45,
+"category": "a piece of mining equipment",
+"split": "far",
+"kind": "road roller"
+},
+{
+"id": 46,
+"category": "a bee product",
+"split": "far",
+"kind": "palm sugar"
+},
+{
+"id": 47,
+"category": "a photography prop or support",
+"split": "near",
+"kind": "modeling stand"
+},
+{
+"id": 48,
+"category": "a harmless snake",
+"split": "near",
+"kind": "cuban boa"
+},
+{
+"id": 49,
+"category": "a stage dance",
+"split": "far",
+"kind": "jitterbug"
+},
+{
+"id": 50,
+"category": "an aztec or maya god",
+"split": "near",
+"kind": "sekhmet"
+},
+{
+"id": 51,
+"category": "a french dish",
+"split": "near",
+"kind": "beurre blanc"
+},
+{
+"id": 52,
+"category": "a quarried product",
+"split": "far",
+"kind": "stone wall"
+},
+{
+"id": 53,
+"category": "a stage dance",
+"split": "far",
+"kind": "breakdance"
+},
+{
+"id": 54,
+"category": "a dental treatment or device",
+"split": "far",
+"kind": "pinworm"
+},
+{
+"id": 55,
+"category": "an animal home",
+"split": "near",
+"kind": "european wildcat"
+},
+{
+"id": 56,
+"category": "a part of a fortress",
+"split": "near",
+"kind": "pillbox"
+},
+{
+"id": 57,
+"category": "a piece of firefighting equipment",
+"split": "far",
+"kind": "spray gun"
+},
+{
+"id": 58,
+"category": "a type of stage",
+"split": "far",
+"kind": "catwalk"
+},
+{
+"id": 59,
+"category": "a photography prop or support",
+"split": "near",
+"kind": "aerial strap"
+},
+{
+"id": 60,
+"category": "a heraldic tincture",
+"split": "far",
+"kind": "lychee"
+},
+{
+"id": 61,
+"category": "a lab tool",
+"split": "far",
+"kind": "amalgam carrier"
+},
+{
+"id": 62,
+"category": "a screwdriver or wrench",
+"split": "near",
+"kind": "circuit finder"
+},
+{
+"id": 63,
+"category": "a screwdriver or wrench",
+"split": "near",
+"kind": "lasting plier"
+},
+{
+"id": 64,
+"category": "a running bird",
+"split": "near",
+"kind": "eastern bluebird"
+},
+{
+"id": 65,
+"category": "a skin care product",
+"split": "far",
+"kind": "gin rummy"
+},
+{
+"id": 66,
+"category": "a kind of mine",
+"split": "far",
+"kind": "hawthorn"
+},
+{
+"id": 67,
+"category": "a fire safety device",
+"split": "far",
+"kind": "elastic thread"
+},
+{
+"id": 68,
+"category": "a legume",
+"split": "near",
+"kind": "hazelnut"
+},
+{
+"id": 69,
+"category": "an ink or writing fluid",
+"split": "far",
+"kind": "okapi"
+},
+{
+"id": 70,
+"category": "an ink or writing fluid",
+"split": "far",
+"kind": "ice cream cake"
+},
+{
+"id": 71,
+"category": "a nail style",
+"split": "far",
+"kind": "boat neck"
+},
+{
+"id": 72,
+"category": "a coral species",
+"split": "near",
+"kind": "moon wrasse"
+},
+{
+"id": 73,
+"category": "a nail style",
+"split": "far",
+"kind": "skinny jean"
+},
+{
+"id": 74,
+"category": "a chinese dish",
+"split": "near",
+"kind": "lo mai gai"
+},
+{
+"id": 75,
+"category": "a german or austrian dish",
+"split": "near",
+"kind": "kreplach"
+},
+{
+"id": 76,
+"category": "a bee product",
+"split": "far",
+"kind": "tupelo honey"
+},
+{
+"id": 77,
+"category": "a chinese dish",
+"split": "near",
+"kind": "rice cracker"
+},
+{
+"id": 78,
+"category": "a bee dwelling",
+"split": "far",
+"kind": "william tell"
+},
+{
+"id": 79,
+"category": "a part of a theater",
+"split": "far",
+"kind": "dining car"
+},
+{
+"id": 80,
+"category": "a piece of lab equipment",
+"split": "far",
+"kind": "monocular"
+},
+{
+"id": 81,
+"category": "a board game",
+"split": "near",
+"kind": "poker dice"
+},
+{
+"id": 82,
+"category": "a lab tool",
+"split": "far",
+"kind": "monotype"
+},
+{
+"id": 83,
+"category": "a part of a theater",
+"split": "far",
+"kind": "cabaret"
+},
+{
+"id": 84,
+"category": "a stage dance",
+"split": "far",
+"kind": "waltz"
+},
+{
+"id": 85,
+"category": "a scenery element",
+"split": "far",
+"kind": "paper chain"
+},
+{
+"id": 86,
+"category": "a piece of firefighting equipment",
+"split": "far",
+"kind": "hydrant"
+},
+{
+"id": 87,
+"category": "a heel or shoe shape",
+"split": "near",
+"kind": "slip on"
+},
+{
+"id": 88,
+"category": "a theater worker or role",
+"split": "far",
+"kind": "stunt performer"
+},
+{
+"id": 89,
+"category": "a heraldic or ceremonial flag",
+"split": "far",
+"kind": "pavise"
+},
+{
+"id": 90,
+"category": "a skin care product",
+"split": "far",
+"kind": "mint jelly"
+},
+{
+"id": 91,
+"category": "a chemical element",
+"split": "far",
+"kind": "astronomer"
+},
+{
+"id": 92,
+"category": "a magic user or healer",
+"split": "near",
+"kind": "venu"
+},
+{
+"id": 93,
+"category": "a chemical compound or substance",
+"split": "far",
+"kind": "clavicle"
+},
+{
+"id": 94,
+"category": "a bee colony member",
+"split": "far",
+"kind": "blue banded bee"
+},
+{
+"id": 95,
+"category": "a bee product",
+"split": "far",
+"kind": "european hornet"
+},
+{
+"id": 96,
+"category": "a parade element",
+"split": "near",
+"kind": "high wire"
+},
+{
+"id": 97,
+"category": "a chemical element",
+"split": "far",
+"kind": "mayonnaise"
+},
+{
+"id": 98,
+"category": "a cut of beef",
+"split": "near",
+"kind": "kofta"
+},
+{
+"id": 99,
+"category": "a tuna or mackerel",
+"split": "near",
+"kind": "goliath grouper"
+},
+{
+"id": 100,
+"category": "a cut of meat",
+"split": "near",
+"kind": "chuck roast"
+},
+{
+"id": 101,
+"category": "a stage dance",
+"split": "far",
+"kind": "concert hall"
+},
+{
+"id": 102,
+"category": "a harmless snake",
+"split": "near",
+"kind": "green mamba"
+},
+{
+"id": 103,
+"category": "a bee product",
+"split": "far",
+"kind": "oil palm"
+},
+{
+"id": 104,
+"category": "a flat cooking pan",
+"split": "near",
+"kind": "tart pan"
+},
+{
+"id": 105,
+"category": "a burial place",
+"split": "near",
+"kind": "tomb"
+},
+{
+"id": 106,
+"category": "an animal home",
+"split": "near",
+"kind": "safari"
+},
+{
+"id": 107,
+"category": "a type of stage",
+"split": "far",
+"kind": "teeterboard"
+},
+{
+"id": 108,
+"category": "a calligraphy tool",
+"split": "far",
+"kind": "reamer"
+},
+{
+"id": 109,
+"category": "a dancewear item",
+"split": "far",
+"kind": "sento"
+},
+{
+"id": 110,
+"category": "a cave animal",
+"split": "far",
+"kind": "royal gramma"
+},
+{
+"id": 111,
+"category": "a makeup look",
+"split": "far",
+"kind": "wedding portrait"
+},
+{
+"id": 112,
+"category": "a cave animal",
+"split": "far",
+"kind": "kinkajou"
+},
+{
+"id": 113,
+"category": "an aztec or maya god",
+"split": "near",
+"kind": "loki"
+},
+{
+"id": 114,
+"category": "a french dish",
+"split": "near",
+"kind": "aglio e olio"
+},
+{
+"id": 115,
+"category": "a kind of mine",
+"split": "far",
+"kind": "moorland"
+},
+{
+"id": 116,
+"category": "a photography prop or support",
+"split": "near",
+"kind": "cable ladder"
+},
+{
+"id": 117,
+"category": "a dental instrument",
+"split": "far",
+"kind": "collet"
+},
+{
+"id": 118,
+"category": "a men's formal accessory",
+"split": "near",
+"kind": "bowler"
+},
+{
+"id": 119,
+"category": "a running bird",
+"split": "near",
+"kind": "siskin"
+},
+{
+"id": 120,
+"category": "a quarried product",
+"split": "far",
+"kind": "chert"
+},
+{
+"id": 121,
+"category": "a stage dance",
+"split": "far",
+"kind": "hop"
+},
+{
+"id": 122,
+"category": "a bee dwelling",
+"split": "far",
+"kind": "red mason bee"
+},
+{
+"id": 123,
+"category": "a kind of mine",
+"split": "far",
+"kind": "shale"
+},
+{
+"id": 124,
+"category": "a light bulb",
+"split": "near",
+"kind": "wall sconce"
+},
+{
+"id": 125,
+"category": "a chemical compound or substance",
+"split": "far",
+"kind": "bouquet"
+},
+{
+"id": 126,
+"category": "a burial place",
+"split": "near",
+"kind": "headstone"
+},
+{
+"id": 127,
+"category": "a sheep breed type",
+"split": "near",
+"kind": "nigerian dwarf"
+},
+{
+"id": 128,
+"category": "a kind of mine",
+"split": "far",
+"kind": "baptistery"
+},
+{
+"id": 129,
+"category": "a scenery element",
+"split": "far",
+"kind": "coral"
+},
+{
+"id": 130,
+"category": "a magic user or healer",
+"split": "near",
+"kind": "electrician"
+},
+{
+"id": 131,
+"category": "a snow crystal",
+"split": "near",
+"kind": "windsock"
+},
+{
+"id": 132,
+"category": "a hunting dog",
+"split": "near",
+"kind": "basset hound"
+},
+{
+"id": 133,
+"category": "a quarried product",
+"split": "far",
+"kind": "diorite"
+},
+{
+"id": 134,
+"category": "a fire safety device",
+"split": "far",
+"kind": "knee pad"
+},
+{
+"id": 135,
+"category": "a heel or shoe shape",
+"split": "near",
+"kind": "stiletto"
+},
+{
+"id": 136,
+"category": "a military hat",
+"split": "near",
+"kind": "spectacle helmet"
+},
+{
+"id": 137,
+"category": "a bee dwelling",
+"split": "far",
+"kind": "rice noodle roll"
+},
+{
+"id": 138,
+"category": "a running bird",
+"split": "near",
+"kind": "mourning dove"
+},
+{
+"id": 139,
+"category": "a quarried product",
+"split": "far",
+"kind": "sapphire"
+},
+{
+"id": 140,
+"category": "a type of stage",
+"split": "far",
+"kind": "shadow play"
+},
+{
+"id": 141,
+"category": "a mask",
+"split": "far",
+"kind": "animal mask"
+},
+{
+"id": 142,
+"category": "a dental instrument",
+"split": "far",
+"kind": "glue brush"
+},
+{
+"id": 143,
+"category": "a cave animal",
+"split": "far",
+"kind": "wood mouse"
+},
+{
+"id": 144,
+"category": "a dancewear item",
+"split": "far",
+"kind": "legging"
+},
+{
+"id": 145,
+"category": "a skin care product",
+"split": "far",
+"kind": "foam soap"
+},
+{
+"id": 146,
+"category": "a book cover finish",
+"split": "far",
+"kind": "alabaster"
+},
+{
+"id": 147,
+"category": "a skin care product",
+"split": "far",
+"kind": "lavender honey"
+},
+{
+"id": 148,
+"category": "a makeup look",
+"split": "far",
+"kind": "peace sign"
+},
+{
+"id": 149,
+"category": "a light bulb",
+"split": "near",
+"kind": "crewneck"
+},
+{
+"id": 150,
+"category": "a bathroom cosmetic",
+"split": "far",
+"kind": "medicine cabinet"
+},
+{
+"id": 151,
+"category": "a makeup look",
+"split": "far",
+"kind": "chicken burger"
+},
+{
+"id": 152,
+"category": "a parade element",
+"split": "near",
+"kind": "dragon"
+},
+{
+"id": 153,
+"category": "a perfume note",
+"split": "far",
+"kind": "crown fold"
+},
+{
+"id": 154,
+"category": "a honey",
+"split": "far",
+"kind": "eastern honey bee"
+},
+{
+"id": 155,
+"category": "an operation",
+"split": "far",
+"kind": "double boiler"
+},
+{
+"id": 156,
+"category": "a whisky or brandy",
+"split": "near",
+"kind": "madeira"
+},
+{
+"id": 157,
+"category": "a scenery element",
+"split": "far",
+"kind": "trelli"
+},
+{
+"id": 158,
+"category": "a snow crystal",
+"split": "near",
+"kind": "polygonal masonry"
+},
+{
+"id": 159,
+"category": "a piece of mining equipment",
+"split": "far",
+"kind": "tile bit"
+},
+{
+"id": 160,
+"category": "a metal fastener",
+"split": "near",
+"kind": "toggle clamp"
+},
+{
+"id": 161,
+"category": "a calligraphy tool",
+"split": "far",
+"kind": "quill"
+},
+{
+"id": 162,
+"category": "a quarried product",
+"split": "far",
+"kind": "shale"
+},
+{
+"id": 163,
+"category": "a historical handwriting style",
+"split": "far",
+"kind": "blackwork"
+},
+{
+"id": 164,
+"category": "an origami model",
+"split": "near",
+"kind": "acorn"
+},
+{
+"id": 165,
+"category": "a german or austrian dish",
+"split": "near",
+"kind": "canederli"
+},
+{
+"id": 166,
+"category": "a flatbread",
+"split": "near",
+"kind": "kadaif"
+},
+{
+"id": 167,
+"category": "a bee colony member",
+"split": "far",
+"kind": "poncho"
+},
+{
+"id": 168,
+"category": "an egyptian god",
+"split": "near",
+"kind": "lamprey"
+},
+{
+"id": 169,
+"category": "a bee dwelling",
+"split": "far",
+"kind": "loukoumade"
+},
+{
+"id": 170,
+"category": "a juggling or balancing prop",
+"split": "far",
+"kind": "pincushion"
+},
+{
+"id": 171,
+"category": "a home security item",
+"split": "near",
+"kind": "lock pick"
+},
+{
+"id": 172,
+"category": "a lab tool",
+"split": "far",
+"kind": "measuring cup"
+},
+{
+"id": 173,
+"category": "a chemical compound or substance",
+"split": "far",
+"kind": "mayonnaise"
+},
+{
+"id": 174,
+"category": "a military hat",
+"split": "near",
+"kind": "conductor cap"
+},
+{
+"id": 175,
+"category": "a lab tool",
+"split": "far",
+"kind": "mason jar"
+},
+{
+"id": 176,
+"category": "a dancewear item",
+"split": "far",
+"kind": "romper"
+},
+{
+"id": 177,
+"category": "a photography prop or support",
+"split": "near",
+"kind": "hydraulic platform"
+},
+{
+"id": 178,
+"category": "a fire safety device",
+"split": "far",
+"kind": "fish pie"
+},
+{
+"id": 179,
+"category": "a dental instrument",
+"split": "far",
+"kind": "cable layer"
+}
+]

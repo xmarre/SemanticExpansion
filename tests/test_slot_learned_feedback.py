@@ -342,6 +342,8 @@ def test_a_stopped_run_continues_to_the_same_result(command, tmp_path, monkeypat
     assert diagnosis.main(["read", "--out", str(tmp_path), "--margin", "1.0"]) == 0
     loose = json.loads((tmp_path / "diagnosis-margin-1.0.json").read_text())["strict and wide"]["states | 5 categories | near | trained | wording 0"]
     assert loose["right answers with the member check"] == main["nearest_kind_belongs"] and loose["right answers with listed kinds alone"] >= strict["right answers with listed kinds alone"]
+    bound = diagnosis.ceiling(tmp_path, sizes=(8,))
+    assert set(bound) == {"all", "8"} and all(0 <= x["nearest is right"] <= 1 and x["ratio"][0] <= x["ratio"][2] for v in bound.values() for x in v.values() if isinstance(x, dict))
     assert len(training["course"]) == len(training["loss on dev"]) and set(torch.load(tmp_path / "selectors-of-every-training.pt", weights_only=True)) == set(result["selection training"])
     assert judged["next"] and set(judged["B and C selection"]["5 categories"]) == {"train", "near", "far"}
     (tmp_path / "constructor.pt").unlink()

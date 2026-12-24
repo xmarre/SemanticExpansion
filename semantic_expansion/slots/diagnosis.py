@@ -2,6 +2,7 @@
 
 ``text``   counts what the training text offers, and what the checkpoint selection and the test categories cover.
 ``draws``  lets every saved selector choose in code space for *all* categories, from stored states.
+``ceiling`` predicts the states of names from their codes in closed form, as a reference for the constructor.
 ``read``   splits the saved answers: listed kinds alone against the member check, exposure, head words, domains, sources.
 """
 
@@ -146,6 +147,65 @@ def rebuild(weights: Mapping[str, torch.Tensor]) -> selection.DiscreteSelector:
     return model.eval()
 
 
+# What does the code hold?
+
+
+def ceiling(folder: Path, sizes: Sequence[int] = (128, 512), ridges: Sequence[float] = (1e-3, 1e-2, 1e-1), most: int = 288) -> dict:
+    """Predict the states of a name from its code in closed form, without rows and without the encoder.
+
+    The same trained names, test names and measures as the constructor. If this prediction is as unclear as the
+    constructor, the code or the number of names is the limit. If it is much clearer, the constructor or the way through
+    the encoder is. ``all`` uses the complete pooled states in place of a code. Withheld names choose kernel and ridge.
+    """
+    s = learned_feedback.load_states(folder / "states.pt")
+    pooled = loop.Codes.pool(s.states.float(), s.counts)
+    base = loop.Codes.fit(pooled[s.used], s.category[s.used])
+    bank = learned_feedback.Bank(s, base, torch.device("cpu"))
+    bank.margin = json.loads((folder / "result.json").read_text())["bank"]["margin"]
+    known, g = {k for k, u in zip(s.keys, s.used.tolist()) if u}, torch.Generator().manual_seed(7)
+    order = torch.randperm(len(s.keys), generator=g).tolist()
+    take = lambda split, new: [i for i in order if s.entries[int(s.category[i])].split == split and (s.keys[i] not in known) == new][:most]  # noqa: E731
+    parts = {"withheld names": take("train", True), "seen names": take("train", False), "near names": take("near", True), "far names": take("far", True)}
+    codes = {"all": selection.unit(pooled - pooled[s.used].mean(0))}
+    for size in sizes:
+        fit = loop.Codes.fit(pooled[s.used], s.category[s.used], size * 3 // 8, size - size * 3 // 8)
+        codes[str(size)] = fit(pooled)
+    kernels = {"linear": lambda a, b: a @ b.T + 1, "gaussian": lambda a, b: (2 * (a @ b.T) - 2).exp()}
+    out: dict = {}
+    for size, x in codes.items():
+        tried = {}
+        for kernel, ridge in ((k, v) for k in kernels for v in ridges):
+            tried[kernel, ridge] = _predicted(s, bank, x, kernels[kernel], ridge, {"withheld names": parts["withheld names"]})["withheld names"]
+        kernel, ridge = min(tried, key=lambda k: tried[k]["ratio"][1])
+        out[size] = {"kernel": kernel, "ridge": ridge, **_predicted(s, bank, x, kernels[kernel], ridge, parts)}
+    return out
+
+
+def _predicted(s: learned_feedback.States, bank: learned_feedback.Bank, x: torch.Tensor, kernel: Callable, ridge: float, parts: Mapping[str, Sequence[int]]) -> dict:
+    """Names of each number of tokens are predicted from trained names of the same number."""
+    found: dict = {name: [] for name in parts}
+    for n in s.counts.unique().tolist():
+        own = (s.used & (s.counts == n)).nonzero()[:, 0]
+        if len(own) < 8:
+            continue
+        target = s.states[own, :n].float().flatten(1)
+        k = kernel(x[own], x[own])
+        weight = torch.linalg.solve(k + ridge * k.diagonal().mean() * torch.eye(len(own)), target - target.mean(0))
+        for name, rows in parts.items():
+            if mine := [i for i in rows if s.counts[i] == n]:
+                made = (kernel(x[mine], x[own]) @ weight + target.mean(0)).unflatten(1, (n, -1))
+                got = bank.read(made)
+                right = bank.number[got["kind"]] == bank.number[mine]
+                found[name] += zip(right.tolist(), (got["distance"] / got["other"]).tolist(), got["distance"].tolist())
+    out = {}
+    for name, rows in found.items():
+        if rows:
+            ratio, distance = (torch.tensor([r[i] for r in rows]).quantile(torch.tensor([0.1, 0.5, 0.9])).tolist() for i in (1, 2))
+            out[name] = {"names": len(rows), "nearest is right": _mean([r[0] for r in rows]), "right and ratio at most 0.5": _mean([r[0] and r[1] <= 0.5 for r in rows]), "clear and right": _mean([r[0] and r[1] <= bank.margin for r in rows]),
+                         "ratio": [round(v, 4) for v in ratio], "distance": [round(v, 4) for v in distance]}  # fmt: skip
+    return out
+
+
 # Saved answers
 
 
@@ -273,7 +333,7 @@ def read(folder: Path, margin: float | None = None) -> dict:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("text", "draws", "read"))
+    parser.add_argument("command", choices=("text", "draws", "read", "ceiling"))
     parser.add_argument("--out", type=Path, required=True, help="folder of the run")
     parser.add_argument("--margin", type=float, help="another limit of a clear kind, 1.0 for the nearest kind. It never replaces the fixed one")
     args = parser.parse_args(argv)
@@ -282,6 +342,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         write("text.json", text(teacher.load(json.loads((args.out / "entries.json").read_text()))))
     elif args.command == "draws":
         (args.out / "all-draws.json").write_text(json.dumps(draws(args.out)))
+    elif args.command == "ceiling":
+        write("ceiling.json", ceiling(args.out))
     else:
         end = "" if args.margin is None else f"-margin-{args.margin}"
         write(f"diagnosis{end}.json", read(args.out, args.margin))
