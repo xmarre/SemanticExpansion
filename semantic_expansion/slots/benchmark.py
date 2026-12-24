@@ -6,8 +6,10 @@ module that anyone keeps. Commands:
 * ``environment``: versions, precision flags and attention backends. No model is loaded.
 * ``campaign``: all variants below in order, within ``--limit-minutes``. Finished variants are skipped on a second call.
 
-For each variant the campaign checks correctness first (``Gate``) and then the time. Protocol:
-``docs/experiments/slot-training-performance.md``.
+For each variant the campaign checks correctness first (``gate``) and then the time. At the end it combines the changes
+that passed and helped. Protocol: ``docs/experiments/slot-training-performance.md``.
+
+Compilers store files between runs. Set ``TORCHINDUCTOR_CACHE_DIR``, ``TRITON_CACHE_DIR`` and ``TMPDIR`` to choose where.
 """
 
 from __future__ import annotations
@@ -25,10 +27,12 @@ import subprocess
 import sys
 import threading
 import time
+import traceback
+import warnings
 from collections import Counter
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager, nullcontext
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import torch
@@ -39,28 +43,32 @@ from semantic_expansion.slots import gradients, train
 from semantic_expansion.slots.fast import FastTrainer, Options, remove_adapters
 from semantic_expansion.slots.objective import assign, cosine_cost
 
-# None is the unmodified reference. Each later variant adds one change to an earlier one.
+# None is the unmodified reference. Each later variant adds one change to an earlier one. The order puts the answers that
+# matter most first, because the time limit cuts the end.
 VARIANTS: dict[str, Options | None] = {
     "reference": None,
-    "together-1": Options(together=1),
-    "together-2": Options(together=2),
-    "together-4": Options(together=4),
     "together-8": Options(together=8),
-    "together-8-recompute": Options(together=8, checkpoint=True),
-    "together-8-python-solver": Options(together=8, solver="python"),
-    "together-8-fused-optimizer": Options(together=8, fused_optimizer=True),
-    "together-8-half-adapter": Options(together=8, adapter_dtype="bfloat16"),
     "static-8": Options(together=8, static=True),
+    "compiled-8": Options(together=8, static=True, compile="default"),
+    "compiled-8-graphs": Options(together=8, static=True, compile="reduce-overhead"),
     # cuDNN builds a plan for each new shape, so attention backends are compared with one shape only.
     "static-8-cudnn": Options(together=8, static=True, attention="CUDNN_ATTENTION"),
     "static-8-efficient": Options(together=8, static=True, attention="EFFICIENT_ATTENTION"),
-    "compiled-8": Options(together=8, static=True, compile="default"),
-    "compiled-8-graphs": Options(together=8, static=True, compile="reduce-overhead"),
+    "static-8-flash": Options(together=8, static=True, attention="FLASH_ATTENTION"),
+    "static-8-math": Options(together=8, static=True, attention="MATH"),
+    "together-8-fused-optimizer": Options(together=8, fused_optimizer=True),
+    "together-8-python-solver": Options(together=8, solver="python"),
+    "together-8-half-adapter": Options(together=8, adapter_dtype="bfloat16"),
+    "together-8-recompute": Options(together=8, checkpoint=True),
+    "together-4": Options(together=4),
+    "together-2": Options(together=2),
+    "together-1": Options(together=1),
     "compiled-8-whole": Options(together=8, static=True, compile="default", whole=True),
     "compiled-8-autotune": Options(together=8, static=True, compile="max-autotune"),
 }
+COMBINED = ("combined", "combined-half-adapter")
 # Their rounding differs by design, so the report lists them apart.
-PRECISION_CHANGES = {"together-8-half-adapter"}
+PRECISION_CHANGES = {"together-8-half-adapter", "combined-half-adapter"}
 
 
 class Reordered(train.Trainer):
@@ -81,6 +89,7 @@ def environment() -> dict:
         "threads": {"intra": torch.get_num_threads(), "inter": torch.get_num_interop_threads(), "cpus": os.cpu_count()},
         "variables": {k: v for k, v in os.environ.items() if k in ("PYTORCH_ALLOC_CONF", "PYTORCH_CUDA_ALLOC_CONF", "OMP_NUM_THREADS",
                       "CUDA_LAUNCH_BLOCKING", "CUDA_DEVICE_ORDER", "TRANSFORMERS_SDPA_FORCE_GQA")},
+        "compiler_folders_set": {k: k in os.environ for k in ("TORCHINDUCTOR_CACHE_DIR", "TRITON_CACHE_DIR", "TMPDIR")},
         "build": torch.__config__.show(),
     }  # fmt: skip
     from importlib.metadata import PackageNotFoundError, version
@@ -141,8 +150,13 @@ class Power:
         self._stop.set()
         self._thread.join()
 
-    def means(self) -> dict[str, float]:
-        return {f: statistics.fmean(c) for f, c in zip(self.FIELDS, zip(*self.rows))} if self.rows else {}
+    def summary(self) -> dict:
+        """Without the first second, in which the sensor still shows the time before."""
+        rows = self.rows[2:]
+        if not rows:
+            return {}
+        columns = dict(zip(self.FIELDS, zip(*rows)))
+        return {"samples": len(rows), "power_peak": max(columns["power.draw"]), **{f: statistics.fmean(c) for f, c in columns.items()}}
 
 
 # Trainers
@@ -170,7 +184,7 @@ def trainer_for(options: Options | None, settings: train.Settings, encoder: trai
     """A trainer in the common start state. The encoder is free of adapters again afterwards."""
     made = kind(settings, encoder, rows) if options is None else FastTrainer(settings, encoder, rows, options)
     if start:
-        made.load(start)
+        made.load(start["module"])
     if prompts:
         made.caches = prompts.caches
         if isinstance(made, FastTrainer):
@@ -256,12 +270,39 @@ def flat(trainer: train.Trainer) -> dict[str, torch.Tensor]:
             for k, v in gradients.groups(trainer.module).items()}  # fmt: skip
 
 
-def one_batch(trainer: train.Trainer, batch: int, fixed: list[torch.Tensor] | None = None) -> dict:
+def optimizer_for(trainer: train.Trainer, start: dict | None) -> torch.optim.Optimizer:
+    """The optimizer of the trainer, with the saved averages if the start has them."""
+    made = trainer.optimizer()
+    if start and start.get("optimizer"):
+        # The saved groups also hold the kind of implementation, which must stay that of the variant.
+        kinds = ("fused", "foreach")
+        saved = [{**old, **{k: new[k] for k in kinds}} for old, new in zip(start["optimizer"]["param_groups"], made.param_groups, strict=True)]
+        # Loading may share tensors with its argument, and a step changes them in place.
+        made.load_state_dict({"state": copy.deepcopy(start["optimizer"]["state"]), "param_groups": saved})
+    return made
+
+
+def parameters(trainer: train.Trainer) -> torch.Tensor:
+    return torch.cat([p.detach().flatten().double().cpu() for p in trainer.module.parameters() if p.requires_grad])
+
+
+def take_step(trainer: train.Trainer, optimizer: torch.optim.Optimizer) -> None:
+    """What ``Trainer.fit`` does after ``accumulate``."""
+    float(torch.nn.utils.clip_grad_norm_([p for p in trainer.module.parameters() if p.requires_grad], 1.0, error_if_nonfinite=True))
+    optimizer.step()
+    optimizer.zero_grad(set_to_none=True)
+
+
+def one_batch(trainer: train.Trainer, batch: int, start: dict | None = None, fixed: list[torch.Tensor] | None = None) -> dict:
+    """Costs, assignments, loss, gradient and the update of one batch. The parameters are restored."""
     trainer.module.zero_grad(set_to_none=True)
+    kept, optimizer = trainer.learned(), optimizer_for(trainer, start)
     with watched(trainer, fixed) as seen:
         loss = trainer.accumulate(torch.Generator().manual_seed(batch))
-    result = {"loss": loss, "gradient": flat(trainer), "draws": seen}
-    trainer.module.zero_grad(set_to_none=True)
+    result, before = {"loss": loss, "gradient": flat(trainer), "draws": seen}, parameters(trainer)
+    take_step(trainer, optimizer)
+    result["update"] = parameters(trainer) - before
+    trainer.load(kept)
     return result
 
 
@@ -270,7 +311,7 @@ def exact_batches(settings: train.Settings, encoder: train.Encoder, rows: dict, 
     precise = copy.copy(encoder)
     precise.model, precise.fusion = copy.deepcopy(encoder.model).float(), copy.deepcopy(encoder.fusion).float()
     with trainer_for(None, settings, precise, rows, start) as trainer:
-        return {b: one_batch(trainer, b) for b in BATCHES}
+        return {b: one_batch(trainer, b, start) for b in BATCHES}
 
 
 def distances(found: dict, other: dict) -> dict:
@@ -280,8 +321,11 @@ def distances(found: dict, other: dict) -> dict:
     out["cost"] = max(float((a["cost"] - b["cost"]).abs().max()) for a, b in pairs)
     same = [(a["chosen"] == b["chosen"]).float() for a, b in pairs]
     out["equal_assignments"] = float(torch.cat(same).mean())
-    for k, g in other["gradient"].items():
-        h, length = found["gradient"][k], float(g.norm())
+    # What the found assignment costs more than the best one, both read in the exact costs.
+    read = lambda d, chosen: float(d["cost"].double().gather(1, chosen[:, None]).mean())  # noqa: E731
+    out["assignment_regret"] = max(read(b, a["chosen"]) - read(b, b["chosen"]) for a, b in pairs)
+    for k, g in {**other["gradient"], "update": other["update"]}.items():
+        h, length = found["update"] if k == "update" else found["gradient"][k], float(g.norm())
         if length:
             out[f"gradient_{k}"] = float((h - g).norm()) / length
             out[f"cosine_{k}"] = float(h @ g) / max(length * float(h.norm()), 1e-30)
@@ -294,25 +338,33 @@ def worst(rows: list[dict]) -> dict:
     return {k: (min if low(k) else max)(r[k] for r in rows if k in r) for k in rows[0]}
 
 
-def compare(trainer: train.Trainer, exact: dict[int, dict]) -> dict:
+def compare(trainer: train.Trainer, exact: dict[int, dict], start: dict | None) -> dict:
     """Distance to the float32 reference, with free assignments and with those of the float32 reference."""
     free, fixed = [], []
     for b, truth in exact.items():
-        free.append(distances(one_batch(trainer, b), truth))
-        fixed.append(distances(one_batch(trainer, b, [d["chosen"] for d in truth["draws"]]), truth))
+        free.append(distances(one_batch(trainer, b, start), truth))
+        fixed.append(distances(one_batch(trainer, b, start, [d["chosen"] for d in truth["draws"]]), truth))
     return {"free": worst(free), "fixed": worst(fixed)}
 
 
-def losses(trainer: train.Trainer, steps: int, seed: int = 21) -> list[float]:
-    """Loss of real updates from the start state."""
-    optimizer, choose, found = trainer.optimizer(), torch.Generator().manual_seed(seed), []
-    parameters = [p for p in trainer.module.parameters() if p.requires_grad]
+def advance(trainer: train.Trainer, optimizer: torch.optim.Optimizer, steps: int, seed: int) -> list[float]:
+    """Real updates on the batches of one seed."""
+    choose, found = torch.Generator().manual_seed(seed), []
     for _ in range(steps):
         found.append(trainer.accumulate(choose))
-        torch.nn.utils.clip_grad_norm_(parameters, 1.0, error_if_nonfinite=True)
-        optimizer.step()
-        optimizer.zero_grad(set_to_none=True)
+        take_step(trainer, optimizer)
     return found
+
+
+def trajectory(trainer: train.Trainer, start: dict | None, steps: int) -> tuple[list[float], torch.Tensor]:
+    """Losses and total movement of the parameters over some updates from the start state."""
+    before = parameters(trainer)
+    return advance(trainer, optimizer_for(trainer, start), steps, seed=21), parameters(trainer) - before
+
+
+def movement(found: torch.Tensor, usual: torch.Tensor) -> dict:
+    return {"relative_distance": float((found - usual).norm() / usual.norm()),
+            "cosine": float(found @ usual / (found.norm() * usual.norm()).clamp_min(1e-30))}  # fmt: skip
 
 
 def gate(found: dict, reference: dict, noise: dict) -> list[str]:
@@ -334,68 +386,164 @@ def gate(found: dict, reference: dict, noise: dict) -> list[str]:
 
 # Time
 
-def measure(trainer: train.Trainer, steps: int, warmup: int) -> dict:
+def measure(trainer: train.Trainer, start: dict | None, steps: int, warmup: int, window: float) -> dict:
     """Seconds of whole optimizer steps, as ``fit`` runs them, without a profiler."""
-    device = trainer.encoder.device
-    clock = gradients.Clock(device)
-    losses(trainer, warmup)
-    first = clock.read()["seconds"]
-    clock = gradients.Clock(device)
+    device, optimizer = trainer.encoder.device, optimizer_for(trainer, start)
+    advance(trainer, optimizer, warmup, seed=20)
+    parts = []
+    for _ in range(2):
+        # The same batches for every variant. Two passes show the variation.
+        clock = gradients.Clock(device)
+        advance(trainer, optimizer, steps, seed=22)
+        parts.append(clock.read())
+    seconds = [p.pop("seconds") / steps for p in parts]
+    row = {"seconds_per_step": statistics.fmean(seconds), "passes": seconds, "steps": steps, **parts[-1]}
+    row["categories_per_second"] = trainer.settings.categories / row["seconds_per_step"]
+    # The power sensor is slow, so it gets a window of fixed length.
+    clock, done = gradients.Clock(device), 0
     with Power() as power:
-        # The same batches for every variant.
-        losses(trainer, steps, seed=22)
-        part = clock.read()
-    s, seconds = trainer.settings, part.pop("seconds") / steps
-    row = {"seconds_per_step": seconds, "categories_per_second": s.categories / seconds, "steps": steps, "warmup_seconds": first, **part}
-    row["board"] = power.means()
+        while time.monotonic() - clock.started < window:
+            advance(trainer, optimizer, 1, seed=100 + done)
+            done += 1
+        spent = clock.read()["seconds"]
+    row["board"] = {**power.summary(), "seconds": spent, "steps": done}
     if "power.draw" in row["board"]:
-        row["joules_per_step"] = row["board"]["power.draw"] * seconds
-    stages, begun = Stages(device), time.perf_counter()
+        row["joules_per_step"] = row["board"]["power.draw"] * spent / done
+    row["stages"] = stage_seconds(trainer)
+    return row
+
+
+def stage_seconds(trainer: train.Trainer) -> dict[str, float]:
+    """Forward, assignment and backward of one batch, with waits at every border."""
+    stages = Stages(trainer.encoder.device)
+    begun = stages._now()
     for b in BATCHES:
         with watched(trainer, stages=stages):
             trainer.accumulate(torch.Generator().manual_seed(b))
         trainer.module.zero_grad(set_to_none=True)
     whole = (stages._now() - begun) / len(BATCHES)
-    row["stages"] = {k: v / len(BATCHES) for k, v in stages.seconds.items()}
+    row = {k: v / len(BATCHES) for k, v in stages.seconds.items()}
     # The backward pass of the reference has no border of its own.
-    row["stages"]["backward"] = whole - row["stages"]["forward"] - row["stages"]["assignment"]
-    return row
+    return {**row, "backward": whole - row["forward"] - row["assignment"]}
+
+
+def scaling(options: Options | None, settings: train.Settings, encoder: train.Encoder, rows: dict, start: dict | None, prompts: Prompts) -> dict:
+    """Time of forward and backward when the seeds, and so the size of every kernel, grow. The number of kernels stays equal.
+
+    If the time hardly grows, starting kernels limits the speed. If it grows in proportion, the kernels themselves do.
+    No profiler takes part, so its overhead cannot change the answer.
+    """
+    found = {}
+    for seeds in (settings.seeds, 2 * settings.seeds, 4 * settings.seeds):
+        with trainer_for(options, replace(settings, seeds=seeds), encoder, rows, start, prompts=prompts) as trainer:
+            stage_seconds(trainer)
+            found[str(seeds)] = stage_seconds(trainer)
+    return found
+
+
+def limits(device: torch.device) -> dict:
+    """What this machine reaches without the model: cost of a tiny kernel, bfloat16 products and memory copies."""
+    def timed(work: Callable[[], object], count: int) -> tuple[float, float]:
+        work()
+        torch.cuda.synchronize()
+        begun = time.perf_counter()
+        for _ in range(count):
+            work()
+        issued = time.perf_counter() - begun
+        torch.cuda.synchronize()
+        return issued / count, (time.perf_counter() - begun) / count
+
+    if device.type != "cuda":
+        return {}
+    tiny, out = torch.ones(1, device=device), {}
+    out["tiny_kernel"] = dict(zip(("cpu_seconds", "total_seconds"), timed(lambda: tiny.add_(1), 20000)))
+    a = torch.randn(8192, 8192, device=device, dtype=torch.bfloat16)
+    out["bfloat16_product_flops_per_second"] = 2 * 8192**3 / timed(lambda: a @ a, 30)[1]
+    x, y = (torch.empty(2**30, dtype=torch.uint8, device=device) for _ in range(2))
+    out["memory_bytes_per_second"] = 2 * 2**30 / timed(lambda: y.copy_(x), 30)[1]
+    return out
+
+
+def flops(trainer: train.Trainer) -> int:
+    """Floating point operations of matrix products and attention in one batch, forward and backward."""
+    from torch.utils.flop_counter import FlopCounterMode
+
+    with FlopCounterMode(display=False) as counter:
+        trainer.accumulate(torch.Generator().manual_seed(BATCHES[0]))
+    trainer.module.zero_grad(set_to_none=True)
+    return counter.get_total_flops()
+
+
+def preparation(trainer: train.Trainer, start: dict | None) -> dict:
+    """Seconds of the first batches. They hold compilation, and the recording of CUDA Graphs."""
+    from torch._dynamo.utils import counters
+
+    counters.clear()
+    device, optimizer, found = trainer.encoder.device, optimizer_for(trainer, start), []
+    for _ in range(5):
+        clock = gradients.Clock(device)
+        # The same batch, so that only preparation differs.
+        advance(trainer, optimizer, 1, seed=19)
+        found.append(clock.read()["seconds"])
+    return {"batches": found, "seconds": max(sum(found[:-1]) - (len(found) - 1) * found[-1], 0.0),
+            "graphs": counters["stats"].get("unique_graphs", 0), "breaks": sum(counters["graph_break"].values())}  # fmt: skip
+
+
+def union(spans: list[tuple[float, float]]) -> float:
+    busy, end = 0.0, float("-inf")
+    for a, b in sorted(spans):
+        busy += max(b - max(a, end), 0)
+        end = max(end, b)
+    return busy
 
 
 def read_trace(events: list[dict]) -> dict:
-    """Kernels, idle gaps, copies and waits from a Chrome trace of ``torch.profiler``. Times are in seconds."""
-    parts = {k: [e for e in events if e.get("cat") == k and "dur" in e] for k in ("kernel", "gpu_memcpy", "cuda_runtime", "cpu_op")}
-    spans = sorted((e["ts"], e["ts"] + e["dur"]) for e in parts["kernel"] + parts["gpu_memcpy"])
-    busy, end = 0.0, float("-inf")
-    for a, b in spans:
-        busy += max(b - max(a, end), 0)
-        end = max(end, b)
-    window = end - spans[0][0] if spans else 0.0
-    waits = [e for e in parts["cuda_runtime"] if "Synchronize" in e["name"]]
+    """Operations, launches, kernels, idle gaps, copies and waits from a Chrome trace of ``torch.profiler``, in seconds.
+
+    ``operations`` counts calls that PyTorch dispatches, nested ones included. ``launches`` counts calls to the driver that
+    start a kernel. One recorded CUDA Graph starts many kernels with one call.
+    """
+    parts = {k: [e for e in events if e.get("cat") == k and "dur" in e] for k in ("kernel", "gpu_memcpy", "gpu_memset", "cuda_runtime", "cuda_driver", "cpu_op")}
+    span = lambda found: [(e["ts"], e["ts"] + e["dur"]) for e in found]  # noqa: E731
+    total = lambda found: sum(e["dur"] for e in found) / 1e6  # noqa: E731
+    calls = parts["cuda_runtime"] + parts["cuda_driver"]
+    device, launches = span(parts["kernel"] + parts["gpu_memcpy"] + parts["gpu_memset"]), [e for e in calls if "LaunchKernel" in e["name"]]
+    graphs, waits = [e for e in calls if "GraphLaunch" in e["name"]], [e for e in calls if "Synchronize" in e["name"]]
+    busy, everything = union(device), span([e for k in parts for e in parts[k]])
+    window = max(b for _, b in everything) - min(a for a, _ in everything) if everything else 0.0
     copies: Counter = Counter()
     for e in parts["gpu_memcpy"]:
         copies[e["name"]] += int(e.get("args", {}).get("bytes", 0))
-    names: Counter = Counter()
+    names, numbers = Counter(), Counter()
     for e in parts["kernel"]:
-        names[e["name"][:90]] += e["dur"] / 1e6
-    attention = Counter(e["name"] for e in parts["cpu_op"] if "attention" in e["name"])
+        names[e["name"][:120]] += e["dur"] / 1e6
+        numbers[e["name"][:120]] += 1
+    durations = sorted(e["dur"] for e in parts["kernel"])
+    cpu = union(span(parts["cpu_op"]))
+    waiting = union(span(waits))
     return {
-        "kernels": len(parts["kernel"]), "kernel_seconds": sum(e["dur"] for e in parts["kernel"]) / 1e6,
-        "median_kernel_seconds": statistics.median(e["dur"] for e in parts["kernel"]) / 1e6 if parts["kernel"] else None,
-        "window_seconds": window / 1e6, "busy_seconds": busy / 1e6, "idle_share": 1 - busy / window if window else None,
-        "waits": len(waits), "wait_seconds": sum(e["dur"] for e in waits) / 1e6, "copied_bytes": dict(copies),
-        "attention": dict(attention.most_common(12)), "longest": dict(names.most_common(12)),
+        "window_seconds": window / 1e6,
+        "operations": len(parts["cpu_op"]), "launches": len(launches), "launch_seconds": total(launches), "graph_launches": len(graphs),
+        "kernels": len(parts["kernel"]), "kernel_seconds": total(parts["kernel"]),
+        "median_kernel_seconds": statistics.median(durations) / 1e6 if durations else None,
+        "kernels_below_10_us": sum(d < 10 for d in durations) / len(durations) if durations else None,
+        "gpu_busy_seconds": busy / 1e6, "gpu_idle_share": 1 - busy / window if window else None,
+        "cpu_operation_seconds": cpu / 1e6, "waits": len(waits), "wait_seconds": waiting / 1e6,
+        "copied_bytes": dict(copies),
+        "attention": dict(Counter(e["name"] for e in parts["cpu_op"] if "attention" in e["name"]).most_common(20)),
+        "longest": [{"kernel": k, "seconds": v, "count": numbers[k]} for k, v in names.most_common(20)],
     }  # fmt: skip
 
 
-def profile(trainer: train.Trainer, folder: Path, name: str) -> dict:
-    """One profiled optimizer step. The profiler slows it down, so its duration is no benchmark."""
+def profile(trainer: train.Trainer, start: dict | None, folder: Path, name: str) -> dict:
+    """One profiled optimizer step. The profiler slows the CPU down, so its duration is no benchmark."""
     kinds = [torch.profiler.ProfilerActivity.CPU]
     if trainer.encoder.device.type == "cuda":
         kinds.append(torch.profiler.ProfilerActivity.CUDA)
-    losses(trainer, 1)
+    optimizer = optimizer_for(trainer, start)
+    advance(trainer, optimizer, 1, seed=19)
     with torch.profiler.profile(activities=kinds) as run:
-        losses(trainer, 1)
+        advance(trainer, optimizer, 1, seed=19)
         if len(kinds) > 1:
             torch.cuda.synchronize()
     file = folder / f"{name}.trace.json.gz"
@@ -404,57 +552,142 @@ def profile(trainer: train.Trainer, folder: Path, name: str) -> dict:
         return read_trace(json.load(handle)["traceEvents"])
 
 
+def describe_error(error: Exception, notes: list[str]) -> dict:
+    """Keep the technical reason. PyTorch gives the reasons of a refused attention backend as warnings."""
+    text = str(error)
+    if isinstance(error, torch.OutOfMemoryError):
+        kind = "out of memory"
+    elif "No available kernel" in text:
+        kind = "unsupported configuration"
+    else:
+        kind = "failure, cause open"
+    frames = [f"{Path(f.filename).name}:{f.lineno} {f.name}" for f in traceback.extract_tb(error.__traceback__)[-6:]]
+    return {"kind": kind, "type": type(error).__name__, "text": text[:1500], "warnings": notes[:12], "frames": frames}
+
+
+def combine(variants: dict) -> Options:
+    """Join the changes that passed the gate and saved at least 3% against their own basis. Precision stays unchanged."""
+    def seconds(name: str) -> float:
+        row = variants.get(name, {})
+        return row["seconds_per_step"] if "seconds_per_step" in row and not row["failures"] else float("inf")
+
+    def helps(name: str, basis: str) -> bool:
+        return seconds(name) < 0.97 * seconds(basis)
+
+    sizes = {n: seconds(f"together-{n}") for n in (1, 2, 4, 8)}
+    best = Options(together=min(sizes, key=sizes.get))
+    if best.together == 8:
+        shapes = [n for n in VARIANTS if n.startswith(("static-8", "compiled-8"))]
+        attention = min((n for n in shapes if n.startswith("static-8")), key=seconds)
+        compiled = min((n for n in shapes if n.startswith("compiled-8")), key=seconds)
+        if min(seconds(attention), seconds(compiled)) < seconds("together-8"):
+            best = replace(best, static=True)
+            if helps(attention, "static-8"):
+                best = replace(best, attention=VARIANTS[attention].attention)
+            if helps(compiled, "static-8"):
+                best = replace(best, compile=VARIANTS[compiled].compile, whole=VARIANTS[compiled].whole)
+    return replace(best, fused_optimizer=helps("together-8-fused-optimizer", "together-8"))
+
+
 def campaign(settings: train.Settings, encoder: train.Encoder, rows: dict, start: dict | None, out: Path, names: list[str],
-             steps: int, warmup: int, trajectory: int, limit_minutes: float, log: Callable[[str], None] = print) -> dict:  # fmt: skip
-    """Check and time every variant. The file is written after each one, so that a stop loses at most one variant."""
-    file, began = out / "campaign.json", time.monotonic()
+             steps: int = 15, warmup: int = 3, updates: int = 20, window: float = 12.0, limit_minutes: float = 30.0,
+             log: Callable[[str], None] = print, began: float | None = None) -> dict:  # fmt: skip
+    """Check and time every variant. The file is written after each one, so that a stop loses at most one variant.
+
+    ``start`` holds ``module`` and optionally ``optimizer``, as ``train`` saves them.
+    """
+    file, began = out / "campaign.json", time.monotonic() if began is None else began
     result = json.loads(file.read_text()) if file.exists() else {"variants": {}}
+    result["settings"] = {"settings": asdict(settings), "start_step": start and start.get("step"), "steps": steps, "warmup": warmup,
+                          "updates": updates, "window": window, "batches": BATCHES}  # fmt: skip
     frozen = lambda: gradients.digest(encoder.model) + gradients.digest(encoder.fusion)  # noqa: E731
     result.setdefault("frozen_before", frozen())
+    keep = lambda: file.write_text(json.dumps(result, indent=1))  # noqa: E731
 
-    log("float32 values")
+    log("limits of the machine and float32 values")
+    result["machine"] = limits(encoder.device)
     exact = exact_batches(settings, encoder, rows, start)
     if encoder.device.type == "cuda":
         torch.cuda.empty_cache()
     begun = time.monotonic()
     prompts = Prompts(settings, encoder, rows)
     result["prompt_seconds"] = time.monotonic() - begun
-    with trainer_for(None, settings, encoder, rows, start, Reordered, prompts) as trainer:
-        result["noise"] = {**compare(trainer, exact), "losses": losses(trainer, trajectory)}
-    for name in names:
-        done = result["variants"].get(name, {})
-        if "seconds_per_step" in done or "error" in done:
-            continue
-        if name != "reference" and time.monotonic() - began > 60 * limit_minutes:
-            log(f"stop: {limit_minutes:.0f} min are over, open: {name} and later")
-            break
-        log(name)
-        row: dict = {"options": VARIANTS[name] and asdict(VARIANTS[name]), "changes_precision": name in PRECISION_CHANGES}
-        try:
-            with trainer_for(VARIANTS[name], settings, encoder, rows, start, prompts=prompts) as trainer:
-                begun = time.monotonic()
-                one_batch(trainer, BATCHES[0])
-                row["first_batch_seconds"] = time.monotonic() - begun  # includes compilation
-                row["compare"] = compare(trainer, exact)
-                row["losses"] = losses(trainer, trajectory)
-                basis = row if name == "reference" else result["variants"]["reference"]
-                row["failures"] = gate(row["compare"], basis["compare"], result["noise"])
-                # All variants are timed from the same weights.
-                trainer.load(start or trainer.initial)
-                row.update(measure(trainer, steps, warmup))
-                if name in ("reference", "together-8", "compiled-8"):
-                    row["trace"] = profile(trainer, out, name)
-        except (RuntimeError, ValueError, FloatingPointError) as error:
-            # For example an attention backend that does not accept these inputs. The other variants still run.
-            if name == "reference":
-                raise
-            row["error"] = f"{type(error).__name__}: {str(error)[:500]}"
+    usual_file = out / "reference-movement.pt"
+
+    def run(name: str, options: Options | None) -> None:
+        row: dict = {"options": options and asdict(options), "changes_precision": name in PRECISION_CHANGES, "started_minute": (time.monotonic() - began) / 60}
+        with warnings.catch_warnings(record=True) as notes:
+            warnings.simplefilter("always")
+            try:
+                with trainer_for(options, settings, encoder, rows, start, prompts=prompts) as trainer:
+                    row["preparation"] = preparation(trainer, start)
+                    trainer.load(start["module"] if start else trainer.initial)
+                    row["compare"] = compare(trainer, exact, start)
+                    row["losses"], moved = trajectory(trainer, start, updates)
+                    if name == "reference":
+                        torch.save(moved, usual_file)
+                    row["movement"] = movement(moved, torch.load(usual_file, weights_only=True))
+                    basis = row if name == "reference" else result["variants"]["reference"]
+                    row["failures"] = gate(row["compare"], basis["compare"], result["noise"])
+                    # All variants are timed from the same weights.
+                    trainer.load(start["module"] if start else trainer.initial)
+                    row.update(measure(trainer, start, steps, warmup, window))
+                    row["trace"] = profile(trainer, start, out, name)
+                    if not (options and options.compile):
+                        row["flops"] = flops(trainer)
+            except Exception as error:  # noqa: BLE001 - one failed variant must not end the campaign
+                if name == "reference":
+                    raise
+                row["error"] = describe_error(error, [str(n.message)[:300] for n in notes])
+        if "error" in row:
+            # The frames of the error can still hold tensors.
+            gc.collect()
+            if encoder.device.type == "cuda":
+                torch.cuda.empty_cache()
         result["variants"][name] = row
-        file.write_text(json.dumps(result, indent=1))
-        log(f"{name}: {row.get('error') or '%.3f s per step' % row['seconds_per_step']}, {row.get('failures') or 'gate passed'}")
+        keep()
+        log(f"{name}: {row['error']['kind'] if 'error' in row else '%.3f s per step' % row['seconds_per_step']}, {row.get('failures') or 'gate passed' if 'error' not in row else row['error']['text'][:200]}")
+
+    def over(name: str, minutes: float) -> bool:
+        late = time.monotonic() - began > 60 * minutes
+        if late:
+            log(f"skipped after {minutes:.0f} min: {name}")
+            result.setdefault("skipped", []).append(name)
+        return late
+
+    if "noise" not in result:
+        log("reference with reversed seeds")
+        with trainer_for(None, settings, encoder, rows, start, Reordered, prompts) as trainer:
+            result["noise"] = compare(trainer, exact, start)
+            result["noise"]["losses"], moved = trajectory(trainer, start, updates)
+            torch.save(moved, out / "noise-movement.pt")
+    for name in names:
+        # Three minutes stay free for the combination.
+        if name not in result["variants"] and (name == "reference" or not over(name, limit_minutes - 3)):
+            log(name)
+            run(name, VARIANTS[name])
+            if name == "reference":
+                noise = torch.load(out / "noise-movement.pt", weights_only=True)
+                result["noise"]["movement"] = movement(noise, torch.load(usual_file, weights_only=True))
+    best = combine(result["variants"])
+    for name, options in zip(COMBINED, (best, replace(best, adapter_dtype="bfloat16"))):
+        if name not in result["variants"] and not over(name, limit_minutes):
+            log(name)
+            run(name, options)
+    result["scaling"] = {}
+    for name, options in (("reference", None), ("static-8", VARIANTS["static-8"])):
+        if not over(f"scaling of {name}", limit_minutes):
+            log(f"scaling of {name}")
+            try:
+                result["scaling"][name] = scaling(options, settings, encoder, rows, start, prompts)
+            except torch.OutOfMemoryError as error:
+                result["scaling"][name] = {"error": str(error)[:300]}
+    good = {k: v["seconds_per_step"] for k, v in result["variants"].items() if "seconds_per_step" in v and not v["failures"] and not v["changes_precision"]}
+    result["fastest_validated"] = min(good, key=good.get) if good else None
     result["frozen_after"] = frozen()
     result["frozen_unchanged"] = result["frozen_before"] == result["frozen_after"]
-    file.write_text(json.dumps(result, indent=1))
+    result["minutes"] = (time.monotonic() - began) / 60
+    keep()
     return result
 
 
@@ -468,14 +701,13 @@ def main() -> int:
     parser.add_argument("--text-encoder", type=Path)
     parser.add_argument("--tokenizer", type=Path)
     parser.add_argument("--states", type=Path, help="states.pt of the experiment, only read")
-    parser.add_argument("--start", type=Path, help="a trained module, only read; without it the adapter starts at zero")
+    parser.add_argument("--start", type=Path, help="a saved module or resume state, only read; without it the adapter starts at zero")
     parser.add_argument("--variants", nargs="+", choices=VARIANTS, default=list(VARIANTS))
-    parser.add_argument("--steps", type=int, default=20)
-    parser.add_argument("--warmup", type=int, default=5)
-    parser.add_argument("--trajectory", type=int, default=20, help="updates whose losses are compared")
+    parser.add_argument("--steps", type=int, default=15, help="timed optimizer steps in each of two passes")
+    parser.add_argument("--updates", type=int, default=20, help="updates whose losses and movement are compared")
     parser.add_argument("--limit-minutes", type=float, default=30, help="start no further variant after this time")
     parser.add_argument("--device", default="cuda")
-    args = parser.parse_args()
+    args, began = parser.parse_args(), time.monotonic()
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "environment.json").write_text(json.dumps({"commit": generate.code_state(contract.ROOT)[0], **environment()}, indent=1))
     if args.command == "environment":
@@ -493,8 +725,11 @@ def main() -> int:
     text = krea2.TextEncoder.load(args.text_encoder, args.tokenizer, args.device)
     encoder = train.Encoder(text, train.load_fusion(args.weights, args.device))
     rows = torch.load(args.states, weights_only=True)
-    start = torch.load(args.start, weights_only=True) if args.start else None
-    result = campaign(settings, encoder, rows, start, args.out, args.variants, args.steps, args.warmup, args.trajectory, args.limit_minutes, log)
+    start = torch.load(args.start, map_location="cpu", weights_only=True) if args.start else None
+    if start and "module" not in start:
+        start = {"module": start}
+    result = campaign(settings, encoder, rows, start, args.out, args.variants, args.steps, updates=args.updates,
+                      limit_minutes=args.limit_minutes, log=log, began=began)
     log("done" if result["frozen_unchanged"] else "stop: the frozen weights changed")
     return 0 if result["frozen_unchanged"] else 1
 

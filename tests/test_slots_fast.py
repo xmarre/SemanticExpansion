@@ -277,19 +277,47 @@ def test_compiled_path_reads_new_prompts_and_new_weights(data, whole):
 
 def test_campaign_reports_every_variant_and_leaves_the_encoder_clean(data, monkeypatch, tmp_path):
     encoder, rows = data
-    encoder = single(encoder)
-    monkeypatch.setitem(benchmark.VARIANTS, "broken", Options(together=2, attention="FLASH_ATTENTION"))
-    run = lambda names: benchmark.campaign(train.Settings(**SETTINGS), encoder, rows, None, tmp_path, names, 1, 1, 2, 5, lambda _: None)  # noqa: E731
-    found = run(["reference", "together-8", "broken"])
+    encoder, s = single(encoder), train.Settings(**{**SETTINGS, "rank": 1, "categories": 3})
+    saved = {}
+    train.Trainer(replace(s, steps=2), encoder, rows).fit(lambda _: None, save=saved.update)
+    remove_adapters(encoder.model)
+    monkeypatch.setattr(benchmark, "BATCHES", (11,))
+    monkeypatch.setattr(benchmark, "scaling", lambda *_: {})
+    monkeypatch.setitem(benchmark.VARIANTS, "broken", Options(together=2, attention="NO_SUCH_BACKEND"))
+    run = lambda: benchmark.campaign(s, encoder, rows, saved, tmp_path, ["reference", "together-8", "broken"], 1, 1, 2, 0.1, log=lambda _: None)  # noqa: E731
+    found = run()
     assert found["frozen_unchanged"] and not any(isinstance(m, LowRank) for m in encoder.model.modules())
     reference, fast = found["variants"]["reference"], found["variants"]["together-8"]
-    assert reference["compare"]["fixed"]["cost"] == 0, "on a float32 encoder the reference is its own truth"
+    assert reference["compare"]["fixed"]["cost"] == 0 and reference["compare"]["free"]["cosine_update"] == pytest.approx(1)
+    assert reference["movement"]["relative_distance"] == 0 and fast["movement"]["cosine"] > 0.5
     assert {"forward", "assignment", "backward"} == set(fast["stages"]) == set(reference["stages"])
-    assert reference["losses"] == pytest.approx(fast["losses"], abs=0.05)
-    assert "error" in found["variants"]["broken"] or found["variants"]["broken"]["seconds_per_step"] > 0
-    assert json.loads((tmp_path / "campaign.json").read_text())["variants"].keys() == found["variants"].keys()
+    assert reference["trace"]["operations"] > 2 * fast["trace"]["operations"] > 0 and reference["flops"] > 0
+    assert found["variants"]["broken"]["error"]["type"] == "AttributeError"
+    assert {"combined", "combined-half-adapter"} <= found["variants"].keys() and found["fastest_validated"]
     before = found["variants"]["together-8"]["seconds_per_step"]
-    assert run(["reference", "together-8"])["variants"]["together-8"]["seconds_per_step"] == before, "finished variants are kept"
+    assert run()["variants"]["together-8"]["seconds_per_step"] == before, "finished variants are kept"
+
+
+@pytest.mark.parametrize("fused", [False, True])
+def test_a_saved_optimizer_continues_in_every_implementation(data, fused):
+    encoder, rows = data
+    trainer = FastTrainer(train.Settings(**SETTINGS), single(encoder), rows, Options(fused_optimizer=fused))
+    saved = {}
+    trainer.fit(lambda _: None, save=saved.update)
+    made = benchmark.optimizer_for(trainer, saved)
+    assert all(bool(g["fused"]) is fused for g in made.param_groups)
+    assert all(int(state["step"]) == SETTINGS["steps"] for state in made.state.values())
+    trainer.accumulate(torch.Generator().manual_seed(1))
+    benchmark.take_step(trainer, made)
+
+
+def test_combination_takes_only_validated_gains():
+    row = lambda seconds, failures=(): {"seconds_per_step": seconds, "failures": list(failures)}  # noqa: E731
+    found = {"together-8": row(1.0), "together-4": row(1.5), "static-8": row(1.1), "static-8-cudnn": row(0.9),
+             "static-8-efficient": row(0.5, ["wrong"]), "compiled-8": row(0.8), "compiled-8-graphs": {"error": {}},
+             "together-8-fused-optimizer": row(0.99), "together-8-half-adapter": row(0.1)}  # fmt: skip
+    assert benchmark.combine(found) == Options(together=8, static=True, attention="CUDNN_ATTENTION", compile="default")
+    assert benchmark.combine({**found, "static-8-cudnn": row(1.2), "compiled-8": row(1.3)}) == Options(together=8)
 
 
 def test_watching_does_not_change_the_reference(data):
@@ -317,7 +345,7 @@ def test_trace_summary():
     found = benchmark.read_trace([kernel(0, 10), kernel(5, 10), kernel(80, 20), {"cat": "gpu_memcpy", "ts": 30, "dur": 5, "name": "DtoH", "args": {"bytes": 64}},
                                   {"cat": "cuda_runtime", "ts": 0, "dur": 7, "name": "cudaStreamSynchronize"}, {"ph": "M", "name": "process"}])
     assert found["kernels"] == 3 and found["waits"] == 1 and found["copied_bytes"] == {"DtoH": 64}
-    assert found["idle_share"] == pytest.approx(0.6)
+    assert found["gpu_idle_share"] == pytest.approx(0.6) and found["wait_seconds"] == pytest.approx(7e-6)
 
 
 def test_environment_record_holds_no_path(monkeypatch, tmp_path):
