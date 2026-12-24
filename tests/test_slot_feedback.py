@@ -154,6 +154,20 @@ def test_the_rule_needs_kinds_variety_and_the_control():
     assert read(names, carried=False)[0] == "not shown"
 
 
+def test_the_later_reading_compares_chains_with_single_draws():
+    prompts = {"c": knowledge.forms_of({n: (n,) for n in "wxyz"})}
+    word = lambda a: {"answers": {"member": a}, "nearest_tokens": [f" {a}"]}  # noqa: E731
+    single = [{**row(category="c", seed=s), **word(a)} for s, a in enumerate("wwwx")]
+    links = [{**row(category="c"), **word(a), "link": i} for i, a in enumerate("wxyy")]
+    known = [{**row(category="c", answer=""), **word(a), "kind": "blend", "name": "w|x", "listed": None} for a in ("x", "z", "")]
+    found = feedback.explore({"known": {"place": known}, "generic": {"place": single}, "chains": {"place": links}}, prompts, {}, ["c"])
+    # All four single draws together hold two kinds. The chain holds three and repeats one of four.
+    assert found["chains"]["place"]["hard"]["selected"] == {"chains": 1, "valid": 1, "different": 3, "single_draws": 2, "repeated": 0.25, "different_by_category": {"c": 3}}
+    blend = found["known"]["place"]["blend"]
+    assert blend["named"] == blend["other_valid"] == blend["none"] == pytest.approx(1 / 3)
+    assert found["generic"]["place"]["hard"]["selected"]["categories"]["c"]["counts"] == {"w": 3, "x": 1}
+
+
 def test_the_reader_check_needs_acceptance_and_rejection():
     known = lambda bad: [{**row(carried=k in ("real", *bad)), "agree": k in ("real", *bad), "kind": k, "right": k == "real", "right_state": False}  # noqa: E731
                          for k in ("real", "wrong_category", "rebuilt", "average", "blend", "random")]  # fmt: skip
@@ -201,6 +215,7 @@ def test_the_command_runs_stops_in_time_and_accepts_labels(setting, monkeypatch,
     labels.write_text("\n".join(f"## {r['category']}\nw: {r['answer']}" for r in {r["category"]: r for r in missing}.values()))
     assert call("judge", "--labels", str(labels)) == 0
     after = json.loads((tmp_path / "out" / "judged.json").read_text())
+    assert set(json.loads((tmp_path / "out" / "explored.json").read_text())["chains"]["place"]) == set(feedback.CHAINS)
     assert after["unlabeled_answers"] == len(missing) - len({r["category"] for r in missing})
     with pytest.raises(FileExistsError):
         call(*common)

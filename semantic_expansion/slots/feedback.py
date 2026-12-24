@@ -732,6 +732,100 @@ def judge(result: Mapping, prompts: Mapping[str, Mapping], labels: Mapping[str, 
     return out
 
 
+# Reading chosen after the run
+
+
+# Only these forms have a vocabulary entry that says what was selected.
+WEIGHTED = ("hard", "mean", "soft-0.25", "soft-0.5", "soft-1.0")
+SAME_KIND = 0.11  # distance between two readings of one name in different contexts, measured in the encoder experiment
+
+
+def selected(row: Mapping) -> str:
+    return knowledge.phrase("".join(row["nearest_tokens"]))
+
+
+def said(row: Mapping) -> str:
+    return row["answers"].get("member", "")
+
+
+def explore(result: Mapping, prompts: Mapping[str, Mapping], labels: Mapping[str, Mapping], dev: Sequence[str]) -> dict:
+    """Read the answers to ``member`` and the selected words, because the two fixed questions failed on real names.
+
+    This reading was chosen after the data were seen. It describes and decides nothing.
+    """
+    def kind(category: str, text: str) -> str | None:
+        label, identity = knowledge.identify(text, prompts[category], labels.get(category, {}))
+        return identity if label == "valid" else None
+
+    def table(rows: Sequence[Mapping], read: Callable[[Mapping], str]) -> dict:
+        per = {}
+        for c in dict.fromkeys(r["category"] for r in rows):
+            own = [r for r in rows if r["category"] == c]
+            found = Counter(k for r in own if (k := kind(c, read(r))))
+            per[c] = {"valid": sum(found.values()) / len(own), **knowledge.spread(found), "counts": dict(found.most_common())}
+        chosen = [per[c] for c in per if c in dev]
+        return {"valid": mean(x["valid"] for x in chosen), "different_median": knowledge.median([x["different"] for x in chosen]),
+                "different_mean": mean(x["different"] for x in chosen), "effective": mean(x["effective"] for x in chosen),
+                "categories_with_a_kind": sum(x["different"] > 0 for x in chosen), "categories": per}  # fmt: skip
+
+    out: dict = {"known": {}, "generic": {}, "chains": {}}
+    for request, rows in result["known"].items():
+        out["known"][request] = {}
+        for k in dict.fromkeys(r["kind"] for r in rows):
+            mine = [r for r in rows if r["kind"] == k]
+            named = lambda r: any(same(said(r), n) for n in (r["name"] or "").split("|"))  # noqa: E731
+            out["known"][request][k] = {
+                "rows": len(mine), "named": mean(named(r) for r in mine), "none": mean(not said(r) for r in mine),
+                "valid": mean(kind(r["category"], said(r)) is not None for r in mine),
+                "other_valid": mean(not named(r) and kind(r["category"], said(r)) is not None for r in mine),
+                "listed_state": mean(bool(r["listed"]) for r in mine), "member_yes": mean(r["member"] > 0.5 for r in mine),
+                "named_by_length": {str(n): [mean(named(r) for r in x), len(x)] for n in range(1, ROWS + 1) if (x := [r for r in mine if r["rows"] == n])},
+            }  # fmt: skip
+    for request, rows in result["generic"].items():
+        out["generic"][request] = {}
+        for form in FORMS:
+            mine = [r for r in rows if r["form"] == form and r["part"] == "all"]
+            if not mine:
+                continue
+            decided = [r for r in mine if r["category"] in dev]
+            entry = {"said": table(mine, said), "none": mean(not said(r) for r in decided),
+                     "twin_distance": torch.tensor([r["twin"]["distance"] for r in decided]).quantile(torch.tensor([0.1, 0.5, 0.9])).tolist(),
+                     "like_the_token": mean(r["twin"]["distance"] <= SAME_KIND for r in decided)}  # fmt: skip
+            if form in WEIGHTED:
+                entry |= {"selected": table(mine, selected), "said_is_selected": mean(same(said(r), selected(r)) for r in decided)}
+                valid = [r for r in decided if kind(r["category"], selected(r))]
+                entry["said_is_selected_if_valid"] = mean(kind(r["category"], said(r)) == kind(r["category"], selected(r)) for r in valid)
+            out["generic"][request][form] = entry
+    for request, rows in result["chains"].items():
+        for form in CHAINS:
+            for name, read in (("selected", selected), ("said", said)):
+                if name == "selected" and form not in WEIGHTED:
+                    continue
+                per = []
+                for c in dev:
+                    # Four single draws from the same prompt are the comparison: how many kinds would they give without a memory?
+                    single = [kind(c, read(r)) for r in result["generic"][request] if (r["category"], r["form"], r["part"]) == (c, form, "all")]
+                    n, counts = len(single), Counter(k for k in single if k)
+                    chance = sum(1 - math.comb(n - k, LINKS) / math.comb(n, LINKS) for k in counts.values()) if n >= LINKS else None
+                    for seed in dict.fromkeys(r["seed"] for r in rows if r["form"] == form and r["category"] == c):
+                        kinds = [kind(c, read(r)) for r in rows if (r["category"], r["form"], r["seed"]) == (c, form, seed)]
+                        found = [k for k in kinds if k]
+                        per.append({"category": c, "valid": len(found) / len(kinds), "different": len(set(found)), "single_draws": chance,
+                                    "repeated": 1 - len(set(found)) / len(found) if found else None})  # fmt: skip
+                if per:
+                    out["chains"].setdefault(request, {}).setdefault(form, {})[name] = {"chains": len(per), **{k: mean(x[k] for x in per) for k in ("valid", "different", "single_draws", "repeated")}}
+                    out["chains"][request][form][name]["different_by_category"] = {c: mean(x["different"] for x in per if x["category"] == c) for c in dev}
+    return out
+
+
+def unread(result: Mapping, prompts: Mapping[str, Mapping], labels: Mapping[str, Mapping]) -> list[dict]:
+    """Answers and selected words that no list or label knows, in sorted order and without their form."""
+    asked = set()
+    for r in (r for part in ("known", "generic", "chains") for found in result[part].values() for r in found):
+        asked |= {(r["category"], said(r))} | ({(r["category"], selected(r))} if r.get("form") in WEIGHTED else set())
+    return [{"category": c, "answer": a} for c, a in sorted(asked) if a and a not in labels.get(c, {}) and not knowledge.find(a, prompts[c])]
+
+
 def load_labels(files: Sequence[Path]) -> dict[str, dict[str, dict]]:
     """Read label files in the short form. An answer without a label stays unlabeled and never counts."""
     labels: dict[str, dict[str, dict]] = {}
@@ -862,6 +956,8 @@ def main() -> int:
     missing = unlisted(result, prompts, labels)
     (args.out / "unlisted.json").write_text(json.dumps(missing, indent=1))
     (args.out / "judged.json").write_text(json.dumps({"unlabeled_answers": len(missing), **judge(result, prompts, labels, list(groups["dev"]))}, indent=1))
+    (args.out / "unread.json").write_text(json.dumps(unread(result, prompts, labels), indent=1))
+    (args.out / "explored.json").write_text(json.dumps(explore(result, prompts, labels, list(groups["dev"])), indent=1))
     return 0
 
 
