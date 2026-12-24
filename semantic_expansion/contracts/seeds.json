@@ -118,6 +118,16 @@
     },
     {
       "first": 2108,
+      "last": 2109,
+      "purpose": "development",
+      "status": "used",
+      "experiments": [
+        "krea2-semantic-slots"
+      ],
+      "note": "Image test with rebuilt states, 42 images."
+    },
+    {
+      "first": 2110,
       "last": 2119,
       "purpose": "development",
       "status": "reserved",
