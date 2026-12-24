@@ -81,7 +81,7 @@ def test_the_command_reads_the_real_regions_and_scene_distances(tmp_path):
     root = Path(__file__).parents[1] / "results"
     seeds, rng = list(range(16, 40)), np.random.default_rng(0)
     values = rng.normal(size=(1, 1, len(KINDS), 24, 64)).astype("f4")
-    np.savez(tmp_path / "p.npz", values=values, block=[10], step=[2], kind=list(KINDS), seed=seeds)
+    np.savez(tmp_path / "p.npz", projection=values, block=[10], step=[2], kind=list(KINDS), seed=seeds)
     rows = {k: {str(s): {"mean": float(values[0, 0, i, j].mean()), "top": 0.0} for j, s in enumerate(seeds)} for i, k in enumerate(KINDS)}
     direction = {k: {"split_cosine": 0.9, "named_change": 1.0} for k in KINDS}
     data = {"replay": {str(s): True for s in seeds}, "directions": {"10": {"2": direction}}, "components": {"10": {"2": rows}}}
@@ -91,3 +91,15 @@ def test_the_command_reads_the_real_regions_and_scene_distances(tmp_path):
     out = json.loads((tmp_path / "o.json").read_text())["secondary_analysis"]
     assert out["monstera_region"]["monstera"]["images"] == 15
     assert set(out["within_scene"]["monstera"]["shown_absent"]) == {"wall", "forest", "sky"}
+
+
+def test_from_report_keeps_kinds_and_seeds_apart():
+    report = {
+        "measured": True, "replay": [{"seed": 16, "equal": True}], "axes": {"kinds": ["monstera", "pine"], "measured_seeds": [16, 17]},
+        "cells": [{"block": 10, "step": 2, "components": [[1, 2], [3, 4]], "highest": [[5, 6], [7, 8]],
+                   "directions": {"half_cosine": [0.9, 0.8], "mean_change_along_other_half": [1.5, 2.5], "length": [1, 1]}}],
+    }  # fmt: skip
+    out = lk.from_report(report)
+    assert out["components"]["10"]["2"]["pine"]["17"] == {"mean": 4, "top": 8}
+    assert out["directions"]["10"]["2"]["pine"]["named_change"] == 2.5
+    assert lk.analyze(lk.from_report({"measured": False, "replay": [{"seed": 16, "equal": True}]}), [16], [17])["reading"] == "no_measurement"

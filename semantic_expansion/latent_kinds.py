@@ -18,6 +18,26 @@ NON_MEMBERS = ("tulip", "pine", "bicycle")
 BLOCK, STEP = "10", "2"
 
 
+def from_report(report: Mapping) -> dict:
+    """Bring the report of ``interventions.run components`` into the form that ``analyze`` reads."""
+    out: dict = {"replay": {str(r["seed"]): r["equal"] for r in report["replay"]}, "directions": {}, "components": {}}
+    if not report["measured"]:
+        return {**out, "replay": out["replay"] | {"all": False}}
+    kinds, seeds = report["axes"]["kinds"], report["axes"]["measured_seeds"]
+    for cell in report["cells"]:
+        block, step, d = str(cell["block"]), str(cell["step"]), cell["directions"]
+        out["directions"].setdefault(block, {})[step] = {
+            # The change along a direction from the other half of the seeds, which did not build that direction.
+            k: {"split_cosine": d["half_cosine"][i], "named_change": d["mean_change_along_other_half"][i], "length": d["length"][i]}
+            for i, k in enumerate(kinds)
+        }  # fmt: skip
+        out["components"].setdefault(block, {})[step] = {
+            k: {str(s): {"mean": cell["components"][j][i], "top": cell["highest"][j][i]} for j, s in enumerate(seeds)}
+            for i, k in enumerate(kinds)
+        }  # fmt: skip
+    return out
+
+
 def rank_test(shown: Sequence[float], absent: Sequence[float]) -> dict:
     """Area under the curve and exact one-sided p value that ``shown`` is larger. Ties count one half in the area."""
     n, k = len(shown) + len(absent), len(shown)
@@ -227,18 +247,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("measured", type=Path)
     parser.add_argument("labels", type=Path, help='JSON: {"shown": [seeds], "absent": [seeds]}')
     parser.add_argument("--regions", type=Path)
-    parser.add_argument("--positions", type=Path, help="projection at each position: array ``values`` with axis values beside it")
+    parser.add_argument("--positions", type=Path, help="projection at each position: array ``projection`` with axis values beside it")
     parser.add_argument("--scenes", type=Path, help="folder with index.jsonl and distances.npz of the scene repetition study")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     groups = json.loads(args.labels.read_text("utf-8"))
     measured = json.loads(args.measured.read_text("utf-8"))
+    measured = from_report(measured) if "cells" in measured or "measured" in measured else measured
     result = analyze(measured, groups["shown"], groups["absent"])
     if args.positions and result["reading"] != "no_measurement":
         lines = lambda path: [json.loads(x) for x in path.read_text("utf-8").splitlines() if x.strip()]  # noqa: E731
         z = np.load(args.positions)
         seeds, kinds = [int(s) for s in z["seed"]], [str(k) for k in z["kind"]]
-        cell = z["values"][[str(b) for b in z["block"]].index(BLOCK), [str(t) for t in z["step"]].index(STEP)]
+        cell = z["projection"][[str(b) for b in z["block"]].index(BLOCK), [str(t) for t in z["step"]].index(STEP)]
         side = round(cell.shape[-1] ** 0.5)
         index = [(i, r) for i, r in enumerate(lines(args.scenes / "index.jsonl")) if (r["source"], r["arm"], r["form"]) == ("krea2-gap-check", "turbo", "generic")]
         rows = {r["seed"]: i for i, r in index}
