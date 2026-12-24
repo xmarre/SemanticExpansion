@@ -1,5 +1,7 @@
 # Three routes from a chosen kind to Krea 2
 
+**The recommended test is done: [images from rebuilt states](../results/krea2-rebuilt-states.md).** Exact states 6 of 6, closed-form states from 512 values 4 of 6 (undecided by the fixed rules), trained constructor of route A 0 of 6, equal random error 6 of 6. That page holds the current ranking. The analysis below was written before the images.
+
 Design analysis. Nothing here was run on a model. It compares three ways to turn an internally chosen kind into an effect on the image, with three papers as evidence. The runtime input is fixed: the generic prompt, a semantic seed and an optional strength. A concept name, description, reference image or fit for each concept at inference does not meet the objective. Names in training are permitted.
 
 Evidence classes: **Literature** (read in the paper), **Derived** (calculated here from published numbers), **Source fact** (read in Krea 2 code), **Project** (measured in this repository), **Hypothesis**.
@@ -119,7 +121,7 @@ Two places are possible.
 
 ## Recommended next experiment: how much error does the image model accept?
 
-*Proposal. It needs authorization.* Every constructor is judged today by its distance to the states of a name, or by the encoder's answer. Neither says what the image model accepts. A ratio of 0.59 may be good enough, or 0.14 may be too coarse. Without this value the limits for A and B have no basis in images. The encoder already showed that the direction of an error matters more than its size: at a cosine of 0.35, the errors of a fitted rule kept 79% of the states and random errors 1% ([reconstruction](../results/krea2-reconstruction.md)). The last arm asks the same question of the image model.
+*Done, see the top of this page. The plan was:* Every constructor is judged today by its distance to the states of a name, or by the encoder's answer. Neither says what the image model accepts. A ratio of 0.59 may be good enough, or 0.14 may be too coarse. Without this value the limits for A and B have no basis in images. The encoder already showed that the direction of an error matters more than its size: at a cosine of 0.35, the errors of a fitted rule kept 79% of the states and random errors 1% ([reconstruction](../results/krea2-reconstruction.md)). The last arm asks the same question of the image model.
 
 | Arm, rows after the projector | Purpose |
 |---|---|

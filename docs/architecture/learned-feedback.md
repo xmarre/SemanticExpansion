@@ -2,7 +2,7 @@
 
 A design for adding one specific, valid kind to a generic Krea 2 prompt without a name at inference. The frozen text encoder is asked what it expects at a fixed place after the prompt. A small network chooses one kind from this expectation with a seed and writes it back as four input rows. The encoder then reads these rows as if they were words.
 
-**State: trained once on real states, and nothing is shown by the fixed rules.** The choice follows the category also for new categories, but neither the choice nor the rebuilt states are single kinds. The code of 128 values below is most likely too narrow for new kinds: [result of the first training](../results/krea2-learned-feedback-training.md). No effect on images is tested. An earlier training text did not pass its check: [result](../results/krea2-learned-feedback.md). Protocol of the first training: [krea2-learned-feedback.md](../experiments/krea2-learned-feedback.md). Synthetic tests: [learned-feedback-simulation.md](../results/learned-feedback-simulation.md). The [reconstruction test](../results/krea2-reconstruction.md) supplies the main premise.
+**State: trained once on real states, and nothing is shown by the fixed rules.** The choice follows the category also for new categories, but neither the choice nor the rebuilt states are single kinds. The code of 128 values below is most likely too narrow for new kinds: [result of the first training](../results/krea2-learned-feedback-training.md). With 512 values, the constructor drew none of three unseen plants in 6 images, while states from a closed-form rule drew two of three: [images from rebuilt states](../results/krea2-rebuilt-states.md). The selector is not tested in images. An earlier training text did not pass its check: [result](../results/krea2-learned-feedback.md). Protocol of the first training: [krea2-learned-feedback.md](../experiments/krea2-learned-feedback.md). Synthetic tests: [learned-feedback-simulation.md](../results/learned-feedback-simulation.md). The [reconstruction test](../results/krea2-reconstruction.md) supplies the main premise.
 
 ## Data flow
 
@@ -82,7 +82,7 @@ Each part is trained alone. A failure thus has one address. The selector needs n
 
 Earlier values for names used the *correct* tokens before each predicted token. They are an upper limit for `recurrent`.
 
-**The number of rows is always four.** No part of the runtime knows the spelling or the token count of the choice. `alignment` makes this possible: the loss finds the cheapest monotone assignment between four rows and N name tokens. Two neighboring rows may stand for one token, so a name with one to four tokens can reach a loss of zero. A longer name shares rows and cannot. *Open:* how the image model reads a name whose tokens stand twice. The image stage needs a control with doubled teacher rows.
+**The number of rows is always four.** No part of the runtime knows the spelling or the token count of the choice. `alignment` makes this possible: the loss finds the cheapest monotone assignment between four rows and N name tokens. Two neighboring rows may stand for one token, so a name with one to four tokens can reach a loss of zero. A longer name shares rows and cannot. *Open:* how the image model reads a name whose tokens stand twice. The image stage needs a control with doubled teacher rows. The first image test did not contain it.
 
 ## Objectives
 

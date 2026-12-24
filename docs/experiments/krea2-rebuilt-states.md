@@ -1,6 +1,6 @@
 # Protocol: does Krea 2 Turbo draw an unseen plant from a rebuilt state?
 
-**Status: fixed before the first image.** Plan: [`rebuilt-states.json`](../../experiments/rebuilt-states.json). Code: `semantic_expansion/slots/rebuilt.py`. Exploratory: one category, four plants, two seeds.
+**Status: done. [Result](../results/krea2-rebuilt-states.md).** The text below was fixed before the first image and is unchanged. Plan: [`rebuilt-states.json`](../../experiments/rebuilt-states.json). Code: `semantic_expansion/slots/rebuilt.py`. Exploratory: one category, four plants, two seeds.
 
 ## Question
 

@@ -181,6 +181,8 @@ The routes are described in [conditioning-routes.md](../architecture/conditionin
 
 B leads by a small margin and only on geometry. The image test below can reverse the order.
 
+**Done since: [images from rebuilt states](krea2-rebuilt-states.md).** The rule for B draws unseen plants in 4 of 6 images from 512 values, the constructor of A in 0 of 6. That page holds the current ranking and the next step.
+
 ### Ranking of the next steps
 
 | Rank | Step | Expected value | Cost |
@@ -195,7 +197,7 @@ B leads by a small margin and only on geometry. The image test below can reverse
 
 *Fixed since in a [protocol](../experiments/krea2-rebuilt-states.md) with 42 images. The arm with the code of another plant would only repeat images of route B.*
 
-*Proposal. Not authorized and not started.*
+*Done. [Result](krea2-rebuilt-states.md). The plan was:*
 
 **Question:** does Krea 2 Turbo draw an unseen kind from a rebuilt state, and does the picture follow the code? States from existing files and weights, no training.
 
