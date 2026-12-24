@@ -1,6 +1,6 @@
 # Krea 2 conditioning path
 
-How text reaches the image in Krea 2, and where an intervention can act. Evidence classes follow [`research-contracts.md`](../research-contracts.md).
+How text reaches the image in Krea 2, and where an intervention can act. Evidence classes follow [`research-contracts.md`](../research-contracts.md). Shapes, positions, scale and precision for a module that adds conditioning are in [`injected-conditioning.md`](injected-conditioning.md).
 
 Sources, all **source facts** unless marked otherwise:
 
