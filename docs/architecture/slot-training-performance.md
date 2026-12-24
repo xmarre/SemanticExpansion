@@ -4,7 +4,7 @@
 
 ## Main finding
 
-The reference splits one optimizer step into very many small operations. One batch needs about 72,600 tensor operations, counted on a tiny model with the same layer structure ([`source-audit.json`](../../results/slot-training-performance/source-audit.json)). The training try took about 1.85 s per step, so each operation has about 25 µs on average. Each forward pass holds at most 32 seeds with 1 to 4 tokens.
+The reference splits one optimizer step into very many small operations. One batch needs about 72,600 tensor operations, counted on a tiny model with the same layer structure ([`source-audit.json`](../../results/slot-training-performance/source-audit.json)). The first full training took 1.56 s per step on average, so each operation has about 21 µs. Each forward pass holds at most 32 seeds with 1 to 4 tokens.
 
 **Hypothesis:** starting kernels limits the speed, and the arithmetic does not. Low board power, a low memory controller load and a high reported utilization at the same time fit this. The reported utilization only says that some kernel was active. A profile must confirm the hypothesis: many kernels of a few microseconds with gaps between them.
 

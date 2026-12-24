@@ -1,6 +1,6 @@
 # Measuring the speed of the slot training
 
-**Status: proposed. It needs the approval of the project owner, and no part has run on a GPU.** Reasons and source audit: [`slot-training-performance.md`](../architecture/slot-training-performance.md).
+**Status: ready, on hold. No part has run on a GPU.** The first trained module did not transfer to unseen categories, and no further slot training is planned. The campaign becomes useful when a training of at least half an hour is planned. It then needs the approval of the project owner. Reasons and source audit: [`slot-training-performance.md`](../architecture/slot-training-performance.md).
 
 ## Question
 
@@ -17,9 +17,11 @@ Which form of the slot training is fastest on the reference GPU, and does it sti
 | Writes | One new folder (`--out`) |
 | Memory | Estimate: below 60 GB. The peak is recorded |
 
-The estimate uses the measured 1.85 s for a reference step. Compilation time on this GPU is unknown and is the largest uncertainty.
+The estimate uses the measured 1.56 s for a reference step (2,000 steps in 3,114 s). Compilation time on this GPU is unknown and is the largest uncertainty.
 
-**When it pays.** A form that is four times faster saves 15 min for every 20 min of present training time. The campaign is therefore repaid by about 27 min of further training. The other three arms (45 to 100 min) or one run of 8,000 steps (about 4 h) are above this. If no further slot training follows, the campaign is not worth its time.
+**When it pays.** A form that is four times faster saves 15 min for every 20 min of present training time. The campaign is therefore repaid by about 27 min of further training. One more encoder arm (about 1 h) or one run of 8,000 steps (about 3.5 h) is above this. If no further slot training follows, the campaign is not worth its time.
+
+**Limit of the gain.** The first arm took about 60 min in total: 52 min of training, 8 min of checks and evaluations, and the loading. A training that is four times faster makes this about 21 min. Then the evaluations are more than a third of the time, and batching them is the next step.
 
 ## Run
 
