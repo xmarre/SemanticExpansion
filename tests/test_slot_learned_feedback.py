@@ -653,6 +653,8 @@ def test_other_inputs_get_the_same_batches_and_the_same_start(command, tmp_path,
     found = json.loads((out / "summary.json").read_text())
     assert set(found["against 128"]) == {f"{p} | {w}" for p in {r["part"] for r in answers} for w in widths.WIDTHS}
     assert found["all"]["near names | 128 | own"]["names"] == len(again)
+    assert widths.main(["closed", *shared]) == 0
+    assert set(json.loads((out / "closed-summary.json").read_text())) == {"all", "by tokens"} and widths.main(["read", *shared]) == 0
 
 
 def test_a_wide_constructor_starts_with_the_other_weights_of_the_narrow_one(encoder):

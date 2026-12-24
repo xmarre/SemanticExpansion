@@ -3,6 +3,7 @@
 ``limits``  sets the diagnostic limits of a rebuilt state on dev names and their mixtures, and stores the inputs. CPU, first.
 ``losses``  measures what each step from an exact code to a selected code loses. CPU, stored data only.
 ``run``     trains the constructor with 512 values and with the complete pooled states, and judges all three widths. GPU.
+``closed``  measures the closed-form rule on the same names as the trainings. CPU.
 ``read``    summarizes the stored answers by width, token count and category. CPU.
 
 Folder ``--base`` holds the first training and stays unchanged. Rules: ``docs/experiments/krea2-constructor-widths.md``.
@@ -228,6 +229,39 @@ def losses(base: Path, limit: Mapping[str, Mapping], out_dir: Path) -> dict:
     return out
 
 
+def closed(base: Path, ridges: Mapping[str, float], out_dir: Path) -> list[dict]:
+    """The closed-form states of the judged names, measured like the answers of the trained constructors.
+
+    The rule gets the true number of tokens and maps token to token. The constructor gets neither, and its four rows are
+    aligned freely. The comparison therefore favors the rule.
+    """
+    s = learned_feedback.load_states(base / "states.pt")
+    bank, out = bank_of(s, torch.device("cpu"), base / "bank.pt"), []
+    for width, x in torch.load(out_dir / "inputs.pt", weights_only=True).items():
+        x = selection.unit(x.float())
+        predict = _closed(s, x, ridges[width])
+        for part, listed in judged(s).items():
+            rows = [i for i, _ in listed]
+            made = predict(x[rows], rows)
+            by = defaultdict(list)
+            for k, m in enumerate(made):
+                if m is not None:
+                    by[len(m)].append(k)
+            for n, own in by.items():
+                mine = [rows[k] for k in own]
+                states, target = torch.stack([made[k] for k in own]), s.states[mine, :n].float()
+                found = bank.read(states)
+                raw, right = states * s.std + s.mean, target * s.std + s.mean
+                values = {
+                    "distance": alignment.token_cost(states, target).diagonal(dim1=1, dim2=2).mean(1), "ratio": found["distance"] / found["other"], "conditioning cosine": torch.nn.functional.cosine_similarity(raw, right, dim=-1).mean(1),
+                    "conditioning error": ((raw - right).square().sum((1, 2)) / right.square().sum((1, 2))).sqrt(),
+                }  # fmt: skip
+                lists = {name: [round(v, 5) for v in y.tolist()] for name, y in values.items()}
+                near = [s.keys[i] for i in found["kind"].tolist()]
+                out += [{"part": part, "category": int(s.category[i]), "prompt": s.entries[int(s.category[i])].prompt, "name": s.keys[i], "tokens": n, "in the first evaluation": listed[k][1], "width": width, "input": "own", "nearest": near[j], **{name: y[j] for name, y in lists.items()}} for j, (k, i) in enumerate(zip(own, mine))]
+    return out
+
+
 @torch.no_grad()
 def by_level(model: selection.DiscreteSelector, context: torch.Tensor, codes: torch.Tensor) -> list[float]:
     """Mean negative log likelihood of the right entry of each level. A uniform guess gives ``log(entries)``."""
@@ -394,7 +428,7 @@ def summary(rows: Sequence[Mapping], limit: Mapping[str, Mapping]) -> dict:
     if "ratio" in rows[0]:
         right = [r["nearest"] == r["name"] for r in rows]
         out |= {"nearest is right": round(statistics.mean(right), 4), "right and inside the ratio limit": round(statistics.mean(ok and r["ratio"] <= limit["ratio"]["limit"] for ok, r in zip(right, rows)), 4),
-                "inside the distance limit": round(statistics.mean(r["distance"] <= limit["distance"]["limit"] for r in rows), 4), **{k: middle(k) for k in ("ratio", "distance", "conditioning cosine", "conditioning error", "closing")}}  # fmt: skip
+                "inside the distance limit": round(statistics.mean(r["distance"] <= limit["distance"]["limit"] for r in rows), 4), **{k: middle(k) for k in ("ratio", "distance", "conditioning cosine", "conditioning error", "closing") if k in rows[0]}}  # fmt: skip
     if "read right" in rows[0]:
         by = defaultdict(list)
         for r in rows:
@@ -447,7 +481,7 @@ def read(rows: Sequence[Mapping], limit: Mapping[str, Mapping]) -> dict:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("limits", "losses", "run", "read"))
+    parser.add_argument("command", choices=("limits", "losses", "run", "read", "closed"))
     for name in ("text-encoder", "tokenizer", "weights"):
         parser.add_argument(f"--{name}", type=Path)
     parser.add_argument("--plan", type=Path, default=learned_feedback.PLAN)
@@ -466,6 +500,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         torch.save({k: v.half() for k, v in inputs_of(s).items()}, args.out / "inputs.pt")
     elif args.command == "losses":
         write("losses.json", losses(args.base, load("limits.json")["limits"], args.out))
+    elif args.command == "closed":
+        # Withheld names chose these values in the first check of the rule.
+        rows = closed(args.base, {"128": 1e-3, "512": 0.1, "all": 0.01}, args.out)
+        write("closed.json", rows)
+        found = read(rows, load("limits.json")["limits"])
+        write("closed-summary.json", {k: found[k] for k in ("all", "by tokens")})
     elif args.command == "run":
         if None in (args.text_encoder, args.tokenizer, args.weights):
             parser.error("run needs the local model files")
