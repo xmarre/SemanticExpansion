@@ -66,6 +66,12 @@ def sources(folder: Path = SOURCES) -> list[Source]:
     return [s for f in sorted(folder.glob("[0-9]*.txt")) for s in parse(f.read_text("utf-8").splitlines(), f.name)]
 
 
+def withdrawn(file: Path = SOURCES / "withdrawn.txt") -> dict[tuple[str, str], str]:
+    """Reasons for the names that the second reading took out, by category without its article and by name."""
+    rows = [[x.strip() for x in line.split("::")] for line in file.read_text("utf-8").splitlines() if line.strip() and not line.startswith("#")]
+    return {(teacher.key(category), teacher.key(name)): reason for category, names, reason in rows for name in names.split(",")}
+
+
 class WordNet:
     """Nouns of the WordNet 3.1 database files. The files are read only and are not part of the repository."""
 
@@ -108,6 +114,18 @@ class WordNet:
         return {w for s in chosen for w in self.words[s] if teacher.key(w) != teacher.key(name)}
 
 
+def one_name(file: Path = SOURCES / "one-name.txt") -> dict[str, str]:
+    """The kept name for every other name of the same kind."""
+    out = {}
+    for line in file.read_text("utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            kept, _, others = line.partition("<-")
+            out |= {teacher.key(n): kept.strip() for n in others.split(",")}
+    if clash := out.keys() & {teacher.key(n) for n in out.values()}:
+        raise ValueError(f"both a kept and another name: {sorted(clash)}")
+    return out
+
+
 def starts(text: str) -> set[str]:
     return {w[:4] for w in teacher.key(text).replace("-", " ").split() if len(w) > 2 and w not in PLAIN}
 
@@ -121,8 +139,9 @@ class Built:
     requests: list[dict] = field(default_factory=list)
 
 
-def build(found: Sequence[Source], phrases: Collection[tuple[str, ...]], wordnet: WordNet | None = None, references: Mapping[str, Collection[str]] | None = None) -> tuple[list[Built], list[dict]]:
-    """Apply the rules. ``references`` holds, by category, the names that a reference page supports."""
+def build(found: Sequence[Source], phrases: Collection[tuple[str, ...]], wordnet: WordNet | None = None, references: Mapping[str, Collection[str]] | None = None, out_again: Mapping[tuple[str, str], str] | None = None, same: Mapping[str, str] | None = None) -> tuple[list[Built], list[dict]]:
+    """Apply the rules. ``references`` holds, by category, the names that a reference page supports. ``out_again`` holds the withdrawn names, ``same`` the kept name of every second name."""
+    out_again, open_ = out_again or {}, set(out_again or ())
     out, rejected, seen = [], [], {}
     references = {k: {teacher.key(n) for n in v} for k, v in (references or {}).items()}
 
@@ -131,6 +150,7 @@ def build(found: Sequence[Source], phrases: Collection[tuple[str, ...]], wordnet
 
     for s in found:
         own = teacher.key(s.category)
+        renamed = {n: (same or {}).get(teacher.key(n), n) for n in s.names}
         if teacher.phrase(s.category) != s.category:
             reject("category", s.category, "no short phrase")
             continue
@@ -140,12 +160,15 @@ def build(found: Sequence[Source], phrases: Collection[tuple[str, ...]], wordnet
         seen[own] = s
         kept: dict[str, str] = {}
         other: dict[str, set[str]] = {}
-        for name in s.names:
-            k = teacher.key(name)
-            aliases = wordnet.aliases(name, s.category) if wordnet else set()
+        for written_as in s.names:
+            name, k = renamed[written_as], teacher.key(renamed[written_as])
+            aliases = (wordnet.aliases(name, s.category) if wordnet else set()) | ({written_as} - {name})
             twin = next((n for q, n in kept.items() if q in {teacher.key(a) for a in aliases}), None)
+            first = (own, teacher.key(written_as))
+            open_.discard(first)
             reason = (
-                "empty or the category itself" if set(k.split()) <= set(own.split())
+                f"second reading: {out_again[first]}" if first in out_again
+                else "empty or the category itself" if set(k.split()) <= set(own.split())
                 else "not plain text" if not re.fullmatch(r"[A-Za-z][A-Za-z' -]*", name) or len(name.split()) > teacher.WORDS
                 else "a concept of the evaluation" if inventory.conflicts(name, phrases)
                 else "written twice" if k in kept else f"second name of {twin}" if twin else None
@@ -160,8 +183,12 @@ def build(found: Sequence[Source], phrases: Collection[tuple[str, ...]], wordnet
             continue
         level = lambda n: "written" if not wordnet else "member" if wordnet.below(n, s.category) else "reference" if teacher.key(n) in references.get(s.category, ()) else "known" if wordnet.senses(n) else "written"  # noqa: E731, B023
         entry = Built(s.category, s.domain, names, {n: level(n) for n in names})
-        _requests(entry, s.requests, other, phrases, reject)
+        if len(kept) > teacher.MOST:
+            reject("name", s.category, "more names than an inventory holds", name=", ".join(list(kept.values())[teacher.MOST :]))
+        _requests(entry, [(t, x, list(dict.fromkeys(renamed[n] for n in answers))) for t, x, answers in s.requests], other, phrases, reject)
         out.append(entry)
+    if open_:
+        raise ValueError(f"withdrawn names that no inventory holds: {sorted(open_)}")
     return out, rejected
 
 
@@ -226,7 +253,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--wordnet", type=Path, required=True, help="folder with index.noun and data.noun of WordNet 3.1")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
-    built, rejected = build(sources(), protected(), WordNet(args.wordnet))
+    built, rejected = build(sources(), protected(), WordNet(args.wordnet), None, withdrawn(), one_name())
     args.out.mkdir(parents=True, exist_ok=True)
     for name, data in {**tables(built), "rejected.json": rejected, "inventories.json": [vars(b) for b in built]}.items():
         (args.out / name).write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", "utf-8")

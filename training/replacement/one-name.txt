@@ -1,0 +1,2 @@
+# kept name <- other names of the same kind. Inventories use the kept name only, so a held-out kind cannot come back
+# under a second name. Chosen by reading the second names of WordNet and the short forms that the text held.
