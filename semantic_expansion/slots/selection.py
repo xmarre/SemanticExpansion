@@ -180,7 +180,8 @@ class DiscreteSelector(nn.Module):
     more than any listed kind. The seed holds one uniform number for each level: one seed gives one kind, repeatably.
     """
 
-    def __init__(self, context: int, codebook: Codebook, width: int = 512, dropout: float = 0.1):
+    def __init__(self, context: int, codebook: Codebook, width: int = 512, dropout: float = 0.1, centre: torch.Tensor | None = None):
+        """With ``centre``, codes are relative to this one vector. Without it, the model predicts a centre for each prompt."""
         super().__init__()
         self.codebook = codebook
         self.levels, entries, dim = codebook.table.shape
@@ -188,17 +189,22 @@ class DiscreteSelector(nn.Module):
         self.read = nn.Sequential(nn.Linear(context, width), nn.SiLU(), nn.LayerNorm(width), nn.Linear(width, width), nn.SiLU())
         self.before = nn.Linear(dim, width, bias=False)
         self.steps = nn.ModuleList(nn.Sequential(nn.LayerNorm(width), nn.Linear(width, width), nn.SiLU(), nn.Linear(width, entries)) for _ in range(self.levels))
-        self.middle = nn.Linear(width, dim)
+        self.middle = nn.Linear(width, dim) if centre is None else None
+        self.register_buffer("centre", centre)
 
     def hidden(self, context: torch.Tensor) -> torch.Tensor:
         return self.read(self.drop(context))
 
-    def loss(self, context: torch.Tensor, codes: torch.Tensor, mask: torch.Tensor, middle: float = 4.0) -> torch.Tensor:
-        """``context`` ``(C, H)`` and listed ``codes`` ``(C, T, D)``. Every listed kind of a category weighs the same."""
+    def loss(self, context: torch.Tensor, codes: torch.Tensor, mask: torch.Tensor, entries: torch.Tensor | None = None, middle: float = 4.0) -> torch.Tensor:
+        """``context`` ``(C, H)`` and target ``codes`` ``(C, T, D)``. ``mask`` holds the weight of each target of a prompt.
+        ``entries`` saves the search if the code entries of the targets are known."""
         hidden, weight = self.hidden(context), mask / mask.sum(1, keepdim=True)
-        centre = (codes * weight[..., None]).sum(1)
-        entries = self.codebook.write(codes - centre[:, None])
-        total = middle * (self.middle(hidden) - centre).square().sum(-1).mean()
+        if self.middle is None:
+            total, left = 0.0, codes - self.centre
+        else:
+            centre = (codes * weight[..., None]).sum(1)
+            total, left = middle * (self.middle(hidden) - centre).square().sum(-1).mean(), codes - centre[:, None]
+        entries = self.codebook.write(left) if entries is None else entries
         so_far = torch.zeros_like(codes)
         for level, step in enumerate(self.steps):
             logits = step(self.drop(hidden)[:, None] + self.before(so_far))
@@ -216,4 +222,4 @@ class DiscreteSelector(nn.Module):
             # The last sum can be slightly below 1, so the seed is scaled to it.
             chosen = (share <= seeds[..., level : level + 1] * share[..., -1:]).sum(-1).clamp_max(share.shape[-1] - 1)
             so_far = so_far + self.codebook.table[level][chosen]
-        return unit(self.middle(hidden)[:, None] + so_far)
+        return unit((self.centre if self.middle is None else self.middle(hidden)[:, None]) + so_far)

@@ -2,7 +2,6 @@
 
 import json
 import math
-from dataclasses import replace
 
 import pytest
 import torch
@@ -11,7 +10,7 @@ from semantic_expansion.slots import alignment, controls, inventory, learned_fee
 from tests.test_slot_knowledge import Words
 from tests.test_slots import fusion_model
 
-SMALL = learned_feedback.Settings(steps=6, categories=2, names=3, sizes=(3,), select_steps=30, select_batch=4, entries=8, levels=2, seeds=4, judged=3, kinds=2)
+SMALL = learned_feedback.Settings(steps=6, categories=2, names=3, sizes=(3,), select_steps=30, select_batch=4, entries=8, levels=2, width=32, answers=2, requests=2, seeds=4, judged=3, kinds=2)
 
 
 @pytest.fixture(scope="module")
@@ -232,6 +231,22 @@ def test_the_audit_removes_bad_names_and_keeps_test_data_apart():
     assert next(e.split for e in again if e.prompt == near) == "train"
 
 
+def test_requests_vary_the_context_and_never_name_a_kind():
+    assert teacher.request("A small dog with long hair", "a dog", ["poodle"]) == "a small dog with long hair"
+    assert teacher.request("a small poodle with hair", "a dog", ["poodle"]) is None and teacher.request("a dog", "a dog", []) is None
+    # A word of the category itself is no kind.
+    assert teacher.request("a small wild cat", "a cat", ["cat"]) is not None
+    raw = raw_lists()
+    domain, prompt, names = next((d, p, n) for d, by in raw.items() for p, n in by.items() if teacher.share(teacher.key(p)) > 0.09)
+    choices = {prompt: {"a big round thing": [names[0], names[0].upper(), "newkind", "Monstera", "wrongkind"], f"a big {names[1]}": [names[2]]}}
+    scores = {(p, n): 1.0 for by in raw.values() for p, found in by.items() for n in found} | {(prompt, "newkind"): 1.0, (prompt, names[0].upper()): 1.0}
+    hierarchies = [json.loads(p.read_text("utf-8")) for p in sorted((inventory.ROOT / "concepts").glob("*.json"))]
+    entries, report = teacher.audit(raw, scores, hierarchies, lambda p, n: 1, limit=0.5, choices=choices)
+    entry = next(e for e in entries if e.prompt == prompt)
+    assert entry.requests == [("a big round thing", [names[0], "newkind"])] and entry.drawn == ["newkind"]
+    assert report["removed"]["request"] == {"names a kind or is no short phrase": 1} and report["removed"]["name of a request"] == {"protected": 1, "not a member": 1}
+
+
 def test_overlap_with_a_test_category_removes_the_training_category():
     raw = raw_lists()
     far = next(d for d in raw if teacher.domains()[d] == "far")
@@ -258,7 +273,8 @@ def test_written_lists_and_exposures():
 
 
 def tiny_entries():
-    make = lambda p, split, n=6: teacher.Entry("x", f"a {p}", [f"{p}{i}" if i % 2 else f"{p}{i} big" for i in range(n)], split, [f"{p}1", f"{p}3"] if split == "train" else [])  # noqa: E731
+    make = lambda p, split, n=6: teacher.Entry("x", f"a {p}", [f"{p}{i}" if i % 2 else f"{p}{i} big" for i in range(n)], split, withheld=[f"{p}1", f"{p}3"] if split == "train" else [],
+                                                       drawn=[f"{p}9"], requests=[(f"a small {p}", [f"{p}9", f"{p}1"]), (f"a {p} in water", [f"{p}0 big"])])  # noqa: E731
     return [make(p, "train") for p in "abcde"] + [make(p, "near") for p in "fg"] + [make(p, "far") for p in "hi"]
 
 
@@ -279,7 +295,7 @@ def test_a_stopped_run_continues_to_the_same_result(command, tmp_path, monkeypat
     assert command("run") == 0
     whole = torch.load(tmp_path / "constructor.pt", weights_only=True)
     result = json.loads((tmp_path / "result.json").read_text())
-    assert set(result["selection"]) == {"3 categories", "3 categories, equal exposure", "5 categories", "no prompt"} and result["main"] == "5 categories"
+    assert set(result["selection"]) == {"3 categories", "3 categories, equal exposure", "5 categories", "lists only", "no prompt"} and result["main"] == "5 categories"
     assert set(result["selection"]["5 categories"]["near"]) == set(learned_feedback.ARMS) and set(result["encoder words"]) == {"near", "far"}
     assert {r["arm"] for r in result["construction"]["near names"]} == {"trained", "sibling", "random code", "untrained"}
     assert command("judge") == 0
@@ -298,10 +314,15 @@ def test_a_stopped_run_continues_to_the_same_result(command, tmp_path, monkeypat
 
 
 def test_lists_and_audit_run_on_text_of_the_encoder(command, tmp_path, monkeypatch):
-    monkeypatch.setattr(learned_feedback.Writer, "__call__", lambda self, rows, steps, **k: ["A dog\nA cat\nA bird<|im_end|>" if steps == 400 else "\n".join(f"{chr(97 + i)}kind" for i in range(12)) + "<|im_end|>"] * len(rows))
+    calls = iter(["A dog\nA cat\nA bird", "\n".join(f"{chr(97 + i)}kind" for i in range(12)), "a small akind\nA small dog with hair\na fast one", "zkind"])
+    answer = lambda rows, steps, **k: [next(calls) + "<|im_end|>"] * (len(rows) * k.get("copies", 1))  # noqa: E731
+    monkeypatch.setattr(learned_feedback.Writer, "__call__", lambda self, rows, steps, **k: answer(rows, steps, **k))
     command("lists", "--categories", "30")
     raw = json.loads((tmp_path / "raw.json").read_text())
-    assert sum(map(len, raw.values())) == 3 and len(json.loads((tmp_path / "belongs.json").read_text())["scores"]) == 36
+    assert sum(map(len, raw.values())) == 3 and len(json.loads((tmp_path / "belongs.json").read_text())["scores"]) == 39
+    choices = json.loads((tmp_path / "choices.json").read_text())
+    # A request that names a kind is not used. Every other request keeps its own answers.
+    assert set(choices) == {"a dog", "a cat", "a bird"} and choices["a dog"] == {"a small dog with hair": ["zkind"], "a fast one": ["zkind"]}
     with pytest.raises(FileExistsError):
         command("lists")
 
@@ -318,4 +339,6 @@ def test_batched_text_equals_single_text(encoder):
     out = encoder.model(input_ids=torch.tensor([list(encoder.tokenizer(head).input_ids)])).last_hidden_state[0, -1].float() @ writer.table.float().T
     expected = out[member.yes].logsumexp(-1) - out[member.no].logsumexp(-1)
     assert together["a snake", "king cobra"] == pytest.approx(float(expected), abs=1e-4)
-    assert replace(SMALL, form="single").form == "single"
+    assert writer(rows, 3, copies=2) == [t for t in writer(rows, 3) for _ in range(2)]
+    drawn = writer(rows[:1], 1, heat=1.0, copies=400)
+    assert 10 < len(set(drawn)) <= 128

@@ -141,7 +141,7 @@ The encoder also read the best rule from E on the CPU. It equals the linear fit 
 
 ## Architecture
 
-**Exact reconstruction of vocabulary vectors is a useful diagnostic and too strict as an objective.** Vectors without the right nearest token work, and vectors with it can fail. The objective belongs behind the second pass.
+**Exact reconstruction of vocabulary vectors is a useful diagnostic and too strict as an objective.** Vectors without the right nearest token work, and vectors with it can fail. The objective must stay behind the second pass. This is no difference to the first trained module: its loss already compared the fused states after the second pass.
 
 | Mechanism | After this result |
 |---|---|
@@ -155,7 +155,7 @@ The encoder also read the best rule from E on the CPU. It equals the linear fit 
 
 ## Recommended next step
 
-**Train on breadth, with the objective behind the second pass.** The first trained module learned 102 categories and reached 0.8% on unseen ones. It was unclear if it had too few categories or no general operation. Here, unseen outputs became reachable only with many different targets.
+**Train on breadth, and give the generator the encoder's expectation.** In the first trained module, the input vectors depended on the seed and the row count only. The category reached the rows through the encoder's attention to the prompt. The proposed generator reads a state of the prompt before it writes a row. The first module learned 102 categories and reached 0.8% on unseen ones. It was unclear if it had too few categories or no general operation. Here, unseen outputs became reachable only with many different targets.
 
 1. **Data from the encoder itself.** With an instruction, it [lists about 13 valid kinds](krea2-encoder-knowledge.md) for a category. The same frozen encoder can thus write training sets for thousands of categories. This is supervision only. Nothing of it exists at inference.
 2. **Module:** state of the generic prompt and a seed give a few input rows. The encoder is unchanged, and the loss compares sets of fused states.
@@ -163,9 +163,11 @@ The encoder also read the best rule from E on the CPU. It equals the linear fit 
 
 | Outcome | Reading |
 |---|---|
-| Both fail on unseen categories | Breadth is not the limit. Feedback rows from a generic state are a weak candidate |
-| Only the broad one transfers | The first failure was a lack of data. Then test images |
-| Both transfer | The place of the objective was the fault |
+| Both fail on unseen categories | Breadth up to this size does not suffice with this training. At equal steps, the broad set also has fewer draws per category |
+| Only the broad one transfers | This design needs breadth. It does not follow that the first module failed for this reason only. Then test images |
+| Both transfer | Breadth above 100 categories is not needed for this design. The reason stays open, because the input of the generator, the data and the form of the loss all changed |
+
+The design that followed is in [learned-feedback.md](../architecture/learned-feedback.md).
 
 **The next step needs no GPU:** write this design with its loss, checks, new test categories and a time budget, and test it on tiny models. Training starts only with approval. Repeating the closed-form fit in one text is cheaper but not decisive, because it cannot answer the question of choice.
 

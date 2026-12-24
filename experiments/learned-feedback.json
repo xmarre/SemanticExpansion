@@ -12,8 +12,12 @@
     "steps": 2000,
     "categories": 8,
     "names": 8,
-    "sizes": [128, 512, 2048],
-    "select_steps": 4000,
+    "requests": 6,
+    "answers": 12,
+    "sizes": [
+      512
+    ],
+    "select_steps": 6000,
     "seeds": 32,
     "judged": 48
   }

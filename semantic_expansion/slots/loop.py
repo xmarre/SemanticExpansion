@@ -174,18 +174,18 @@ class Place:
     """The encoder's expectation at the fixed place after a prompt: one state for each depth."""
 
     def __init__(self, encoder: Encoder, text: str = PLACE, depths: Sequence[int | str] = DEPTHS):
-        self.encoder, self.text, self.depths = encoder, text, tuple(depths)
+        self.second, self.text, self.depths = SecondPass(encoder, whole=True), text, tuple(depths)
 
     @torch.no_grad()
     def __call__(self, prompts: Sequence[str]) -> torch.Tensor:
-        """``(prompts, depths, D)`` as half precision."""
-        model, rows = self.encoder.model, [self.encoder.ids(p + self.text) for p in prompts]
-        longest = max(map(len, rows))
-        ids = torch.tensor([[0] * (longest - len(r)) + r for r in rows], device=self.encoder.device)
-        mask = torch.tensor([[0] * (longest - len(r)) + [1] * len(r) for r in rows], device=self.encoder.device)
-        out = model(input_ids=ids, attention_mask=mask, position_ids=(mask.cumsum(1) - 1).clamp_min(0), output_hidden_states=True, use_cache=False)
-        picked = [out.last_hidden_state if d == "end" else out.hidden_states[d] for d in self.depths]
-        return torch.stack([x[:, -1] for x in picked], 1).to(torch.float16 if self.encoder.device.type == "cuda" else torch.float32)
+        """``(prompts, depths, D)``, in half precision on the GPU."""
+        s = self.second
+        ends = {tuple(s.own_ids(p + self.text)[len(s.own_ids(p)) :]) for p in prompts}
+        if len(ends) != 1:
+            raise ValueError("the place has other tokens after some prompts")
+        taps = s.taps(prompts, s.table[list(*ends)].expand(len(prompts), -1, -1))[:, -1]
+        picked = [s.model.norm(taps[:, -1]) if d == "end" else taps[:, TAP_LAYERS.index(d)] for d in self.depths]
+        return torch.stack(picked, 1).to(torch.float16 if s.device.type == "cuda" else torch.float32)
 
 
 @dataclass

@@ -27,7 +27,12 @@ MEMBERS = USER + (
     "Use the common English name of each kind, without an article. No brands, no persons, no adjectives such as colors or sizes. "
     "One name per line, no numbers, no explanations."
 ) + TURN  # fmt: skip
-CHECK = USER + 'Is "{n}" the name of a specific kind of thing that belongs to the category "{p}"? Answer with yes or no.' + TURN
+VARIANTS = USER + (
+    "Request: {p}. Write 8 longer requests that narrow this request a little by something visible, such as size, color, shape, place or use. "
+    'Do not name a specific kind. Examples for "a dog": "a small dog with long hair", "a dog that guards sheep". '
+    "One request per line, no numbers, no explanations."
+) + TURN  # fmt: skip
+CHOICE = USER + "Name one specific kind of thing that fits this request: {p}. Answer with its common name only, without an article." + TURN
 
 LEAST, MOST, WORDS, TOKENS = 8, 16, 4, 6
 # Categories with this share of common members are one category, and a training category may share less with a test category.
@@ -40,6 +45,9 @@ class Entry:
     prompt: str
     names: list[str]
     split: str = ""
+    # More kinds that the encoder gave for single requests of this category, and each request with its kinds.
+    drawn: list[str] = field(default_factory=list)
+    requests: list[tuple[str, list[str]]] = field(default_factory=list)
     withheld: list[str] = field(default_factory=list)
 
 
@@ -81,6 +89,18 @@ def phrase(text: str) -> str | None:
     return text if plain and 2 <= len(text.split()) <= 5 else None
 
 
+def request(text: str, category: str, names: Iterable[str]) -> str | None:
+    """A narrower request must be a short phrase and must not name a kind of its category."""
+    text = text[:1].lower() + text[1:].rstrip(".")
+    plain = re.fullmatch(r"(?:an?|some) [a-zA-Z][a-zA-Z' -]*", text)
+    if not plain or not 3 <= len(text.split()) <= 12 or key(text) == key(category):
+        return None
+    own = tuple(key(text).split())
+    parts = {own[i:j] for i in range(len(own)) for j in range(i + 1, len(own) + 1)}
+    general = set(key(category).split())
+    return None if any(tuple(k.split()) in parts and not set(k.split()) <= general for n in names if (k := key(n))) else text
+
+
 def split_of(entry: Entry, far: str) -> str:
     """Whole domains are far. In the other domains the hash of the phrase chooses, so a new category changes no other."""
     if far == "far":
@@ -96,12 +116,24 @@ def audit(
     tokens: Callable[[str, str], int],
     read_before: Iterable[str] = (),
     limit: float = 0.0,
+    choices: Mapping[str, Mapping[str, Sequence[str]]] | None = None,
 ) -> tuple[list[Entry], dict]:
     """``raw`` holds the written names by domain and category. ``belongs`` is the encoder's yes-minus-no score.
 
+    ``choices`` holds, by category and request, the kinds that the encoder gave for this request.
     ``read_before`` holds test categories of earlier experiments. They cannot be test categories again.
     """
     where, phrases, removed = domains(), inventory.protected_phrases(hierarchies), defaultdict(Counter)
+    small = lambda name: name if name.isupper() else name[:1].lower() + name[1:]  # noqa: E731
+
+    def fault(prompt: str, name: str) -> str | None:
+        k, own = key(name), key(prompt)
+        return (
+            "empty" if not k else "same as the category" if set(k.split()) <= set(own.split())
+            else "too long" if len(name.split()) > WORDS or tokens(prompt, name) > TOKENS else "not plain text" if not re.fullmatch(r"[A-Za-z][A-Za-z' -]*", name)
+            else "protected" if inventory.conflicts(name, phrases) else "not a member" if belongs.get((prompt, name), float("-inf")) < limit else None
+        )  # fmt: skip
+
     before, seen, entries = {key(p) for p in read_before}, set(), []
     for domain, found in raw.items():
         for prompt, names in found.items():
@@ -116,20 +148,30 @@ def audit(
             keys: set[str] = set()
             for name in names:
                 k = key(name)
-                reason = (
-                    "empty" if not k else "written twice" if k in keys else "same as the category" if k == own or set(k.split()) <= set(own.split())
-                    else "too long" if len(name.split()) > WORDS or tokens(prompt, name) > TOKENS else "not plain text" if not re.fullmatch(r"[A-Za-z][A-Za-z' -]*", name)
-                    else "protected" if inventory.conflicts(name, phrases) else "not a member" if belongs.get((prompt, name), float("-inf")) < limit else None
-                )  # fmt: skip
-                if reason:
+                if reason := "written twice" if k and k in keys else fault(prompt, name):
                     removed["name"][reason] += 1
                 else:
                     keys.add(k)
-                    kept.append(name if name.isupper() else name[:1].lower() + name[1:])
+                    kept.append(small(name))
             if len(kept) < LEAST:
                 removed["category"]["too few names"] += 1
             else:
-                entries.append(Entry(domain, prompt, kept[:MOST]))
+                entry = Entry(domain, prompt, kept[:MOST])
+                spelled = {key(n): n for n in reversed(kept)}
+                for text, given in (choices or {}).get(prompt, {}).items():
+                    if request(text, prompt, [*kept, *given]) is None or inventory.conflicts(text, phrases):
+                        removed["request"]["names a kind or is no short phrase"] += 1
+                        continue
+                    good = []
+                    for name in dict.fromkeys(given):
+                        if reason := fault(prompt, name):
+                            removed["name of a request"][reason] += 1
+                        else:
+                            good.append(spelled.setdefault(key(name), small(name)))
+                    if good:
+                        entry.requests.append((text, list(dict.fromkeys(good))))
+                entry.drawn = [n for n in dict.fromkeys(n for _, found in entry.requests for n in found) if n not in entry.names]
+                entries.append(entry)
     # The larger list stays when two categories mean the same.
     sets = [{key(n) for n in e.names} for e in entries]
     order, chosen, holders = sorted(range(len(entries)), key=lambda i: (-len(sets[i]), entries[i].prompt)), [], defaultdict(set)
@@ -156,15 +198,14 @@ def audit(
             e.split = "drop"
             removed["category"]["shares members with a test category"] += 1
         elif e.split == "train":
-            ranked = sorted(e.names, key=lambda n: share(key(n)))
-            e.withheld = [n for n in ranked if share(key(n)) < 0.15]
-    kept_entries = [e for e in kept_entries if e.split != "drop" and len(e.names) - len(e.withheld) >= LEAST // 2]
+            e.withheld = [n for n in (*e.names, *e.drawn) if share(key(n)) < 0.15]
+    kept_entries = [e for e in kept_entries if e.split != "drop" and sum(n not in e.withheld for n in e.names) >= LEAST // 2]
     return kept_entries, report(kept_entries, removed)
 
 
 def trained(entries: Sequence[Entry]) -> set[str]:
     """Keys of all names that training sees. A withheld name is withheld in every category."""
-    return {key(n) for e in entries if e.split == "train" for n in e.names if n not in e.withheld}
+    return {key(n) for e in entries if e.split == "train" for n in (*e.names, *e.drawn) if n not in e.withheld}
 
 
 def report(entries: Sequence[Entry], removed: Mapping[str, Counter]) -> dict:
@@ -172,9 +213,9 @@ def report(entries: Sequence[Entry], removed: Mapping[str, Counter]) -> dict:
     out: dict = {"removed": {k: dict(v) for k, v in removed.items()}, "splits": {}}
     for split in ("train", "dev", "near", "far"):
         part = [e for e in entries if e.split == split]
-        names = [key(n) for e in part for n in e.names]
+        names = [key(n) for e in part for n in (*e.names, *e.drawn)]
         new = [n for n in names if n not in known]
-        out["splits"][split] = {"categories": len(part), "names": len(names), "different names": len(set(names)), "names that training never sees": len(new)}
+        out["splits"][split] = {"categories": len(part), "requests": sum(len(e.requests) for e in part), "names": len(names), "different names": len(set(names)), "names that training never sees": len(new)}
     out["used most often"] = uses.most_common(20)
     out["share of the 20 most used names"] = round(sum(c for _, c in uses.most_common(20)) / max(sum(uses.values()), 1), 4)
     # A listed name that is a training category itself is rather general than specific.
