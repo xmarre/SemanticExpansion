@@ -166,3 +166,61 @@ Requests make *their own* kinds easier to reach. They did not teach a more gener
 - Trained weights of all arms and both trainings, the constructor with its optimizer, the states and the map of the contexts are kept outside the repository.
 - 15.7 min of the budget were not used. There was no second training.
 
+## The limiting part: the code of 128 values
+
+A closed-form rule predicts the states of a name directly from its code, without rows, without the encoder and without steps of training. It uses the same trained names and the same measures. 288 names in each group, CPU only.
+
+| Input of the rule | New names, nearest is right (near / far) | Ratio, median (near / far) | Ratio at most 0.5 and right |
+|---|---:|---:|---:|
+| Code of 128 values, as in the run | 90% / 98% | 0.81 / 0.81 | 0% / 0% |
+| Code of 512 values | 95% / 99% | 0.59 / 0.60 | 24% / 20% |
+| Complete pooled states | 96% / 98% | 0.14 / 0.13 | 74% / 81% |
+| *Constructor of the run, 128 values* | *91% / 93%* | *0.73 / 0.75* | *9% / 9%* |
+
+- **The code tells *which* name is meant and does not hold *how* its state looks.** The checks before the training only asked for the first: the nearest code was right for all of 4,139 names.
+- **The constructor is already a little better than this rule** with the same input. More steps can help trained names, but there is no sign that they can close the gap for new ones.
+- The last row but one is an upper reference and no candidate: for names of one or two tokens, the pooled states already contain the answer.
+- By the fixed limit of 0.080, no new name passes from 128 or 512 values, and 28% to 35% pass from the complete states. The limit is hard to reach by any prediction, so the ratios say more than this count.
+- Not excluded: a better nonlinear rule for 128 values, and states that the encoder reads correctly although they are not exact. The wider code also makes the choice harder.
+
+## Answers
+
+1. **Do codes preserve unseen names?** Yes for the identity (nearest code right in 100%, also after another wording). No for the content that a state needs.
+2. **Does the construction transfer?** Its direction does (91% and 93% nearest). Its result is no readable name, near 1 of 48 and far 4 of 48 categories. Fixed verdict: not shown.
+3. **Does the selection transfer?** The right category, partly. Single kinds, no. Fixed verdict: not shown, by a rule that could not be met.
+4. **Do contexts help?** They help the kinds that have them. No gain for withheld kinds or for new categories at this density.
+5. **Does breadth help?** Yes, in the exploratory reading: +4.5 points near and +8.9 far at equal steps.
+6. **Does it hold in a stricter membership test?** The rise above the controls does. The number of passing categories does not: 28 and 25 become 6 and 1 of 48.
+7. **Does it depend on shared words?** No sign of it.
+8. **Principal bottleneck.** Most likely the code of 128 values, before the selector and before the amount of text. The evidence is a closed-form rule, not a second training. Second: the selector stores exact positions and generalizes only blurred ones.
+9. **Next experiment.** See below.
+
+## Recommended next experiment
+
+**Can four input rows make the encoder hold a *new* name at all, if the input is rich enough?** Train the constructor alone, twice, with a code of 512 values and with the complete pooled states. Names, splits, steps (2,000), loss and evaluation stay. The constructor of this run is the third point. No selector, no new text, no images. Estimate: 14 to 18 min of GPU time, from 5.6 min for each training here. The stored states are reused.
+
+| Result for new names | Meaning | Then |
+|---|---|---|
+| The rich input gives readable names, 512 values do not | The width of the code is the limit | A selector that first chooses a coarse position and then fills in the detail with the prompt as context |
+| Both do | A moderate width suffices | The same selector with 512 values, then more contexts for each kind |
+| None does | Four rows and this training cannot carry new kinds | Another place to feed back. No work on selector or text before that |
+
+**Why not more contexts first?** The finding under "varied contexts" leaves this open, and it stays the next question for the *selector*. But a perfect choice of a kind would now still end in an unreadable state, so its result could not be seen.
+
+**To fix before any run:** the limit of a clear kind must be tried on a perfect answer. It must accept known kinds that passed through the complete chain, and refuse mixtures of two kinds. The answer of the encoder's reader counts beside it.
+
+## Limits
+
+- One training seed, one text, 48 categories of each split. All readings by nearest kind were chosen after the first look at the zeros.
+- The names of the reader are stored as counts of categories, not for each name.
+- Two language models read the text and the pairs. No person did.
+- No statement about images.
+
+## Reproduce the evaluation
+
+```
+python -m semantic_expansion.slots.learned_feedback judge --out FOLDER
+python -m semantic_expansion.slots.diagnosis draws --out FOLDER
+python -m semantic_expansion.slots.diagnosis read --out FOLDER --margin 1.0
+python -m semantic_expansion.slots.diagnosis ceiling --out FOLDER
+```

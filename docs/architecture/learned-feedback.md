@@ -2,7 +2,7 @@
 
 A design for adding one specific, valid kind to a generic Krea 2 prompt without a name at inference. The frozen text encoder is asked what it expects at a fixed place after the prompt. A small network chooses one kind from this expectation with a seed and writes it back as four input rows. The encoder then reads these rows as if they were words.
 
-**State: implemented and tested on tiny random models and artificial worlds. Nothing is trained on real states, and no effect on Krea 2 is shown.** The first training text did not pass its check, so the training did not start: [result](../results/krea2-learned-feedback.md). Protocol of the first training: [krea2-learned-feedback.md](../experiments/krea2-learned-feedback.md). Synthetic tests: [learned-feedback-simulation.md](../results/learned-feedback-simulation.md). The [reconstruction test](../results/krea2-reconstruction.md) supplies the main premise.
+**State: trained once on real states, and nothing is shown by the fixed rules.** The choice follows the category also for new categories, but neither the choice nor the rebuilt states are single kinds. The code of 128 values below is most likely too narrow for new kinds: [result of the first training](../results/krea2-learned-feedback-training.md). No effect on images is tested. An earlier training text did not pass its check: [result](../results/krea2-learned-feedback.md). Protocol of the first training: [krea2-learned-feedback.md](../experiments/krea2-learned-feedback.md). Synthetic tests: [learned-feedback-simulation.md](../results/learned-feedback-simulation.md). The [reconstruction test](../results/krea2-reconstruction.md) supplies the main premise.
 
 ## Data flow
 

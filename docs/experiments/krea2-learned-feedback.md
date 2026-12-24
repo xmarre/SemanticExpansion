@@ -4,7 +4,9 @@
 
 Design: [learned-feedback.md](../architecture/learned-feedback.md). Plan: `experiments/learned-feedback.json`. Commands: `python -m semantic_expansion.slots.learned_feedback`. No image is generated, nothing is downloaded or installed. No images.
 
-**Status:** the first training text did not pass its fixed limits ([result](../results/krea2-learned-feedback.md)). Steps 4 to 8 use the [replacement text](krea2-replacement-text.md) with its [amendment](../results/krea2-replacement-text-review.md).
+**Status:** the first training text did not pass its fixed limits ([result](../results/krea2-learned-feedback.md)). Steps 4 to 8 ran once with the [replacement text](krea2-replacement-text.md) and its [amendment](../results/krea2-replacement-text-review.md): [result](../results/krea2-learned-feedback-training.md).
+
+**Known fault of this protocol:** the limit of a clear kind comes from real names after another wording and was not tried on a perfect answer. Codes that the selector can write pass it in 2.4% of cases at most, so the selection could not be shown. The choice of the code levels and of the temperature depends on the same limit.
 
 ## Order
 
