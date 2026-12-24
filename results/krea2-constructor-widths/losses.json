@@ -1,0 +1,1267 @@
+{
+ "steps": {
+  "dev names": {
+   "names": 300,
+   "exact code": {
+    "nearest is right": 1.0,
+    "distance to the exact code": [
+     0.001,
+     0.001,
+     0.0012
+    ],
+    "ratio": [
+     0.0011,
+     0.0014,
+     0.0022
+    ],
+    "right and inside the first limit": 1.0,
+    "right and inside the dev limit": 1.0
+   },
+   "code written with all levels": {
+    "nearest is right": 1.0,
+    "distance to the exact code": [
+     0.5931,
+     0.6749,
+     0.7268
+    ],
+    "ratio": [
+     0.6782,
+     0.7628,
+     0.8874
+    ],
+    "right and inside the first limit": 0.0,
+    "right and inside the dev limit": 0.0
+   },
+   "states from the exact code, closed form": {
+    "nearest is right": 0.9633,
+    "ratio": [
+     0.6755,
+     0.8169,
+     0.942
+    ],
+    "distance": [
+     0.3874,
+     0.4742,
+     0.6056
+    ]
+   },
+   "states from the written code, closed form": {
+    "nearest is right": 0.8533,
+    "ratio": [
+     0.8313,
+     0.921,
+     0.9871
+    ],
+    "distance": [
+     0.5182,
+     0.597,
+     0.6946
+    ]
+   },
+   "code after another wording": {
+    "nearest is right": 1.0,
+    "distance to the exact code": [
+     0.0582,
+     0.0855,
+     0.128
+    ],
+    "ratio": [
+     0.075,
+     0.1238,
+     0.2167
+    ],
+    "right and inside the first limit": 0.9533,
+    "right and inside the dev limit": 1.0
+   }
+  },
+  "near names": {
+   "names": 300,
+   "exact code": {
+    "nearest is right": 1.0,
+    "distance to the exact code": [
+     0.001,
+     0.001,
+     0.0012
+    ],
+    "ratio": [
+     0.0012,
+     0.0015,
+     0.0021
+    ],
+    "right and inside the first limit": 1.0,
+    "right and inside the dev limit": 1.0
+   },
+   "code written with all levels": {
+    "nearest is right": 1.0,
+    "distance to the exact code": [
+     0.6085,
+     0.671,
+     0.7305
+    ],
+    "ratio": [
+     0.6966,
+     0.7767,
+     0.8753
+    ],
+    "right and inside the first limit": 0.0,
+    "right and inside the dev limit": 0.0
+   },
+   "states from the exact code, closed form": {
+    "nearest is right": 0.9133,
+    "ratio": [
+     0.7041,
+     0.8331,
+     0.9449
+    ],
+    "distance": [
+     0.3897,
+     0.482,
+     0.6137
+    ]
+   },
+   "states from the written code, closed form": {
+    "nearest is right": 0.83,
+    "ratio": [
+     0.8416,
+     0.9274,
+     0.9878
+    ],
+    "distance": [
+     0.518,
+     0.5961,
+     0.7003
+    ]
+   },
+   "code after another wording": {
+    "nearest is right": 1.0,
+    "distance to the exact code": [
+     0.0557,
+     0.082,
+     0.1193
+    ],
+    "ratio": [
+     0.0758,
+     0.1185,
+     0.1997
+    ],
+    "right and inside the first limit": 0.9733,
+    "right and inside the dev limit": 1.0
+   }
+  },
+  "far names": {
+   "names": 300,
+   "exact code": {
+    "nearest is right": 1.0,
+    "distance to the exact code": [
+     0.001,
+     0.001,
+     0.0012
+    ],
+    "ratio": [
+     0.0011,
+     0.0015,
+     0.0022
+    ],
+    "right and inside the first limit": 1.0,
+    "right and inside the dev limit": 1.0
+   },
+   "code written with all levels": {
+    "nearest is right": 0.99,
+    "distance to the exact code": [
+     0.62,
+     0.6879,
+     0.751
+    ],
+    "ratio": [
+     0.6886,
+     0.7837,
+     0.8947
+    ],
+    "right and inside the first limit": 0.0,
+    "right and inside the dev limit": 0.0
+   },
+   "states from the exact code, closed form": {
+    "nearest is right": 0.9667,
+    "ratio": [
+     0.7011,
+     0.8271,
+     0.9435
+    ],
+    "distance": [
+     0.4057,
+     0.4878,
+     0.6056
+    ]
+   },
+   "states from the written code, closed form": {
+    "nearest is right": 0.8567,
+    "ratio": [
+     0.8529,
+     0.9351,
+     0.9897
+    ],
+    "distance": [
+     0.5378,
+     0.6084,
+     0.702
+    ]
+   },
+   "code after another wording": {
+    "nearest is right": 1.0,
+    "distance to the exact code": [
+     0.0667,
+     0.0953,
+     0.1642
+    ],
+    "ratio": [
+     0.087,
+     0.1433,
+     0.2673
+    ],
+    "right and inside the first limit": 0.9,
+    "right and inside the dev limit": 0.9833
+   }
+  },
+  "withheld names": {
+   "names": 92,
+   "exact code": {
+    "nearest is right": 1.0,
+    "distance to the exact code": [
+     0.001,
+     0.001,
+     0.0012
+    ],
+    "ratio": [
+     0.0012,
+     0.0014,
+     0.0022
+    ],
+    "right and inside the first limit": 1.0,
+    "right and inside the dev limit": 1.0
+   },
+   "code written with all levels": {
+    "nearest is right": 0.9891,
+    "distance to the exact code": [
+     0.5949,
+     0.6634,
+     0.7153
+    ],
+    "ratio": [
+     0.6696,
+     0.754,
+     0.8801
+    ],
+    "right and inside the first limit": 0.0,
+    "right and inside the dev limit": 0.0
+   },
+   "states from the exact code, closed form": {
+    "nearest is right": 0.9239,
+    "ratio": [
+     0.6886,
+     0.7902,
+     0.9496
+    ],
+    "distance": [
+     0.3743,
+     0.4545,
+     0.5337
+    ]
+   },
+   "states from the written code, closed form": {
+    "nearest is right": 0.837,
+    "ratio": [
+     0.8254,
+     0.9136,
+     0.9852
+    ],
+    "distance": [
+     0.4948,
+     0.5763,
+     0.661
+    ]
+   },
+   "code after another wording": {
+    "nearest is right": 1.0,
+    "distance to the exact code": [
+     0.057,
+     0.0805,
+     0.1272
+    ],
+    "ratio": [
+     0.0748,
+     0.1141,
+     0.2179
+    ],
+    "right and inside the first limit": 0.9457,
+    "right and inside the dev limit": 0.9783
+   }
+  },
+  "seen names": {
+   "names": 300,
+   "exact code": {
+    "nearest is right": 1.0,
+    "distance to the exact code": [
+     0.001,
+     0.001,
+     0.0012
+    ],
+    "ratio": [
+     0.0011,
+     0.0015,
+     0.0023
+    ],
+    "right and inside the first limit": 1.0,
+    "right and inside the dev limit": 1.0
+   },
+   "code written with all levels": {
+    "nearest is right": 1.0,
+    "distance to the exact code": [
+     0.5832,
+     0.6582,
+     0.7283
+    ],
+    "ratio": [
+     0.6911,
+     0.7709,
+     0.8904
+    ],
+    "right and inside the first limit": 0.0,
+    "right and inside the dev limit": 0.0
+   },
+   "states from the exact code, closed form": {
+    "nearest is right": 1,
+    "ratio": [
+     0.5466,
+     0.7191,
+     0.8521
+    ],
+    "distance": [
+     0.3066,
+     0.3976,
+     0.4748
+    ]
+   },
+   "states from the written code, closed form": {
+    "nearest is right": 0.9767,
+    "ratio": [
+     0.757,
+     0.8688,
+     0.962
+    ],
+    "distance": [
+     0.4639,
+     0.5334,
+     0.6058
+    ]
+   }
+  }
+ },
+ "levels": {
+  "dev names": {
+   "1": {
+    "nearest is right": 0.0033,
+    "distance": 1.1501,
+    "ratio": 0.9935,
+    "bits": 6
+   },
+   "2": {
+    "nearest is right": 0.02,
+    "distance": 1.0889,
+    "ratio": 0.9887,
+    "bits": 12
+   },
+   "3": {
+    "nearest is right": 0.1267,
+    "distance": 1.0349,
+    "ratio": 0.9873,
+    "bits": 18
+   },
+   "6": {
+    "nearest is right": 0.6767,
+    "distance": 0.9331,
+    "ratio": 0.9679,
+    "bits": 36
+   },
+   "12": {
+    "nearest is right": 0.9933,
+    "distance": 0.804,
+    "ratio": 0.8762,
+    "bits": 72
+   },
+   "24": {
+    "nearest is right": 1.0,
+    "distance": 0.6749,
+    "ratio": 0.7628,
+    "bits": 144
+   }
+  },
+  "near names": {
+   "1": {
+    "nearest is right": 0.01,
+    "distance": 1.1476,
+    "ratio": 0.991,
+    "bits": 6
+   },
+   "2": {
+    "nearest is right": 0.0333,
+    "distance": 1.0787,
+    "ratio": 0.9856,
+    "bits": 12
+   },
+   "3": {
+    "nearest is right": 0.14,
+    "distance": 1.029,
+    "ratio": 0.9855,
+    "bits": 18
+   },
+   "6": {
+    "nearest is right": 0.72,
+    "distance": 0.9327,
+    "ratio": 0.9648,
+    "bits": 36
+   },
+   "12": {
+    "nearest is right": 0.99,
+    "distance": 0.8014,
+    "ratio": 0.8717,
+    "bits": 72
+   },
+   "24": {
+    "nearest is right": 1.0,
+    "distance": 0.671,
+    "ratio": 0.7767,
+    "bits": 144
+   }
+  },
+  "far names": {
+   "1": {
+    "nearest is right": 0.0,
+    "distance": 1.1696,
+    "ratio": 0.9923,
+    "bits": 6
+   },
+   "2": {
+    "nearest is right": 0.0167,
+    "distance": 1.0952,
+    "ratio": 0.9857,
+    "bits": 12
+   },
+   "3": {
+    "nearest is right": 0.0933,
+    "distance": 1.0525,
+    "ratio": 0.9878,
+    "bits": 18
+   },
+   "6": {
+    "nearest is right": 0.5967,
+    "distance": 0.9497,
+    "ratio": 0.972,
+    "bits": 36
+   },
+   "12": {
+    "nearest is right": 0.9533,
+    "distance": 0.8185,
+    "ratio": 0.8867,
+    "bits": 72
+   },
+   "24": {
+    "nearest is right": 0.99,
+    "distance": 0.6879,
+    "ratio": 0.7837,
+    "bits": 144
+   }
+  },
+  "withheld names": {
+   "1": {
+    "nearest is right": 0.0,
+    "distance": 1.1258,
+    "ratio": 0.9879,
+    "bits": 6
+   },
+   "2": {
+    "nearest is right": 0.0435,
+    "distance": 1.0746,
+    "ratio": 0.9857,
+    "bits": 12
+   },
+   "3": {
+    "nearest is right": 0.1739,
+    "distance": 1.0217,
+    "ratio": 0.9878,
+    "bits": 18
+   },
+   "6": {
+    "nearest is right": 0.6957,
+    "distance": 0.9194,
+    "ratio": 0.9635,
+    "bits": 36
+   },
+   "12": {
+    "nearest is right": 0.9783,
+    "distance": 0.7928,
+    "ratio": 0.8559,
+    "bits": 72
+   },
+   "24": {
+    "nearest is right": 0.9891,
+    "distance": 0.6634,
+    "ratio": 0.754,
+    "bits": 144
+   }
+  },
+  "seen names": {
+   "1": {
+    "nearest is right": 0.0133,
+    "distance": 1.1294,
+    "ratio": 0.9905,
+    "bits": 6
+   },
+   "2": {
+    "nearest is right": 0.05,
+    "distance": 1.0643,
+    "ratio": 0.9882,
+    "bits": 12
+   },
+   "3": {
+    "nearest is right": 0.1633,
+    "distance": 1.0159,
+    "ratio": 0.9838,
+    "bits": 18
+   },
+   "6": {
+    "nearest is right": 0.73,
+    "distance": 0.919,
+    "ratio": 0.967,
+    "bits": 36
+   },
+   "12": {
+    "nearest is right": 0.9733,
+    "distance": 0.7863,
+    "ratio": 0.8711,
+    "bits": 72
+   },
+   "24": {
+    "nearest is right": 1.0,
+    "distance": 0.6582,
+    "ratio": 0.7709,
+    "bits": 144
+   }
+  }
+ },
+ "selected": {
+  "train": {
+   "selected": {
+    "distance to the nearest kind": [
+     0.9297,
+     1.0479,
+     1.1131
+    ],
+    "ratio": [
+     0.9619,
+     0.9886,
+     0.9981
+    ]
+   },
+   "written real codes": {
+    "distance to the nearest kind": [
+     0.5739,
+     0.6571,
+     0.7182
+    ],
+    "ratio": [
+     0.682,
+     0.7594,
+     0.8843
+    ]
+   },
+   "distance of real codes to the middle of their category": [
+    0.5566,
+    0.7286,
+    0.9151
+   ],
+   "distance of selected codes to the middle of the category": [
+    0.9266,
+    1.1763,
+    1.3598
+   ],
+   "distance of two real codes of a category": [
+    0.7739,
+    1.0114,
+    1.216
+   ],
+   "distance of two selected codes of a category": [
+    0.7318,
+    0.9259,
+    1.163
+   ]
+  },
+  "dev": {
+   "selected": {
+    "distance to the nearest kind": [
+     0.9645,
+     1.0618,
+     1.1187
+    ],
+    "ratio": [
+     0.9645,
+     0.99,
+     0.9983
+    ]
+   },
+   "written real codes": {
+    "distance to the nearest kind": [
+     0.5999,
+     0.6733,
+     0.7332
+    ],
+    "ratio": [
+     0.6749,
+     0.7613,
+     0.8734
+    ]
+   },
+   "distance of real codes to the middle of their category": [
+    0.5202,
+    0.7512,
+    0.9498
+   ],
+   "distance of selected codes to the middle of the category": [
+    1.0416,
+    1.2622,
+    1.3971
+   ],
+   "distance of two real codes of a category": [
+    0.7495,
+    1.0359,
+    1.246
+   ],
+   "distance of two selected codes of a category": [
+    0.8072,
+    1.0383,
+    1.3368
+   ]
+  },
+  "near": {
+   "selected": {
+    "distance to the nearest kind": [
+     0.9731,
+     1.0626,
+     1.1171
+    ],
+    "ratio": [
+     0.9658,
+     0.9892,
+     0.9985
+    ]
+   },
+   "written real codes": {
+    "distance to the nearest kind": [
+     0.6044,
+     0.6718,
+     0.7316
+    ],
+    "ratio": [
+     0.6916,
+     0.771,
+     0.8755
+    ]
+   },
+   "distance of real codes to the middle of their category": [
+    0.552,
+    0.7105,
+    0.9149
+   ],
+   "distance of selected codes to the middle of the category": [
+    1.0565,
+    1.2198,
+    1.4094
+   ],
+   "distance of two real codes of a category": [
+    0.7635,
+    0.9942,
+    1.1972
+   ],
+   "distance of two selected codes of a category": [
+    0.8383,
+    1.0227,
+    1.2882
+   ]
+  },
+  "far": {
+   "selected": {
+    "distance to the nearest kind": [
+     0.982,
+     1.0742,
+     1.1259
+    ],
+    "ratio": [
+     0.9696,
+     0.99,
+     0.9984
+    ]
+   },
+   "written real codes": {
+    "distance to the nearest kind": [
+     0.6239,
+     0.6835,
+     0.7422
+    ],
+    "ratio": [
+     0.6825,
+     0.7754,
+     0.9
+    ]
+   },
+   "distance of real codes to the middle of their category": [
+    0.5114,
+    0.7483,
+    0.9389
+   ],
+   "distance of selected codes to the middle of the category": [
+    1.134,
+    1.3017,
+    1.4493
+   ],
+   "distance of two real codes of a category": [
+    0.6895,
+    1.0347,
+    1.2275
+   ],
+   "distance of two selected codes of a category": [
+    0.9104,
+    1.1755,
+    1.402
+   ]
+  }
+ },
+ "loss by level": {
+  "trained contexts": {
+   "1024 categories": [
+    8.277,
+    5.8592,
+    5.8046,
+    5.5394,
+    5.3046,
+    5.6597,
+    4.533,
+    5.4705,
+    5.1341,
+    5.4081,
+    4.8864,
+    4.7481,
+    3.8123,
+    4.921,
+    4.8713,
+    5.2245,
+    2.7584,
+    2.2898,
+    3.7307,
+    1.5182,
+    2.0906,
+    1.8177,
+    3.8062,
+    1.7567
+   ],
+   "512 categories": [
+    5.8332,
+    4.8254,
+    4.6442,
+    4.4726,
+    4.5769,
+    4.4011,
+    1.8804,
+    2.9741,
+    2.8801,
+    2.072,
+    2.3691,
+    2.2503,
+    2.1331,
+    2.2282,
+    2.6178,
+    2.5911,
+    2.7771,
+    1.9217,
+    2.1122,
+    2.0819,
+    3.2064,
+    2.9806,
+    2.2067,
+    3.2592
+   ],
+   "512 categories, equal exposure": [
+    3.8841,
+    3.9927,
+    3.8471,
+    3.9293,
+    4.0313,
+    3.7921,
+    2.2552,
+    2.8998,
+    2.482,
+    2.0648,
+    2.058,
+    2.3452,
+    2.3424,
+    2.0438,
+    2.47,
+    2.5749,
+    2.5231,
+    1.8773,
+    2.1653,
+    1.9967,
+    2.5489,
+    2.7796,
+    2.048,
+    2.9395
+   ],
+   "lists only": [
+    5.3979,
+    4.7777,
+    4.6356,
+    4.4706,
+    4.2962,
+    4.588,
+    3.8266,
+    4.3694,
+    4.2147,
+    4.3085,
+    4.0558,
+    4.0592,
+    3.4337,
+    4.0637,
+    4.1012,
+    4.2649,
+    2.5625,
+    2.2175,
+    3.3902,
+    1.3653,
+    1.906,
+    1.9854,
+    3.5287,
+    0.4471
+   ],
+   "no prompt": [
+    4.0925,
+    5.3899,
+    5.0763,
+    4.8796,
+    4.6273,
+    4.898,
+    4.0466,
+    4.76,
+    4.6102,
+    4.6904,
+    4.4958,
+    4.5778,
+    3.6293,
+    4.4881,
+    4.3098,
+    4.5692,
+    3.1761,
+    2.7047,
+    3.8119,
+    4.1886,
+    3.6259,
+    1.8151,
+    4.3814,
+    2.0361
+   ]
+  },
+  "trained kinds": {
+   "1024 categories": [
+    7.724,
+    4.4955,
+    5.0861,
+    4.6891,
+    4.9905,
+    4.9172,
+    3.8717,
+    4.4805,
+    4.2851,
+    4.559,
+    4.3528,
+    4.1442,
+    3.5231,
+    4.36,
+    4.5225,
+    4.5125,
+    2.4439,
+    2.1432,
+    3.56,
+    1.3556,
+    1.8167,
+    1.7502,
+    3.4651,
+    1.4645
+   ],
+   "512 categories": [
+    6.5737,
+    5.0425,
+    4.9491,
+    4.3803,
+    4.8487,
+    4.0054,
+    2.0976,
+    2.9614,
+    2.753,
+    2.3411,
+    2.2357,
+    2.3271,
+    2.0704,
+    2.4047,
+    2.6346,
+    2.6026,
+    2.7365,
+    1.7771,
+    2.1855,
+    2.1503,
+    3.0764,
+    3.0481,
+    2.2723,
+    3.136
+   ],
+   "512 categories, equal exposure": [
+    4.1081,
+    4.0711,
+    3.9149,
+    3.8972,
+    4.0949,
+    3.8816,
+    2.6242,
+    2.8201,
+    2.5442,
+    1.86,
+    2.1896,
+    2.3862,
+    2.1602,
+    2.012,
+    2.6189,
+    2.6831,
+    2.5475,
+    2.0102,
+    2.2518,
+    1.9493,
+    2.519,
+    2.7209,
+    1.9791,
+    2.7821
+   ],
+   "lists only": [
+    5.8673,
+    4.3577,
+    4.7646,
+    4.4211,
+    4.5932,
+    4.3879,
+    3.6503,
+    4.0788,
+    4.0455,
+    4.1469,
+    4.1262,
+    3.971,
+    3.3525,
+    4.1547,
+    4.1912,
+    4.2141,
+    2.3812,
+    2.2116,
+    3.6344,
+    1.3216,
+    1.7174,
+    2.3672,
+    3.6712,
+    0.3162
+   ],
+   "no prompt": [
+    4.1471,
+    5.3682,
+    5.2202,
+    4.9596,
+    4.875,
+    5.1103,
+    4.0005,
+    4.8579,
+    4.4036,
+    4.6295,
+    4.5054,
+    4.8545,
+    3.8697,
+    4.2517,
+    4.2066,
+    4.9459,
+    3.397,
+    2.924,
+    3.6912,
+    4.15,
+    3.4372,
+    1.951,
+    4.4576,
+    2.0546
+   ]
+  },
+  "new kinds": {
+   "1024 categories": [
+    7.368,
+    4.7397,
+    5.1973,
+    4.5633,
+    4.7489,
+    4.7914,
+    4.0848,
+    4.8461,
+    4.4312,
+    4.5924,
+    4.3489,
+    4.4144,
+    3.5599,
+    4.3931,
+    4.5643,
+    4.6496,
+    2.7374,
+    2.1288,
+    3.6018,
+    1.3547,
+    1.9998,
+    1.9115,
+    3.5716,
+    1.6934
+   ],
+   "512 categories": [
+    5.9202,
+    4.6948,
+    4.5717,
+    4.3547,
+    4.4466,
+    4.219,
+    1.8984,
+    2.9507,
+    2.8429,
+    1.9588,
+    2.2659,
+    2.2085,
+    2.2456,
+    2.2137,
+    2.688,
+    2.5262,
+    2.6597,
+    1.9303,
+    2.2027,
+    2.0166,
+    3.1402,
+    2.8951,
+    2.2986,
+    3.173
+   ],
+   "512 categories, equal exposure": [
+    3.9469,
+    3.9545,
+    3.91,
+    3.9228,
+    3.9933,
+    3.9024,
+    2.2523,
+    2.7626,
+    2.5552,
+    2.1433,
+    1.9875,
+    2.6197,
+    2.3668,
+    2.1399,
+    2.5295,
+    2.6344,
+    2.6232,
+    1.8445,
+    2.1975,
+    2.08,
+    2.549,
+    2.9102,
+    2.1358,
+    2.9565
+   ],
+   "lists only": [
+    5.4705,
+    4.429,
+    4.541,
+    4.155,
+    4.3915,
+    4.3641,
+    3.6315,
+    4.3457,
+    4.1581,
+    4.1539,
+    4.051,
+    3.9991,
+    3.4086,
+    4.0134,
+    4.2321,
+    4.2206,
+    2.5861,
+    2.2242,
+    3.427,
+    1.3049,
+    1.8518,
+    1.977,
+    3.5258,
+    0.5012
+   ],
+   "no prompt": [
+    4.1445,
+    5.3023,
+    5.415,
+    4.906,
+    4.7437,
+    4.707,
+    4.1325,
+    4.7595,
+    4.6915,
+    4.6029,
+    4.7041,
+    4.6193,
+    3.7256,
+    4.4658,
+    4.3748,
+    4.7484,
+    3.1871,
+    2.811,
+    3.8122,
+    4.3274,
+    3.6342,
+    1.8422,
+    4.5667,
+    2.1096
+   ]
+  },
+  "categories without a trained kind": {
+   "1024 categories": [
+    7.0347,
+    4.651,
+    5.5195,
+    4.4673,
+    4.4396,
+    4.6461,
+    3.7207,
+    4.7583,
+    4.5333,
+    4.3435,
+    4.1601,
+    4.2129,
+    3.6616,
+    4.2766,
+    4.3558,
+    4.5953,
+    2.5009,
+    2.1973,
+    3.4677,
+    1.4426,
+    2.1481,
+    1.9338,
+    3.8502,
+    1.6663
+   ],
+   "512 categories": [
+    4.4827,
+    4.3951,
+    4.3896,
+    4.1411,
+    4.2626,
+    4.2775,
+    1.8182,
+    2.9055,
+    2.9177,
+    1.943,
+    2.3604,
+    2.269,
+    2.3297,
+    2.336,
+    2.848,
+    2.4556,
+    2.7258,
+    1.9513,
+    2.1446,
+    1.9143,
+    3.0521,
+    2.9497,
+    2.3254,
+    3.2517
+   ],
+   "512 categories, equal exposure": [
+    3.5002,
+    3.8396,
+    4.0169,
+    3.7801,
+    3.8739,
+    3.9865,
+    2.2155,
+    2.8841,
+    2.5056,
+    1.9933,
+    1.9718,
+    2.6842,
+    2.5881,
+    2.2027,
+    2.4316,
+    2.6343,
+    2.5628,
+    1.9263,
+    2.2762,
+    2.1481,
+    2.6905,
+    2.8268,
+    2.3579,
+    3.015
+   ],
+   "lists only": [
+    5.9307,
+    4.3607,
+    4.6805,
+    4.3316,
+    4.1315,
+    4.3272,
+    3.5543,
+    4.392,
+    4.2015,
+    4.0403,
+    4.0815,
+    3.9833,
+    3.3539,
+    4.0533,
+    4.2234,
+    4.1164,
+    2.4404,
+    2.2385,
+    3.3039,
+    1.3785,
+    1.7495,
+    2.1231,
+    3.5744,
+    0.509
+   ],
+   "no prompt": [
+    4.2796,
+    5.3095,
+    5.6369,
+    4.8654,
+    4.749,
+    4.7485,
+    3.9908,
+    4.7285,
+    4.6987,
+    4.4852,
+    4.7451,
+    4.5931,
+    3.8547,
+    4.5518,
+    4.5796,
+    4.4747,
+    3.2383,
+    2.7519,
+    3.8162,
+    4.3607,
+    3.5507,
+    1.9303,
+    4.4786,
+    2.1047
+   ]
+  }
+ }
+}
