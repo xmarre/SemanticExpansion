@@ -1,0 +1,107 @@
+{
+ "commit": "33b646918024e3302e0502857e3782c68af302a7",
+ "uncommitted_changes": false,
+ "torch": "2.16.0+cu132",
+ "settings": {
+  "form": "joint",
+  "rows": 4,
+  "steps": 2000,
+  "categories": 8,
+  "names": 8,
+  "rate": 0.0003,
+  "noise": 0.15,
+  "requests": 12,
+  "answers": 8,
+  "levels": [
+   6,
+   12,
+   24
+  ],
+  "keeps": 0.9,
+  "entries": 64,
+  "sizes": [
+   512
+  ],
+  "select_steps": 12000,
+  "select_minutes": 7.0,
+  "select_batch": 128,
+  "targets": 8,
+  "select_rate": 0.001,
+  "dropout": 0.3,
+  "width": 1024,
+  "temperatures": [
+   1.0,
+   0.7,
+   0.5
+  ],
+  "seeds": 32,
+  "judged": 48,
+  "share": 0.5,
+  "kinds": 4,
+  "seed": 0
+ },
+ "limit_minutes": 29.5,
+ "stopped": null,
+ "phases": {
+  "loaded": 6.0,
+  "expectations read": 13.8,
+  "names read": 41.3,
+  "states saved": 42.3,
+  "codes fitted": 47.7,
+  "density, margins and code levels measured": 50.0,
+  "selector trained: 1024 categories": 111.2,
+  "selector trained: 512 categories": 166.5,
+  "selector trained: 512 categories, equal exposure": 196.0,
+  "selector trained: lists only": 251.6,
+  "selector trained: no prompt": 312.4,
+  "selection trained": 312.5,
+  "choice judged in codes": 328.4,
+  "compiled": 339.2,
+  "construction needs 0.172 s for a step and gets 2000 steps": 350.5,
+  "construction step 200 of 2000": 373.9,
+  "construction step 400 of 2000": 407.0,
+  "construction step 600 of 2000": 440.7,
+  "construction step 800 of 2000": 474.4,
+  "construction step 1000 of 2000": 507.5,
+  "construction step 1200 of 2000": 541.3,
+  "construction step 1400 of 2000": 575.4,
+  "construction step 1600 of 2000": 610.4,
+  "construction step 1800 of 2000": 643.8,
+  "construction step 2000 of 2000": 677.6,
+  "construction judged": 682.9,
+  "main selection judged": 718.1,
+  "words of the encoder judged": 727.9,
+  "reader checked": 744.1,
+  "other arms judged": 777.3,
+  "end": 789.0
+ },
+ "peak_allocated_gb": 21.98,
+ "peak_reserved_gb": 38.3,
+ "runtime": {
+  "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "software": {
+   "python": "3.12.13",
+   "torch": "2.16.0+cu132",
+   "cuda": "13.2",
+   "transformers": "5.27.1"
+  },
+  "encoder precision": "torch.bfloat16",
+  "fusion precision": "torch.bfloat16",
+  "encoder attention": "sdpa",
+  "sdpa kernels": {
+   "flash": true,
+   "mem_efficient": true,
+   "math": true
+  },
+  "trainable values in encoder and fusion": 0,
+  "fixed prompt length": 14,
+  "activation checkpointing": false
+ },
+ "compilation": {
+  "used": false,
+  "same states": 0.9995430707931519,
+  "same gradients": 0.9930830001831055,
+  "seconds": 9.6
+ },
+ "constructor_peak_reserved_gb": 33.26
+}

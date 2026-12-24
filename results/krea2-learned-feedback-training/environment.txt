@@ -1,0 +1,12 @@
+GPU: NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB
+Driver: 621.40
+CUDA (torch build): 13.2
+torch: 2.16.0+cu132
+transformers: 5.27.1
+Python: 3.12.13
+System: Ubuntu 22.04 under WSL2
+Code: commit 33b646918024e3302e0502857e3782c68af302a7, no local changes
+Start: 2026-12-24 23:00:52 CET
+End: 2026-12-24 23:15:10 CET
+Process: exit 0, 858.2 s wall time with loading; 789.5 s in time.json
+Not in this folder: all-draws.json. "diagnosis draws" failed on the CPU because selectors.pt holds CUDA tensors and is loaded without map_location. diagnosis.json was made without it.

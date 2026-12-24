@@ -1,0 +1,417 @@
+{
+ "removed": {},
+ "splits": {
+  "train": {
+   "categories": 1024,
+   "requests": 4325,
+   "names": 13845,
+   "different names": 11796,
+   "names that training never sees": 2002,
+   "listed names by exposure": {
+    "seen": 10067,
+    "absent": 1223,
+    "related": 506
+   }
+  },
+  "dev": {
+   "categories": 41,
+   "requests": 199,
+   "names": 564,
+   "different names": 562,
+   "names that training never sees": 464,
+   "listed names by exposure": {
+    "absent": 336,
+    "seen": 99,
+    "related": 127
+   }
+  },
+  "near": {
+   "categories": 70,
+   "requests": 330,
+   "names": 938,
+   "different names": 919,
+   "names that training never sees": 799,
+   "listed names by exposure": {
+    "absent": 585,
+    "related": 197,
+    "seen": 137
+   }
+  },
+  "far": {
+   "categories": 87,
+   "requests": 323,
+   "names": 1201,
+   "different names": 1153,
+   "names that training never sees": 1070,
+   "listed names by exposure": {
+    "absent": 749,
+    "related": 280,
+    "seen": 124
+   }
+  }
+ },
+ "used most often": [
+  [
+   "lavender",
+   5
+  ],
+  [
+   "satay skewer",
+   5
+  ],
+  [
+   "turntable",
+   5
+  ],
+  [
+   "lily of valley",
+   4
+  ],
+  [
+   "sunflower",
+   4
+  ],
+  [
+   "marigold",
+   4
+  ],
+  [
+   "peanut",
+   4
+  ],
+  [
+   "pierogi",
+   4
+  ],
+  [
+   "hummu",
+   4
+  ],
+  [
+   "baba ganoush",
+   4
+  ],
+  [
+   "kimchi",
+   4
+  ],
+  [
+   "coupe",
+   4
+  ],
+  [
+   "amphora",
+   4
+  ],
+  [
+   "turtleneck",
+   4
+  ],
+  [
+   "joystick",
+   4
+  ],
+  [
+   "pyramid",
+   4
+  ],
+  [
+   "beech",
+   4
+  ],
+  [
+   "cleaver",
+   4
+  ],
+  [
+   "saddle",
+   4
+  ],
+  [
+   "caracal",
+   3
+  ]
+ ],
+ "share of the 20 most used names": 0.0069,
+ "training categories that hold the phrase of a test category": [],
+ "names after requests": 16761,
+ "names that are categories themselves": [
+  "bell",
+  "bridge",
+  "bug",
+  "coin",
+  "dip",
+  "glove",
+  "honey",
+  "landscape",
+  "microphone",
+  "pancake",
+  "pillow",
+  "swimsuit",
+  "tea",
+  "toy",
+  "wine"
+ ],
+ "not detected by rules": [
+  "two names for one kind",
+  "invented names",
+  "wrong members that the encoder also accepts",
+  "kinds that all lists leave out"
+ ],
+ "member check": {
+  "limit": 0.12460458278656006,
+  "set": {
+   "keeps_right": 0.9636363636363636,
+   "accepts_wrong": 0.1095959595959596,
+   "categories": 66,
+   "by_kind": {
+    "right": {
+     "accepted": 318,
+     "pairs": 330,
+     "interval": [
+      0.94174806127636,
+      0.9788861376943232
+     ]
+    },
+    "related": {
+     "accepted": 46,
+     "pairs": 220,
+     "interval": [
+      0.16486627511070884,
+      0.2592907629309873
+     ]
+    },
+    "unrelated": {
+     "accepted": 2,
+     "pairs": 198,
+     "interval": [
+      0.0017976874582221747,
+      0.031453756578465164
+     ]
+    }
+   }
+  },
+  "test": {
+   "keeps_right": 0.9833333333333333,
+   "accepts_wrong": 0.09214369158878505,
+   "categories": 72,
+   "by_kind": {
+    "right": {
+     "accepted": 354,
+     "pairs": 360,
+     "interval": [
+      0.9673709308098855,
+      0.9927174008910149
+     ]
+    },
+    "related": {
+     "accepted": 40,
+     "pairs": 256,
+     "interval": [
+      0.12009616834901005,
+      0.1984893758625268
+     ]
+    },
+    "unrelated": {
+     "accepted": 6,
+     "pairs": 214,
+     "interval": [
+      0.012279220305756677,
+      0.05458505492013144
+     ]
+    }
+   }
+  },
+  "passed": true,
+  "harder groups": {
+   "set": {
+    "close": {
+     "accepted": 18,
+     "pairs": 51,
+     "interval": [
+      0.24203178772898637,
+      0.4772117701444585
+     ]
+    },
+    "invented": {
+     "accepted": 29,
+     "pairs": 60,
+     "interval": [
+      0.37143998038447323,
+      0.5965038314458098
+     ]
+    },
+    "attribute": {
+     "accepted": 13,
+     "pairs": 31,
+     "interval": [
+      0.26882627622322763,
+      0.5820265686733266
+     ]
+    },
+    "ambiguous": {
+     "accepted": 22,
+     "pairs": 27,
+     "interval": [
+      0.6493802093053334,
+      0.9240637956841797
+     ]
+    },
+    "valid": {
+     "accepted": 21,
+     "pairs": 24,
+     "interval": [
+      0.7077268034920103,
+      0.9650466651662817
+     ]
+    }
+   },
+   "test": {
+    "close": {
+     "accepted": 21,
+     "pairs": 50,
+     "interval": [
+      0.30138437701979237,
+      0.5460108369323096
+     ]
+    },
+    "invented": {
+     "accepted": 32,
+     "pairs": 60,
+     "interval": [
+      0.41969560452417864,
+      0.6444164115164486
+     ]
+    },
+    "attribute": {
+     "accepted": 12,
+     "pairs": 31,
+     "interval": [
+      0.24077485846609248,
+      0.5504433740305479
+     ]
+    },
+    "ambiguous": {
+     "accepted": 17,
+     "pairs": 27,
+     "interval": [
+      0.4533598163098671,
+      0.7833830692639201
+     ]
+    },
+    "valid": {
+     "accepted": 19,
+     "pairs": 24,
+     "interval": [
+      0.6108606526401013,
+      0.9141145875681924
+     ]
+    }
+   }
+  }
+ },
+ "removed by the amendment": [
+  {
+   "category": "a stinging insect",
+   "request": "a stinging insect of European forests",
+   "left": [
+    "common yellowjacket"
+   ]
+  },
+  {
+   "category": "a stinging insect",
+   "name": "red wood ant",
+   "only from": null
+  },
+  {
+   "category": "a stinging insect",
+   "name": "carpenter ant",
+   "only from": null
+  },
+  {
+   "category": "a stinging insect",
+   "name": "weaver ant",
+   "only from": null
+  },
+  {
+   "category": "a cuckoo or nightjar",
+   "name": "oilbird",
+   "only from": null
+  },
+  {
+   "category": "a paper type",
+   "request": "a paper type written on before printing",
+   "left": [
+    "papyrus sheet"
+   ]
+  },
+  {
+   "category": "a paper type",
+   "name": "vellum",
+   "only from": null
+  },
+  {
+   "category": "a paper type",
+   "name": "parchment",
+   "only from": null
+  },
+  {
+   "category": "a drill bit",
+   "name": "tile bit",
+   "only from": "a drill bit used for brick and stone"
+  },
+  {
+   "category": "a drill bit",
+   "name": "glass bit",
+   "only from": "a drill bit used for brick and stone"
+  },
+  {
+   "category": "a gym exercise",
+   "name": "rowing machine",
+   "only from": null
+  },
+  {
+   "category": "a table game",
+   "name": "darts",
+   "only from": null
+  },
+  {
+   "category": "a table game",
+   "name": "slot machine",
+   "only from": null
+  },
+  {
+   "category": "a traffic sign",
+   "name": "billboard",
+   "only from": null
+  },
+  {
+   "category": "a traffic sign",
+   "name": "traffic light",
+   "only from": null
+  },
+  {
+   "category": "a pill or dosage form",
+   "request": "a pill or dosage form applied on the skin",
+   "left": [
+    "ointment"
+   ]
+  },
+  {
+   "category": "a pill or dosage form",
+   "name": "injection vial",
+   "only from": null
+  },
+  {
+   "category": "a pill or dosage form",
+   "name": "cream tube",
+   "only from": null
+  }
+ ],
+ "ready": {
+  "training categories": true,
+  "near categories": true,
+  "far categories": true,
+  "member check": true
+ }
+}
