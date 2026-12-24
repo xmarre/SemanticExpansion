@@ -16,9 +16,20 @@ Review branch base: PR 4 head (`995da36444f6499778af58a763e6ef8cbe65137f`). PR 3
 
 ## Directory Layout
 
-- `review/INDEPENDENT_REVIEW.md` — Complete review deliverable (Sections I–XI) *(in progress)*.
-- `review/scripts/` — Pure-Python CPU diagnostic and statistical reproduction scripts *(in progress)*.
-- `review/tests/` — Executable synthetic counterexamples and defect reproduction tests *(in progress)*.
+- [`INDEPENDENT_REVIEW.md`](INDEPENDENT_REVIEW.md) — Complete review deliverable (Sections I–XI).
+- `scripts/npz_reader.py` — Pure-Python `.npy`/`.npz` parser (no `numpy` required).
+- `scripts/audit_latent_kinds.py` — Independent statistical, PCA/collinearity, border-sink, and Westfall-Young permutation audit of `krea2-latent-kinds`.
+- `scripts/audit_other_experiments.py` — Independent audit of `gap-check` (v1/v2 + evaluator FN sensitivity), `second-gap-check`, `scene-settings`, `scene-repetition`, `early-composition`, PR 3 metrics/CIs, and `shifted_sigmas`/BF16 schedules.
+- `tests/test_counterexamples.py` — Pure-Python `unittest` suite (5/5 PASS) reproducing key methodological and code defects.
+
+## Quick Verification Commands (Python 3.12 Stdlib Only)
+
+```bash
+python3 -m unittest discover -s review/tests -v
+python3 review/scripts/audit_latent_kinds.py .
+```
+
+(`audit_other_experiments.py` takes a directory containing `pr1/`, `pr2/`, `pr3/`, `pr4/` checkouts.)
 
 ## Scope & Constraints
 
