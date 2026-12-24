@@ -6,6 +6,8 @@ Status: stage 1 was run without new images and stopped by its rule: [not detecta
 
 `tropical plants` stays in the text of every step and every arm.
 
+**Later reassessment:** the three explanations are kept below as they were. They mix several questions, and none of them has to be decided before a mechanism is built. See the [model of semantic selection](../architecture/semantic-selection-model.md).
+
 ## Three explanations
 
 | | Explanation | It is a statement about |
@@ -31,7 +33,7 @@ Status: stage 1 was run without new images and stopped by its rule: [not detecta
 | B and C | No, they are compatible. C describes the result, B what a change needs |
 | C as a learned distribution, or as an effect of the distillation of Turbo | Yes, with Raw |
 
-Existing evidence on C, 8 seeds each, not a new test: the tall default plant is in 8 of 8 Turbo images and in 2 of 8 Raw images. So this *default* belongs mostly to Turbo. Raw shows no more of the missing plants, so the *absence* of the others is not explained by distillation alone. 24 Raw images for a firmer statement cost about 31 minutes, and they would not say whether A or B holds.
+Existing evidence on C, 8 seeds each, not a new test: the tall default plant is in 8 of 8 Turbo images and in 2 of 8 Raw images. So this *default* is much stronger in Turbo. The two differ in weights, steps, guidance and schedule, so distillation is one possible cause and not shown. Raw shows no more of the missing plants, so the *absence* of the others is not explained by distillation alone. 24 Raw images for a firmer statement cost about 31 minutes, and they would not say whether A or B holds.
 
 ## Why the obvious dose test does not decide
 

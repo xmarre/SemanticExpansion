@@ -4,6 +4,20 @@ Evidence class: empirical result for one category, one model and four settings. 
 
 **Result: undecided by the fixed rule.** Three missing plants are confirmed, each in one of 32 setting images. The rule needs at least 4 for "context changes coverage" and at most 1 for "plant set is fixed". The tall banana-like plant stays in 31 of 32 setting images although the scene changes completely.
 
+## Corrected reading
+
+Added after an independent review. The verdict stays **undecided**. `analysis.json` holds the first outcome, `analysis_corrected.json` the corrected one.
+
+The code used one fixed set of missing plants for both levels of labels. The set is now derived from the gap check at the level of each reading. For confirmed plants it is the same 17. When probable plants count everywhere, coconut palm joins, because it is probable by name, and calathea leaves, because it is probable in a generic image.
+
+| Reading | First outcome | Corrected |
+|---|---|---|
+| Confirmed plants (decides) | undecided | undecided |
+| With probable plants (sensitivity) | undecided | **context changes coverage** |
+
+- The sensitivity result changes because calathea no longer counts in the control, which then has 1 missing plant and not 2. Coconut palm appears in no image and has no effect.
+- **This is a weak hint and no result.** One label in the control decides it. Four of the five plants come from the greenhouse and the fifth, a banana, from the farm. The labels are not blind to the setting. It does not reopen the follow-up.
+
 ## Setup
 
 - `tropical plants` with four setting phrases and one control phrase, seeds 16 to 23, 40 images, none failed.
@@ -22,7 +36,7 @@ Evidence class: empirical result for one category, one model and four settings. 
 | on a farm | 8 | banana 1 | none | none |
 
 - The *anchor* is the tall banana-like plant. All three definitions of it lead to the same verdict: 30, 31 and 31 of 32.
-- Counting probable plants as well also gives "undecided".
+- Counting probable plants as well gave "undecided" in the first analysis. See the corrected reading.
 - Coconut palm is neither confirmed nor probable in any image, also on the beach. Palm fronds stay ambiguous there.
 - Living-room images contain potted plants outside the list, for example fiddle-leaf-like plants. The context therefore changes the plants to some degree. The list does not count them.
 - No image was marked as too small to label. The [identity judge](krea2-pilot-judge.md) names a plant in only 2 of 40 images. It misses most plants in wide scenes, so this is no evidence of absence.
@@ -58,5 +72,5 @@ The [scene distance](krea2-scene-repetition.md#images-and-measure) is the raw va
 ## Reproduction
 
 ```
-python -m semantic_expansion.setting_check results/krea2-scene-settings/blind_labels.jsonl results/krea2-scene-settings/blind_key.json --distances results/krea2-scene-settings/distances.npz --output results/krea2-scene-settings/analysis.json
+python -m semantic_expansion.setting_check results/krea2-scene-settings/blind_labels.jsonl results/krea2-scene-settings/blind_key.json --distances results/krea2-scene-settings/distances.npz --output results/krea2-scene-settings/analysis_corrected.json
 ```

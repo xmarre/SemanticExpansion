@@ -6,12 +6,28 @@ Evidence class: exploratory, one category, 16 seeds per arm, labels blind to the
 
 **The clearest observation:** the scene follows the early text completely, such as a church, an office or a dune, and the later generic text still puts the tall banana-like plant into 14 of the 16 images. The default plant does not need the default scene, and it does not need the category in the first two steps.
 
+## Corrected reading
+
+Added after an independent review. The first outcome above and in `analysis.json` is unchanged. The corrected values are in `analysis_corrected.json`.
+
+| Point | First outcome | Corrected |
+|---|---|---|
+| `plants`: the bromeliad is the pineapple that the early text named | 2 of 16, `undecided` | **1 of 16, `fails`** |
+| `plants`, with probable plants | 5 of 16 | 4 of 16, `undecided` |
+| Random control | `weak` | **weak and damaging**: 0.43 of the latent change, and 7 of 16 images with reduced quality. The single word hid the damage |
+| `random`: images with a new plant and good quality | not reported | 2 of 5 |
+| `scenes`: images that the category filter lets count | 2 of 16, given only in the table | The filter leaves 2 of 16. Without the filter the count is also 0 of 16 |
+
+- **The pair is now `fails` and `fails`.** By the table of the protocol this is evidence against this strategy: scene texts in steps 0 to 1. It is no evidence against other interventions in these steps.
+- **`scenes` is a poor test of early diversity by itself.** It takes the category out of the first steps, and 14 of 16 images keep it only in part. `random` keeps the category and gives 5 of 16, but it is not matched, it damages images, and the gain over the unchanged images is not significant. Whether a well-matched disturbance of the first steps widens coverage is **open**.
+- No other early text names a listed plant or a group that contains one. Durian belongs to the family of hibiscus and cacao, and allamanda to that of frangipani, but none of these appeared as new in those images. The one new genus outside the list, Aglaonema, is not in the family of its early text, coleus.
+
 ## Setup
 
 - 48 images, seeds 16 to 31, code at `620ed37` ([PR 3](https://github.com/xmarre/SemanticExpansion/pull/3)), none failed. Krea 2 Turbo in BF16, 1024×1024, 8 steps, guidance 0, `mu` 1.15, scaled FP8 text encoder, NVIDIA RTX PRO 6000 Blackwell. 8.5 s per image on average.
 - Text states before fusion are replaced in steps 0 to 1. All checks passed: the written state arrived exactly, and steps 2 to 7 read the unchanged generic state.
 - One vision model labeled 64 shuffled images: the new ones and the 16 unchanged ones. The hash of the key was sent first, and the analysis code was committed before the key was applied. The labeler had seen in shared notes that a test of early composition was approved. It did not know the arms.
-- Data: `results/krea2-early-composition/`. Recompute with `python -m semantic_expansion.early_composition results/krea2-early-composition`.
+- Data: `results/krea2-early-composition/`. Recompute both readings with `python -m semantic_expansion.early_composition results/krea2-early-composition`. The code that wrote `analysis.json` is at `995da36`.
 
 ## Counts
 
@@ -19,7 +35,7 @@ Evidence class: exploratory, one category, 16 seeds per arm, labels blind to the
 
 | Of 16 images | Unchanged | Scenes | Random | Unlisted plants |
 |---|---|---|---|---|
-| **New listed plant, confirmed** | | **0** | **5** | **2** |
+| **New listed plant, confirmed** (first outcome) | | **0** | **5** | **2** |
 | Kinds | | none | calathea 2, Heliconia, ti plant, fan palm | bromeliad, croton |
 | New, with probable | | 0 | 7 | 5 |
 | Kinds, with probable | | none | ti plant 5, calathea 2, Heliconia | ti plant 3, bromeliad, croton |

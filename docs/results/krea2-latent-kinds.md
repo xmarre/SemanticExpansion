@@ -6,6 +6,32 @@ Evidence class: exploratory and correlational. One category, 24 existing images,
 
 **Scope:** this ends the linear projection after blocks 8, 10 and 12 in steps 1 to 3. It is no evidence that information about subordinate kinds is missing elsewhere in the model, or here in another form.
 
+## Revised interpretation
+
+Added after an independent review. The stop, the rules and every number in `analysis.json` stay. `analysis_corrected.json` adds the values below. The measurement is not reopened.
+
+**The seven components are mostly one shared quantity.** This is the main limit of the instrument.
+
+| After block 10, step 2, mean | Value |
+|---|---|
+| Share of the first axis over the seven standardized components | 67% (43% to 95% over all nine places) |
+| Correlation of Monstera with cacao / lantana / tulip / pine / bicycle | 0.80 / -0.75 / -0.76 / -0.86 / -0.85 |
+| Cosine of the same directions | -0.17 / -0.35 / -0.24 / -0.39 / -0.37 |
+| Pairs that correlate more strongly than their directions | 18 of 21 |
+
+- **Part of this is built in.** Each direction is a contrast with the other names. The components, scaled by the length of their directions, sum to zero for every seed. Negative relations between some directions are therefore certain.
+- **Part of it is not.** The components correlate far more than the directions do. Generic images differ mainly along a few strong axes, and most directions pick up the same one.
+- **The controls are not independent.** The high value of the bicycle (0.70) is mainly the mirror of the low value of Monstera, and it does not mean that a bicycle is detected. The stop does not depend on this: Monstera fails the test without any control.
+- **A stable direction is not a decoder.** The direction shows what a name changes. It would separate natural images well only if the other variation were small along it, and here it is large. Whether a decoder that accounts for this variation would work is not tested, so the failure does not show that Monstera is absent from these states.
+
+**Highest positions.** The raw value over the highest 5% of positions is biased to the outer border: 25.6% of these positions for Monstera and 22.2% for cacao, against 6.2% for an even spread. Centering each position over the seeds removes most of it (7.2% and 7.7%). The border does not explain the failure at this place: without it, the Monstera areas are 0.35 for the mean (before 0.35) and 0.49 for the highest positions (before 0.48). The position values at other places are not in the repository, so nothing is claimed for them.
+
+**The exception after block 12, step 3** (area 0.77, single p = 0.016) does not hold as the best of 18 values: p = 0.16 with shuffled labels, which keeps the dependence between the values.
+
+**Two different divisors.** The table of natural variation divides by the whole change that a name causes along its direction. This matches the component, which is a plain projection. The contrasted change is another quantity. With it the ratios are 0.27 for Monstera, 0.41, 0.10 and 0.22 for cacao, papaya and lantana, and 0.25, 0.75 and 0.37 for tulip, pine tree and bicycle. The conclusion is the same: the missing plants do not vary more than unrelated things.
+
+**Correction:** the correlations with scene features use the 23 images with a clear label, not 24.
+
 ## Setup
 
 - Krea 2 Turbo, code at `494afba` ([PR 3](https://github.com/xmarre/SemanticExpansion/pull/3)). The 24 generic runs of the [gap check](krea2-gap-check.md), seeds 16 to 39, were replayed. All 24 image hashes are equal to the stored ones.
@@ -38,7 +64,7 @@ Evidence class: exploratory and correlational. One category, 24 existing images,
 
 Yes, more than with the plant.
 
-| Correlation over 24 images | Monstera component | Monstera shown |
+| Rank correlation over 23 images | Monstera component | Monstera shown |
 |---|---|---|
 | First axis of the scene distances | **0.61** | 0.07 |
 | Brightness of the upper image | **-0.57** | -0.11 |
@@ -94,6 +120,7 @@ Monstera has 0.31. The missing plants do not vary more than unrelated things, so
 | Other kinds are weakly present in generic runs (explanation A) | Open. The instrument failed its calibration, so it cannot test this |
 | Other kinds need added computation (B), or the default is a dominant mode of the distribution (C) | Open. Nothing here favors either |
 | Stage 2 and stage 3 of the protocol | Not permitted by the rule. No causal test is proposed |
+| Engineering of a mechanism that adds a choice | Not affected. It does not need explanation A ([model](../architecture/semantic-selection-model.md)) |
 
 The missing plants must not be read with this instrument, because it does not work for the one plant where the answer is known.
 
@@ -102,5 +129,5 @@ The missing plants must not be read with this instrument, because it does not wo
 `results/krea2-latent-kinds/`: components for all blocks and steps, labels, marked regions, the analysis, and the values at every position for the primary place. The position values of the other eight places are not in the repository because of their size, and no result here uses them.
 
 ```
-python -m semantic_expansion.latent_kinds results/krea2-latent-kinds/components.turbo.json results/krea2-latent-kinds/monstera_labels.json --regions results/krea2-latent-kinds/regions.jsonl --positions results/krea2-latent-kinds/positions.block10-step2.npz --scenes results/krea2-scene-repetition --output analysis.json
+python -m semantic_expansion.latent_kinds results/krea2-latent-kinds/components.turbo.json results/krea2-latent-kinds/monstera_labels.json --regions results/krea2-latent-kinds/regions.jsonl --positions results/krea2-latent-kinds/positions.block10-step2.npz --scenes results/krea2-scene-repetition --output results/krea2-latent-kinds/analysis_corrected.json
 ```
