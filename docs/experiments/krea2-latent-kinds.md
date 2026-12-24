@@ -31,9 +31,9 @@ Status: stage 1 was run without new images and stopped by its rule: [not detecta
 | A and B | Only in one direction. A success of A is positive evidence. A failure supports B only as far as the method is known to detect weak kinds |
 | A and C | No, they are compatible. A dominant mode can exist while other kinds are weakly present |
 | B and C | No, they are compatible. C describes the result, B what a change needs |
-| C as a learned distribution, or as an effect of the distillation of Turbo | Yes, with Raw |
+| C in the base model, or introduced between Raw and Turbo | Yes, with Raw. Post-training and distillation stay mixed |
 
-Existing evidence on C, 8 seeds each, not a new test: the tall default plant is in 8 of 8 Turbo images and in 2 of 8 Raw images. So this *default* is much stronger in Turbo. The two differ in weights, steps, guidance and schedule, so distillation is one possible cause and not shown. Raw shows no more of the missing plants, so the *absence* of the others is not explained by distillation alone. 24 Raw images for a firmer statement cost about 31 minutes, and they would not say whether A or B holds.
+Existing evidence on C, 8 seeds each, not a new test: the tall default plant is in 8 of 8 Turbo images and in 2 of 8 Raw images. So this *default* is much stronger in Turbo. The two differ in post-training, distillation, steps, guidance and schedule, so no single cause is shown. Raw shows no more of the missing plants, so nothing here suggests that the *absence* of the others was introduced after Raw. 24 Raw images for a firmer statement cost about 31 minutes, and they would not say whether A or B holds.
 
 ## Why the obvious dose test does not decide
 

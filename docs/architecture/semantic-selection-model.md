@@ -24,7 +24,7 @@ Evidence is for Turbo and mostly for `tropical plants`, with labels by one visio
 | 7 | Transmission of a selected kind | Shown: added name states from another context in 15 of 16, and added name rows after block 7 in 5 of 8 | Whether generated states are accepted as well. Averaged and sampled states did not transmit the wanted kinds. What a generator must produce is in the [interface note](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-xf9uyd/docs/architecture/injected-conditioning.md) | **Yes, for one point:** generated states. A learned proof of concept tests exactly this |
 | 8 | Rendering | Shown by name. Blends and unreal plants appear with states between names | Quality with generated states | No, but it is a required measure |
 | 9 | Detectability by one measure | A linear readout fails for Monstera, although Monstera is visible in 14 of the images. A blind labeler misses small plants, at an unknown rate | Decoders that account for other variation | **No.** A failed readout says nothing about 1 to 8 |
-| 10 | Probability under ordinary sampling | 0 of 24 allows a rate up to 12% for one kind. The tall plant is in 2 of 8 Raw images, but Raw shows no more of the missing kinds | The part of Turbo's distillation, guidance and first steps | Not for a generator. **Yes for the choice of place**, encoder or image transformer |
+| 10 | Probability under ordinary sampling | 0 of 24 allows a rate up to 12% for one kind. The tall plant is in 2 of 8 Raw images, but Raw shows no more of the missing kinds | What was introduced between Raw and Turbo, and the part of guidance and the first steps | Not for a generator. **Yes for the choice of place**, encoder or image transformer |
 | 11 | A new selection that uses existing knowledge | Not tested. 7 and 8 make it plausible | Whether it can be learned, and whether it transfers to new categories | **It is the engineering question itself** |
 
 ## What becomes of the three explanations
@@ -33,7 +33,9 @@ Evidence is for Turbo and mostly for `tropical plants`, with labels by one visio
 |---|---|---|
 | A. Other kinds are weakly present in a generic run | 6, 9 and 10 | Open and not needed. Presence, detection by one readout, and use by the model are three questions |
 | B. Other kinds need added computation or conditioning | 4, 7 and 11 | Sufficient with names: shown. Necessary: open and not needed. An added step is a legitimate mechanism if the images show existing knowledge |
-| C. The learned distribution favors a few modes | 5, 6 and 10 | Describes the observation well. Its cause is open: base model, distillation, guidance, or their mix |
+| C. The learned distribution favors a few modes | 5, 6 and 10 | Describes the observation well. Its cause is open: base model, post-training, distillation, guidance, or their mix |
+
+**Raw against Turbo does not isolate distillation.** Krea [describes Raw](https://github.com/krea-ai/krea-2/blob/db3984f/README.md) as a checkpoint without distillation *and* without post-training. The two also differ in steps, guidance and schedule. A difference between them was introduced somewhere between Raw and Turbo, and no comparison of these two models says by which stage. The same limit holds for a hand-over from Raw to Turbo and for an adapter that uses Raw as its reference.
 
 They can all hold together. A failure of A never supported B, and none of the three excludes a learned mechanism.
 
@@ -60,7 +62,7 @@ They can all hold together. A failure of A never supported B, and none of the th
 | Rewrite the category tokens | Copied states, up to eight times stronger | Evidence for copied states | Learned changes of these tokens are open |
 | Vary the first steps with scene texts | Texts that remove the category | Evidence for this strategy, with a [confounded design](../results/krea2-early-composition.md#corrected-reading) | Other changes of these steps, with the category kept, are open |
 | Disturb the first steps at random | A control that was too weak and damaged 7 of 16 images. 5 of 16 with new kinds | Nothing | Open. Needs a matched strength and a check of quality |
-| Raw for the start, Turbo for the rest | Hand-over at sigma 0.957, so Turbo still takes its second step. The tall plant is in 7 of 8 | Only the first Turbo step as the single cause | Open for a later hand-over |
+| Raw for the start, Turbo for the rest | Hand-over at sigma 0.957, so Turbo still takes its second step. The tall plant is in 7 of 8 | The first Turbo step as the single cause, in 8 images | Open for a later hand-over, at sigma 0.90453. This is a new test of a longer interval, not a repair of an invalid one |
 | Let the frozen language model choose inside the encoder | Nothing | An assumption, that this is only prompt expansion | Open. The line is whether a readable name is produced and encoded again, or whether internal states are used directly |
 
 **The emphasis on finding and amplifying natural choices is retired.** It rested on the assumption that a mechanism must reveal a choice that is already there. The goal needs valid and varied choices that use existing knowledge, whatever their source.
