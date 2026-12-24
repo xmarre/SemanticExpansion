@@ -26,7 +26,7 @@ If fewer than 48 far categories remain, more far domains are added before step 3
 | Withheld names | 15% of all names, by hash, in every category | New kinds in seen categories |
 | Near | 6% of the categories in training domains | New categories |
 | Far | 12 complete domains | New domains |
-| Dev | 3% of the categories | Not read in this run. For later choices of settings |
+| Dev | 3% of the categories | Choose one temperature of the draw from 1.0, 0.7 and 0.5, for all arms. No other use |
 
 48 categories of each split are judged, in the order of a hash. In near and far, the construction uses only names that training never saw in any category. Shared members between training and test categories are limited to 25%, and the rest is reported.
 
@@ -46,7 +46,7 @@ If fewer than 48 far categories remain, more far domains are added before step 3
 
 ## Measures
 
-**A generated state is a clear kind** if its aligned distance to the nearest kind is at most `margin` times the distance to the nearest *other* kind. The bank holds all kinds of all categories. The margin is set on known content before any generated state is read: 5% of real blends, which are the mean of the input vectors of two names of one category, may pass. The share of real names that pass at this margin is reported.
+**A generated state is a clear kind** if its aligned distance to the nearest kind is at most `margin` times the distance to the nearest *other* kind. The bank holds all kinds of all categories. The margin is set on known content before any generated state is read: 95% of the real names that are recognized after another wording must pass, and it is never above 0.7. The false rate is measured on mixtures of the *states* of two names with 50, 65 and 80% of the first. They are no kind by construction. Mixtures of input vectors are not used here, because the encoder can read them as one of the two names.
 
 **It is valid** if this kind is listed for the category, or if the member check accepts the pair. A valid kind that no list holds therefore counts.
 
@@ -58,7 +58,9 @@ If fewer than 48 far categories remain, more far domains are added before step 3
 | B. Choice in seen categories | Categories that pass | The same against the best control |
 | C. Choice in near and in far categories | Categories that pass, each split apart | The same |
 
-"Not shown" means that the interval is below 50% or that the control is as good. Everything else is "undecided". With 48 categories, "shown" needs about 30 passing ones, and 18 or fewer give "not shown".
+"Not shown" means that the interval is below 50% or that the control is as good. Everything else is "undecided". With 48 categories, "shown" needs 31 passing ones, and 17 or fewer give "not shown".
+
+**The temperature** is the one with the most passing dev categories. For equal numbers, the mean of valid share times effective kinds decides.
 
 Reported beside them: clear share, effective number of kinds, share of the largest kind, share of kinds that training never saw, both other wordings, values by token count, distances.
 

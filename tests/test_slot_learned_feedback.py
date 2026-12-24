@@ -356,3 +356,15 @@ def test_batched_text_equals_single_text(encoder):
     assert writer(rows, 3, copies=2) == [t for t in writer(rows, 3) for _ in range(2)]
     drawn = writer(rows[:1], 1, heat=1.0, copies=400)
     assert 10 < len(set(drawn)) <= 128
+
+
+def test_compiled_layers_give_the_same_states_and_gradients(encoder):
+    second = loop.SecondPass(encoder, longest=8)
+    rows = torch.randn(3, 4, 16, generator=torch.Generator().manual_seed(0), requires_grad=True)
+    read = second.read(PROMPTS)
+    plain = second(read, rows)[0]
+    first = torch.autograd.grad(plain.square().sum(), rows)[0]
+    # The tracing is the same as on the GPU. Only the code generation differs.
+    second.layers = [torch.compile(layer, backend="aot_eager", fullgraph=True) for layer in second.plain[:3]] + list(second.plain[3:])
+    traced = second(read, rows)[0]
+    assert torch.allclose(traced, plain, atol=1e-5) and torch.allclose(torch.autograd.grad(traced.square().sum(), rows)[0], first, atol=1e-4)

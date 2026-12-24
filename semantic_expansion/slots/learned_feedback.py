@@ -155,6 +155,22 @@ class Member:
 def lists(args, encoder: train.Encoder, settings: Settings, log: Callable[[str], None]) -> None:
     """Categories for each domain, then members for each category, then the encoder's own check of every member."""
     write, where = Writer(encoder), teacher.domains()
+    if (args.out / "raw.json").exists():
+        raw = json.loads((args.out / "raw.json").read_text())
+    else:
+        raw = categories_and_members(args, write, where, log)
+        (args.out / "raw.json").write_text(json.dumps(raw, indent=1))
+    where_from = {p: names for by in raw.values() for p, names in by.items()}
+    if (args.out / "choices.json").exists():
+        choices = json.loads((args.out / "choices.json").read_text())
+    else:
+        choices = requests_and_choices(write, where_from, settings, log)
+        (args.out / "choices.json").write_text(json.dumps(choices, indent=1))
+    check_members(args, encoder, where_from, choices)
+    log("members checked")
+
+
+def categories_and_members(args, write: Writer, where: Mapping[str, str], log: Callable[[str], None]) -> dict:
     texts = write([write.embed(teacher.CATEGORIES.format(d=d)) for d in where], 400)
     found = {d: [p for x in teacher.lines(t) if (p := teacher.phrase(x))] for d, t in zip(where, texts)}
     log(f"{sum(map(len, found.values()))} categories written")
@@ -173,9 +189,11 @@ def lists(args, encoder: train.Encoder, settings: Settings, log: Callable[[str],
         for (d, p), t in zip(jobs[k : k + size], write([write.embed(teacher.MEMBERS.format(p=p)) for _, p in jobs[k : k + size]], 160)):
             raw[d][p] = teacher.lines(t)[:24]
         log(f"members of {min(k + size, len(jobs))} of {len(jobs)} categories written")
-    (args.out / "raw.json").write_text(json.dumps(raw, indent=1))
-    # Narrower requests, and what the encoder itself chooses for each of them. They vary the context of the choice.
-    where_from = {p: names for by in raw.values() for p, names in by.items()}
+    return raw
+
+
+def requests_and_choices(write: Writer, where_from: Mapping[str, Sequence[str]], settings: Settings, log: Callable[[str], None]) -> dict:
+    """Narrower requests, and what the encoder itself chooses for each of them. They vary the context of the choice."""
     prompts, texts = list(where_from), []
     for p, t in zip(prompts, write([write.embed(teacher.VARIANTS.format(p=p)) for p in prompts], 160)):
         good = dict.fromkeys(v for x in teacher.lines(t) if (v := teacher.request(x, p, where_from[p])))
@@ -185,10 +203,13 @@ def lists(args, encoder: train.Encoder, settings: Settings, log: Callable[[str],
     choices: dict = defaultdict(dict)
     for i, (p, v) in enumerate(texts):
         choices[p][v] = [n for n in dict.fromkeys(given[i * settings.answers : (i + 1) * settings.answers]) if n]
-    (args.out / "choices.json").write_text(json.dumps(choices, indent=1))
     log("choices written")
+    return choices
+
+
+def check_members(args, encoder: train.Encoder, where_from: Mapping[str, Sequence[str]], choices: Mapping[str, Mapping[str, Sequence[str]]]) -> None:
     member = Member(encoder)
-    score = member([(p, n) for p, names in where_from.items() for n in (*names, *(x for found in choices[p].values() for x in found))])
+    score = member([(p, n) for p, names in where_from.items() for n in (*names, *(x for found in choices.get(p, {}).values() for x in found))])
     # The check itself needs a check: known pairs of the reviewed word list, and the same names in foreign categories.
     known = [c for c in inventory.load()[0]["train"]]
     right = [(c.prompt, n) for c in known for n in c.names[:5]]
@@ -196,7 +217,6 @@ def lists(args, encoder: train.Encoder, settings: Settings, log: Callable[[str],
     found_right, found_wrong = member(right), member(wrong)
     test = {"right": sorted(found_right.values()), "wrong": sorted(found_wrong.values())}
     (args.out / "belongs.json").write_text(json.dumps({"scores": [[p, n, round(s, 3)] for (p, n), s in score.items()], "test": test}))
-    log("members checked")
 
 
 def member_limit(test: Mapping[str, Sequence[float]]) -> dict:
@@ -476,13 +496,19 @@ class Bank:
     def clear(self, found: Mapping[str, torch.Tensor]) -> torch.Tensor:
         return found["distance"] <= self.margin * found["other"]
 
-    def calibrate(self, rows: torch.Tensor, blends: torch.Tensor, wanted: float = 0.05) -> dict:
-        """Names after another wording must be clear, blends of two names of one category must not. Blends set the margin."""
-        real, false = self.read(self.s.again[torch.searchsorted(self.s.again_rows, rows)], self.s.counts[rows]), self.read(blends)
+    def calibrate(self, rows: torch.Tensor, pairs: Sequence[tuple[int, int]], highest: float = 0.7) -> dict:
+        """95% of the real names after another wording must be clear, but never with a margin above ``highest``.
+
+        The mean of two names in the space of the states is no kind by construction. Its pass rate is the false rate.
+        """
+        real, false = self.read(self.s.again[torch.searchsorted(self.s.again_rows, rows)], self.s.counts[rows]), {}
+        first, second = torch.tensor(pairs).T
+        for share in (0.5, 0.65, 0.8):
+            false[share] = self.read(share * self.s.states[first].float() + (1 - share) * self.s.states[second].float(), self.s.counts[first])
         ratio = lambda f: f["distance"] / f["other"]  # noqa: E731
-        self.margin = min(float(ratio(false).quantile(wanted)), 0.95)
         same = self.number[real["kind"]] == self.number[rows.to(self.device)]
-        return {"margin": self.margin, "names_clear_and_right": float((self.clear(real) & same).float().mean()), "blends_clear": float(self.clear(false).float().mean())}
+        self.margin = min(float(ratio(real)[same].quantile(0.95)), highest) if same.any() else highest
+        return {"margin": self.margin, "names_clear_and_right": float((self.clear(real) & same).float().mean()), "blends_clear": {str(k): float(self.clear(f).float().mean()) for k, f in false.items()}}
 
 
 def tally(kinds: Sequence[str | None], valid: Sequence[bool], known: set[str]) -> dict:
@@ -745,12 +771,7 @@ def run(args, settings: Settings) -> dict:
     pairs = [(a, b) for group in alike.values() for a, b in zip(group, group[1:])][:512]
     if len(free) < 8 or not pairs:
         raise ValueError("too few withheld names to set the margin")
-    ids = lambda i: second.own_ids(f"{s.entries[int(s.category[i])].prompt}, {s.names[i]}")[len(second.own_ids(f"{s.entries[int(s.category[i])].prompt},")) :]  # noqa: E731
-    # Blends have the same number of rows as generated states. The average of two names is read by the encoder, too.
-    blends = [(second.table[ids(i)].float() + second.table[ids(j)].float()) / 2 for i, j in pairs]
-    fixed = torch.stack([v[torch.linspace(0, len(v) - 1, settings.rows).round().long()] for v in blends])
-    mixed = torch.cat([second([f"{s.entries[int(s.category[i])].prompt}," for i, _ in pairs[k : k + 256]], fixed[k : k + 256])[0] for k in range(0, len(pairs), 256)])
-    result["bank"] = bank.calibrate(torch.tensor(free[:512]), mixed.cpu())
+    result["bank"] = bank.calibrate(torch.tensor(free[:2000]), pairs)
     evaluation = Evaluation(settings, second, bank, member, known)
     evaluation.member_limit = checked["member check"]["limit"]
     chosen = {split: pick(s, split, settings.judged) for split in ("train", "dev", "near", "far")}
@@ -775,16 +796,21 @@ def run(args, settings: Settings) -> dict:
         evaluation.temperature = max(tried, key=lambda t: (*tried[t], t))
         result["temperature"] = {"chosen": evaluation.temperature, "passing, and valid share times effective kinds": {str(t): v for t, v in tried.items()}}
     result |= {"main": main, "selection": defaultdict(dict), "wordings": {}}
+    late = lambda: budget.elapsed() > 60 * args.minutes  # noqa: E731
+    # The main arm comes first, because later arms are left out after the limit.
     for name, selector in selectors.items():
+        if name != main and late():
+            timing["stopped"] = f"before the arm {name}"
+            break
         for split in ("train", "near", "far"):
             if chosen[split]:
                 result["selection"][name][split] = evaluation.selection(module, untrained, selector, relative, chosen[split], ARMS if name == main else ("trained",))
     for split in ("near", "far"):
-        if chosen[split]:
+        if chosen[split] and not late():
             result["wordings"][split] = {str(f): evaluation.selection(module, untrained, selectors[main], relative, chosen[split], ("trained",), f)["trained"] for f in (1, 2)}
             result.setdefault("encoder words", {})[split] = sampled_words(writer, s, chosen[split], evaluation, settings.seeds)
     log("selection judged")
-    if question := result["reader"]["chosen"]:
+    if (question := result["reader"]["chosen"]) and not late():
         result["construction read"] = {k: spoken(writer, evaluation, module, rows, QUESTIONS[question]) for k, rows in parts.items() if rows}
         log("rows read")
     if second.device.type == "cuda":
@@ -817,7 +843,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--plan", type=Path, default=PLAN)
     parser.add_argument("--out", type=Path, default=Path("runs/krea2-learned-feedback"))
     parser.add_argument("--categories", type=int, default=3200, help="most categories that get a member list")
-    parser.add_argument("--minutes", type=float, default=20, help="the training stops before this limit; loading counts")
+    parser.add_argument("--minutes", type=float, default=25, help="the training stops before this limit, and later parts of the evaluation are left out after it")
     parser.add_argument("--reserve", type=float, default=240, help="seconds kept for the evaluation")
     parser.add_argument("--code-limit", type=float, default=0.8, help="least share of names that their code must keep")
     parser.add_argument("--compile", action="store_true")
@@ -841,8 +867,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         print(json.dumps(audit(args, AutoTokenizer.from_pretrained(args.tokenizer, local_files_only=True)), indent=1))
     elif args.command == "lists":
-        if (args.out / "raw.json").exists():
-            raise FileExistsError("the lists exist; use another folder for other lists")
+        if (args.out / "belongs.json").exists():
+            raise FileExistsError("the lists are complete; use another folder for other lists")
         lists(args, load_encoder(args), settings, lambda text: print(f"{time.monotonic() - STARTED:.0f} s: {text}", flush=True))
     else:
         run(args, settings)

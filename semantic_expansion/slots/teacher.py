@@ -124,7 +124,7 @@ def audit(
     ``read_before`` holds test categories of earlier experiments. They cannot be test categories again.
     """
     where, phrases, removed = domains(), inventory.protected_phrases(hierarchies), defaultdict(Counter)
-    small = lambda name: name if name.isupper() else name[:1].lower() + name[1:]  # noqa: E731
+    small = lambda name: name if name.isupper() else name.lower()  # noqa: E731
 
     def fault(prompt: str, name: str) -> str | None:
         k, own = key(name), key(prompt)

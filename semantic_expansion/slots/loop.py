@@ -37,12 +37,19 @@ class PromptRows:
     """Stored keys and values of one layer. ``update`` returns them before the new rows and stores nothing."""
 
     def __init__(self, keys: torch.Tensor, values: torch.Tensor):
-        self.keys, self.values, self.new = keys, values, None
+        self.keys, self.values = keys, values
+
+    def update(self, keys: torch.Tensor, values: torch.Tensor, layer: int, *_, **__) -> tuple[torch.Tensor, torch.Tensor]:
+        size = len(keys)
+        return torch.cat([self.keys.expand(size, -1, -1, -1), keys], 2), torch.cat([self.values.expand(size, -1, -1, -1), values], 2)
+
+
+class Recorder(PromptRows):
+    """Also keeps the new keys and values. Compiled layers never get this form."""
 
     def update(self, keys: torch.Tensor, values: torch.Tensor, layer: int, *_, **__) -> tuple[torch.Tensor, torch.Tensor]:
         self.new = keys, values
-        size = len(keys)
-        return torch.cat([self.keys.expand(size, -1, -1, -1), keys], 2), torch.cat([self.values.expand(size, -1, -1, -1), values], 2)
+        return super().update(keys, values, layer)
 
 
 @dataclass
@@ -109,11 +116,12 @@ class SecondPass:
         # A padded row would have nothing to read. It may read itself, and nothing reads it.
         mask = mask | torch.eye(longest, dtype=torch.bool)
         places = (seen.cumsum(1) - 1).clamp_min(0)
-        kept: list = []
-        self._run(self.plain, self.table[ids], [PromptRows(k, v) for k, v in self.shared], mask, places, kept)
+        stores = [Recorder(k, v) for k, v in self.shared]
+        self._run(self.plain, self.table[ids], stores, mask, places)
+        kept = [x.new for x in stores]
         return Read(torch.stack([k for k, _ in kept]), torch.stack([v for _, v in kept]), lengths, seen)
 
-    def _run(self, layers, x, stores, mask, places, kept=None) -> torch.Tensor:
+    def _run(self, layers, x, stores, mask, places) -> torch.Tensor:
         """``mask`` covers everything after the template. ``places`` count from the end of the template."""
         size, count = x.shape[:2]
         mask = torch.cat([torch.ones(size, count, len(self.start), dtype=torch.bool), mask], -1)[:, None].to(self.device)
@@ -124,8 +132,6 @@ class SecondPass:
             if i in TAP_LAYERS:
                 found.append(x)
             x = layer(x, attention_mask=mask, position_embeddings=(cos, sin), cache=stores[i])
-            if kept is not None:
-                kept.append(stores[i].new)
         return torch.stack([*found, x], 2)
 
     def taps(self, prompts: Sequence[str] | Read, rows: torch.Tensor) -> torch.Tensor:
