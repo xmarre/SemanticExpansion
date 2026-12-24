@@ -1,6 +1,7 @@
 """Encode the word lists, train slot modules on encoder states and apply the stop rule. No image is generated.
 
-Order: ``encode``, ``train``, ``evaluate``. ``encode`` also reads the baselines that need no training. ``evaluate`` reads the development categories unless ``--final`` is given.
+Order: ``files``, ``encode``, ``check``, ``train``, ``evaluate``, ``files``. ``files`` hashes the model files. ``check`` tests the
+gradients on the real weights. ``encode`` also reads the baselines that need no training. ``evaluate`` reads the development categories unless ``--final`` is given.
 The first arm of the plan runs alone. The other arms start only if it learned its training categories.
 All model files must be local. Protocol: ``docs/experiments/krea2-semantic-slots.md``.
 """
@@ -8,6 +9,7 @@ All model files must be local. Protocol: ``docs/experiments/krea2-semantic-slots
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import math
@@ -23,7 +25,7 @@ import torch
 from semantic_expansion import contract, generate
 from semantic_expansion.backends import krea2
 from semantic_expansion.slots import evaluate as ev
-from semantic_expansion.slots import inventory
+from semantic_expansion.slots import gradients, inventory
 from semantic_expansion.slots.baselines import Transition
 from semantic_expansion.slots.modules import DirectSlots, EncoderSlots, fused, fused_slots
 from semantic_expansion.slots.objective import assignment_loss, random_pair_loss
@@ -200,44 +202,68 @@ class Trainer:
         state = fused_slots(self.module, self.encoder.fusion, self.module.prompt_cache(ids), seeds, count)
         return (state.float() - self.mean) / self.std
 
-    def fit(self, log: Callable[[str], None] = print, check: Callable[[int], None] | None = None) -> None:
-        s, started = self.settings, time.monotonic()
-        named = [(k, p) for k, p in self.module.named_parameters() if p.requires_grad]
-        parameters = [p for _, p in named]
+    def optimizer(self) -> torch.optim.Optimizer:
+        s, named = self.settings, [(k, p) for k, p in self.module.named_parameters() if p.requires_grad]
         rates = [
             {"params": [p for k, p in named if not k.startswith("adapters.")], "lr": s.rate},
             {"params": [p for k, p in named if k.startswith("adapters.")], "lr": s.adapter_rate},
         ]
-        optimizer = torch.optim.AdamW([g for g in rates if g["params"]], weight_decay=0.01)
-        choose = torch.Generator().manual_seed(s.seed)
+        return torch.optim.AdamW([g for g in rates if g["params"]], weight_decay=0.01)
+
+    def accumulate(self, choose: torch.Generator) -> float:
+        """Add the gradients of one batch and return its loss."""
+        s, total = self.settings, 0.0
+        for _ in range(s.categories):
+            category = self.categories[int(torch.randint(len(self.categories), (), generator=choose))]
+            row = self.rows[category]
+            wording = list(row["prompts"])[int(torch.randint(len(row["prompts"]), (), generator=choose))]
+            found = groups(row, wording, s.slots)
+            if not found:
+                continue
+            weights = torch.tensor([float(len(g)) for g in found.values()])
+            count = list(found)[int(torch.multinomial(weights, 1, generator=choose))]
+            targets = (torch.stack(list(found[count].values())).to(self.mean) - self.mean) / self.std
+            draws = max(s.seeds // len(targets), 1) * len(targets)
+            seeds = torch.randn(draws, s.seed_dim, generator=choose)
+            out = self.slots(wording, row["prompts"][wording], seeds, count)
+            loss = assignment_loss(out, targets) if s.objective == "assignment" else random_pair_loss(out, targets, choose)
+            (loss / s.categories).backward()
+            total += float(loss.detach()) / s.categories
+        return total
+
+    def fit(
+        self,
+        log: Callable[[str], None] = print,
+        check: Callable[[int], None] | None = None,
+        record: Callable[[dict], None] = lambda _: None,
+        limit_minutes: float = math.inf,
+    ) -> None:
+        """Train. ``record`` receives loss, gradient norm, speed and memory of every 10 steps."""
+        s, started = self.settings, time.monotonic()
+        parameters = [p for p in self.module.parameters() if p.requires_grad]
+        optimizer, choose = self.optimizer(), torch.Generator().manual_seed(s.seed)
+        clock, losses, norms = gradients.Clock(self.encoder.device), [], []
         for step in range(s.steps):
-            total = 0.0
-            for i in range(s.categories):
-                category = self.categories[int(torch.randint(len(self.categories), (), generator=choose))]
-                row = self.rows[category]
-                wording = list(row["prompts"])[int(torch.randint(len(row["prompts"]), (), generator=choose))]
-                found = groups(row, wording, s.slots)
-                if not found:
-                    continue
-                weights = torch.tensor([float(len(g)) for g in found.values()])
-                count = list(found)[int(torch.multinomial(weights, 1, generator=choose))]
-                targets = (torch.stack(list(found[count].values())).to(self.mean) - self.mean) / self.std
-                draws = max(s.seeds // len(targets), 1) * len(targets)
-                seeds = torch.randn(draws, s.seed_dim, generator=choose)
-                out = self.slots(wording, row["prompts"][wording], seeds, count)
-                loss = assignment_loss(out, targets) if s.objective == "assignment" else random_pair_loss(out, targets, choose)
-                (loss / s.categories).backward()
-                total += float(loss.detach()) / s.categories
-            if not math.isfinite(total):
+            losses.append(self.accumulate(choose))
+            if not math.isfinite(losses[-1]):
                 raise FloatingPointError(f"the loss is not finite in step {step}")
-            torch.nn.utils.clip_grad_norm_(parameters, 1.0)
+            norms.append(float(torch.nn.utils.clip_grad_norm_(parameters, 1.0, error_if_nonfinite=True)))
             optimizer.step()
             optimizer.zero_grad(set_to_none=True)
-            if (step + 1) % 50 == 0 or step + 1 == s.steps:
-                left = (time.monotonic() - started) / (step + 1) * (s.steps - step - 1)
-                log(f"step {step + 1}/{s.steps}, loss {total:.4f}, {left:.0f} s left")
-            if check and (step + 1) % s.check_every == 0:
-                check(step + 1)
+            done = step + 1
+            if done % 10 == 0 or done == s.steps:
+                part = clock.read()
+                record({"step": done, "loss": sum(losses) / len(losses), "gradient_norm": sum(norms) / len(norms),
+                        "gradient_norm_max": max(norms), "steps_per_second": len(losses) / part.pop("seconds"), **part})  # fmt: skip
+                clock, recent, losses, norms = gradients.Clock(self.encoder.device), sum(losses) / len(losses), [], []
+            if done % 50 == 0 or done == s.steps:
+                spent = time.monotonic() - started
+                log(f"step {done}/{s.steps}, loss {recent:.4f}, {spent / done * (s.steps - done):.0f} s left")
+                if done >= 100 and spent / done * s.steps > 60 * limit_minutes:
+                    raise TimeoutError(f"the run would take {spent / done * s.steps / 60:.0f} min, more than {limit_minutes:.0f}")
+            if check and done % s.check_every == 0:
+                check(done)
+                clock = gradients.Clock(self.encoder.device)
 
     @torch.no_grad()
     def draw(self, category: str, seeds: int = 64) -> dict[int, torch.Tensor]:
@@ -299,6 +325,20 @@ class Judge:
         return {c: ev.summarize(self.read(draw(g)), c, self.limits) for c, g in zip(categories, given)}
 
 
+    def reference(self, category: str) -> dict[int, torch.Tensor]:
+        """The names of one category, read in another context. They show the values that a perfect module could reach."""
+        found: dict[int, list[torch.Tensor]] = defaultdict(list)
+        for state in self.rows[category]["elsewhere"].values():
+            if len(state) in self.banks:
+                found[len(state)].append(self.standard(state))
+        return {n: torch.stack(x) for n, x in found.items()}
+
+    def describe(self, draw: Callable[[str], dict[int, torch.Tensor]], categories: Sequence[str]) -> dict:
+        """Mean over categories of the four properties in ``evaluate.describe``."""
+        tables = {c: ev.describe(draw(c), self.banks, c) for c in categories}
+        return {"mean": ev.averages(list(tables.values())), "categories": tables}
+
+
 def baseline_draws(rows: dict, lengths: Counter, slots: int, judge: Judge, form: str) -> Callable[[str], dict[int, torch.Tensor]]:
     """States of a transition operator in the units of ``Judge``."""
     train = [r for r in rows.values() if r["split"] == "train"]
@@ -319,6 +359,99 @@ def baseline_draws(rows: dict, lengths: Counter, slots: int, judge: Judge, form:
         }
 
     return draw
+
+
+def loss_references(rows: dict, judge: Judge, categories: Sequence[str]) -> dict:
+    """Training loss of three simple answers, to tell an untrained module from an averaging one.
+
+    ``average``: every seed gives the category average. ``other_name``: each name is answered by another real name.
+    ``same_name``: each name is answered by itself after another wording, which is close to the lowest useful value.
+    """
+    found: dict[str, list[float]] = defaultdict(list)
+    for c in categories:
+        first, other = list(rows[c]["prompts"])[:2]
+        for names in groups(rows[c], first, max(judge.banks)).values():
+            x = judge.standard(torch.stack(list(names.values())))
+            y = judge.standard(torch.stack([rows[c]["names"][n][other] for n in names]))
+            cost = ev.cosine_cost(x, x)
+            found["average"].append(float(ev.cosine_cost(x.mean(0, keepdim=True), x).mean()))
+            found["other_name"].append(float(cost.sum() / (len(x) * (len(x) - 1))))
+            found["same_name"].append(float(ev.cosine_cost(y, x).diagonal().mean()))
+    return {k: sum(v) / len(v) for k, v in found.items()}
+
+
+@torch.no_grad()
+def tap_fit(trainer: Trainer, categories: Sequence[str], real: dict[str, torch.Tensor]) -> dict:
+    """Compare the taps of the slot rows with the taps of real name tokens. The loss does not see these values."""
+    rows = []
+    for c in categories:
+        prompt = trainer.module.prompt_cache(torch.tensor([trainer.encoder.ids(f"{c},")], device=trainer.encoder.device))
+        for count, first, n in shares(trainer.lengths, 64, trainer.settings.slots):
+            seeds = semantic_seeds(first, n, trainer.settings.seed_dim).to(trainer.encoder.device)
+            rows.append(trainer.module(prompt, seeds, count).flatten(0, 1).float().cpu())
+    taps = torch.cat(rows)
+    lengths, usual = taps.norm(dim=-1), real["lengths"]
+    outside = (lengths < usual.min(0).values) | (lengths > usual.max(0).values)
+    deviation = ((taps - real["mean"]) / real["std"].clamp_min(1e-6)).square().mean((0, 2)).sqrt()
+    return {str(t): {"length_ratio": float(lengths[:, i].mean() / usual[:, i].mean()), "length_outside_range": float(outside[:, i].float().mean()),
+                     "deviation_in_real_units": float(deviation[i])} for i, t in enumerate(krea2.TAP_LAYERS)}  # fmt: skip
+
+
+def check_gradients(settings: Settings, encoder: Encoder, rows: dict, log: Callable[[str], None] = print) -> dict:
+    """Run real batches and compare gradients. See ``gradients.failures`` for the rules."""
+    frozen = lambda: gradients.digest(encoder.model) + gradients.digest(encoder.fusion)  # noqa: E731
+    log("hashing the frozen weights")
+    result: dict = {"frozen_before": frozen()}
+    trainer, judge = Trainer(settings, encoder, rows), Judge(rows, settings.slots)
+
+    log("sending real name vectors through the slots")
+    module, learned = trainer.module, trainer.module.inputs
+    found, total = 0, 0
+    with torch.no_grad():
+        for c in trainer.categories[:12]:
+            wording = next(iter(rows[c]["prompts"]))
+            head = len(encoder.ids(f"{wording},"))
+            for name, by in rows[c]["names"].items():
+                if len(by[wording]) > settings.slots:
+                    continue
+                ids = torch.tensor([encoder.ids(f"{wording}, {name}")[head:]], device=encoder.device)
+                module.inputs = lambda seeds, count, ids=ids: encoder.model.embed_tokens(ids)
+                state = trainer.slots(wording, rows[c]["prompts"][wording], torch.zeros(1, settings.seed_dim), ids.shape[1])
+                reading = judge.read({ids.shape[1]: state.cpu()})[0]
+                found, total = found + (reading.name == name and reading.margin <= judge.limits.margin), total + 1
+    module.inputs = learned
+    result["real_names_found"], result["real_names"] = found / total, total
+
+    optimizer, choose = trainer.optimizer(), torch.Generator().manual_seed(settings.seed)
+    result["steps"] = []
+    for step in range(3):
+        log(f"real batch {step + 1} of 3")
+        clock = gradients.Clock(encoder.device)
+        loss = trainer.accumulate(choose)
+        parts = {k: [p.grad for p in v] for k, v in gradients.groups(module).items()}
+        finite = all(bool(g.isfinite().all()) for v in parts.values() for g in v if g is not None)
+        lengths = {k: gradients.norm(v) for k, v in parts.items()}
+        optimizer.step()
+        optimizer.zero_grad(set_to_none=True)
+        result["steps"].append({"step": step + 1, "loss": loss, "finite": finite, "gradient": lengths, **clock.read()})
+    frozen_parameters = [p for m in (encoder.model, encoder.fusion) for p in m.parameters() if not p.requires_grad]
+    result["frozen_gradients"] = sum(p.grad is not None for p in frozen_parameters)
+
+    log("comparing with float32 and finite differences")
+    trainer.rows = None
+    precise = copy.deepcopy(trainer)
+    trainer.rows = precise.rows = rows
+    precise.encoder.model.float()
+    precise.encoder.fusion.float()
+    category = trainer.categories[0]
+    wording = next(iter(rows[category]["prompts"]))
+    count, names = max(groups(rows[category], wording, settings.slots).items(), key=lambda item: len(item[1]))
+    targets = (torch.stack(list(names.values())).to(trainer.mean) - trainer.mean) / trainer.std
+    seeds = semantic_seeds(0, len(targets), settings.seed_dim)
+    result["precision"] = gradients.compare_precisions(trainer, precise, wording, rows[category]["prompts"][wording], targets, seeds)
+    result["frozen_after"] = frozen()
+    result["failures"] = gradients.failures(result)
+    return result
 
 
 def withheld_hits(rows: dict, trainer: Trainer, judge: Judge) -> dict:
@@ -360,6 +493,8 @@ def report(rows: dict, trainer: Trainer, judge: Judge, splits: Sequence[str]) ->
     """Apply the stop rule to whole categories that training never saw."""
     slots, out = trainer.settings.slots, {"settings": asdict(trainer.settings), "limits": asdict(judge.limits)}
     seen = trainer.categories[:12]
+    out["loss_references"] = loss_references(rows, judge, trainer.categories)
+    out["properties"] = {"seen": judge.describe(trainer.draw, seen)}
     out["seen"] = judge.table(trainer.draw, seen)
     # A module that fails on its own training names says nothing about transfer.
     out["seen_hit_rate"] = sum(s["hit_rate"] for s in out["seen"].values()) / len(seen)
@@ -370,6 +505,9 @@ def report(rows: dict, trainer: Trainer, judge: Judge, splits: Sequence[str]) ->
         usual = judge.table(baseline_draws(rows, trainer.lengths, slots, judge, "gaussian"), unseen)
         own, control = judge.table(trainer.draw, unseen), judge.table(trainer.draw, unseen, shift=1)
         out[split] = {"verdict": ev.verdict(own, control, usual, judge.limits), "slots": own, "wrong_category": control}
+        forms = {f: baseline_draws(rows, trainer.lengths, slots, judge, f) for f in ("moved", "gaussian")}
+        for name, draw in {"slots": trainer.draw, "real_names": judge.reference, **forms}.items():
+            out["properties"][f"{split}.{name}"] = judge.describe(draw, unseen)
         out[split] |= baseline_verdicts(rows, trainer.lengths, slots, judge, unseen, usual)
     return out
 
@@ -396,6 +534,12 @@ def check_order(command: str, arm: str, final: bool, arms: dict, out: Path) -> N
         # An evaluation of earlier settings does not count.
         return found.get("trained", False) and found["settings"] == asdict(Settings(**arms[name]))
 
+    if command == "train":
+        checked, simple = out / "gradients.json", out / "baselines.dev.json"
+        if not checked.exists() or json.loads(checked.read_text())["failures"]:
+            raise OrderError("the gradient check has not passed")
+        if not simple.exists() or json.loads(simple.read_text())["moved"]["verdict"] == "pass":
+            raise OrderError("the baseline `moved` passes or was not read; it comes before any training")
     if arm != first and not trained(first):
         raise OrderError(f"{first} has not learned its training categories, so {arm} would explain nothing")
     if final and not trained(arm):
@@ -419,6 +563,16 @@ def describe_run(args: argparse.Namespace) -> dict:
     }  # fmt: skip
 
 
+def hash_files(args: argparse.Namespace) -> None:
+    """Append fresh hashes of the model files, without the cache. Equal entries show that a run left them unchanged."""
+    file = args.out / "file-hashes.json"
+    entries = json.loads(file.read_text()) if file.exists() else []
+    sources = {"transformer": args.weights, "text_encoder": args.text_encoder}
+    found = {k: [krea2.sha256_file(f, use_cache=False) for f in krea2.resolve_weight_files(p)] for k, p in sources.items()}
+    entries.append({"time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **found})
+    file.write_text(json.dumps(entries, indent=1))
+
+
 def save_statistics(moments: dict[str, Moments], out: Path) -> None:
     results = {role: m.result() for role, m in moments.items() if m.rows}
     torch.save(results, out / "tap-statistics.pt")
@@ -428,7 +582,7 @@ def save_statistics(moments: dict[str, Moments], out: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("encode", "train", "evaluate"))
+    parser.add_argument("command", choices=("files", "encode", "check", "train", "evaluate"))
     parser.add_argument("--plan", type=Path, default=Path("experiments/semantic-slots.json"))
     parser.add_argument("--arm", help="an arm of the plan, for train and evaluate")
     parser.add_argument("--weights", type=Path, required=True)
@@ -436,11 +590,14 @@ def main() -> int:
     parser.add_argument("--tokenizer", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=Path("runs/krea2-semantic-slots"))
     parser.add_argument("--final", action="store_true", help="read the unseen test categories, once per finished arm")
+    parser.add_argument("--limit-minutes", type=float, default=60, help="stop training after 100 steps if it would take longer")
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
     plan = json.loads(args.plan.read_text("utf-8"))
     arms, splits = plan["arms"], inventory.load()[0]
-    if args.command != "encode" and args.arm not in arms:
+    if args.command == "check":
+        args.arm = args.arm or next(iter(arms))
+    if args.command in ("check", "train", "evaluate") and args.arm not in arms:
         parser.error(f"--arm must be one of {', '.join(arms)}")
     contract.check_files()
     fit_names = [n for c in splits["train"] for n in c.names]
@@ -452,11 +609,15 @@ def main() -> int:
         print(text, flush=True)
         (args.out / "progress.txt").write_text(f"{args.command} {args.arm or ''}: {text}\n")
 
+    if args.command == "files":
+        hash_files(args)
+        log("done")
+        return 0
     if args.command == "encode":
         if states.exists():
             raise FileExistsError(f"{states} exists; training runs depend on it")
         (args.out / "run.json").write_text(json.dumps(describe_run(args), indent=1))
-    else:
+    elif args.command != "check":
         try:
             check_order(args.command, args.arm, args.final, arms, args.out)
         except OrderError as error:
@@ -481,6 +642,11 @@ def main() -> int:
         log(f"done, real names are separable, margin limit {judge.limits.margin:.2f}; baselines: {verdicts}")
         return 0
     rows = torch.load(states, weights_only=True)
+    if args.command == "check":
+        result = check_gradients(Settings(**arms[args.arm]), encoder, rows, log)
+        (args.out / "gradients.json").write_text(json.dumps(result, indent=1))
+        log(f"stop: {'; '.join(result['failures'])}" if result["failures"] else "done, gradients are correct")
+        return 1 if result["failures"] else 0
     trainer = Trainer(Settings(**arms[args.arm]), encoder, rows)
     file = args.out / f"{args.arm}.pt"
     judge = Judge(rows, trainer.settings.slots)
@@ -493,7 +659,13 @@ def main() -> int:
             torch.save({k: p.detach().cpu() for k, p in trainer.module.state_dict().items() if ".base." not in k}, file.with_suffix(f".{step}.pt"))
             (args.out / f"{args.arm}.history.json").write_text(json.dumps(history, indent=1))
 
-        trainer.fit(log, check)
+        curve: list[dict] = []
+
+        def record(row: dict) -> None:
+            curve.append(row)
+            (args.out / f"{args.arm}.curve.json").write_text(json.dumps(curve))
+
+        trainer.fit(log, check, record, args.limit_minutes)
         best = max(history, key=lambda h: (h["hit_rate"], h["median_names"], h["seen_hit_rate"], -h["step"]))
         file.with_suffix(".json").write_text(json.dumps({"best_step": best["step"]}))
         return 0
@@ -505,6 +677,12 @@ def main() -> int:
     if args.final:
         (args.out / "final-settings.json").write_text(json.dumps(arms, indent=1))
     result = {"commit": generate.code_state(contract.ROOT)[0], **report(rows, trainer, judge, ["near", "far"] if args.final else ["dev"])}
+    if args.final:
+        kept = [c for c, row in rows.items() if row["split"] in ("near", "far")] + trainer.categories[:12]
+        torch.save({c: trainer.draw(c) for c in kept}, args.out / f"{args.arm}.final-states.pt")
+    if trainer.settings.form == "encoder":
+        names = torch.load(args.out / "tap-statistics.pt", weights_only=True)["name"]
+        result["taps"] = tap_fit(trainer, [c for c, row in rows.items() if row["split"] == "dev"], names)
     (args.out / f"{args.arm}.{'final' if args.final else 'dev'}.json").write_text(json.dumps({"step": step, **result}, indent=1))
     log(f"done, hit rate on seen categories {result['seen_hit_rate']:.0%}, trained: {result['trained']}")
     return 0

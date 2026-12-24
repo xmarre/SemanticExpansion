@@ -89,7 +89,8 @@ def test_splits_share_no_category_and_far_domains_are_unseen():
     splits, _ = inventory.load()
     prompts = [c.prompt for categories in splits.values() for c in categories]
     assert len(prompts) == len(set(prompts))
-    assert {k: len(v) for k, v in splits.items()} == {"near": 12, "dev": 12, "train": 105, "far": 12}
+    assert {k: len(v) for k, v in splits.items()} == {"near": 12, "dev": 12, "train": 102, "far": 12}
+    assert inventory.overlapping() <= {c.prompt for c in splits["train"]}
     seen = {c.domain for k in ("train", "dev", "near") for c in splits[k]}
     assert not seen & set(inventory.FAR_DOMAINS)
 
@@ -283,7 +284,7 @@ def test_training_lowers_the_loss_and_the_report_is_complete(encoder, settings, 
     trainer.fit(lines.append)
     assert distance() < before and "step 60/60" in lines[-1]
     result = train.report(rows, trainer, train.Judge(rows, 4), ["near", "far"])
-    assert set(result) == {"settings", "limits", "seen", "seen_hit_rate", "trained", "withheld_names", "near", "far"}
+    assert set(result) == {"settings", "limits", "seen", "seen_hit_rate", "trained", "loss_references", "properties", "withheld_names", "near", "far"}
     assert result["near"]["verdict"]["categories"] == 2
     json.dumps(result)
 
@@ -343,6 +344,37 @@ def test_half_precision_path_gives_finite_gradients():
     assert all(p.dtype == torch.float32 and p.isfinite().all() for p in trainer.module.trainable().values())
 
 
+def test_gradient_check_on_a_half_precision_encoder(monkeypatch):
+    monkeypatch.setattr(train.Judge, "_margin", lambda self: 1.0)
+    model, fusion = encoder_model().to(torch.bfloat16), fusion_model().to(torch.bfloat16)
+    model.rotary_emb = type(model.rotary_emb)(config=model.config)
+    encoder = train.Encoder(Text(model), fusion)
+    rows = train.encode(encoder, tiny_splits(), lambda _: None)
+    result = train.check_gradients(train.Settings(form="encoder", rank=2, categories=2, seeds=8), encoder, rows, lambda _: None)
+    # The adapter starts at zero, so its first factor has no gradient before the first update.
+    assert result["steps"][0]["gradient"]["adapter_down"] == 0 < result["steps"][2]["gradient"]["adapter_down"]
+    assert result["frozen_before"] == result["frozen_after"] and result["frozen_gradients"] == 0
+    for row in result["precision"]["groups"].values():
+        assert min(abs(v - 1) for v in row["finite_difference"].values()) < 0.05
+    assert model.embed_tokens.weight.dtype == torch.bfloat16
+    assert not [f for f in result["failures"] if "float32" not in f and "real name" not in f]
+    broken = {**result, "frozen_after": "x", "real_names_found": 0.5}
+    assert {"frozen weights changed", "real name vectors in the slots do not give the states of the names"} <= set(train.gradients.failures(broken))
+
+
+def test_properties_separate_averages_copies_and_collapse():
+    bank, _ = hierarchy()
+    banks, own = {1: bank}, bank.states[:12]
+    noise = 0.2 * torch.randn(12, 1, 256, generator=torch.Generator().manual_seed(1))
+    copies = ev.describe({1: own + noise}, banks, "0")
+    average = ev.describe({1: own.mean(0, keepdim=True) + noise}, banks, "0")
+    collapsed = ev.describe({1: own[:1] + noise}, banks, "0")
+    assert copies["specificity"] == copies["compatibility"] == 1 and copies["names_effective"] == pytest.approx(12)
+    assert average["compatibility"] == 1 and average["specificity"] == 0 and average["spread_of_seeds"] < 0.2
+    assert collapsed["specificity"] == 1 and collapsed["names_effective"] == pytest.approx(1) and collapsed["spread_of_seeds"] < 0.2
+    assert ev.describe({1: bank.states[12:24]}, banks, "0")["compatibility"] == 0
+
+
 def test_order_of_the_commands(tmp_path):
     arms = {"first": {"form": "encoder"}, "second": {"form": "direct"}}
     order = lambda command, arm, final=False, plan=arms: train.check_order(command, arm, final, plan, tmp_path)  # noqa: E731
@@ -355,6 +387,11 @@ def test_order_of_the_commands(tmp_path):
         with pytest.raises(train.OrderError):
             order(*args, **kwargs)
 
+    refused("train", "first")
+    (tmp_path / "gradients.json").write_text(json.dumps({"failures": []}))
+    (tmp_path / "baselines.dev.json").write_text(json.dumps({"moved": {"verdict": "pass"}}))
+    refused("train", "first")
+    (tmp_path / "baselines.dev.json").write_text(json.dumps({"moved": {"verdict": "fail"}}))
     order("train", "first")
     refused("train", "second")
     refused("evaluate", "first", True)
@@ -380,9 +417,12 @@ def test_commands_run_and_reload_the_chosen_step(encoder, monkeypatch, tmp_path)
     monkeypatch.setattr(train.krea2.TextEncoder, "load", lambda *a, **k: Text(encoder_model()))
     monkeypatch.setattr(train, "load_fusion", lambda *a, **k: fusion_model())
     monkeypatch.setattr(train.inventory, "load", lambda: (tiny_splits(), {}))
+    verdict = ev.verdict
     monkeypatch.setattr(train, "describe_run", lambda args: {})
     # Tiny random models do not learn, and the order has its own test.
     monkeypatch.setattr(train.ev, "Limits", partial(ev.Limits, hit_rate=0.0))
+    monkeypatch.setattr(train.gradients, "failures", lambda result: [])
+    monkeypatch.setattr(train.ev, "verdict", lambda *a, **k: {**verdict(*a, **k), "verdict": "fail"})
     # Fixed word ids, because each command builds its own tokenizer.
     words = {w: i + 1 for i, w in enumerate(["describe", ":", ",", "a", "photo", "of", "in", "soft", "morning", "light", "quiet", "library", "end", "answer"])}
     for p in "abcdefghij":
@@ -394,11 +434,11 @@ def test_commands_run_and_reload_the_chosen_step(encoder, monkeypatch, tmp_path)
     evaluation = json.loads((ROOT / "experiments" / "semantic-slots.json").read_text("utf-8"))["evaluation"]
     plan.write_text(json.dumps({"evaluation": evaluation, "arms": {"x": dict(form="encoder", rank=2, steps=20, check_every=10, categories=1, seeds=4)}}))
     common = ["--plan", str(plan), "--weights", "w", "--text-encoder", "e", "--tokenizer", "t", "--out", str(tmp_path), "--device", "cpu"]
-    for command in (["encode"], ["train", "--arm", "x"], ["evaluate", "--arm", "x"], ["evaluate", "--arm", "x", "--final"]):
+    for command in (["encode"], ["check"], ["train", "--arm", "x"], ["evaluate", "--arm", "x"], ["evaluate", "--arm", "x", "--final"]):
         monkeypatch.setattr(sys, "argv", ["train", *command, *common])
         assert train.main() == 0
     assert train.main() == 1, "the unseen categories are read once"
-    assert {"run.json", "gate.json", "baselines.dev.json", "tap-statistics.json", "tap-statistics.pt"} <= {p.name for p in tmp_path.iterdir()}
+    assert {"run.json", "gate.json", "baselines.dev.json", "tap-statistics.json", "tap-statistics.pt", "gradients.json", "x.curve.json", "x.final-states.pt"} <= {p.name for p in tmp_path.iterdir()}
     assert json.loads((tmp_path / "x.dev.json").read_text())["step"] in (10, 20)
     assert set(json.loads((tmp_path / "x.final.json").read_text())) >= {"near", "far"}
     before, after = (json.loads((tmp_path / f).read_text()) for f in ("baselines.dev.json", "x.dev.json"))

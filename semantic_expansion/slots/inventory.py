@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "training" / "slot-inventory.txt"
+OVERLAPS = ROOT / "training" / "slot-overlaps.txt"
 # Whole domains without any training category. They test transfer to a distant category.
 FAR_DOMAINS = ("maritime", "music", "sport")
 SPLITS = ("train", "dev", "near", "far")
@@ -40,6 +41,12 @@ def read(path: Path = SOURCE) -> list[Category]:
     if len({c.prompt for c in categories}) != len(categories):
         raise ValueError("a category prompt occurs twice")
     return categories
+
+
+def overlapping(path: Path = OVERLAPS) -> set[str]:
+    """Prompts of categories that share valid members with another category. They cannot test transfer."""
+    lines = [line for line in path.read_text("utf-8").splitlines() if line.strip() and not line.startswith("#")]
+    return {prompt.strip() for line in lines for prompt in line.split("|")[1].split(";")}
 
 
 def words(text: str) -> tuple[str, ...]:
@@ -82,11 +89,17 @@ def clean(categories: Sequence[Category], hierarchies: Iterable[Mapping]) -> tup
     return kept, removed
 
 
-def split(categories: Sequence[Category], near: int = 12, dev: int = 12) -> dict[str, list[Category]]:
-    """Split whole categories. ``far`` holds whole domains, the others follow the hash of the prompt."""
+def split(categories: Sequence[Category], tied: set[str] = frozenset(), near: int = 12, dev: int = 12) -> dict[str, list[Category]]:
+    """Split whole categories. ``far`` holds whole domains, the others follow the hash of the prompt.
+
+    ``tied`` categories always train, because names of another training category would be valid members of them.
+    """
+    if unknown := tied - {c.prompt for c in categories}:
+        raise ValueError(f"overlapping categories are not in the list: {sorted(unknown)}")
     far = [c for c in categories if c.domain in FAR_DOMAINS]
     rest = sorted((c for c in categories if c.domain not in FAR_DOMAINS), key=lambda c: _hash(c.prompt))
-    return {"near": rest[:near], "dev": rest[near : near + dev], "train": rest[near + dev :], "far": far}
+    free = [c for c in rest if c.prompt not in tied][: near + dev]
+    return {"near": free[:near], "dev": free[near:], "train": [c for c in rest if c not in free], "far": far}
 
 
 def withheld_names(category: Category, share: float = 0.2) -> tuple[str, ...]:
@@ -102,7 +115,7 @@ def _hash(text: str) -> str:
 def load(path: Path = SOURCE, root: Path = ROOT) -> tuple[dict[str, list[Category]], dict[str, list[str]]]:
     hierarchies = [json.loads(p.read_text("utf-8")) for p in sorted((root / "concepts").glob("*.json"))]
     categories, removed = clean(read(path), hierarchies)
-    return split(categories), removed
+    return split(categories, overlapping()), removed
 
 
 JOINTS = (" of ", " or ", " for ", " in ", " on ", " at ", " to ", " and ", " from ")

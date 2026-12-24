@@ -124,3 +124,54 @@ def verdict(
     result = "pass" if passed else "undecided" if unlisted - usual >= limits.unlisted_gain else "fail"
     return {"verdict": result, "hit_rate": rate, "median_names": names, "unlisted_rate": unlisted, "wins": wins,
             "losses": losses, "p_value": p, "categories": len(slots)}  # fmt: skip
+
+
+def describe(drawn: Mapping[int, torch.Tensor], banks: Mapping[int, Bank], category: str) -> dict:
+    """Four separate properties of the states of one prompt. None of them shows what the image model draws.
+
+    * specificity: is a state nearer to one name of the category than to the category average?
+    * compatibility: does the nearest name of all categories belong to the category?
+    * diversity: how many names are nearest over the seeds, and how far apart are the seeds compared with real names?
+    * similarity: distance to the nearest name of the category
+    """
+    nearer, inside, costs, chosen, spreads = [], [], [], [], []
+    for count, states in drawn.items():
+        if count not in banks:
+            continue
+        bank = banks[count]
+        own = [i for i, c in enumerate(bank.categories) if c == category]
+        if len(own) < 2:
+            continue
+        x, names = states.float(), bank.states[own].float()
+        to_all, to_own = cosine_cost(x, bank.states), cosine_cost(x, names)
+        best = to_own.min(1)
+        inside += [bank.categories[i] == category for i in to_all.argmin(1).tolist()]
+        nearer += (best.values < cosine_cost(x, names.mean(0, keepdim=True))[:, 0]).tolist()
+        costs += best.values.tolist()
+        chosen += [bank.names[own[i]] for i in best.indices.tolist()]
+        if len(x) > 1:
+            spreads.append((_pairwise(x) / max(_pairwise(names), 1e-9), len(x)))
+    if not chosen:
+        return {}
+    shares = torch.tensor([chosen.count(n) / len(chosen) for n in sorted(set(chosen))])
+    return {
+        "states": len(chosen),
+        "specificity": sum(nearer) / len(nearer),
+        "compatibility": sum(inside) / len(inside),
+        "names_nearest": len(shares),
+        "names_effective": float(torch.exp(-(shares * shares.log()).sum())),
+        "largest_name_share": float(shares.max()),
+        "spread_of_seeds": sum(s * n for s, n in spreads) / sum(n for _, n in spreads) if spreads else None,
+        "distance_to_nearest_name": float(torch.tensor(costs).median()),
+    }
+
+
+def _pairwise(states: torch.Tensor) -> float:
+    cost, n = cosine_cost(states, states), len(states)
+    return float((cost.sum() - cost.diagonal().sum()) / (n * (n - 1)))
+
+
+def averages(tables: Sequence[Mapping]) -> dict:
+    """Mean of every property over categories."""
+    tables = [t for t in tables if t]
+    return {k: sum(v) / len(v) for k in (tables[0] if tables else ()) if (v := [t[k] for t in tables if t[k] is not None])}

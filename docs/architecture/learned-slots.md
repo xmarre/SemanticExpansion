@@ -1,6 +1,6 @@
 # Learned semantic slots: feasibility
 
-Can a small trained module add a specific, valid kind to a generic Krea 2 prompt, without a name at inference? This report compares the candidate designs and selects one for the first experiment. The experiment is in [`krea2-semantic-slots.md`](../experiments/krea2-semantic-slots.md). **Nothing here was trained or run on Krea 2 or Qwen3-VL.** Evidence classes follow [`research-contracts.md`](../research-contracts.md).
+Can a small trained module add a specific, valid kind to a generic Krea 2 prompt, without a name at inference? This report compares the candidate designs and selects one for the first experiment. The experiment is in [`krea2-semantic-slots.md`](../experiments/krea2-semantic-slots.md). **The design was written before any run on Krea 2 or Qwen3-VL.** Evidence classes follow [`research-contracts.md`](../research-contracts.md).
 
 ## Conclusions
 
@@ -57,7 +57,7 @@ Published evidence on repetition across categories is negative or mixed. Differe
 
 | Alternative | Reason |
 |---|---|
-| Diffusion or flow matching over 12 × 2,560 values per token | About 1,440 training names. It adds a sampler and does not add knowledge. It is the next choice if the one-step module trains badly |
+| Diffusion or flow matching over 12 × 2,560 values per token | About 1,080 training names. It adds a sampler and does not add knowledge. It is the next choice if the one-step module trains badly |
 | Vector quantization, residual codes | A codebook needs many examples per code. With one list per category it becomes an index of names |
 | Variational model | The usual failure is an ignored code. The assignment loss gives direct control of the same point |
 | Autoregressive generation of tokens | With vocabulary tokens, it is prompt expansion ([test](frozen-text-encoder.md#when-is-it-prompt-expansion)). The encoder slots keep the useful part: a later slot reads the earlier ones |
@@ -74,11 +74,11 @@ Published evidence on repetition across categories is negative or mixed. Differe
 
 ## Number of slots
 
-Token counts of the 1,920 names in the training list, with the Qwen tokenizer. It reproduces the 298 fitted tokens that the name-space run recorded.
+Token counts of the 1,796 names in the training list, with the Qwen tokenizer. It reproduces the 298 fitted tokens that the name-space run recorded.
 
 | Tokens per name | 1 | 2 | 3 | 4 | 5 or more |
 |---|---|---|---|---|---|
-| Names | 209 | 994 | 528 | 157 | 32 |
+| Names | 197 | 932 | 495 | 144 | 28 |
 | Cumulative share | 11% | 63% | 90% | 98% | 100% |
 
 - Three slots, as the review proposes, hold 90% of bare names. The phrases of the test with 15 of 16 images (`a cacao tree`) use 4 or 5 tokens without the comma.
@@ -134,11 +134,11 @@ Data: `results/semantic-slots-simulation/`.
 
 ## Data
 
-- **Source.** `training/slot-inventory.txt`: 141 categories in 21 domains, 1,920 names. A language model wrote it for this project. No dataset was downloaded. No person has checked it, and some names fit more than one category.
+- **Source.** `training/slot-inventory.txt`: 138 categories in 21 domains, 1,796 names, after an [audit](../experiments/slot-inventory-audit.md). A language model wrote it for this project. No dataset was downloaded. No person has checked it, and some names fit more than one category.
 - **Protection.** No name contains a listed concept of any evaluation hierarchy, development included, or names a relative of a listed plant. The loader removes such names, and tests also apply `contract.protected_names` and `contract.names_listed`. No training category equals an evaluation category.
-- **Split of whole categories.** 105 training, 12 development, 12 near (same domains as training), 12 far (music, sport and maritime, without any training category). 20% of the names in each training category are withheld.
+- **Split of whole categories.** 102 training, 12 development, 12 near (same domains as training), 12 far (music, sport and maritime, without any training category). Categories with common members always train. 20% of the names in each training category are withheld.
 - **The unit of evidence is the category.** The review's 3 unseen categories cannot separate transfer from luck. States of 24 unseen categories cost almost nothing.
-- **Size.** About 1,440 names in training categories against 37.6 million trainable values. Storing the list is easy, so the unseen categories decide. An arm with half of the training categories shows whether more categories help.
+- **Size.** About 1,080 names for training against 37.6 million trainable values. Storing the list is easy, so the unseen categories decide. An arm with half of the training categories shows whether more categories help.
 - **More data, if needed.** The frozen language model can list kinds offline for more categories. This is a second step.
 
 ## Cost
@@ -147,7 +147,7 @@ Values from the real layer shapes, without weights. Times are estimates for one 
 
 | Item | Value | Basis |
 |---|---|---|
-| Encoding | About 9,700 short prompts, 5 to 10 min. With hashes, tap statistics and baselines 8 to 14 min | One prompt per pass, about 40 tokens |
+| Encoding | About 9,000 short prompts, 5 to 10 min. With hashes, tap statistics and baselines 8 to 14 min | One prompt per pass, about 40 tokens |
 | Stored states | Below 1 GB | 2,560 values per token |
 | Work per step | 21 × 10¹² operations | 8 categories × 32 seeds, forward and backward, computed on the real configuration |
 | Time per run | 15 to 35 min for 2,000 steps | Same work at a third of the nominal speed, and overhead |

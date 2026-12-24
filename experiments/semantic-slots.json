@@ -33,6 +33,7 @@
     ]
   },
   "words": "training/slot-inventory.txt",
+  "overlaps": "training/slot-overlaps.txt",
   "arms": {
     "encoder-adapter": {
       "form": "encoder",
@@ -42,7 +43,7 @@
     "encoder-adapter-half": {
       "form": "encoder",
       "rank": 16,
-      "train_categories": 52,
+      "train_categories": 51,
       "rate": 0.001
     },
     "encoder-inputs": {

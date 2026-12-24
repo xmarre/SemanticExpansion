@@ -1,6 +1,6 @@
 # Learned semantic slots: smallest experiment that can refute the idea
 
-**Status: designed and implemented up to the image stage. Not run. Every stage needs its own approval by the project owner.** Design reasons, sources and cost basis: [`learned-slots.md`](../architecture/learned-slots.md).
+**Status: Stage A and Stage B1 are approved by the project owner (2026-12-24). B2 and C are not approved.** The word lists, split, settings and thresholds in this version are fixed before the first run. Design reasons, sources and cost basis: [`learned-slots.md`](../architecture/learned-slots.md).
 
 ## Question
 
@@ -19,11 +19,15 @@ Does a small module, trained on names from some categories, produce states of se
 | B2 | The other three arms, only if B1 learned its training categories | 0 | 45 to 100 min | Why does B1 pass or fail? |
 | C | Image panel, only after a pass or an undecided result | 192 | about 20 min | Do the states work in Turbo, and better than a phrase? |
 
-**The first part is A and B1: 30 to 60 min.** It is complete in itself. B2 only explains its result. No time was measured. Each command writes the time that is left to `progress.txt`. If B1 shows more than 60 min in total after 100 steps, stop it and report.
+**The first part is A and B1: 30 to 60 min.** It is complete in itself. B2 only explains its result. No time was measured. Each command writes the time that is left to `progress.txt`. `train` stops by itself after 100 steps if it would take more than 60 min.
 
 A and B do not depend on Stage 0 and can run before, after or between its parts. They must not share the GPU with an image run. C can also run before Stage 0, but its comparison with other methods needs the Stage 0 result.
 
 No download and no new package is needed for A and B. Files: the Turbo weights in bfloat16 (only the text fusion is read), the FP8 text encoder and the tokenizer, all local. Outputs go to one folder (`--out`). The hash cache goes to `runs/` in the checkout.
+
+## Word lists
+
+138 categories with 1,796 names, after an [audit](slot-inventory-audit.md) for wrong membership, synonyms, ambiguity and overlap. 102 categories train, 12 choose the checkpoint, and 24 are unseen: 12 from the same domains (near) and 12 from music, sport and maritime (far). A category whose members can also belong to another category always trains.
 
 ## Arms
 
@@ -32,7 +36,7 @@ Plan: `experiments/semantic-slots.json`. All arms use 1 to 4 slots, 16 seed valu
 | Arm | Knows the category through | Purpose |
 |---|---|---|
 | `encoder-adapter` (**primary**) | Frozen encoder and adapter of rank 16 on the slot rows | The candidate |
-| `encoder-adapter-half` | The same with 52 of 105 training categories | Does the number of categories limit transfer? |
+| `encoder-adapter-half` | The same with 51 of 102 training categories | Does the number of categories limit transfer? |
 | `encoder-inputs` | Frozen encoder only. The module never receives the category | Excludes a stored list for each category. The same start, seed and rate as the primary arm, so the adapter is the only difference |
 | `direct` | Its own weights only | Is the encoder's knowledge needed? |
 
@@ -57,6 +61,7 @@ Controls on every arm:
 ## Stage A
 
 ```
+python -m semantic_expansion.slots.train files  <files>    # hashes of the model files, again after the last command
 python -m semantic_expansion.slots.train encode --weights <turbo.safetensors> --text-encoder <encoder.safetensors> --tokenizer <folder>
 ```
 
@@ -64,9 +69,27 @@ The command also writes `run.json` with the hashes of the files. Each name is re
 
 **Gate.** The states read after `a quiet library` are matched to the states read after the category. At least 95% must find their own name, and the 95% limit of the margin must be at most 0.8. This limit is then the `margin` of the stop rule. If the gate fails, `train` and `evaluate` stop with an error before any training. Then the measure is unusable, and nothing follows about slots.
 
-**Baselines before training.** `moved`, `gaussian` and `dictionary` are read on the 12 development categories (`baselines.dev.json`). They need no trained arm. If `moved` passes, stop before Stage B and report: a copied difference may be enough, and it should be tested first.
+**Baselines before training.** `moved`, `gaussian` and `dictionary` are read on the 12 development categories (`baselines.dev.json`). They need no trained arm. If `moved` passes, `train` refuses to start: a copied difference may be enough, and it is examined first.
 
 **Tap statistics.** The same pass stores what the [interface note](../architecture/injected-conditioning.md) lists as not measured: mean, deviation, length and covariance spectrum for each of the 12 taps. Token roles are kept apart: category tokens, name tokens and each of the 5 closing template tokens. Only training categories and names that are not withheld enter. `tap-statistics.pt` has about 3 MB, and `tap-statistics.json` holds a short table. No arm uses these values. The words repeat over wordings, so the number of rows is larger than the number of independent states, above all for the closing tokens. The difference between the FP8 and the full-precision encoder is not measured, because the second file is not available locally.
+
+## Gradient check
+
+```
+python -m semantic_expansion.slots.train check <files>
+```
+
+It runs on the real encoder and the real training batches. `train` starts only if every rule holds:
+
+| Check | Rule |
+|---|---|
+| Real token vectors of names in the place of the slots | At least 95% are read as their own name |
+| Three real batches with updates | All gradients finite. Slot inputs, and after the first update both adapter factors, get a gradient. The first factor has none in the first step, because the second starts at zero |
+| Frozen weights | No gradient, and an equal hash before and after |
+| Derivative | On a float32 copy, finite differences along the gradient agree within 5% for at least one step size |
+| Rounding | The bfloat16 gradient has a cosine of at least 0.8 with the float32 gradient |
+
+It also records the time and the peak memory of each batch. The encoder file stays FP8. Both the run and this check expand it to bfloat16 in memory, as all earlier runs did.
 
 ## Stage B
 
@@ -98,6 +121,31 @@ Near and far categories are judged separately. The category is the unit, 12 each
 | **Fail** | Otherwise |
 
 A failure stops this arm before any image. The states of `gaussian` are the reference for "fits the category but matches no name", because such states gave no missing listed plant in 0 of 16 images ([name space](../results/krea2-name-space.md)). This stop rests on that analogy. It does not prove that the image model could not use the states.
+
+### Four separate properties
+
+The verdict uses hits. The report also gives four properties for the slots, the baselines and real names in another context:
+
+| Property | Value |
+|---|---|
+| Specificity | Share of states that are nearer to one name than to the average of the category |
+| Compatibility | Share of states whose nearest name belongs to the category. The wrong-category control shows how much of this comes from the prompt |
+| Diversity | Number and effective number of nearest names, share of the most frequent one, and the distance between seeds relative to the distance between real names |
+| Similarity | Median distance to the nearest name |
+
+**None of them shows that the image model receives the identity.** A state can be near a name and still fail in an image. Only Stage C tests this.
+
+### Reading a failure
+
+| Explanation | Evidence in this run | Limit |
+|---|---|---|
+| Optimization failure | Training loss does not come below the loss of the category average, or is still falling at the end. Seen hit rate below 25% | Does not separate too few steps from too little capacity |
+| Representation mismatch | Low loss, but the taps of the slot rows lie outside the range of real names. Or real token vectors fail in the gradient check | The loss sees only the fused state. The effect on images stays open |
+| Diversity collapse | Few effective names and a small distance between seeds, on seen categories too | |
+| No transfer | Hits on seen categories, none on unseen ones | Cannot be separated from the next row |
+| Insufficient supervision | Withheld names in seen categories are reached less than training names, unseen categories not at all | Needs the arm with half of the categories |
+
+`loss_references` holds three loss values for comparison: the category average, another real name, and the same name after another wording.
 
 ### Reading
 
