@@ -86,10 +86,12 @@ It runs on the real encoder and the real training batches. `train` starts only i
 | Real token vectors of names in the place of the slots | At least 95% are read as their own name |
 | Three real batches with updates | All gradients finite. Slot inputs, and after the first update both adapter factors, get a gradient. The first factor has none in the first step, because the second starts at zero |
 | Frozen weights | No gradient, and an equal hash before and after |
-| Derivative | On a float32 copy, finite differences along the gradient agree within 5% for at least one step size |
+| Derivative | On a float32 copy, finite differences along the gradient agree within 5% for two neighboring step sizes |
 | Rounding | The bfloat16 gradient has a cosine of at least 0.8 with the float32 gradient |
 
-It also records the time and the peak memory of each batch. The encoder file stays FP8. Both the run and this check expand it to bfloat16 in memory, as all earlier runs did.
+It also records the time and the peak memory of each batch, the length of the slot inputs next to real token vectors, and the effect of one update at smaller rates. The last two are not rules.
+
+**Changed after the first try.** The first version used five step sizes down to 1e-5 of the parameter length and asked for one that agrees. The slot inputs failed (closest ratio 0.28), and both adapter factors passed. In the tiny test model the same pattern came from step sizes that are too large for a strongly curved loss. The check now goes down to 1e-7 and asks for two neighboring sizes. The tolerance is the same. No arm was trained in between. The encoder file stays FP8. Both the run and this check expand it to bfloat16 in memory, as all earlier runs did.
 
 ## Stage B
 

@@ -1,7 +1,7 @@
 """Encode the word lists, train slot modules on encoder states and apply the stop rule. No image is generated.
 
 Order: ``files``, ``encode``, ``check``, ``train``, ``evaluate``, ``files``. ``files`` hashes the model files. ``check`` tests the
-gradients on the real weights. ``encode`` also reads the baselines that need no training. ``evaluate`` reads the development categories unless ``--final`` is given.
+gradients on the real weights. ``explain`` separates the parts of the baselines without the models. ``encode`` also reads the baselines that need no training. ``evaluate`` reads the development categories unless ``--final`` is given.
 The first arm of the plan runs alone. The other arms start only if it learned its training categories.
 All model files must be local. Protocol: ``docs/experiments/krea2-semantic-slots.md``.
 """
@@ -192,14 +192,18 @@ class Trainer:
         names = [c for c, r in rows.items() if r["split"] == "train"]
         self.categories = names[: settings.train_categories]
         self.lengths = name_lengths(rows, self.categories)
+        # The prompt is read without the adapter, so its cache never changes during training.
+        self.caches: dict[str, list] = {}
 
     def slots(self, wording: str, prompt: torch.Tensor, seeds: torch.Tensor, count: int) -> torch.Tensor:
         """Standardized slot states, ``(seeds, count, dim)``."""
         seeds = seeds.to(self.encoder.device)
         if self.settings.form == "direct":
             return self.module((prompt.to(self.mean) - self.mean)[None] / self.std, seeds, count)
-        ids = torch.tensor([self.encoder.ids(f"{wording},")], device=self.encoder.device)
-        state = fused_slots(self.module, self.encoder.fusion, self.module.prompt_cache(ids), seeds, count)
+        if wording not in self.caches:
+            ids = torch.tensor([self.encoder.ids(f"{wording},")], device=self.encoder.device)
+            self.caches[wording] = self.module.prompt_cache(ids)
+        state = fused_slots(self.module, self.encoder.fusion, self.caches[wording], seeds, count)
         return (state.float() - self.mean) / self.std
 
     def optimizer(self) -> torch.optim.Optimizer:
@@ -397,6 +401,46 @@ def tap_fit(trainer: Trainer, categories: Sequence[str], real: dict[str, torch.T
                      "deviation_in_real_units": float(deviation[i])} for i, t in enumerate(krea2.TAP_LAYERS)}  # fmt: skip
 
 
+@torch.no_grad()
+def input_geometry(trainer: Trainer, seeds: torch.Tensor) -> dict:
+    """Length of the learned input vectors and of the real token vectors that names use."""
+    encoder, slots = trainer.encoder, trainer.settings.slots
+    tokens = {t for c in trainer.categories for n in trainer.rows[c]["names"] for t in encoder.ids(f"a, {n}")[len(encoder.ids("a,")) :]}
+    real = encoder.model.embed_tokens(torch.tensor(sorted(tokens), device=encoder.device)).float()
+    learned = trainer.module.inputs(seeds.to(encoder.device), slots).float()
+    lengths = real.norm(dim=-1).cpu()
+    return {
+        "real_length_quantiles": lengths.quantile(torch.tensor([0.0, 0.05, 0.5, 0.95, 1.0])).tolist(),
+        "slot_length_mean": learned.norm(dim=-1).mean(0).tolist(),
+        "slot_distance_between_seeds": float(torch.pdist(learned[:, 0]).mean()),
+        "real_distance_between_tokens": float(torch.pdist(real[:200]).mean()),
+        "table_mean_length": float(encoder.model.embed_tokens.weight.float().mean(0).norm()),
+        "table_deviation": float(trainer.module.scale),
+    }
+
+
+def update_effects(trainer: Trainer, factors: Sequence[float] = (1.0, 0.3, 0.1, 0.03, 0.01)) -> dict:
+    """Loss of one real batch before and after a single update at the planned rates times a factor. The state is restored."""
+    kept = {k: p.detach().clone() for k, p in trainer.module.named_parameters() if p.requires_grad}
+    batch = lambda: torch.Generator().manual_seed(trainer.settings.seed + 1)  # noqa: E731
+    out = {}
+    for factor in factors:
+        optimizer = trainer.optimizer()
+        for group in optimizer.param_groups:
+            group["lr"] *= factor
+        before = trainer.accumulate(batch())
+        optimizer.step()
+        optimizer.zero_grad(set_to_none=True)
+        after = trainer.accumulate(batch())
+        trainer.module.zero_grad(set_to_none=True)
+        with torch.no_grad():
+            for k, p in trainer.module.named_parameters():
+                if k in kept:
+                    p.copy_(kept[k])
+        out[str(factor)] = {"before": before, "after": after}
+    return out
+
+
 def check_gradients(settings: Settings, encoder: Encoder, rows: dict, log: Callable[[str], None] = print) -> dict:
     """Run real batches and compare gradients. See ``gradients.failures`` for the rules."""
     frozen = lambda: gradients.digest(encoder.model) + gradients.digest(encoder.fusion)  # noqa: E731
@@ -423,6 +467,7 @@ def check_gradients(settings: Settings, encoder: Encoder, rows: dict, log: Calla
     result["real_names_found"], result["real_names"] = found / total, total
 
     optimizer, choose = trainer.optimizer(), torch.Generator().manual_seed(settings.seed)
+    result["loss_references"] = loss_references(rows, judge, trainer.categories)
     result["steps"] = []
     for step in range(3):
         log(f"real batch {step + 1} of 3")
@@ -438,7 +483,7 @@ def check_gradients(settings: Settings, encoder: Encoder, rows: dict, log: Calla
     result["frozen_gradients"] = sum(p.grad is not None for p in frozen_parameters)
 
     log("comparing with float32 and finite differences")
-    trainer.rows = None
+    trainer.rows, trainer.caches = None, {}
     precise = copy.deepcopy(trainer)
     trainer.rows = precise.rows = rows
     precise.encoder.model.float()
@@ -448,6 +493,8 @@ def check_gradients(settings: Settings, encoder: Encoder, rows: dict, log: Calla
     count, names = max(groups(rows[category], wording, settings.slots).items(), key=lambda item: len(item[1]))
     targets = (torch.stack(list(names.values())).to(trainer.mean) - trainer.mean) / trainer.std
     seeds = semantic_seeds(0, len(targets), settings.seed_dim)
+    result["geometry"] = input_geometry(trainer, seeds)
+    result["updates"] = update_effects(trainer)
     result["precision"] = gradients.compare_precisions(trainer, precise, wording, rows[category]["prompts"][wording], targets, seeds)
     result["frozen_after"] = frozen()
     result["failures"] = gradients.failures(result)
@@ -487,6 +534,55 @@ def untrained_baselines(rows: dict, judge: Judge, slots: int) -> dict:
         "gaussian": ev.verdict(usual, judge.table(draw, unseen, shift=1), usual, judge.limits),
         **baseline_verdicts(rows, lengths, slots, judge, unseen, usual),
     }
+
+
+def explain_baselines(rows: dict, judge: Judge, slots: int, seeds: int = 64) -> dict:
+    """Separate the two parts of a transition operator on the development categories: the centre and the deviation.
+
+    The centre is predicted from the prompt with several ridge strengths, or taken from the names of the category itself
+    (``true_centre``). The second form uses the answer. It is a diagnostic and never a method.
+    """
+    train_rows = [r for r in rows.values() if r["split"] == "train"]
+    unseen = [c for c, r in rows.items() if r["split"] == "dev"]
+    lengths = name_lengths(rows, [c for c, r in rows.items() if r["split"] == "train"])
+    pooled = lambda r: judge.standard(next(iter(r["prompts"].values()))).mean(0)  # noqa: E731
+    out: dict = {"real_names_elsewhere": judge.table(judge.reference, unseen)}
+    out["properties"] = {"real_names_elsewhere": judge.describe(judge.reference, unseen)["mean"]}
+    for ridge in (1.0, 0.1, 0.01, 0.001, None):
+        fitted, agreement = {}, []
+        for count, _, _ in shares(lengths, seeds, slots):
+            found = [(r, groups(r, next(iter(r["prompts"])), slots).get(count)) for r in train_rows]
+            found = [(pooled(r), judge.standard(torch.stack(list(g.values())))) for r, g in found if g]
+            fitted[count] = Transition(torch.stack([p for p, _ in found]), [t for _, t in found], ridge or 1.0)
+
+        def names_of(category: str, count: int) -> torch.Tensor | None:
+            group = groups(rows[category], next(iter(rows[category]["prompts"])), slots, least=1, training=False).get(count)
+            return judge.standard(torch.stack(list(group.values()))) if group else None
+
+        def draw(category: str, form: str) -> dict[int, torch.Tensor]:
+            result = {}
+            for count, first, n in shares(lengths, seeds, slots):
+                states = fitted[count].sample(form, pooled(rows[category]), n, torch.Generator().manual_seed(first))
+                if ridge is None:
+                    own = names_of(category, count)
+                    if own is None:
+                        continue
+                    states = states - fitted[count].sample("mean", pooled(rows[category]), 1, torch.Generator()) + own.mean(0)
+                result[count] = states
+            return result
+
+        key = "true_centre" if ridge is None else f"ridge_{ridge}"
+        for category in unseen if ridge else ():
+            for count, _, _ in shares(lengths, seeds, slots):
+                if (own := names_of(category, count)) is not None and len(own) >= 3:
+                    centre = fitted[count].sample("mean", pooled(rows[category]), 1, torch.Generator())
+                    agreement.append(1 - float(ev.cosine_cost(centre, own.mean(0, keepdim=True))))
+        out[key] = {"cosine_of_centres": sum(agreement) / len(agreement) if agreement else None}
+        for form in ("moved", "gaussian", "mean"):
+            table = judge.table(lambda c, form=form: draw(c, form), unseen)
+            out[key][form] = {k: sum(t[k] for t in table.values()) / len(table) for k in ("hit_rate", "names", "unlisted_rate", "on_category")}
+            out["properties"][f"{key}.{form}"] = judge.describe(lambda c, form=form: draw(c, form), unseen)["mean"]
+    return out
 
 
 def report(rows: dict, trainer: Trainer, judge: Judge, splits: Sequence[str]) -> dict:
@@ -582,7 +678,7 @@ def save_statistics(moments: dict[str, Moments], out: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("files", "encode", "check", "train", "evaluate"))
+    parser.add_argument("command", choices=("files", "encode", "explain", "check", "train", "evaluate"))
     parser.add_argument("--plan", type=Path, default=Path("experiments/semantic-slots.json"))
     parser.add_argument("--arm", help="an arm of the plan, for train and evaluate")
     parser.add_argument("--weights", type=Path, required=True)
@@ -611,6 +707,13 @@ def main() -> int:
 
     if args.command == "files":
         hash_files(args)
+        log("done")
+        return 0
+    if args.command == "explain":
+        rows = torch.load(states, weights_only=True)
+        judge = Judge(rows, Settings.slots)
+        result = {**explain_baselines(rows, judge, Settings.slots), "loss_references": loss_references(rows, judge, [c for c, r in rows.items() if r["split"] == "train"])}
+        (args.out / "baselines.explained.json").write_text(json.dumps(result, indent=1))
         log("done")
         return 0
     if args.command == "encode":

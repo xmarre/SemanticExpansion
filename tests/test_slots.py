@@ -357,6 +357,8 @@ def test_gradient_check_on_a_half_precision_encoder(monkeypatch):
     for row in result["precision"]["groups"].values():
         assert min(abs(v - 1) for v in row["finite_difference"].values()) < 0.05
     assert model.embed_tokens.weight.dtype == torch.bfloat16
+    befores = [v["before"] for v in result["updates"].values()]
+    assert max(befores) == min(befores), "every trial update starts from the same state"
     assert not [f for f in result["failures"] if "float32" not in f and "real name" not in f]
     broken = {**result, "frozen_after": "x", "real_names_found": 0.5}
     assert {"frozen weights changed", "real name vectors in the slots do not give the states of the names"} <= set(train.gradients.failures(broken))
@@ -434,7 +436,7 @@ def test_commands_run_and_reload_the_chosen_step(encoder, monkeypatch, tmp_path)
     evaluation = json.loads((ROOT / "experiments" / "semantic-slots.json").read_text("utf-8"))["evaluation"]
     plan.write_text(json.dumps({"evaluation": evaluation, "arms": {"x": dict(form="encoder", rank=2, steps=20, check_every=10, categories=1, seeds=4)}}))
     common = ["--plan", str(plan), "--weights", "w", "--text-encoder", "e", "--tokenizer", "t", "--out", str(tmp_path), "--device", "cpu"]
-    for command in (["encode"], ["check"], ["train", "--arm", "x"], ["evaluate", "--arm", "x"], ["evaluate", "--arm", "x", "--final"]):
+    for command in (["encode"], ["explain"], ["check"], ["train", "--arm", "x"], ["evaluate", "--arm", "x"], ["evaluate", "--arm", "x", "--final"]):
         monkeypatch.setattr(sys, "argv", ["train", *command, *common])
         assert train.main() == 0
     assert train.main() == 1, "the unseen categories are read once"

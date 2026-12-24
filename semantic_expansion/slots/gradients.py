@@ -25,6 +25,10 @@ def digest(module: torch.nn.Module) -> str:
     return hasher.hexdigest()
 
 
+# Relative to the length of the parameters. Slot inputs are strongly curved, so their slope shows only in small steps.
+STEPS = (1e-2, 1e-3, 1e-4, 3e-5, 1e-5, 3e-6, 1e-6, 3e-7, 1e-7)
+
+
 def groups(module: torch.nn.Module) -> dict[str, list[torch.nn.Parameter]]:
     found: dict[str, list[torch.nn.Parameter]] = {"inputs": [], "adapter_up": [], "adapter_down": []}
     for name, p in module.named_parameters():
@@ -59,9 +63,9 @@ def compare_precisions(trainer, precise, wording: str, prompt, targets, seeds) -
         exact, rounded = gradients["float32"][key], gradients["bfloat16"][key]
         length = norm(exact)
         dot = float(sum((a.double() * b.double()).sum() for a, b in zip(exact, rounded)))
-        row = {"norm": length, "cosine_bfloat16_float32": dot / max(length * norm(rounded), 1e-30), "finite_difference": {}}
+        row = {"norm": length, "cosine_bfloat16_float32": dot / max(length * norm(rounded), 1e-30), "parameter_norm": norm(parameters), "finite_difference": {}}
         scale = norm(parameters)
-        for relative in (1e-2, 1e-3, 1e-4, 3e-5, 1e-5):
+        for relative in STEPS:
             size, values = relative * scale, []
             for sign in (1, -1):
                 with torch.no_grad():
@@ -92,7 +96,9 @@ def failures(result: dict) -> list[str]:
     if result["frozen_before"] != result["frozen_after"]:
         found.append("frozen weights changed")
     for key, row in result["precision"]["groups"].items():
-        if min(abs(v - 1) for v in row["finite_difference"].values()) > 0.05:
+        errors = [abs(v - 1) for v in row["finite_difference"].values()]
+        # Two neighboring step sizes must agree, so that no single size can pass by chance.
+        if min(max(pair) for pair in zip(errors, errors[1:])) > 0.05:
             found.append(f"{key}: finite differences disagree with the gradient by more than 5%")
         if row["cosine_bfloat16_float32"] < 0.8:
             found.append(f"{key}: the bfloat16 gradient points elsewhere than the float32 gradient")
