@@ -4,7 +4,7 @@
 
 ## Main finding
 
-The reference splits one optimizer step into very many small operations. One batch needs about 72,600 tensor operations, counted on a tiny model with the same layer structure ([`source-audit.json`](../../results/slot-training-performance/source-audit.json)). The training try took about 1.85 s per step, so each operation has about 25 µs on average. Each forward pass holds only 19 to 32 seeds with 1 to 4 tokens.
+The reference splits one optimizer step into very many small operations. One batch needs about 72,600 tensor operations, counted on a tiny model with the same layer structure ([`source-audit.json`](../../results/slot-training-performance/source-audit.json)). The training try took about 1.85 s per step, so each operation has about 25 µs on average. Each forward pass holds at most 32 seeds with 1 to 4 tokens.
 
 **Hypothesis:** starting kernels limits the speed, and the arithmetic does not. Low board power, a low memory controller load and a high reported utilization at the same time fit this. The reported utilization only says that some kernel was active. A profile must confirm the hypothesis: many kernels of a few microseconds with gaps between them.
 
@@ -21,7 +21,7 @@ Eight categories in one pass need about 8,700 operations, 8.3 times fewer. This 
 | The fusion is recomputed in the backward pass | Confirmed, `fused_slots` | Only about 1% more operations. The arithmetic of the fusion runs twice, which matters more for large passes |
 | Targets are sent again in each step | Confirmed. They are also stacked again from the word table | Small |
 | `DynamicCache` is built for each pass | Confirmed. It copies the prompt keys twice for every layer | Two operations per layer and tensor |
-| The adapter multiplies in float32 | Confirmed: 245 projections, two products each. TF32 is off by default | About half of all matrix products by number, few by size |
+| The adapter multiplies in float32 | Confirmed: 245 projections, two products each. TF32 is off by default | About three quarters of all matrix products by number, but small ones |
 | FP8 weights are expanded to bfloat16 | Confirmed, `expand_scaled_fp8` | No FP8 arithmetic takes place |
 | No `torch.compile`, no CUDA Graphs | Confirmed | Next step after batching |
 

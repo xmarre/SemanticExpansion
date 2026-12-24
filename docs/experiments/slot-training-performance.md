@@ -29,7 +29,7 @@ python -m semantic_expansion.slots.benchmark campaign --out <new folder> --weigh
     --text-encoder <encoder.safetensors> --tokenizer <folder> --states <states.pt> --start <encoder-adapter.N.pt>
 ```
 
-`--start` should name a trained module. In an untrained one the adapter is zero, so half of its gradients are zero and cannot be compared. A second call continues after the last finished variant.
+`--start` should name a trained module. In an untrained one the adapter is zero, so one of its two factors gets no gradient and cannot be compared. A second call continues after the last finished variant.
 
 Every variant uses the same weights, batches and prompt caches. Each one gives: seconds per step over 20 steps without a profiler, the time of forward, assignment and backward (measured apart, with waits), peak memory, power, energy per step and the time of the first batch. Three variants also get one profiled step with kernel count, idle gaps, copies, waits and the attention kernels that ran. Tensor Core utilization is not measured, because the PyTorch profiler does not report it.
 

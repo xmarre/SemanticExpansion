@@ -318,3 +318,12 @@ def test_trace_summary():
                                   {"cat": "cuda_runtime", "ts": 0, "dur": 7, "name": "cudaStreamSynchronize"}, {"ph": "M", "name": "process"}])
     assert found["kernels"] == 3 and found["waits"] == 1 and found["copied_bytes"] == {"DtoH": 64}
     assert found["idle_share"] == pytest.approx(0.6)
+
+
+def test_environment_record_holds_no_path(monkeypatch, tmp_path):
+    monkeypatch.setattr("sys.argv", ["benchmark", "environment", "--out", str(tmp_path / "new")])
+    assert benchmark.main() == 0
+    text = (tmp_path / "new" / "environment.json").read_text()
+    found = json.loads(text)
+    assert found["torch"] == torch.__version__ and found["precision"]["tf32_matmul"] is False
+    assert str(tmp_path) not in text and "/home/" not in text
