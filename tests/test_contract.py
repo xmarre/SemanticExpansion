@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from semantic_expansion import contract as c
@@ -35,7 +37,22 @@ def test_every_listed_plant_has_a_family():
 def test_ranges_do_not_overlap_and_committed_seeds_are_registered():
     ranges = sorted((a["first"], a["last"]) for a in c.allocations())
     assert all(a <= b for a, b in ranges) and all(x[1] < y[0] for x, y in zip(ranges, ranges[1:]))
-    assert all(c.allocation(s)["status"] in ("used", "claimed") for s in c.used_seeds(c.ROOT))
+    assert c.unregistered_seeds(c.ROOT) == {}
+
+
+def test_reserved_seeds_may_appear_in_the_plan_of_their_experiment_only(tmp_path):
+    def write(where, content):
+        path = tmp_path / where
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(content), "utf-8")
+
+    block = plan(experiment="krea2-semantic-slots", purpose="development", image_seeds=[2104])
+    write("experiments/slots.json", {"evaluation": block})
+    assert c.unregistered_seeds(tmp_path) == {}
+    write("experiments/other.json", {"evaluation": {**block, "experiment": "krea2-other"}})
+    write("experiments/old.json", {"image_seeds": [2104, 2500]})
+    write("results/slots/run.json", {"evaluation": block})
+    assert c.unregistered_seeds(tmp_path) == {2104: ["experiments/old.json", "experiments/other.json", "results/slots/run.json"], 2500: ["experiments/old.json"]}
 
 
 @pytest.mark.parametrize("donor, seen, name", [("pineapple", "bromeliad", "Ananas"), ("tropical-plants.monstera", "philodendron", "Philodendron")])

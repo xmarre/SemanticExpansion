@@ -29,13 +29,13 @@ Rules that the schema cannot express:
 
 ## Contract version
 
-The shared rules have a version, now 2.2. It covers the evaluation protocol, the visual label rules, these contracts, the concept lists, the schemas, the seed registry and the donor families. `semantic_expansion/contracts/manifest.json` holds their hashes.
+The shared rules have a version, now 2.3. It covers the evaluation protocol, the visual label rules, these contracts, the concept lists, the schemas, the seed registry and the donor families. `semantic_expansion/contracts/manifest.json` holds their hashes.
 
 Every new experiment plan has an `evaluation` block:
 
 ```json
 {
-  "contract": "2.2",
+  "contract": "2.3",
   "experiment": "krea2-stage-0",
   "purpose": "calibration",
   "hierarchies": ["tropical-plants"],

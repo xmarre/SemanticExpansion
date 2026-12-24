@@ -17,7 +17,7 @@ from collections.abc import Collection, Iterable, Mapping, Sequence
 from functools import lru_cache
 from pathlib import Path
 
-VERSION = "2.2"
+VERSION = "2.3"
 ROOT = Path(__file__).resolve().parents[1]
 DATA = Path(__file__).resolve().parent / "contracts"
 PURPOSES = ("development", "calibration", "confirmatory", "heldout")
@@ -123,6 +123,29 @@ def used_seeds(root: Path) -> dict[int, set[str]]:
                     walk(json.loads(row), "", where)
             add(map(int, re.findall(r"\.s(\d+)\b", text)), where)
     return found
+
+
+def unregistered_seeds(root: Path) -> dict[int, list[str]]:
+    """Committed seeds without a registered use, with the files that name them.
+
+    A plan in ``experiments`` may name reserved seeds of its own experiment before it runs. A result may not, because
+    its seeds are used and the registry must say so.
+    """
+    def planned(where: str, seed: int) -> bool:
+        path = root / where
+        if not where.startswith("experiments/") or path.suffix != ".json":
+            return False
+        plan = json.loads(path.read_text("utf-8"))
+        block = plan.get("evaluation") if isinstance(plan, dict) else None
+        return isinstance(block, dict) and block.get("experiment") in allocation(seed)["experiments"]
+
+    missing = {}
+    for seed, files in sorted(used_seeds(root).items()):
+        status = (allocation(seed) or {}).get("status")
+        bad = [] if status in ("used", "claimed") else sorted(f for f in files if status != "reserved" or not planned(f, seed))
+        if bad:
+            missing[seed] = bad
+    return missing
 
 
 # Donors
@@ -274,8 +297,7 @@ def main(argv: list[str] | None = None) -> int:
             plan = json.loads(args.path.read_text("utf-8"))
             check_plan(plan.get("evaluation", {}))
         else:
-            missing = {s: sorted(w) for s, w in sorted(used_seeds(args.root).items()) if (allocation(s) or {}).get("status") not in ("used", "claimed")}
-            if missing:
+            if missing := unregistered_seeds(args.root):
                 raise ContractError(f"seeds without a registered use: {missing}")
     except (ContractError, OSError, json.JSONDecodeError) as error:
         print(error, file=sys.stderr)

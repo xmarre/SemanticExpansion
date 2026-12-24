@@ -155,7 +155,7 @@ A control can be weak and damaging at once. One label such as `weak` that replac
 
 - A seed outside the table is not free. Register it first.
 - Arms of one experiment share seeds on purpose, so that they can be compared as pairs. A development run may also pair with the seeds of an earlier experiment, and names it in `paired_with`.
-- A confirmatory or held-out result needs seeds whose images nobody has seen. After the run, the state changes to `used`.
+- A confirmatory or held-out result needs seeds whose images nobody has seen. After the run, the state changes to `used`. A committed plan may name reserved seeds of its own experiment. Committed results may name only seeds with the state `used` or `claimed`.
 - An arm that is selected because of its result on some seeds is confirmed on other seeds. Do not pool both sets for the confirmatory test.
 - New seeds alone do not make a test independent. Prompts, concepts, thresholds and the choice of site were developed on the older seeds, and a result with the same plants says nothing about other plants.
 - The registry holds the seeds that committed files name. A run that was never committed is not visible to it.
