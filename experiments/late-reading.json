@@ -1,0 +1,21 @@
+{
+  "hierarchy_id": "tropical-plants",
+  "site": "taps",
+  "first_step": 2,
+  "last_step": 7,
+  "first_seed": 16,
+  "seeds": 16,
+  "semantic_seed": 0,
+  "arms": {
+    "none": "The template with an empty prompt. The category rows are closed in the text mask",
+    "random": "Generic states plus a random direction. Category rows: length of the generic state. Suffix rows: length of the change in none. For each token and layer tap"
+  },
+  "usual": [
+    "tropical-plants.monstera", "tropical-plants.banana", "tropical-plants.bird-of-paradise",
+    "tropical-plants.travellers-palm"
+  ],
+  "seen": [
+    "tropical-plants.heliconia", "tropical-plants.ti-plant", "tropical-plants.croton", "tropical-plants.calathea",
+    "tropical-plants.fan-palm"
+  ]
+}

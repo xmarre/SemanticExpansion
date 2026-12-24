@@ -22,3 +22,9 @@ def test_concept_ids_exist():
     listed = {c["concept_id"] for c in HIERARCHY["concepts"]}
     assert {*PLAN["usual"], *PLAN["seen"]} <= listed
     assert not set(PLAN["usual"]) & set(PLAN["seen"])
+
+
+def test_the_late_reading_plan_uses_no_plant_names():
+    plan = json.loads((ROOT / "experiments/late-reading.json").read_text("utf-8"))
+    assert not [t for t in plan["arms"].values() if named_concepts(t, HIERARCHY)]
+    assert {*plan["usual"], *plan["seen"]} <= {c["concept_id"] for c in HIERARCHY["concepts"]}
