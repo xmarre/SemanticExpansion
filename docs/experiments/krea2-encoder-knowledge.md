@@ -60,6 +60,7 @@ The word lists are a reference and not the permitted vocabulary. Every different
 - **Taxonomic levels:** a label can name a broader identity (`king cobra` within `cobra`). If both occur, they count once.
 - A label can also reject an accidental match with the list.
 - The table for labeling shows category and answer in random order, without condition and frequency. The labels are committed before they are joined with the counts.
+- **Set with the labels, after the run and before any count was read:** an empty answer is wrong, and so is every answer that the [label file](../../results/krea2-encoder-knowledge/labels.txt) does not name. Its first lines give the further conventions, for example for alternatives in one answer.
 - A language model writes the labels, and no person checks them. All results are therefore reported twice: with listed names only (lower limit), and with labels.
 
 ## Metrics
