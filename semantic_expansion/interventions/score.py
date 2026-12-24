@@ -229,6 +229,29 @@ def amplify_verdict(amplified: Mapping, random: Mapping, seen: set[str]) -> dict
     return result
 
 
+def composition_report(runs: Path, prefix: str, labels: Path, unchanged: Path, usual: Sequence[str], seen: Sequence[str]) -> dict:
+    """Judge the arms of an early-composition plan by blind labels.
+
+    ``unchanged`` maps each seed to the plants that the unchanged image shows. They do not count as new at that seed.
+    ``scenes`` works only if it also beats ``random`` over equal seeds (one-sided exact McNemar test, 5%).
+    """
+    rows = {row["image_id"]: set(row["clear"]) for line in labels.read_text("utf-8").splitlines() if line.strip() for row in [json.loads(line)]}
+    known = {int(seed): set(kinds) for seed, kinds in json.loads(unchanged.read_text("utf-8")).items()}
+    arms: dict[str, dict[int, set[str]]] = {}
+    for folder in sorted(runs.glob(f"{prefix}.*/images.jsonl")):
+        record = records.load("intervention", folder.parent / "intervention.json")[0]
+        images = records.load("image", folder)
+        if missing := [i["image_id"] for i in images if i["status"] != "ok" or i["image_id"] not in rows or i["seed"] not in known]:
+            raise records.RecordError(f"no image, label or unchanged image for {missing}")
+        arms[record["parameters"]["form"]] = {i["seed"]: rows[i["image_id"]] - known[i["seed"]] - set(usual) for i in images}
+    result = {arm: coverage_verdict([new[s] for s in sorted(new)], set(seen)) for arm, new in sorted(arms.items())}
+    paired = amplify_verdict(arms["scenes"], arms["random"], set(seen))
+    result["scenes"]["verdict"] = paired["verdict"]
+    only = paired["comparison"]
+    result["comparison"] = {"only_scenes": only["only_amplified"], "only_random": only["only_random"], "p_value": only["p_value"]}
+    return {"new_by_seed": {a: {str(s): sorted(k) for s, k in sorted(new.items())} for a, new in arms.items()}, "rule": result}
+
+
 def added_report(runs: Path, prefix: str, labels: Path, usual: Sequence[str] = (), seen: Sequence[str] = ()) -> dict:
     """Count blind labels in every run of an added-token plan and apply its rule.
 

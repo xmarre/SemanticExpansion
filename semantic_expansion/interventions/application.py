@@ -29,6 +29,8 @@ class Application:
         self.lengths: dict[int, tuple[torch.Tensor, torch.Tensor]] = {}
         self.intended: dict[int, torch.Tensor] = {}
         self.residual: dict[int, torch.Tensor] = {}
+        self.unchanged: torch.Tensor | None = None
+        self.restored: dict[int, torch.Tensor] = {}
         self.edit = replace(edit, change=self._watched(edit.change))
 
     def _pick(self, state: torch.Tensor) -> torch.Tensor:
@@ -38,6 +40,7 @@ class Application:
         def watched(state: torch.Tensor, context: Context) -> torch.Tensor:
             new = change(state, context)
             before, after = self._pick(state), self._pick(new)
+            self.unchanged = None if self.site.seed_dependent else before
             self.written = (context.step, after)
             self.intended[context.step] = _relative(before, after).cpu()
             self.lengths[context.step] = tuple(x.float().norm(dim=-1).cpu() for x in (before, after))
@@ -57,13 +60,20 @@ class Application:
 
         def hook(_module, args):
             context = session._here()
-            if context is None or context.branch != "cond" or context.step not in self.steps:
+            if context is None or context.branch != "cond":
+                return
+            active = context.step in self.steps
+            if not active and (self.unchanged is None or context.step < max(self.steps)):
                 return
             step, written = self.written or (None, None)
-            if step != context.step:
+            if active and step != context.step:
                 raise RuntimeError(f"{self.site.name}: no state was written in step {context.step}")
             seen = args[0].unflatten(0, (context.batch, context.text_len)) if self.site.name == "taps" else self.site.read(args[0], context)
-            self.residual[context.step] = _relative(self._pick(seen), written).cpu()
+            if active:
+                self.residual[context.step] = _relative(self._pick(seen), written).cpu()
+            else:
+                # Text states before block 0 do not depend on the image, so the recipient state must come back exactly.
+                self.restored[context.step] = _relative(self._pick(seen), self.unchanged).cpu()
 
         return module.register_forward_pre_hook(hook)
 
@@ -77,11 +87,14 @@ class Application:
         """Return one record per image. Raise if a planned step was missed or the next module read another state."""
         if set(self.intended) != self.steps or set(self.residual) != self.steps or any(r.any() for r in self.residual.values()):
             raise RuntimeError(f"{self.site.name}: the swap was not applied in every step of {sorted(self.steps)}")
+        if any(r.any() for r in self.restored.values()):
+            raise RuntimeError(f"{self.site.name}: the change continued after step {max(self.steps)}")
         return [
             {
                 "seed": seed, "site": self.site.name, "steps": sorted(self.steps),
                 "intended_change": [float(self.intended[s][i]) for s in sorted(self.steps)],
                 "residual_after": [float(self.residual[s][i]) for s in sorted(self.steps)],
+                "restored_steps": sorted(self.restored),
                 "token_length_before": [float(self.lengths[s][0][i].mean()) for s in sorted(self.steps)],
                 "token_length_after": [float(self.lengths[s][1][i].mean()) for s in sorted(self.steps)],
                 "tokens_before": self._each(0, i), "tokens_after": self._each(1, i),

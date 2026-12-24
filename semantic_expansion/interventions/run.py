@@ -3,7 +3,8 @@
 ``check`` tests the tools on the loaded model without a judge. ``plan`` writes and counts the intervention records.
 ``added`` appends name states from other prompts to the generic prompt. ``name-space`` appends states that are
 reconstructed or sampled from other names. ``amplify`` enlarges the noise-dependent part of the text states inside
-the image transformer. ``run`` repeats the check, stops if the tools fail at the sites of the plan,
+the image transformer. ``place`` puts states of named runs into generic runs at chosen places. ``compose`` replaces only
+the text of the first steps by another text for each seed. ``run`` repeats the check, stops if the tools fail at the sites of the plan,
 and generates every arm. It can be repeated to continue. ``capture`` generates unchanged images and keeps
 their internal states. ``probe`` predicts the judged concepts from those states. ``score`` compares judged
 arms with their controls.
@@ -33,6 +34,7 @@ ADDED_ID = "krea2-added-tokens"
 NAME_SPACE_ID = "krea2-name-space"
 AMPLIFY_ID = "krea2-amplify"
 PLACE_ID = "krea2-place"
+COMPOSITION_ID = "krea2-early-composition"
 CAPTURE_ID = "krea2-natural-flow"
 
 
@@ -156,6 +158,8 @@ class InterventionSampler(Krea2Sampler):
     references: amplify.References | None = None
     application_file: Path | None = None
     attention: AttentionPlan | None = None
+    # With a step, the distance of the latents at its start from those of the unchanged run is part of the application record.
+    compare_latents_at: int | None = None
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -168,14 +172,18 @@ class InterventionSampler(Krea2Sampler):
             from semantic_expansion.interventions.compile import denoise_with
 
             applied = [] if self.application_file else None
+            latents_at = {} if self.compare_latents_at is not None else None
             recorder = self.attention.for_record(self, self.record) if self.attention else None
             latents = denoise_with(
                 self.record, self.transformer, self.text.encode, self.rows_of, texts, seeds, self.config, self.uncond,
                 self.dtype, self.device, self.name_space.added if self.name_space else None,
-                self.references, applied, recorder,
+                self.references, applied, recorder, latents_at,
             )  # fmt: skip
             if recorder:
                 self.attention.keep(self.record["intervention_id"], recorder, seeds, applied)
+            if latents_at is not None:
+                for row, distance in zip(applied, self._latent_distance(texts, seeds, latents_at[self.compare_latents_at])):
+                    row["latent_distance"] = distance
             if applied:
                 with self.application_file.open("a", encoding="utf-8") as file:
                     file.writelines(json.dumps(row) + "\n" for row in applied)
@@ -184,6 +192,14 @@ class InterventionSampler(Krea2Sampler):
         finite = latents.isfinite().flatten(1).all(1).tolist()
         images = self.decoder.decode(latents.nan_to_num(), self.config)
         return [image if ok else None for image, ok in zip(images, finite)]
+
+    def _latent_distance(self, texts, seeds, changed) -> list[float]:
+        """Return ``|changed - unchanged| / |unchanged|`` at the start of ``compare_latents_at`` for each image."""
+        cond, sigmas = self.text.encode(texts), self.config.sigmas()[: self.compare_latents_at + 1]
+        uncond = self.uncond if self.config.guidance else None
+        noise = self.k2.initial_noise(seeds, self.config, self.dtype, self.device)
+        same = self.k2.denoise(self.transformer, noise, sigmas, self.config, cond, uncond).cpu().float().flatten(1)
+        return ((changed.float().flatten(1) - same).norm(dim=1) / same.norm(dim=1)).tolist()
 
     def _captured(self, texts, seeds):
         from semantic_expansion.interventions.session import Session
@@ -496,13 +512,45 @@ def run_place(args, root: Path, parser: argparse.ArgumentParser) -> int:
     return 0
 
 
+def run_composition(args, root: Path, parser: argparse.ArgumentParser) -> int:
+    """Replace the text of the first steps by another text for each seed."""
+    from transformers import AutoTokenizer
+
+    if args.tokenizer is None or not args.tokenizer.is_dir():
+        parser.error("compose needs --tokenizer as a local folder, because it counts the tokens before it loads a model")
+    plan = json.loads(args.plan.read_text("utf-8"))
+    texts = plan["early_texts"]
+    h = planned_hierarchy({"context": " / ".join([*texts["scenes"], *texts["plants"]]), "concept_ids": [], **plan}, load_hierarchies(args.concepts, ["development"]))
+    group, seeds = f"{h['hierarchy_id']}.pool", list(range(plan["first_seed"], plan["first_seed"] + len(texts["scenes"])))
+    arms = design.composition_records(group, h["generic_prompt"], plan, token_reader(AutoTokenizer.from_pretrained(args.tokenizer)))
+    prefix, total = f"{COMPOSITION_ID}.{args.variant}", len(arms) * len(seeds)
+    print(json.dumps({"images": total, "runs": [[r["intervention_id"], len(seeds)] for r in arms.values()]}, indent=2), flush=True)
+    sampler = InterventionSampler(ARMS[f"{args.variant}-native"], {args.variant: args.weights}, args.text_encoder, args.tokenizer, args.vae)
+    # The check needs a named prompt. An early text with a plant already has that form.
+    name = texts["plants"][0].removeprefix(h["generic_prompt"] + ", ")
+    if stop := blocking(check_pair(sampler, design.Pair(group, h["generic_prompt"], name, name, name), args), [plan["site"]]):
+        print(f"stopped before the first image: failed {stop}", flush=True)
+        return 1
+    sampler.compare_latents_at = plan["last_step"] + 1
+    progress, finished = args.runs / f"{prefix}.progress.txt", []
+    write_total_progress(progress, args.runs, finished, total)
+    for record in arms.values():
+        sampler.record, run_id = record, f"{prefix}.{record['intervention_id']}"
+        sampler.application_file = args.runs / run_id / "application.jsonl"
+        execute(sampler, COMPOSITION_ID, run_id, [generic_prompt(h, group)], seeds, args, root)
+        (args.results / COMPOSITION_ID / run_id / "application.jsonl").write_text(sampler.application_file.read_text("utf-8"), "utf-8")
+        finished.append(run_id)
+        write_total_progress(progress, args.runs, finished, total)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("check", "plan", "run", "capture", "added", "name-space", "amplify", "place"):
+    for name in ("check", "plan", "run", "capture", "added", "name-space", "amplify", "place", "compose"):
         p = sub.add_parser(name)
-        p.add_argument("--tokenizer", type=Path, required=name == "plan", help="local Qwen tokenizer folder")
+        p.add_argument("--tokenizer", type=Path, required=name in ("plan", "compose"), help="local Qwen tokenizer folder")
         p.add_argument("--concepts", type=Path, default=root / "concepts")
         if name in ("check", "plan", "run"):
             p.add_argument("--plan", type=Path, default=root / "experiments" / "swaps-example.json")
@@ -517,6 +565,8 @@ def main(argv: list[str] | None = None) -> int:
         if name in ("added", "name-space", "amplify", "place"):
             default = "added-tokens.json" if name == "added" else f"{name}.json"
             p.add_argument("--plan", type=Path, default=root / "experiments" / default)
+        if name == "compose":
+            p.add_argument("--plan", type=Path, default=root / "experiments" / "early-composition.json")
         if name == "capture":
             p.add_argument("--hierarchies", nargs="+", required=True)
             p.add_argument("--seeds", type=int, default=64)
@@ -534,6 +584,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--seen", nargs="*", default=[], help="concept ids that earlier interventions already brought out")
     p.add_argument("--variant", choices=("raw", "turbo"), required=True)
     p.add_argument("--labels", type=Path, required=True)
+    p.add_argument("--runs", type=Path, default=root / "runs")
+    p.add_argument("--output", type=Path, required=True)
+    p = sub.add_parser("score-compose", help="judge the arms of an early-composition plan by blind labels")
+    p.add_argument("--plan", type=Path, required=True, help="the plan, for its lists of usual and seen plants")
+    p.add_argument("--variant", choices=("raw", "turbo"), required=True)
+    p.add_argument("--labels", type=Path, required=True)
+    p.add_argument("--unchanged", type=Path, required=True, help="JSON object: seed to the listed plants of the unchanged image")
     p.add_argument("--runs", type=Path, default=root / "runs")
     p.add_argument("--output", type=Path, required=True)
     p = sub.add_parser("score")
@@ -580,10 +637,19 @@ def main(argv: list[str] | None = None) -> int:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, indent=2) + "\n", "utf-8")
         return 0
+    if args.command == "score-compose":
+        plan = json.loads(args.plan.read_text("utf-8"))
+        prefix = f"{COMPOSITION_ID}.{args.variant}"
+        result = score.composition_report(args.runs, prefix, args.labels, args.unchanged, plan["usual"], plan["seen"])
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(result, indent=2) + "\n", "utf-8")
+        return 0
     if args.command == "amplify":
         return run_amplify(args, root, parser)
     if args.command == "place":
         return run_place(args, root, parser)
+    if args.command == "compose":
+        return run_composition(args, root, parser)
     if args.command in ("added", "name-space"):
         return run_added(args, root, parser)
     if args.tokenizer is not None and not args.tokenizer.is_dir():

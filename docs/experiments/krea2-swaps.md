@@ -625,6 +625,17 @@ Amended before any image existed: the instrumentation check, the reading of ×4 
 python -m semantic_expansion.interventions.run place --variant turbo <models> --plan experiments/place-strength.json
 ```
 
+### Other text in the first steps
+
+`compose` replaces the text of the first steps by another text for each seed, and later steps read the unchanged generic text (`experiments/early-composition.json`). It checks the token counts before it loads a model. `score-compose` applies the coverage rule and the paired test against the random control.
+
+```
+python -m semantic_expansion.interventions.run compose --variant turbo <models>
+python -m semantic_expansion.interventions.run score-compose --variant turbo --plan experiments/early-composition.json --labels <labels.jsonl> --unchanged <unchanged.json> --output results/<name>.json
+```
+
+`application.jsonl` shows that the written states were read in the first steps, that the generic states came back exactly after them (`restored_steps`), and how far the latents then are from the unchanged run (`latent_distance`).
+
 ## Layout and identity
 
 Scene layout and concept identity can have different causes, so `score` reports them separately. A swap can change the plant while the layout of the generic image stays.

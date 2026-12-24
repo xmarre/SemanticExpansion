@@ -251,6 +251,61 @@ def place_records(pair: Pair, rows: Mapping[str, PromptRows], places: Sequence[M
     return result
 
 
+def composition_records(group_id: str, generic: str, plan: Mapping, rows_of) -> dict[str, dict]:
+    """Replace the text of the first steps by another text for each seed. Later steps read the unchanged generic text.
+
+    ``scenes`` uses texts without the category. ``random`` changes the same rows by equal lengths in random directions.
+    ``plants`` uses named plants and is a reference. ``rows_of(generic, text)`` reads the tokens of a text.
+    """
+    texts, site = plan["early_texts"], plan["site"]
+    if Site.parse(site).seed_dependent or not len(set(texts["scenes"])) == len(set(texts["plants"])) == len(texts["scenes"]):
+        raise ValueError("early texts need a site before block 0 and one distinct text for each seed")
+    expected = rows_of(generic, generic).count
+    if wrong := [t for t in texts["scenes"] if rows_of(t, t).count != expected]:
+        raise records.RecordError(f"these scene texts do not have the token count of {generic!r}: {wrong}")
+    ids = {arm: f"{group_id}.{site}.early-{arm}" for arm in ("scenes", "random", "plants")}
+    result = {}
+    for arm, record_id in ids.items():
+        matched = "differs" if arm == "plants" else "matched"
+        record = {
+            "schema_version": "1.0",
+            "intervention_id": record_id,
+            "kind": "state_swap",
+            "site": {
+                "name": site, "tensor": "(batch, tokens, taps, dim)" if Site.parse(site).has_taps else "(batch, tokens, dim)",
+                "layers": [Site.parse(site).order % 10], "tokens": "all" if arm == "plants" else "category+suffix",
+                "steps": f"{plan['first_step']}..{plan['last_step']}",
+            },
+            "role": "treatment" if arm == "scenes" else "control",
+            "claim": "mechanism_performance" if arm == "scenes" else "none",
+            "randomness": {"type": "deterministic"} if arm != "random" else {
+                "type": "stochastic", "distribution": "one random direction per image, token and tap, independent of the diffusion noise",
+                "scope": "per_sample",
+            },
+            "donor_prompt_id": None,
+            "recipient_prompt_id": f"{group_id}.generic",
+            "controls": [] if arm != "scenes" else [
+                {"control_type": "norm_matched_random", "intervention_id": ids["random"]},
+                {"control_type": "other", "intervention_id": ids["plants"], "note": "Early texts that name plants outside the list"},
+            ],
+            "held_fixed": {
+                "token_count": matched, "attention_mask": matched, "token_positions": matched,
+                "layer_stack": "matched", "context_words": "differs", "model_state": "matched",
+            },
+            "parameters": {
+                "generic_text": generic, "recipient_text": generic, "form": arm,
+                "donor_texts": list(texts["plants" if arm == "plants" else plan["random_matches"]]),
+                "donor_draw": "listed", "first_listed_seed": plan["first_seed"], "donor_seed_offset": 0,
+                "groups": ["all"] if arm == "plants" else ["category", "suffix"],
+                "mode": "random" if arm == "random" else "donor", "strength": 1.0, "value_seed": plan["semantic_seed"],
+                "semantic_seed": plan["semantic_seed"], "taps": None,
+                "first_step": plan["first_step"], "last_step": plan["last_step"], "branch": "cond",
+            },
+        }  # fmt: skip
+        result[arm] = records.validate("intervention", record, record_id)
+    return result
+
+
 def added_id(group_id: str, site: str, form: str) -> str:
     return f"{group_id}.{site}.added-{form}"
 

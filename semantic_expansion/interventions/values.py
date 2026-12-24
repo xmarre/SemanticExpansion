@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Callable, Sequence
 
 import torch
@@ -21,6 +22,12 @@ def tap_permutation(taps: int, seed: int) -> torch.Tensor:
             return order
 
 
+def _sample_generator(seed: int, sample_seed: int) -> torch.Generator:
+    """The hash keeps the draw apart from the diffusion noise, which uses the sample seed itself."""
+    digest = hashlib.sha256(f"direction/{seed}/{sample_seed}".encode()).digest()
+    return torch.Generator().manual_seed(int.from_bytes(digest[:7], "big"))
+
+
 def row_writer(
     plan: RowPlan,
     donor: Callable[[Context], torch.Tensor],
@@ -29,12 +36,14 @@ def row_writer(
     strength: float = 1.0,
     seed: int = 0,
     taps: Sequence[int] | None = None,
+    sample_seeds: Sequence[int] | None = None,
 ) -> Callable[[torch.Tensor, Context], torch.Tensor]:
     """Return the ``change`` function of a ``StateEdit``. ``plan`` has a batch axis.
 
     * ``donor``: ``x + strength * (d - x)``. At strength 1 the donor state is copied without arithmetic.
     * ``random``: a random direction with the length of ``strength * (d - x)`` for each token and tap. Rows without a
-      recipient state get a random vector with the length of ``d``. The direction is equal for all samples and steps.
+      recipient state get a random vector with the length of ``d``. The direction is equal for all steps. It is equal for
+      all samples, or drawn from ``seed`` and the seed of each sample if ``sample_seeds`` is given.
     * ``tap_permuted``: donor states with the tap axis in a wrong order.
 
     ``taps`` limits the change to some taps, at sites that have a tap axis.
@@ -59,7 +68,11 @@ def row_writer(
             added = plan.added.to(device).reshape(*plan.added.shape, *[1] * trailing)
             base = state.float().masked_fill(added, 0.0)
             length = (value.float() - base).norm(dim=-1, keepdim=True)
-            noise = torch.randn(state.shape[1:], generator=torch.Generator().manual_seed(seed)).to(device)
+            if sample_seeds is None:
+                noise = torch.randn(state.shape[1:], generator=torch.Generator().manual_seed(seed))
+            else:
+                noise = torch.stack([torch.randn(state.shape[1:], generator=_sample_generator(seed, s)) for s in sample_seeds])
+            noise = noise.to(device)
             value = (base + strength * length * noise / noise.norm(dim=-1, keepdim=True)).to(state.dtype)
         elif strength != 1.0:
             value = torch.lerp(state.float(), value.float(), strength).to(state.dtype)

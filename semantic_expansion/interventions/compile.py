@@ -52,6 +52,21 @@ def donor_states(
     return session.states
 
 
+def keep_latents(model, store: dict[int, torch.Tensor]):
+    """Return a model for ``denoise`` that stores the latents at the start of each step."""
+    last = None
+
+    def call(**kwargs):
+        nonlocal last
+        time = float(kwargs["timestep"].flatten()[0])
+        # A guided step calls the model twice at one noise level.
+        if time != last:
+            store[len(store)], last = kwargs["hidden_states"].detach().to("cpu", copy=True), time
+        return model(**kwargs)
+
+    return call
+
+
 class LiveDonor:
     """Read a donor prompt on the latents of the recipient, once before each active step.
 
@@ -175,6 +190,13 @@ def _state_edit(
             for key, state in run([text] * len(seeds)).items():
                 total[key] = total.get(key, 0) + state.float() / len(texts)
         states = {key: value.to(dtype) for key, value in total.items()}
+    elif p["donor_draw"] == "listed":
+        # Each seed has its own donor text, which need not contain the generic words.
+        chosen = [texts[s - p["first_listed_seed"]] for s in seeds]
+        if min(seeds) < p["first_listed_seed"]:
+            raise ValueError(f"no donor text is listed for seed {min(seeds)}")
+        plans = [plan_rows(recipient, rows_of(t, t), groups) for t in chosen]
+        states = run(chosen)
     elif p["donor_draw"] in ("single", "per_sample"):
         if p["donor_draw"] == "single" and len(texts) != 1:
             raise ValueError("a single donor needs exactly one donor text")
@@ -197,11 +219,14 @@ def _state_edit(
 
     plan = stack_plans(plans)
     writer = row_writer(
-        plan, donor, mode=p["mode"], strength=p["strength"], seed=p["value_seed"], taps=p["taps"]
-    )
+        plan, donor, mode=p["mode"], strength=p["strength"], seed=p["value_seed"], taps=p["taps"],
+        sample_seeds=seeds if p["donor_draw"] == "listed" else None,
+    )  # fmt: skip
     changes_mask = not torch.equal(plan.mask, recipient.mask().expand_as(plan.mask))
     edit = StateEdit(site, writer, plan.mask.to(device) if changes_mask else None, steps)
     # The monitor compares one set of rows, so it needs a donor whose rows go to the same places in every image.
+    if p["donor_draw"] == "listed":
+        return _watched(edit, (plan.select & plan.mask).any(0), watch)
     if p["donor_draw"] != "single":
         return edit
     return _watched(edit, plan.select[0] & plan.mask[0], watch)
@@ -231,12 +256,12 @@ def denoise_with(
     record: dict, transformer, encode, rows_of: RowsOf, texts: Sequence[str], seeds: Sequence[int],
     config: k2.SamplingConfig, uncond: k2.TextConditioning | None, dtype, device, name_states: AddedStates | None = None,
     references: References | None = None, application: list[dict] | None = None,
-    recorder: AttentionRecorder | None = None,
+    recorder: AttentionRecorder | None = None, latents_at: dict[int, torch.Tensor] | None = None,
 ) -> torch.Tensor:  # fmt: skip
     """Sample latents under one intervention. All samples use the recipient text of the record.
 
     ``application`` receives one record per image that shows that the change reached the model. ``recorder``
-    measures the attention of the changed run.
+    measures the attention of the changed run. ``latents_at`` receives the latents at the start of each step.
     """
     p = record["parameters"]
     if set(texts) != {p["recipient_text"]}:
@@ -262,6 +287,8 @@ def denoise_with(
         handles = [w.listen(session) for w in watch]
         try:
             model = live[0].attach(session) if live else session
+            if latents_at is not None:
+                model = keep_latents(model, latents_at)
             with recorder.attached(session) if recorder else nullcontext():
                 latents = k2.denoise(model, noise, config.sigmas(), config, cond, guided)
         finally:

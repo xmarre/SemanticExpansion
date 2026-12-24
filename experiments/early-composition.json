@@ -1,0 +1,29 @@
+{
+  "hierarchy_id": "tropical-plants",
+  "site": "taps",
+  "first_step": 0,
+  "last_step": 1,
+  "first_seed": 16,
+  "semantic_seed": 0,
+  "early_texts": {
+    "scenes": [
+      "a quiet bridge", "a quiet castle", "a quiet church", "a quiet desert", "a quiet factory", "a quiet harbor",
+      "a quiet hotel", "a quiet kitchen", "a quiet lake", "a quiet library", "a quiet museum", "a quiet office",
+      "a quiet school", "a quiet station", "a quiet street", "a quiet theater"
+    ],
+    "plants": [
+      "tropical plants, allamanda", "tropical plants, avocado", "tropical plants, bamboo", "tropical plants, coffee",
+      "tropical plants, coleus", "tropical plants, durian", "tropical plants, guava", "tropical plants, jackfruit",
+      "tropical plants, mango", "tropical plants, passionflower", "tropical plants, pineapple", "tropical plants, plumbago",
+      "tropical plants, rambutan", "tropical plants, starfruit", "tropical plants, sugarcane", "tropical plants, tamarind"
+    ]
+  },
+  "random_matches": "scenes",
+  "usual": [
+    "tropical-plants.monstera", "tropical-plants.banana", "tropical-plants.bird-of-paradise",
+    "tropical-plants.travellers-palm"
+  ],
+  "seen": [
+    "tropical-plants.heliconia", "tropical-plants.ti-plant", "tropical-plants.croton", "tropical-plants.calathea"
+  ]
+}

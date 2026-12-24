@@ -51,7 +51,8 @@ def encode(texts):
     table = torch.randn(200, 3, 8, generator=torch.Generator().manual_seed(9))
     embeds, masks = torch.zeros(len(texts), 512, 3, 8), []
     for i, text in enumerate(texts):
-        rows = rows_of("a library" if text.startswith("a library") else PAIR.generic, text)
+        context = next((c for c in ("a library", PAIR.generic) if c in text), text)
+        rows = rows_of(context, text)
         ids = [*Tokenizer()(text).input_ids, 190, 191, 192, 193, 194]
         state = torch.zeros(3, 8)
         for row, token in zip(sorted(row for group in ("category", "name", "suffix") for row in rows.rows(group)), ids):
@@ -1432,3 +1433,132 @@ def test_strength_plan_measures_attention_and_builds_distinct_arms(tmp_path, mon
     assert run.main(["place", "--variant", "turbo", *flags, *plan, "--runs", str(tmp_path), "--results", str(tmp_path / "results")]) == 0
     assert len(order) == len(set(order)) == 1 + 8 + 16
     assert (tmp_path / "results" / "krea2-place" / "attention.turbo.json").read_text("utf-8") == "[]\n"
+
+
+SCENE_PLAN = {
+    "site": "taps", "first_step": 0, "last_step": 1, "first_seed": 1, "semantic_seed": 0, "random_matches": "scenes",
+    "early_texts": {"scenes": ["a library", "a kitchen"], "plants": [f"{PAIR.generic}, red oak", f"{PAIR.generic}, ivy"]},
+}  # fmt: skip
+
+
+def matched_scenes():
+    """Scene texts with the token count of the generic prompt."""
+    words = PAIR.generic.split()
+    return [" ".join(["quiet"] * len(words)), " ".join(["loud"] * len(words))]
+
+
+def composition(**early):
+    plan = {**SCENE_PLAN, "early_texts": {**SCENE_PLAN["early_texts"], "scenes": matched_scenes(), **early}}
+    return design.composition_records("plants.pool", PAIR.generic, plan, rows_of)
+
+
+def test_composition_replaces_only_the_first_steps(transformer):
+    arms, results = composition(), {}
+    sigmas, noise = CONFIG.sigmas(), k2.initial_noise([1, 2], CONFIG, torch.float32, "cpu")
+    generic = encode([PAIR.generic] * 2)
+    for arm, record in arms.items():
+        found, latents = [], {}
+        arguments = (record, transformer, encode, rows_of, [PAIR.generic] * 2, [1, 2], CONFIG, None, torch.float32, "cpu")
+        results[arm] = compile.denoise_with(*arguments, application=found, latents_at=latents)
+        assert all(r["residual_after"] == [0, 0] and r["restored_steps"] == [2] and min(r["intended_change"]) > 0.01 for r in found)
+        # The later steps are the unchanged model on the changed latents.
+        torch.testing.assert_close(k2.denoise(transformer, latents[2], sigmas[2:], CONFIG, generic), results[arm])
+        if arm != "random":
+            early = encode(record["parameters"]["donor_texts"])
+            torch.testing.assert_close(k2.denoise(transformer, noise, sigmas[:3], CONFIG, early), latents[2], atol=1e-4, rtol=1e-4)
+        # Each seed keeps its own text and direction when it runs alone.
+        alone = compile.denoise_with(record, transformer, encode, rows_of, [PAIR.generic], [2], CONFIG, None, torch.float32, "cpu")
+        torch.testing.assert_close(alone[0], results[arm][1], atol=1e-4, rtol=1e-4)
+    assert not any(torch.allclose(results[a], results[b], atol=1e-4) for a, b in (("scenes", "random"), ("scenes", "plants")))
+    with pytest.raises(records.RecordError, match="token count"):
+        composition(scenes=["a very quiet library at night", "a kitchen"])
+
+
+def test_random_control_matches_the_length_of_each_token_and_tap():
+    scenes, generic = matched_scenes(), rows_of(PAIR.generic, PAIR.generic)
+    plan = stack_plans([plan_rows(generic, rows_of(t, t), ("category", "suffix")) for t in scenes])
+    state, donor = encode([PAIR.generic] * 2).embeds, encode(scenes).embeds
+    write = {m: row_writer(plan, lambda _: donor, mode=m, sample_seeds=[1, 2])(state, None) - state for m in ("donor", "random")}
+    rows = generic.mask()
+    torch.testing.assert_close(write["random"].norm(dim=-1), write["donor"].norm(dim=-1), atol=1e-4, rtol=1e-3)
+    unit = write["random"][:, rows] / write["random"][:, rows].norm(dim=-1, keepdim=True).clamp_min(1e-9)
+    assert not torch.allclose(unit[0], unit[1], atol=1e-2) and not write["random"][:, ~rows].any()
+
+
+def test_a_change_that_continues_stops_the_run(transformer, monkeypatch):
+    monkeypatch.setattr(StateEdit, "active", lambda self, context: context.branch == "cond")
+    record = composition()["scenes"]
+    with pytest.raises((RuntimeError, KeyError)):
+        compile.denoise_with(
+            record, transformer, encode, rows_of, [PAIR.generic] * 2, [1, 2], CONFIG, None, torch.float32, "cpu", application=[]
+        )
+
+
+def test_composition_report(tmp_path):
+    seeds, labels = range(16, 32), []
+    kinds = ["a.orchid", "a.cacao", "a.papaya", "a.lantana"]
+    for arm, record in composition().items():
+        folder = tmp_path / f"x.{arm}"
+        folder.mkdir()
+        images = [image(f"x.{arm}", "plants.pool.generic", s) for s in seeds]
+        (folder / "images.jsonl").write_text("".join(json.dumps(i) + "\n" for i in images), "utf-8")
+        (folder / "intervention.json").write_text(json.dumps(record), "utf-8")
+        for n, i in enumerate(images):
+            shown = ["a.monstera", "a.fern"] + ([kinds[n % 4]] if arm == "scenes" and n < 8 else [])
+            labels.append({"image_id": i["image_id"], "clear": shown})
+    (tmp_path / "l.jsonl").write_text("".join(json.dumps(r) + "\n" for r in labels), "utf-8")
+    (tmp_path / "u.json").write_text(json.dumps({s: ["a.fern"] for s in seeds}), "utf-8")
+    report = score.composition_report(tmp_path, "x", tmp_path / "l.jsonl", tmp_path / "u.json", ["a.monstera"], [])
+    rule = report["rule"]
+    assert {a: rule[a]["verdict"] for a in ("scenes", "random", "plants")} == {"scenes": "works", "random": "fails", "plants": "fails"}
+    assert rule["comparison"] == {"only_scenes": 8, "only_random": 0, "p_value": pytest.approx(1 / 256)}
+
+
+def test_compose_command_checks_tokens_and_runs_every_arm(tmp_path, monkeypatch):
+    done = []
+
+    class Sampler:
+        config, record = CONFIG, None
+
+        def __init__(self, *args):
+            done.append("model")
+
+    def execute(sampler, experiment, run_id, prompts, seeds, args, root):
+        assert sampler.compare_latents_at == 2 and seeds == list(range(16, 32))
+        done.append(sampler.record["parameters"]["form"])
+        (args.runs / run_id).mkdir()
+        sampler.application_file.write_text("{}\n", "utf-8")
+        (args.results / experiment / run_id).mkdir(parents=True)
+
+    monkeypatch.setattr("transformers.AutoTokenizer.from_pretrained", lambda path: Tokenizer())
+    monkeypatch.setattr(run, "InterventionSampler", Sampler)
+    monkeypatch.setattr(run, "check_pair", lambda *args: [])
+    monkeypatch.setattr(run, "write_total_progress", lambda *args: None)
+    monkeypatch.setattr(run, "execute", execute)
+    plan = json.loads((run.Path(run.__file__).parents[2] / "experiments" / "early-composition.json").read_text("utf-8"))
+    flags = [f for name in ("weights", "text-encoder", "vae") for f in (f"--{name}", "x")]
+    command = ["compose", "--variant", "turbo", *flags, "--tokenizer", str(tmp_path), "--runs", str(tmp_path), "--results", str(tmp_path / "r")]
+    # The test tokenizer counts words, so the scenes of the plan have one token too many.
+    with pytest.raises(records.RecordError, match="token count"):
+        run.main(command)
+    assert not done
+    plan["early_texts"]["scenes"] = [t.removeprefix("a ") for t in plan["early_texts"]["scenes"]]
+    (tmp_path / "plan.json").write_text(json.dumps(plan), "utf-8")
+    assert run.main([*command, "--plan", str(tmp_path / "plan.json")]) == 0
+    assert done == ["model", "scenes", "random", "plants"]
+
+
+def test_latent_distance_compares_with_the_unchanged_run(transformer):
+    sampler = object.__new__(run.InterventionSampler)
+    sampler.text = type("Text", (), {"encode": staticmethod(encode)})
+    sampler.transformer, sampler.k2, sampler.config, sampler.uncond = transformer, k2, CONFIG, None
+    sampler.dtype, sampler.device, sampler.compare_latents_at = torch.float32, "cpu", 2
+    latents = {}
+    compile.denoise_with(
+        composition()["scenes"], transformer, encode, rows_of, [PAIR.generic] * 2, [1, 2], CONFIG, None, torch.float32, "cpu",
+        application=[], latents_at=latents,
+    )
+    assert sampler._latent_distance([PAIR.generic] * 2, [1, 2], latents[0]) != [0, 0]
+    assert min(sampler._latent_distance([PAIR.generic] * 2, [1, 2], latents[2])) > 0
+    same = k2.denoise(transformer, latents[0], CONFIG.sigmas()[:3], CONFIG, encode([PAIR.generic] * 2))
+    assert sampler._latent_distance([PAIR.generic] * 2, [1, 2], same) == [0, 0]
