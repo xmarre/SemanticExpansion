@@ -576,17 +576,19 @@ def combine(variants: dict) -> Options:
 
     sizes = {n: seconds(f"together-{n}") for n in (1, 2, 4, 8)}
     best = Options(together=min(sizes, key=sizes.get))
-    if best.together == 8:
-        shapes = [n for n in VARIANTS if n.startswith(("static-8", "compiled-8"))]
-        attention = min((n for n in shapes if n.startswith("static-8")), key=seconds)
-        compiled = min((n for n in shapes if n.startswith("compiled-8")), key=seconds)
-        if min(seconds(attention), seconds(compiled)) < seconds("together-8"):
-            best = replace(best, static=True)
-            if helps(attention, "static-8"):
-                best = replace(best, attention=VARIANTS[attention].attention)
-            if helps(compiled, "static-8"):
-                best = replace(best, compile=VARIANTS[compiled].compile, whole=VARIANTS[compiled].whole)
-    return replace(best, fused_optimizer=helps("together-8-fused-optimizer", "together-8"))
+    shapes = [n for n in VARIANTS if n.startswith(("static-8", "compiled-8"))]
+    attention = min((n for n in shapes if n.startswith("static-8")), key=seconds)
+    compiled = min((n for n in shapes if n.startswith("compiled-8")), key=seconds)
+    # The fixed shape passes or fails for itself. A failure of the variable shape does not exclude it.
+    if min(seconds(attention), seconds(compiled)) < min(sizes.values()):
+        best = Options(together=8, static=True)
+        if helps(attention, "static-8"):
+            best = replace(best, attention=VARIANTS[attention].attention)
+        if helps(compiled, "static-8"):
+            best = replace(best, compile=VARIANTS[compiled].compile, whole=VARIANTS[compiled].whole)
+    # A basis that failed has no valid time, so nothing can be shown to help against it.
+    fused = seconds("together-8") < float("inf") and helps("together-8-fused-optimizer", "together-8")
+    return replace(best, fused_optimizer=fused)
 
 
 def campaign(settings: train.Settings, encoder: train.Encoder, rows: dict, start: dict | None, out: Path, names: list[str],

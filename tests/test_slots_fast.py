@@ -318,6 +318,8 @@ def test_combination_takes_only_validated_gains():
              "together-8-fused-optimizer": row(0.99), "together-8-half-adapter": row(0.1)}  # fmt: skip
     assert benchmark.combine(found) == Options(together=8, static=True, attention="CUDNN_ATTENTION", compile="default")
     assert benchmark.combine({**found, "static-8-cudnn": row(1.2), "compiled-8": row(1.3)}) == Options(together=8)
+    failed = {**found, "together-8": row(1.0, ["wrong"]), "static-8-cudnn": row(1.09)}
+    assert benchmark.combine(failed) == Options(together=8, static=True, compile="default"), "the fixed shape is judged for itself"
 
 
 def test_watching_does_not_change_the_reference(data):

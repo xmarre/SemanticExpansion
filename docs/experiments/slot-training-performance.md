@@ -1,6 +1,6 @@
 # Measuring the speed of the slot training
 
-**Status: one campaign is approved by the project owner (2026-12-24). No GPU result yet.** No variant starts after 30 minutes. Reasons and source audit: [`slot-training-performance.md`](../architecture/slot-training-performance.md).
+**Status: done on 2026-12-24, one campaign of 25 min.** Results: [`slot-training-performance.md`](../results/slot-training-performance.md). The text below is the plan as it stood before the run, except the note on the combination. No variant starts after 30 minutes. Reasons and source audit: [`slot-training-performance.md`](../architecture/slot-training-performance.md).
 
 ## Question
 
@@ -35,7 +35,7 @@ python -m semantic_expansion.slots.benchmark campaign --out <new folder> --weigh
 
 Set `TORCHINDUCTOR_CACHE_DIR`, `TRITON_CACHE_DIR` and `TMPDIR` to new folders. Otherwise compilers write to the home folder, and an earlier compilation can hide the preparation time.
 
-**Order.** The variants with the most information run first, and autotuning runs last. Three minutes stay free for the combination: all changes that passed the gate and save at least 3% against their own basis. The same combination runs once more with the bfloat16 adapter. The time limit cuts the end of the list, and the result names what was skipped.
+**Order.** The variants with the most information run first, and autotuning runs last. Three minutes stay free for the combination: all changes that passed the gate and save at least 3% against their own basis. (Changed after the run: the fixed shape can now be the basis when the variable shape fails. In the campaign it could not, so the combination used 4 categories.) The same combination runs once more with the bfloat16 adapter. The time limit cuts the end of the list, and the result names what was skipped.
 
 ### Values for each variant
 
