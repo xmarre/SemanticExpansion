@@ -84,7 +84,7 @@ PROFILES = {
 }
 
 # Profiles whose runs were completed before the shared contract. They can be repeated without an evaluation block.
-FINISHED = {"pilot", "names-only", "generic-only", "gap-check", "gap-wording", "phrase-check"}
+FINISHED = {"pilot", "names-only", "generic-only", "gap-check", "gap-wording", "phrase-check", "scene-settings"}
 
 
 @dataclass(frozen=True)
