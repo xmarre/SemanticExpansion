@@ -88,7 +88,7 @@ A failure stops this arm before any image. The states of `gaussian` are the refe
 
 | Seen categories | Withheld names | Near | Far | Reading | Next step |
 |---|---|---|---|---|---|
-| Hit rate below 25% | any | no pass | no pass | Not trained. Optimization, ignored seed or too little capacity. No statement about transfer | One corrected run, chosen on training loss and development categories |
+| Hit rate below 25% | any | no pass | no pass | Not trained. Optimization, ignored seed or too little capacity. No statement about transfer | One longer run with 8,000 steps (1 to 2 h), or one correction chosen on training loss and development categories |
 | Hits | None | Fail | Fail | Only training names are reached: a stored list, or too few categories | Compare with the half-size arm. If the full arm is clearly better on development categories, more categories. Otherwise stop encoder slots |
 | Hits | Hits | Fail | Fail | Fills gaps inside known categories only | Not a general mechanism. Stop, or limit the claim |
 | Hits | any | Pass | Fail | Transfer inside known domains | Stage C on tropical plants only |

@@ -107,12 +107,23 @@ An even share for each name is a choice of the training mix. It is not a claim a
 
 `python -m semantic_expansion.slots.simulation` trains small networks on artificial hierarchies with 40 training and 24 unseen categories. In the world `shared`, differences between kinds repeat across categories. In `private` they do not, so no method can succeed. Two seeds each. This checks the loss and the stop rule. It is not evidence about Krea 2.
 
-SIMULATION_TABLE
+| Arm | `shared`: hits, seen | unseen | Verdict | `private`: hits, seen | unseen | Verdict |
+|---|---|---|---|---|---|---|
+| Assignment loss | 61% and 60% | 53% and 50% | pass | 1% | 0% | fail |
+| Random pairs | 0% | 0% | fail | 0% | 0% | fail |
+| Flow matching | 0% | 0% | fail | 0% | 0% | fail |
+| Copied difference | 79% | 79% and 81% | pass | 3% | 0% | fail |
+| Gaussian | 7% and 6% | 5% and 6% | fail | 0% | 0% | fail |
+| Dictionary | 100% | 0% | fail | 100% | 0% | fail |
+
+Data: `results/semantic-slots-simulation/`.
 
 - The rule passes only where transfer is possible.
 - Random pairs land in the right category in every sample and match no name. A rule that asks only for the nearest category would accept them.
 - The flow model matched almost no training name with this small network and budget. This does not rank flow matching.
-- In `private`, the assignment arm hardly matches its own training names either. A real run with this pattern counts as not trained and says nothing about transfer.
+- In `private` with 40 training categories, the assignment arm hardly matches its own training names. A real run with this pattern counts as not trained and says nothing about transfer.
+- With only 8 training categories, the same network and step count store part of the list: 43% hits on training categories and 0% on unseen ones (one seed). This is the pattern of a stored list.
+- Here, a repeated difference was learned with fewer visits to each category than an arbitrary list. The real run has about 150 visits per category. A short run therefore favors a shared operation, but it can also end untrained.
 
 ## Semantic seed
 

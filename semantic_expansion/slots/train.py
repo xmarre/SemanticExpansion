@@ -41,6 +41,7 @@ class Settings:
     rate: float = 1e-4
     objective: str = "assignment"
     train_categories: int | None = None
+    check_every: int = 500
     seed: int = 0
 
 
@@ -193,7 +194,7 @@ class Trainer:
             if (step + 1) % 50 == 0 or step + 1 == s.steps:
                 left = (time.monotonic() - started) / (step + 1) * (s.steps - step - 1)
                 log(f"step {step + 1}/{s.steps}, loss {total:.4f}, {left:.0f} s left")
-            if check and (step + 1) % 500 == 0:
+            if check and (step + 1) % s.check_every == 0:
                 check(step + 1)
 
     @torch.no_grad()

@@ -101,7 +101,8 @@ def test_wordings():
 def test_plan_follows_the_contract():
     plan = json.loads((ROOT / "experiments" / "semantic-slots.json").read_text("utf-8"))
     assert all(train.Settings(**arm) for arm in plan["arms"].values())
-    assert plan["evaluation"]["contract"] == contract.VERSION
+    names = [n for categories in inventory.load()[0].values() for c in categories for n in c.names]
+    contract.check_plan({**plan["evaluation"], "fit_names": names})
 
 
 # Objective
@@ -263,10 +264,22 @@ def test_training_lowers_the_loss_and_the_report_is_complete(encoder, settings, 
     # Random tiny models do not separate names, so the calibration is replaced here and tested above.
     monkeypatch.setattr(train.Judge, "_margin", lambda self: 0.6)
     rows, lines = train.encode(encoder, tiny_splits(), log=lambda _: None), []
-    trainer = train.Trainer(train.Settings(steps=100, categories=2, seeds=8, rate=3e-3, **settings), encoder, rows)
+    trainer = train.Trainer(train.Settings(steps=60, categories=2, seeds=8, rate=3e-3, **settings), encoder, rows)
+
+    def distance():
+        """Loss over all training categories with fixed seeds."""
+        total = 0.0
+        for c in trainer.categories:
+            for count, group in train.groups(rows[c], c, 4).items():
+                targets = (torch.stack(list(group.values())) - trainer.mean) / trainer.std
+                seeds = train.semantic_seeds(0, 2 * len(targets), 16)
+                with torch.no_grad():
+                    total += float(assignment_loss(trainer.slots(c, rows[c]["prompts"][c], seeds, count), targets))
+        return total
+
+    before = distance()
     trainer.fit(lines.append)
-    losses = [float(line.split("loss ")[1].split(",")[0]) for line in lines]
-    assert losses[-1] < losses[0]
+    assert distance() < before and "step 60/60" in lines[-1]
     result = train.report(rows, trainer, train.Judge(rows, 4), ["near", "far"])
     assert set(result) == {"settings", "limits", "seen", "trained", "withheld_names", "near", "far"}
     assert result["near"]["verdict"]["categories"] == 2
@@ -301,12 +314,12 @@ def test_commands_run_and_reload_the_chosen_step(encoder, monkeypatch, tmp_path)
     init = Text.__init__
     monkeypatch.setattr(Text, "__init__", lambda self, model: (init(self, model), self.words.update(words))[0])
     plan = tmp_path / "plan.json"
-    plan.write_text(json.dumps({"arms": {"x": dict(form="encoder", rank=2, steps=500, categories=1, seeds=4)}}))
+    plan.write_text(json.dumps({"arms": {"x": dict(form="encoder", rank=2, steps=20, check_every=10, categories=1, seeds=4)}}))
     common = ["--plan", str(plan), "--weights", "w", "--text-encoder", "e", "--tokenizer", "t", "--out", str(tmp_path), "--device", "cpu"]
     for command in (["encode"], ["train", "--arm", "x"], ["evaluate", "--arm", "x"], ["evaluate", "--arm", "x", "--final"]):
         monkeypatch.setattr(sys, "argv", ["train", *command, *common])
         train.main()
-    assert json.loads((tmp_path / "x.dev.json").read_text())["step"] == 500
+    assert json.loads((tmp_path / "x.dev.json").read_text())["step"] in (10, 20)
     assert set(json.loads((tmp_path / "x.final.json").read_text())) >= {"near", "far"}
     history = json.loads((tmp_path / "x.history.json").read_text())
-    assert json.loads((tmp_path / "x.dev.json").read_text())["dev"]["verdict"]["hit_rate"] == history[-1]["hit_rate"]
+    assert json.loads((tmp_path / "x.dev.json").read_text())["dev"]["verdict"]["hit_rate"] == max(h["hit_rate"] for h in history)

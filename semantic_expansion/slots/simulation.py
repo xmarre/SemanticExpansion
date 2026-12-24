@@ -113,13 +113,13 @@ def samplers(codes, states, train: int, seed: int, steps: int) -> dict:
     return found
 
 
-def run(kind: str, seed: int, steps: int = 3000) -> dict:
-    codes, states, train = world(kind, seed)
+def run(kind: str, seed: int, steps: int = 3000, categories: int = 40) -> dict:
+    codes, states, train = world(kind, seed, categories)
     unseen = range(train, len(codes))
     rows, arms = {}, samplers(codes, states, train, seed, steps)
     usual = test(arms["gaussian"], codes, states, unseen)
     for name, sample in arms.items():
-        seen = test(sample, codes, states, range(12))
+        seen = test(sample, codes, states, range(min(train, 12)))
         rows[name] = {
             "seen_hit_rate": sum(s["hit_rate"] for s in seen.values()) / len(seen),
             "seen_names": sum(s["names"] for s in seen.values()) / len(seen),
@@ -134,8 +134,10 @@ def main() -> None:
     parser.add_argument("world", choices=("shared", "private"))
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--steps", type=int, default=3000)
+    parser.add_argument("--categories", type=int, default=40, help="training categories; few of them can be stored as a list")
     args = parser.parse_args()
-    print(json.dumps({"world": args.world, "seed": args.seed, "steps": args.steps, "arms": run(args.world, args.seed, args.steps)}, indent=1))
+    print(json.dumps({"world": args.world, "seed": args.seed, "steps": args.steps, "categories": args.categories,
+                      "arms": run(args.world, args.seed, args.steps, args.categories)}, indent=1))
 
 
 if __name__ == "__main__":
