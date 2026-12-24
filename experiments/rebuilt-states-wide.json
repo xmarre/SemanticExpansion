@@ -1,0 +1,265 @@
+{
+ "evaluation": {
+  "contract": "2.6",
+  "experiment": "krea2-semantic-slots",
+  "purpose": "development",
+  "hierarchies": [],
+  "image_seeds": [
+   2108,
+   2109,
+   2110
+  ]
+ },
+ "seed": 2110,
+ "domains": {
+  "living things": [
+   39,
+   679,
+   551
+  ],
+  "natural structures": [
+   77,
+   898,
+   565
+  ],
+  "clothing": [
+   794,
+   516
+  ],
+  "tools and machines": [
+   1058,
+   1082,
+   526,
+   570
+  ],
+  "household objects": [
+   210,
+   824
+  ],
+  "culture and buildings": [
+   1005,
+   542,
+   535
+  ]
+ },
+ "draw": 0,
+ "categories": {
+  "1005": {
+   "domain": "culture and buildings",
+   "part": "near names",
+   "prompt": "a column or pillar"
+  },
+  "516": {
+   "domain": "clothing",
+   "part": "far names",
+   "prompt": "a dancewear item"
+  },
+  "679": {
+   "domain": "living things",
+   "part": "near names",
+   "prompt": "a coral species"
+  },
+  "570": {
+   "domain": "tools and machines",
+   "part": "far names",
+   "prompt": "a fire safety device"
+  },
+  "210": {
+   "domain": "household objects",
+   "part": "near names",
+   "prompt": "a food container"
+  }
+ },
+ "names": [
+  {
+   "id": "twisted-column",
+   "name": "twisted column",
+   "category": 1005,
+   "tokens": 2,
+   "ratio": 0.47043,
+   "nearest": "twisted column"
+  },
+  {
+   "id": "caryatid",
+   "name": "caryatid",
+   "category": 1005,
+   "tokens": 4,
+   "ratio": 0.65181,
+   "nearest": "caryatid"
+  },
+  {
+   "id": "corinthian-column",
+   "name": "corinthian column",
+   "category": 1005,
+   "tokens": 4,
+   "ratio": 0.76783,
+   "nearest": "corinthian column"
+  },
+  {
+   "id": "ionic-column",
+   "name": "ionic column",
+   "category": 1005,
+   "tokens": 3,
+   "ratio": 0.93423,
+   "nearest": "ionic column"
+  },
+  {
+   "id": "leotard",
+   "name": "leotard",
+   "category": 516,
+   "tokens": 3,
+   "ratio": 0.40554,
+   "nearest": "leotard"
+  },
+  {
+   "id": "pointe-shoe",
+   "name": "pointe shoe",
+   "category": 516,
+   "tokens": 3,
+   "ratio": 0.70243,
+   "nearest": "pointe shoe"
+  },
+  {
+   "id": "ballet-slipper",
+   "name": "ballet slipper",
+   "category": 516,
+   "tokens": 3,
+   "ratio": 0.76958,
+   "nearest": "ballet slipper"
+  },
+  {
+   "id": "dance-sneaker",
+   "name": "dance sneaker",
+   "category": 516,
+   "tokens": 3,
+   "ratio": 0.86741,
+   "nearest": "dance sneaker"
+  },
+  {
+   "id": "leather-coral",
+   "name": "leather coral",
+   "category": 679,
+   "tokens": 2,
+   "ratio": 0.53348,
+   "nearest": "leather coral"
+  },
+  {
+   "id": "sea-whip",
+   "name": "sea whip",
+   "category": 679,
+   "tokens": 2,
+   "ratio": 0.584,
+   "nearest": "sea whip"
+  },
+  {
+   "id": "organ-pipe-coral",
+   "name": "organ pipe coral",
+   "category": 679,
+   "tokens": 3,
+   "ratio": 0.78805,
+   "nearest": "organ pipe coral"
+  },
+  {
+   "id": "elkhorn-coral",
+   "name": "elkhorn coral",
+   "category": 679,
+   "tokens": 4,
+   "ratio": 0.87846,
+   "nearest": "elkhorn coral"
+  },
+  {
+   "id": "pull-station",
+   "name": "pull station",
+   "category": 570,
+   "tokens": 2,
+   "ratio": 0.5425,
+   "nearest": "pull station"
+  },
+  {
+   "id": "strobe-light",
+   "name": "strobe light",
+   "category": 570,
+   "tokens": 3,
+   "ratio": 0.56213,
+   "nearest": "strobe light"
+  },
+  {
+   "id": "sprinkler-system",
+   "name": "sprinkler system",
+   "category": 570,
+   "tokens": 3,
+   "ratio": 0.76733,
+   "nearest": "sprinkler system"
+  },
+  {
+   "id": "foam-extinguisher",
+   "name": "foam extinguisher",
+   "category": 570,
+   "tokens": 3,
+   "ratio": 0.95029,
+   "nearest": "foam extinguisher"
+  },
+  {
+   "id": "milk-jug",
+   "name": "milk jug",
+   "category": 210,
+   "tokens": 2,
+   "ratio": 0.48717,
+   "nearest": "milk jug"
+  },
+  {
+   "id": "ketchup-bottle",
+   "name": "ketchup bottle",
+   "category": 210,
+   "tokens": 3,
+   "ratio": 0.62075,
+   "nearest": "ketchup bottle"
+  },
+  {
+   "id": "sardine-tin",
+   "name": "sardine tin",
+   "category": 210,
+   "tokens": 4,
+   "ratio": 0.80766,
+   "nearest": "sardine tin"
+  },
+  {
+   "id": "butter-crock",
+   "name": "butter crock",
+   "category": 210,
+   "tokens": 3,
+   "ratio": 0.87793,
+   "nearest": "butter crock"
+  }
+ ],
+ "band shares": {
+  "all unseen names": [
+   0.3336,
+   0.462,
+   0.124,
+   0.0803
+  ],
+  "usable categories": [
+   0.2974,
+   0.4462,
+   0.1538,
+   0.1026
+  ]
+ },
+ "controls": {
+  "prompt": "a prairie or meadow wildflower",
+  "seeds": [
+   2108,
+   2109
+  ],
+  "plants": {
+   "coneflower": "purple coneflower",
+   "clover": "red clover",
+   "robin": "ragged robin"
+  },
+  "doubled": [
+   "clover",
+   "robin"
+  ]
+ }
+}

@@ -57,17 +57,22 @@ def disturbed(exact: torch.Tensor, other: torch.Tensor, std: torch.Tensor, seed:
     return exact + noise / noise.norm(dim=-1, keepdim=True) * (other - exact).norm(dim=-1, keepdim=True)
 
 
+def constructor(second: loop.SecondPass, s: learned_feedback.States, widths: Path) -> loop.Constructor:
+    """The stored constructor with 512 input values."""
+    saved = torch.load(widths / "constructor-512.pt", weights_only=True, map_location=second.device)
+    module = learned_feedback.start_constructor(learned_feedback.Settings(**saved["settings"]), second, SimpleNamespace(basis=torch.empty(1, 128)), s, 512)
+    module.load_state_dict(saved["module"])
+    return module.eval()
+
+
 @torch.no_grad()
 def constructed(encoder: train.Encoder, s: learned_feedback.States, widths: Path, places: Mapping[str, int], prompt: str) -> tuple[dict[str, torch.Tensor], dict[str, torch.Tensor]]:
     """Rows that the constructor with 512 values writes, after the second encoder pass. Also the exact rows, read again."""
     second = loop.SecondPass(encoder, s.mean, s.std)
-    saved = torch.load(widths / "constructor-512.pt", weights_only=True, map_location=second.device)
-    settings = learned_feedback.Settings(**saved["settings"])
-    module = learned_feedback.start_constructor(settings, second, SimpleNamespace(basis=torch.empty(1, 128)), s, 512)
-    module.load_state_dict(saved["module"])
+    module = constructor(second, s, widths)
     given = torch.load(widths / "inputs.pt", weights_only=True, map_location="cpu")["512"][list(places.values())].float()
     texts = [f"{prompt},"] * len(places)
-    made = second(texts, module.eval()(selection.unit(given).to(second.device), second=second, prompts=second.read(texts)))[0]
+    made = second(texts, module(selection.unit(given).to(second.device), second=second, prompts=second.read(texts)))[0]
     read, counts, _ = second.names(texts, [s.names[i] for i in places.values()])
     natural = lambda x: (x * second.std + second.mean).float().cpu()  # noqa: E731
     return {p: natural(x) for p, x in zip(places, made)}, {p: natural(x[:n]) for p, x, n in zip(places, read, counts.tolist())}
