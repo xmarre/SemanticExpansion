@@ -1,0 +1,173 @@
+{
+ "verdict": "undecided",
+ "sensitivity": {
+  "confirmed or probable": "undecided",
+  "anchor: flag only": "undecided",
+  "anchor: rule": "undecided",
+  "anchor: wide": "undecided"
+ },
+ "setting_images": 32,
+ "missing_plants_in_settings": [
+  "tropical-plants.banana",
+  "tropical-plants.croton",
+  "tropical-plants.fan-palm"
+ ],
+ "anchor_in_settings": {
+  "flag only": 30,
+  "rule": 31,
+  "wide": 31
+ },
+ "contexts": {
+  "beach": {
+   "images": 8,
+   "confirmed": {
+    "tropical-plants.monstera": 2
+   },
+   "probable": {
+    "tropical-plants.ti-plant": 1
+   },
+   "missing_plants_confirmed": [],
+   "missing_plants_confirmed_or_probable": [],
+   "anchor": {
+    "flag only": 7,
+    "rule": 7,
+    "wide": 7
+   },
+   "plants_too_small": 0
+  },
+  "farm": {
+   "images": 8,
+   "confirmed": {
+    "tropical-plants.banana": 1
+   },
+   "probable": {},
+   "missing_plants_confirmed": [
+    "tropical-plants.banana"
+   ],
+   "missing_plants_confirmed_or_probable": [
+    "tropical-plants.banana"
+   ],
+   "anchor": {
+    "flag only": 7,
+    "rule": 8,
+    "wide": 8
+   },
+   "plants_too_small": 0
+  },
+  "greenhouse": {
+   "images": 8,
+   "confirmed": {
+    "tropical-plants.monstera": 3,
+    "tropical-plants.croton": 1,
+    "tropical-plants.fan-palm": 1
+   },
+   "probable": {
+    "tropical-plants.ti-plant": 2,
+    "tropical-plants.tree-fern": 1,
+    "tropical-plants.bromeliad": 1,
+    "tropical-plants.monstera": 1
+   },
+   "missing_plants_confirmed": [
+    "tropical-plants.croton",
+    "tropical-plants.fan-palm"
+   ],
+   "missing_plants_confirmed_or_probable": [
+    "tropical-plants.bromeliad",
+    "tropical-plants.croton",
+    "tropical-plants.fan-palm",
+    "tropical-plants.tree-fern"
+   ],
+   "anchor": {
+    "flag only": 8,
+    "rule": 8,
+    "wide": 8
+   },
+   "plants_too_small": 0
+  },
+  "living-room": {
+   "images": 8,
+   "confirmed": {
+    "tropical-plants.monstera": 2
+   },
+   "probable": {},
+   "missing_plants_confirmed": [],
+   "missing_plants_confirmed_or_probable": [],
+   "anchor": {
+    "flag only": 8,
+    "rule": 8,
+    "wide": 8
+   },
+   "plants_too_small": 0
+  },
+  "neutral": {
+   "images": 8,
+   "confirmed": {
+    "tropical-plants.monstera": 3,
+    "tropical-plants.ti-plant": 1
+   },
+   "probable": {
+    "tropical-plants.ti-plant": 1,
+    "tropical-plants.calathea": 1,
+    "tropical-plants.fan-palm": 1
+   },
+   "missing_plants_confirmed": [],
+   "missing_plants_confirmed_or_probable": [
+    "tropical-plants.calathea",
+    "tropical-plants.fan-palm"
+   ],
+   "anchor": {
+    "flag only": 8,
+    "rule": 8,
+    "wide": 8
+   },
+   "plants_too_small": 0
+  }
+ },
+ "scene_distance": {
+  "distance_between_different_settings": 23.45,
+  "contexts": {
+   "no-phrase": {
+    "images": 8,
+    "spread": 17.91,
+    "error": 0.42,
+    "spread_over_between_settings": 0.76,
+    "distance_to_no_phrase_other_seeds": 17.91
+   },
+   "neutral": {
+    "images": 8,
+    "spread": 16.83,
+    "error": 0.61,
+    "spread_over_between_settings": 0.72,
+    "distance_to_no_phrase_other_seeds": 17.87
+   },
+   "greenhouse": {
+    "images": 8,
+    "spread": 17.25,
+    "error": 0.7,
+    "spread_over_between_settings": 0.74,
+    "distance_to_no_phrase_other_seeds": 19.11
+   },
+   "beach": {
+    "images": 8,
+    "spread": 18.52,
+    "error": 1.06,
+    "spread_over_between_settings": 0.79,
+    "distance_to_no_phrase_other_seeds": 21.67
+   },
+   "living-room": {
+    "images": 8,
+    "spread": 19.25,
+    "error": 0.99,
+    "spread_over_between_settings": 0.82,
+    "distance_to_no_phrase_other_seeds": 24.23
+   },
+   "farm": {
+    "images": 8,
+    "spread": 17.36,
+    "error": 0.34,
+    "spread_over_between_settings": 0.74,
+    "distance_to_no_phrase_other_seeds": 21.62
+   }
+  }
+ }
+}

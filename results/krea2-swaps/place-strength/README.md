@@ -11,3 +11,7 @@
 - There are two reference images, `wall` and `forest`, with 28 pairs each. Pairs with one reference are not independent.
 - 24 pairs repeat a pair of an earlier set. `repeat_of` names it (`q`: `place-late`, `r`: `place-tokens`, `u`: `place-context`), and its label is carried over.
 - The labeler had already labeled the plants in these images. The images were compared on sheets at 644 px each, so small changes in the background can be missed.
+- `y004` and `y045` are damaged images. The replaced wall of `y004` is image damage and not a new scene.
+- In 8 wall pairs (`z002`, `z005`, `z016`, `z024`, `z031`, `z040`, `z045`, `z047`) one pale-patterned plant is missing. They are labeled as arrangement changed in part and are borderline to kept.
+
+The branch that ran the experiment adds `key.json` and `pairs_key.json`, which map the hidden names to image ids, `verdicts.json`, which applies the fixed rule to confirmed plants, and `verdicts.with_probable.json` for confirmed or probable ones.

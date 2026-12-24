@@ -1,0 +1,28 @@
+{
+  "run_id": "krea2-baseline.scene-settings.turbo-native",
+  "images": 40,
+  "by_condition": {
+    "generic/greenhouse": {
+      "ok": 8,
+      "failed": 0
+    },
+    "generic/beach": {
+      "ok": 8,
+      "failed": 0
+    },
+    "generic/living-room": {
+      "ok": 8,
+      "failed": 0
+    },
+    "generic/farm": {
+      "ok": 8,
+      "failed": 0
+    },
+    "generic/neutral": {
+      "ok": 8,
+      "failed": 0
+    }
+  },
+  "median_seconds_per_image": 6.1,
+  "total_generation_seconds": 247.1
+}

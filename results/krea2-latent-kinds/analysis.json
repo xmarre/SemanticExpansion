@@ -1,0 +1,1300 @@
+{
+ "reading": "not_detectable",
+ "stops": {
+  "direction_unstable": false,
+  "not_separated": true,
+  "control_as_good": true
+ },
+ "primary": {
+  "monstera": {
+   "area": 0.349,
+   "p": 0.8878
+  },
+  "cacao": {
+   "area": 0.349,
+   "p": 0.8878
+  },
+  "papaya": {
+   "area": 0.444,
+   "p": 0.6784
+  },
+  "lantana": {
+   "area": 0.603,
+   "p": 0.2195
+  },
+  "tulip": {
+   "area": 0.579,
+   "p": 0.2785
+  },
+  "pine": {
+   "area": 0.667,
+   "p": 0.1005
+  },
+  "bicycle": {
+   "area": 0.698,
+   "p": 0.0622
+  }
+ },
+ "split_cosine": {
+  "monstera": 0.9624570918649145,
+  "cacao": 0.9843651407371884,
+  "papaya": 0.986978890817295,
+  "lantana": 0.9639822031932904,
+  "tulip": 0.965196047088061,
+  "pine": 0.9646468986112398,
+  "bicycle": 0.9730769999403694
+ },
+ "spread_over_named_change": {
+  "monstera": 0.312,
+  "cacao": 0.479,
+  "papaya": 0.086,
+  "lantana": 0.766,
+  "tulip": 0.735,
+  "pine": 0.904,
+  "bicycle": 1.02
+ },
+ "non_members": [
+  "tulip",
+  "pine",
+  "bicycle"
+ ],
+ "secondary": {
+  "block 8, step 1, mean": {
+   "monstera": {
+    "area": 0.476,
+    "p": 0.5855
+   },
+   "cacao": {
+    "area": 0.452,
+    "p": 0.6559
+   },
+   "papaya": {
+    "area": 0.444,
+    "p": 0.6784
+   },
+   "lantana": {
+    "area": 0.563,
+    "p": 0.3216
+   },
+   "tulip": {
+    "area": 0.54,
+    "p": 0.3907
+   },
+   "pine": {
+    "area": 0.563,
+    "p": 0.3216
+   },
+   "bicycle": {
+    "area": 0.516,
+    "p": 0.4631
+   }
+  },
+  "block 8, step 1, top": {
+   "monstera": {
+    "area": 0.413,
+    "p": 0.7616
+   },
+   "cacao": {
+    "area": 0.603,
+    "p": 0.2195
+   },
+   "papaya": {
+    "area": 0.341,
+    "p": 0.8995
+   },
+   "lantana": {
+    "area": 0.627,
+    "p": 0.168
+   },
+   "tulip": {
+    "area": 0.603,
+    "p": 0.2195
+   },
+   "pine": {
+    "area": 0.635,
+    "p": 0.1527
+   },
+   "bicycle": {
+    "area": 0.643,
+    "p": 0.1383
+   }
+  },
+  "block 8, step 2, mean": {
+   "monstera": {
+    "area": 0.5,
+    "p": 0.5123
+   },
+   "cacao": {
+    "area": 0.5,
+    "p": 0.5123
+   },
+   "papaya": {
+    "area": 0.452,
+    "p": 0.6559
+   },
+   "lantana": {
+    "area": 0.524,
+    "p": 0.4387
+   },
+   "tulip": {
+    "area": 0.516,
+    "p": 0.4631
+   },
+   "pine": {
+    "area": 0.532,
+    "p": 0.4145
+   },
+   "bicycle": {
+    "area": 0.492,
+    "p": 0.5369
+   }
+  },
+  "block 8, step 2, top": {
+   "monstera": {
+    "area": 0.635,
+    "p": 0.1527
+   },
+   "cacao": {
+    "area": 0.651,
+    "p": 0.1248
+   },
+   "papaya": {
+    "area": 0.595,
+    "p": 0.2384
+   },
+   "lantana": {
+    "area": 0.675,
+    "p": 0.0897
+   },
+   "tulip": {
+    "area": 0.611,
+    "p": 0.2014
+   },
+   "pine": {
+    "area": 0.619,
+    "p": 0.1843
+   },
+   "bicycle": {
+    "area": 0.643,
+    "p": 0.1383
+   }
+  },
+  "block 8, step 3, mean": {
+   "monstera": {
+    "area": 0.516,
+    "p": 0.4631
+   },
+   "cacao": {
+    "area": 0.532,
+    "p": 0.4145
+   },
+   "papaya": {
+    "area": 0.484,
+    "p": 0.5613
+   },
+   "lantana": {
+    "area": 0.421,
+    "p": 0.7419
+   },
+   "tulip": {
+    "area": 0.5,
+    "p": 0.5123
+   },
+   "pine": {
+    "area": 0.492,
+    "p": 0.5369
+   },
+   "bicycle": {
+    "area": 0.492,
+    "p": 0.5369
+   }
+  },
+  "block 8, step 3, top": {
+   "monstera": {
+    "area": 0.516,
+    "p": 0.4631
+   },
+   "cacao": {
+    "area": 0.524,
+    "p": 0.4387
+   },
+   "papaya": {
+    "area": 0.508,
+    "p": 0.4877
+   },
+   "lantana": {
+    "area": 0.452,
+    "p": 0.6559
+   },
+   "tulip": {
+    "area": 0.468,
+    "p": 0.6093
+   },
+   "pine": {
+    "area": 0.452,
+    "p": 0.6559
+   },
+   "bicycle": {
+    "area": 0.508,
+    "p": 0.4877
+   }
+  },
+  "block 10, step 1, mean": {
+   "monstera": {
+    "area": 0.389,
+    "p": 0.8157
+   },
+   "cacao": {
+    "area": 0.357,
+    "p": 0.8752
+   },
+   "papaya": {
+    "area": 0.579,
+    "p": 0.2785
+   },
+   "lantana": {
+    "area": 0.627,
+    "p": 0.168
+   },
+   "tulip": {
+    "area": 0.492,
+    "p": 0.5369
+   },
+   "pine": {
+    "area": 0.635,
+    "p": 0.1527
+   },
+   "bicycle": {
+    "area": 0.54,
+    "p": 0.3907
+   }
+  },
+  "block 10, step 1, top": {
+   "monstera": {
+    "area": 0.484,
+    "p": 0.5613
+   },
+   "cacao": {
+    "area": 0.317,
+    "p": 0.9294
+   },
+   "papaya": {
+    "area": 0.635,
+    "p": 0.1527
+   },
+   "lantana": {
+    "area": 0.683,
+    "p": 0.0797
+   },
+   "tulip": {
+    "area": 0.579,
+    "p": 0.2785
+   },
+   "pine": {
+    "area": 0.619,
+    "p": 0.1843
+   },
+   "bicycle": {
+    "area": 0.556,
+    "p": 0.3441
+   }
+  },
+  "block 10, step 2, mean": {
+   "monstera": {
+    "area": 0.349,
+    "p": 0.8878
+   },
+   "cacao": {
+    "area": 0.349,
+    "p": 0.8878
+   },
+   "papaya": {
+    "area": 0.444,
+    "p": 0.6784
+   },
+   "lantana": {
+    "area": 0.603,
+    "p": 0.2195
+   },
+   "tulip": {
+    "area": 0.579,
+    "p": 0.2785
+   },
+   "pine": {
+    "area": 0.667,
+    "p": 0.1005
+   },
+   "bicycle": {
+    "area": 0.698,
+    "p": 0.0622
+   }
+  },
+  "block 10, step 2, top": {
+   "monstera": {
+    "area": 0.476,
+    "p": 0.5855
+   },
+   "cacao": {
+    "area": 0.349,
+    "p": 0.8878
+   },
+   "papaya": {
+    "area": 0.556,
+    "p": 0.3441
+   },
+   "lantana": {
+    "area": 0.675,
+    "p": 0.0897
+   },
+   "tulip": {
+    "area": 0.556,
+    "p": 0.3441
+   },
+   "pine": {
+    "area": 0.635,
+    "p": 0.1527
+   },
+   "bicycle": {
+    "area": 0.651,
+    "p": 0.1248
+   }
+  },
+  "block 10, step 3, mean": {
+   "monstera": {
+    "area": 0.54,
+    "p": 0.3907
+   },
+   "cacao": {
+    "area": 0.341,
+    "p": 0.8995
+   },
+   "papaya": {
+    "area": 0.627,
+    "p": 0.168
+   },
+   "lantana": {
+    "area": 0.468,
+    "p": 0.6093
+   },
+   "tulip": {
+    "area": 0.508,
+    "p": 0.4877
+   },
+   "pine": {
+    "area": 0.548,
+    "p": 0.3672
+   },
+   "bicycle": {
+    "area": 0.492,
+    "p": 0.5369
+   }
+  },
+  "block 10, step 3, top": {
+   "monstera": {
+    "area": 0.611,
+    "p": 0.2014
+   },
+   "cacao": {
+    "area": 0.349,
+    "p": 0.8878
+   },
+   "papaya": {
+    "area": 0.587,
+    "p": 0.2581
+   },
+   "lantana": {
+    "area": 0.556,
+    "p": 0.3441
+   },
+   "tulip": {
+    "area": 0.532,
+    "p": 0.4145
+   },
+   "pine": {
+    "area": 0.524,
+    "p": 0.4387
+   },
+   "bicycle": {
+    "area": 0.508,
+    "p": 0.4877
+   }
+  },
+  "block 12, step 1, mean": {
+   "monstera": {
+    "area": 0.365,
+    "p": 0.8617
+   },
+   "cacao": {
+    "area": 0.444,
+    "p": 0.6784
+   },
+   "papaya": {
+    "area": 0.333,
+    "p": 0.9103
+   },
+   "lantana": {
+    "area": 0.619,
+    "p": 0.1843
+   },
+   "tulip": {
+    "area": 0.532,
+    "p": 0.4145
+   },
+   "pine": {
+    "area": 0.635,
+    "p": 0.1527
+   },
+   "bicycle": {
+    "area": 0.405,
+    "p": 0.7805
+   }
+  },
+  "block 12, step 1, top": {
+   "monstera": {
+    "area": 0.508,
+    "p": 0.4877
+   },
+   "cacao": {
+    "area": 0.468,
+    "p": 0.6093
+   },
+   "papaya": {
+    "area": 0.5,
+    "p": 0.5123
+   },
+   "lantana": {
+    "area": 0.643,
+    "p": 0.1383
+   },
+   "tulip": {
+    "area": 0.532,
+    "p": 0.4145
+   },
+   "pine": {
+    "area": 0.627,
+    "p": 0.168
+   },
+   "bicycle": {
+    "area": 0.397,
+    "p": 0.7986
+   }
+  },
+  "block 12, step 2, mean": {
+   "monstera": {
+    "area": 0.325,
+    "p": 0.9203
+   },
+   "cacao": {
+    "area": 0.397,
+    "p": 0.7986
+   },
+   "papaya": {
+    "area": 0.381,
+    "p": 0.832
+   },
+   "lantana": {
+    "area": 0.667,
+    "p": 0.1005
+   },
+   "tulip": {
+    "area": 0.532,
+    "p": 0.4145
+   },
+   "pine": {
+    "area": 0.706,
+    "p": 0.0547
+   },
+   "bicycle": {
+    "area": 0.429,
+    "p": 0.7215
+   }
+  },
+  "block 12, step 2, top": {
+   "monstera": {
+    "area": 0.484,
+    "p": 0.5613
+   },
+   "cacao": {
+    "area": 0.341,
+    "p": 0.8995
+   },
+   "papaya": {
+    "area": 0.611,
+    "p": 0.2014
+   },
+   "lantana": {
+    "area": 0.675,
+    "p": 0.0897
+   },
+   "tulip": {
+    "area": 0.437,
+    "p": 0.7002
+   },
+   "pine": {
+    "area": 0.643,
+    "p": 0.1383
+   },
+   "bicycle": {
+    "area": 0.484,
+    "p": 0.5613
+   }
+  },
+  "block 12, step 3, mean": {
+   "monstera": {
+    "area": 0.595,
+    "p": 0.2384
+   },
+   "cacao": {
+    "area": 0.254,
+    "p": 0.9772
+   },
+   "papaya": {
+    "area": 0.611,
+    "p": 0.2014
+   },
+   "lantana": {
+    "area": 0.468,
+    "p": 0.6093
+   },
+   "tulip": {
+    "area": 0.429,
+    "p": 0.7215
+   },
+   "pine": {
+    "area": 0.571,
+    "p": 0.2998
+   },
+   "bicycle": {
+    "area": 0.389,
+    "p": 0.8157
+   }
+  },
+  "block 12, step 3, top": {
+   "monstera": {
+    "area": 0.77,
+    "p": 0.0164
+   },
+   "cacao": {
+    "area": 0.389,
+    "p": 0.8157
+   },
+   "papaya": {
+    "area": 0.508,
+    "p": 0.4877
+   },
+   "lantana": {
+    "area": 0.627,
+    "p": 0.168
+   },
+   "tulip": {
+    "area": 0.444,
+    "p": 0.6784
+   },
+   "pine": {
+    "area": 0.611,
+    "p": 0.2014
+   },
+   "bicycle": {
+    "area": 0.421,
+    "p": 0.7419
+   }
+  }
+ },
+ "secondary_analysis": {
+  "by_seed": {
+   "monstera": {
+    "16": 798.1694,
+    "17": 821.8837,
+    "18": 775.3796,
+    "19": 853.6718,
+    "20": 792.5783,
+    "21": 819.8797,
+    "22": 788.9432,
+    "23": 753.9263,
+    "24": 839.6635,
+    "25": 815.3763,
+    "26": 737.9223,
+    "27": 810.3044,
+    "28": 733.1449,
+    "29": 729.2964,
+    "30": 802.9351,
+    "31": 775.7112,
+    "32": 812.3638,
+    "33": 769.8151,
+    "34": 846.382,
+    "35": 798.5895,
+    "36": 792.0287,
+    "37": 753.1489,
+    "38": 768.8931,
+    "39": 803.3152
+   },
+   "cacao": {
+    "16": 1209.2809,
+    "17": 1231.4488,
+    "18": 1187.6947,
+    "19": 1347.2157,
+    "20": 1256.0915,
+    "21": 1257.6148,
+    "22": 1206.6336,
+    "23": 1200.4291,
+    "24": 1253.9721,
+    "25": 1288.0145,
+    "26": 1120.2235,
+    "27": 1148.5295,
+    "28": 1075.6949,
+    "29": 1096.396,
+    "30": 1200.3011,
+    "31": 1194.1902,
+    "32": 1198.453,
+    "33": 1214.256,
+    "34": 1251.2663,
+    "35": 1289.7865,
+    "36": 1216.0801,
+    "37": 1159.7261,
+    "38": 1197.8649,
+    "39": 1267.7209
+   },
+   "papaya": {
+    "16": -377.9151,
+    "17": -335.2522,
+    "18": -381.4276,
+    "19": -384.0054,
+    "20": -374.4739,
+    "21": -372.1761,
+    "22": -381.2656,
+    "23": -371.9465,
+    "24": -386.7685,
+    "25": -395.3615,
+    "26": -365.7065,
+    "27": -337.9555,
+    "28": -328.8823,
+    "29": -355.3934,
+    "30": -369.9332,
+    "31": -375.1411,
+    "32": -377.8479,
+    "33": -382.9458,
+    "34": -370.0618,
+    "35": -370.1532,
+    "36": -375.2826,
+    "37": -383.4,
+    "38": -391.285,
+    "39": -404.6332
+   },
+   "lantana": {
+    "16": -178.0373,
+    "17": -201.2478,
+    "18": -154.496,
+    "19": -218.3687,
+    "20": -178.2446,
+    "21": -199.8151,
+    "22": -165.6715,
+    "23": -161.5407,
+    "24": -185.2708,
+    "25": -173.9665,
+    "26": -158.3353,
+    "27": -174.8818,
+    "28": -182.3757,
+    "29": -149.7849,
+    "30": -174.5949,
+    "31": -152.3185,
+    "32": -178.3429,
+    "33": -171.1204,
+    "34": -192.7146,
+    "35": -178.6751,
+    "36": -166.4592,
+    "37": -161.4175,
+    "38": -155.2896,
+    "39": -165.9866
+   },
+   "tulip": {
+    "16": -123.2166,
+    "17": -185.4972,
+    "18": -138.0985,
+    "19": -190.3376,
+    "20": -128.0335,
+    "21": -179.4154,
+    "22": -150.6419,
+    "23": -118.5153,
+    "24": -167.7882,
+    "25": -150.1601,
+    "26": -120.2252,
+    "27": -177.4301,
+    "28": -155.905,
+    "29": -116.4402,
+    "30": -159.8932,
+    "31": -153.6144,
+    "32": -142.8852,
+    "33": -144.2952,
+    "34": -180.5663,
+    "35": -166.3716,
+    "36": -159.852,
+    "37": -121.4546,
+    "38": -136.801,
+    "39": -147.5453
+   },
+   "pine": {
+    "16": -1370.3868,
+    "17": -1372.1673,
+    "18": -1306.7033,
+    "19": -1501.2198,
+    "20": -1404.5881,
+    "21": -1395.7392,
+    "22": -1339.9992,
+    "23": -1335.4828,
+    "24": -1403.7784,
+    "25": -1434.3464,
+    "26": -1244.413,
+    "27": -1292.8759,
+    "28": -1172.6625,
+    "29": -1216.4878,
+    "30": -1336.7171,
+    "31": -1311.3458,
+    "32": -1354.7463,
+    "33": -1328.4669,
+    "34": -1409.493,
+    "35": -1416.063,
+    "36": -1349.48,
+    "37": -1277.8269,
+    "38": -1312.9877,
+    "39": -1400.9418
+   },
+   "bicycle": {
+    "16": -641.0078,
+    "17": -714.2875,
+    "18": -640.4521,
+    "19": -695.5963,
+    "20": -676.5363,
+    "21": -662.522,
+    "22": -633.4327,
+    "23": -632.1604,
+    "24": -670.7354,
+    "25": -670.0471,
+    "26": -587.3196,
+    "27": -670.2817,
+    "28": -601.691,
+    "29": -597.4207,
+    "30": -652.221,
+    "31": -645.99,
+    "32": -640.4929,
+    "33": -629.6805,
+    "34": -684.0318,
+    "35": -699.6845,
+    "36": -645.6466,
+    "37": -599.5409,
+    "38": -622.1438,
+    "39": -645.9892
+   }
+  },
+  "effect_sizes": {
+   "monstera": {
+    "area": 0.349,
+    "area_interval": [
+     0.127,
+     0.603
+    ],
+    "standardized_difference": -0.448
+   },
+   "cacao": {
+    "area": 0.349,
+    "area_interval": [
+     0.135,
+     0.595
+    ],
+    "standardized_difference": -0.514,
+    "monstera_minus_this": {
+     "area": 0.0,
+     "interval": [
+      -0.175,
+      0.183
+     ]
+    }
+   },
+   "papaya": {
+    "area": 0.444,
+    "area_interval": [
+     0.214,
+     0.698
+    ],
+    "standardized_difference": -0.126,
+    "monstera_minus_this": {
+     "area": -0.095,
+     "interval": [
+      -0.476,
+      0.302
+     ]
+    }
+   },
+   "lantana": {
+    "area": 0.603,
+    "area_interval": [
+     0.333,
+     0.857
+    ],
+    "standardized_difference": 0.609,
+    "monstera_minus_this": {
+     "area": -0.254,
+     "interval": [
+      -0.698,
+      0.238
+     ]
+    }
+   },
+   "tulip": {
+    "area": 0.579,
+    "area_interval": [
+     0.31,
+     0.825
+    ],
+    "standardized_difference": 0.242,
+    "monstera_minus_this": {
+     "area": -0.23,
+     "interval": [
+      -0.667,
+      0.262
+     ]
+    }
+   },
+   "pine": {
+    "area": 0.667,
+    "area_interval": [
+     0.413,
+     0.889
+    ],
+    "standardized_difference": 0.577,
+    "monstera_minus_this": {
+     "area": -0.317,
+     "interval": [
+      -0.738,
+      0.159
+     ]
+    }
+   },
+   "bicycle": {
+    "area": 0.698,
+    "area_interval": [
+     0.452,
+     0.913
+    ],
+    "standardized_difference": 0.637,
+    "monstera_minus_this": {
+     "area": -0.349,
+     "interval": [
+      -0.762,
+      0.127
+     ]
+    }
+   },
+   "best_control": {
+    "area": 0.698,
+    "monstera_minus_best": -0.349,
+    "interval": [
+     -0.778,
+     0.032
+    ]
+   }
+  },
+  "detectable_area_rank_test": 0.79,
+  "correlation_with_component": {
+   "monstera": {
+    "bright_top": -0.573,
+    "scene_axis_1": 0.605,
+    "scene_axis_2": -0.027,
+    "monstera_area": -0.07,
+    "banana_like_area": -0.442
+   },
+   "cacao": {
+    "bright_top": -0.236,
+    "scene_axis_1": 0.322,
+    "scene_axis_2": 0.238,
+    "monstera_area": -0.262,
+    "banana_like_area": -0.127
+   },
+   "papaya": {
+    "bright_top": 0.065,
+    "scene_axis_1": 0.032,
+    "scene_axis_2": 0.139,
+    "monstera_area": 0.032,
+    "banana_like_area": -0.2
+   },
+   "lantana": {
+    "bright_top": 0.198,
+    "scene_axis_1": -0.303,
+    "scene_axis_2": 0.136,
+    "monstera_area": 0.042,
+    "banana_like_area": 0.074
+   },
+   "tulip": {
+    "bright_top": 0.554,
+    "scene_axis_1": -0.699,
+    "scene_axis_2": 0.163,
+    "monstera_area": -0.053,
+    "banana_like_area": 0.402
+   },
+   "pine": {
+    "bright_top": 0.308,
+    "scene_axis_1": -0.353,
+    "scene_axis_2": -0.207,
+    "monstera_area": 0.224,
+    "banana_like_area": 0.233
+   },
+   "bicycle": {
+    "bright_top": 0.567,
+    "scene_axis_1": -0.684,
+    "scene_axis_2": -0.285,
+    "monstera_area": 0.136,
+    "banana_like_area": 0.483
+   }
+  },
+  "correlation_with_monstera_shown": {
+   "bright_top": -0.108,
+   "scene_axis_1": 0.067,
+   "scene_axis_2": -0.564,
+   "monstera_area": 0.872,
+   "banana_like_area": 0.175
+  },
+  "within_scene": {
+   "monstera": {
+    "pairs": 60,
+    "area": 0.333,
+    "p": 0.8838,
+    "shown_absent": {
+     "forest": [
+      9,
+      6
+     ],
+     "wall": [
+      2,
+      3
+     ],
+     "sky": [
+      3,
+      0
+     ]
+    }
+   },
+   "cacao": {
+    "pairs": 60,
+    "area": 0.35,
+    "p": 0.8602,
+    "shown_absent": {
+     "forest": [
+      9,
+      6
+     ],
+     "wall": [
+      2,
+      3
+     ],
+     "sky": [
+      3,
+      0
+     ]
+    }
+   },
+   "papaya": {
+    "pairs": 60,
+    "area": 0.417,
+    "p": 0.7354,
+    "shown_absent": {
+     "forest": [
+      9,
+      6
+     ],
+     "wall": [
+      2,
+      3
+     ],
+     "sky": [
+      3,
+      0
+     ]
+    }
+   },
+   "lantana": {
+    "pairs": 60,
+    "area": 0.65,
+    "p": 0.1683,
+    "shown_absent": {
+     "forest": [
+      9,
+      6
+     ],
+     "wall": [
+      2,
+      3
+     ],
+     "sky": [
+      3,
+      0
+     ]
+    }
+   },
+   "tulip": {
+    "pairs": 60,
+    "area": 0.717,
+    "p": 0.0724,
+    "shown_absent": {
+     "forest": [
+      9,
+      6
+     ],
+     "wall": [
+      2,
+      3
+     ],
+     "sky": [
+      3,
+      0
+     ]
+    }
+   },
+   "pine": {
+    "pairs": 60,
+    "area": 0.617,
+    "p": 0.2323,
+    "shown_absent": {
+     "forest": [
+      9,
+      6
+     ],
+     "wall": [
+      2,
+      3
+     ],
+     "sky": [
+      3,
+      0
+     ]
+    }
+   },
+   "bicycle": {
+    "pairs": 60,
+    "area": 0.7,
+    "p": 0.0967,
+    "shown_absent": {
+     "forest": [
+      9,
+      6
+     ],
+     "wall": [
+      2,
+      3
+     ],
+     "sky": [
+      3,
+      0
+     ]
+    }
+   }
+  },
+  "within_red_foliage": {
+   "monstera": {
+    "pairs": 60,
+    "area": 0.3,
+    "p": 0.9342,
+    "shown_absent": {
+     "True": [
+      4,
+      5
+     ],
+     "False": [
+      10,
+      4
+     ]
+    }
+   },
+   "cacao": {
+    "pairs": 60,
+    "area": 0.333,
+    "p": 0.8989,
+    "shown_absent": {
+     "True": [
+      4,
+      5
+     ],
+     "False": [
+      10,
+      4
+     ]
+    }
+   },
+   "papaya": {
+    "pairs": 60,
+    "area": 0.467,
+    "p": 0.6199,
+    "shown_absent": {
+     "True": [
+      4,
+      5
+     ],
+     "False": [
+      10,
+      4
+     ]
+    }
+   },
+   "lantana": {
+    "pairs": 60,
+    "area": 0.683,
+    "p": 0.1044,
+    "shown_absent": {
+     "True": [
+      4,
+      5
+     ],
+     "False": [
+      10,
+      4
+     ]
+    }
+   },
+   "tulip": {
+    "pairs": 60,
+    "area": 0.65,
+    "p": 0.1547,
+    "shown_absent": {
+     "True": [
+      4,
+      5
+     ],
+     "False": [
+      10,
+      4
+     ]
+    }
+   },
+   "pine": {
+    "pairs": 60,
+    "area": 0.7,
+    "p": 0.0817,
+    "shown_absent": {
+     "True": [
+      4,
+      5
+     ],
+     "False": [
+      10,
+      4
+     ]
+    }
+   },
+   "bicycle": {
+    "pairs": 60,
+    "area": 0.717,
+    "p": 0.0652,
+    "shown_absent": {
+     "True": [
+      4,
+      5
+     ],
+     "False": [
+      10,
+      4
+     ]
+    }
+   }
+  },
+  "monstera_region": {
+   "monstera": {
+    "images": 15,
+    "inside_minus_outside": 0.166,
+    "error": 0.084,
+    "positive": 10,
+    "other_images": -0.039
+   },
+   "cacao": {
+    "images": 15,
+    "inside_minus_outside": -0.132,
+    "error": 0.04,
+    "positive": 2,
+    "other_images": 0.047
+   },
+   "papaya": {
+    "images": 15,
+    "inside_minus_outside": 0.24,
+    "error": 0.066,
+    "positive": 12,
+    "other_images": -0.107
+   },
+   "lantana": {
+    "images": 15,
+    "inside_minus_outside": -0.31,
+    "error": 0.115,
+    "positive": 4,
+    "other_images": 0.135
+   },
+   "tulip": {
+    "images": 15,
+    "inside_minus_outside": -0.232,
+    "error": 0.083,
+    "positive": 3,
+    "other_images": 0.136
+   },
+   "pine": {
+    "images": 15,
+    "inside_minus_outside": 0.058,
+    "error": 0.055,
+    "positive": 8,
+    "other_images": -0.038
+   },
+   "bicycle": {
+    "images": 15,
+    "inside_minus_outside": -0.115,
+    "error": 0.082,
+    "positive": 5,
+    "other_images": 0.044
+   }
+  },
+  "banana_like_region": {
+   "monstera": {
+    "images": 24,
+    "inside_minus_outside": -0.013,
+    "error": 0.051,
+    "positive": 13,
+    "other_images": null
+   },
+   "cacao": {
+    "images": 24,
+    "inside_minus_outside": 0.033,
+    "error": 0.057,
+    "positive": 17,
+    "other_images": null
+   },
+   "papaya": {
+    "images": 24,
+    "inside_minus_outside": -0.193,
+    "error": 0.065,
+    "positive": 5,
+    "other_images": null
+   },
+   "lantana": {
+    "images": 24,
+    "inside_minus_outside": 0.14,
+    "error": 0.075,
+    "positive": 15,
+    "other_images": null
+   },
+   "tulip": {
+    "images": 24,
+    "inside_minus_outside": 0.223,
+    "error": 0.068,
+    "positive": 19,
+    "other_images": null
+   },
+   "pine": {
+    "images": 24,
+    "inside_minus_outside": -0.012,
+    "error": 0.05,
+    "positive": 9,
+    "other_images": null
+   },
+   "bicycle": {
+    "images": 24,
+    "inside_minus_outside": 0.087,
+    "error": 0.064,
+    "positive": 14,
+    "other_images": null
+   }
+  }
+ }
+}

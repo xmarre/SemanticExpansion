@@ -1,0 +1,67 @@
+{
+  "claim": "none",
+  "controls": [],
+  "donor_prompt_id": null,
+  "held_fixed": {
+    "attention_mask": "differs",
+    "context_words": "differs",
+    "layer_stack": "matched",
+    "model_state": "matched",
+    "token_count": "differs",
+    "token_positions": "differs"
+  },
+  "intervention_id": "tropical-plants.pool.taps.early-plants",
+  "kind": "state_swap",
+  "parameters": {
+    "branch": "cond",
+    "donor_draw": "listed",
+    "donor_seed_offset": 0,
+    "donor_texts": [
+      "tropical plants, allamanda",
+      "tropical plants, avocado",
+      "tropical plants, bamboo",
+      "tropical plants, coffee",
+      "tropical plants, coleus",
+      "tropical plants, durian",
+      "tropical plants, guava",
+      "tropical plants, jackfruit",
+      "tropical plants, mango",
+      "tropical plants, passionflower",
+      "tropical plants, pineapple",
+      "tropical plants, plumbago",
+      "tropical plants, rambutan",
+      "tropical plants, starfruit",
+      "tropical plants, sugarcane",
+      "tropical plants, tamarind"
+    ],
+    "first_listed_seed": 16,
+    "first_step": 0,
+    "form": "plants",
+    "generic_text": "tropical plants",
+    "groups": [
+      "all"
+    ],
+    "last_step": 1,
+    "mode": "donor",
+    "recipient_text": "tropical plants",
+    "semantic_seed": 0,
+    "strength": 1.0,
+    "taps": null,
+    "value_seed": 0
+  },
+  "randomness": {
+    "type": "deterministic"
+  },
+  "recipient_prompt_id": "tropical-plants.pool.generic",
+  "role": "control",
+  "schema_version": "1.0",
+  "site": {
+    "layers": [
+      0
+    ],
+    "name": "taps",
+    "steps": "0..1",
+    "tensor": "(batch, tokens, taps, dim)",
+    "tokens": "all"
+  }
+}

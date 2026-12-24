@@ -59,6 +59,17 @@ def test_designs_give_each_hierarchy_its_own_profile(capsys):
             baseline.main(wrong)
 
 
+def test_setting_phrases_extend_the_generic_prompt():
+    h = hierarchy(names=("fern", "palm", "banana", "orchid"))
+    profile = baseline.PROFILES["scene-settings"]
+    prompts = baseline.build_prompts([h], profile, {})
+    assert {p["context_id"]: p["seeds"] for p in prompts} == {c: list(range(16, 24)) for c, _ in profile.phrases}
+    assert all(p["condition"] == "generic" and p["text"].startswith(h["generic_prompt"] + " ") for p in prompts)
+    h["concepts"][0]["prompt_name"] = "greenhouse"
+    with pytest.raises(records.RecordError, match="names listed concepts"):
+        baseline.build_prompts([h], profile, {})
+
+
 def test_generic_prompt_must_not_name_a_concept():
     h = hierarchy(names=("fern", "palm", "banana", "orchid"))
     h["generic_paraphrases"] = ["palms and other plants"]

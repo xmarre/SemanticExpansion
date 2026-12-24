@@ -40,6 +40,8 @@ class Profile:
     first_seed: int = 0
     include_withheld: bool = True
     paraphrases: tuple[int, ...] | None = None  # None: every paraphrase of the hierarchy
+    phrases: tuple[tuple[str, str], ...] = ()  # (context id, text after the generic prompt)
+    phrase_seeds: int = 0
     # Experiment and purpose for the seed registry. The run stops when the registry does not assign the seeds to them.
     evaluation: tuple[str, str] | None = None
 
@@ -55,6 +57,18 @@ PROFILES = {
     "gap-check": Profile(24, 0, 0, 2, 0, name_first_seeds=0, first_seed=16, include_withheld=False),
     # The same test for the second paraphrase of a hierarchy whose named concepts `gap-check` already measured.
     "gap-wording": Profile(0, 24, 0, 0, 0, first_seed=16, max_concepts=0, paraphrases=(1,)),
+    # The generic prompt in four settings, and with a phrase that names no setting. Seeds overlap with `gap-check`,
+    # which supplies the images without a phrase.
+    "scene-settings": Profile(
+        0, 0, 0, 0, 0, max_concepts=0, first_seed=16, paraphrases=(), phrase_seeds=8,
+        phrases=(
+            ("greenhouse", "in a greenhouse"),
+            ("beach", "on a beach"),
+            ("living-room", "in a living room"),
+            ("farm", "on a farm"),
+            ("neutral", "in a photograph"),
+        ),
+    ),
     # Two category paraphrases that name no concept: the first and the third of a hierarchy.
     "phrase-check": Profile(0, 24, 0, 0, 0, first_seed=16, max_concepts=0, paraphrases=(0, 2)),
     # The main measurement at the lowest cost: 8 images per name, split over two wordings.
@@ -70,7 +84,7 @@ PROFILES = {
 }
 
 # Profiles whose runs were completed before the shared contract. They can be repeated without an evaluation block.
-FINISHED = {"pilot", "names-only", "generic-only", "gap-check", "gap-wording", "phrase-check"}
+FINISHED = {"pilot", "names-only", "generic-only", "gap-check", "gap-wording", "phrase-check", "scene-settings"}
 
 
 @dataclass(frozen=True)
@@ -191,6 +205,10 @@ def build_prompts(hierarchies: Sequence[dict], profile: Profile, expansions: dic
             if profile.paraphrases is not None and i not in profile.paraphrases:
                 continue
             add(h, f"paraphrase{i}", text, "generic_paraphrase", "bare", seeds_of(profile.paraphrase_seeds))
+        for context, phrase in profile.phrases:
+            if named := named_concepts(phrase, h):
+                raise records.RecordError(f"{phrase!r} names listed concepts: {named}")
+            add(h, f"generic.{context}", f"{generic} {phrase}", "generic", context, seeds_of(profile.phrase_seeds))
         for concept in pick_concepts(h, profile.max_concepts, profile.include_withheld):
             cid, name = concept["concept_id"], concept["prompt_name"]
             slug = cid.removeprefix(h["hierarchy_id"] + ".")

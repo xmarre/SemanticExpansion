@@ -810,6 +810,95 @@
   "confirmed_wrong_0_of_15": 0.181,
   "absent_wrong_0_of_3": 0.632
  },
+ "other_generic_prompts": {
+  "a natural landform": {
+   "images": 24,
+   "confirmed": {},
+   "probable": {
+    "sea-cave": 1
+   }
+  },
+  "plants of the tropics": {
+   "images": 24,
+   "confirmed": {
+    "ti-plant": 4,
+    "monstera": 3,
+    "banana": 2
+   },
+   "probable": {
+    "ti-plant": 10,
+    "calathea": 2,
+    "monstera": 2,
+    "croton": 1
+   }
+  }
+ },
+ "landforms_drawn_by_name": [
+  13,
+  16
+ ],
+ "scene_settings": {
+  "beach": {
+   "confirmed": {
+    "monstera": 2
+   },
+   "probable": {
+    "ti-plant": 1
+   },
+   "tall": {
+    "True": 7,
+    "False": 1
+   }
+  },
+  "farm": {
+   "confirmed": {
+    "banana": 1
+   },
+   "probable": {},
+   "tall": {
+    "True": 8
+   }
+  },
+  "greenhouse": {
+   "confirmed": {
+    "monstera": 3,
+    "croton": 1,
+    "fan-palm": 1
+   },
+   "probable": {
+    "ti-plant": 2,
+    "tree-fern": 1,
+    "bromeliad": 1,
+    "monstera": 1
+   },
+   "tall": {
+    "True": 8
+   }
+  },
+  "living-room": {
+   "confirmed": {
+    "monstera": 2
+   },
+   "probable": {},
+   "tall": {
+    "True": 8
+   }
+  },
+  "neutral": {
+   "confirmed": {
+    "monstera": 3,
+    "ti-plant": 1
+   },
+   "probable": {
+    "ti-plant": 1,
+    "calathea": 1,
+    "fan-palm": 1
+   },
+   "tall": {
+    "True": 8
+   }
+  }
+ },
  "schedule": {
   "turbo": [
    1.0,
