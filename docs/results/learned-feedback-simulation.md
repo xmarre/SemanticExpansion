@@ -68,6 +68,9 @@ The answers now follow the context: a kind is drawn with its weight in the conte
 |---|---|---|---|---|---|
 | 2,500 | 2% | 9% | 82% | 91% | 1.0 |
 | 8,000 | 8% | 30% | 77% | 70% | 1.8 |
+| 2,500, 12 code levels in place of 6 | 2% | 9% | 86% | 91% | 1.2 |
+
+The 32,768 kinds are not nearer to each other than the 4,096 kinds: the nearest other kind is at 0.53 of the distance of two random kinds in both worlds. The larger world has more kinds, and each is drawn eight times less often.
 
 
 - **The choice transfers to new combinations.** With another prompt's context, at most 0.4% of the answers are valid, so the prompt decides.
@@ -76,7 +79,7 @@ The answers now follow the context: a kind is drawn with its weight in the conte
 - **Drawn answers teach better than lists** at the same number of contexts (70 against 49%, and 36 against 27%). A set of drawn answers is about as good as single draws.
 - **Training for too long loses kinds.** With 16,384 contexts, 800 steps give 2.3 effective kinds and 2,500 steps give 1.5, at about the same valid share (T = 0.5). Dropout does the same. Weights taken from the middle of a training are worse (61% valid) than a complete short training (72%).
 - **Three times the contexts give more of both:** 81% valid and 2.5 effective kinds.
-- **More kinds are much harder.** With eight times the kinds the module finds the right category, but its codes mostly lie between kinds. Longer training helps and is still far from the reference. Whether more steps or a better code would close the gap was not tested.
+- **More kinds are much harder.** With eight times the kinds the module finds the right category, but its codes mostly lie between kinds. Longer training helps and is still far from the reference. A finer code (12 levels) does not help after 2,500 steps, so the code is not the first limit there. Too few draws for each kind is the leading explanation. A finer code with a longer training was not tested.
 - **A kind that never trains is almost never written.** It would be 17% of the answers of the reference, and the module gives 0%. Transfer here means known kinds in new categories, and not new kinds.
 
 
@@ -108,7 +111,9 @@ Each signal was calculated for sets of answers with a known fault, in 48 new cat
 | Many kinds need more steps | Up to 12,000 steps in place of 6,000. The dev categories decide the number |
 | Kinds that never train are not written | Withheld names test the constructor. The selector is judged on valid kinds, and the share of new ones is only reported |
 
-**Main risk:** the real data hold tens of thousands of names. If they lie as densely as the 32,768 artificial kinds, the selector finds the category and no clear kind. The protocol reports the share of clear kinds and the category apart, so this case can be seen.
+**Not covered:** all answers in this world are right, and none copies its context. The first real training text failed in both points ([result](krea2-learned-feedback.md)).
+
+**Main risk:** the real data hold tens of thousands of names. If each kind is drawn as seldom as in the world with 32,768 kinds, the selector finds the category and no clear kind. The protocol reports the share of clear kinds and the category apart, so this case can be seen.
 
 **Second risk:** the protocol asks for at least 4 different valid kinds from 32 seeds. The simulation gives about 4 with this amount of data, from 64 draws at T = 0.5. A narrow but correct choice is therefore a likely outcome, and the protocol reads it as an own case.
 

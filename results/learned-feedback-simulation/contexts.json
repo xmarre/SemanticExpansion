@@ -840,6 +840,63 @@
     "unclear": 0.657,
     "in_category": 0.009
    }
+  },
+  {
+   "seed": 0,
+   "kinds": 32768,
+   "contexts": null,
+   "places": null,
+   "teacher": "draws",
+   "steps": 2500,
+   "stop": false,
+   "dropout": 0.0,
+   "levels": 12,
+   "taken": 2500,
+   "reference": {
+    "valid": 0.928,
+    "unlisted": 0.527,
+    "never trained": 0.188,
+    "kinds": 7.771,
+    "effective": 4.454,
+    "unclear": 0.055,
+    "in_category": 0.948
+   },
+   "unseen, temperature 0.7": {
+    "valid": 0.051,
+    "unlisted": 0.019,
+    "never trained": 0.002,
+    "kinds": 1.333,
+    "effective": 1.264,
+    "unclear": 0.949,
+    "in_category": 0.785
+   },
+   "unseen, temperature 0.5": {
+    "valid": 0.091,
+    "unlisted": 0.025,
+    "never trained": 0.001,
+    "kinds": 1.417,
+    "effective": 1.245,
+    "unclear": 0.908,
+    "in_category": 0.861
+   },
+   "unseen": {
+    "valid": 0.018,
+    "unlisted": 0.007,
+    "never trained": 0.001,
+    "kinds": 0.854,
+    "effective": 0.843,
+    "unclear": 0.981,
+    "in_category": 0.623
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "never trained": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.978,
+    "in_category": 0.002
+   }
   }
  ]
 }

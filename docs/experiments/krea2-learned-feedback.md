@@ -2,7 +2,9 @@
 
 **Question:** can a small module choose different valid kinds for a category that its training never saw, and write them as input rows that the frozen encoder reads like names?
 
-Design: [learned-feedback.md](../architecture/learned-feedback.md). Plan: `experiments/learned-feedback.json`. Commands: `python -m semantic_expansion.slots.learned_feedback`. No image is generated, nothing is downloaded or installed. **Authorized for one run with these limits. No images.**
+Design: [learned-feedback.md](../architecture/learned-feedback.md). Plan: `experiments/learned-feedback.json`. Commands: `python -m semantic_expansion.slots.learned_feedback`. No image is generated, nothing is downloaded or installed. No images.
+
+**Status: stopped after step 3.** The training text did not pass its fixed limits, and nothing was trained. Result: [krea2-learned-feedback.md](../results/krea2-learned-feedback.md).
 
 ## Order
 
