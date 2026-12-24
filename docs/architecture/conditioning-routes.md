@@ -162,6 +162,16 @@ The constructor has one known target. The selector has many valid ones. An objec
 
 The linked papers of this table were read as summaries of their text, not completely.
 
+**What each route needs when several answers are valid**
+
+| Route | Constructor, kind is given | Choice, several kinds are valid |
+|---|---|---|
+| A | One target: agreement with the states of this name after the second pass, siblings as negatives | Selector objective on the code. No sibling as negative |
+| B | One target: the same agreement directly on fused states. No image model or encoder needed | The same selector objective. If one network maps prompt and seed directly to fused states, it needs the flow or diffusion form itself, because a distance gives the average |
+| C | One target *distribution*: activations of images of this one kind. Never a mix of kinds, because a loss for each neuron would match their joint average | The same selector objective. Without a separate code, a set or distribution objective on images is necessary, which is the most expensive case |
+
+A separate code therefore helps all three routes: it keeps the one-to-many problem in one small part.
+
 **How much must the selector predict? (Derived)** One kind among 10,067 needs 9.2 nats, one among 20 valid kinds only 3.0. The present code asks for a sum over 24 levels, 99.8 nats for a uniform guess and 75.4 after training. Most of the loss is thus the exact position of a kind and not the choice. Three consequences:
 
 1. **Split choice and detail.** A few coarse units carry the choice and take the seed. A second part fills in the detail from the coarse units and the prompt. The detail has nearly one right answer, so a distance or a contrast with siblings is permitted there.
