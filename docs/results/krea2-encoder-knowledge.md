@@ -87,7 +87,7 @@ Next-token distribution read from each tap, at the position where a name starts:
 | Training objective | **Shown to be misaligned** | See below |
 | Representation measure | **Blind to unlisted kinds, but not the main explanation** | See below |
 
-**Objective.** The loss gives a withheld real name 0.728. The average of the category gets 0.368, and a target gets 0. **A valid kind that is not in the list costs twice as much as no kind at all.** So the training removes the incentive to use other knowledge of the encoder. In a new category, a state near the average is the safe answer.
+**Objective.** The loss gives a withheld real name 0.728. The average of the category gets 0.368, and a target gets 0. These values compare complete sets in a balanced assignment. They are not a penalty for a single unlisted name: a repeated listed name costs almost as much ([check](krea2-tap-transfer.md#training-objective-corrected)). The misalignment is this: **whenever the right target is not known, the average is the cheapest answer.** A new category is such a case, so nothing rewards other knowledge of the encoder.
 
 **Measure.** Each real name of 36 categories was read as if the lists lacked it:
 
@@ -104,10 +104,12 @@ Next-token distribution read from each tap, at the position where a name starts:
 
 1. **The encoder's native distribution is a poor teacher for diversity.** It is mostly valid and narrow. Copying it would replace one default by another.
 2. **Its knowledge as a set is a useful teacher.** The list contains far more kinds than the draws. Offline lists for many categories, with equal weight for each kind, keep the validity and remove the preference. This is supervision and no runtime vocabulary.
-3. **The objective must not punish valid unlisted kinds.** Candidates: targets from much larger sets, or a term that rewards a clear choice inside the category in place of a match with a list. Neither is tested.
+3. **The objective must reward a clear choice inside the category, also for unlisted kinds.** Larger lists alone do not solve this. Several objectives were [compared later](krea2-tap-transfer.md#training-objective-corrected).
 4. **The late choice is the central interface question.** A single added row without a word can carry an encoder-made choice only in the late taps. If the image model needs the early taps, an internal mechanism must feed the choice back as an input to a second pass, or write the early taps itself. The failed adapter had to do the second, which favors a lookup. This is a hypothesis.
 
 ## Recommended next experiment
+
+**Done since: [late taps alone transfer a plant only in part](krea2-tap-transfer.md).** That result holds the current recommendation. The plan was:
 
 **Can late taps alone carry a kind into the image?** It decides between two designs before any further training. It needs approval, because it generates images.
 

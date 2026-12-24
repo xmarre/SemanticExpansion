@@ -1,6 +1,6 @@
 # Protocol: which encoder taps of a name carry a plant into the image?
 
-**Status: fixed before the first image, not run yet.** Plan: [`tap-transfer.json`](../../experiments/tap-transfer.json). Code: `semantic_expansion/slots/transfer.py`. Exploratory, one category, two plants.
+**Status: complete (2026-12-24). [Result](../results/krea2-tap-transfer.md).** Fixed before the first image. Plan: [`tap-transfer.json`](../../experiments/tap-transfer.json). Code: `semantic_expansion/slots/transfer.py`. Exploratory, one category, two plants.
 
 ## Question
 
@@ -108,7 +108,7 @@ Counts are confirmed targets over 8 pairs. Confirmed plus probable is reported b
 
 - **15 minutes for one GPU process, loading included.** The program stops by itself: before each batch it checks that 1.3 times the longest batch and 40 s of reserve still fit into 13.5 minutes. An outer limit ends the process before 15 minutes.
 - Every batch is saved at once and holds a complete comparison.
-- Estimate: loading 1 to 2 min, states 1 to 2 min, images 4 min. Token check and file hashes run before, without the GPU.
+- Estimate before the run: loading 1 to 2 min, states 1 to 2 min, images 4 min. Measured: 5.1 min in total. Token check and file hashes run before, without the GPU.
 - No training, downloads or installations. No further arms.
 
 ## Check of the training objective

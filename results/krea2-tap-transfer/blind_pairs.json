@@ -1,10 +1,6 @@
 {
  "note": "Second pass. Each image against the neutral image of its plant and seed. The arm of the compared image was hidden. Layout is the correlation of 16x16 luminance maps.",
  "labeler": "claude-opus-5-6",
- "layout_between_neutral_images_of_different_seeds": [
-  0.4,
-  0.92
- ],
  "pairs": {
   "img000": {
    "reference": "img006",
@@ -150,5 +146,15 @@
    "arrangement": "partly kept",
    "layout": 0.616
   }
+ },
+ "layout_between_neutral_images": {
+  "same_seed_other_phrase": [
+   0.79,
+   0.92
+  ],
+  "other_seed": [
+   0.4,
+   0.62
+  ]
  }
 }

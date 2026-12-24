@@ -61,7 +61,7 @@ The fixed rule takes the step with the best development hit rate, which is step 
 | Diversity collapse | **Partial, not the main cause** | Seeds lie a third as far apart as real names, on seen categories too, where names are still reached. A collapse alone would give one clear kind. Here the states match no listed kind |
 | No transfer to unseen categories | **Shown** at step 500 for this module, list and loss | 0.8% and 0%, against 31% on seen categories |
 | Representation mismatch | **Not excluded, unlikely as main cause** | Real names pass the slot path (165 of 165). Most taps are in the range of real names. The first tap is 1.7 times too long, with 21% outside the range, and the last one has 10% outside |
-| Too little supervision (102 categories) | **Cannot be separated** from a missing general operation | Needs many more categories. The loss is also misaligned: a valid name outside the targets costs twice as much as the category average ([check](krea2-encoder-knowledge.md#the-failed-module-again)) |
+| Too little supervision (102 categories) | **Cannot be separated** from a missing general operation | Needs many more categories. The loss is also misaligned: the category average is its cheapest answer whenever the right target is not known ([check](krea2-tap-transfer.md#training-objective-corrected)) |
 
 **Interpretation (hypothesis).** The module learned a lookup: category in, one of the listed names out. For an unknown category it has no list and falls back to a typical member. The frozen encoder processes the slot rows, but nothing in the loss makes the module use what the encoder knows about an unseen category.
 

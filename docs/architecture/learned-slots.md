@@ -28,9 +28,18 @@ A [measurement without training](../results/krea2-encoder-knowledge.md) followed
 | Does it choose among them? | Narrowly. About 2 to 3 effective kinds when asked for one |
 | Can Krea 2's template reach them at the place of the slots? | Yes with a text request, depending on the wording. Hardly without one. The system text is not the barrier |
 | Is the choice in the taps that Krea 2 reads? | Only in the late ones, from tap 26 on |
-| Was the training loss right? | No. A valid name outside the targets costs 0.73, and the category average 0.37 |
+| Was the training loss right? | No. When the right target is not known, the category average is the cheapest answer |
 
-**Revised design rules.** (1) Use the encoder's knowledge as a set and not as a distribution. (2) Do not punish valid kinds outside the targets. (3) First find out whether the image model can use a row that has its identity only in the late taps. This decides between one pass and a design that feeds the choice back as a continuous input. The proposed test is in the [result](../results/krea2-encoder-knowledge.md#recommended-next-experiment).
+**Revised design rules.** (1) Use the encoder's knowledge as a set and not as a distribution. (2) Reward one clear kind, and do not depend on a list for it. (3) Give the image model complete states.
+
+### Which taps the image needs
+
+A [test with 32 images](../results/krea2-tap-transfer.md) gave the named plant in 7 of 8 images with all taps of the name, in 2 of 8 with late taps only and in 0 of 8 with early taps only. Two more images with late taps show cacao pods on a banana-like plant.
+
+- **A design that only changes late taps is not enough**, even with the states of a real name.
+- **The leading design is now a second pass:** the encoder's state before a choice gives a continuous vector, the vector becomes a new input row, and the encoder computes all 12 taps from it. In the first module, the input vectors depended on the seed only and never on the category.
+- **Open premise:** whether the encoder reads such a vector as one valid kind. The [proposed test](../results/krea2-tap-transfer.md#recommended-next-experiment) needs no images and no gradient training.
+- **The objective needs two parts:** a comparison of distributions for coverage, and a separate signal that a state is one real kind. No tested distance supplies the second part.
 
 The rest of this report is the design before the run, with its estimates. Measured: 52 min of training for 2,000 steps, against an estimate of 15 to 35.
 
