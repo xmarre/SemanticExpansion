@@ -260,7 +260,7 @@ def lists(args, encoder: train.Encoder, settings: Settings, clock: Clock, log: C
             save("choices.json", choices)
             log(f"answers of {min(k + size, len(asked))} of {len(asked)} categories written")
     member = Member(encoder, need=clock.need)
-    known = member([(p.category, p.name) for p in supervision.pairs()])
+    known = member([(p.category, p.name) for p in (*supervision.pairs(), *supervision.groups())])
     save("controls.json", [[p, n, s] for (p, n), s in known.items()])
     waiting = set(asked) - set(choices)
     used = [p for p in order if p not in waiting]
@@ -270,7 +270,9 @@ def lists(args, encoder: train.Encoder, settings: Settings, clock: Clock, log: C
         save("belongs.json", [[p, n, round(s, 3)] for (p, n), s in scores.items()])
     log("members checked")
     # The same question with the narrower request in place of the category. It is used only if it is complete.
-    limit = supervision.member_check(known, supervision.pairs())["limit"]
+    # Every answer of an established inventory is asked, because the scores remove nothing there.
+    established = (args.out / "inventories.json").exists()
+    limit = float("-inf") if established else supervision.member_check(known, supervision.pairs())["limit"]
     fits: dict[tuple[str, str], float] = {}
     for k in range(0, len(used), size):
         fits |= member([(text, n) for p in used[k : k + size] for text, found in choices.get(p, {}).items() for n in found if scores[p, n] >= limit])
@@ -317,7 +319,10 @@ def requests_and_choices(write: Writer, where_from: Mapping[str, Sequence[str]],
 def audit(args, tokenizer) -> dict:
     read = lambda name: json.loads((args.out / name).read_text())  # noqa: E731
     table = lambda name: {(p, n): s for p, n, s in read(name)}  # noqa: E731
-    checked = supervision.member_check(table("controls.json"), supervision.pairs())
+    controls = table("controls.json")
+    checked = supervision.member_check(controls, supervision.pairs())
+    if all((p.category, p.name) in controls for p in supervision.groups()):
+        checked["harder groups"] = supervision.group_check(controls, checked["limit"])
     count = lambda p, n: len(tokenizer(f"{p}, {n}").input_ids) - len(tokenizer(f"{p},").input_ids)  # noqa: E731
     old = inventory.load()[0]
     hierarchies = [json.loads(p.read_text("utf-8")) for p in sorted((contract.ROOT / "concepts").glob("*.json"))]
@@ -325,7 +330,7 @@ def audit(args, tokenizer) -> dict:
     fits = table("fits.json") if (args.out / "fits.json").exists() else None
     # Names of the replacement text are established before the encoder sees them. Its scores are reported and remove nothing.
     established = (args.out / "inventories.json").exists()
-    entries, report = teacher.audit(read("raw.json"), table("belongs.json"), hierarchies, count, before, float("-inf") if established else checked["limit"], read("choices.json"), None if established else fits)
+    entries, report = teacher.audit(read("raw.json"), table("belongs.json"), hierarchies, count, before, float("-inf") if established else checked["limit"], read("choices.json"), None if established else fits, 2 if established else 1)
     report |= {"member check": checked, "answers were checked against their requests": fits is not None, "the encoder removed names": not established}
     size = {k: v["categories"] for k, v in report["splits"].items()}
     report["ready"] = {

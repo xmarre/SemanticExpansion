@@ -16,6 +16,8 @@ from semantic_expansion.slots import controls, inventory
 
 CONTROLS = inventory.ROOT / "training" / "membership-controls.txt"
 KINDS_OF_PAIRS = ("right", "related", "unrelated", "overlap")
+GROUPS = inventory.ROOT / "training" / "membership-groups.txt"
+KINDS_OF_GROUPS = ("close", "invented", "attribute", "ambiguous", "valid")
 # Least share of known members that the check keeps, and largest share of known wrong pairs that it accepts.
 KEEPS, ACCEPTS = 0.8, 0.2
 # A reader answers each question for every sampled (category, request, name). "at least" or "at most" this share.
@@ -43,14 +45,31 @@ class Pair:
     name: str
 
 
-def pairs(path: Path = CONTROLS) -> list[Pair]:
+def pairs(path: Path = CONTROLS, kinds: Collection[str] = KINDS_OF_PAIRS) -> list[Pair]:
     out = []
     for line in path.read_text("utf-8").splitlines():
         if line.strip() and not line.startswith("#"):
             half, kind, category, names = (x.strip() for x in line.split("|"))
-            if half not in ("set", "test") or kind not in KINDS_OF_PAIRS:
+            if half not in ("set", "test") or kind not in kinds:
                 raise ValueError(f"unknown half or kind: {line!r}")
             out += [Pair(half, kind, category, n.strip()) for n in names.split(",")]
+    return out
+
+
+def groups(path: Path = GROUPS) -> list[Pair]:
+    """Harder pairs. They are reported apart, and they never set the limit of the member check."""
+    return pairs(path, KINDS_OF_GROUPS)
+
+
+def group_check(score: Mapping[tuple[str, str], float], limit: float) -> dict:
+    """How often does the encoder accept each harder group, with the limit of the ordinary known pairs?
+
+    A name counts as accepted by the encoder. That does not say whether the kind exists.
+    """
+    out: dict = {}
+    for half in ("set", "test"):
+        rows = [(p, score[p.category, p.name]) for p in groups() if p.half == half]
+        out[half] = {k: {"accepted": a, "pairs": n, "interval": controls.interval(a, n)} for k, (a, n) in _rates(rows, limit).items()}
     return out
 
 

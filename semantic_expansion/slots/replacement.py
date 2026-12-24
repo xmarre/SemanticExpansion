@@ -27,6 +27,7 @@ SOURCES = inventory.ROOT / "training" / "replacement"
 BUILT = SOURCES / "built"
 TYPES = {"H": "habitat", "F": "function", "O": "origin", "P": "period", "S": "structure", "B": "biology or physics", "C": "context of use", "Y": "style or class"}
 MOST_ANSWERS, LONGEST = 0.75, 12
+ALIKE = 0.8  # a joined request with this overlap of answers with another request says nothing new
 # These words say nothing about an answer, so they do not count as an echo.
 PLAIN = {"with", "that", "from", "and", "the", "for", "its", "his", "her", "one", "two", "all", "not", "who", "whose", "have", "has", "are", "used", "made", "into", "onto", "over", "under"}
 # Heads that are too general to support a membership.
@@ -109,6 +110,10 @@ class WordNet:
         heads = set(self.heads(category))
         return [s for s in self.senses(name) if (self.up(s) & heads) - {s}]
 
+    def synonyms(self, text: str) -> set[str]:
+        """Other words for each word of a text, in its first sense."""
+        return {w for x in content(text) for s in self.senses(x)[:1] for w in self.words[s]}
+
     def aliases(self, name: str, category: str) -> set[str]:
         """Other words of the sense that belongs to the category, or of the first sense."""
         chosen = self.below(name, category) or self.senses(name)[:1]
@@ -127,8 +132,27 @@ def one_name(file: Path = SOURCES / "one-name.txt") -> dict[str, str]:
     return out
 
 
+def content(text: str) -> list[str]:
+    return [w for w in teacher.key(text).replace("-", " ").split() if len(w) > 2 and w not in PLAIN]
+
+
 def starts(text: str) -> set[str]:
-    return {w[:4] for w in teacher.key(text).replace("-", " ").split() if len(w) > 2 and w not in PLAIN}
+    return {w[:4] for w in content(text)}
+
+
+def echoes(suffix: str, category: str, forms: Iterable[str], synonyms: Collection[str] = ()) -> str | None:
+    """How does the text of a request repeat a word of an answer? Words of the category itself do not count.
+
+    ``forms`` holds the name and its second names, ``synonyms`` other words for the words of the request.
+    """
+    general = starts(category)
+    said = [w for w in content(suffix) if w[:4] not in general]
+    own = [w for form in forms for w in content(form) if w[:4] not in general]
+    if {w[:4] for w in said} & {w[:4] for w in own}:
+        return "a word"
+    if any(len(w) > 3 and len(x) > 3 and (w in x or x in w) for w in own for x in said):
+        return "a part of a word"
+    return "a synonym" if {w[:5] for x in synonyms for w in content(x) if len(w) > 4} & {w[:5] for w in own if len(w) > 4} else None
 
 
 @dataclass
@@ -186,27 +210,28 @@ def build(found: Sequence[Source], phrases: Collection[tuple[str, ...]], wordnet
         entry = Built(s.category, s.domain, names, {n: level(n) for n in names})
         if len(kept) > teacher.MOST:
             reject("name", s.category, "more names than an inventory holds", name=", ".join(list(kept.values())[teacher.MOST :]))
-        _requests(entry, [(t, x, list(dict.fromkeys(renamed[n] for n in answers))) for t, x, answers in s.requests], other, phrases, reject)
+        _requests(entry, [(t, x, list(dict.fromkeys(renamed[n] for n in answers))) for t, x, answers in s.requests], other, phrases, reject, wordnet)
         out.append(entry)
     if open_:
         raise ValueError(f"withdrawn names that no inventory holds: {sorted(open_)}")
     return out, rejected
 
 
-def _requests(entry: Built, written: Sequence[tuple[str, str, list[str]]], aliases: Mapping[str, set[str]], phrases: Collection[tuple[str, ...]], reject) -> None:
-    category, general, used, single = entry.category, starts(entry.category), {}, []
+def _requests(entry: Built, written: Sequence[tuple[str, str, list[str]]], aliases: Mapping[str, set[str]], phrases: Collection[tuple[str, ...]], reject, wordnet: WordNet | None = None) -> None:
+    category, used, single = entry.category, {}, []
 
     def add(types: str, suffix: str, answers: list[str], silent: bool = False) -> None:
         text, answers = f"{category} {suffix}", [n for n in answers if n in entry.names]
-        said = starts(suffix) - general
-        echo = [n for n in answers if any(said & (starts(form) - general) for form in (n, *aliases[n]))]
+        synonyms = wordnet.synonyms(suffix) if wordnet else ()
+        echo = [n for n in answers if echoes(suffix, category, (n, *aliases[n]), synonyms)]
         if echo and not silent:
-            reject("answer", category, "the request holds a word of the name or of its second name", request=text, names=echo)
+            reject("answer", category, "the request holds a word of the name, a part of it or a synonym", request=text, names=echo)
         answers = [n for n in answers if n not in echo]
         reason = (
             "names a kind or is no short phrase" if teacher.request(text, category, entry.names) is None or inventory.conflicts(text, phrases)
             else "fewer than two answers" if len(answers) < 2 else "too many answers" if len(answers) > MOST_ANSWERS * len(entry.names)
-            else "same answers as another request" if frozenset(answers) in used else None
+            else "same answers as another request" if frozenset(answers) in used
+            else "nearly the same answers as another request" if silent and any(len(u & set(answers)) >= ALIKE * len(u | set(answers)) for u in used) else None
         )  # fmt: skip
         if reason:
             if not silent:

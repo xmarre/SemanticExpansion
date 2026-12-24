@@ -121,12 +121,14 @@ def audit(
     limit: float = 0.0,
     choices: Mapping[str, Mapping[str, Sequence[str]]] | None = None,
     fits: Mapping[tuple[str, str], float] | None = None,
+    answers: int = 1,
 ) -> tuple[list[Entry], dict]:
     """``raw`` holds the written names by domain and category. ``belongs`` is the encoder's yes-minus-no score.
 
     ``choices`` holds, by category and request, the kinds that the encoder gave for this request. ``fits`` is the score
     of (request, name), with the same question and limit as the membership. Without it, no answer is removed for this.
     Overlap is counted over everything that training reads: the written names and the names drawn for requests.
+    ``answers`` is the least number of answers that training may use for one request.
     ``read_before`` holds test categories of earlier experiments. They cannot be test categories again.
     """
     where, phrases, removed = domains(), inventory.protected_phrases(hierarchies), defaultdict(Counter)
@@ -208,7 +210,7 @@ def audit(
             removed["category"]["shares members with a test category" + ("" if alone else ", only through drawn names")] += 1
         elif e.split == "train":
             e.withheld = [n for n in (*e.names, *e.drawn) if withheld(n)]
-    _clean_requests(kept_entries, apart, removed["request"])
+    _clean_requests(kept_entries, apart, removed["request"], answers)
     kept_entries = [e for e in kept_entries if e.split != "drop" and sum(n not in e.withheld for n in e.names) >= LEAST // 2]
     return kept_entries, report(kept_entries, removed)
 
@@ -218,8 +220,11 @@ def withheld(name: str) -> bool:
     return share(key(name).replace(" ", "")) < 0.15
 
 
-def _clean_requests(entries: Sequence[Entry], tests: Sequence[Entry], removed: Counter) -> None:
-    """Remove training requests whose text holds a name that must stay unknown, or the phrase of a near or far category."""
+def _clean_requests(entries: Sequence[Entry], tests: Sequence[Entry], removed: Counter, least: int = 1) -> None:
+    """Remove training requests whose text holds a name that must stay unknown, or the phrase of a near or far category.
+
+    A request also leaves if fewer than ``least`` of its answers may train.
+    """
     known = trained(entries)
     hidden = {key(n) for e in entries for n in (*e.names, *e.drawn)} - known
     phrases = {key(e.prompt) for e in tests if e.split in ("near", "far")}
@@ -233,6 +238,8 @@ def _clean_requests(entries: Sequence[Entry], tests: Sequence[Entry], removed: C
                 removed["holds a withheld name or a name of a test category"] += 1
             elif parts & phrases:
                 removed["holds the phrase of a test category"] += 1
+            elif sum(n not in e.withheld for n in names) < least:
+                removed["too few answers that training may use"] += 1
             else:
                 kept.append((text, names))
         e.requests = kept

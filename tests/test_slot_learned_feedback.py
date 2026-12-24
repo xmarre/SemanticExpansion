@@ -350,7 +350,7 @@ def test_lists_and_audit_run_on_text_of_the_encoder(command, tmp_path, monkeypat
     monkeypatch.setattr(learned_feedback.Writer, "__call__", lambda self, rows, steps, **k: answer(rows, steps, **k))
     command("lists", "--categories", "30")
     raw = json.loads((tmp_path / "raw.json").read_text())
-    assert sum(map(len, raw.values())) == 3 and len(json.loads((tmp_path / "belongs.json").read_text())) == 39 and len(json.loads((tmp_path / "controls.json").read_text())) == sum(p.kind != "" for p in supervision.pairs())
+    assert sum(map(len, raw.values())) == 3 and len(json.loads((tmp_path / "belongs.json").read_text())) == 39 and len(json.loads((tmp_path / "controls.json").read_text())) == len({(p.category, p.name) for p in (*supervision.pairs(), *supervision.groups())})
     choices = json.loads((tmp_path / "choices.json").read_text())
     # A request that names a kind is not used. Every other request keeps its own answers.
     assert set(choices) == {"a dog", "a cat", "a bird"} and choices["a dog"] == {"a small dog with hair": ["zkind"], "a fast one": ["zkind"]}
@@ -362,6 +362,26 @@ def test_lists_and_audit_run_on_text_of_the_encoder(command, tmp_path, monkeypat
     assert not any(json.loads((tmp_path / "audit.json").read_text())["ready"][k] for k in ("training categories", "near categories", "far categories"))
     with pytest.raises(ValueError, match="the audit did not pass"):
         command("run")
+
+
+def test_prepared_text_is_only_scored_and_no_name_leaves(command, tmp_path, monkeypatch):
+    def write(self, rows, steps, **k):
+        raise AssertionError("the encoder must not write text")
+
+    names = [f"{chr(97 + i)}kind" for i in range(12)]
+    for name, data in {"raw.json": {"dogs and cats": {"a dog": names}}, "categories.json": {"dogs and cats": ["a dog"]}, "choices.json": {"a dog": {"a dog with hair": names[:3]}}, "inventories.json": []}.items():
+        (tmp_path / name).write_text(json.dumps(data))
+    empty = learned_feedback.Writer.__call__
+    monkeypatch.setattr(learned_feedback.Writer, "__call__", lambda self, rows, steps, **k: write(self, rows, steps, **k) if len(rows) else empty(self, rows, steps, **k))
+    command("lists")
+    assert len(json.loads((tmp_path / "fits.json").read_text())) == 3
+    scores = [[p, n, -9.0] for p, n, _ in json.loads((tmp_path / "belongs.json").read_text())]
+    (tmp_path / "belongs.json").write_text(json.dumps(scores))
+    monkeypatch.setattr("transformers.AutoTokenizer.from_pretrained", lambda *a, **k: Words().tokenizer)
+    command("audit")
+    report = json.loads((tmp_path / "audit.json").read_text())
+    assert [len(e["names"]) for e in json.loads((tmp_path / "entries.json").read_text())] == [12] and report["the encoder removed names"] is False
+    assert set(report["member check"]["harder groups"]["test"]) == set(supervision.KINDS_OF_GROUPS)
 
 
 def test_batched_text_equals_single_text(encoder):
@@ -491,6 +511,18 @@ def test_names_that_only_requests_bring_count_for_the_overlap():
 def test_exposure_sees_other_spellings_and_wider_names():
     seen = supervision.Exposure({"king cobra", "sea lion", "lemon"}, ["small red tin toy"])
     assert [seen.level(k) for k in ("king cobra", "sealion", "cobra", "tin toy", "spitting cobra", "melon")] == ["seen", "related", "related", "related", "absent", "absent"]
+
+
+def test_exposure_sees_second_names_and_whole_words_at_the_start():
+    seen = supervision.Exposure({"puma", "mango"}, second={"cougar": ["puma"]})
+    assert [seen.level(k) for k in ("cougar", "mango tree", "mangosteen", "lynx")] == ["related", "related", "absent", "absent"]
+
+
+def test_harder_groups_never_set_the_limit():
+    rows = supervision.groups()
+    assert {p.kind for p in rows} == set(supervision.KINDS_OF_GROUPS) and not {p.category for p in rows if p.half == "set"} & {p.category for p in rows if p.half == "test"}
+    found = supervision.group_check({(p.category, p.name): float(p.kind == "invented") for p in rows}, 0.5)
+    assert found["test"]["invented"]["accepted"] == found["test"]["invented"]["pairs"] and found["set"]["close"]["accepted"] == 0
 
 
 def test_the_member_limit_is_judged_on_other_categories():
