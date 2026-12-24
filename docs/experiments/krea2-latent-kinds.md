@@ -62,7 +62,7 @@ Only Monstera can calibrate this. In the 24 generic images of the [gap check](..
 
 Fixed here, before any measurement:
 
-- **Kinds:** Monstera (calibration), cacao, papaya and lantana (missing, and their added names work after block 7), tulip and saguaro (plants outside the category), bicycle (object).
+- **Kinds:** Monstera (calibration), cacao, papaya and lantana (missing, and their added names work after block 7), tulip and pine tree (plants outside the category), bicycle (object). Changed before any measurement: the first version had saguaro, which is on a held-out list and must not enter the mean that is subtracted from the directions.
 - **Separate seeds:** directions come from seeds 40 to 47, without images. The 24 seeds 16 to 39 are only measured.
 - **Replay:** the same batches as the gap check (4 images, from seed 16) and the same environment. If the images do not match the stored hashes, nothing is measured.
 - **Direction:** for each kind, block and step, the change of the image rows by the name on equal latents, averaged over all image positions and the 8 direction seeds, minus the mean of the same value over the other names.

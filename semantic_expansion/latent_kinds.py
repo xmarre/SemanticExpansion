@@ -14,7 +14,7 @@ from statistics import stdev
 import numpy as np
 
 CALIBRATION = "monstera"
-NON_MEMBERS = ("tulip", "saguaro", "bicycle")
+NON_MEMBERS = ("tulip", "pine", "bicycle")
 BLOCK, STEP = "10", "2"
 
 
