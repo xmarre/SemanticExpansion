@@ -308,6 +308,7 @@ def test_a_stopped_run_continues_to_the_same_result(command, tmp_path, monkeypat
     assert set(result["selection"]["5 categories"]["near"]) == set(learned_feedback.ARMS) and set(result["encoder words"]) == {"near", "far"}
     assert {r["arm"] for r in result["construction"]["near names"]} == {"trained", "sibling", "random code", "untrained"}
     assert result["temperature"]["chosen"] in SMALL.temperatures and result["main"] in result["selection"]
+    assert all(r["valid"] <= r["near"] for split in result["selection"][result["main"]].values() for arm in split.values() for r in arm.values())
     training = result["selection training"][result["main"]]
     assert training["taken"] == min(training["loss on dev"], key=lambda x: x[1])[0]
     assert command("judge") == 0

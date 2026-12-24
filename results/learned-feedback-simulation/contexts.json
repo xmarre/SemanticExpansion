@@ -1,0 +1,845 @@
+{
+ "source": "semantic_expansion/slots/selection_simulation.py, study contexts, seed 0",
+ "rows": [
+  {
+   "seed": 0,
+   "kinds": 4096,
+   "contexts": 2048,
+   "places": null,
+   "teacher": "draws",
+   "steps": 2500,
+   "stop": false,
+   "dropout": 0.0,
+   "taken": 2500,
+   "reference": {
+    "valid": 0.865,
+    "unlisted": 0.419,
+    "never trained": 0.173,
+    "kinds": 8.375,
+    "effective": 5.069,
+    "unclear": 0.077,
+    "in_category": 0.889
+   },
+   "unseen, temperature 0.7": {
+    "valid": 0.42,
+    "unlisted": 0.171,
+    "never trained": 0.0,
+    "kinds": 1.646,
+    "effective": 1.338,
+    "unclear": 0.514,
+    "in_category": 0.733
+   },
+   "unseen, temperature 0.5": {
+    "valid": 0.452,
+    "unlisted": 0.18,
+    "never trained": 0.0,
+    "kinds": 1.229,
+    "effective": 1.052,
+    "unclear": 0.485,
+    "in_category": 0.748
+   },
+   "unseen": {
+    "valid": 0.358,
+    "unlisted": 0.144,
+    "never trained": 0.0,
+    "kinds": 1.792,
+    "effective": 1.445,
+    "unclear": 0.583,
+    "in_category": 0.715
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "never trained": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.763,
+    "in_category": 0.001
+   }
+  },
+  {
+   "seed": 0,
+   "kinds": 4096,
+   "contexts": 16384,
+   "places": null,
+   "teacher": "draws",
+   "steps": 2500,
+   "stop": false,
+   "dropout": 0.0,
+   "taken": 2500,
+   "reference": {
+    "valid": 0.865,
+    "unlisted": 0.419,
+    "never trained": 0.173,
+    "kinds": 8.375,
+    "effective": 5.069,
+    "unclear": 0.077,
+    "in_category": 0.889
+   },
+   "unseen, temperature 0.7": {
+    "valid": 0.772,
+    "unlisted": 0.337,
+    "never trained": 0.0,
+    "kinds": 2.875,
+    "effective": 1.953,
+    "unclear": 0.175,
+    "in_category": 0.843
+   },
+   "unseen, temperature 0.5": {
+    "valid": 0.811,
+    "unlisted": 0.359,
+    "never trained": 0.0,
+    "kinds": 2.25,
+    "effective": 1.627,
+    "unclear": 0.145,
+    "in_category": 0.875
+   },
+   "unseen": {
+    "valid": 0.695,
+    "unlisted": 0.302,
+    "never trained": 0.0,
+    "kinds": 4.021,
+    "effective": 2.5,
+    "unclear": 0.239,
+    "in_category": 0.792
+   },
+   "unseen, other context": {
+    "valid": 0.004,
+    "unlisted": 0.001,
+    "never trained": 0.0,
+    "kinds": 0.083,
+    "effective": 0.07,
+    "unclear": 0.649,
+    "in_category": 0.009
+   }
+  },
+  {
+   "seed": 0,
+   "kinds": 4096,
+   "contexts": 16384,
+   "places": 2048,
+   "teacher": "draws",
+   "steps": 2500,
+   "stop": false,
+   "dropout": 0.0,
+   "taken": 2500,
+   "reference": {
+    "valid": 0.865,
+    "unlisted": 0.419,
+    "never trained": 0.173,
+    "kinds": 8.375,
+    "effective": 5.069,
+    "unclear": 0.077,
+    "in_category": 0.889
+   },
+   "unseen, temperature 0.7": {
+    "valid": 0.725,
+    "unlisted": 0.274,
+    "never trained": 0.0,
+    "kinds": 3.062,
+    "effective": 2.002,
+    "unclear": 0.228,
+    "in_category": 0.825
+   },
+   "unseen, temperature 0.5": {
+    "valid": 0.754,
+    "unlisted": 0.283,
+    "never trained": 0.0,
+    "kinds": 2.271,
+    "effective": 1.598,
+    "unclear": 0.205,
+    "in_category": 0.841
+   },
+   "unseen": {
+    "valid": 0.653,
+    "unlisted": 0.243,
+    "never trained": 0.0,
+    "kinds": 4.167,
+    "effective": 2.607,
+    "unclear": 0.287,
+    "in_category": 0.779
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "never trained": 0.0,
+    "kinds": 0.021,
+    "effective": 0.021,
+    "unclear": 0.749,
+    "in_category": 0.004
+   }
+  },
+  {
+   "seed": 0,
+   "kinds": 4096,
+   "contexts": 131072,
+   "places": null,
+   "teacher": "draws",
+   "steps": 2500,
+   "stop": false,
+   "dropout": 0.0,
+   "taken": 2500,
+   "reference": {
+    "valid": 0.865,
+    "unlisted": 0.419,
+    "never trained": 0.173,
+    "kinds": 8.375,
+    "effective": 5.069,
+    "unclear": 0.077,
+    "in_category": 0.889
+   },
+   "unseen, temperature 0.7": {
+    "valid": 0.779,
+    "unlisted": 0.32,
+    "never trained": 0.0,
+    "kinds": 6.375,
+    "effective": 4.14,
+    "unclear": 0.143,
+    "in_category": 0.828
+   },
+   "unseen, temperature 0.5": {
+    "valid": 0.869,
+    "unlisted": 0.358,
+    "never trained": 0.0,
+    "kinds": 5.208,
+    "effective": 3.265,
+    "unclear": 0.082,
+    "in_category": 0.899
+   },
+   "unseen": {
+    "valid": 0.601,
+    "unlisted": 0.247,
+    "never trained": 0.0,
+    "kinds": 7.604,
+    "effective": 5.191,
+    "unclear": 0.284,
+    "in_category": 0.685
+   },
+   "unseen, other context": {
+    "valid": 0.001,
+    "unlisted": 0.001,
+    "never trained": 0.0,
+    "kinds": 0.021,
+    "effective": 0.021,
+    "unclear": 0.643,
+    "in_category": 0.002
+   }
+  },
+  {
+   "seed": 0,
+   "kinds": 4096,
+   "contexts": null,
+   "places": null,
+   "teacher": "draws",
+   "steps": 2500,
+   "stop": false,
+   "dropout": 0.0,
+   "taken": 2500,
+   "reference": {
+    "valid": 0.865,
+    "unlisted": 0.419,
+    "never trained": 0.173,
+    "kinds": 8.375,
+    "effective": 5.069,
+    "unclear": 0.077,
+    "in_category": 0.889
+   },
+   "unseen, temperature 0.7": {
+    "valid": 0.769,
+    "unlisted": 0.292,
+    "never trained": 0.0,
+    "kinds": 7.042,
+    "effective": 4.171,
+    "unclear": 0.167,
+    "in_category": 0.846
+   },
+   "unseen, temperature 0.5": {
+    "valid": 0.876,
+    "unlisted": 0.327,
+    "never trained": 0.0,
+    "kinds": 5.562,
+    "effective": 3.171,
+    "unclear": 0.091,
+    "in_category": 0.924
+   },
+   "unseen": {
+    "valid": 0.6,
+    "unlisted": 0.237,
+    "never trained": 0.0,
+    "kinds": 8.396,
+    "effective": 5.658,
+    "unclear": 0.282,
+    "in_category": 0.686
+   },
+   "unseen, other context": {
+    "valid": 0.001,
+    "unlisted": 0.0,
+    "never trained": 0.0,
+    "kinds": 0.062,
+    "effective": 0.062,
+    "unclear": 0.636,
+    "in_category": 0.003
+   }
+  },
+  {
+   "seed": 0,
+   "kinds": 4096,
+   "contexts": 16384,
+   "places": 2048,
+   "teacher": "set",
+   "steps": 2500,
+   "stop": false,
+   "dropout": 0.0,
+   "taken": 2500,
+   "reference": {
+    "valid": 0.865,
+    "unlisted": 0.419,
+    "never trained": 0.173,
+    "kinds": 8.375,
+    "effective": 5.069,
+    "unclear": 0.077,
+    "in_category": 0.889
+   },
+   "unseen, temperature 0.7": {
+    "valid": 0.717,
+    "unlisted": 0.267,
+    "never trained": 0.0,
+    "kinds": 2.792,
+    "effective": 1.783,
+    "unclear": 0.239,
+    "in_category": 0.838
+   },
+   "unseen, temperature 0.5": {
+    "valid": 0.745,
+    "unlisted": 0.268,
+    "never trained": 0.0,
+    "kinds": 2.042,
+    "effective": 1.459,
+    "unclear": 0.219,
+    "in_category": 0.863
+   },
+   "unseen": {
+    "valid": 0.647,
+    "unlisted": 0.245,
+    "never trained": 0.0,
+    "kinds": 3.438,
+    "effective": 2.215,
+    "unclear": 0.292,
+    "in_category": 0.775
+   },
+   "unseen, other context": {
+    "valid": 0.002,
+    "unlisted": 0.0,
+    "never trained": 0.0,
+    "kinds": 0.042,
+    "effective": 0.042,
+    "unclear": 0.733,
+    "in_category": 0.007
+   }
+  },
+  {
+   "seed": 0,
+   "kinds": 4096,
+   "contexts": 2048,
+   "places": null,
+   "teacher": "list",
+   "steps": 2500,
+   "stop": false,
+   "dropout": 0.0,
+   "taken": 2500,
+   "reference": {
+    "valid": 0.865,
+    "unlisted": 0.419,
+    "never trained": 0.173,
+    "kinds": 8.375,
+    "effective": 5.069,
+    "unclear": 0.077,
+    "in_category": 0.889
+   },
+   "unseen, temperature 0.7": {
+    "valid": 0.306,
+    "unlisted": 0.116,
+    "never trained": 0.0,
+    "kinds": 1.396,
+    "effective": 1.198,
+    "unclear": 0.64,
+    "in_category": 0.633
+   },
+   "unseen, temperature 0.5": {
+    "valid": 0.326,
+    "unlisted": 0.123,
+    "never trained": 0.0,
+    "kinds": 1.229,
+    "effective": 1.038,
+    "unclear": 0.621,
+    "in_category": 0.648
+   },
+   "unseen": {
+    "valid": 0.269,
+    "unlisted": 0.102,
+    "never trained": 0.0,
+    "kinds": 1.812,
+    "effective": 1.458,
+    "unclear": 0.675,
+    "in_category": 0.611
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "never trained": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.82,
+    "in_category": 0.003
+   }
+  },
+  {
+   "seed": 0,
+   "kinds": 4096,
+   "contexts": 16384,
+   "places": null,
+   "teacher": "list",
+   "steps": 2500,
+   "stop": false,
+   "dropout": 0.0,
+   "taken": 2500,
+   "reference": {
+    "valid": 0.865,
+    "unlisted": 0.419,
+    "never trained": 0.173,
+    "kinds": 8.375,
+    "effective": 5.069,
+    "unclear": 0.077,
+    "in_category": 0.889
+   },
+   "unseen, temperature 0.7": {
+    "valid": 0.546,
+    "unlisted": 0.244,
+    "never trained": 0.0,
+    "kinds": 2.958,
+    "effective": 2.109,
+    "unclear": 0.357,
+    "in_category": 0.686
+   },
+   "unseen, temperature 0.5": {
+    "valid": 0.571,
+    "unlisted": 0.251,
+    "never trained": 0.0,
+    "kinds": 2.146,
+    "effective": 1.64,
+    "unclear": 0.336,
+    "in_category": 0.709
+   },
+   "unseen": {
+    "valid": 0.49,
+    "unlisted": 0.222,
+    "never trained": 0.0,
+    "kinds": 3.938,
+    "effective": 2.686,
+    "unclear": 0.406,
+    "in_category": 0.643
+   },
+   "unseen, other context": {
+    "valid": 0.002,
+    "unlisted": 0.0,
+    "never trained": 0.0,
+    "kinds": 0.062,
+    "effective": 0.06,
+    "unclear": 0.675,
+    "in_category": 0.009
+   }
+  },
+  {
+   "seed": 0,
+   "kinds": 32768,
+   "contexts": null,
+   "places": null,
+   "teacher": "draws",
+   "steps": 2500,
+   "stop": false,
+   "dropout": 0.0,
+   "taken": 2500,
+   "reference": {
+    "valid": 0.928,
+    "unlisted": 0.527,
+    "never trained": 0.188,
+    "kinds": 7.771,
+    "effective": 4.454,
+    "unclear": 0.055,
+    "in_category": 0.948
+   },
+   "unseen, temperature 0.7": {
+    "valid": 0.049,
+    "unlisted": 0.021,
+    "never trained": 0.0,
+    "kinds": 1.271,
+    "effective": 1.153,
+    "unclear": 0.95,
+    "in_category": 0.731
+   },
+   "unseen, temperature 0.5": {
+    "valid": 0.089,
+    "unlisted": 0.033,
+    "never trained": 0.002,
+    "kinds": 1.188,
+    "effective": 1.044,
+    "unclear": 0.91,
+    "in_category": 0.817
+   },
+   "unseen": {
+    "valid": 0.02,
+    "unlisted": 0.009,
+    "never trained": 0.001,
+    "kinds": 0.833,
+    "effective": 0.815,
+    "unclear": 0.978,
+    "in_category": 0.559
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "never trained": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.979,
+    "in_category": 0.002
+   }
+  },
+  {
+   "seed": 0,
+   "kinds": 4096,
+   "contexts": 16384,
+   "places": 2048,
+   "teacher": "set",
+   "steps": 2500,
+   "stop": true,
+   "dropout": 0.0,
+   "taken": 800,
+   "reference": {
+    "valid": 0.865,
+    "unlisted": 0.419,
+    "never trained": 0.173,
+    "kinds": 8.375,
+    "effective": 5.069,
+    "unclear": 0.077,
+    "in_category": 0.889
+   },
+   "unseen, temperature 0.7": {
+    "valid": 0.545,
+    "unlisted": 0.176,
+    "never trained": 0.0,
+    "kinds": 4.417,
+    "effective": 2.865,
+    "unclear": 0.319,
+    "in_category": 0.673
+   },
+   "unseen, temperature 0.5": {
+    "valid": 0.606,
+    "unlisted": 0.183,
+    "never trained": 0.0,
+    "kinds": 3.458,
+    "effective": 2.131,
+    "unclear": 0.258,
+    "in_category": 0.706
+   },
+   "unseen": {
+    "valid": 0.422,
+    "unlisted": 0.145,
+    "never trained": 0.0,
+    "kinds": 5.229,
+    "effective": 3.671,
+    "unclear": 0.455,
+    "in_category": 0.578
+   },
+   "unseen, other context": {
+    "valid": 0.003,
+    "unlisted": 0.001,
+    "never trained": 0.0,
+    "kinds": 0.104,
+    "effective": 0.099,
+    "unclear": 0.723,
+    "in_category": 0.006
+   }
+  },
+  {
+   "seed": 0,
+   "kinds": 4096,
+   "contexts": 49152,
+   "places": 3072,
+   "teacher": "set",
+   "steps": 2500,
+   "stop": false,
+   "dropout": 0,
+   "taken": 2500,
+   "reference": {
+    "valid": 0.865,
+    "unlisted": 0.419,
+    "never trained": 0.173,
+    "kinds": 8.375,
+    "effective": 5.069,
+    "unclear": 0.077,
+    "in_category": 0.889
+   },
+   "unseen, temperature 0.7": {
+    "valid": 0.731,
+    "unlisted": 0.267,
+    "never trained": 0.0,
+    "kinds": 5.875,
+    "effective": 3.47,
+    "unclear": 0.166,
+    "in_category": 0.791
+   },
+   "unseen, temperature 0.5": {
+    "valid": 0.811,
+    "unlisted": 0.301,
+    "never trained": 0.0,
+    "kinds": 4.312,
+    "effective": 2.533,
+    "unclear": 0.097,
+    "in_category": 0.848
+   },
+   "unseen": {
+    "valid": 0.577,
+    "unlisted": 0.209,
+    "never trained": 0.0,
+    "kinds": 6.812,
+    "effective": 4.545,
+    "unclear": 0.28,
+    "in_category": 0.659
+   },
+   "unseen, other context": {
+    "valid": 0.001,
+    "unlisted": 0.001,
+    "never trained": 0.0,
+    "kinds": 0.042,
+    "effective": 0.042,
+    "unclear": 0.677,
+    "in_category": 0.003
+   }
+  },
+  {
+   "seed": 0,
+   "kinds": 4096,
+   "contexts": 49152,
+   "places": 3072,
+   "teacher": "set",
+   "steps": 2500,
+   "stop": true,
+   "dropout": 0.0,
+   "taken": 2400,
+   "reference": {
+    "valid": 0.865,
+    "unlisted": 0.419,
+    "never trained": 0.173,
+    "kinds": 8.375,
+    "effective": 5.069,
+    "unclear": 0.077,
+    "in_category": 0.889
+   },
+   "unseen, temperature 0.7": {
+    "valid": 0.693,
+    "unlisted": 0.249,
+    "never trained": 0.0,
+    "kinds": 5.375,
+    "effective": 3.342,
+    "unclear": 0.188,
+    "in_category": 0.758
+   },
+   "unseen, temperature 0.5": {
+    "valid": 0.762,
+    "unlisted": 0.282,
+    "never trained": 0.0,
+    "kinds": 4.104,
+    "effective": 2.536,
+    "unclear": 0.143,
+    "in_category": 0.815
+   },
+   "unseen": {
+    "valid": 0.565,
+    "unlisted": 0.198,
+    "never trained": 0.0,
+    "kinds": 6.771,
+    "effective": 4.55,
+    "unclear": 0.296,
+    "in_category": 0.652
+   },
+   "unseen, other context": {
+    "valid": 0.004,
+    "unlisted": 0.002,
+    "never trained": 0.0,
+    "kinds": 0.062,
+    "effective": 0.051,
+    "unclear": 0.662,
+    "in_category": 0.008
+   }
+  },
+  {
+   "seed": 0,
+   "kinds": 32768,
+   "contexts": null,
+   "places": null,
+   "teacher": "draws",
+   "steps": 8000,
+   "stop": false,
+   "dropout": 0,
+   "taken": 8000,
+   "reference": {
+    "valid": 0.928,
+    "unlisted": 0.527,
+    "never trained": 0.188,
+    "kinds": 7.771,
+    "effective": 4.454,
+    "unclear": 0.055,
+    "in_category": 0.948
+   },
+   "unseen, temperature 0.7": {
+    "valid": 0.191,
+    "unlisted": 0.071,
+    "never trained": 0.001,
+    "kinds": 2.417,
+    "effective": 1.989,
+    "unclear": 0.804,
+    "in_category": 0.683
+   },
+   "unseen, temperature 0.5": {
+    "valid": 0.299,
+    "unlisted": 0.113,
+    "never trained": 0.001,
+    "kinds": 2.333,
+    "effective": 1.82,
+    "unclear": 0.696,
+    "in_category": 0.771
+   },
+   "unseen": {
+    "valid": 0.08,
+    "unlisted": 0.03,
+    "never trained": 0.001,
+    "kinds": 2.188,
+    "effective": 1.961,
+    "unclear": 0.916,
+    "in_category": 0.532
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "never trained": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.947,
+    "in_category": 0.004
+   }
+  },
+  {
+   "seed": 0,
+   "kinds": 4096,
+   "contexts": 16384,
+   "places": 2048,
+   "teacher": "set",
+   "steps": 800,
+   "stop": false,
+   "dropout": 0,
+   "taken": 800,
+   "reference": {
+    "valid": 0.865,
+    "unlisted": 0.419,
+    "never trained": 0.173,
+    "kinds": 8.375,
+    "effective": 5.069,
+    "unclear": 0.077,
+    "in_category": 0.889
+   },
+   "unseen, temperature 0.7": {
+    "valid": 0.66,
+    "unlisted": 0.288,
+    "never trained": 0.0,
+    "kinds": 4.896,
+    "effective": 3.146,
+    "unclear": 0.26,
+    "in_category": 0.77
+   },
+   "unseen, temperature 0.5": {
+    "valid": 0.717,
+    "unlisted": 0.318,
+    "never trained": 0.0,
+    "kinds": 3.771,
+    "effective": 2.334,
+    "unclear": 0.214,
+    "in_category": 0.809
+   },
+   "unseen": {
+    "valid": 0.516,
+    "unlisted": 0.225,
+    "never trained": 0.0,
+    "kinds": 5.958,
+    "effective": 3.924,
+    "unclear": 0.389,
+    "in_category": 0.665
+   },
+   "unseen, other context": {
+    "valid": 0.002,
+    "unlisted": 0.002,
+    "never trained": 0.0,
+    "kinds": 0.104,
+    "effective": 0.091,
+    "unclear": 0.7,
+    "in_category": 0.005
+   }
+  },
+  {
+   "seed": 0,
+   "kinds": 4096,
+   "contexts": 16384,
+   "places": 2048,
+   "teacher": "set",
+   "steps": 2500,
+   "stop": false,
+   "dropout": 0.3,
+   "taken": 2500,
+   "reference": {
+    "valid": 0.865,
+    "unlisted": 0.419,
+    "never trained": 0.173,
+    "kinds": 8.375,
+    "effective": 5.069,
+    "unclear": 0.077,
+    "in_category": 0.889
+   },
+   "unseen, temperature 0.7": {
+    "valid": 0.692,
+    "unlisted": 0.242,
+    "never trained": 0.0,
+    "kinds": 5.25,
+    "effective": 3.243,
+    "unclear": 0.189,
+    "in_category": 0.763
+   },
+   "unseen, temperature 0.5": {
+    "valid": 0.74,
+    "unlisted": 0.247,
+    "never trained": 0.0,
+    "kinds": 4.146,
+    "effective": 2.585,
+    "unclear": 0.162,
+    "in_category": 0.802
+   },
+   "unseen": {
+    "valid": 0.593,
+    "unlisted": 0.218,
+    "never trained": 0.0,
+    "kinds": 6.188,
+    "effective": 4.215,
+    "unclear": 0.266,
+    "in_category": 0.69
+   },
+   "unseen, other context": {
+    "valid": 0.004,
+    "unlisted": 0.001,
+    "never trained": 0.0,
+    "kinds": 0.125,
+    "effective": 0.116,
+    "unclear": 0.657,
+    "in_category": 0.009
+   }
+  }
+ ]
+}

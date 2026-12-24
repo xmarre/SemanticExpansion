@@ -431,11 +431,12 @@ def contexts_of(s: States, chosen: Sequence[int], requests: bool) -> tuple[torch
     return torch.cat(states)[full], [rows[i] for i in full]
 
 
-def select(settings: Settings, s: States, codes: torch.Tensor, relative: loop.Relative, chosen: Sequence[int], held: Sequence[int], steps: int, seed: int, requests: bool = True, blind: bool = False) -> tuple[selection.DiscreteSelector, dict]:
+def select(settings: Settings, s: States, codes: torch.Tensor, relative: loop.Relative, chosen: Sequence[int], held: Sequence[int], steps: int, seed: int, requests: bool = True, blind: bool = False, again: bool = True) -> tuple[selection.DiscreteSelector, dict]:
     """Learn to choose a kind that fits the context, only from stored states. The encoder does not run.
 
     The code entries and the centre are the same for all prompts. A list of one category therefore gets no own output.
-    The weights with the lowest loss on the ``held`` categories stay, because longer training stores the contexts.
+    Longer training stores the contexts and loses kinds. If the loss on the ``held`` categories was lowest before the last
+    look, a second training with this number of steps follows. It ends with a small rate, and the better weights stay.
     """
     device, g = codes.device, torch.Generator().manual_seed(seed)
     torch.manual_seed(seed)
@@ -478,8 +479,13 @@ def select(settings: Settings, s: States, codes: torch.Tensor, relative: loop.Re
             best.look(step + 1)
     if not right:
         return model.eval(), {"steps": steps, "taken": steps}
+    first = {"steps": steps, "taken": best.step, "loss on dev": best.curve}
+    if again and best.step < best.curve[-1][0]:
+        shorter, second = select(settings, s, codes, relative, chosen, held, best.step, seed, requests, blind, False)
+        if second["loss"] < best.value:
+            return shorter, {**first, "second training": second}
     best.restore()
-    return model.eval(), {"steps": steps, "taken": best.step, "loss on dev": best.curve}
+    return model.eval(), {**first, "loss": best.value}
 
 
 # Evaluation
@@ -575,10 +581,12 @@ class Evaluation:
         found = self.bank.read(states)
         clear, kind = self.bank.clear(found).tolist(), found["kind"].tolist()
         listed = [{teacher.key(n) for n in e.names} for e in self.s.entries]
-        pairs = {(self.s.entries[c].prompt, self.s.names[k]) for c, k, ok in zip(categories, kind, clear) if ok and self.s.keys[k] not in listed[c]}
+        pairs = {(self.s.entries[c].prompt, self.s.names[k]) for c, k in zip(categories, kind) if self.s.keys[k] not in listed[c]}
         score = self.member(sorted(pairs)) if pairs else {}
-        return [{"category": c, "kind": self.s.keys[k] if ok else None, "listed": ok and self.s.keys[k] in listed[c],
-                 "valid": ok and (self.s.keys[k] in listed[c] or score[self.s.entries[c].prompt, self.s.names[k]] >= self.member_limit)} for c, k, ok in zip(categories, kind, clear)]  # fmt: skip
+        # ``near`` ignores clarity. A high value with few clear kinds means the right category and an imprecise choice.
+        near = [self.s.keys[k] in listed[c] or score[self.s.entries[c].prompt, self.s.names[k]] >= self.member_limit for c, k in zip(categories, kind)]
+        return [{"category": c, "kind": self.s.keys[k] if ok else None, "listed": ok and self.s.keys[k] in listed[c], "near": n, "valid": ok and n}
+                for c, k, ok, n in zip(categories, kind, clear, near)]  # fmt: skip
 
     member_limit = 0.0
     temperature = 1.0
@@ -608,7 +616,7 @@ class Evaluation:
             codes = draw(selector, given, train.FIRST_EVALUATION_SEED, n, arm == "one seed", self.temperature).flatten(0, 1)
             states, _ = self.render(untrained if arm == "untrained" else module, codes, flat, form)
             found = self.kinds(states, flat)
-            out[arm] = {s.entries[c].prompt: tally([r["kind"] for r in found[i * n : (i + 1) * n]], [r["valid"] for r in found[i * n : (i + 1) * n]], self.known) for i, c in enumerate(chosen)}
+            out[arm] = {s.entries[c].prompt: tally([r["kind"] for r in found[i * n : (i + 1) * n]], [r["valid"] for r in found[i * n : (i + 1) * n]], self.known) | {"near": sum(r["near"] for r in found[i * n : (i + 1) * n]) / n} for i, c in enumerate(chosen)}
         return out
 
 
@@ -868,7 +876,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--plan", type=Path, default=PLAN)
     parser.add_argument("--out", type=Path, default=Path("runs/krea2-learned-feedback"))
     parser.add_argument("--categories", type=int, default=3200, help="most categories that get a member list")
-    parser.add_argument("--minutes", type=float, default=25, help="the training stops before this limit, and later parts of the evaluation are left out after it")
+    parser.add_argument("--minutes", type=float, default=30, help="the training stops before this limit, and later parts of the evaluation are left out after it")
     parser.add_argument("--reserve", type=float, default=240, help="seconds kept for the evaluation")
     parser.add_argument("--code-limit", type=float, default=0.8, help="least share of names that their code must keep")
     parser.add_argument("--compile", action="store_true")

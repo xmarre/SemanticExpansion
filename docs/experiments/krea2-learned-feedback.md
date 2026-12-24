@@ -26,7 +26,7 @@ If fewer than 48 far categories remain, more far domains are added before step 3
 | Withheld names | 15% of all names, by hash, in every category | New kinds in seen categories |
 | Near | 6% of the categories in training domains | New categories |
 | Far | 12 complete domains | New domains |
-| Dev | 3% of the categories | Choose one temperature of the draw from 1.0, 0.7 and 0.5, for all arms. No other use |
+| Dev | 3% of the categories | Choose the number of selector steps, by the same rule for each arm, and one temperature of the draw from 1.0, 0.7 and 0.5 for all arms. No other use |
 
 48 categories of each split are judged, in the order of a hash. In near and far, the construction uses only names that training never saw in any category. Shared members between training and test categories are limited to 25%, and the rest is reported.
 
@@ -36,11 +36,13 @@ If fewer than 48 far categories remain, more far domains are added before step 3
 
 | Arm | Training data | Steps | Question |
 |---|---|---|---|
-| All (main) | All categories with their narrower requests | 6,000 | Main result |
-| 512 categories | A part of them | 6,000 | Breadth at equal compute. More draws per category |
+| All (main) | All categories with their narrower requests | Up to 12,000 | Main result |
+| 512 categories | A part of them | Up to 12,000 | Breadth at equal compute. More draws per category |
 | 512, equal exposure | The same part | In proportion | Breadth at equal draws per category. Less compute |
-| Lists only | All categories, without narrower requests | 6,000 | Do varied contexts matter, or only the number of categories? |
-| No prompt | All, expectation set to zero | 6,000 | What does the module say without a prompt? |
+| Lists only | All categories, without narrower requests | Up to 12,000 | Do varied contexts matter, or only the number of categories? |
+| No prompt | All, expectation set to zero | Up to 12,000 | What does the module say without a prompt? |
+
+**Steps.** Training for too long removes kinds, because the module stores the contexts. If the loss on the dev categories was lowest earlier, the arm trains once more with that number of steps, and the weights with the lower loss stay. Both numbers are reported. The 512 arms have fewer contexts, so they can stop earlier. "Equal compute" then means equal limits.
 
 **Controls of the main arm in the evaluation:** expectation of another category's prompt, one fixed seed, untrained constructor. **Controls of the construction:** code of another member, random code, untrained constructor. **Reference:** words that the frozen encoder samples at the same place. This is text generation and no candidate. It shows how much valid choice is available there.
 
@@ -62,7 +64,7 @@ If fewer than 48 far categories remain, more far domains are added before step 3
 
 **The temperature** is the one with the most passing dev categories. For equal numbers, the mean of valid share times effective kinds decides.
 
-Reported beside them: clear share, effective number of kinds, share of the largest kind, share of kinds that training never saw, both other wordings, values by token count, distances.
+Reported beside them: clear share, share whose nearest kind belongs to the category even if it is not clear, effective number of kinds, share of the largest kind, share of kinds that training never saw, both other wordings, values by token count, distances.
 
 ## Controls of the reader
 
@@ -96,6 +98,8 @@ The choice (B and C) is judged by states and the member check. The member check 
 | Shown | Shown | Shown | Both parts transfer on the level of states. **No statement about images** | Images with reserved seeds |
 | Shown | Shown | Not shown | A choice inside known domains | Breadth curve, then more domains |
 | Shown | Not shown | Not shown | Rows work, the choice does not | See the next table |
+| Shown | Categories fail only because fewer than 4 kinds occur | – | The choice transfers, but it is narrow. Predicted by the [simulation](../results/learned-feedback-simulation.md) for few contexts | More requests for each category. Text and selectors only, no constructor training |
+| Shown | Right category, but few clear kinds | – | The code is too imprecise for this many kinds. Predicted by the simulation as the main risk | More steps or a finer code. Selectors only |
 | Not shown | – | – | Selected codes cannot be judged behind the second pass | Selection in code space, and one ablation of the rows. No larger run |
 | Undecided | Any | Any | Too few categories or too large scatter | Read more categories of the same splits. No new training |
 
@@ -121,23 +125,23 @@ Estimates for one RTX PRO 6000. **Not measured for this workload.** The basis is
 |---|---|---|
 | **Process 1** | | |
 | Loading | Encoder and fusion | 0.5 to 1 min |
-| Categories, members, requests | 192, 3,200 and 3,200 texts of up to 400 and 160 tokens | 2.5 to 5 min |
-| Drawn answers | 19,000 requests with 12 answers of up to 8 tokens | 2.5 to 5 min |
-| Member check | About 120,000 pairs, 12 new tokens each | 1.5 to 3 min |
-| **Sum** | | **7 to 14 min** |
+| Categories, members, requests | 192, 3,200 and 3,200 texts of up to 400, 160 and 280 tokens | 3 to 6.5 min |
+| Drawn answers | Up to 38,000 requests with 8 answers of up to 8 tokens | 3.5 to 7 min |
+| Member check | About 160,000 pairs, 12 new tokens each | 2 to 4 min |
+| **Sum** | | **9 to 19 min** |
 | **Process 2** | | |
 | Loading | | 0.5 to 1 min |
-| Expectations and teacher states | About 25,000 prompts and 60,000 names | 1.5 to 3 min |
-| Codes, six selectors | 6,000 steps of 128 contexts, on stored states | 1.5 to 4 min |
+| Expectations and teacher states | About 48,000 prompts and 75,000 names | 2 to 4 min |
+| Codes, selectors | Up to 12,000 steps of 128 contexts, at most twice for each arm, on stored states | 3 to 10 min |
 | Compilation | Layers and fusion, one shape. 11 s in the speed campaign | 0.2 to 0.5 min |
 | Constructor | 2,000 steps, 64 names, 9 rows each: about 56% of the rows of the speed campaign, no adapter, and prompts are read anew | 4 to 10 min |
 | Evaluation | About 60,000 generated states, 10,000 texts | 2 to 5 min |
-| **Sum** | | **10 to 24 min** |
-| **Both** | | **17 to 38 min** |
+| **Sum** | | **12 to 31 min** |
+| **Both** | | **21 to 50 min** |
 
-- **Limit:** 15 min for process 1 and 25 min for process 2. The constructor stops 4 min before the limit, saves its state, and the evaluation uses this state.
+- **Limit:** 20 min for process 1 and 30 min for process 2. The constructor stops 4 min before the limit, saves its state, and the evaluation uses this state.
 - **Memory:** about 20 to 35 GB reserved: 8 GB encoder, 5 GB stored states, and the backward pass. Batches of text answers need the most and can be halved.
-- **Storage:** 4 to 7 GB, mostly teacher states in half precision.
+- **Storage:** 5 to 9 GB, mostly teacher states in half precision.
 - **PR 6 ideas in use:** several prompts in one batch with left padding, stored template states, teacher states on the GPU, one fixed shape, compiled layers, only the layers that a tap reads. CUDA Graphs are left out, because they gave 2% there.
 - **Different from PR 6:** prompts change in every step and are read anew, because storing 2,200 of them saves little. There is no assignment on the CPU, but the alignment path is computed there.
 

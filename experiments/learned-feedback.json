@@ -28,7 +28,7 @@
     "sizes": [
       512
     ],
-    "select_steps": 6000,
+    "select_steps": 12000,
     "seeds": 32,
     "judged": 48
   }

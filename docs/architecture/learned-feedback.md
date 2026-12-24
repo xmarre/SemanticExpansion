@@ -50,7 +50,7 @@ Read from the code of `Trainer.slots`, `Trainer.accumulate` and `EncoderSlots`. 
 | Rows | 1 to 4. The count is drawn from the token counts of the training names | Always 4, all from one code |
 | Place of the loss | After the second pass and the fusion | The same for the constructor. The selector is trained on codes, without the encoder |
 | Form of the loss | Assignment of seeds to all listed names with one token count | Constructor: agreement with one *known* name, contrast, closing tokens. Selector: likelihood of kinds as sums of code entries |
-| Training data | 102 categories, about 1,080 names, 4 wordings, word list by hand | Thousands of categories and about ten thousand narrower requests, written by the frozen encoder and checked |
+| Training data | 102 categories, about 1,080 names, 4 wordings, word list by hand | Thousands of categories and up to 38,000 narrower requests, written by the frozen encoder and checked |
 
 **What a success would not show.** Six of these rows change at once. A better result would show that the new design works, and not which change was needed. The ablations below separate the most important ones.
 
@@ -99,6 +99,7 @@ Earlier values for names used the *correct* tokens before each predicted token. 
 
 - `L = - mean over contexts and their kinds of Σ_l log p(e_l | h, e_1 … e_{l-1})`.
 - A sample is always one combination, so a mean of several kinds is not a cheap answer. 64⁶ combinations exist and no entry stands for a kind. A combination that no training kind used can be written.
+- Dropout on the context, and a number of steps chosen on held-out categories. Training for too long keeps the valid share and loses kinds.
 - A seed is six uniform numbers. It gives one kind, repeatably.
 
 **Why the old failure should shrink.** The assignment loss chose the target by the distance to the output. For an unseen category the right target is not known, and the average has the lowest expected distance. Here the constructor always knows its target from its input. The selector does not minimize a distance to targets at all.
@@ -130,7 +131,7 @@ All text comes from the frozen encoder with an explicit instruction. It is super
 1. **Domains.** 192 domains (`training/feedback-domains.txt`). 12 of them are "far" and never train.
 2. **Categories.** Up to 30 general phrases per domain, at most 3,200 in total.
 3. **Members.** 24 names for each category.
-4. **Narrower requests.** Up to 6 phrases such as "a small dog with long hair", without a kind. 12 drawn answers for each. This gives the choice many contexts with different answers, and not one list for each category.
+4. **Narrower requests.** Up to 12 phrases such as "a small dog with long hair", without a kind. 8 drawn answers for each. This gives the choice many contexts with different answers, and not one list for each category.
 5. **Check.** A yes-or-no question for every name. Its limit comes from known right and wrong pairs of the reviewed word list.
 
 **Audit** (`teacher.audit`, on the CPU, before any training): removes repeated names and categories, names equal to the category, protected concepts of all evaluation hierarchies, names of more than 6 tokens, rejected members, requests that name a kind, and categories with fewer than 8 names. Two categories that share 60% of their members count as one. A training category that shares 25% of its members with a test category is dropped. It reports the use of the most frequent names.
