@@ -38,7 +38,9 @@ A [test with 32 images](../results/krea2-tap-transfer.md) gave the named plant i
 
 - **A design that only changes late taps is not enough**, even with the states of a real name.
 - **The leading design is now a second pass:** the encoder's state before a choice gives a continuous vector, the vector becomes a new input row, and the encoder computes all 12 taps from it. In the first module, the input vectors depended on the seed only and never on the category.
-- **Open premise:** whether the encoder reads such a vector as one valid kind. The [proposed test](../results/krea2-tap-transfer.md#recommended-next-experiment) needs no images and no gradient training.
+- **Premise, tested in part:** the encoder [reads a vector near one token as a kind](../results/krea2-continuous-feedback.md), also if it is not exactly that token. A linear map from the state before the choice did not reach such vectors. It stored the tokens of its fit, and rebuilt 1 to 5% of other tokens even where the word was announced.
+- **Two parts to solve apart:** a general rule from a prediction to an input vector, and a seeded nonlinear choice. A linear map alone returns a mixture if the state holds several kinds.
+- **Place:** rows inside the prompt match the ordinary states of names better than rows after the assistant header.
 - **The objective needs two parts:** a comparison of distributions for coverage, and a separate signal that a state is one real kind. No tested distance supplies the second part.
 
 The rest of this report is the design before the run, with its estimates. Measured: 52 min of training for 2,000 steps, against an estimate of 15 to 35.

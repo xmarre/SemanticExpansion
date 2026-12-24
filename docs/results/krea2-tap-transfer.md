@@ -137,6 +137,8 @@ Lower is better.
 
 ## Recommended next experiment
 
+**Done since: [soft choices near one token are read as a kind, a linear map is not](krea2-continuous-feedback.md).** That result holds the current recommendation. The plan was:
+
 **Can a continuous vector, computed from the encoder's own state before the choice, be read as one valid kind in a second pass?** Inference only, no images, no gradient training. It needs approval.
 
 | Form of the fed-back vector | Role |

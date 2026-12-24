@@ -1,6 +1,6 @@
 # Can the encoder read its own choice back as a continuous vector?
 
-**Status: fixed before the run, not run yet.** Code: `semantic_expansion/slots/feedback.py`. Inference only: no images, no gradient training, no downloads.
+**Status: complete (2026-12-24). [Result](../results/krea2-continuous-feedback.md).** Fixed before the run. The two deciding questions failed on real names, so the decision below cannot be read. Code: `semantic_expansion/slots/feedback.py`. Inference only: no images, no gradient training, no downloads.
 
 ## Why
 
@@ -116,6 +116,6 @@ For every row: nearest vocabulary entry, cosine and length rank, effective numbe
 ## Limits of time and order
 
 - **15 minutes for the whole process, with loading. It starts no new part that would pass 13 minutes.** Results are written after every part.
-- Order: map, reader, `place` for all prompts, `ask` for all prompts, chains. If time runs out, chains are lost first, then `ask`. Expected: 7 to 11 minutes. This is an estimate, no part was timed on the GPU.
+- Order: map, reader, `place` for all prompts, `ask` for all prompts, chains. If time runs out, chains are lost first, then `ask`. Expected before the run: 7 to 11 minutes. Measured: 8.8.
 
 **Left out for the budget:** several rows computed at once from one state, nonlinear or trained maps, vectors that are searched to deceive the reader, more wordings of the request, the later mixing of tokens in Krea 2's text stage, and the training categories as test. A negative result says nothing about them. The 24 near and far test categories and all held-out hierarchies are not used.
