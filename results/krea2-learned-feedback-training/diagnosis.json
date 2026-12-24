@@ -9921,5 +9921,2322 @@
     "right": 0.0
    }
   }
+ },
+ "all categories, codes, listed kinds alone": {
+  "1024 categories | dev": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 31,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.09211405994732358
+      ],
+      "right answers": 0.0
+     },
+     "new": {
+      "categories": 10,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.25886555089305263
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "in training": {
+      "categories": 41,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.07046111727016369
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "1 to 3": {
+      "categories": 17,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.16156611126074027
+      ],
+      "right answers": 0.0
+     },
+     "at least 4": {
+      "categories": 11,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.23840419038085292
+      ],
+      "right answers": 0.0
+     },
+     "none": {
+      "categories": 13,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.20581666518655028
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 336,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 128,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 100,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 100,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 82,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 3,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 379,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "1024 categories | far": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 45,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.06440428880778315
+      ],
+      "right answers": 0.0
+     },
+     "new": {
+      "categories": 42,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.06884260784039453
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "new": {
+      "categories": 87,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.033847610681619233
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "1 to 3": {
+      "categories": 47,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.061750134710824245
+      ],
+      "right answers": 0.0
+     },
+     "at least 4": {
+      "categories": 7,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.3481636551311609
+      ],
+      "right answers": 0.0
+     },
+     "none": {
+      "categories": 33,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.08678118929147471
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 782,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 288,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 131,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 266,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 119,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 13,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 803,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "1024 categories | near": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 40,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.07215752450551483
+      ],
+      "right answers": 0.0
+     },
+     "new": {
+      "categories": 30,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.09503385285530408
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "in training": {
+      "categories": 70,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.04189334406688827
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "1 to 3": {
+      "categories": 46,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.06304930167405454
+      ],
+      "right answers": 0.0
+     },
+     "at least 4": {
+      "categories": 11,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.23840419038085292
+      ],
+      "right answers": 0.0
+     },
+     "none": {
+      "categories": 13,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.20581666518655028
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 600,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 199,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 139,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 230,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 80,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 10,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 618,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "1024 categories | train": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 1024,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.0029212446353876764
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "in training": {
+      "categories": 1024,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.0029212446353876764
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "at least 4": {
+      "categories": 1024,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.0029212446353876764
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 1418,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 584,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 11843,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 3115,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 1436,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 179,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 9115,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "narrower requests": {
+     "0": {
+      "listed": 2013,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "1": {
+      "listed": 4520,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "2": {
+      "listed": 2677,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "3 or 4": {
+      "listed": 2013,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "5 or more": {
+      "listed": 620,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "withheld": {
+      "listed": 2002,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "512 categories | dev": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 31,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.09211405994732358
+      ],
+      "right answers": 0.0
+     },
+     "new": {
+      "categories": 10,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.25886555089305263
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "in training": {
+      "categories": 41,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.07046111727016369
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "1 to 3": {
+      "categories": 17,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.16156611126074027
+      ],
+      "right answers": 0.0
+     },
+     "at least 4": {
+      "categories": 11,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.23840419038085292
+      ],
+      "right answers": 0.0
+     },
+     "none": {
+      "categories": 13,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.20581666518655028
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 336,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 128,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 100,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 100,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 82,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 3,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 379,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "512 categories | far": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 45,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.06440428880778315
+      ],
+      "right answers": 0.0
+     },
+     "new": {
+      "categories": 42,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.06884260784039453
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "new": {
+      "categories": 87,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.033847610681619233
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "1 to 3": {
+      "categories": 47,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.061750134710824245
+      ],
+      "right answers": 0.0
+     },
+     "at least 4": {
+      "categories": 7,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.3481636551311609
+      ],
+      "right answers": 0.0
+     },
+     "none": {
+      "categories": 33,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.08678118929147471
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 782,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 288,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 131,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 266,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 119,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 13,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 803,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "512 categories | near": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 40,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.07215752450551483
+      ],
+      "right answers": 0.0
+     },
+     "new": {
+      "categories": 30,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.09503385285530408
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "in training": {
+      "categories": 70,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.04189334406688827
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "1 to 3": {
+      "categories": 46,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.06304930167405454
+      ],
+      "right answers": 0.0
+     },
+     "at least 4": {
+      "categories": 11,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.23840419038085292
+      ],
+      "right answers": 0.0
+     },
+     "none": {
+      "categories": 13,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.20581666518655028
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 600,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 199,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 139,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 230,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 80,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 10,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 618,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "512 categories | train": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 1024,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.0029212446353876764
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "in training": {
+      "categories": 1024,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.0029212446353876764
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "at least 4": {
+      "categories": 1024,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.0029212446353876764
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 1418,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 584,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 11843,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 3115,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 1436,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 179,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 9115,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "narrower requests": {
+     "0": {
+      "listed": 2013,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "1": {
+      "listed": 4520,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "2": {
+      "listed": 2677,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "3 or 4": {
+      "listed": 2013,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "5 or more": {
+      "listed": 620,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "withheld": {
+      "listed": 2002,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "512 categories, equal exposure | dev": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 31,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.09211405994732358
+      ],
+      "right answers": 0.0
+     },
+     "new": {
+      "categories": 10,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.25886555089305263
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "in training": {
+      "categories": 41,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.07046111727016369
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "1 to 3": {
+      "categories": 17,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.16156611126074027
+      ],
+      "right answers": 0.0
+     },
+     "at least 4": {
+      "categories": 11,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.23840419038085292
+      ],
+      "right answers": 0.0
+     },
+     "none": {
+      "categories": 13,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.20581666518655028
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 336,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 128,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 100,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 100,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 82,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 3,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 379,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "512 categories, equal exposure | far": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 45,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.06440428880778315
+      ],
+      "right answers": 0.0
+     },
+     "new": {
+      "categories": 42,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.06884260784039453
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "new": {
+      "categories": 87,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.033847610681619233
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "1 to 3": {
+      "categories": 47,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.061750134710824245
+      ],
+      "right answers": 0.0
+     },
+     "at least 4": {
+      "categories": 7,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.3481636551311609
+      ],
+      "right answers": 0.0
+     },
+     "none": {
+      "categories": 33,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.08678118929147471
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 782,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 288,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 131,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 266,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 119,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 13,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 803,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "512 categories, equal exposure | near": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 40,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.07215752450551483
+      ],
+      "right answers": 0.0
+     },
+     "new": {
+      "categories": 30,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.09503385285530408
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "in training": {
+      "categories": 70,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.04189334406688827
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "1 to 3": {
+      "categories": 46,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.06304930167405454
+      ],
+      "right answers": 0.0
+     },
+     "at least 4": {
+      "categories": 11,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.23840419038085292
+      ],
+      "right answers": 0.0
+     },
+     "none": {
+      "categories": 13,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.20581666518655028
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 600,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 199,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 139,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 230,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 80,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 10,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 618,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "512 categories, equal exposure | train": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 1024,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.0029212446353876764
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "in training": {
+      "categories": 1024,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.0029212446353876764
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "at least 4": {
+      "categories": 1024,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.0029212446353876764
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 1418,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 584,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 11843,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 3115,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 1436,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 179,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 9115,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "narrower requests": {
+     "0": {
+      "listed": 2013,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "1": {
+      "listed": 4520,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "2": {
+      "listed": 2677,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "3 or 4": {
+      "listed": 2013,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "5 or more": {
+      "listed": 620,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "withheld": {
+      "listed": 2002,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "lists only | dev": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 31,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.09211405994732358
+      ],
+      "right answers": 0.0
+     },
+     "new": {
+      "categories": 10,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.25886555089305263
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "in training": {
+      "categories": 41,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.07046111727016369
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "1 to 3": {
+      "categories": 17,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.16156611126074027
+      ],
+      "right answers": 0.0
+     },
+     "at least 4": {
+      "categories": 11,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.23840419038085292
+      ],
+      "right answers": 0.0
+     },
+     "none": {
+      "categories": 13,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.20581666518655028
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 336,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 128,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 100,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 100,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 82,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 3,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 379,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "lists only | far": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 45,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.06440428880778315
+      ],
+      "right answers": 0.0
+     },
+     "new": {
+      "categories": 42,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.06884260784039453
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "new": {
+      "categories": 87,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.033847610681619233
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "1 to 3": {
+      "categories": 47,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.061750134710824245
+      ],
+      "right answers": 0.0
+     },
+     "at least 4": {
+      "categories": 7,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.3481636551311609
+      ],
+      "right answers": 0.0
+     },
+     "none": {
+      "categories": 33,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.08678118929147471
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 782,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 288,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 131,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 266,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 119,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 13,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 803,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "lists only | near": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 40,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.07215752450551483
+      ],
+      "right answers": 0.0
+     },
+     "new": {
+      "categories": 30,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.09503385285530408
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "in training": {
+      "categories": 70,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.04189334406688827
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "1 to 3": {
+      "categories": 46,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.06304930167405454
+      ],
+      "right answers": 0.0
+     },
+     "at least 4": {
+      "categories": 11,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.23840419038085292
+      ],
+      "right answers": 0.0
+     },
+     "none": {
+      "categories": 13,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.20581666518655028
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 600,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 199,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 139,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 230,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 80,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 10,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 618,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "lists only | train": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 1024,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.0029212446353876764
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "in training": {
+      "categories": 1024,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.0029212446353876764
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "at least 4": {
+      "categories": 1024,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.0029212446353876764
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 1418,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 584,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 11843,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 3115,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 1436,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 179,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 9115,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "narrower requests": {
+     "0": {
+      "listed": 2013,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "1": {
+      "listed": 4520,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "2": {
+      "listed": 2677,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "3 or 4": {
+      "listed": 2013,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "5 or more": {
+      "listed": 620,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "withheld": {
+      "listed": 2002,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "no prompt | dev": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 31,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.09211405994732358
+      ],
+      "right answers": 0.0
+     },
+     "new": {
+      "categories": 10,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.25886555089305263
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "in training": {
+      "categories": 41,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.07046111727016369
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "1 to 3": {
+      "categories": 17,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.16156611126074027
+      ],
+      "right answers": 0.0
+     },
+     "at least 4": {
+      "categories": 11,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.23840419038085292
+      ],
+      "right answers": 0.0
+     },
+     "none": {
+      "categories": 13,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.20581666518655028
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 336,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 128,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 100,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 100,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 82,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 3,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 379,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "no prompt | far": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 45,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.06440428880778315
+      ],
+      "right answers": 0.0
+     },
+     "new": {
+      "categories": 42,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.06884260784039453
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "new": {
+      "categories": 87,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.033847610681619233
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "1 to 3": {
+      "categories": 47,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.061750134710824245
+      ],
+      "right answers": 0.0
+     },
+     "at least 4": {
+      "categories": 7,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.3481636551311609
+      ],
+      "right answers": 0.0
+     },
+     "none": {
+      "categories": 33,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.08678118929147471
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 782,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 288,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 131,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 266,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 119,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 13,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 803,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "no prompt | near": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 40,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.07215752450551483
+      ],
+      "right answers": 0.0
+     },
+     "new": {
+      "categories": 30,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.09503385285530408
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "in training": {
+      "categories": 70,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.04189334406688827
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "1 to 3": {
+      "categories": 46,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.06304930167405454
+      ],
+      "right answers": 0.0
+     },
+     "at least 4": {
+      "categories": 11,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.23840419038085292
+      ],
+      "right answers": 0.0
+     },
+     "none": {
+      "categories": 13,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.20581666518655028
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 600,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 199,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 139,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 230,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 80,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 10,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 618,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  },
+  "no prompt | train": {
+   "right answers": 0.0,
+   "groups": {
+    "last word of the category": {
+     "also in training": {
+      "categories": 1024,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.0029212446353876764
+      ],
+      "right answers": 0.0
+     }
+    },
+    "domain": {
+     "in training": {
+      "categories": 1024,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.0029212446353876764
+      ],
+      "right answers": 0.0
+     }
+    },
+    "trained kinds in the list": {
+     "at least 4": {
+      "categories": 1024,
+      "passing": 0,
+      "interval": [
+       0.0,
+       0.0029212446353876764
+      ],
+      "right answers": 0.0
+     }
+    }
+   },
+   "reach": {
+    "exposure": {
+     "absent": {
+      "listed": 1418,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "related": {
+      "listed": 584,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "seen": {
+      "listed": 11843,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "source": {
+     "enumerated": {
+      "listed": 3115,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "not scored": {
+      "listed": 1436,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "only external": {
+      "listed": 179,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "recognized": {
+      "listed": 9115,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    },
+    "narrower requests": {
+     "0": {
+      "listed": 2013,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "1": {
+      "listed": 4520,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "2": {
+      "listed": 2677,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "3 or 4": {
+      "listed": 2013,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "5 or more": {
+      "listed": 620,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     },
+     "withheld": {
+      "listed": 2002,
+      "reached": 0,
+      "share": 0.0,
+      "answers for each listed kind": 0.0
+     }
+    }
+   }
+  }
  }
 }
