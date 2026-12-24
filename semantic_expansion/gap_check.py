@@ -165,7 +165,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--key", type=Path, help="JSON object from image id to blind id")
     parser.add_argument("--hierarchy", type=Path, default=root / "concepts" / "tropical-plants.json")
     parser.add_argument("--reading", choices=READINGS, help="for labels with the levels " + ", ".join(LEVELS))
-    parser.add_argument("--prompt", help="prompt id; applies the near-zero rule to its images, needs --named-from")
+    parser.add_argument("--prompt", help="prompt id; applies both rules to its images only, needs --named-from")
     parser.add_argument("--named-from", type=Path, help="analysis with drawn_by_name; tests the paraphrase images")
     args = parser.parse_args(argv)
     hierarchy = records.load("concept_hierarchy", args.hierarchy)[0]
@@ -194,7 +194,16 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("--prompt needs --named-from and a prompt id of this run and hierarchy")
         rows = [labels[i["image_id"]] for i in sorted(images, key=lambda i: i["seed"])
                 if i["prompt_id"] == args.prompt and i["status"] == "ok"]  # fmt: skip
-        print(json.dumps(near_zero(rows, drawn, len(concepts)), indent=2))
+        # Wordings are never pooled, so the category rules see only the images of this prompt too.
+        images = [i for i in images if i["prompt_id"] == args.prompt]
+        result = {
+            "near_zero_rule": near_zero(rows, drawn, len(concepts)),
+            "category_rule": analyze(concepts, prompts, images, labels, drawn),
+        }
+        if args.reading == "against-gap":
+            for part, field in (("near_zero_rule", "verdict"), ("category_rule", "decision")):
+                result[part][field] = "none: upper limit for the concepts shown by default"
+        print(json.dumps(result, indent=2))
         return 0
     result = analyze(concepts, prompts, images, labels, drawn)
     if args.reading == "against-gap":

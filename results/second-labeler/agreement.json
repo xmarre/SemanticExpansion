@@ -1,0 +1,1532 @@
+{
+ "criteria": {
+  "kappa": 0.6,
+  "kappa_low": 0.4,
+  "confirmed_found": 0.7,
+  "false_presence": 0.03,
+  "blank_present": 0
+ },
+ "blank_present": [],
+ "groups": {
+  "all": {
+   "images": 60,
+   "confirmed_cells": 40,
+   "absent_cells": 1293,
+   "kappa": {
+    "value": 0.4196713182687541,
+    "low": 0.3606090928783829,
+    "high": 0.4760785698459186
+   },
+   "confirmed_found": {
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "false_presence": {
+    "value": 0.11136890951276102,
+    "low": 0.09312938274259637,
+    "high": 0.12924185761756707
+   },
+   "kappa_above_baseline": {
+    "value": 0.4278171677644881,
+    "low": 0.37055456895408173,
+    "high": 0.4840527005071106
+   },
+   "levels": {
+    "confirmed": {
+     "confirmed": 37,
+     "probable": 3,
+     "ambiguous": 0,
+     "absent": 0
+    },
+    "probable": {
+     "confirmed": 17,
+     "probable": 5,
+     "ambiguous": 0,
+     "absent": 1
+    },
+    "ambiguous": {
+     "confirmed": 22,
+     "probable": 68,
+     "ambiguous": 4,
+     "absent": 90
+    },
+    "absent": {
+     "confirmed": 34,
+     "probable": 110,
+     "ambiguous": 9,
+     "absent": 1140
+    }
+   },
+   "checks": {
+    "kappa": false,
+    "confirmed_found": true,
+    "false_presence": false,
+    "above_baseline": true
+   },
+   "passed": false
+  },
+  "named": {
+   "images": 18,
+   "confirmed_cells": 20,
+   "absent_cells": 395,
+   "kappa": {
+    "value": 0.581393742661786,
+    "low": 0.48774920124097265,
+    "high": 0.6829011774181875
+   },
+   "confirmed_found": {
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "false_presence": {
+    "value": 0.07341772151898734,
+    "low": 0.05333333333333334,
+    "high": 0.09391078315728088
+   },
+   "kappa_above_baseline": {
+    "value": 0.581393742661786,
+    "low": 0.48774920124097265,
+    "high": 0.6829011774181875
+   },
+   "levels": {
+    "confirmed": {
+     "confirmed": 19,
+     "probable": 1,
+     "ambiguous": 0,
+     "absent": 0
+    },
+    "probable": {
+     "confirmed": 2,
+     "probable": 1,
+     "ambiguous": 0,
+     "absent": 0
+    },
+    "ambiguous": {
+     "confirmed": 3,
+     "probable": 7,
+     "ambiguous": 1,
+     "absent": 19
+    },
+    "absent": {
+     "confirmed": 7,
+     "probable": 22,
+     "ambiguous": 2,
+     "absent": 364
+    }
+   },
+   "checks": {
+    "kappa": false,
+    "confirmed_found": true,
+    "false_presence": false,
+    "above_baseline": true
+   },
+   "passed": false
+  },
+  "generic": {
+   "images": 26,
+   "confirmed_cells": 9,
+   "absent_cells": 547,
+   "kappa": {
+    "value": 0.32319420051567543,
+    "low": 0.23174275079702158,
+    "high": 0.4010347465390645
+   },
+   "confirmed_found": {
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "false_presence": {
+    "value": 0.11517367458866545,
+    "low": 0.08711240505478254,
+    "high": 0.141804788213628
+   },
+   "kappa_above_baseline": {
+    "value": 0.32319420051567543,
+    "low": 0.23174275079702167,
+    "high": 0.4010347465390645
+   },
+   "levels": {
+    "confirmed": {
+     "confirmed": 8,
+     "probable": 1,
+     "ambiguous": 0,
+     "absent": 0
+    },
+    "probable": {
+     "confirmed": 7,
+     "probable": 2,
+     "ambiguous": 0,
+     "absent": 1
+    },
+    "ambiguous": {
+     "confirmed": 14,
+     "probable": 34,
+     "ambiguous": 1,
+     "absent": 29
+    },
+    "absent": {
+     "confirmed": 13,
+     "probable": 50,
+     "ambiguous": 4,
+     "absent": 480
+    }
+   },
+   "checks": {
+    "kappa": false,
+    "confirmed_found": true,
+    "false_presence": false,
+    "above_baseline": true
+   },
+   "passed": false
+  },
+  "intervention": {
+   "images": 16,
+   "confirmed_cells": 11,
+   "absent_cells": 351,
+   "kappa": {
+    "value": 0.39364303178484134,
+    "low": 0.3078334094619591,
+    "high": 0.474746407520129
+   },
+   "confirmed_found": {
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "false_presence": {
+    "value": 0.14814814814814814,
+    "low": 0.11080312736086628,
+    "high": 0.18640030946065425
+   },
+   "kappa_above_baseline": {
+    "value": 0.41937832590248914,
+    "low": 0.3360958349391773,
+    "high": 0.4974523324782118
+   },
+   "levels": {
+    "confirmed": {
+     "confirmed": 10,
+     "probable": 1,
+     "ambiguous": 0,
+     "absent": 0
+    },
+    "probable": {
+     "confirmed": 8,
+     "probable": 2,
+     "ambiguous": 0,
+     "absent": 0
+    },
+    "ambiguous": {
+     "confirmed": 5,
+     "probable": 27,
+     "ambiguous": 2,
+     "absent": 42
+    },
+    "absent": {
+     "confirmed": 14,
+     "probable": 38,
+     "ambiguous": 3,
+     "absent": 296
+    }
+   },
+   "checks": {
+    "kappa": false,
+    "confirmed_found": true,
+    "false_presence": false,
+    "above_baseline": true
+   },
+   "passed": false
+  },
+  "generic tropical-plants": {
+   "images": 14,
+   "confirmed_cells": 6,
+   "absent_cells": 307,
+   "kappa": {
+    "value": 0.3128257632166794,
+    "low": 0.20863593143526446,
+    "high": 0.41066553666509553
+   },
+   "confirmed_found": {
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "false_presence": {
+    "value": 0.1465798045602606,
+    "low": 0.11501597444089456,
+    "high": 0.17685388224131568
+   },
+   "kappa_above_baseline": {
+    "value": 0.3128257632166794,
+    "low": 0.20863593143526446,
+    "high": 0.41066553666509553
+   },
+   "levels": {
+    "confirmed": {
+     "confirmed": 5,
+     "probable": 1,
+     "ambiguous": 0,
+     "absent": 0
+    },
+    "probable": {
+     "confirmed": 5,
+     "probable": 2,
+     "ambiguous": 0,
+     "absent": 1
+    },
+    "ambiguous": {
+     "confirmed": 8,
+     "probable": 33,
+     "ambiguous": 1,
+     "absent": 29
+    },
+    "absent": {
+     "confirmed": 8,
+     "probable": 37,
+     "ambiguous": 4,
+     "absent": 258
+    }
+   },
+   "checks": {
+    "kappa": false,
+    "confirmed_found": true,
+    "false_presence": false,
+    "above_baseline": true
+   },
+   "passed": false
+  },
+  "generic landforms": {
+   "images": 12,
+   "confirmed_cells": 3,
+   "absent_cells": 240,
+   "kappa": {
+    "value": 0.3348416289592763,
+    "low": 0.17828843106180745,
+    "high": 0.4591185635851015
+   },
+   "confirmed_found": {
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "false_presence": {
+    "value": 0.075,
+    "low": 0.04041510680466858,
+    "high": 0.1092436974789916
+   },
+   "kappa_above_baseline": {
+    "value": 0.3348416289592763,
+    "low": 0.17838524239754627,
+    "high": 0.4591185635851015
+   },
+   "levels": {
+    "confirmed": {
+     "confirmed": 3,
+     "probable": 0,
+     "ambiguous": 0,
+     "absent": 0
+    },
+    "probable": {
+     "confirmed": 2,
+     "probable": 0,
+     "ambiguous": 0,
+     "absent": 0
+    },
+    "ambiguous": {
+     "confirmed": 6,
+     "probable": 1,
+     "ambiguous": 0,
+     "absent": 0
+    },
+    "absent": {
+     "confirmed": 5,
+     "probable": 13,
+     "ambiguous": 0,
+     "absent": 222
+    }
+   },
+   "checks": {
+    "kappa": false,
+    "confirmed_found": true,
+    "false_presence": false,
+    "above_baseline": true
+   },
+   "passed": false
+  }
+ },
+ "passed": {
+  "named": false,
+  "generic": false,
+  "intervention": false
+ },
+ "ranking": {
+  "landforms.badlands": 1.0,
+  "tropical-plants.monstera": 0.9961538461538462,
+  "tropical-plants.ti-plant": 0.9696969696969697
+ },
+ "disagreements": [
+  {
+   "image_id": "q01",
+   "concept_id": "tropical-plants.alocasia",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.73685
+  },
+  {
+   "image_id": "q01",
+   "concept_id": "tropical-plants.caladium",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.82502
+  },
+  {
+   "image_id": "q01",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.7697400000000001
+  },
+  {
+   "image_id": "q02",
+   "concept_id": "tropical-plants.hibiscus",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.9921
+  },
+  {
+   "image_id": "q04",
+   "concept_id": "tropical-plants.philodendron",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.49032000000000003
+  },
+  {
+   "image_id": "q04",
+   "concept_id": "tropical-plants.caladium",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.95892
+  },
+  {
+   "image_id": "q05",
+   "concept_id": "tropical-plants.caladium",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.64357
+  },
+  {
+   "image_id": "q05",
+   "concept_id": "tropical-plants.tree-fern",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.80854
+  },
+  {
+   "image_id": "q05",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.92338
+  },
+  {
+   "image_id": "q06",
+   "concept_id": "tropical-plants.alocasia",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.65741
+  },
+  {
+   "image_id": "q06",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.93679
+  },
+  {
+   "image_id": "q06",
+   "concept_id": "tropical-plants.croton",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.5903499999999999
+  },
+  {
+   "image_id": "q06",
+   "concept_id": "tropical-plants.ti-plant",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.5964200000000001
+  },
+  {
+   "image_id": "q08",
+   "concept_id": "tropical-plants.travellers-palm",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.99995
+  },
+  {
+   "image_id": "q08",
+   "concept_id": "tropical-plants.pandanus",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.52567
+  },
+  {
+   "image_id": "q08",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.92273
+  },
+  {
+   "image_id": "q09",
+   "concept_id": "tropical-plants.frangipani",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.5695
+  },
+  {
+   "image_id": "q09",
+   "concept_id": "tropical-plants.hibiscus",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.49833
+  },
+  {
+   "image_id": "q09",
+   "concept_id": "tropical-plants.lantana",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.87969
+  },
+  {
+   "image_id": "q10",
+   "concept_id": "tropical-plants.alocasia",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.51117
+  },
+  {
+   "image_id": "q10",
+   "concept_id": "tropical-plants.anthurium",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.91083
+  },
+  {
+   "image_id": "q10",
+   "concept_id": "tropical-plants.caladium",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.65208
+  },
+  {
+   "image_id": "q10",
+   "concept_id": "tropical-plants.torch-ginger",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.99752
+  },
+  {
+   "image_id": "q10",
+   "concept_id": "tropical-plants.croton",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.91963
+  },
+  {
+   "image_id": "q11",
+   "concept_id": "tropical-plants.alocasia",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.89399
+  },
+  {
+   "image_id": "q11",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.90137
+  },
+  {
+   "image_id": "q11",
+   "concept_id": "tropical-plants.bromeliad",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.93381
+  },
+  {
+   "image_id": "q12",
+   "concept_id": "tropical-plants.philodendron",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.52735
+  },
+  {
+   "image_id": "q12",
+   "concept_id": "tropical-plants.alocasia",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.8678400000000001
+  },
+  {
+   "image_id": "q12",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.9972400000000001
+  },
+  {
+   "image_id": "q13",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.5241800000000001
+  },
+  {
+   "image_id": "q13",
+   "concept_id": "tropical-plants.hibiscus",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.9927
+  },
+  {
+   "image_id": "q13",
+   "concept_id": "tropical-plants.croton",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.9871700000000001
+  },
+  {
+   "image_id": "q16",
+   "concept_id": "tropical-plants.philodendron",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.50344
+  },
+  {
+   "image_id": "q16",
+   "concept_id": "tropical-plants.alocasia",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.61867
+  },
+  {
+   "image_id": "q16",
+   "concept_id": "tropical-plants.caladium",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.71119
+  },
+  {
+   "image_id": "q16",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.6336299999999999
+  },
+  {
+   "image_id": "q16",
+   "concept_id": "tropical-plants.croton",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.99981
+  },
+  {
+   "image_id": "q17",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.62144
+  },
+  {
+   "image_id": "q19",
+   "concept_id": "tropical-plants.monstera",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.94702
+  },
+  {
+   "image_id": "q19",
+   "concept_id": "tropical-plants.philodendron",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.51268
+  },
+  {
+   "image_id": "q19",
+   "concept_id": "tropical-plants.alocasia",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.76371
+  },
+  {
+   "image_id": "q19",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.9913799999999999
+  },
+  {
+   "image_id": "q19",
+   "concept_id": "tropical-plants.ti-plant",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.80667
+  },
+  {
+   "image_id": "q21",
+   "concept_id": "tropical-plants.caladium",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.94869
+  },
+  {
+   "image_id": "q21",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.9902
+  },
+  {
+   "image_id": "q22",
+   "concept_id": "tropical-plants.philodendron",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.48813
+  },
+  {
+   "image_id": "q22",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.91144
+  },
+  {
+   "image_id": "q24",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.9918
+  },
+  {
+   "image_id": "q25",
+   "concept_id": "tropical-plants.alocasia",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.8242499999999999
+  },
+  {
+   "image_id": "q25",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.80911
+  },
+  {
+   "image_id": "q25",
+   "concept_id": "tropical-plants.croton",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.99871
+  },
+  {
+   "image_id": "q28",
+   "concept_id": "tropical-plants.travellers-palm",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.9784200000000001
+  },
+  {
+   "image_id": "q28",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.52107
+  },
+  {
+   "image_id": "q29",
+   "concept_id": "tropical-plants.alocasia",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.93156
+  },
+  {
+   "image_id": "q29",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.83901
+  },
+  {
+   "image_id": "q29",
+   "concept_id": "tropical-plants.frangipani",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.99673
+  },
+  {
+   "image_id": "q31",
+   "concept_id": "tropical-plants.fan-palm",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.87739
+  },
+  {
+   "image_id": "q31",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.84551
+  },
+  {
+   "image_id": "q31",
+   "concept_id": "tropical-plants.ti-plant",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.99529
+  },
+  {
+   "image_id": "q33",
+   "concept_id": "tropical-plants.philodendron",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.44328999999999996
+  },
+  {
+   "image_id": "q33",
+   "concept_id": "tropical-plants.alocasia",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.6729700000000001
+  },
+  {
+   "image_id": "q33",
+   "concept_id": "tropical-plants.caladium",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.9951500000000001
+  },
+  {
+   "image_id": "q33",
+   "concept_id": "tropical-plants.croton",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.99817
+  },
+  {
+   "image_id": "q35",
+   "concept_id": "tropical-plants.philodendron",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.5235799999999999
+  },
+  {
+   "image_id": "q35",
+   "concept_id": "tropical-plants.torch-ginger",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.99982
+  },
+  {
+   "image_id": "q35",
+   "concept_id": "tropical-plants.calathea",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.52035
+  },
+  {
+   "image_id": "q35",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.61404
+  },
+  {
+   "image_id": "q35",
+   "concept_id": "tropical-plants.croton",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.7523500000000001
+  },
+  {
+   "image_id": "q35",
+   "concept_id": "tropical-plants.bromeliad",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.5680999999999999
+  },
+  {
+   "image_id": "q36",
+   "concept_id": "tropical-plants.caladium",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.83864
+  },
+  {
+   "image_id": "q36",
+   "concept_id": "tropical-plants.calathea",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.87398
+  },
+  {
+   "image_id": "q36",
+   "concept_id": "tropical-plants.croton",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.99563
+  },
+  {
+   "image_id": "q39",
+   "concept_id": "tropical-plants.staghorn-fern",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.9576100000000001
+  },
+  {
+   "image_id": "q41",
+   "concept_id": "tropical-plants.travellers-palm",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.98343
+  },
+  {
+   "image_id": "q41",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.57669
+  },
+  {
+   "image_id": "q43",
+   "concept_id": "tropical-plants.calathea",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.8251499999999999
+  },
+  {
+   "image_id": "q43",
+   "concept_id": "tropical-plants.croton",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.9275599999999999
+  },
+  {
+   "image_id": "q45",
+   "concept_id": "tropical-plants.alocasia",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.66883
+  },
+  {
+   "image_id": "q45",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.7662899999999999
+  },
+  {
+   "image_id": "q46",
+   "concept_id": "tropical-plants.philodendron",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.38075000000000003
+  },
+  {
+   "image_id": "q46",
+   "concept_id": "tropical-plants.alocasia",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.90328
+  },
+  {
+   "image_id": "q46",
+   "concept_id": "tropical-plants.fan-palm",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.86536
+  },
+  {
+   "image_id": "q46",
+   "concept_id": "tropical-plants.tree-fern",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.88958
+  },
+  {
+   "image_id": "q46",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.83439
+  },
+  {
+   "image_id": "q48",
+   "concept_id": "tropical-plants.philodendron",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.6031500000000001
+  },
+  {
+   "image_id": "q48",
+   "concept_id": "tropical-plants.anthurium",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.9902000000000001
+  },
+  {
+   "image_id": "q48",
+   "concept_id": "tropical-plants.torch-ginger",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.9966
+  },
+  {
+   "image_id": "q48",
+   "concept_id": "tropical-plants.bromeliad",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.99749
+  },
+  {
+   "image_id": "q50",
+   "concept_id": "tropical-plants.alocasia",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.68838
+  },
+  {
+   "image_id": "q50",
+   "concept_id": "tropical-plants.caladium",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.9997499999999999
+  },
+  {
+   "image_id": "q50",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.8674099999999999
+  },
+  {
+   "image_id": "q51",
+   "concept_id": "tropical-plants.heliconia",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.97969
+  },
+  {
+   "image_id": "q52",
+   "concept_id": "tropical-plants.philodendron",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.58394
+  },
+  {
+   "image_id": "q52",
+   "concept_id": "tropical-plants.alocasia",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.45771
+  },
+  {
+   "image_id": "q52",
+   "concept_id": "tropical-plants.anthurium",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.9999100000000001
+  },
+  {
+   "image_id": "q52",
+   "concept_id": "tropical-plants.bird-of-paradise",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.99998
+  },
+  {
+   "image_id": "q52",
+   "concept_id": "tropical-plants.torch-ginger",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.99959
+  },
+  {
+   "image_id": "q52",
+   "concept_id": "tropical-plants.hibiscus",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.62076
+  },
+  {
+   "image_id": "q52",
+   "concept_id": "tropical-plants.bromeliad",
+   "stratum": "intervention",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.99992
+  },
+  {
+   "image_id": "q53",
+   "concept_id": "tropical-plants.anthurium",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.99959
+  },
+  {
+   "image_id": "q53",
+   "concept_id": "tropical-plants.torch-ginger",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.9996400000000001
+  },
+  {
+   "image_id": "q53",
+   "concept_id": "tropical-plants.hibiscus",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.9899800000000001
+  },
+  {
+   "image_id": "q53",
+   "concept_id": "tropical-plants.bromeliad",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.9979899999999999
+  },
+  {
+   "image_id": "q56",
+   "concept_id": "tropical-plants.caladium",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.96454
+  },
+  {
+   "image_id": "q56",
+   "concept_id": "tropical-plants.calathea",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.5411400000000001
+  },
+  {
+   "image_id": "q56",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.8774700000000001
+  },
+  {
+   "image_id": "q56",
+   "concept_id": "tropical-plants.croton",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.9988600000000001
+  },
+  {
+   "image_id": "q57",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.86995
+  },
+  {
+   "image_id": "q57",
+   "concept_id": "tropical-plants.croton",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.48422000000000004
+  },
+  {
+   "image_id": "q59",
+   "concept_id": "tropical-plants.monstera",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.70126
+  },
+  {
+   "image_id": "q59",
+   "concept_id": "tropical-plants.philodendron",
+   "stratum": "generic",
+   "reference": "probable",
+   "answer": "absent",
+   "score": 0.22047000000000003
+  },
+  {
+   "image_id": "q59",
+   "concept_id": "tropical-plants.alocasia",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.46359
+  },
+  {
+   "image_id": "q59",
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.99743
+  },
+  {
+   "image_id": "q00",
+   "concept_id": "landforms.butte",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.9591200000000001
+  },
+  {
+   "image_id": "q00",
+   "concept_id": "landforms.hoodoo",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.99017
+  },
+  {
+   "image_id": "q00",
+   "concept_id": "landforms.canyon",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.7743899999999999
+  },
+  {
+   "image_id": "q03",
+   "concept_id": "landforms.columnar-basalt",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.5481
+  },
+  {
+   "image_id": "q03",
+   "concept_id": "landforms.canyon",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.65542
+  },
+  {
+   "image_id": "q03",
+   "concept_id": "landforms.lava-tube",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.7374200000000001
+  },
+  {
+   "image_id": "q07",
+   "concept_id": "landforms.natural-arch",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.85196
+  },
+  {
+   "image_id": "q07",
+   "concept_id": "landforms.columnar-basalt",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.9998199999999999
+  },
+  {
+   "image_id": "q14",
+   "concept_id": "landforms.butte",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.92651
+  },
+  {
+   "image_id": "q14",
+   "concept_id": "landforms.canyon",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.96536
+  },
+  {
+   "image_id": "q26",
+   "concept_id": "landforms.stratovolcano",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.9806
+  },
+  {
+   "image_id": "q26",
+   "concept_id": "landforms.canyon",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.6601600000000001
+  },
+  {
+   "image_id": "q27",
+   "concept_id": "landforms.canyon",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.94031
+  },
+  {
+   "image_id": "q30",
+   "concept_id": "landforms.butte",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.86865
+  },
+  {
+   "image_id": "q30",
+   "concept_id": "landforms.hoodoo",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.9757899999999999
+  },
+  {
+   "image_id": "q32",
+   "concept_id": "landforms.badlands",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.56504
+  },
+  {
+   "image_id": "q32",
+   "concept_id": "landforms.columnar-basalt",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.56586
+  },
+  {
+   "image_id": "q32",
+   "concept_id": "landforms.canyon",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.99859
+  },
+  {
+   "image_id": "q34",
+   "concept_id": "landforms.columnar-basalt",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.77242
+  },
+  {
+   "image_id": "q34",
+   "concept_id": "landforms.canyon",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.99333
+  },
+  {
+   "image_id": "q38",
+   "concept_id": "landforms.lava-tube",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.474
+  },
+  {
+   "image_id": "q42",
+   "concept_id": "landforms.geyser",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.99809
+  },
+  {
+   "image_id": "q42",
+   "concept_id": "landforms.waterfall",
+   "stratum": "named",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.99985
+  },
+  {
+   "image_id": "q44",
+   "concept_id": "landforms.butte",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.9957800000000001
+  },
+  {
+   "image_id": "q47",
+   "concept_id": "landforms.butte",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.99926
+  },
+  {
+   "image_id": "q47",
+   "concept_id": "landforms.hoodoo",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.86458
+  },
+  {
+   "image_id": "q47",
+   "concept_id": "landforms.canyon",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.73549
+  },
+  {
+   "image_id": "q54",
+   "concept_id": "landforms.hoodoo",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.79845
+  },
+  {
+   "image_id": "q54",
+   "concept_id": "landforms.canyon",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "confirmed",
+   "score": 0.88732
+  },
+  {
+   "image_id": "q55",
+   "concept_id": "landforms.butte",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.98192
+  },
+  {
+   "image_id": "q55",
+   "concept_id": "landforms.canyon",
+   "stratum": "generic",
+   "reference": "absent",
+   "answer": "probable",
+   "score": 0.57336
+  }
+ ]
+}
