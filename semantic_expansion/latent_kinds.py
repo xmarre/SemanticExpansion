@@ -151,11 +151,14 @@ def region_mask(boxes: Sequence[Sequence[float]], side: int) -> np.ndarray:
     return mask
 
 
-def contrast(maps: Mapping[str, np.ndarray], seeds: Sequence[int], boxes: Mapping[int, Sequence]) -> dict:
+def contrast(
+    maps: Mapping[str, np.ndarray], seeds: Sequence[int], boxes: Mapping[int, Sequence], skip: Mapping[int, Sequence] | None = None
+) -> dict:
     """Mean inside minus outside the marked region, for each direction.
 
     ``maps`` holds ``[seed, side, side]`` in the order of ``seeds``. Each position is centered over all seeds, so places
     that are high in every image do not count. ``other_images`` applies the same region to images without a region.
+    ``skip`` holds boxes that belong to neither side.
     """
     out = {}
     for kind, raw in maps.items():
@@ -166,11 +169,13 @@ def contrast(maps: Mapping[str, np.ndarray], seeds: Sequence[int], boxes: Mappin
         for i, s in enumerate(seeds):
             if not boxes.get(s):
                 continue
-            mask = region_mask(boxes[s], x.shape[1])
-            if mask.all() or not mask.any():
+            left_out = region_mask((skip or {}).get(s, []), x.shape[1])
+            inside = region_mask(boxes[s], x.shape[1])
+            inside, outside = inside & ~left_out, ~inside & ~left_out
+            if not inside.any() or not outside.any():
                 continue
-            own.append(x[i][mask].mean() - x[i][~mask].mean())
-            other.append(np.mean([x[j][mask].mean() - x[j][~mask].mean() for j in free]) if free else np.nan)
+            own.append(x[i][inside].mean() - x[i][outside].mean())
+            other.append(np.mean([x[j][inside].mean() - x[j][outside].mean() for j in free]) if free else np.nan)
         own, other = np.array(own), np.array(other)
         n, up = len(own), int((own > 0).sum())
         out[kind] = {
@@ -180,14 +185,69 @@ def contrast(maps: Mapping[str, np.ndarray], seeds: Sequence[int], boxes: Mappin
     return out
 
 
+def overlap(a: Sequence[Sequence[float]], b: Sequence[Sequence[float]]) -> list[list[float]]:
+    boxes = [[max(p[0], q[0]), max(p[1], q[1]), min(p[2], q[2]), min(p[3], q[3])] for p in a for q in b]
+    return [x for x in boxes if x[0] < x[2] and x[1] < x[3]]
+
+
+def scene_axes(d: np.ndarray, count: int = 2) -> np.ndarray:
+    """First axes of the distances between images (classical scaling), ``[images, count]``."""
+    n = len(d)
+    center = np.eye(n) - 1 / n
+    values, vectors = np.linalg.eigh(-0.5 * center @ d**2 @ center)
+    return vectors[:, ::-1][:, :count] * np.sqrt(np.maximum(values[::-1][:count], 0))
+
+
+def secondary(measured: Mapping, groups: Mapping, regions: Mapping[int, dict], bright: Mapping[int, float], axes: Mapping[int, np.ndarray], maps: Mapping[str, np.ndarray], seeds: Sequence[int]) -> dict:
+    """Report for the primary block and step. ``maps`` holds ``[seed, side, side]`` for each kind."""
+    shown, absent = groups["shown"], groups["absent"]
+    values = {k: {int(s): v["mean"] for s, v in rows.items()} for k, rows in measured["components"][BLOCK][STEP].items()}
+    size = lambda s, name: float(region_mask(regions[s][name], 256).mean())  # noqa: E731
+    features = {
+        "bright_top": bright, "scene_axis_1": {s: axes[s][0] for s in seeds}, "scene_axis_2": {s: axes[s][1] for s in seeds},
+        "monstera_area": {s: size(s, "monstera") for s in seeds}, "banana_like_area": {s: size(s, "banana_like") for s in seeds},
+    }  # fmt: skip
+    used, scene = [*shown, *absent], {s: regions[s]["scene"] for s in seeds}
+    red = {s: str(regions[s]["red_foliage"]) for s in seeds}
+    boxes = {name: {s: regions[s][name] for s in seeds} for name in ("monstera", "banana_like")}
+    unsure = {s: [*regions[s].get("monstera_uncertain", []), *overlap(regions[s]["monstera"], regions[s]["banana_like"])] for s in seeds}
+    return {
+        "by_seed": {k: {str(s): round(v[s], 4) for s in seeds} for k, v in values.items()},
+        "effect_sizes": effect_sizes(values, shown, absent), "detectable_area_rank_test": detectable_area(len(shown), len(absent)),
+        "correlation_with_component": {k: {f: rank_correlation([v[s] for s in used], [x[s] for s in used]) for f, x in features.items()} for k, v in values.items()},
+        "correlation_with_monstera_shown": {f: rank_correlation([float(s in shown) for s in used], [x[s] for s in used]) for f, x in features.items()},
+        "within_scene": {k: within_groups(v, shown, absent, scene) for k, v in values.items()},
+        "within_red_foliage": {k: within_groups(v, shown, absent, red) for k, v in values.items()},
+        "monstera_region": contrast(maps, seeds, boxes["monstera"], unsure), "banana_like_region": contrast(maps, seeds, boxes["banana_like"], unsure),
+    }  # fmt: skip
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("measured", type=Path)
     parser.add_argument("labels", type=Path, help='JSON: {"shown": [seeds], "absent": [seeds]}')
+    parser.add_argument("--regions", type=Path)
+    parser.add_argument("--positions", type=Path, help="projection at each position: array ``values`` with axis values beside it")
+    parser.add_argument("--scenes", type=Path, help="folder with index.jsonl and distances.npz of the scene repetition study")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     groups = json.loads(args.labels.read_text("utf-8"))
-    result = analyze(json.loads(args.measured.read_text("utf-8")), groups["shown"], groups["absent"])
+    measured = json.loads(args.measured.read_text("utf-8"))
+    result = analyze(measured, groups["shown"], groups["absent"])
+    if args.positions and result["reading"] != "no_measurement":
+        lines = lambda path: [json.loads(x) for x in path.read_text("utf-8").splitlines() if x.strip()]  # noqa: E731
+        z = np.load(args.positions)
+        seeds, kinds = [int(s) for s in z["seed"]], [str(k) for k in z["kind"]]
+        cell = z["values"][[str(b) for b in z["block"]].index(BLOCK), [str(t) for t in z["step"]].index(STEP)]
+        side = round(cell.shape[-1] ** 0.5)
+        index = [(i, r) for i, r in enumerate(lines(args.scenes / "index.jsonl")) if (r["source"], r["arm"], r["form"]) == ("krea2-gap-check", "turbo", "generic")]
+        rows = {r["seed"]: i for i, r in index}
+        d = np.load(args.scenes / "distances.npz")
+        d = d[d.files[0]].astype(np.float64)[np.ix_([rows[s] for s in seeds], [rows[s] for s in seeds])]
+        result["secondary_analysis"] = secondary(
+            measured, groups, {r["seed"]: r for r in lines(args.regions)}, {r["seed"]: r["bright_top"] for _, r in index},
+            dict(zip(seeds, scene_axes(d))), {k: cell[i].reshape(len(seeds), side, side) for i, k in enumerate(kinds)}, seeds,
+        )  # fmt: skip
     args.output.write_text(json.dumps(result, indent=1) + "\n", "utf-8")
     print(json.dumps({k: v for k, v in result.items() if k != "secondary"}, indent=1))
     return 0

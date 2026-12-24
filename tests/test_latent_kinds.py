@@ -1,4 +1,6 @@
+import json
 from itertools import combinations
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -73,3 +75,19 @@ def test_region_and_contrast():
 
 def test_detectable_area_for_the_group_sizes():
     assert 0.75 < lk.detectable_area(14, 9) < 0.9
+
+
+def test_the_command_reads_the_real_regions_and_scene_distances(tmp_path):
+    root = Path(__file__).parents[1] / "results"
+    seeds, rng = list(range(16, 40)), np.random.default_rng(0)
+    values = rng.normal(size=(1, 1, len(KINDS), 24, 64)).astype("f4")
+    np.savez(tmp_path / "p.npz", values=values, block=[10], step=[2], kind=list(KINDS), seed=seeds)
+    rows = {k: {str(s): {"mean": float(values[0, 0, i, j].mean()), "top": 0.0} for j, s in enumerate(seeds)} for i, k in enumerate(KINDS)}
+    direction = {k: {"split_cosine": 0.9, "named_change": 1.0} for k in KINDS}
+    data = {"replay": {str(s): True for s in seeds}, "directions": {"10": {"2": direction}}, "components": {"10": {"2": rows}}}
+    (tmp_path / "m.json").write_text(json.dumps(data))
+    lk.main([str(tmp_path / "m.json"), str(root / "krea2-latent-kinds/monstera_labels.json"), "--regions", str(root / "krea2-latent-kinds/regions.jsonl"),
+             "--positions", str(tmp_path / "p.npz"), "--scenes", str(root / "krea2-scene-repetition"), "--output", str(tmp_path / "o.json")])  # fmt: skip
+    out = json.loads((tmp_path / "o.json").read_text())["secondary_analysis"]
+    assert out["monstera_region"]["monstera"]["images"] == 15
+    assert set(out["within_scene"]["monstera"]["shown_absent"]) == {"wall", "forest", "sky"}
