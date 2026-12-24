@@ -1,6 +1,6 @@
 # Can Turbo choose another plant when no name is supplied?
 
-Status: run approved, no image exists. The runner is `interventions.run compose` in [PR 3](https://github.com/xmarre/SemanticExpansion/pull/3). The readings and the report list were amended before the first image. Arms, texts, seeds and thresholds did not change.
+Status: done. Scene texts [do not reach the threshold](../results/krea2-early-composition.md). The runner is `interventions.run compose` in [PR 3](https://github.com/xmarre/SemanticExpansion/pull/3). The readings and the report list were amended before the first image. Arms, texts, seeds and thresholds did not change.
 
 In every test that brings out a chosen plant, a name supplies the choice. This document compares three possible sources of a choice without a name, and fixes one test of 48 Turbo images. The intervention results are in [PR 3](https://github.com/xmarre/SemanticExpansion/pull/3).
 
@@ -47,7 +47,7 @@ Recipient: `tropical plants`. The states before fusion (`taps`) are replaced in 
 - **The arms differ in the category as well.** In steps 0 to 1, `plants` keeps the words `tropical plants`, `random` keeps them in disturbed form, and `scenes` has no category at all. So `scenes` against `random` differs in the direction of the change **and** in the category. `plants` against `scenes` differs in the category, the botanical name and the shape of the composition.
 - **No plant name acts in `scenes` or `random`.** The names in `plants` make that arm a reference and never a candidate mechanism.
 - **The scene texts are a diagnostic tool.** A list of texts is a lookup, so success of `scenes` is not yet a method.
-- **Held-out plants:** no early text names a listed plant. The names in `plants` were already used in the name-space fit. No listed plant selected them, the scenes or the settings.
+- **Held-out plants:** no early text was meant to name a listed plant. After the run, one mistake was found: pineapple is a bromeliad, which is on the list. The names in `plants` were already used in the name-space fit. No listed plant selected them, the scenes or the settings.
 - **Token count:** every scene text must have as many tokens as `tropical plants`, so that rows, positions and mask are equal in `scenes` and `random`. The runner checks this before it loads a model and stops on a difference. `plants` has more tokens and is not matched.
 
 ### Checks for each image

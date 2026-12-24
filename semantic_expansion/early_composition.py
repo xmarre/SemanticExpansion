@@ -21,6 +21,8 @@ from semantic_expansion.scene_repetition import TALL, spread
 ARMS = ("scenes", "random", "plants")
 # Mean distance between images of different settings and seeds in results/krea2-scene-settings/analysis.json.
 BETWEEN_SETTINGS = 23.45
+# Names in the labels for listed plants whose reference in the concept file is a species or a group.
+LISTED_AS = {"Cordyline", "Licuala or Livistona type"}
 # Genera that the early names of the plan stand for. They do not count as new in the image with that name.
 EARLY_GENERA = {
     "allamanda": {"Allamanda"}, "avocado": {"Persea"}, "bamboo": {"Bambusa", "Phyllostachys", "Dendrocalamus"},
@@ -168,7 +170,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     if key:
         raise ValueError(f"no label for {sorted(key)}")
     application = {a: {r["seed"]: r for p in args.directory.glob(f"*early-{a}/application.jsonl") for r in lines(p)} for a in ARMS}
-    result = analyze(rows, plan, {c["reference"]["key"] for c in hierarchy["concepts"]}, application)
+    listed = LISTED_AS | {c["reference"]["key"].split()[0] for c in hierarchy["concepts"]}
+    result = analyze(rows, plan, listed, application)
     stored = np.load(args.directory / "distances.npz")
     result["scene"] = scene_report([str(n) for n in stored["names"]], stored["distances"])
     (args.directory / "analysis.json").write_text(json.dumps(result, indent=1) + "\n", "utf-8")
