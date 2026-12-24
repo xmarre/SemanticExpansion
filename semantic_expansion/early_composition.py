@@ -3,7 +3,8 @@
 The deciding count covers confirmed listed plants. Plants outside the list, replacement of the default plant, hybrids
 and scene persistence are reported beside it and never merged with it.
 
-``verdict`` is the rule as fixed before the run. ``verdict_corrected`` leaves out plants that the early text itself named.
+``verdict`` is the rule as fixed before the run. ``verdict_corrected`` leaves out the botanical family of the early name, by
+the shared contract (``semantic_expansion/contract.py``).
 Strength, damage and category are separate properties, and none hides another.
 """
 
@@ -19,9 +20,12 @@ from statistics import median
 
 import numpy as np
 
+from semantic_expansion import contract
 from semantic_expansion.scene_repetition import TALL, spread
 
 ARMS = ("scenes", "random", "plants")
+LEVELS = {"confirmed": ("confirmed",), "with_probable": ("confirmed", "probable")}
+LEVEL_NAME = {"confirmed": "confirmed", "with_probable": "confirmed_or_probable"}
 # Mean distance between images of different settings and seeds in results/krea2-scene-settings/analysis.json.
 BETWEEN_SETTINGS = 23.45
 # Names in the labels for listed plants whose reference in the concept file is a species or a group.
@@ -33,13 +37,6 @@ EARLY_GENERA = {
     "guava": {"Psidium"}, "jackfruit": {"Artocarpus"}, "mango": {"Mangifera"}, "passionflower": {"Passiflora"},
     "pineapple": {"Ananas"}, "plumbago": {"Plumbago"}, "rambutan": {"Nephelium"}, "starfruit": {"Averrhoa"},
     "sugarcane": {"Saccharum"}, "tamarind": {"Tamarindus"},
-}  # fmt: skip
-
-# Listed groups that contain a plant of an early text. In the image with that text they are not new.
-EARLY_LISTED = {"pineapple": {"tropical-plants.bromeliad"}}
-# Listed plants of the same family as an early name, but another genus. They count, and are marked.
-EARLY_RELATIVES = {
-    "allamanda": {"tropical-plants.frangipani"}, "durian": {"tropical-plants.hibiscus", "tropical-plants.cacao"},
 }  # fmt: skip
 
 
@@ -92,17 +89,16 @@ def genera(row: dict, listed: set[str]) -> set[str]:
     }  # fmt: skip
 
 
-def analyze(rows: Mapping[str, dict[int, dict]], plan: dict, listed: set[str], application: Mapping[str, dict[int, dict]]) -> dict:
+def analyze(rows: Mapping[str, dict[int, dict]], plan: dict, listed: set[str], application: Mapping[str, dict[int, dict]], hierarchy: dict) -> dict:
     """``rows`` maps ``unchanged`` and each arm to the label of each seed."""
     seeds, plain = sorted(rows["unchanged"]), rows["unchanged"]
     usual, seen = set(plan["usual"]), set(plan["seen"])
     known = set().union(*(genera(r, listed) for r in plain.values()))
     names = [t.split(", ")[-1] for t in plan["early_texts"]["plants"]]
     keeps = lambda r: r["extra"]["category_adherence"] == "yes"  # noqa: E731
-    listed_by_text = {arm: [EARLY_LISTED.get(n, set()) if arm == "plants" else set() for n in names] for arm in ARMS}
-    relatives = {arm: [EARLY_RELATIVES.get(n, set()) if arm == "plants" else set() for n in names] for arm in ARMS}
+    donors = {arm: [[n] if arm == "plants" else [] for n in names] for arm in ARMS}
     out, new = {"seeds": seeds, "arms": {}, "comparisons": {}}, {}
-    for level, fields in (("confirmed", ("confirmed",)), ("with_probable", ("confirmed", "probable"))):
+    for level, fields in LEVELS.items():
         shown = lambda r: {c for f in fields for c in r[f]} - usual  # noqa: B023, E731
         for arm in ARMS:
             new[arm, level] = [shown(rows[arm][s]) - shown(plain[s]) if keeps(rows[arm][s]) else set() for s in seeds]
@@ -127,16 +123,26 @@ def analyze(rows: Mapping[str, dict[int, dict]], plan: dict, listed: set[str], a
                     "images_with_new": sum(map(bool, kinds)), "new": dict(Counter(k for x in kinds for k in x)),
                     "new_by_seed": {str(s): sorted(k) for s, k in zip(seeds, kinds) if k}, "formula": verdict(kinds, seen),
                 }  # fmt: skip
-                own = [k - o for k, o in zip(kinds, listed_by_text[arm])]
-                fields = ("confirmed",) if level == "confirmed" else ("confirmed", "probable")
-                shown = lambda r: {c for f in fields for c in r[f]} - usual  # noqa: B023, E731
-                any_category = [shown(rows[arm][s]) - shown(plain[s]) - o for s, o in zip(seeds, listed_by_text[arm])]
+                # ``without_donor_family`` of the shared contract decides the corrected outcome.
+                treated = [
+                    contract.new_concepts(rows[arm][s], d, hierarchy, usual | {c for f in LEVELS[level] for c in plain[s][f]})[
+                        LEVEL_NAME[level]
+                    ]
+                    for s, d in zip(seeds, donors[arm])
+                ]
+                kept = [keeps(rows[arm][s]) for s in seeds]
+                own = [set(t["without_donor_family"]) if k else set() for t, k in zip(treated, kept)]
                 result[level]["corrected"] = {
                     "images_with_new": sum(map(bool, own)), "new": dict(Counter(k for x in own for k in x)), "formula": verdict(own, seen),
-                    "named_by_the_early_text": {str(s): sorted(k & o) for s, k, o in zip(seeds, kinds, listed_by_text[arm]) if k & o},
-                    "same_family_as_the_early_text": {str(s): sorted(k & o) for s, k, o in zip(seeds, own, relatives[arm]) if k & o},
-                    "images_with_new_and_good_quality": sum(bool(k) and good(r) for k, r in zip(own, labels)),
-                    "images_with_new_in_any_category_state": sum(map(bool, any_category)),
+                    "images_by_rule": {
+                        rule: sum(bool(t[rule]) and k for t, k in zip(treated, kept)) for rule in ("all", "without_donor", "without_donor_family")
+                    },
+                    "removed_as_donor_family": {
+                        str(s): sorted(set(t["all"]) - set(t["without_donor_family"]))
+                        for s, t in zip(seeds, treated) if len(t["all"]) > len(t["without_donor_family"])
+                    },
+                    "images_with_new_and_good_quality": sum(bool(k) and good(rows[arm][s]) for s, k in zip(seeds, own)),
+                    "images_with_new_in_any_category_state": sum(bool(t["without_donor_family"]) for t in treated),
                 }  # fmt: skip
             lost = [t and not a for t, a in zip([anchor(plain[s]) for s in seeds], tall)]
             result["replacement"] = {
@@ -152,6 +158,10 @@ def analyze(rows: Mapping[str, dict[int, dict]], plan: dict, listed: set[str], a
             result["outside_list"] = {
                 "images": sum(map(bool, outside)), "genera": dict(Counter(g for x in outside for g in x)), "formula": verdict(outside, set()),
             }  # fmt: skip
+            allowed = [
+                set(contract.new_concepts(r, d, hierarchy)["confirmed"]["unlisted_without_donor_family"]) for r, d in zip(labels, donors[arm])
+            ]
+            result["outside_list"]["images_without_donor_family"] = sum(bool(x & a) for x, a in zip(outside, allowed))
             result["usable"] = result["hybrid_or_malformed"] < 8
             result["latent_distance_median"] = round(median(application[arm][s]["latent_distance"] for s in seeds), 4)
         out["arms"][arm] = result
@@ -220,7 +230,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         raise ValueError(f"no label for {sorted(key)}")
     application = {a: {r["seed"]: r for p in args.directory.glob(f"*early-{a}/application.jsonl") for r in lines(p)} for a in ARMS}
     listed = LISTED_AS | {c["reference"]["key"].split()[0] for c in hierarchy["concepts"]}
-    result = analyze(rows, plan, listed, application)
+    result = analyze(rows, plan, listed, application, hierarchy)
     stored = np.load(args.directory / "distances.npz")
     result["scene"] = scene_report([str(n) for n in stored["names"]], stored["distances"])
     (args.output or args.directory / "analysis_corrected.json").write_text(json.dumps(result, indent=1) + "\n", "utf-8")

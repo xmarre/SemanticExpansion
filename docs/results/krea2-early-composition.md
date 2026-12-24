@@ -20,7 +20,8 @@ Added after an independent review. The first outcome above and in `analysis.json
 
 - **The pair is now `fails` and `fails`.** By the table of the protocol this is evidence against this strategy: scene texts in steps 0 to 1. It is no evidence against other interventions in these steps.
 - **`scenes` is a poor test of early diversity by itself.** It takes the category out of the first steps, and 14 of 16 images keep it only in part. `random` keeps the category and gives 5 of 16, but it is not matched, it damages images, and the gain over the unchanged images is not significant. Whether a well-matched disturbance of the first steps widens coverage is **open**.
-- No other early text names a listed plant or a group that contains one. Durian belongs to the family of hibiscus and cacao, and allamanda to that of frangipani, but none of these appeared as new in those images. The one new genus outside the list, Aglaonema, is not in the family of its early text, coleus.
+- **Rule of the correction:** `without_donor_family` of the [shared contract](../evaluation-protocol.md). In an image whose early text names a plant, no plant of the same botanical family counts as new, listed or not. It removes only the bromeliad. The one new genus outside the list, Aglaonema, stays, because its early text, coleus, belongs to another family.
+- **The corrected outcome is the effective one.** The first outcome stays as the record of the rule that was fixed before the run.
 
 ## Setup
 

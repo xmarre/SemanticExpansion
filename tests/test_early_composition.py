@@ -6,6 +6,7 @@ import numpy as np
 from semantic_expansion import early_composition as ec
 
 PLAN = json.loads((Path(__file__).parents[1] / "experiments/early-composition.json").read_text("utf-8"))
+HIERARCHY = json.loads((Path(__file__).parents[1] / "concepts/tropical-plants.json").read_text("utf-8"))
 SEEDS = range(16, 32)
 
 
@@ -25,7 +26,7 @@ def run(scenes, random=None, plants=None, plain=None, distance=0.05):
     fill = lambda given: {s: (given or {}).get(s, label()) for s in SEEDS}
     rows = {"unchanged": fill(plain), "scenes": fill(scenes), "random": fill(random), "plants": fill(plants)}
     application = {a: {s: {"latent_distance": distance if a == "random" else 0.05} for s in SEEDS} for a in ec.ARMS}
-    return ec.analyze(rows, PLAN, {"Monstera"}, application)
+    return ec.analyze(rows, PLAN, {"Monstera"}, application, HIERARCHY)
 
 
 FIVE = dict(zip(SEEDS, (label("papaya"), label("cacao"), label("hibiscus"), label("lantana"), label("papaya"))))
@@ -58,8 +59,10 @@ def test_replacement_groups_cover_every_image_once():
 
 
 def test_the_early_name_does_not_count_outside_the_list():
-    found = {16: label(plants=["Allamanda", "Monstera"]), 17: label(plants=["Allamanda"])}
-    assert run(None, plants=found)["arms"]["plants"]["outside_list"]["images"] == 1
+    # Seed 20 has the early text ``coleus`` and seed 26 ``pineapple``.
+    found = {20: label(plants=["Aglaonema", "Monstera"]), 26: label(plants=["Ananas"])}
+    outside = run(None, plants=found)["arms"]["plants"]["outside_list"]
+    assert outside["images"] == outside["images_without_donor_family"] == 1
 
 
 def test_every_early_name_has_a_genus():
@@ -82,8 +85,9 @@ def test_a_listed_group_named_by_the_early_text_is_not_new():
     result = run(None, plants={26: label("bromeliad"), 28: label("croton")})
     arm = result["arms"]["plants"]["confirmed"]
     assert arm["images_with_new"] == 2 and arm["corrected"]["images_with_new"] == 1
-    assert arm["corrected"]["named_by_the_early_text"] == {"26": ["tropical-plants.bromeliad"]}
+    assert arm["corrected"]["removed_as_donor_family"] == {"26": ["tropical-plants.bromeliad"]}
     assert (result["verdict"]["plants"], result["verdict_corrected"]["plants"]) == ("undecided", "fails")
+    assert arm["corrected"]["images_by_rule"] == {"all": 2, "without_donor": 2, "without_donor_family": 1}
     # The same plant counts where the early text names another one, and in an arm without names.
     assert run(None, plants={27: label("bromeliad")})["arms"]["plants"]["confirmed"]["corrected"]["images_with_new"] == 1
     assert run({26: label("bromeliad")})["arms"]["scenes"]["confirmed"]["corrected"]["images_with_new"] == 1
@@ -111,4 +115,7 @@ def test_the_stored_run_keeps_its_first_outcome_beside_the_corrected_one(tmp_pat
     new, old = json.loads((tmp_path / "a.json").read_text("utf-8")), json.loads((folder / "analysis.json").read_text("utf-8"))
     assert new["verdict"] == old["verdict"] == {"scenes": "fails", "random": "undecided", "plants": "undecided"}
     assert new["verdict_corrected"] == {"scenes": "fails", "random": "undecided", "plants": "fails"}
+    for arm in ("scenes", "random"):  # no donors, so the correction changes no count
+        for level in ("confirmed", "with_probable"):
+            assert new["arms"][arm][level]["corrected"]["new"] == old["arms"][arm][level]["new"]
     assert new["comparisons"] == old["comparisons"] and new["control"]["damage_excessive"]

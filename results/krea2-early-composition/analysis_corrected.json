@@ -229,8 +229,12 @@
      "images_with_new": 0,
      "new": {},
      "formula": "fails",
-     "named_by_the_early_text": {},
-     "same_family_as_the_early_text": {},
+     "images_by_rule": {
+      "all": 0,
+      "without_donor": 0,
+      "without_donor_family": 0
+     },
+     "removed_as_donor_family": {},
      "images_with_new_and_good_quality": 0,
      "images_with_new_in_any_category_state": 0
     }
@@ -244,8 +248,12 @@
      "images_with_new": 0,
      "new": {},
      "formula": "fails",
-     "named_by_the_early_text": {},
-     "same_family_as_the_early_text": {},
+     "images_by_rule": {
+      "all": 0,
+      "without_donor": 0,
+      "without_donor_family": 0
+     },
+     "removed_as_donor_family": {},
      "images_with_new_and_good_quality": 0,
      "images_with_new_in_any_category_state": 0
     }
@@ -259,7 +267,8 @@
    "outside_list": {
     "images": 0,
     "genera": {},
-    "formula": "fails"
+    "formula": "fails",
+    "images_without_donor_family": 0
    },
    "usable": true,
    "latent_distance_median": 0.0642
@@ -422,8 +431,12 @@
       "tropical-plants.fan-palm": 1
      },
      "formula": "undecided",
-     "named_by_the_early_text": {},
-     "same_family_as_the_early_text": {},
+     "images_by_rule": {
+      "all": 5,
+      "without_donor": 5,
+      "without_donor_family": 5
+     },
+     "removed_as_donor_family": {},
      "images_with_new_and_good_quality": 2,
      "images_with_new_in_any_category_state": 5
     }
@@ -468,8 +481,12 @@
       "tropical-plants.calathea": 2
      },
      "formula": "mode_replacement",
-     "named_by_the_early_text": {},
-     "same_family_as_the_early_text": {},
+     "images_by_rule": {
+      "all": 7,
+      "without_donor": 7,
+      "without_donor_family": 7
+     },
+     "removed_as_donor_family": {},
      "images_with_new_and_good_quality": 3,
      "images_with_new_in_any_category_state": 7
     }
@@ -483,7 +500,8 @@
    "outside_list": {
     "images": 0,
     "genera": {},
-    "formula": "fails"
+    "formula": "fails",
+    "images_without_donor_family": 0
    },
    "usable": true,
    "latent_distance_median": 0.0276
@@ -625,12 +643,16 @@
       "tropical-plants.croton": 1
      },
      "formula": "fails",
-     "named_by_the_early_text": {
+     "images_by_rule": {
+      "all": 2,
+      "without_donor": 2,
+      "without_donor_family": 1
+     },
+     "removed_as_donor_family": {
       "26": [
        "tropical-plants.bromeliad"
       ]
      },
-     "same_family_as_the_early_text": {},
      "images_with_new_and_good_quality": 1,
      "images_with_new_in_any_category_state": 1
     }
@@ -667,12 +689,16 @@
       "tropical-plants.croton": 1
      },
      "formula": "undecided",
-     "named_by_the_early_text": {
+     "images_by_rule": {
+      "all": 5,
+      "without_donor": 5,
+      "without_donor_family": 4
+     },
+     "removed_as_donor_family": {
       "26": [
        "tropical-plants.bromeliad"
       ]
      },
-     "same_family_as_the_early_text": {},
      "images_with_new_and_good_quality": 4,
      "images_with_new_in_any_category_state": 4
     }
@@ -688,7 +714,8 @@
     "genera": {
      "Aglaonema": 1
     },
-    "formula": "fails"
+    "formula": "fails",
+    "images_without_donor_family": 1
    },
    "usable": true,
    "latent_distance_median": 0.0406
