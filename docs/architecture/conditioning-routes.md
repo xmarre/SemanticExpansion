@@ -129,8 +129,8 @@ Two places are possible.
 | Closed-form states from 512 values of *another* plant | Does the image follow the code? Must show the other plant |
 | Exact states plus a random error, equal in size to the third arm for each row | Is the direction of the error or its size the problem? |
 
-- 4 plants, 2 seeds, 5 arms: **40 Turbo images, about 4 min of generation** at 6.1 s each, plus loading. No training.
-- Plants: clearly drawn by name, absent in generic images, withheld from the fit, and with at least three tokens. With one or two tokens the second arm contains the answer.
+- 4 plants, 2 seeds, 5 arms, and the unchanged generic prompt at both seeds: **42 Turbo images, about 4 min of generation** at 6.1 s each, plus loading. No training.
+- Plants: clearly drawn by name, absent in generic images, withheld from the fit, and with at least three tokens. With one or two tokens the second arm contains the answer. Where earlier images do not show that a plant is drawn by name and absent otherwise, the exact-state arm and the generic images decide it. A plant that fails either check gives no information about the other arms. Two generic images show only a frequent plant, not a rare one.
 - If the matched trainings give a usable constructor for route A, its output for the same plants is a sixth arm (8 images). A and B then meet in the same images.
 - Judge the plant, the preserved scene, hybrids and quality separately. Labels blind to the arm.
 
