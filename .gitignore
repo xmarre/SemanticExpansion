@@ -18,3 +18,4 @@ dist/
 *.npy
 *.pdf
 !results/**/distances.npz
+!results/krea2-latent-kinds/positions.block10-step2.npz

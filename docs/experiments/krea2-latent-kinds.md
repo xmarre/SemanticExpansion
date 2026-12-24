@@ -1,6 +1,6 @@
 # Are other plants already weakly present in a generic run?
 
-Status: stage 1 is approved, alone and without new images. Nothing has been measured yet. The later stages are not approved.
+Status: stage 1 was run without new images and stopped by its rule: [not detectable with these data](../results/krea2-latent-kinds.md). The later stages are not permitted by that result. The text below is the protocol as fixed before the measurement.
 
 **Result of the analysis: no inexpensive experiment separates the three explanations below.** A narrow form of the first one can be tested in stages. Its first stage needs no new image and can only stop the line or permit the next stage.
 
@@ -107,4 +107,6 @@ Stage 2 and stage 3 each need their own approval and a protocol that is fixed af
 
 ## Recommendation
 
-Do not start another image campaign for this question now. If the question is worth pursuing, run stage 1 alone. It is the cheapest step that can end the line, and it cannot by itself select an architecture.
+Before the measurement: do not start another image campaign for this question, and run stage 1 alone as the cheapest step that can end the line.
+
+After it: stage 1 failed its calibration, so this line of linear projection ends here.
