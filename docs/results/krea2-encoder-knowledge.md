@@ -22,7 +22,7 @@
 | `chat-ask-other` | 98% | 30% | 4 | 77% | 2.1 | pass, narrow |
 
 - **Knowledge: shown.** The list gives 13 valid identities in the median category. The model accepts 92% of the listed names and rejects 94% of names of another category.
-- **Choice: narrow.** Asked for one member, it gives a valid kind in 90 to 98% of draws, but about 2 to 3 effective identities. 128 of 128 answers for a two-wheeled vehicle are `bicycle`, and 127 of 128 for a pasta shape are `spaghetti`.
+- **Choice: narrow.** Asked for one member, it gives a valid kind in 90 to 98% of draws, but about 2 to 3 effective identities. With `krea-ask`, 128 of 128 answers for a two-wheeled vehicle are `bicycle`, and 127 of 128 for a pasta shape are `spaghetti`.
 - **Access: open, but it depends on the request.** The fixed reading for `krea-cue` is "one dominant kind after a fixed request at the place of the slots". One of four wordings is varied, just below the 50% limit.
 - **Krea 2's system text is not the barrier.** With and without it, the results are similar for the cue (34% and 39%) and for the instruction (90% and 92%).
 - **Without a request, almost nothing is chosen** (8%).

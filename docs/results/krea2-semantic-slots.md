@@ -83,7 +83,7 @@ The process itself used at most 14.1 GB allocated and 18.5 GB reserved. The larg
 - **The three comparison arms are not recommended now.** `encoder-adapter-half` compares two values near zero on unseen categories, so it cannot show whether more categories help. `direct` can only store lists. `encoder-inputs` cannot store a list for each category and stays the only informative one, but it costs about an hour and has no positive sign.
 - **The open premise was the encoder itself.** The design assumes that the frozen language model can supply kinds of an unseen category.
 
-**This premise is now measured: [the encoder knows many kinds and chooses few](krea2-encoder-knowledge.md).** That result holds the current recommendation. The plan before it was: Let the frozen encoder continue generic prompts of the 12 development categories with its own output matrix, which is [present in the local file](../architecture/frozen-text-encoder.md). Count valid and different kinds against the lists. No training, no images, no download. Estimate: below 10 minutes on the GPU. [Protocol](../experiments/krea2-encoder-knowledge.md).
+**This premise is now measured: [the encoder knows many kinds and chooses few](krea2-encoder-knowledge.md).** That result holds the current recommendation. The plan before it was to let the frozen encoder continue generic prompts of the 12 development categories with its own output matrix, which is [present in the local file](../architecture/frozen-text-encoder.md). Count valid and different kinds against the lists. No training, no images, no download. Estimate: below 10 minutes on the GPU. [Protocol](../experiments/krea2-encoder-knowledge.md).
 
 | Outcome | Consequence |
 |---|---|

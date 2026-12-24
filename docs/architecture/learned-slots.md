@@ -16,7 +16,7 @@ Can a small trained module add a specific, valid kind to a generic Krea 2 prompt
 | 102 categories are enough | Open. Not separable from a missing general operation |
 | The frozen encoder knows the kinds | Confirmed later, see below |
 
-**What changes.** The loss names the answer for each training category. That is enough to store a list, and nothing in it rewards the use of the encoder's own knowledge. More steps or a larger adapter address neither point. 
+**What changes.** The loss names the answer for each training category. That is enough to store a list, and nothing in it rewards the use of the encoder's own knowledge. More steps or a larger adapter address neither point.
 
 ### What the frozen encoder can supply
 
