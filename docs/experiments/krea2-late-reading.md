@@ -56,13 +56,14 @@ Steps 0 to 1 read the unchanged generic text, so the image starts as `tropical p
 | Works | At least 5 with a new kind that is not in `seen`, at least 3 such kinds, and none in more than half. `none` must also beat `random` (one-sided exact McNemar test, p < 0.05), otherwise `unspecific` |
 | Undecided | Everything else |
 
-An arm is not usable if 8 or more images are hybrid or malformed, or if 8 or more do not keep the category even in part. The control is weak or too strong by the limits of the composition test, applied to the final latents. A gain over it then stays undecided.
+An arm is not usable if 8 or more images are hybrid or malformed, or if 8 or more do not keep the category even in part. The control is weak or too strong by the limits of the composition test, applied to the final latents. A gain over it then stays undecided. The same holds if `random` is not usable.
 
 | `none` shows | Reading | Next step |
 |---|---|---|
 | Works | Reading the category in the later steps holds the default in place, and the image side has other kinds to offer | Find the smallest reduction of that reading: which tokens, blocks and steps. This would be a mechanism without training and without names |
-| No new kind, and the default plant is gone in at least 8 images | The text brings the default, and the image side offers no other listed kind in this setup | The choice has to come from text states that carry an identity and differ between images. Candidate 2 or a learned source then become the question |
+| No new kind, the default plant is gone in at least 8 images, and at least 8 images keep the category and show a plant that is confirmed to a genus | The text brings the default, and the image side offers no other listed kind in this setup | The choice has to come from text states that carry an identity and differ between images. Candidate 2 or a learned source then become the question |
 | No new kind, and the default plant stays in at least 9 images | The first two steps also fix the default. With the composition result, each window is enough by itself | A mechanism that acts in one window only cannot remove the default |
+| No new kind, the default plant is gone in at least 8 images, and fewer than 8 images show such a plant | Inconclusive. The model may need text to finish any kind of plant | Do not count this as evidence against the image side |
 | Unspecific or undecided | No claim | Report all counts. No more seeds without a specific causal question |
 
 **Expectation, stated before the run:** probably no gain. The default plant or unidentified foliage is more likely.
@@ -71,5 +72,6 @@ An arm is not usable if 8 or more images are hybrid or malformed, or if 8 or mor
 
 - 0 of 16 allows a true rate of up to 17%.
 - `none` removes the category and changes the suffix rows together. Only a success would justify separating them.
+- `random` keeps the category: its category rows still have a cosine of about 0.7 to the original state, at about 1.4 times its length. It also keeps all rows open, and `none` closes three. A gain of `none` over `random` therefore does not separate the missing category from the smaller number of rows. A control with random rows in place of the category would, and is only worth its cost after a success.
 - An empty prompt is unusual for Turbo without guidance. A decline in quality would limit the reading.
 - A failure would not show that the image rows hold no information about other kinds. It holds for this start, these steps, Turbo and one category.
