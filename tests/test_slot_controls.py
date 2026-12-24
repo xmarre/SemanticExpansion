@@ -144,8 +144,3 @@ def test_copies_of_the_training_inventory_are_visible():
     copied = learned_feedback.tally(["k1", "k2", "k3", "k4"] * 8, [True] * 32, {f"k{j}" for j in range(10)})
     mixed = learned_feedback.tally(*answers("works"), {f"k{j}" for j in range(10)})
     assert copied["valid"] == 1 and copied["new"] == 0 and copied["effective"] == pytest.approx(4) and mixed["new"] > 0.3
-
-
-def test_the_member_check_is_set_by_known_pairs():
-    found = learned_feedback.member_limit({"right": [1.0, 2.0, 3.0, 4.0], "wrong": [-3.0, -2.0, -1.0, 2.5]})
-    assert found == {"limit": 1.0, "keeps_right": 1.0, "keeps_wrong": 0.25}

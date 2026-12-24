@@ -219,7 +219,8 @@ def lists(args, encoder: train.Encoder, settings: Settings, clock: Clock, log: C
     member = Member(encoder, need=clock.need)
     known = member([(p.category, p.name) for p in supervision.pairs()])
     save("controls.json", [[p, n, s] for (p, n), s in known.items()])
-    used = [p for p in order if p in choices or p not in set(asked)]
+    waiting = set(asked) - set(choices)
+    used = [p for p in order if p not in waiting]
     scores: dict[tuple[str, str], float] = {}
     for k in range(0, len(used), size):
         scores |= member([(p, n) for p in used[k : k + size] for n in (*where_from[p], *(x for found in choices.get(p, {}).values() for x in found))])
