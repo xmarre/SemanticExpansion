@@ -97,6 +97,69 @@ Entropy and concentration are not defined well when generic images hold almost n
 
 Do not pool wordings, and repeat the verdict with probable labels included.
 
+## Counting rules for interventions
+
+These rules apply to every analysis that is fixed from contract version 2.0 on. Earlier protocols keep their own rule, and a corrected count stands beside the original one.
+
+### Donors do not count
+
+A donor is a concept or name whose text or states reached the image, in any step and at any site. It cannot show that the mechanism found something new.
+
+- Neither the donor nor any member of its family counts as a new concept in that image. This holds for listed concepts and for open-vocabulary names.
+- The family is the botanical family for plants (`semantic_expansion/contracts/families.tropical-plants.json`) and the `group` of the concept in other hierarchies. A donor without an entry stops the check. Pineapple, for example, belongs to the bromeliads.
+- `contract.new_concepts` returns three counts: all, without the donor, and without the donor family. **The last one decides.** Report the others beside it, because a family is a broad unit: durian also excludes cacao and hibiscus.
+- An arm that is meant to supply no listed concept lists its texts in `name_free_texts`. The plan check refuses a text with the name of a listed concept or of a known relative. It knows only the names in the contract files, so read the texts as well.
+- The exclusion applies per image. A donor of one image can count in an image that did not receive it.
+
+### Two readings, two verdicts
+
+Run the same rule on confirmed labels and on confirmed-plus-probable labels. Report both verdicts side by side and state when they differ. The plan names the reading that decides before any image exists.
+
+### Independent properties stay independent
+
+Report these properties of an arm or control as separate values, each with its count and its limit:
+
+| Property | Example of a value |
+|---|---|
+| Strength | Distance of the image latents, relative to the treated arm |
+| Damage | Images without good quality, hybrids, malformed plants |
+| Category | Images that keep the category |
+| Coverage | Images with new concepts |
+
+A control can be weak and damaging at once. One label such as `weak` that replaces the others hides this, and it can turn a control that failed twice into one that failed once. If a rule needs one word, it lists every limit that was crossed.
+
+### Scripted verdicts and corrections
+
+- The analysis code applies the fixed rule to the unchanged labels, and its verdict stays in the results.
+- A correction found after the run is a second, named output with its reason, the affected images and its own verdict. It never overwrites the first one.
+- The text of a result says which verdict is effective and why. A correction that exists only in prose is not enough: the code must reproduce it.
+- A correction that is made after the outcome was known is exploratory. It can weaken a claim, and it cannot create a confirmatory one.
+
+## Seeds
+
+`semantic_expansion/contracts/seeds.json` is the registry of image seeds.
+
+| Seeds | Purpose | State |
+|---|---|---|
+| 0 to 39 | Development | Used, outcomes known |
+| 40 to 47 | Calibration | Used for activations, no images |
+| 48 to 63 | Development | Claimed by the full baseline profile, not run |
+| 1000 to 1015 | Calibration | Used for activations, no images |
+| 2000 to 2015 | Confirmatory | Reserved for Stage 0, first stage |
+| 2016 to 2047 | Confirmatory | Reserved for Stage 0, confirmation of selected arms |
+| 2048 to 2099 | Confirmatory | Reserved for later tests |
+| 2100 to 2103 | Calibration | Reserved for Stage 0 setup and strength |
+| 2104 to 2199 | Development | Reserved for later runs |
+| 3000 to 3127 | Held-out | Reserved for one frozen candidate |
+
+- A seed outside the table is not free. Register it first.
+- Arms of one experiment share seeds on purpose, so that they can be compared as pairs. A development run may also pair with the seeds of an earlier experiment, and names it in `paired_with`.
+- A confirmatory or held-out result needs seeds whose images nobody has seen. After the run, the state changes to `used`.
+- An arm that is selected because of its result on some seeds is confirmed on other seeds. Do not pool both sets for the confirmatory test.
+- New seeds alone do not make a test independent. Prompts, concepts, thresholds and the choice of site were developed on the older seeds, and a result with the same plants says nothing about other plants.
+- The registry holds the seeds that committed files name. A run that was never committed is not visible to it.
+- Seeds of added states and random directions are a separate namespace. Record them beside the image seed.
+
 ## Acceptance of a mechanism
 
 Observational results show that a gap exists. They do not select a mechanism. Selection or training of an adapter needs a causal intervention that raises coverage under this protocol.

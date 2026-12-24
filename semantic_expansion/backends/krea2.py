@@ -101,6 +101,21 @@ def split_sigmas(sigmas: torch.Tensor, boundary: float) -> tuple[torch.Tensor, t
     return torch.cat([sigmas[sigmas > edge], edge]), torch.cat([edge, sigmas[sigmas < edge]])
 
 
+def handover_segments(first: torch.Tensor, second: torch.Tensor, steps: int) -> list[torch.Tensor]:
+    """Cut the schedule ``first`` at the ends of the first ``steps`` steps of ``second``.
+
+    Every boundary is inserted into ``first`` as an extra sigma, so no boundary is moved to a neighboring step. Runs
+    with different ``steps`` therefore share their trajectory exactly up to the smaller hand-over.
+    """
+    if not 1 <= steps < len(second) - 1:
+        raise ValueError(f"the hand-over must leave both models at least one step, got {steps}")
+    segments, rest = [], first
+    for boundary in second[1 : steps + 1]:
+        head, rest = split_sigmas(rest, float(boundary))
+        segments.append(head)
+    return segments
+
+
 @dataclass(frozen=True)
 class TextConditioning:
     embeds: torch.Tensor

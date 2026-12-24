@@ -19,6 +19,17 @@ These rules turn an image into label levels for the concepts of one hierarchy. T
 - Record visible kinds that are not listed in `note`, for example a fern on the ground.
 - Feather palm fronds without fruit make coconut palm ambiguous. A whole palm whose crown and ringed trunk have the coconut form makes it probable.
 
+## Blinding and what the labeler knew
+
+- `blind` is true only when the labeler did not know the prompt, arm and judge scores of the image. Labels with `blind: false` never decide a confirmatory verdict.
+- Record in the note of the label set what the labeler knew: the hypothesis, earlier results on the same concepts or seeds, and images that were recognized from another set. A labeler who read results of the same arms is not blind to later images of these arms, even when the files are shuffled.
+- Commit the labels, or send their hash, before the key is applied. A second pass over the same images is a new label set and keeps the first one.
+- When the visible content reveals the arm, for example a library behind the plants, say so. Shuffling does not make such a comparison blind.
+
+## Open naming
+
+Before the listed concepts are scored, name every conspicuous plant in `extra.plants`, listed or not, with its level and the rank of the name (genus or family). Intervention images can show kinds that no list foresees. A closed list alone turns them into absences. Give every new name a family in the contract before the analysis.
+
 ## Morphology and prominence
 
 These two fields in `extra` are separate from the label levels. They never raise or lower a level, and they do not replace `hybrid`.
