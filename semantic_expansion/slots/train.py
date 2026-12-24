@@ -16,7 +16,8 @@ import math
 import sys
 import time
 from collections import Counter, defaultdict
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterator, Sequence
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
@@ -34,6 +35,8 @@ from semantic_expansion.slots.statistics import Moments, summary
 OTHER_CONTEXT = "a quiet library"
 # Semantic seeds are not image seeds. Training draws below this value and evaluation from it upwards.
 FIRST_EVALUATION_SEED = 1_000_000
+# Steps between two saved states of an unfinished training.
+SAVE_EVERY = 100
 
 
 @dataclass(frozen=True)
@@ -194,6 +197,7 @@ class Trainer:
         self.lengths = name_lengths(rows, self.categories)
         # The prompt is read without the adapter, so its cache never changes during training.
         self.caches: dict[str, list] = {}
+        self.initial = self.learned()
 
     def slots(self, wording: str, prompt: torch.Tensor, seeds: torch.Tensor, count: int) -> torch.Tensor:
         """Standardized slot states, ``(seeds, count, dim)``."""
@@ -241,13 +245,29 @@ class Trainer:
         check: Callable[[int], None] | None = None,
         record: Callable[[dict], None] = lambda _: None,
         limit_minutes: float = math.inf,
-    ) -> None:
-        """Train. ``record`` receives loss, gradient norm, speed and memory of every 10 steps."""
-        s, started = self.settings, time.monotonic()
+        save: Callable[[dict], None] | None = None,
+        resume: dict | None = None,
+    ) -> dict:
+        """Train and return the seconds spent on training, checks and saving.
+
+        ``record`` receives loss, gradient norm, speed and memory of every 10 steps. ``save`` receives a state every
+        ``SAVE_EVERY`` steps, and ``resume`` continues from it with the same batches. The limit counts all the time,
+        including the time before an interruption.
+        """
+        s, times = self.settings, {"training": 0.0, "checks": 0.0, "saving": 0.0}
         parameters = [p for p in self.module.parameters() if p.requires_grad]
         optimizer, choose = self.optimizer(), torch.Generator().manual_seed(s.seed)
+        first = 0
+        if resume:
+            if resume["settings"] != asdict(s):
+                raise ValueError("the saved state belongs to other settings")
+            self.load(resume["module"])
+            optimizer.load_state_dict(resume["optimizer"])
+            choose.set_state(resume["batches"])
+            first, times = resume["step"], dict(resume["seconds"])
+        started = time.monotonic() - sum(times.values())
         clock, losses, norms = gradients.Clock(self.encoder.device), [], []
-        for step in range(s.steps):
+        for step in range(first, s.steps):
             losses.append(self.accumulate(choose))
             if not math.isfinite(losses[-1]):
                 raise FloatingPointError(f"the loss is not finite in step {step}")
@@ -257,6 +277,7 @@ class Trainer:
             done = step + 1
             if done % 10 == 0 or done == s.steps:
                 part = clock.read()
+                times["training"] += part["seconds"]
                 record({"step": done, "loss": sum(losses) / len(losses), "gradient_norm": sum(norms) / len(norms),
                         "gradient_norm_max": max(norms), "steps_per_second": len(losses) / part.pop("seconds"), **part})  # fmt: skip
                 clock, recent, losses, norms = gradients.Clock(self.encoder.device), sum(losses) / len(losses), [], []
@@ -266,8 +287,40 @@ class Trainer:
                 if done >= 100 and spent / done * s.steps > 60 * limit_minutes:
                     raise TimeoutError(f"the run would take {spent / done * s.steps / 60:.0f} min, more than {limit_minutes:.0f}")
             if check and done % s.check_every == 0:
+                begun = time.monotonic()
                 check(done)
+                times["checks"] += time.monotonic() - begun
                 clock = gradients.Clock(self.encoder.device)
+            if save and (done % SAVE_EVERY == 0 or done == s.steps):
+                begun = time.monotonic()
+                save({"settings": asdict(s), "step": done, "module": self.learned(), "optimizer": optimizer.state_dict(),
+                      "batches": choose.get_state(), "seconds": dict(times)})  # fmt: skip
+                times["saving"] += time.monotonic() - begun
+                clock = gradients.Clock(self.encoder.device)
+        return times
+
+    def learned(self) -> dict[str, torch.Tensor]:
+        """The module without the frozen encoder layers inside the adapters."""
+        return {k: p.detach().cpu().clone() for k, p in self.module.state_dict().items() if ".base." not in k}
+
+    def load(self, state: dict[str, torch.Tensor]) -> None:
+        left = self.module.load_state_dict(state, strict=False)
+        if left.unexpected_keys or any(".base." not in k for k in left.missing_keys):
+            raise ValueError(f"the saved module does not match the arm: {left}")
+
+    @contextmanager
+    def without_adapter(self) -> Iterator[None]:
+        """Leave only the learned input vectors and the frozen encoder."""
+        kept = [a.up.detach().clone() for a in self.module.adapters]
+        with torch.no_grad():
+            for a in self.module.adapters:
+                a.up.zero_()
+        try:
+            yield
+        finally:
+            with torch.no_grad():
+                for a, up in zip(self.module.adapters, kept):
+                    a.up.copy_(up)
 
     @torch.no_grad()
     def draw(self, category: str, seeds: int = 64) -> dict[int, torch.Tensor]:
@@ -608,6 +661,35 @@ def report(rows: dict, trainer: Trainer, judge: Judge, splits: Sequence[str]) ->
     return out
 
 
+def parts(rows: dict, trainer: Trainer, judge: Judge, splits: Sequence[str]) -> dict:
+    """What each part of the module adds. A description only; it never changes the verdict.
+
+    ``without_adapter`` keeps the trained input vectors. They were trained together with the adapter, so this shows what
+    the trained module loses, and not what input vectors that are trained alone could reach. ``start`` is the module
+    before training: the frozen encoder with almost constant input vectors.
+    """
+    groups_ = {"seen": trainer.categories[:12], **{s: [c for c, r in rows.items() if r["split"] == s] for s in splits}}
+
+    def measure(t: Trainer) -> dict:
+        found = {}
+        for name, categories in groups_.items():
+            table = judge.table(t.draw, categories)
+            means = {k: sum(v[k] for v in table.values()) / len(table) for k in ("hit_rate", "names", "unlisted_rate", "on_category")}
+            found[name] = {**means, **judge.describe(t.draw, categories)["mean"]}
+        return found
+
+    out = {"trained": measure(trainer)}
+    with trainer.without_adapter():
+        out["without_adapter"] = measure(trainer)
+    learned = trainer.learned()
+    trainer.load(trainer.initial)
+    try:
+        out["start"] = measure(trainer)
+    finally:
+        trainer.load(learned)
+    return out
+
+
 class OrderError(RuntimeError):
     """A command would break the order that the protocol fixes."""
 
@@ -640,6 +722,13 @@ def check_order(command: str, arm: str, final: bool, arms: dict, out: Path) -> N
         raise OrderError(f"{first} has not learned its training categories, so {arm} would explain nothing")
     if final and not trained(arm):
         raise OrderError(f"{arm} has not learned its training categories in the evaluation without --final")
+
+
+def note_time(out: Path, arm: str, command: str, **seconds: float) -> None:
+    """Add the duration of one command, in seconds, to ``<arm>.times.json``."""
+    file = out / f"{arm}.times.json"
+    entries = json.loads(file.read_text()) if file.exists() else []
+    file.write_text(json.dumps([*entries, {"command": command, **seconds}], indent=1))
 
 
 def describe_run(args: argparse.Namespace) -> dict:
@@ -687,6 +776,7 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=Path("runs/krea2-semantic-slots"))
     parser.add_argument("--final", action="store_true", help="read the unseen test categories, once per finished arm")
     parser.add_argument("--limit-minutes", type=float, default=60, help="stop training after 100 steps if it would take longer")
+    parser.add_argument("--resume", action="store_true", help="continue an interrupted training from its saved state")
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
     plan = json.loads(args.plan.read_text("utf-8"))
@@ -726,6 +816,7 @@ def main() -> int:
         except OrderError as error:
             log(f"refused: {error}")
             return 1
+    begun = time.monotonic()
     text = krea2.TextEncoder.load(args.text_encoder, args.tokenizer, args.device)
     encoder = Encoder(text, load_fusion(args.weights, args.device))
     if args.command == "encode":
@@ -751,32 +842,46 @@ def main() -> int:
         log(f"stop: {'; '.join(result['failures'])}" if result["failures"] else "done, gradients are correct")
         return 1 if result["failures"] else 0
     trainer = Trainer(Settings(**arms[args.arm]), encoder, rows)
+    loaded = time.monotonic() - begun
     file = args.out / f"{args.arm}.pt"
     judge = Judge(rows, trainer.settings.slots)
     if args.command == "train":
-        history = []
+        saved = file.with_suffix(".resume.pt")
+        if saved.exists() and not args.resume:
+            raise FileExistsError(f"{saved.name} exists; continue with --resume, or move the earlier run to another folder")
+        resume = torch.load(saved, map_location="cpu", weights_only=True) if args.resume else None
+
+        def earlier(kind: str) -> list[dict]:
+            found = args.out / f"{args.arm}.{kind}.json"
+            return [r for r in json.loads(found.read_text()) if r["step"] <= resume["step"]] if resume and found.exists() else []
+
+        history = earlier("history")
 
         def check(step: int) -> None:
             result = report(rows, trainer, judge, ["dev"])
             history.append({"step": step, "seen_hit_rate": result["seen_hit_rate"], **result["dev"]["verdict"]})
-            torch.save({k: p.detach().cpu() for k, p in trainer.module.state_dict().items() if ".base." not in k}, file.with_suffix(f".{step}.pt"))
+            torch.save(trainer.learned(), file.with_suffix(f".{step}.pt"))
             (args.out / f"{args.arm}.history.json").write_text(json.dumps(history, indent=1))
 
-        curve: list[dict] = []
+        curve = earlier("curve")
 
         def record(row: dict) -> None:
             curve.append(row)
             (args.out / f"{args.arm}.curve.json").write_text(json.dumps(curve))
 
-        trainer.fit(log, check, record, args.limit_minutes)
+        def save(state: dict) -> None:
+            # A stop during the write leaves the earlier state complete.
+            part = saved.with_suffix(".part")
+            torch.save(state, part)
+            part.replace(saved)
+
+        note_time(args.out, args.arm, "train", load=loaded, **trainer.fit(log, check, record, args.limit_minutes, save, resume))
         best = max(history, key=lambda h: (h["hit_rate"], h["median_names"], h["seen_hit_rate"], -h["step"]))
         file.with_suffix(".json").write_text(json.dumps({"best_step": best["step"]}))
         return 0
     step = json.loads(file.with_suffix(".json").read_text())["best_step"]
-    # Only the frozen encoder layers inside the adapters may be missing from the file.
-    left = trainer.module.load_state_dict(torch.load(file.with_suffix(f".{step}.pt"), weights_only=True), strict=False)
-    if left.unexpected_keys or any(".base." not in k for k in left.missing_keys):
-        raise ValueError(f"{file.stem} does not match the arm: {left}")
+    trainer.load(torch.load(file.with_suffix(f".{step}.pt"), weights_only=True))
+    clock = gradients.Clock(encoder.device)
     if args.final:
         (args.out / "final-settings.json").write_text(json.dumps(arms, indent=1))
     result = {"commit": generate.code_state(contract.ROOT)[0], **report(rows, trainer, judge, ["near", "far"] if args.final else ["dev"])}
@@ -785,8 +890,10 @@ def main() -> int:
         torch.save({c: trainer.draw(c) for c in kept}, args.out / f"{args.arm}.final-states.pt")
     if trainer.settings.form == "encoder":
         names = torch.load(args.out / "tap-statistics.pt", weights_only=True)["name"]
+        result["parts"] = parts(rows, trainer, judge, ["near", "far"] if args.final else ["dev"])
         result["taps"] = tap_fit(trainer, [c for c, row in rows.items() if row["split"] == "dev"], names)
     (args.out / f"{args.arm}.{'final' if args.final else 'dev'}.json").write_text(json.dumps({"step": step, **result}, indent=1))
+    note_time(args.out, args.arm, "evaluate --final" if args.final else "evaluate", load=loaded, **clock.read())
     log(f"done, hit rate on seen categories {result['seen_hit_rate']:.0%}, trained: {result['trained']}")
     return 0
 

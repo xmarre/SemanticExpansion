@@ -19,7 +19,7 @@ Does a small module, trained on names from some categories, produce states of se
 | B2 | The other three arms, only if B1 learned its training categories | 0 | 45 to 100 min | Why does B1 pass or fail? |
 | C | Image panel, only after a pass | 192 | about 20 min | Do the states work in Turbo, and better than a phrase? |
 
-**The first part is A and B1: 30 to 60 min.** It is complete in itself. B2 only explains its result. Measured: A took 7 min, and B1 was projected at 62 min of training alone. Each command writes the time that is left to `progress.txt`. `train` stops by itself after 100 steps if it would take more than 60 min.
+**The first part is A and B1: 30 to 60 min.** It is complete in itself. B2 only explains its result. Measured: A took 7 min, and B1 was projected at 62 min of training alone. Each command writes the time that is left to `progress.txt`. `train` stops by itself after 100 steps if it would take longer than `--limit-minutes`.
 
 A and B do not depend on Stage 0 and can run before, after or between its parts. They must not share the GPU with an image run. C can also run before Stage 0, but its comparison with other methods needs the Stage 0 result.
 
@@ -100,6 +100,12 @@ python -m semantic_expansion.slots.train train    --arm encoder-adapter <files>
 python -m semantic_expansion.slots.train evaluate --arm encoder-adapter <files>          # development categories
 python -m semantic_expansion.slots.train evaluate --arm encoder-adapter --final <files>  # unseen test categories, once
 ```
+
+**Time.** The project owner allows one run with 90 minutes in total for training and both evaluations. Training gets at most 75 min (`--limit-minutes 75`), and the rest is for the evaluations. `encoder-adapter.times.json` lists loading, training, checks, saving and evaluation apart.
+
+**Interruption.** Every 100 steps, `train` saves module, optimizer, step and random state to `encoder-adapter.resume.pt`. `--resume` continues from there. On a CPU with tiny models, the resumed run is bit-identical to an uninterrupted one. On the GPU this is not tested. Saving changes no result.
+
+**What the module adds.** Both evaluations also read the module with its adapter switched off, and the module before training (`parts`). These values describe the result and do not enter a verdict. The adapter and the input vectors were trained together, so the first form does not replace the arm `encoder-inputs`.
 
 The checkpoint is chosen every 500 steps on the 12 development categories. Settings may change only on that evidence, and only before the first `--final`. `--final` reads the 12 near and 12 far categories once for each arm.
 

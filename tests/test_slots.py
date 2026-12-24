@@ -1,5 +1,6 @@
 """Contract tests for learned slots on tiny random models and synthetic states. They say nothing about Krea 2."""
 
+import copy
 import json
 from functools import partial
 from pathlib import Path
@@ -412,6 +413,49 @@ def test_order_of_the_commands(tmp_path):
     order("train", "second")
 
 
+@pytest.mark.parametrize("settings", [dict(form="encoder", rank=2), dict(form="direct")])
+def test_a_resumed_training_equals_an_uninterrupted_one(encoder, settings, monkeypatch, tmp_path):
+    monkeypatch.setattr(train, "SAVE_EVERY", 10)
+    rows = train.encode(encoder, tiny_splits(), log=lambda _: None)
+    # The adapter wraps the layers of the encoder, so every run needs its own copy.
+    fresh = lambda: train.Trainer(train.Settings(steps=30, categories=2, seeds=8, rate=3e-3, **settings), copy.deepcopy(encoder), rows)  # noqa: E731
+    plain, whole, first, second = fresh(), fresh(), fresh(), fresh()
+    curves = {name: [] for name in ("plain", "whole", "first", "second")}
+    strip = lambda curve: [(r["step"], r["loss"], r["gradient_norm"]) for r in curve]  # noqa: E731
+    plain.fit(lambda _: None, None, curves["plain"].append)
+    whole.fit(lambda _: None, None, curves["whole"].append, save=lambda state: None)
+
+    def save(state):
+        torch.save(state, tmp_path / "state.pt")
+        if state["step"] == 20:
+            raise KeyboardInterrupt
+
+    with pytest.raises(KeyboardInterrupt):
+        first.fit(lambda _: None, None, curves["first"].append, save=save)
+    state = torch.load(tmp_path / "state.pt", weights_only=True)
+    times = second.fit(lambda _: None, None, curves["second"].append, resume=state)
+    assert strip(curves["plain"]) == strip(curves["whole"]) == strip(curves["first"] + curves["second"])
+    for a, b, c in zip(plain.learned().values(), whole.learned().values(), second.learned().values(), strict=True):
+        assert torch.equal(a, b) and torch.equal(a, c)
+    assert times["training"] > state["seconds"]["training"] > 0
+    with pytest.raises(ValueError, match="other settings"):
+        fresh().fit(lambda _: None, resume={**state, "settings": {}})
+
+
+def test_parts_leave_the_trained_module_unchanged(encoder, monkeypatch):
+    monkeypatch.setattr(train.Judge, "_margin", lambda self: 0.6)
+    rows = train.encode(encoder, tiny_splits(), log=lambda _: None)
+    trainer = train.Trainer(train.Settings(form="encoder", rank=2, steps=10, categories=2, seeds=8, rate=3e-3, adapter_rate=3e-2), encoder, rows)
+    trainer.fit(lambda _: None)
+    before, category = trainer.learned(), trainer.categories[0]
+    full = trainer.draw(category)
+    with trainer.without_adapter():
+        assert any(not torch.equal(a, b) for a, b in zip(full.values(), trainer.draw(category).values()))
+    found = train.parts(rows, trainer, train.Judge(rows, 4), ["dev"])
+    assert set(found) == {"trained", "without_adapter", "start"} and set(found["start"]) == {"seen", "dev"}
+    assert all(torch.equal(before[k], v) for k, v in trainer.learned().items())
+
+
 def test_commands_run_and_reload_the_chosen_step(encoder, monkeypatch, tmp_path):
     import sys
 
@@ -440,6 +484,8 @@ def test_commands_run_and_reload_the_chosen_step(encoder, monkeypatch, tmp_path)
         monkeypatch.setattr(sys, "argv", ["train", *command, *common])
         assert train.main() == 0
     assert train.main() == 1, "the unseen categories are read once"
+    assert [e["command"] for e in json.loads((tmp_path / "x.times.json").read_text())] == ["train", "evaluate", "evaluate --final"]
+    assert set(json.loads((tmp_path / "x.final.json").read_text())["parts"]["trained"]) == {"seen", "near", "far"}
     assert {"run.json", "gate.json", "baselines.dev.json", "tap-statistics.json", "tap-statistics.pt", "gradients.json", "x.curve.json", "x.final-states.pt"} <= {p.name for p in tmp_path.iterdir()}
     assert json.loads((tmp_path / "x.dev.json").read_text())["step"] in (10, 20)
     assert set(json.loads((tmp_path / "x.final.json").read_text())) >= {"near", "far"}
