@@ -2,6 +2,8 @@
 
 Protocol for one training campaign on stored states. Limit: 25 minutes of GPU time for loading, both trainings and evaluation. No selector training, no images, no new text.
 
+Result: [krea2-constructor-widths.md](../results/krea2-constructor-widths.md).
+
 ## Question
 
 The first training ([result](../results/krea2-learned-feedback-training.md)) rebuilt unseen names that are nearest to the right name in 90 to 93%, but far from it in absolute terms, and the encoder could read almost none of them. Does the input of 128 values cause this, or does the constructor with its four rows?
@@ -70,4 +72,5 @@ python -m semantic_expansion.slots.widths limits --base <first training> --out <
 python -m semantic_expansion.slots.widths losses --base <first training> --out <new folder>
 python -m semantic_expansion.slots.widths run    --base <first training> --out <new folder> --text-encoder ... --weights ... --tokenizer ... --minutes 24.5
 python -m semantic_expansion.slots.widths read   --out <new folder>
+python -m semantic_expansion.slots.widths closed --base <first training> --out <new folder>
 ```

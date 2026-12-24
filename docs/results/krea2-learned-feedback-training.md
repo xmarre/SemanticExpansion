@@ -197,6 +197,8 @@ A closed-form rule predicts the states of a name directly from its code, without
 
 ## Recommended next experiment
 
+*Done. Result: [krea2-constructor-widths.md](krea2-constructor-widths.md). More input helps, but no width rebuilds unseen names by its fixed rule.*
+
 **Can four input rows make the encoder hold a *new* name at all, if the input is rich enough?** Train the constructor alone, twice, with a code of 512 values and with the complete pooled states. Names, splits, steps (2,000), loss and evaluation stay. The constructor of this run is the third point. No selector, no new text, no images. Estimate: 14 to 18 min of GPU time, from 5.6 min for each training here. The stored states are reused.
 
 | Result for new names | Meaning | Then |

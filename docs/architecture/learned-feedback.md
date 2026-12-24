@@ -86,6 +86,8 @@ Earlier values for names used the *correct* tokens before each predicted token. 
 
 ## Objectives
 
+**Measured faults of this section** ([constructor widths](../results/krea2-constructor-widths.md)): the selector must predict 144 bits where a kind needs 13, and in new contexts it predicts hardly more than the first of 24 levels. The constructor was trained with a code error of 0.15 on average, and the codebook adds 0.43 to 0.54. The leading change is a structured code: a few levels choose, and the detail is a function of them. It is not implemented.
+
 `h` is the relative expectation, `c` a unit code, `R(c)` the four rows, `F` the standardized fused states after the second pass, `T_n` the teacher states of name `n` after the same prompt.
 
 **Constructor**, for a batch of 8 categories with 8 names, `B = 64`:
