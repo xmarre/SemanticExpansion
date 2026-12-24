@@ -47,20 +47,21 @@ The labels themselves were always written on PR 1 with the current rules, so no 
 
 A branch passes when `python -m semantic_expansion.contract files` prints `ok` and its version equals that of PR 1.
 
-## Known conflicts
+## State after the corrections
 
-A trial merge without any change to the branches shows two places:
+| Branch | Revision | Contract | Lacks from PR 1 | Lacks from PR 2 |
+|---|---|---|---|---|
+| PR 2 | `7e48f6c` | 2.1, files equal | documents only | – |
+| PR 3 | `962263a` | 2.1, files equal | documents only | nothing |
+| PR 4 | `bc0d8b0` | 2.1, files equal | documents only | nothing |
 
-| Merge | File | Resolution |
-|---|---|---|
-| PR 2 into PR 3, and PR 3 with PR 4 | `README.md` of `place-context`, `place-strength` and `place-tokens` in `results/krea2-swaps/` | Take the version of PR 1, which owns the label descriptions and holds the additions of PR 3 |
-| PR 2 into PR 4 | `semantic_expansion/baseline.py` | Keep both: the `scene-settings` profile with `phrases` of PR 4, and the sampling arms and contract check of PR 2 |
-
-All other files merge without conflict. `.gitignore` on PR 4 allows two kinds of `.npz` result files and must keep these lines.
+- Two conflicts had to be resolved on the dependent branches: three `README.md` files in `results/krea2-swaps/` (the version of PR 1 holds) and `semantic_expansion/baseline.py` (PR 4 keeps its `scene-settings` profile beside the sampling arms of PR 2).
+- **Trial join of all four branches at these revisions:** no conflict. The file check and the seed check pass. 308 tests pass and one fails. The failing test, `test_all_arms_run_in_one_command`, already fails on PR 2 alone: its test double lacks a new argument.
+- PR 3 refuses a new plan without an `evaluation` block. The baseline runner of PR 2 checks only the profiles that have one, so older profiles still start without a check.
 
 ## Order of integration
 
-1. Bring the current contract into PR 2, then into PR 3 and PR 4, and resolve the conflicts above on the dependent branch.
+1. Bring the current contract into PR 2, then into PR 3 and PR 4, and resolve conflicts on the dependent branch.
 2. Run the tests of each branch and the file check.
 3. Merge PR 1 into `main`, then PR 2, PR 3 and PR 4. GitHub changes the base of a dependent pull request when its base branch is deleted after the merge. If the branch is kept, the base is changed by hand on the pull request.
 4. Use merge commits. A squash gives the shared commits new hashes. The dependent branches would then show them again as conflicts, and cited commits would leave the history of `main`.
