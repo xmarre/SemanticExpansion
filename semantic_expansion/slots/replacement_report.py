@@ -186,7 +186,7 @@ def sources_of(entries: Sequence[teacher.Entry], belongs: Mapping[tuple[str, str
 # Files for the review
 
 
-def risks(entries: Sequence[teacher.Entry], evidence: Mapping[tuple[str, str], str], belongs: Mapping[tuple[str, str], float], limit: float | None) -> dict[str, list[dict]]:
+def risks(entries: Sequence[teacher.Entry], evidence: Mapping[tuple[str, str], str], belongs: Mapping[tuple[str, str], float], limit: float | None, types: Mapping[str, str] | None = None) -> dict[str, list[dict]]:
     """Relations with a stated risk, for each risk the first ones in the order of a hash. No random sample takes part."""
     many = Counter(teacher.key(n) for e in entries for n in e.names)
     describing = set("red blue green black white yellow golden silver pink purple orange brown gray large small giant tiny mini wooden metal steel plastic paper glass leather wool cotton stone old ancient modern electric portable".split())
@@ -197,7 +197,7 @@ def risks(entries: Sequence[teacher.Entry], evidence: Mapping[tuple[str, str], s
         "the request has two answers only": lambda r: len(r["all_answers"]) == 2,
         "the name stands in three categories or more": lambda r: many[teacher.key(r["name"])] >= 3,
         "the name holds a word for a color, size, material or age": lambda r: bool(describing & set(teacher.key(r["name"]).split()[:-1])),
-        "the request joins two properties": lambda r: bool(re.search(r" (and|or) ", suffix(r["request"], r["category"]))),
+        "the request joins two properties": lambda r: len((types or {}).get(r["request"], "")) > 1,
     }  # fmt: skip
     if limit is not None and belongs:
         tests["the encoder rejects the name"] = lambda r: belongs.get((r["category"], r["name"]), math.inf) < limit
@@ -216,7 +216,7 @@ def _table(rows: Sequence[Mapping]) -> str:
     return "| Id | Category | Request | Answer | All answers of the request |\n|---|---|---|---|---|\n" + "".join(f"| {r['id']} | {r['category']} | {r['request']} | **{r['name']}** | {', '.join(r['all_answers'])} |\n" for r in rows)
 
 
-def review(entries: Sequence[teacher.Entry], evidence: Mapping[tuple[str, str], str], belongs: Mapping, limit: float | None, out: Path) -> dict:
+def review(entries: Sequence[teacher.Entry], evidence: Mapping[tuple[str, str], str], belongs: Mapping, limit: float | None, out: Path, types: Mapping[str, str] | None = None) -> dict:
     """The blind files and the separate key. The blind files hold no class, score, split or decision."""
     blind, key = out / "blind", out / "key"
     blind.mkdir(parents=True, exist_ok=True)
@@ -224,7 +224,7 @@ def review(entries: Sequence[teacher.Entry], evidence: Mapping[tuple[str, str], 
     random = [{**r, "id": f"R{r['id'] + 1:03}"} for r in supervision.sample(entries, teacher.share, RELATIONS)]
     lists = [{"id": f"L{i + 1:02}", "category": e.prompt, "names": e.names, "split": e.split} for i, e in enumerate(sorted(entries, key=lambda e: teacher.share("sample/" + e.prompt))[:LISTS])]
     person = sorted(sorted(random, key=lambda r: teacher.share(f"person/{r['request']}/{r['name']}"))[:PEOPLE], key=lambda r: r["id"])
-    grouped = risks(entries, evidence, belongs, limit)
+    grouped = risks(entries, evidence, belongs, limit, types)
     mixed = sorted(({**r, "risk": k} for k, rows in grouped.items() for r in rows), key=lambda r: teacher.share(f"mixed/{r['request']}/{r['name']}"))
     mixed = [{**r, "id": f"H{i + 1:03}"} for i, r in enumerate(mixed)]
     plain = lambda rows: [{k: r[k] for k in ("id", "category", "request", "name", "all_answers")} for r in rows]  # noqa: E731
@@ -277,7 +277,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         pictured = {" ".join(p) for p in replacement.protected()}
         save("identity-sources.json", sources_of(entries, belongs, limit, json.loads(args.listed.read_text("utf-8")), pictured))
     save("splits.json", {s: [e.prompt for e in entries if e.split == s] for s in ("train", "dev", "near", "far")})
-    print(json.dumps(found | {"review": review(entries, evidence, belongs, limit, args.out / "review")}, indent=1, ensure_ascii=False))
+    print(json.dumps(found | {"review": review(entries, evidence, belongs, limit, args.out / "review", types)}, indent=1, ensure_ascii=False))
     return 0
 
 
