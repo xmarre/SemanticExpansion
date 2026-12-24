@@ -661,3 +661,16 @@ def test_a_wide_constructor_starts_with_the_other_weights_of_the_narrow_one(enco
     codes = loop.Codes.fit(loop.Codes.pool(s.states.float(), s.counts)[s.used], s.category[s.used])
     narrow, wide = (learned_feedback.start_constructor(SMALL, second, codes, s, size).state_dict() for size in (None, 77))
     assert wide["body.0.weight"].shape[1] == 77 and all(torch.equal(v, wide[k]) for k, v in narrow.items() if not k.startswith("body.0."))
+
+
+def test_the_bank_takes_the_directions_of_the_first_training(encoder, tmp_path):
+    s = learned_feedback.read_states(encoder, tiny_entries(), lambda _: None)
+    pooled = loop.Codes.pool(s.states.float(), s.counts)
+    codes = loop.Codes.fit(pooled[s.used], s.category[s.used])
+    flip = torch.where(torch.arange(codes.basis.shape[1]) % 3 == 0, -1.0, 1.0)
+    old = loop.Codes(codes.mean, codes.basis * flip)(pooled)
+    torch.save({"codes": old.half(), "keys": s.keys}, tmp_path / "bank.pt")
+    assert torch.allclose(widths.bank_of(s, torch.device("cpu"), tmp_path / "bank.pt").table, old, atol=2e-3)
+    torch.save({"codes": old.roll(1, 1).half(), "keys": s.keys}, tmp_path / "bank.pt")
+    with pytest.raises(ValueError, match="differ from those of the first training"):
+        widths.bank_of(s, torch.device("cpu"), tmp_path / "bank.pt")

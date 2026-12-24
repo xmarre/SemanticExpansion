@@ -65,10 +65,21 @@ def sibling(s: learned_feedback.States, rows: Sequence[int]) -> list[int]:
     return out
 
 
-def bank_of(s: learned_feedback.States, device) -> learned_feedback.Bank:
-    pooled = loop.Codes.pool(s.states.float(), s.counts)
+def bank_of(s: learned_feedback.States, device, stored: Path) -> learned_feedback.Bank:
+    """The bank of the first training. ``stored`` is its file.
+
+    A direction and its opposite fit equally well, and another device can return the other one. The stored selectors and
+    the stored constructor know only the directions of their own training, so the signs are taken from its codes.
+    """
+    pooled, saved = loop.Codes.pool(s.states.float(), s.counts), torch.load(stored, weights_only=True, map_location="cpu")
     fitted = loop.Codes.fit(pooled[s.used].to(device), s.category[s.used].to(device))
-    return learned_feedback.Bank(s, loop.Codes(fitted.mean.cpu(), fitted.basis.cpu()), device)
+    codes = loop.Codes(fitted.mean.cpu(), fitted.basis.cpu())
+    codes.basis = codes.basis * (codes(pooled) * saved["codes"].float()).sum(0).sign()
+    bank = learned_feedback.Bank(s, codes, device)
+    off = float((bank.table.cpu() - saved["codes"].float()).abs().max())
+    if saved["keys"] != s.keys or off > 0.01:
+        raise ValueError(f"the codes differ from those of the first training by up to {off:.3f}")
+    return bank
 
 
 # Limits, on dev names only
@@ -138,7 +149,7 @@ def _spread(x: torch.Tensor) -> list[float]:
 
 def losses(base: Path, limit: Mapping[str, Mapping], out_dir: Path) -> dict:
     s = learned_feedback.load_states(base / "states.pt")
-    bank, result = bank_of(s, torch.device("cpu")), json.loads((base / "result.json").read_text())
+    bank, result = bank_of(s, torch.device("cpu"), base / "bank.pt"), json.loads((base / "result.json").read_text())
     weights = torch.load(base / "selectors.pt", weights_only=True, map_location="cpu")
     models = {k: diagnosis.rebuild(v) for k, v in weights.items()}
     main = models[result["main"]]
@@ -293,7 +304,7 @@ def _run(args, settings, clock, before: Mapping, timing: dict, log: Callable[[st
     longest = max(len(train.Encoder.ids(encoder, f"{w},")) for e in s.entries for w in learned_feedback.wordings(e.prompt)) - encoder.template
     second = loop.SecondPass(encoder, s.mean, s.std, longest=longest)
     timing["runtime"] = learned_feedback.runtime(encoder, second)
-    bank, parts = bank_of(s, second.device), judged(s)
+    bank, parts = bank_of(s, second.device, args.base / "bank.pt"), judged(s)
     given = {k: selection.unit(v.float()) for k, v in torch.load(args.out / "inputs.pt", weights_only=True).items()}
     codes = bank.codes
     timing["bank difference"] = float((bank.table.half().cpu() - torch.load(args.base / "bank.pt", weights_only=True, map_location="cpu")["codes"]).abs().max())
@@ -451,7 +462,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     write = lambda name, value: (args.out / name).write_text(json.dumps(value, indent=1, ensure_ascii=False), "utf-8")  # noqa: E731
     if args.command == "limits":
         s = learned_feedback.load_states(args.base / "states.pt")
-        write("limits.json", limits(s, bank_of(s, torch.device("cpu"))))
+        write("limits.json", limits(s, bank_of(s, torch.device("cpu"), args.base / "bank.pt")))
         torch.save({k: v.half() for k, v in inputs_of(s).items()}, args.out / "inputs.pt")
     elif args.command == "losses":
         write("losses.json", losses(args.base, load("limits.json")["limits"], args.out))
