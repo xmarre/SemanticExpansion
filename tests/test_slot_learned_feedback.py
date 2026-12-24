@@ -5,6 +5,7 @@ import math
 
 import pytest
 import torch
+from torch.utils._python_dispatch import TorchDispatchMode
 
 from semantic_expansion.slots import alignment, controls, density, inventory, learned_feedback, loop, selection, supervision, teacher, train
 from tests.test_slot_knowledge import Words
@@ -378,6 +379,44 @@ def test_batched_text_equals_single_text(encoder):
     assert writer(rows, 3, copies=2) == [t for t in writer(rows, 3) for _ in range(2)]
     drawn = writer(rows[:1], 1, heat=1.0, copies=400)
     assert 10 < len(set(drawn)) <= 128
+
+
+class Sizes(TorchDispatchMode):
+    """Sizes of all memory blocks that hold values for many tokens."""
+
+    def __init__(self, least):
+        super().__init__()
+        self.least, self.known, self.found = least, set(), set()
+
+    def __torch_dispatch__(self, func, types, args=(), kwargs=None):
+        out = func(*args, **(kwargs or {}))
+        for x in out if isinstance(out, (tuple, list)) else [out]:
+            if isinstance(x, torch.Tensor) and x.untyped_storage().nbytes() >= self.least:
+                self.found.add(x.untyped_storage().nbytes())
+        return out
+
+
+def test_long_text_is_right_and_needs_few_sizes_of_memory(encoder):
+    writer, steps = learned_feedback.Writer(encoder), 3 * learned_feedback.BLOCK
+    rows = [writer.embed(t) for t in ("a snake", "a photo of a fish in water", "a dog")]
+    # The end token is one that the model does not choose, so every row runs to the last step.
+    encoded = [list(encoder.tokenizer(t).input_ids) for t in ("a snake", "a photo of a fish in water", "a dog")]
+    expected = []
+    for ids in encoded:
+        ids, start = list(ids), len(ids)
+        for _ in range(steps):
+            ids.append(int((encoder.model(input_ids=torch.tensor([ids])).last_hidden_state[0, -1].float() @ writer.table.float().T).argmax()))
+        expected.append(ids[start:])
+    end = next(w for w, i in list(encoder.tokenizer.words.items()) if not any(i in x for x in expected))
+    assert writer(rows, steps, end=end) == [encoder.tokenizer.decode(x) for x in expected]
+
+    def sizes(n):
+        # The token mask holds one integer for each token. It grows, but it is small.
+        with Sizes(least=len(rows) * (steps + 10) * 8) as mode:
+            writer(rows, n, end=end)
+        return mode.found
+
+    assert len(sizes(steps)) <= 12
 
 
 def test_compiled_layers_give_the_same_states_and_gradients(encoder):

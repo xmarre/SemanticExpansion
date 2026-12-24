@@ -119,6 +119,43 @@ class Clock(transfer.Budget):
 # Text of the frozen encoder, used offline
 
 
+def text_cache(layers: int, room: int):
+    """Keys and values of one batch in buffers of a fixed length.
+
+    A cache that appends gives every step tensors of a new size. The allocator then keeps old blocks of all sizes, and
+    they fill the memory. Here a layer returns its buffer up to a multiple of ``BLOCK``, so few sizes occur. The mask of
+    ``Writer`` hides the places that hold nothing yet.
+    """
+    from transformers.cache_utils import Cache, DynamicLayer
+
+    class Room(DynamicLayer):
+        used = 0
+
+        def lazy_initialization(self, keys, values) -> None:
+            self.device, self.is_initialized = keys.device, True
+            self.keys, self.values = (x.new_zeros(*x.shape[:2], room, x.shape[3]) for x in (keys, values))
+
+        def update(self, keys, values, *args, **kwargs):
+            if not self.is_initialized:
+                self.lazy_initialization(keys, values)
+            end = self.used + keys.shape[2]
+            self.keys[:, :, self.used : end], self.values[:, :, self.used : end] = keys, values
+            self.used = end
+            return self.keys[:, :, : blocks(end)], self.values[:, :, : blocks(end)]
+
+        def get_seq_length(self) -> int:
+            return self.used
+
+    return Cache(layers=[Room() for _ in range(layers)])
+
+
+BLOCK = 32
+
+
+def blocks(length: int) -> int:
+    return -(-length // BLOCK) * BLOCK
+
+
 class Writer:
     """Continue many texts at once. A row can also hold input vectors, so a question can stand after generated rows."""
 
@@ -130,10 +167,8 @@ class Writer:
         return self.table[list(self.encoder.tokenizer(text).input_ids)]
 
     @torch.no_grad()
-    def __call__(self, rows: Sequence[torch.Tensor], steps: int, end: str = "<|im_end|>", heat: float = 0.0, seed: int = 0, batch: int = 256, copies: int = 1) -> list[str]:
+    def __call__(self, rows: Sequence[torch.Tensor], steps: int, end: str = "<|im_end|>", heat: float = 0.0, seed: int = 0, batch: int = 384, copies: int = 1) -> list[str]:
         """``copies`` answers stand together for each row. The row itself is read once."""
-        from transformers import DynamicCache
-
         out, order = [""] * (len(rows) * copies), sorted(range(len(rows)), key=lambda i: len(rows[i]))
         stop, g = set(self.encoder.tokenizer(end).input_ids[:1]), torch.Generator(self.table.device).manual_seed(seed)
         words = self.table.float().T
@@ -142,14 +177,21 @@ class Writer:
             longest = max(len(rows[i]) for i in part)
             x = torch.stack([torch.cat([self.table[:1].expand(longest - len(rows[i]), -1), rows[i].to(self.table)]) for i in part])
             mask = torch.tensor([[0] * (longest - len(rows[i])) + [1] * len(rows[i]) for i in part], device=x.device)
-            cache, feed, chosen, open_ = DynamicCache(), {"inputs_embeds": x}, [], torch.ones(len(part) * copies, dtype=torch.bool, device=x.device)
+            room = blocks(longest + steps)
+            # What each new token may read: all real tokens before it. A padded row reads only itself, and nothing reads it.
+            real = torch.nn.functional.pad(mask.bool(), (0, room - longest), value=True)[:, None, None]
+            first_mask = real[..., : blocks(longest)] & torch.ones(longest, blocks(longest), dtype=torch.bool, device=x.device).tril()
+            first_mask = first_mask | torch.eye(longest, blocks(longest), dtype=torch.bool, device=x.device)
+            cache, feed, chosen, open_ = text_cache(len(self.model.layers), room), {"inputs_embeds": x}, [], torch.ones(len(part) * copies, dtype=torch.bool, device=x.device)
             for step in range(steps):
                 if step % 16 == 0:
                     self.need()
                 places = (mask.cumsum(1) - 1).clamp_min(0)[:, -(longest if not step else 1) :]
-                state = self.model(**feed, attention_mask=mask, position_ids=places, past_key_values=cache, use_cache=True).last_hidden_state[:, -1]
+                now = longest + step
+                seen = first_mask if not step else real[..., : blocks(now)] & (torch.arange(blocks(now), device=x.device) < now)
+                state = self.model(**feed, attention_mask=seen, position_ids=places, past_key_values=cache, use_cache=True).last_hidden_state[:, -1]
                 if not step and copies > 1:
-                    state, mask = state.repeat_interleave(copies, 0), mask.repeat_interleave(copies, 0)
+                    state, mask, real = (v.repeat_interleave(copies, 0) for v in (state, mask, real))
                     cache.batch_repeat_interleave(copies)
                 logits = state.float() @ words
                 token = torch.multinomial((logits / heat).softmax(-1), 1, generator=g) if heat else logits.argmax(-1, keepdim=True)
@@ -200,8 +242,9 @@ def lists(args, encoder: train.Encoder, settings: Settings, clock: Clock, log: C
     write, where = Writer(encoder, clock.need), teacher.domains()
     keep = lambda name, make: json.loads((args.out / name).read_text()) if (args.out / name).exists() else make()  # noqa: E731
     save = lambda name, data: (args.out / name).write_text(json.dumps(data))  # noqa: E731
-    raw = keep("raw.json", lambda: categories_and_members(args, write, where, log))
-    save("raw.json", raw)
+    texts = keep("categories.json", lambda: write([write.embed(teacher.CATEGORIES.format(d=d)) for d in where], 400))
+    save("categories.json", texts)
+    raw = categories_and_members(args, write, where, texts, keep("raw.json", dict), lambda data: save("raw.json", data), log)
     where_from = {p: names for by in raw.values() for p, names in by.items()}
     order = sorted(where_from, key=lambda p: teacher.share("lists/" + p))
     # Near and far categories never train, so nobody reads requests for them.
@@ -235,8 +278,8 @@ def lists(args, encoder: train.Encoder, settings: Settings, clock: Clock, log: C
     log("answers checked against their requests")
 
 
-def categories_and_members(args, write: Writer, where: Mapping[str, str], log: Callable[[str], None]) -> dict:
-    texts = write([write.embed(teacher.CATEGORIES.format(d=d)) for d in where], 400)
+def categories_and_members(args, write: Writer, where: Mapping[str, str], texts: Sequence[str], known: Mapping, save: Callable[[dict], None], log: Callable[[str], None]) -> dict:
+    """Members of every category in ``texts``. ``known`` holds what an earlier process wrote."""
     found = {d: [p for x in teacher.lines(t) if (p := teacher.phrase(x))] for d, t in zip(where, texts)}
     log(f"{sum(map(len, found.values()))} categories written")
     jobs, seen = [], set()
@@ -248,11 +291,12 @@ def categories_and_members(args, write: Writer, where: Mapping[str, str], log: C
                 jobs.append((d, prompts[i]))
     far = [j for j in jobs if where[j[0]] == "far"]
     jobs = far + [j for j in jobs if where[j[0]] != "far"][: args.categories - len(far)]
-    raw: dict = defaultdict(dict)
-    size = 512
+    raw: dict = defaultdict(dict, known)
+    jobs, size = [(d, p) for d, p in jobs if p not in raw.get(d, ())], 512
     for k in range(0, len(jobs), size):
         for (d, p), t in zip(jobs[k : k + size], write([write.embed(teacher.MEMBERS.format(p=p)) for _, p in jobs[k : k + size]], 160)):
             raw[d][p] = teacher.lines(t)[:24]
+        save(raw)
         log(f"members of {min(k + size, len(jobs))} of {len(jobs)} categories written")
     return raw
 
@@ -263,7 +307,7 @@ def requests_and_choices(write: Writer, where_from: Mapping[str, Sequence[str]],
     for p, t in zip(prompts, write([write.embed(teacher.VARIANTS.format(p=p, n=settings.requests + 2)) for p in prompts], 20 * (settings.requests + 2))):
         good = dict.fromkeys(v for x in teacher.lines(t) if (v := teacher.request(x, p, where_from[p])))
         texts += [(p, v) for v in list(good)[: settings.requests]]
-    given = [feedback.clean(t) for t in write([write.embed(teacher.CHOICE.format(p=v)) for _, v in texts], 8, heat=1.0, seed=17 + seed, batch=96, copies=settings.answers)]
+    given = [feedback.clean(t) for t in write([write.embed(teacher.CHOICE.format(p=v)) for _, v in texts], 8, heat=1.0, seed=17 + seed, batch=192, copies=settings.answers)]
     choices: dict = defaultdict(dict)
     for i, (p, v) in enumerate(texts):
         choices[p][v] = [n for n in dict.fromkeys(given[i * settings.answers : (i + 1) * settings.answers]) if n]
@@ -880,7 +924,12 @@ def judge(result: Mapping, settings: Settings) -> dict:
 # Commands
 
 
+MEMORY = 0.85  # share of the card. At this limit torch frees its unused blocks before the driver runs out
+
+
 def load_encoder(args) -> train.Encoder:
+    if torch.device(args.device).type == "cuda":
+        torch.cuda.set_per_process_memory_fraction(MEMORY)
     text = krea2.TextEncoder.load(args.text_encoder, args.tokenizer, args.device)
     return train.Encoder(text, train.load_fusion(args.weights, args.device))
 
