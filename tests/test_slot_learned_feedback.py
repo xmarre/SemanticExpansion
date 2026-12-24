@@ -7,7 +7,7 @@ import pytest
 import torch
 from torch.utils._python_dispatch import TorchDispatchMode
 
-from semantic_expansion.slots import alignment, controls, density, diagnosis, inventory, learned_feedback, loop, selection, supervision, teacher, train
+from semantic_expansion.slots import alignment, controls, density, diagnosis, inventory, learned_feedback, loop, selection, supervision, teacher, train, widths
 from tests.test_slot_knowledge import Words
 from tests.test_slots import fusion_model
 
@@ -623,3 +623,41 @@ def test_the_arm_without_a_prompt_ignores_the_prompt_in_the_evaluation(command, 
         if r["space"] == "codes" and r["model"] == "no prompt" and r["arm"] == "trained":
             kinds.setdefault(r["seed"], set()).add(r["kind"])
     assert kinds and all(len(x) == 1 for x in kinds.values())
+
+
+# Other widths of the constructor input
+
+
+def test_other_inputs_get_the_same_batches_and_the_same_start(command, tmp_path, monkeypatch):
+    assert command("run") == 0
+    rows, batch = [], learned_feedback.batch_of
+    monkeypatch.setattr(learned_feedback, "batch_of", lambda *a: rows.append(batch(*a)) or rows[-1])
+    out, file = tmp_path / "widths", str(tmp_path / "x")
+    shared = ["--base", str(tmp_path), "--out", str(out)]
+    monkeypatch.setattr(widths, "limits", lambda s, bank: {"limits": {k: {"limit": 0.3} for k in ("ratio", "distance", "code ratio")}})
+    assert widths.main(["limits", *shared]) == 0 and widths.main(["losses", *shared]) == 0
+    assert widths.main(["run", *shared, "--text-encoder", file, "--weights", file, "--tokenizer", file, "--device", "cpu", "--reserve", "0"]) == 0
+    timing = json.loads((out / "run.json").read_text())
+    assert timing["stopped"] is None and [timing["arms"][w]["steps"] for w in widths.WIDTHS] == [SMALL.steps] * 2 and timing["bank difference"] < 1e-3
+    # The first training again, for its batches.
+    (tmp_path / "constructor.pt").unlink()
+    assert command("run") == 0
+    assert len(rows) == 3 * SMALL.steps and all(torch.equal(a, b) and torch.equal(a, c) for a, b, c in zip(rows[: SMALL.steps], rows[SMALL.steps : 2 * SMALL.steps], rows[2 * SMALL.steps :]))
+    answers = json.loads((out / "answers.json").read_text())
+    assert {(r["width"], r["input"]) for r in answers} == {(w, c) for w in ("128", "512", "all") for c in ("own", "sibling", "random")} | {("128", "written code"), ("words", "own")}
+    # The stored constructor gives the stored answers of the first evaluation.
+    old = {(r["category"], r["name"]): r for r in json.loads((tmp_path / "result.json").read_text())["construction"]["near names"] if r["arm"] == "trained"}
+    again = {(r["category"], r["name"]): r for r in answers if r["part"] == "near names" and r["width"] == "128" and r["input"] == "own"}
+    assert old and all(again[k]["nearest"] == v["nearest"] and abs(again[k]["ratio"] - v["ratio"]) < 1e-3 for k, v in old.items())
+    assert widths.main(["read", *shared]) == 0
+    found = json.loads((out / "summary.json").read_text())
+    assert set(found["against 128"]) == {f"{p} | {w}" for p in {r["part"] for r in answers} for w in widths.WIDTHS}
+    assert found["all"]["near names | 128 | own"]["names"] == len(again)
+
+
+def test_a_wide_constructor_starts_with_the_other_weights_of_the_narrow_one(encoder):
+    s = learned_feedback.read_states(encoder, tiny_entries(), lambda _: None)
+    second = loop.SecondPass(encoder, s.mean, s.std)
+    codes = loop.Codes.fit(loop.Codes.pool(s.states.float(), s.counts)[s.used], s.category[s.used])
+    narrow, wide = (learned_feedback.start_constructor(SMALL, second, codes, s, size).state_dict() for size in (None, 77))
+    assert wide["body.0.weight"].shape[1] == 77 and all(torch.equal(v, wide[k]) for k, v in narrow.items() if not k.startswith("body.0."))

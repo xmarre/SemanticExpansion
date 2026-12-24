@@ -462,24 +462,35 @@ def batch_of(s: States, settings: Settings, usable: Sequence[torch.Tensor], g: t
     return torch.cat(rows)
 
 
-def start_constructor(settings: Settings, second: loop.SecondPass, codes: loop.Codes, s: States) -> loop.Constructor:
+def start_constructor(settings: Settings, second: loop.SecondPass, codes: loop.Codes, s: States, size: int | None = None) -> loop.Constructor:
+    """``size`` replaces the width of the input. Every other weight then starts as with the ordinary width."""
     torch.manual_seed(settings.seed)
     ids = {t for e in s.entries if e.split == "train" for n in [n for n in e.names if n not in e.withheld][:4] for t in second.own_ids(f"{e.prompt}, {n}")}
     words = second.table[sorted(ids)].float()
-    return loop.Constructor(codes.basis.shape[1], second.table.shape[1], words.mean(0).cpu(), float(words.norm(dim=-1).median()), settings.rows, settings.form).to(second.device)
+    make = lambda size: loop.Constructor(size, second.table.shape[1], words.mean(0).cpu(), float(words.norm(dim=-1).median()), settings.rows, settings.form)  # noqa: E731
+    module = make(codes.basis.shape[1])
+    if size is not None and size != codes.basis.shape[1]:
+        wide, first = make(size), ("body.0.weight", "body.0.bias")
+        wide.load_state_dict({k: wide.state_dict()[k] if k in first else v for k, v in module.state_dict().items()})
+        module = wide
+    return module.to(second.device)
 
 
-def construct(settings: Settings, second: loop.SecondPass, codes: loop.Codes, s: States, file: Path, left: Callable[[], float], log: Callable[[str], None], record: Callable[[dict], None]) -> loop.Constructor:
+def construct(settings: Settings, second: loop.SecondPass, codes: loop.Codes, s: States, file: Path, left: Callable[[], float], log: Callable[[str], None], record: Callable[[dict], None], inputs: torch.Tensor | None = None, look: Callable[[loop.Constructor, int], None] | None = None) -> loop.Constructor:
     """Train the constructor behind the frozen second pass. The intended name is known here, so nothing is selected.
 
     ``left`` gives the seconds for this training. After the first steps, their speed sets the number of steps once, so
     that the learning rate also ends on time.
+
+    ``inputs`` replaces the codes by other vectors of unit length, one for each name. The batches, their order and the
+    length of the noise stay exactly those of the codes. ``look`` sees the module every 200 steps and must not draw from
+    the generators of the training.
     """
-    module, device = start_constructor(settings, second, codes, s), second.device
+    module, device = start_constructor(settings, second, codes, s, None if inputs is None else inputs.shape[1]), second.device
     plan = {"steps": settings.steps}
     optimizer = torch.optim.AdamW(module.parameters(), settings.rate, weight_decay=0.01)
     schedule = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda i: min((i + 1) / 50, 0.5 * (1 + math.cos(math.pi * min(i / plan["steps"], 1))) + 0.01))
-    g, first = torch.Generator().manual_seed(settings.seed), 0
+    g, other, first = torch.Generator().manual_seed(settings.seed), torch.Generator().manual_seed(settings.seed + 1), 0
     if file.exists():
         state = torch.load(file, weights_only=True, map_location=device)
         if state["settings"] != asdict(settings):
@@ -488,6 +499,8 @@ def construct(settings: Settings, second: loop.SecondPass, codes: loop.Codes, s:
         optimizer.load_state_dict(state["optimizer"])
         schedule.load_state_dict(state["schedule"])
         g.set_state(state["batches"].cpu())
+        if "noise" in state:
+            other.set_state(state["noise"].cpu())
         first, plan["steps"] = state["step"], state["steps"]
     members = defaultdict(list)
     for i, (c, u) in enumerate(zip(s.category.tolist(), s.used.tolist())):
@@ -495,10 +508,11 @@ def construct(settings: Settings, second: loop.SecondPass, codes: loop.Codes, s:
             members[c].append(i)
     usable = [torch.tensor(members[c]) for c in s.of("train") if len(members[c]) >= 2]
     all_codes = codes(loop.Codes.pool(s.states.float(), s.counts)).to(device)
+    given = all_codes if inputs is None else inputs.to(device)
     states, closing = s.states.to(device), s.closing.to(device)
     numbers = {k: i for i, k in enumerate(dict.fromkeys(s.keys))}
     number = torch.tensor([numbers[k] for k in s.keys])
-    save = lambda step: torch.save({"settings": asdict(settings), "module": module.state_dict(), "optimizer": optimizer.state_dict(), "schedule": schedule.state_dict(), "batches": g.get_state(), "step": step, "steps": plan["steps"]}, file)  # noqa: E731
+    save = lambda step: torch.save({"settings": asdict(settings), "module": module.state_dict(), "optimizer": optimizer.state_dict(), "schedule": schedule.state_dict(), "batches": g.get_state(), "noise": other.get_state(), "step": step, "steps": plan["steps"]}, file)  # noqa: E731
     began, step = time.monotonic(), first
     while step < plan["steps"]:
         if step == SPEED[1] and first <= SPEED[0]:
@@ -512,9 +526,12 @@ def construct(settings: Settings, second: loop.SecondPass, codes: loop.Codes, s:
             log(f"construction stopped at step {step} of {plan['steps']}: the time limit is near")
             break
         rows = batch_of(s, settings, usable, g)
-        code = all_codes[rows.to(device)]
+        code = given[rows.to(device)]
         # The noise has a chosen length relative to the code, in a random direction.
-        side = selection.unit(torch.randn(code.shape, generator=g)).to(device)
+        side = torch.randn(len(rows), all_codes.shape[1], generator=g)
+        if inputs is not None:
+            side = torch.randn(code.shape, generator=other)
+        side = selection.unit(side).to(device)
         code = selection.unit(code + settings.noise * torch.rand(len(code), 1, generator=g).to(device) * 2 * side)
         prompts = [f"{s.entries[int(c)].prompt}," for c in s.category[rows]]
         with torch.no_grad():
@@ -534,6 +551,8 @@ def construct(settings: Settings, second: loop.SecondPass, codes: loop.Codes, s:
         if step % 200 == 0 or step == plan["steps"]:
             save(step)
             log(f"construction step {step} of {plan['steps']}")
+            if look:
+                look(module, step)
     return module.eval()
 
 
