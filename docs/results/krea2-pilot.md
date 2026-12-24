@@ -66,7 +66,7 @@ Two diagnostic arms used `tropical plants` with the same seeds 0 to 7, at commit
 - The hypothesis that Turbo's first step alone sets the uniform layout is not supported. Most of the narrowing happens after sigma 0.957.
 - Missing guidance does not make Raw uniform. Turbo also runs without guidance, so guidance alone does not explain Turbo's uniformity. The distilled weights, the step count or both remain.
 - The most varied arm shows none of the six plants. This again separates scene variety from concept coverage. Part of its variety is lower fidelity to the prompt.
-- The test covers one early hand-over point. A later hand-over could keep more of Raw's layout.
+- The test covers one early hand-over point. Raw ran 6 steps, with its last boundary exactly at Turbo's sigma 0.956724, and Turbo ran its steps 1 to 7. Turbo step 1 (sigma 0.956724 to 0.904531) was therefore not replaced. The [Stage 0 protocol](../experiments/krea2-stage0.md) adds a hand-over after that step.
 
 ## Comparison with blind labels
 

@@ -124,7 +124,7 @@ def test_all_arms_run_in_one_command(tmp_path, monkeypatch):
     template = make_run(tmp_path / "template")[0]
 
     class FakeSampler:
-        def __init__(self, arm, weights, text_encoder, tokenizer, vae, allow_download):
+        def __init__(self, arm, weights, text_encoder, tokenizer, vae, allow_download, adapter=None, states=None):
             assert not allow_download
             self.arm = arm
 
@@ -159,3 +159,127 @@ def test_core_profile_pools_two_wordings_to_eight_images():
 def test_generic_only_profile_has_only_the_generic_prompt():
     prompts = baseline.build_prompts([hierarchy()], baseline.PROFILES["generic-only"], {})
     assert [(p["condition"], p["seeds"]) for p in prompts] == [("generic", list(range(8)))]
+
+
+def test_stage0_profiles_use_registered_seeds(tmp_path, monkeypatch, capsys):
+    from semantic_expansion import contract
+
+    for profile, images in {"stage0-dev": 4, "stage0-screen": 16, "stage0-reference": 8, "stage0-confirm": 32}.items():
+        assert baseline.main(["plan", "--profile", profile, "--hierarchies", "tropical-plants"]) == 0
+        assert f'"images_per_arm": {images}' in capsys.readouterr().out
+    wrong = baseline.replace(baseline.PROFILES["stage0-screen"], first_seed=16)
+    monkeypatch.setitem(baseline.PROFILES, "stage0-screen", wrong)
+    with pytest.raises(contract.ContractError, match="seed 16"):
+        baseline.main(["plan", "--profile", "stage0-screen", "--hierarchies", "tropical-plants"])
+
+
+def test_reference_lists_name_no_withheld_concept():
+    h = next(h for h in baseline.load_hierarchies(baseline.Path("concepts"), ["development"]) if h["hierarchy_id"] == "tropical-plants")
+    withheld = {c["concept_id"] for c in h["concepts"] if c["withheld"]}
+    prompts = baseline.build_prompts([h], baseline.PROFILES["stage0-reference"], {})
+    assert len(prompts) == 8 and all(len(p["named_concepts"]) == 3 and not withheld & set(p["named_concepts"]) for p in prompts)
+
+
+def test_adapter_arm_needs_a_file():
+    argv = ["run", "--arms", "turbo-sda", "--turbo", "t", "--text-encoder", "e", "--vae", "v", "--profile", "stage0-dev"]
+    with pytest.raises(SystemExit):
+        baseline.main([*argv, "--hierarchies", "tropical-plants"])
+
+
+@pytest.fixture
+def tiny_sampler(monkeypatch, tmp_path):
+    """The real sampling code with small random transformers, and without a text encoder or image decoder."""
+    import torch
+    from diffusers import Krea2Transformer2DModel
+
+    from semantic_expansion.backends import krea2 as k2
+    from tests.test_krea2_backend import TINY, adapter_state, conditioning
+
+    calls = []
+
+    def load(path, device, dtype):
+        torch.manual_seed({"r": 1, "t": 2}[path])
+        model = Krea2Transformer2DModel(**TINY).eval().to(dtype)
+        model.register_forward_pre_hook(lambda m, args, kw: calls.append((path, float(kw["timestep"][0]))), with_kwargs=True)
+        return model
+
+    class Text:
+        def encode(self, texts):
+            c = conditioning(len(texts[0]), 7)
+            return k2.TextConditioning(c.embeds.expand(len(texts), -1, -1, -1).bfloat16(), c.mask.expand(len(texts), -1))
+
+    class Decoder:
+        def decode(self, latents, config):
+            return list(latents)
+
+    record = {"name": "n", "source": "local:n", "sha256": "0" * 64, "precision": "bf16", "compute_dtype": "bfloat16"}
+    monkeypatch.setattr(k2, "local_model", lambda path, *a, **k: tmp_path)
+    monkeypatch.setattr(k2, "resolve_weight_files", lambda path: [])
+    monkeypatch.setattr(k2, "component_record", lambda name, *a, **k: {**record, "name": name})
+    monkeypatch.setattr(k2, "load_transformer", load)
+    monkeypatch.setattr(k2.TextEncoder, "load", lambda *a, **k: Text())
+    monkeypatch.setattr(k2.Decoder, "load", lambda *a, **k: Decoder())
+    small = {n: baseline.replace(c, width=64, height=64, mu=c.resolved_mu) for n, c in k2.NATIVE_CONFIGS.items()}
+    monkeypatch.setattr(k2, "NATIVE_CONFIGS", small)
+
+    def make(arm, **kwargs):
+        sampler = baseline.Krea2Sampler(baseline.ARMS[arm], {"raw": "r", "turbo": "t"}, "e", "k", "v", device="cpu", **kwargs)
+        calls.clear()
+        return sampler
+
+    make.calls, make.adapter_state = calls, adapter_state
+    return make
+
+
+def test_handover_arms_share_raw_states(tiny_sampler, tmp_path):
+    import json
+
+    import torch
+
+    plain = {arm: tiny_sampler(arm)(["a", "a"], [1, 2]) for arm in ("raw-then-turbo", "raw-then-turbo-2")}
+    states = tmp_path / "states"
+    late = tiny_sampler("raw-then-turbo-2", states=states)
+    assert all(map(torch.equal, late(["a", "a"], [1, 2]), plain["raw-then-turbo-2"]))
+    assert [c[0] for c in tiny_sampler.calls] == ["r"] * 24 + ["t"] * 6
+    early = tiny_sampler("raw-then-turbo", states=states)
+    assert all(map(torch.equal, early(["a", "a"], [1, 2]), plain["raw-then-turbo"]))
+    assert [c[0] for c in tiny_sampler.calls] == ["t"] * 7
+    rows = [json.loads(line) for line in (states / "handovers.jsonl").read_text().splitlines()]
+    assert [(r["arm_handover"], r["seed"], r["loaded"]) for r in rows] == [
+        (2, 1, False), (2, 2, False), (2, 1, False), (2, 2, False), (1, 1, True), (1, 2, True)]  # fmt: skip
+    assert rows[0]["sha256"] == rows[4]["sha256"] != rows[1]["sha256"]
+    # Another batch composition never reuses a state.
+    early(["a"], [1])
+    assert "r" in [c[0] for c in tiny_sampler.calls]
+    extra = late.manifest("krea2-baseline.x", [1, 2], baseline.Path("."))["sampling"]["extra"]
+    assert extra["evaluations_per_image"] == 30
+    assert extra["first_segment"]["inserted_sigmas"] == [extra["first_segment"]["sigmas"][6], extra["sigmas"][0]]
+    assert extra["sigmas"][0] == pytest.approx(0.904531, abs=1e-6)
+
+
+def test_adapter_and_annealed_arms_act_only_in_their_steps(tiny_sampler, tmp_path, monkeypatch):
+    import torch
+    from safetensors.torch import save_file
+
+    from semantic_expansion.backends import krea2 as k2
+    from semantic_expansion.backends import lora
+
+    base = tiny_sampler("turbo-native")
+    file = tmp_path / "a.safetensors"
+    save_file(tiny_sampler.adapter_state(base.transformer), file)
+    monkeypatch.setitem(lora.KNOWN, k2.sha256_file(file), "test")
+    sda = tiny_sampler("turbo-sda", adapter=str(file))
+    noise = k2.initial_noise([1], sda.config, sda.dtype, "cpu")
+    cond, sigmas = sda.text.encode(["a"]), sda.config.sigmas()
+    with sda.adapter.active():
+        head = k2.denoise(sda.transformer, noise, sigmas[:3], sda.config, cond)
+    expected = k2.denoise(sda.transformer, head, sigmas[2:], sda.config, cond)
+    assert torch.equal(sda(["a"], [1])[0], expected[0]) and not torch.equal(expected[0], base(["a"], [1])[0])
+    manifest = sda.manifest("krea2-baseline.x", [1], baseline.Path("."))
+    assert manifest["model"]["adapters"][0]["strength"] == 1.0 and manifest["sampling"]["extra"]["adapter_steps"] == 2
+
+    shared = tiny_sampler("turbo-cads-shared")
+    shared.match_annealing("a", [1, 2])
+    assert not torch.equal(shared(["a"], [1])[0], base(["a"], [1])[0])
+    record = shared.manifest("krea2-baseline.x", [1], baseline.Path("."))["sampling"]["extra"]["annealing"]
+    assert record["gamma"][:3] == [0, 0, 0] and record["gamma"][6:] == [1, 1] and record["match"]["matched_steps"] == [3, 4, 5]
