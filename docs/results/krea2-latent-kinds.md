@@ -20,7 +20,7 @@ Added after an independent review. The stop, the rules and every number in `anal
 | Pairs that correlate more strongly than their directions | 18 of 21 |
 
 - **Part of this is built in.** Each direction is a contrast with the other names. The components, scaled by the length of their directions, sum to zero for every seed. Negative relations between some directions are therefore certain.
-- **Part of it is not.** The components correlate far more than the directions do. Generic images differ mainly along a few strong axes, and most directions pick up the same one.
+- **Part of it is not.** If the states varied equally in all directions, the directions alone would give the first axis 43%. It has 67%. The components correlate far more than the directions do. Generic images differ mainly along a few strong axes, and most directions pick up the same one.
 - **The controls are not independent.** The high value of the bicycle (0.70) is mainly the mirror of the low value of Monstera, and it does not mean that a bicycle is detected. The stop does not depend on this: Monstera fails the test without any control.
 - **A stable direction is not a decoder.** The direction shows what a name changes. It would separate natural images well only if the other variation were small along it, and here it is large. Whether a decoder that accounts for this variation would work is not tested, so the failure does not show that Monstera is absent from these states.
 
