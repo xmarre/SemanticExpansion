@@ -47,13 +47,16 @@ Points 3 to 5 remove many arms that would repeat one another.
 | Topic | Krea, diffusers | ComfyUI | Effect |
 |---|---|---|---|
 | Padding | 512 tokens, suffix after the padding, boolean mask | no padding, no mask | Equal output. *Checked* |
-| Mask argument | used | `_forward` accepts it and ignores it (lines 351 and 391) | Padded conditioning in ComfyUI would let padding act as text |
+| Mask argument | used | not used. `Krea2.extra_conds` does not pass it to the model (`comfy/model_base.py`), and `_forward` ignores it (lines 351 and 391) | Padded conditioning in ComfyUI would let padding act as text. *Checked* |
+| Form of the mask | Krea closes padding as query and key. diffusers closes it as key only | – | None on valid rows, because nothing reads a padding row |
+| Added conditioning tokens | need an open mask. Written rows with a closed mask have no effect | read as soon as they are present. `ConditioningConcat` appends them after the suffix | Equal output for equal tokens. *Checked* |
+| Positions of added tokens | (0, 0, 0) | (0, 0, 0) | Equal. The place in the sequence has no effect |
 | Encoder positions | count valid tokens only | no padding exists | Equal |
 | Prompt length | truncated to 507 tokens | not truncated | Differs only for very long prompts |
 | Stack layout | `(B, S, 12, 2560)` | flattened to `(B, S, 30720)` between nodes | Same data |
 | Guidance | `cond + g * (cond - uncond)` | `uncond + s * (cond - uncond)` | `s = 1 + g`: Raw 4.5, Turbo 1 |
 | Raw time shift at 1024×1024 | `mu = 0.906`, from resolution | fixed 1.15 unless a node changes it | Different default schedule for Raw |
-| Timestep input | rounded to the model dtype, bfloat16 | float32 | The embedding input differs by up to about 2 on a scale of 1000 |
+| Timestep input | rounded to the model dtype, bfloat16 | float32 | The embedding input differs by up to about 2 on a scale of 1000. Turbo: 1.7 in steps 2, 4 and 5 (counted from 0), at most 1.1 in the others |
 | Prompt weights `(word:1.2)` | – | disabled for this encoder | No effect in ComfyUI |
 
 ComfyUI batches the conditional and unconditional passes only when both prompts have the same token count (`CONDRegular`). An intervention there must read `cond_or_uncond` and must not assume a fixed batch layout.
@@ -99,6 +102,7 @@ These are **hypotheses**. More than one can hold.
 | `text_in` | `post_input` model patch, which receives text, image and their position ids |
 | Attention in blocks | `attn1_patch`, which can replace query, key, value, positions and mask |
 | Attention output in blocks | `attn1_output_patch` |
+| Encoder input | `embedding:name` in the prompt inserts fixed vectors of width 2560 before the first encoder layer ([frozen encoder](frozen-text-encoder.md)) |
 | Fusion stages and complete block states | No patch exists. They need `add_object_patch` or an upstream change |
 
 - Text fusion runs again at every step with the same input. An adapter at or before `text_in` could cache its result per prompt.

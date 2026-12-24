@@ -36,24 +36,29 @@ Which explanation of the coverage gap, and which place for a mechanism, the evid
 |---|---|---|---|
 | A linear or Gaussian space of plant names holds usable new points | Not shown | A missing listed plant in 0 of 16. Blends and unreal plants ([name space](../results/krea2-name-space.md)) | A nonlinear generator that keeps identity |
 | Differences between seeds in the text rows hold a choice that is only too weak | Not shown for blocks 7 and 14, steps 0 and 1. Weaker for later steps | 2 of 32 against 4 of 32 with a random push. With probable plants, 7 of 32 in both forms for kinds that unchanged images do not show ([amplification](../results/krea2-amplify.md)). In later steps, natural differences overlap with an unrelated object as much as with plant names (descriptive) | Amplification after block 7 in steps 2 to 7 that beats a random push |
-| Differences between seeds in the image rows hold a choice | Open | One linear readout of the image rows failed its calibration on Monstera (see below) | Image rows that predict or transfer identity |
+| Differences between seeds in the image rows hold a choice | Open, no longer a priority | One linear readout of the image rows failed its calibration on Monstera (see below). A mechanism does not need such a choice | Image rows that predict or transfer identity |
 | Closing the generic text in steps 2 to 7 frees other known plants | Open, low diagnostic value | Not run. It also removes the conditioning that sets the botanical identity, so neither a failure nor the loss of the default plant would show whether other concepts are present. It is an exploratory diagnostic, and not the last source without names inside the image model | – |
 | Removing the default plant frees other known plants | Not shown | 18 images lose the tall plant in the two plant arms, and none shows a new listed plant | – |
-| A varied composition in the first steps lets the generic text choose more kinds | Not shown for scene texts | Scene texts without plants in steps 0 to 1 give a new listed plant in 0 of 16 images, a weak random control in 5 of 16. The generic text in steps 2 to 7 still brings the default plant into 14 of 16 scenes (`docs/results/krea2-early-composition.md` in #4). Other interventions in these steps stay open | Another intervention in steps 0 to 1 that beats its matched control |
+| A varied composition in the first steps lets the generic text choose more kinds | Not shown for scene texts | Scene texts without plants in steps 0 to 1 give no new listed kind in 16 images, and the generic text in later steps brings the default plant back in 14 of 16. The scene texts also remove the category ([result](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-chm6kh/docs/results/krea2-early-composition.md) in #4) | Another intervention in steps 0 to 1 that beats its matched control |
+| A disturbance of the first steps, with the category kept, brings out more kinds | Open | A random control showed new kinds in 5 of 16 images, but it was weaker than planned and damaged 7 of 16 | A disturbance of matched strength without damage |
 | A nonspecific disturbance explains the few new plants | Open, competing | Heliconia, croton and calathea also appear with random directions | An intervention that beats its matched random control |
 
-### Why the generic prompt shows few kinds
+The question why the generic prompt shows few kinds, and which part of it blocks engineering, is treated in the [selection model](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-chm6kh/docs/architecture/semantic-selection-model.md) of #4. It separates knowledge, access, selection, transmission, rendering and detection.
 
-The generic text stays in place for tests of these explanations. They can hold together, and no run separates them so far.
+**One linear readout** of the image rows ([measurement](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-chm6kh/docs/results/krea2-latent-kinds.md) in #4, [recheck](../results/krea2-components-recheck.md)) does not separate the 14 generic images with Monstera from the 9 without it (area 0.35, interval 0.13 to 0.60). The direction is stable over seeds. The components follow a few axes that all kinds share. This ends that readout after blocks 8, 10 and 12 in steps 1 to 3. It is no evidence that a kind is absent.
 
-| Explanation | Status | What would support it | What does not support it |
+## Learned mechanisms
+
+None of these has been tested. The tests above do not rule them out, because none of them used a learned module.
+
+| Hypothesis | Status | What speaks for or against it | Next observation that would change it |
 |---|---|---|---|
-| Other kinds are already present, but weak, in a generic trajectory | Open. One readout failed its calibration, so it could not test this | A change of a kind's own natural component decides whether it appears, more in seeds where that component is high, and more than matched controls | Similar embeddings, a linear probe alone, or a direction from named runs that works at equal strength in every seed. The last one supplies the identity |
-| Other kinds need more semantic computation or conditioning | Open | Name rows supply them (shown). A route without a name that adds a computation would have to supply them as well | Failure of the first explanation alone |
-| The generic text selects a dominant mode of the learned conditional distribution | Open | The same few kinds over seeds, scenes and disturbances (observed). It is a statement about the distribution over seeds, so it does not exclude the first explanation | The default plant in later steps alone. That shows where the text can act, and not where a kind is selected |
-
-**First measurement for the first explanation** (`docs/results/krea2-latent-kinds.md` in #4): the change that a name gives to the image rows, averaged over positions, was used as a direction and read in 24 known generic runs. Monstera, the only listed plant that varies there, served as calibration. After block 10 in step 2 its component does not separate the 14 images with Monstera from the 9 without it (area under the curve 0.35, interval 0.13 to 0.60), although the direction is stable over seeds (cosine 0.96). The component follows the scene more than the plant. This ends only this linear readout after blocks 8, 10 and 12 in steps 1 to 3. It says nothing about whether other kinds are present elsewhere or in another form. No causal test follows from it.
+| The image model accepts states that a learned generator makes at the encoder output | Open | Complete name states work in 15 of 16. Averages and samples from one Gaussian fail | Rebuilt name states that still give the plant, then generated ones |
+| Learned rows at the encoder input make the frozen language model supply a choice | Open | Pretrained layers compute consistent states. But the early taps of such rows cannot hold a name, and suffix rows with late information alone gave 0 of 8 ([frozen encoder](frozen-text-encoder.md)) | Name states with only the late taps kept |
+| Late taps are enough to carry a kind | Open | No test here | The same |
+| A category-independent request already works as text | Open | No test here | `tropical plants, an uncommon kind` against a neutral phrase |
+| An adapter in the image transformer widens the choice | Open | No test here | Existing diversity adapters, scored for kinds and not only for layout |
 
 ## Consequence
 
-No hypothesis in the second table is supported. Nothing here justifies an adapter or a parameter sweep.
+No tested route without a name brings out missing kinds reliably, and no learned module has been tested. The matrix therefore neither supports nor rejects one. It gives no reason for more parameter sweeps of the tested routes.

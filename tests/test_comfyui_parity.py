@@ -62,3 +62,47 @@ def test_trimmed_comfyui_text_equals_padded_and_masked_text(models):
         position_ids=k2.position_ids(29, config, "cpu"), return_dict=False,
     )[0]  # fmt: skip
     torch.testing.assert_close(k2.unpack_latents(out, config), comfy_out, rtol=1e-4, atol=1e-5)
+
+
+@torch.no_grad()
+def test_tokens_appended_in_comfyui_equal_tokens_written_into_padding(models):
+    comfy_model, model = models
+    from nodes import ConditioningConcat
+
+    config = k2.SamplingConfig(1, 0.0, 1.0, width=96, height=64)
+    generator = torch.Generator().manual_seed(3)
+    text, added = torch.randn(1, 9, 12, 40, generator=generator), torch.randn(1, 3, 12, 40, generator=generator)
+    x, t = torch.randn(1, 16, 8, 12, generator=generator), torch.tensor([0.7])
+    # The node appends after the suffix and keeps the extra data of the first input.
+    joined = ConditioningConcat().concat([[text.flatten(2), {}]], [[added.flatten(2), {}]])[0][0][0]
+    assert joined.shape == (1, 12, 480)
+    comfy_out = comfy_model(x.clone(), t, joined)
+
+    # Four prompt tokens, three added tokens, padding, five suffix tokens.
+    padded = torch.cat([text[:, :4], added, torch.full((1, 17, 12, 40), 5.0), text[:, 4:]], dim=1)
+    mask = torch.ones(1, 29, dtype=torch.bool)
+    mask[:, 7:24] = False
+
+    def velocity(keep):
+        out = model(
+            hidden_states=k2.pack_latents(x), encoder_hidden_states=padded, encoder_attention_mask=keep, timestep=t,
+            position_ids=k2.position_ids(29, config, "cpu"), return_dict=False,
+        )[0]  # fmt: skip
+        return k2.unpack_latents(out, config)
+
+    torch.testing.assert_close(velocity(mask), comfy_out, rtol=1e-4, atol=1e-5)
+    # Rows that are written but stay closed in the mask have no effect in diffusers. ComfyUI would read them.
+    closed = mask.clone()
+    closed[:, 4:7] = False
+    torch.testing.assert_close(velocity(closed), comfy_model(x.clone(), t, text.flatten(2)), rtol=1e-4, atol=1e-5)
+    assert (velocity(closed) - comfy_out).abs().max() > 1e-3
+
+
+def test_comfyui_does_not_pass_the_text_mask_to_the_model(models):
+    import comfy.model_base
+
+    bare = object.__new__(comfy.model_base.Krea2)
+    torch.nn.Module.__init__(bare)
+    bare.concat_keys, bare.adm_channels = (), 0
+    found = comfy.model_base.Krea2.extra_conds(bare, cross_attn=torch.zeros(1, 9, 480), attention_mask=torch.zeros(1, 9), noise=torch.zeros(1, 16, 8, 12), device="cpu")
+    assert "c_crossattn" in found and "attention_mask" not in found

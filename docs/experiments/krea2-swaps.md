@@ -234,6 +234,7 @@ That is 80 images. The unchanged prompt has images for all these seeds in the [g
 - The code encodes the held-out names after the fit is complete and keeps them apart from it. A test checks that other held-out names leave every span, mean and draw bit-identical.
 - The number of sampled tokens is the most common length of the fitted plant names. The semantic seed is 0 and was not varied.
 - One influence remains: fitted names that share a token with a target were removed. This makes the reconstruction harder and not easier.
+- **Limit for later tests:** some fitted names belong to other concept lists of this project: saguaro, agave, aloe and prickly pear (desert plants, held out), castle, windmill, skyscraper, pagoda and cathedral (buildings, held out), and 16 birds (validation). No result exists for those lists, so the results here do not change. The fitted means, covariances and spans must not enter a mechanism that is later tested on desert plants, buildings or birds.
 - Heliconia is not in the fit. It was seen before this test was designed, so it is no held-out evidence. The same holds for ti plant and croton, which each appeared once in the added-token test.
 
 ### Encoder report
@@ -685,11 +686,13 @@ python -m semantic_expansion.interventions.run components --variant turbo <model
 | Output in `results/krea2-latent-kinds/` | Content |
 |---|---|
 | `components.turbo.json`: `replay` | Known and repeated hash for each seed |
-| `cells[].directions` | For each block and step: `length` of the direction, `half_cosine` between two halves of the seeds, `mean_change_along` its own direction, the same with the direction of the other half, `change_along` for each kind, seed and direction, and `cosine_between_kinds` |
+| `cells[].directions` | For each block and step: `length` of the direction, `half_cosine` between two halves of the seeds, `mean_change_along` its own direction, the same with the direction of the other half, `mean_contrast_along_other_half`, `change_along` for each kind, seed and direction, and `cosine_between_kinds`. `raw_length`, `raw_half_cosine` and `raw_cosine_between_kinds` describe the change without the contrast |
 | `cells[].components`, `cells[].highest` | For each measured seed and kind: mean over positions, and mean of the highest 5% of positions. Not centered |
+| `cells[].highest_centered`, `cells[].border_share` | Highest 5% after the mean over the measured seeds is subtracted at each position, and the part of the highest positions on the outer ring, against `border_expected` |
 | `positions.turbo.npz` | `projection` at every position. `axes` names the axes, `grid` holds rows and columns |
 
-- `mean_change_along` uses the seeds that built the direction and is therefore too high. The value with the other half does not have this bias.
+- `mean_change_along` uses the seeds that built the direction and is therefore too high. The value with the other half does not have this bias. Both hold the whole change by one name. Only `mean_contrast_along_other_half` can be compared with `length`.
+- The contrasted changes sum to zero over the kinds, so the directions depend on each other and on the choice of kinds. The [recheck](../results/krea2-components-recheck.md) gives the size of this effect.
 - A projection describes a state. It does not show that the model uses it.
 
 ## Layout and identity
