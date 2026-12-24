@@ -1,8 +1,25 @@
 # Learned semantic slots: feasibility
 
-Can a small trained module add a specific, valid kind to a generic Krea 2 prompt, without a name at inference? This report compares the candidate designs and selects one for the first experiment. The experiment is in [`krea2-semantic-slots.md`](../experiments/krea2-semantic-slots.md). **The design was written before any run on Krea 2 or Qwen3-VL.** Evidence classes follow [`research-contracts.md`](../research-contracts.md).
+Can a small trained module add a specific, valid kind to a generic Krea 2 prompt, without a name at inference? This report compares the candidate designs and selects one for the first experiment. The experiment is in [`krea2-semantic-slots.md`](../experiments/krea2-semantic-slots.md). **The design was written before any run on Krea 2 or Qwen3-VL. The first run is now complete, and its result comes first.** Evidence classes follow [`research-contracts.md`](../research-contracts.md).
 
-## Conclusions
+## Result of the first run and revised assessment
+
+`encoder-adapter` was trained once on 102 categories ([result](../results/krea2-semantic-slots.md)). It reaches names of its training categories (31% of draws at the evaluated step, 59% at the end) and almost none of unseen ones (0.8% near, 0% far). Images were not tested.
+
+| Assumption of the design | State after the run |
+|---|---|
+| Real names can be told apart after the projector | Confirmed, 95% limit of the margin 0.59 |
+| Gradients reach the slot inputs through the FP8 encoder, expanded to bfloat16 | Confirmed |
+| The assignment loss prevents averaging | Confirmed on training categories only. Unseen categories get states near the category average |
+| Copied or sampled differences transfer | Rejected for linear differences, also with the true category centre |
+| **The frozen encoder supplies the kinds of an unseen category to a module trained on lists** | **Not supported.** Only the category itself carries over |
+| 102 categories are enough | Open. Not separable from a missing general operation |
+
+**What changes.** The loss names the answer for each training category. That is enough to store a list, and nothing in it rewards the use of the encoder's own knowledge. More steps or a larger adapter address neither point. The next question is whether the encoder holds a usable choice of kinds at all. That needs an inference-only measurement and no training. If the choice is there, the encoder can supply targets for far more categories. The recommended step and its outcomes are in the [result](../results/krea2-semantic-slots.md#revised-assessment-and-next-step).
+
+The rest of this report is the design before the run, with its estimates. Measured: 52 min of training for 2,000 steps, against an estimate of 15 to 35.
+
+## Conclusions of the design
 
 1. **The first candidate is a set of seeded slots inside the frozen text encoder**, with a small low-rank adapter that acts only on the slot rows. A separate generator ("SlotGen") is a control arm, not the main design.
 2. **The reason is knowledge.** Which kinds belong to an unseen category must come from somewhere. A separate generator knows only its training categories. The encoder is a pretrained language model.
