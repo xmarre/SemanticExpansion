@@ -47,11 +47,14 @@ def read(slots: torch.Tensor, bank: Bank, centre: torch.Tensor) -> list[Reading]
     for c in set(bank.categories):
         own = states[[i for i, k in enumerate(bank.categories) if k == c]]
         middles[c] = own.mean(0)
-        spread[c] = float((own - middles[c]).flatten(1).norm(dim=1).median())
+        if len(own) >= 3:
+            spread[c] = float((own - middles[c]).flatten(1).norm(dim=1).median())
+    # Too few names give no spread of their own.
+    usual = float(torch.tensor(list(spread.values())).median()) if spread else float("nan")
     out = []
     for state, (first, second), (index, _) in zip(x, best.values.tolist(), best.indices.tolist()):
         c = bank.categories[index]
-        radius = float((state - middles[c]).norm()) / max(spread[c], 1e-9)
+        radius = float((state - middles[c]).norm()) / max(spread.get(c, usual), 1e-9)
         out.append(Reading(bank.names[index], c, first / max(second, 1e-9), radius))
     return out
 
@@ -66,6 +69,19 @@ class Limits:
     names: int = 3
     alpha: float = 0.05
     unlisted_gain: float = 0.2
+
+
+def margin_limit(readings: Sequence[Reading], expected: Sequence[str], highest: float = 0.8) -> float:
+    """Calibrate ``margin`` on real names that were read in another context, with known answers.
+
+    The limit accepts 95% of the names that are found. The measure is unusable if fewer than 95% are found, or if the
+    limit would accept points between two names.
+    """
+    found = [r.margin for r, name in zip(readings, expected, strict=True) if r.name == name]
+    limit = float(torch.tensor(found).quantile(0.95)) if found else 1.0
+    if len(found) < 0.95 * len(expected) or limit > highest:
+        raise ValueError(f"real names are not separable: {len(found)} of {len(expected)} found, limit {limit:.2f}")
+    return limit
 
 
 def summarize(readings: Sequence[Reading], category: str, limits: Limits) -> dict:
