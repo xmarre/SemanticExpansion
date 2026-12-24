@@ -283,3 +283,18 @@ def test_adapter_and_annealed_arms_act_only_in_their_steps(tiny_sampler, tmp_pat
     assert not torch.equal(shared(["a"], [1])[0], base(["a"], [1])[0])
     record = shared.manifest("krea2-baseline.x", [1], baseline.Path("."))["sampling"]["extra"]["annealing"]
     assert record["gamma"][:3] == [0, 0, 0] and record["gamma"][6:] == [1, 1] and record["match"]["matched_steps"] == [3, 4, 5]
+
+
+@pytest.mark.parametrize("profile", ["core", "full"])
+def test_unfinished_profile_without_evaluation_cannot_run(profile):
+    from semantic_expansion import contract
+
+    argv = ["--profile", profile, "--hierarchies", "tropical-plants"]
+    assert baseline.main(["plan", *argv]) == 0
+    with pytest.raises(contract.ContractError, match="no evaluation block"):
+        baseline.main(["run", *argv, "--arms", "turbo-native", "--turbo", "t", "--text-encoder", "e", "--vae", "v"])
+
+
+def test_every_profile_is_finished_or_has_an_evaluation():
+    open_profiles = {n for n, p in baseline.PROFILES.items() if not p.evaluation} - baseline.FINISHED
+    assert open_profiles == {"core", "full"} and baseline.FINISHED <= baseline.PROFILES.keys()
