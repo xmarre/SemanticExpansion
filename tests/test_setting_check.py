@@ -3,7 +3,6 @@ from pathlib import Path
 
 from semantic_expansion import setting_check as sc
 
-
 ROOT = Path(__file__).parents[1]
 
 

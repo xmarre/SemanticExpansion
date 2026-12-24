@@ -24,9 +24,9 @@ Added after an independent review. The stop, the rules and every number in `anal
 - **The controls are not independent.** The high value of the bicycle (0.70) is mainly the mirror of the low value of Monstera, and it does not mean that a bicycle is detected. The stop does not depend on this: Monstera fails the test without any control.
 - **A stable direction is not a decoder.** The direction shows what a name changes. It would separate natural images well only if the other variation were small along it, and here it is large. Whether a decoder that accounts for this variation would work is not tested, so the failure does not show that Monstera is absent from these states.
 
-**Highest positions.** The raw value over the highest 5% of positions is biased to the outer border: 25.6% of these positions for Monstera and 22.2% for cacao, against 6.2% for an even spread. Centering each position over the seeds removes most of it (7.2% and 7.7%). The border does not explain the failure at this place: without it, the Monstera areas are 0.35 for the mean (before 0.35) and 0.49 for the highest positions (before 0.48). The position values at other places are not in the repository, so nothing is claimed for them.
+**Highest positions.** The raw value over the highest 5% of positions is biased to the outer border: 25.6% of these positions for Monstera and 22.2% for cacao, against 6.2% for an even spread. Centering each position over the seeds removes most of it (7.2% and 7.7%). The border does not explain the failure at this place: without it, the Monstera areas are 0.35 for the mean (before 0.35) and 0.49 for the highest positions (before 0.48).
 
-**The exception after block 12, step 3** (area 0.77, single p = 0.016) does not hold as the best of 18 values: p = 0.16 with shuffled labels, which keeps the dependence between the values.
+**The exception after block 12, step 3** (area 0.77, single p = 0.016) does not hold as the best of 18 values: p = 0.16 with shuffled labels, which keeps the dependence between the values. Its raw highest positions lie at the border in 8.7%, and the area without the border is still 0.77, so the border does not produce it. After centering each position over the seeds the area is 0.63. A large part of the value therefore comes from places that are high in all images. These numbers use the complete position file (SHA-256 `216817706a383894670ca2e0289d844d6fa06cbfc0377d04c9a2690f9296f279`), which is too large for the repository.
 
 **Two different divisors.** The table of natural variation divides by the whole change that a name causes along its direction. This matches the component, which is a plain projection. The contrasted change is another quantity. With it the ratios are 0.27 for Monstera, 0.41, 0.10 and 0.22 for cacao, papaya and lantana, and 0.25, 0.75 and 0.37 for tulip, pine tree and bicycle. The conclusion is the same: the missing plants do not vary more than unrelated things.
 
@@ -126,7 +126,7 @@ The missing plants must not be read with this instrument, because it does not wo
 
 ## Data
 
-`results/krea2-latent-kinds/`: components for all blocks and steps, labels, marked regions, the analysis, and the values at every position for the primary place. The position values of the other eight places are not in the repository because of their size, and no result here uses them.
+`results/krea2-latent-kinds/`: components for all blocks and steps, labels, marked regions, the analysis, and the values at every position for the primary place. The position values of the other eight places are not in the repository because of their size, and only the numbers on the border at the late exception use them.
 
 ```
 python -m semantic_expansion.latent_kinds results/krea2-latent-kinds/components.turbo.json results/krea2-latent-kinds/monstera_labels.json --regions results/krea2-latent-kinds/regions.jsonl --positions results/krea2-latent-kinds/positions.block10-step2.npz --scenes results/krea2-scene-repetition --output results/krea2-latent-kinds/analysis_corrected.json

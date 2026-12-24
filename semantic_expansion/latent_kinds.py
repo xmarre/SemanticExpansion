@@ -167,7 +167,7 @@ def highest_positions(maps: Mapping[str, np.ndarray], seeds: Sequence[int], show
         count = int(np.ceil(share * flat.shape[1]))
         row = {"uniform_border_share": round(float(edge.mean()), 4)}
         for name, y in (("raw", flat), ("centered", flat - flat.mean(0))):
-            top = lambda z: dict(zip(seeds, np.sort(z, 1)[:, -count:].mean(1)))  # noqa: E731
+            top = lambda z, count=count: dict(zip(seeds, np.sort(z, 1)[:, -count:].mean(1)))  # noqa: E731
             separates = lambda v: round(area(np.array([v[s] for s in shown]), np.array([v[s] for s in absent])), 3)  # noqa: E731
             row[name] = {
                 "border_share": round(float(edge[np.argsort(-y, 1)[:, :count]].mean()), 3),
