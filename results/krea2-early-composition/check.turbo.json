@@ -1,0 +1,30 @@
+{
+  "variant": "turbo",
+  "pair": "tropical-plants.pool",
+  "failed": [],
+  "values": {
+    "effect": 0.21662423014640808,
+    "effect_latents": 0.2166229486465454,
+    "disabled_session": 0.0,
+    "encoder_category_rows": 0.0,
+    "encoder_suffix_rows": 1.3198318481445312,
+    "text_order_reversed": 0.006516339257359505,
+    "identity.taps": 0.0,
+    "full_replacement.taps": 0.0,
+    "identity.fusion.refiner.0": 0.0,
+    "full_replacement.fusion.refiner.0": 0.0,
+    "identity.text_in": 0.0,
+    "full_replacement.text_in": 0.0,
+    "identity.block.00.text": 0.0,
+    "full_replacement.block.00.text": 0.007889246568083763,
+    "identity.block.07.text": 0.0,
+    "full_replacement.block.07.text": 0.07094959169626236,
+    "identity.block.14.text": 0.0,
+    "full_replacement.block.14.text": 0.18025155365467072,
+    "identity.block.21.text": 0.0,
+    "full_replacement.block.21.text": 0.1742926687002182,
+    "name_and_suffix.taps": 0.0,
+    "image_replacement": 0.0,
+    "after_session": 0.0
+  }
+}

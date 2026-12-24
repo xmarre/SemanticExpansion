@@ -1,0 +1,12 @@
+{
+  "run_id": "krea2-early-composition.turbo.tropical-plants.pool.taps.early-random",
+  "images": 16,
+  "by_condition": {
+    "generic/bare": {
+      "ok": 16,
+      "failed": 0
+    }
+  },
+  "median_seconds_per_image": 8.398,
+  "total_generation_seconds": 135.1
+}
