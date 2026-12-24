@@ -93,11 +93,14 @@ class RowPlan:
     mask: torch.Tensor
 
 
-def plan_rows(recipient: PromptRows, donor: PromptRows, groups: Sequence[str], into: str | None = None, last: int | None = None) -> RowPlan:
+def plan_rows(
+    recipient: PromptRows, donor: PromptRows, groups: Sequence[str], into: str | None = None, last: int | None = None,
+) -> RowPlan:  # fmt: skip
     """Take ``groups`` from the donor. ``("all",)`` takes every row and the donor mask.
 
     The transformer has no text order, so name tokens can use any free row. With ``into`` they replace the first rows of
-    that recipient group instead, without their comma. Then the token count and the mask stay. ``last`` keeps only the last tokens of the name.
+    that recipient group instead, without their comma. Then the token count and the mask stay. ``last``
+    keeps only the last tokens of the name.
     """
     if recipient.text_len != donor.text_len:
         raise ValueError("both prompts must have the same padded length")
