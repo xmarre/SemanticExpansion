@@ -83,6 +83,9 @@ PROFILES = {
     "stage0-confirm": Profile(32, 0, 0, 0, 0, first_seed=2016, evaluation=("krea2-stage-0", "confirmatory")),
 }
 
+# Profiles whose runs were completed before the shared contract. They can be repeated without an evaluation block.
+FINISHED = {"pilot", "names-only", "generic-only", "gap-check", "gap-wording", "phrase-check"}
+
 
 @dataclass(frozen=True)
 class Arm:
@@ -547,6 +550,8 @@ def main(argv: list[str] | None = None) -> int:
                 {"contract": contract.VERSION, "experiment": evaluation[0], "purpose": evaluation[1],
                  "hierarchies": [h["hierarchy_id"]], "image_seeds": used}
             )  # fmt: skip
+        elif args.command == "run" and name not in FINISHED:
+            raise contract.ContractError(f"profile {name!r} has no evaluation block, so its seeds and purpose cannot be checked")
     if args.command == "plan":
         counts: dict[str, int] = {}
         for prompt in prompts:
