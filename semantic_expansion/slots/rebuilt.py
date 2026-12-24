@@ -5,7 +5,7 @@ exact states, states that a closed-form rule wrote from a code, states of a trai
 random error. Prompt rows, closing rows and noise are equal in all arms of one plant and seed.
 
 Order: ``prepare`` (states and hashes, no GPU), ``run`` (images, with its own time limit), ``pack`` (shuffled copies for
-blind labels), ``score``. Protocol: ``docs/experiments/krea2-rebuilt-states.md``.
+blind labels), ``score``, ``explain`` (geometry of the placed rows, no GPU). Protocol: ``docs/experiments/krea2-rebuilt-states.md``.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ import torch
 
 from semantic_expansion import contract, generate, records
 from semantic_expansion.backends import krea2
-from semantic_expansion.slots import learned_feedback, loop, selection, train, transfer
+from semantic_expansion.slots import alignment, learned_feedback, loop, selection, train, transfer, widths
 
 RUN_ID = "krea2-rebuilt-states.turbo"
 PLAN = contract.ROOT / "experiments" / "rebuilt-states.json"
@@ -220,9 +220,47 @@ def score(labels: Sequence[Mapping], key: Mapping, plan: Mapping) -> dict:
     return out
 
 
+@torch.no_grad()
+def explain(s: learned_feedback.States, bank: learned_feedback.Bank, states: Mapping[str, Mapping[str, torch.Tensor]], plan: Mapping, sizes: Sequence[int] = (32, 128, 512)) -> dict:
+    """What the placed rows of every arm look like. Written after the images, so it is a description and no test.
+
+    ``share inside``: part of the error that lies in the main directions of all single states of names. A random error
+    is spread over all directions, an error of a rule may lie where names differ.
+    """
+    real = torch.arange(s.states.shape[1]) < s.counts[:, None]
+    tokens = s.states[real].float()
+    values, main_directions = torch.linalg.eigh(torch.cov(tokens.T))
+    main_directions = main_directions.flip(1)
+    centre, total = tokens.mean(0), values.flip(0)
+    out: dict = {"share of all variance inside": {str(k): round(float(total[:k].sum() / total.sum()), 4) for k in sizes if k <= len(total)}, "plants": {}}
+    for plant, name in plan["plants"].items():
+        exact = (states[plant]["exact"].float() - s.mean) / s.std
+        out["plants"][plant] = {}
+        for arm in ARMS:
+            x = (states[plant][arm].float() - s.mean) / s.std
+            found = bank.read(x[None])
+            cost = alignment.token_cost(x[None], exact[None])
+            way = alignment.path(cost, torch.tensor([len(exact)]))[0]
+            error = (x[:, None] - exact[None]).square().sum(-1)
+            row = {
+                "nearest": s.keys[int(found["kind"])], "ratio": round(float(found["distance"] / found["other"]), 4),
+                "distance": round(float((cost[0] * way).sum()), 4),
+                "tokens of each row": [w.nonzero().flatten().tolist() for w in way],
+                "length against its token": [round(float(r.norm() / exact[int(w.argmax())].norm()), 3) for r, w in zip(x, way)],
+                "error along the path": round(float((error * way).sum().sqrt() / (exact.square().sum(-1)[None] * way).sum().sqrt()), 4),
+            }  # fmt: skip
+            if arm != "exact":
+                off = torch.stack([r - exact[int(w.argmax())] for r, w in zip(x, way)])
+                inside = (off @ main_directions).square().cumsum(1)
+                row["share inside"] = {str(k): round(float(inside[:, k - 1].sum() / inside[:, -1].sum()), 4) for k in sizes if k <= len(total)}
+            row["share of the row inside"] = {str(k): round(float(((x - centre) @ main_directions[:, :k]).square().sum() / (x - centre).square().sum()), 4) for k in sizes if k <= len(total)}
+            out["plants"][plant][arm] = {"right": row["nearest"] == name, **row}
+    return out
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("prepare", "run", "pack", "score"))
+    parser.add_argument("command", choices=("prepare", "run", "pack", "score", "explain"))
     parser.add_argument("--plan", type=Path, default=PLAN)
     for name in ("weights", "text-encoder", "tokenizer", "vae", "base", "widths", "zip", "labels", "key"):
         parser.add_argument(f"--{name}", type=Path)
@@ -234,7 +272,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     contract.check_files()
     contract.check_plan(plan["evaluation"])
     models = ("weights", "text_encoder", "tokenizer", "vae", "base", "widths")
-    needed = {"prepare": models, "run": models, "pack": ("zip",), "score": ("labels", "key")}[args.command]
+    needed = {"prepare": models, "run": models, "pack": ("zip",), "score": ("labels", "key"), "explain": ("base", "widths")}[args.command]
     if missing := [n for n in needed if getattr(args, n) is None]:
         parser.error(f"{args.command} needs --{', --'.join(missing)}")
     if args.command == "prepare":
@@ -246,6 +284,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         return run(args, plan)
     elif args.command == "pack":
         print(transfer.pack(args.out / RUN_ID, args.zip))
+    elif args.command == "explain":
+        s, _, _ = stored(args.base, args.widths, plan)
+        placed_states = torch.load(args.out / RUN_ID / "states.pt", weights_only=True, map_location="cpu")
+        print(json.dumps(explain(s, widths.bank_of(s, torch.device("cpu"), args.base / "bank.pt"), placed_states, plan), indent=1))
     else:
         labels = [json.loads(line) for line in args.labels.read_text("utf-8").splitlines() if line]
         print(json.dumps(score(labels, json.loads(args.key.read_text()), plan), indent=1))

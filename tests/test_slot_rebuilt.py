@@ -112,3 +112,16 @@ def test_the_result_needs_exact_states_and_no_plant_without_a_name():
     shown = lambda n: lambda p, a, s: ["clover", "smoke"][:n] if p == "generic" else good(p, a, s)  # noqa: E731
     assert rebuilt.score(labels(shown(1)), key, plan)["confirmed"]["images for each arm"] == 6
     assert set(rebuilt.score(labels(shown(2)), key, plan)["confirmed"]["verdict"].values()) == {"not read"}
+
+
+def test_the_description_knows_exact_doubled_and_other_rows(folders):
+    s = learned_feedback.load_states(folders / "states.pt")
+    codes = loop.Codes.fit(loop.Codes.pool(s.states.float(), s.counts), s.category, 2, 2)
+    own = {p: next(i for i, k in enumerate(s.keys) if k == n) for p, n in PLAN["plants"].items()}
+    exact = {p: s.states[i, : s.counts[i]].float() * s.std + s.mean for p, i in own.items()}
+    one, two = exact["one"], exact["two"]
+    states = {"one": dict.fromkeys(rebuilt.ARMS, one) | {"rows-512": one[[0, 1, 1, 2]], "rule-512": two}, "two": dict.fromkeys(rebuilt.ARMS, two)}
+    found = rebuilt.explain(s, learned_feedback.Bank(s, codes, torch.device("cpu"), short=len(s.keys)), states, PLAN, sizes=(4, s.states.shape[2]))["plants"]["one"]
+    assert found["exact"]["right"] and found["exact"]["distance"] < 1e-3
+    assert found["rows-512"]["right"] and found["rows-512"]["tokens of each row"] == [[0], [1], [1], [2]]
+    assert not found["rule-512"]["right"] and found["rule-512"]["share inside"][str(s.states.shape[2])] == pytest.approx(1)
