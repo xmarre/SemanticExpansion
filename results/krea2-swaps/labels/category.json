@@ -1,0 +1,68 @@
+{
+  "tropical-plants.alocasia": {
+    "n": 8,
+    "generic": 0,
+    "tropical-plants.alocasia.name-first": 8,
+    "groups": {
+      "category@taps": {
+        "verdict": "not_shown",
+        "shown": 0,
+        "controls": {
+          "generic": 0,
+          "tropical-plants.alocasia:random": 0,
+          "tropical-plants.travellers-palm:donor": 0
+        },
+        "p": {
+          "generic": 1.0,
+          "tropical-plants.alocasia:random": 1.0,
+          "tropical-plants.travellers-palm:donor": 1.0
+        }
+      },
+      "category+suffix@taps": {
+        "verdict": "not_shown",
+        "shown": 0,
+        "controls": {
+          "generic": 0,
+          "tropical-plants.travellers-palm:donor": 0
+        },
+        "p": {
+          "generic": 1.0,
+          "tropical-plants.travellers-palm:donor": 1.0
+        }
+      }
+    }
+  },
+  "tropical-plants.travellers-palm": {
+    "n": 8,
+    "generic": 0,
+    "tropical-plants.travellers-palm.name-first": 8,
+    "groups": {
+      "category@taps": {
+        "verdict": "not_shown",
+        "shown": 0,
+        "controls": {
+          "generic": 0,
+          "tropical-plants.alocasia:donor": 0,
+          "tropical-plants.travellers-palm:random": 0
+        },
+        "p": {
+          "generic": 1.0,
+          "tropical-plants.alocasia:donor": 1.0,
+          "tropical-plants.travellers-palm:random": 1.0
+        }
+      },
+      "category+suffix@taps": {
+        "verdict": "not_shown",
+        "shown": 0,
+        "controls": {
+          "generic": 0,
+          "tropical-plants.alocasia:donor": 0
+        },
+        "p": {
+          "generic": 1.0,
+          "tropical-plants.alocasia:donor": 1.0
+        }
+      }
+    }
+  }
+}

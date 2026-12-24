@@ -1,0 +1,29 @@
+{
+  "variant": "turbo",
+  "pair": "tropical-plants.alocasia",
+  "failed": [],
+  "values": {
+    "effect": 0.33758866786956787,
+    "effect_latents": 0.33758851885795593,
+    "disabled_session": 0.0,
+    "encoder_category_rows": 0.0,
+    "encoder_suffix_rows": 1.2499808073043823,
+    "text_order_reversed": 0.008062292821705341,
+    "identity.taps": 0.0,
+    "full_replacement.taps": 0.0,
+    "identity.fusion.refiner.0": 0.0,
+    "full_replacement.fusion.refiner.0": 0.0,
+    "identity.text_in": 0.0,
+    "full_replacement.text_in": 0.0,
+    "identity.block.00.text": 0.0,
+    "full_replacement.block.00.text": 0.008628896437585354,
+    "identity.block.07.text": 0.0,
+    "full_replacement.block.07.text": 0.0899929627776146,
+    "identity.block.14.text": 0.0,
+    "full_replacement.block.14.text": 0.28965485095977783,
+    "identity.block.21.text": 0.0,
+    "full_replacement.block.21.text": 0.2735080122947693,
+    "name_and_suffix.taps": 0.0,
+    "after_session": 0.0
+  }
+}

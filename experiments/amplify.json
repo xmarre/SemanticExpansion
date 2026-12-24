@@ -1,0 +1,13 @@
+{
+  "hierarchy_id": "tropical-plants",
+  "check_concept_id": "tropical-plants.cacao",
+  "sites": ["block.07.text", "block.14.text"],
+  "gains": [3, 8],
+  "first_step": 0,
+  "last_step": 1,
+  "first_seed": 16,
+  "seeds": 8,
+  "first_reference_seed": 1000,
+  "reference_seeds": 16,
+  "semantic_seed": 0
+}

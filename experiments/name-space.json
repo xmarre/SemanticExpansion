@@ -1,0 +1,66 @@
+{
+  "hierarchy_id": "tropical-plants",
+  "concept_ids": [
+    "tropical-plants.cacao",
+    "tropical-plants.papaya",
+    "tropical-plants.moth-orchid",
+    "tropical-plants.lantana"
+  ],
+  "names": {
+    "tropical-plants.cacao": "cacao",
+    "tropical-plants.papaya": "papaya",
+    "tropical-plants.moth-orchid": "moth orchid",
+    "tropical-plants.lantana": "lantana"
+  },
+  "context": "a quiet library",
+  "site": "taps",
+  "first_seed": 16,
+  "seeds_per_concept": {
+    "name": 2,
+    "span": 4
+  },
+  "seeds_sampled": 16,
+  "seeds_mean": 8,
+  "sampled_tokens": 2,
+  "semantic_seed": 0,
+  "fit": {
+    "plants": [
+      "rosemary", "lavender", "thyme", "sage", "basil", "mint", "fennel", "dill", "parsley", "coriander", "oregano",
+      "marjoram", "tarragon", "chives", "borage", "sunflower", "dahlia", "tulip", "daffodil", "hyacinth", "crocus",
+      "snowdrop", "bluebell", "iris", "gladiolus", "freesia", "peony", "poppy", "cornflower", "foxglove", "delphinium",
+      "lupin", "hollyhock", "snapdragon", "marigold", "zinnia", "cosmos", "aster", "chrysanthemum", "gerbera",
+      "carnation", "petunia", "pansy", "primrose", "cyclamen", "begonia", "geranium", "fuchsia", "hydrangea", "azalea",
+      "rhododendron", "camellia", "magnolia", "gardenia", "jasmine", "honeysuckle", "wisteria", "passionflower",
+      "morning glory", "rose", "raspberry", "blackberry", "blueberry", "gooseberry", "strawberry", "grapevine", "fig",
+      "olive", "pomegranate", "mango", "avocado", "guava", "lychee", "durian", "jackfruit", "rambutan", "pineapple",
+      "starfruit", "tamarind", "kumquat", "lemon", "lime", "almond", "walnut", "hazelnut", "chestnut", "pistachio",
+      "cashew", "macadamia", "oak", "birch", "beech", "maple", "willow", "poplar", "aspen", "sycamore", "hornbeam", "elm",
+      "acacia", "mimosa", "eucalyptus", "baobab", "ginkgo", "sequoia", "juniper", "cedar", "spruce", "hemlock", "yew",
+      "aloe", "agave", "echeveria", "sedum", "saguaro", "prickly pear", "yucca", "aeonium", "bamboo", "papyrus",
+      "sugarcane", "wheat", "barley", "maize", "sorghum", "rice", "millet", "lotus", "duckweed", "horsetail", "bracken",
+      "ivy", "moss", "heather", "gorse", "broom", "bilberry", "artichoke", "asparagus", "rhubarb", "pumpkin", "zucchini",
+      "cucumber", "watermelon", "tomato", "aubergine", "chilli pepper", "okra", "kale", "cabbage", "cauliflower",
+      "coleus", "peperomia", "schefflera", "oleander", "allamanda", "plumbago", "coffee", "tea", "cotton"
+    ],
+    "other": [
+      "lion", "tiger", "leopard", "cheetah", "jaguar", "lynx", "wolf", "fox", "jackal", "hyena", "bear", "panda",
+      "raccoon", "badger", "otter", "weasel", "ferret", "mongoose", "meerkat", "squirrel", "chipmunk", "beaver",
+      "porcupine", "hedgehog", "hamster", "rabbit", "hare", "deer", "moose", "reindeer", "elk", "antelope", "gazelle",
+      "buffalo", "bison", "yak", "camel", "llama", "alpaca", "giraffe", "zebra", "donkey", "horse", "rhinoceros",
+      "hippopotamus", "elephant", "tapir", "kangaroo", "koala", "wombat", "platypus", "opossum", "armadillo", "sloth",
+      "anteater", "gorilla", "chimpanzee", "orangutan", "baboon", "lemur", "eagle", "falcon", "hawk", "owl", "vulture",
+      "heron", "stork", "flamingo", "pelican", "penguin", "albatross", "seagull", "puffin", "kingfisher", "woodpecker",
+      "hummingbird", "toucan", "parrot", "cockatoo", "peacock", "pheasant", "turkey", "ostrich", "emu", "sparrow",
+      "robin", "crocodile", "alligator", "chameleon", "gecko", "python", "tortoise", "turtle", "salamander", "salmon",
+      "trout", "tuna", "swordfish", "shark", "stingray", "eel", "seahorse", "octopus", "squid", "jellyfish", "lobster",
+      "crab", "shrimp", "bicycle", "motorcycle", "tractor", "bulldozer", "helicopter", "airplane", "submarine",
+      "sailboat", "canoe", "kayak", "locomotive", "tram", "ambulance", "piano", "violin", "trumpet", "trombone",
+      "saxophone", "clarinet", "harmonica", "accordion", "guitar", "banjo", "mandolin", "xylophone", "tambourine",
+      "hammer", "screwdriver", "chisel", "wrench", "pliers", "scissors", "telescope", "microscope", "typewriter",
+      "camera", "radio", "umbrella", "backpack", "suitcase", "sofa", "wardrobe", "armchair", "bookshelf", "chandelier",
+      "lantern", "candle", "teapot", "kettle", "toaster", "blender", "refrigerator", "castle", "windmill", "cathedral",
+      "skyscraper", "bridge", "pagoda", "pyramid", "stadium", "helmet", "scarf", "sandal", "bracelet", "necklace",
+      "wristwatch", "violinist", "astronaut", "firefighter"
+    ]
+  }
+}

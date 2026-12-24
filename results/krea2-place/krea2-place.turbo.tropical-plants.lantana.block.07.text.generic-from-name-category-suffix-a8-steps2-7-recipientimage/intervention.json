@@ -1,0 +1,71 @@
+{
+  "claim": "sufficiency",
+  "controls": [
+    {
+      "control_type": "other",
+      "intervention_id": "tropical-plants.lantana.block.07.text.generic-from-name-category-suffix-a4-steps2-7-recipientimage",
+      "note": "The same donor at another place"
+    },
+    {
+      "control_type": "other",
+      "intervention_id": "tropical-plants.lantana.block.07.text.generic-from-name-category-suffix-random-a8-steps2-7-recipientimage",
+      "note": "The same donor at another place"
+    },
+    {
+      "control_type": "other",
+      "intervention_id": "tropical-plants.lantana.block.07.text.generic-from-name-name-steps2-7-into-suffix-recipientimage",
+      "note": "The same donor at another place"
+    }
+  ],
+  "donor_prompt_id": "tropical-plants.lantana.name",
+  "held_fixed": {
+    "attention_mask": "differs",
+    "context_words": "differs",
+    "layer_stack": "matched",
+    "model_state": "matched",
+    "token_count": "differs",
+    "token_positions": "differs"
+  },
+  "intervention_id": "tropical-plants.lantana.block.07.text.generic-from-name-category-suffix-a8-steps2-7-recipientimage",
+  "kind": "state_swap",
+  "parameters": {
+    "branch": "cond",
+    "donor_concept_ids": [
+      "tropical-plants.lantana"
+    ],
+    "donor_draw": "single",
+    "donor_image": "recipient",
+    "donor_seed_offset": 0,
+    "donor_texts": [
+      "tropical plants, a lantana plant"
+    ],
+    "first_step": 2,
+    "generic_text": "tropical plants",
+    "groups": [
+      "category",
+      "suffix"
+    ],
+    "last_step": 7,
+    "mode": "donor",
+    "recipient_text": "tropical plants",
+    "semantic_seed": 0,
+    "strength": 8,
+    "taps": null,
+    "value_seed": 0
+  },
+  "randomness": {
+    "type": "deterministic"
+  },
+  "recipient_prompt_id": "tropical-plants.lantana.generic",
+  "role": "treatment",
+  "schema_version": "1.0",
+  "site": {
+    "layers": [
+      7
+    ],
+    "name": "block.07.text",
+    "steps": "2..7",
+    "tensor": "(batch, tokens, dim)",
+    "tokens": "category+suffix"
+  }
+}

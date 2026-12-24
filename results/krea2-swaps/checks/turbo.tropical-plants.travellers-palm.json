@@ -1,0 +1,29 @@
+{
+  "variant": "turbo",
+  "pair": "tropical-plants.travellers-palm",
+  "failed": [],
+  "values": {
+    "effect": 0.5905554890632629,
+    "effect_latents": 0.5905541181564331,
+    "disabled_session": 0.0,
+    "encoder_category_rows": 0.0,
+    "encoder_suffix_rows": 1.2161296606063843,
+    "text_order_reversed": 0.008451823145151138,
+    "identity.taps": 0.0,
+    "full_replacement.taps": 0.0,
+    "identity.fusion.refiner.0": 0.0,
+    "full_replacement.fusion.refiner.0": 0.0,
+    "identity.text_in": 0.0,
+    "full_replacement.text_in": 0.0,
+    "identity.block.00.text": 0.0,
+    "full_replacement.block.00.text": 0.009996612556278706,
+    "identity.block.07.text": 0.0,
+    "full_replacement.block.07.text": 0.17278501391410828,
+    "identity.block.14.text": 0.0,
+    "full_replacement.block.14.text": 0.5228645205497742,
+    "identity.block.21.text": 0.0,
+    "full_replacement.block.21.text": 0.5721456408500671,
+    "name_and_suffix.taps": 0.0,
+    "after_session": 0.0
+  }
+}

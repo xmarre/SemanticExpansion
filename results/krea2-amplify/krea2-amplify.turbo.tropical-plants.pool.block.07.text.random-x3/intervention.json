@@ -1,0 +1,50 @@
+{
+  "claim": "none",
+  "controls": [
+    {
+      "control_type": "other",
+      "intervention_id": "tropical-plants.pool.block.07.text.amplified-x3",
+      "note": "The direction of the image's own deviation"
+    }
+  ],
+  "donor_prompt_id": null,
+  "held_fixed": {
+    "attention_mask": "matched",
+    "context_words": "matched",
+    "layer_stack": "matched",
+    "model_state": "matched",
+    "token_count": "matched",
+    "token_positions": "matched"
+  },
+  "intervention_id": "tropical-plants.pool.block.07.text.random-x3",
+  "kind": "activation_addition",
+  "parameters": {
+    "branch": "cond",
+    "first_reference_seed": 1000,
+    "first_step": 0,
+    "form": "random",
+    "gain": 3,
+    "generic_text": "tropical plants",
+    "last_step": 1,
+    "recipient_text": "tropical plants",
+    "reference_seeds": 16,
+    "semantic_seed": 0
+  },
+  "randomness": {
+    "distribution": "one random direction per token, independent of the diffusion noise",
+    "scope": "per_sample",
+    "type": "stochastic"
+  },
+  "recipient_prompt_id": "tropical-plants.pool.generic",
+  "role": "control",
+  "schema_version": "1.0",
+  "site": {
+    "layers": [
+      7
+    ],
+    "name": "block.07.text",
+    "steps": "0..1",
+    "tensor": "(batch, tokens, dim)",
+    "tokens": "all text"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "hierarchy_id": "tropical-plants",
+  "concept_ids": [
+    "tropical-plants.cacao",
+    "tropical-plants.papaya",
+    "tropical-plants.moth-orchid",
+    "tropical-plants.lantana"
+  ],
+  "places": [
+    {"site": "block.07.text", "first_step": 2, "last_step": 7, "groups": ["name"], "donor_image": "recipient", "until_block": 11},
+    {"site": "block.07.text", "first_step": 2, "last_step": 4, "groups": ["name"], "donor_image": "recipient"},
+    {"site": "block.07.text", "first_step": 2, "last_step": 7, "groups": ["name"], "donor_image": "recipient", "name_tokens": 1},
+    {"site": "block.07.text", "first_step": 2, "last_step": 7, "groups": ["name"], "donor_image": "recipient", "name_tokens": 3, "into": "category"}
+  ],
+  "attention": {"blocks": [8, 10, 12, 16, 20, 27], "steps": [2, 3, 4, 5, 6, 7], "measured_only": []},
+  "first_seed": 16,
+  "seeds": 2
+}

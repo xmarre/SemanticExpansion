@@ -175,6 +175,41 @@ def test_text_encoder_taps_follow_layer_outputs_with_padding_inside_the_template
     torch.testing.assert_close(text_cond.embeds[0][text_cond.mask[0]], expected, rtol=1e-3, atol=1e-4)
 
 
+@torch.no_grad()
+def test_continuation_inside_the_encoder():
+    from transformers import DynamicCache, Qwen3VLTextModel
+    from transformers.models.qwen3_vl.configuration_qwen3_vl import Qwen3VLTextConfig
+
+    settings = {**k2.QWEN3_VL_4B_TEXT, "vocab_size": 64, "hidden_size": 16, "intermediate_size": 32, "num_attention_heads": 2,
+                "num_key_value_heads": 1, "head_dim": 8,
+                "rope_scaling": {"rope_type": "default", "mrope_interleaved": True, "mrope_section": [2, 1, 1]}}  # fmt: skip
+    torch.manual_seed(0)
+    model = Qwen3VLTextModel(Qwen3VLTextConfig(**settings)).eval()
+    prompt = torch.arange(1, 8)[None]
+
+    def taps(output):
+        return torch.stack([output.hidden_states[i] for i in k2.TAP_LAYERS], dim=2)
+
+    # Choose three tokens one after another with the tied embedding as output matrix, and keep their states.
+    generator, cache = torch.Generator().manual_seed(1), DynamicCache()
+    output = model(input_ids=prompt, past_key_values=cache, use_cache=True, output_hidden_states=True)
+    ids, states = [], []
+    for _ in range(3):
+        logits = output.last_hidden_state[:, -1] @ model.embed_tokens.weight.T
+        ids.append(torch.multinomial(logits.softmax(-1), 1, generator=generator))
+        output = model(input_ids=ids[-1], past_key_values=cache, use_cache=True, output_hidden_states=True)
+        states.append(taps(output))
+    # The states are those of the text itself, so this is a prompt expansion that never prints its words.
+    encoded = taps(model(input_ids=torch.cat([prompt, *ids], 1), output_hidden_states=True))
+    torch.testing.assert_close(torch.cat(states, 1), encoded[:, 7:], rtol=1e-4, atol=1e-5)
+
+    # Free input vectors give states of their own and leave the tokens before them unchanged.
+    soft = torch.cat([model.embed_tokens(prompt), torch.randn(1, 3, 16, generator=generator)], 1)
+    found = taps(model(inputs_embeds=soft, output_hidden_states=True))
+    torch.testing.assert_close(found[:, :7], encoded[:, :7], rtol=1e-4, atol=1e-5)
+    assert (found[:, 7:] - encoded[:, 7:]).abs().max() > 1e-2
+
+
 def test_denoise_call_order_and_uncopied_conditioning(transformer):
     config = k2.SamplingConfig(steps=2, guidance=1.0, mu=1.15, width=64, height=64)
     cond, uncond, seen = conditioning(1, 7), conditioning(2, 4), []

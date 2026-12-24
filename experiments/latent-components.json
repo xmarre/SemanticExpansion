@@ -1,0 +1,18 @@
+{
+  "hierarchy_id": "tropical-plants",
+  "kinds": {
+    "monstera": "a Monstera plant",
+    "cacao": "a cacao tree",
+    "papaya": "a papaya tree",
+    "lantana": "a lantana plant",
+    "tulip": "a tulip plant",
+    "pine": "a pine tree",
+    "bicycle": "a bicycle"
+  },
+  "site": "block.07.text",
+  "blocks": [8, 10, 12],
+  "steps": [1, 2, 3],
+  "direction_seeds": [40, 41, 42, 43, 44, 45, 46, 47],
+  "batch_size": 4,
+  "highest_share": 0.05
+}

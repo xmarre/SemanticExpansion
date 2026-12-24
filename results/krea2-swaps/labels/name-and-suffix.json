@@ -1,0 +1,64 @@
+{
+  "tropical-plants.alocasia": {
+    "n": 8,
+    "generic": 0,
+    "tropical-plants.alocasia.name": 8,
+    "groups": {
+      "name@taps": {
+        "verdict": "carries",
+        "shown": 8,
+        "controls": {
+          "generic": 0,
+          "tropical-plants.bird-of-paradise:donor": 0
+        },
+        "p": {
+          "generic": 0.00390625,
+          "tropical-plants.bird-of-paradise:donor": 0.00390625
+        }
+      },
+      "suffix@taps": {
+        "verdict": "not_shown",
+        "shown": 0,
+        "controls": {
+          "generic": 0,
+          "tropical-plants.bird-of-paradise:donor": 0
+        },
+        "p": {
+          "generic": 1.0,
+          "tropical-plants.bird-of-paradise:donor": 1.0
+        }
+      }
+    }
+  },
+  "tropical-plants.bird-of-paradise": {
+    "n": 8,
+    "generic": 0,
+    "tropical-plants.bird-of-paradise.name": 0,
+    "groups": {
+      "name@taps": {
+        "verdict": "not_tested",
+        "shown": 0,
+        "controls": {
+          "generic": 0,
+          "tropical-plants.alocasia:donor": 0
+        },
+        "p": {
+          "generic": 1.0,
+          "tropical-plants.alocasia:donor": 1.0
+        }
+      },
+      "suffix@taps": {
+        "verdict": "not_tested",
+        "shown": 0,
+        "controls": {
+          "generic": 0,
+          "tropical-plants.alocasia:donor": 0
+        },
+        "p": {
+          "generic": 1.0,
+          "tropical-plants.alocasia:donor": 1.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "pairs": [
+    {
+      "hierarchy_id": "tropical-plants",
+      "concept_id": "tropical-plants.alocasia",
+      "unrelated": "a rusty old metal bicycle",
+      "filler": "a small leafy plant"
+    },
+    {
+      "hierarchy_id": "tropical-plants",
+      "concept_id": "tropical-plants.bird-of-paradise",
+      "unrelated": "a rusty old metal bicycle",
+      "filler": "a small leafy plant"
+    },
+    {
+      "hierarchy_id": "tropical-plants",
+      "concept_id": "tropical-plants.travellers-palm",
+      "unrelated": "a rusty old bicycle",
+      "filler": "a small green plant"
+    }
+  ],
+  "sites": [
+    "taps"
+  ],
+  "cuts": true,
+  "seeds": 16,
+  "evidence": []
+}

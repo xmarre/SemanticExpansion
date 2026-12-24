@@ -1,0 +1,14 @@
+{
+  "hierarchy_id": "tropical-plants",
+  "concept_ids": [
+    "tropical-plants.cacao",
+    "tropical-plants.papaya",
+    "tropical-plants.moth-orchid",
+    "tropical-plants.lantana"
+  ],
+  "context": "a quiet library",
+  "site": "taps",
+  "first_seed": 16,
+  "seeds_per_concept": 4,
+  "seeds_pooled": 8
+}

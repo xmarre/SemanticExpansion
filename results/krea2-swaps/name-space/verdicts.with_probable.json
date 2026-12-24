@@ -1,0 +1,470 @@
+{
+  "runs": {
+    "tropical-plants.cacao.taps.added-name": {
+      "n": 2,
+      "added": [
+        "tropical-plants.cacao"
+      ],
+      "target": {
+        "tropical-plants.cacao": 2
+      },
+      "others": {
+        "tropical-plants.ti-plant": 1
+      },
+      "new": {
+        "tropical-plants.ti-plant": 1
+      },
+      "images_with_any_added": 2,
+      "banana_like_plant": 0,
+      "clear_by_seed": {
+        "16": [
+          "tropical-plants.cacao"
+        ],
+        "17": [
+          "tropical-plants.cacao",
+          "tropical-plants.ti-plant"
+        ]
+      }
+    },
+    "tropical-plants.cacao.taps.added-span": {
+      "n": 4,
+      "added": [
+        "tropical-plants.cacao"
+      ],
+      "target": {
+        "tropical-plants.cacao": 1
+      },
+      "others": {},
+      "new": {},
+      "images_with_any_added": 1,
+      "banana_like_plant": 3,
+      "clear_by_seed": {
+        "16": [
+          "tropical-plants.cacao"
+        ],
+        "17": [],
+        "18": [],
+        "19": []
+      }
+    },
+    "tropical-plants.lantana.taps.added-name": {
+      "n": 2,
+      "added": [
+        "tropical-plants.lantana"
+      ],
+      "target": {
+        "tropical-plants.lantana": 2
+      },
+      "others": {},
+      "new": {},
+      "images_with_any_added": 2,
+      "banana_like_plant": 0,
+      "clear_by_seed": {
+        "16": [
+          "tropical-plants.lantana"
+        ],
+        "17": [
+          "tropical-plants.lantana"
+        ]
+      }
+    },
+    "tropical-plants.lantana.taps.added-span": {
+      "n": 4,
+      "added": [
+        "tropical-plants.lantana"
+      ],
+      "target": {
+        "tropical-plants.lantana": 0
+      },
+      "others": {
+        "tropical-plants.ti-plant": 3
+      },
+      "new": {
+        "tropical-plants.ti-plant": 3
+      },
+      "images_with_any_added": 0,
+      "banana_like_plant": 3,
+      "clear_by_seed": {
+        "16": [],
+        "17": [
+          "tropical-plants.ti-plant"
+        ],
+        "18": [
+          "tropical-plants.ti-plant"
+        ],
+        "19": [
+          "tropical-plants.ti-plant"
+        ]
+      }
+    },
+    "tropical-plants.moth-orchid.taps.added-name": {
+      "n": 2,
+      "added": [
+        "tropical-plants.moth-orchid"
+      ],
+      "target": {
+        "tropical-plants.moth-orchid": 0
+      },
+      "others": {
+        "tropical-plants.calathea": 1,
+        "tropical-plants.monstera": 1
+      },
+      "new": {
+        "tropical-plants.calathea": 1
+      },
+      "images_with_any_added": 0,
+      "banana_like_plant": 1,
+      "clear_by_seed": {
+        "16": [
+          "tropical-plants.calathea",
+          "tropical-plants.monstera"
+        ],
+        "17": []
+      }
+    },
+    "tropical-plants.moth-orchid.taps.added-span": {
+      "n": 4,
+      "added": [
+        "tropical-plants.moth-orchid"
+      ],
+      "target": {
+        "tropical-plants.moth-orchid": 0
+      },
+      "others": {
+        "tropical-plants.monstera": 1,
+        "tropical-plants.ti-plant": 2
+      },
+      "new": {
+        "tropical-plants.ti-plant": 2
+      },
+      "images_with_any_added": 0,
+      "banana_like_plant": 0,
+      "clear_by_seed": {
+        "16": [],
+        "17": [],
+        "18": [
+          "tropical-plants.monstera",
+          "tropical-plants.ti-plant"
+        ],
+        "19": [
+          "tropical-plants.ti-plant"
+        ]
+      }
+    },
+    "tropical-plants.papaya.taps.added-name": {
+      "n": 2,
+      "added": [
+        "tropical-plants.papaya"
+      ],
+      "target": {
+        "tropical-plants.papaya": 2
+      },
+      "others": {},
+      "new": {},
+      "images_with_any_added": 2,
+      "banana_like_plant": 2,
+      "clear_by_seed": {
+        "16": [
+          "tropical-plants.papaya"
+        ],
+        "17": [
+          "tropical-plants.papaya"
+        ]
+      }
+    },
+    "tropical-plants.papaya.taps.added-span": {
+      "n": 4,
+      "added": [
+        "tropical-plants.papaya"
+      ],
+      "target": {
+        "tropical-plants.papaya": 4
+      },
+      "others": {
+        "tropical-plants.coconut-palm": 1
+      },
+      "new": {
+        "tropical-plants.coconut-palm": 1
+      },
+      "images_with_any_added": 4,
+      "banana_like_plant": 2,
+      "clear_by_seed": {
+        "16": [
+          "tropical-plants.papaya"
+        ],
+        "17": [
+          "tropical-plants.papaya"
+        ],
+        "18": [
+          "tropical-plants.papaya"
+        ],
+        "19": [
+          "tropical-plants.coconut-palm",
+          "tropical-plants.papaya"
+        ]
+      }
+    },
+    "tropical-plants.pool.taps.added-mean-plants": {
+      "n": 8,
+      "added": [],
+      "target": {},
+      "others": {},
+      "new": {},
+      "images_with_any_added": 0,
+      "banana_like_plant": 0,
+      "clear_by_seed": {
+        "16": [],
+        "17": [],
+        "18": [],
+        "19": [],
+        "20": [],
+        "21": [],
+        "22": [],
+        "23": []
+      }
+    },
+    "tropical-plants.pool.taps.added-sampled-other": {
+      "n": 16,
+      "added": [],
+      "target": {},
+      "others": {
+        "tropical-plants.bird-of-paradise": 1,
+        "tropical-plants.bromeliad": 2,
+        "tropical-plants.croton": 2,
+        "tropical-plants.fan-palm": 1,
+        "tropical-plants.heliconia": 3,
+        "tropical-plants.monstera": 13,
+        "tropical-plants.ti-plant": 5
+      },
+      "new": {
+        "tropical-plants.bromeliad": 2,
+        "tropical-plants.croton": 2,
+        "tropical-plants.fan-palm": 1,
+        "tropical-plants.heliconia": 3,
+        "tropical-plants.ti-plant": 5
+      },
+      "images_with_any_added": 0,
+      "banana_like_plant": 16,
+      "clear_by_seed": {
+        "16": [],
+        "17": [
+          "tropical-plants.heliconia",
+          "tropical-plants.monstera",
+          "tropical-plants.ti-plant"
+        ],
+        "18": [
+          "tropical-plants.monstera"
+        ],
+        "19": [
+          "tropical-plants.monstera",
+          "tropical-plants.ti-plant"
+        ],
+        "20": [
+          "tropical-plants.heliconia",
+          "tropical-plants.monstera"
+        ],
+        "21": [
+          "tropical-plants.bird-of-paradise",
+          "tropical-plants.monstera"
+        ],
+        "22": [
+          "tropical-plants.bromeliad",
+          "tropical-plants.monstera"
+        ],
+        "23": [
+          "tropical-plants.bromeliad",
+          "tropical-plants.monstera",
+          "tropical-plants.ti-plant"
+        ],
+        "24": [
+          "tropical-plants.croton",
+          "tropical-plants.fan-palm",
+          "tropical-plants.monstera"
+        ],
+        "25": [
+          "tropical-plants.monstera"
+        ],
+        "26": [
+          "tropical-plants.heliconia",
+          "tropical-plants.monstera"
+        ],
+        "27": [
+          "tropical-plants.monstera"
+        ],
+        "28": [],
+        "29": [
+          "tropical-plants.ti-plant"
+        ],
+        "30": [
+          "tropical-plants.croton",
+          "tropical-plants.monstera"
+        ],
+        "31": [
+          "tropical-plants.monstera",
+          "tropical-plants.ti-plant"
+        ]
+      }
+    },
+    "tropical-plants.pool.taps.added-sampled-plants": {
+      "n": 16,
+      "added": [],
+      "target": {},
+      "others": {
+        "tropical-plants.alocasia": 1,
+        "tropical-plants.monstera": 2,
+        "tropical-plants.ti-plant": 1,
+        "tropical-plants.travellers-palm": 1
+      },
+      "new": {
+        "tropical-plants.alocasia": 1,
+        "tropical-plants.ti-plant": 1
+      },
+      "images_with_any_added": 0,
+      "banana_like_plant": 6,
+      "clear_by_seed": {
+        "16": [],
+        "17": [
+          "tropical-plants.monstera"
+        ],
+        "18": [],
+        "19": [
+          "tropical-plants.alocasia"
+        ],
+        "20": [],
+        "21": [],
+        "22": [
+          "tropical-plants.monstera"
+        ],
+        "23": [],
+        "24": [],
+        "25": [],
+        "26": [
+          "tropical-plants.travellers-palm"
+        ],
+        "27": [],
+        "28": [],
+        "29": [],
+        "30": [],
+        "31": [
+          "tropical-plants.ti-plant"
+        ]
+      }
+    },
+    "tropical-plants.pool.taps.added-sampled-random": {
+      "n": 16,
+      "added": [],
+      "target": {},
+      "others": {
+        "tropical-plants.bird-of-paradise": 1,
+        "tropical-plants.calathea": 1,
+        "tropical-plants.heliconia": 1,
+        "tropical-plants.monstera": 1,
+        "tropical-plants.ti-plant": 3
+      },
+      "new": {
+        "tropical-plants.calathea": 1,
+        "tropical-plants.heliconia": 1,
+        "tropical-plants.ti-plant": 3
+      },
+      "images_with_any_added": 0,
+      "banana_like_plant": 10,
+      "clear_by_seed": {
+        "16": [
+          "tropical-plants.ti-plant"
+        ],
+        "17": [
+          "tropical-plants.bird-of-paradise"
+        ],
+        "18": [
+          "tropical-plants.ti-plant"
+        ],
+        "19": [
+          "tropical-plants.heliconia",
+          "tropical-plants.ti-plant"
+        ],
+        "20": [],
+        "21": [],
+        "22": [],
+        "23": [],
+        "24": [
+          "tropical-plants.calathea"
+        ],
+        "25": [],
+        "26": [],
+        "27": [],
+        "28": [],
+        "29": [
+          "tropical-plants.monstera"
+        ],
+        "30": [],
+        "31": []
+      }
+    }
+  },
+  "rule": {
+    "mean-plants": {
+      "n": 8,
+      "images_with_new": 0,
+      "new": {},
+      "new_not_seen_before": {},
+      "verdict": "fails",
+      "new_without_default_plant": 0
+    },
+    "sampled-other": {
+      "n": 16,
+      "images_with_new": 10,
+      "new": {
+        "tropical-plants.bromeliad": 2,
+        "tropical-plants.croton": 2,
+        "tropical-plants.fan-palm": 1,
+        "tropical-plants.heliconia": 3,
+        "tropical-plants.ti-plant": 5
+      },
+      "new_not_seen_before": {
+        "tropical-plants.bromeliad": 2,
+        "tropical-plants.fan-palm": 1
+      },
+      "verdict": "undecided",
+      "new_without_default_plant": 0
+    },
+    "sampled-plants": {
+      "n": 16,
+      "images_with_new": 2,
+      "new": {
+        "tropical-plants.alocasia": 1,
+        "tropical-plants.ti-plant": 1
+      },
+      "new_not_seen_before": {
+        "tropical-plants.alocasia": 1
+      },
+      "verdict": "undecided",
+      "new_without_default_plant": 1
+    },
+    "sampled-random": {
+      "n": 16,
+      "images_with_new": 4,
+      "new": {
+        "tropical-plants.calathea": 1,
+        "tropical-plants.heliconia": 1,
+        "tropical-plants.ti-plant": 3
+      },
+      "new_not_seen_before": {
+        "tropical-plants.calathea": 1
+      },
+      "verdict": "undecided",
+      "new_without_default_plant": 1
+    },
+    "name": {
+      "shown": 6,
+      "n": 8,
+      "plants_in_half_of_their_images": 3,
+      "verdict": "works"
+    },
+    "span": {
+      "shown": 5,
+      "n": 16,
+      "plants_in_half_of_their_images": 1,
+      "verdict": "undecided"
+    }
+  }
+}
