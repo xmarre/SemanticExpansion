@@ -1,6 +1,6 @@
 # Does the image side offer other plants when it stops reading the category?
 
-Status: proposed, not approved. No image exists and the runner is not written.
+Status: on hold. The run was not approved, no image exists and the runner is not written.
 
 ## Where a choice without a name could still come from
 
