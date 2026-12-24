@@ -31,6 +31,15 @@ class Tokenizer:
         return type("Encoding", (), {"input_ids": ids})
 
 
+CHECK_CONTRACT = run.check_contract
+
+
+@pytest.fixture(autouse=True)
+def plans_without_contract(monkeypatch):
+    """Let the tests use small plans. ``test_new_plans_need_the_current_contract`` tests the check itself."""
+    monkeypatch.setattr(run, "check_contract", lambda path: None)
+
+
 @pytest.fixture(scope="module")
 def transformer():
     from diffusers import Krea2Transformer2DModel
@@ -483,6 +492,30 @@ def test_run_refuses_a_plan_without_evidence_before_loading_models(tmp_path, cap
         run.main(["run", "--variant", "turbo", "--weights", "missing", "--text-encoder", "missing", "--vae", "missing",
                   "--plan", str(write_plan(tmp_path))])  # fmt: skip
     assert "no evidence" in capsys.readouterr().err
+
+
+def test_new_plans_need_the_current_contract(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(run, "check_contract", CHECK_CONTRACT)
+    experiments = run.Path(run.__file__).parents[2] / "experiments"
+    for name in run.FINISHED_PLANS:
+        run.check_contract(experiments / f"{name}.json")
+    plan = json.loads((experiments / "place-minimum.json").read_text("utf-8"))
+    path = tmp_path / "plan.json"
+    flags = [f for name in ("weights", "text-encoder", "vae") for f in (f"--{name}", "x")]
+
+    def refused(**evaluation):
+        path.write_text(json.dumps({**plan, **evaluation}), "utf-8")
+        with pytest.raises(SystemExit):
+            run.main(["place", "--variant", "turbo", *flags, "--plan", str(path)])
+        return capsys.readouterr().err
+
+    current = {"contract": run.contract.VERSION, "experiment": "krea2-place", "purpose": "development", "hierarchies": ["tropical-plants"], "image_seeds": [16, 17]}
+    assert "needs an evaluation block" in refused()
+    assert "needs contract '1.0'" in refused(evaluation={**current, "contract": "1.0"})
+    assert "not in the registry" in refused(evaluation={**current, "image_seeds": [999999]})
+    assert "cannot shape an intervention" in refused(evaluation={**current, "fit_names": ["saguaro"]})
+    path.write_text(json.dumps({**plan, "evaluation": current}), "utf-8")
+    run.check_contract(path)
 
 
 def test_commands_need_local_files(tmp_path, capsys):

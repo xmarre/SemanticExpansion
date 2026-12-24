@@ -22,7 +22,7 @@ from datetime import datetime, timedelta
 from functools import lru_cache
 from pathlib import Path
 
-from semantic_expansion import generate, records
+from semantic_expansion import contract, generate, records
 from semantic_expansion.baseline import ARMS, Krea2Sampler, load_hierarchies, named_concepts
 from semantic_expansion.interventions import amplify, components, design, namespace, probe, score
 from semantic_expansion.interventions.attention import AttentionPlan
@@ -39,6 +39,11 @@ PLACE_ID = "krea2-place"
 COMPOSITION_ID = "krea2-early-composition"
 CAPTURE_ID = "krea2-natural-flow"
 COMPONENTS_ID = "krea2-latent-kinds"
+# These plans ran before plans had an evaluation block. A repeat keeps the plan as it was.
+FINISHED_PLANS = frozenset({
+    "added-tokens", "amplify", "category-screen", "early-composition", "latent-components", "name-space", "place",
+    "place-context", "place-late", "place-strength", "place-tokens", "swaps-screen",
+})  # fmt: skip
 
 
 def load_plan(path: Path, hierarchies: Sequence[dict]) -> tuple[dict, list[tuple[design.Pair, dict]]]:
@@ -573,6 +578,16 @@ class WorkProgress:
         self.path.write_text("\n".join(lines) + "\n", "utf-8")
 
 
+def check_contract(path: Path) -> None:
+    """Refuse a plan that does not follow the current evaluation contract. Finished plans can be repeated as they ran."""
+    contract.check_files()
+    plan = json.loads(path.read_text("utf-8"))
+    if "evaluation" in plan:
+        contract.check_plan(plan["evaluation"])
+    elif path.stem not in FINISHED_PLANS:
+        raise contract.ContractError(f"{path.name} needs an evaluation block, see docs/research-contracts.md")
+
+
 def known_batches(folder: Path, prompt_id: str, text: str) -> list[list[dict]]:
     """Return the image records of one prompt in their original batches."""
     prompt = next(p for p in records.load("prompt", folder / "prompts.jsonl") if p["prompt_id"] == prompt_id)
@@ -786,6 +801,11 @@ def main(argv: list[str] | None = None) -> int:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, indent=2) + "\n", "utf-8")
         return 0
+    if args.command in ("run", "added", "name-space", "amplify", "place", "compose", "components"):
+        try:
+            check_contract(args.plan)
+        except (contract.ContractError, OSError) as error:
+            parser.error(str(error))
     if args.command == "amplify":
         return run_amplify(args, root, parser)
     if args.command == "place":

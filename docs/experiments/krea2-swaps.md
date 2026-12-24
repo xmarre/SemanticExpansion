@@ -4,6 +4,8 @@ This experiment tests which internal text states can control the depicted concep
 
 Status: the tool check and the name-and-suffix screen have run on Turbo. See [the results](../results/krea2-swap-screen.md). The [category screen](../results/krea2-category-screen.md) has run as well. The [added-token test](../results/krea2-added-tokens.md) has run. The [name-space test](../results/krea2-name-space.md) and the [amplification test](../results/krea2-amplify.md) have run. The place test has run for the [first](../results/krea2-place.md) and the [late](../results/krea2-place-late.md) steps. The [hypothesis matrix](../architecture/hypothesis-matrix.md) collects what they support.
 
+**New plans** need an `evaluation` block for the current [contract](../research-contracts.md#contract-version). The runner checks it before it loads a model. Finished plans can be repeated without one. `place-minimum.json` and `swaps-example.json` never ran, so they need the block before a run. The check covers the block and does not compare its seeds with the other fields of the plan.
+
 ## Precondition
 
 Swaps run only for concepts that the [baseline](krea2-baseline.md) shows to be accessible by name, judged by a calibrated judge. `run` refuses a full plan with an empty `evidence` list. A screen is exempt, because it contains the named prompt as its own positive control. `check` needs neither, because it compares tensors and not images.
