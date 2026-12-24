@@ -117,14 +117,14 @@ def text(entries: Sequence[teacher.Entry]) -> dict:
 def draws(folder: Path, seeds: int = 32, temperature: float | None = None, part: int = 256) -> list[dict]:
     """The choice of every saved selector in code space, for every category. No member check, so only listed kinds count."""
     s = learned_feedback.load_states(folder / "states.pt")
-    bank, result = torch.load(folder / "bank.pt", weights_only=True), json.loads((folder / "result.json").read_text())
-    relative = loop.Relative(**torch.load(folder / "relative.pt", weights_only=True))
+    bank, result = torch.load(folder / "bank.pt", weights_only=True, map_location="cpu"), json.loads((folder / "result.json").read_text())
+    relative = loop.Relative(**torch.load(folder / "relative.pt", weights_only=True, map_location="cpu"))
     heat = temperature or result["temperature in codes"]["chosen"]
     numbers = {k: i for i, k in enumerate(dict.fromkeys(bank["keys"]))}
     table, number = bank["codes"].float(), torch.tensor([numbers[k] for k in bank["keys"]])
     listed, out = [kinds_of(e) for e in s.entries], []
     context = relative(s.place[:, 0])
-    for name, weights in torch.load(folder / "selectors.pt", weights_only=True).items():
+    for name, weights in torch.load(folder / "selectors.pt", weights_only=True, map_location="cpu").items():
         model = rebuild(weights)
         for k in range(0, len(context), part):
             x = context[k : k + part]
@@ -225,7 +225,18 @@ def disputed(rows: Sequence[Mapping], entries: Sequence[teacher.Entry]) -> list[
     return sorted(out, key=lambda r: (not r["decides a category"], -r["answers"], r["category"], r["kind"]))
 
 
-def read(folder: Path) -> dict:
+def with_margin(rows: Sequence[Mapping], margin: float | None) -> list[dict]:
+    """The same answers with another limit of a clear kind. At 1.0 every answer counts as its nearest kind, also a blend."""
+    if margin is None:
+        return list(rows)
+    out = []
+    for r in rows:
+        clear = r["ratio"] <= margin
+        out.append({**r, "clear": clear} | ({"valid": clear and r["near"]} if "near" in r else {}))
+    return out
+
+
+def read(folder: Path, margin: float | None = None) -> dict:
     entries = teacher.load(json.loads((folder / "entries.json").read_text()))
     result, found = json.loads((folder / "result.json").read_text()), json.loads((folder / "answers.json").read_text())
     exposure, per, groups = teacher.exposure(entries), contexts(entries), groups_of(entries)
@@ -233,7 +244,7 @@ def read(folder: Path) -> dict:
     labels = {"exposure": exposure.level, "source": lambda k: source.get(k, "not scored")}
     # Several temperatures were tried on dev. Only the chosen one is read here.
     heat = {"codes": result.get("temperature in codes", {}).get("chosen", 1.0), "states": result.get("temperature", {}).get("chosen", 1.0)}
-    rows = [r for r in found if r["space"] in heat and r["temperature"] == heat[r["space"]]]
+    rows = with_margin([r for r in found if r["space"] in heat and r["temperature"] == heat[r["space"]]], margin)
     out: dict = {"text": text(entries), "strict and wide": {}, "groups of categories": {}, "answers by group of kinds": {}, "reach": {}}
     for (space, model, split, arm, form), part in _by(rows, lambda r: (r["space"], r["model"], r["split"], r["arm"], r["form"])).items():
         name = f"{space} | {model} | {split} | {arm} | wording {form}"
@@ -251,7 +262,7 @@ def read(folder: Path) -> dict:
     out["construction by exposure"] = {k: {g: {"names": len(x), "right": _mean([r["right"] for r in x])} for g, x in _by([r for r in names if r["arm"] == "trained"], lambda r: exposure.level(r["name"])).items()} for k, names in result.get("construction", {}).items()}
     if (folder / "all-draws.json").exists():
         every = {}
-        for (model, split), part in _by(json.loads((folder / "all-draws.json").read_text()), lambda r: (r["model"], r["split"])).items():
+        for (model, split), part in _by(with_margin(json.loads((folder / "all-draws.json").read_text()), margin), lambda r: (r["model"], r["split"])).items():
             every[f"{model} | {split}"] = {
                 "right answers": _mean([STRICT(r) for r in part]), "groups": {g: strata(part, STRICT, f) for g, f in groups.items()},
                 "reach": {**{g: reach(part, entries, f) for g, f in labels.items()}, **({"narrower requests": reach(part, entries, lambda k: bin_of(per[k]["requests"]) if k in per else "withheld")} if split == "train" else {})},
@@ -264,6 +275,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("text", "draws", "read"))
     parser.add_argument("--out", type=Path, required=True, help="folder of the run")
+    parser.add_argument("--margin", type=float, help="another limit of a clear kind, 1.0 for the nearest kind. It never replaces the fixed one")
     args = parser.parse_args(argv)
     write = lambda name, value: (args.out / name).write_text(json.dumps(value, indent=1, ensure_ascii=False), "utf-8")  # noqa: E731
     if args.command == "text":
@@ -271,10 +283,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     elif args.command == "draws":
         (args.out / "all-draws.json").write_text(json.dumps(draws(args.out)))
     else:
-        write("diagnosis.json", read(args.out))
+        end = "" if args.margin is None else f"-margin-{args.margin}"
+        write(f"diagnosis{end}.json", read(args.out, args.margin))
         entries = teacher.load(json.loads((args.out / "entries.json").read_text()))
-        rows = [r for r in json.loads((args.out / "answers.json").read_text()) if r["space"] != "encoder words" and r["split"] in ("near", "far")]
-        write("disputed.json", disputed(rows, entries))
+        rows = with_margin([r for r in json.loads((args.out / "answers.json").read_text()) if r["space"] != "encoder words" and r["split"] in ("near", "far")], args.margin)
+        write(f"disputed{end}.json", disputed(rows, entries))
     return 0
 
 
