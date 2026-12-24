@@ -1,0 +1,38 @@
+{
+ "coneflower": {
+  "tokens": 4,
+  "relative error": {
+   "rule-all": 0.2493,
+   "rule-512": 0.2907,
+   "random": 0.2907
+  },
+  "exact states read again": 0.0062
+ },
+ "clover": {
+  "tokens": 3,
+  "relative error": {
+   "rule-all": 0.2022,
+   "rule-512": 0.188,
+   "random": 0.188
+  },
+  "exact states read again": 0.00585
+ },
+ "smoke": {
+  "tokens": 3,
+  "relative error": {
+   "rule-all": 0.2037,
+   "rule-512": 0.2089,
+   "random": 0.2089
+  },
+  "exact states read again": 0.00721
+ },
+ "robin": {
+  "tokens": 3,
+  "relative error": {
+   "rule-all": 0.2337,
+   "rule-512": 0.2377,
+   "random": 0.2377
+  },
+  "exact states read again": 0.00462
+ }
+}
