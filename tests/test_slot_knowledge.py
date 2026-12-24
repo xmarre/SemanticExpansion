@@ -85,6 +85,32 @@ def test_labels_join_spellings_and_broader_names():
         labels(dict(answer="x", label="valid"))
 
 
+def test_the_short_label_form_covers_every_answer():
+    asked = [{"category": "a snake", "answer": a} for a in ("adder", "adders", "reptile", "boomslang or", "chair")]
+    text = "# note\n## a snake\nv adder: adder | adders\nv boomslang < tree snake: boomslang or\nx king cobra < cobra\ng: reptile\n"
+    found = knowledge.read_labels(knowledge.expand_labels(text, asked))["a snake"]
+    assert found["adders"]["identity"] == "adder" and found["boomslang or"]["within"] == "tree snake" and found["chair"]["label"] == "wrong"
+    assert found["king cobra"]["within"] == "cobra" and found["reptile"]["label"] == "general"
+    for bad in ("## a snake\nv viper: vipers\n", "## a snake\ng: adder\nu: adder\n"):
+        with pytest.raises(ValueError):
+            knowledge.expand_labels(bad, asked)
+
+
+def test_the_published_labels_can_be_read():
+    text = (inventory.ROOT / "results" / "krea2-encoder-knowledge" / "labels.txt").read_text("utf-8")
+    prompts, answers, category = knowledge.groups(inventory.load()[0]), [], None
+    for line in text.splitlines():
+        if line.startswith("## "):
+            category = line[3:]
+        elif line[:2] in ("v ", "g:", "u:"):
+            answers += [{"category": category, "answer": a.strip()} for a in line.partition(":")[2].split("|")]
+    labels = knowledge.read_labels(knowledge.expand_labels(text, answers))
+    main = {**prompts["dev"], **prompts["target"]}
+    assert set(labels) == set(main)
+    # A listed name in a match has no label of its own, so a label for it would never be read.
+    assert not [a for r in answers if knowledge.find(a := r["answer"], main[r["category"]])]
+
+
 def test_a_label_can_reject_an_accidental_match():
     assert tally(["python script"])["valid_rate"] == 1
     assert tally(["python script"], labels(dict(answer="python script", label="wrong")))["valid_rate"] == 0
@@ -231,8 +257,8 @@ def test_the_commands_run_and_write_blind_labels(slot_run, monkeypatch, tmp_path
     assert read("run.json")["files_unchanged"] and set(read("answers.json")["repetition"]["krea-cue"]) == {"a a", "a b", "a c", "a d"}
     unlisted = read("unlisted.json")
     assert unlisted and all(set(row) == {"category", "answer"} for row in unlisted)
-    (tmp_path / "labels.jsonl").write_text("\n".join(json.dumps({**r, "label": "valid", "identity": r["answer"]}) for r in unlisted))
-    assert run("judge", "--labels", str(tmp_path / "labels.jsonl")) == 0
+    (tmp_path / "labels.txt").write_text("\n".join(f"## {r['category']}\nv {r['answer']}: {r['answer']}" for r in unlisted))
+    assert run("judge", "--labels", str(tmp_path / "labels.txt")) == 0
     judged, first = read("judged.json"), read("judged.lists-only.json")
     assert set(judged["conditions"]) == set(knowledge.CONDITIONS) and set(judged["reading"]) == {"knowledge", "access", "varied"}
     assert judged["conditions"]["krea-cue"]["verdict"]["valid_rate"] >= first["conditions"]["krea-cue"]["verdict"]["valid_rate"]

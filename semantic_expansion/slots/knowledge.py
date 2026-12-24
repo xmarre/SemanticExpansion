@@ -181,6 +181,8 @@ def identify(answer: str, own: Mapping, labels: Mapping[str, Mapping]) -> tuple[
 
     A label may say that a listed name was found by accident, so it goes first.
     """
+    if not answer:
+        return "wrong", None
     if label := labels.get(answer):
         return label["label"], label.get("identity")
     name = find(answer, own)
@@ -346,6 +348,29 @@ def read_labels(rows: Sequence[Mapping]) -> dict[str, dict[str, dict]]:
     return out
 
 
+def expand_labels(text: str, unlisted: Sequence[Mapping]) -> list[dict]:
+    """Rows for ``read_labels`` from the short form of a label file. An answer that the file does not name is wrong."""
+    known: dict[str, dict[str, dict]] = {}
+    for line in text.splitlines():
+        if line.startswith("## "):
+            rows = known.setdefault(line[3:], {})
+        elif line.strip() and not line.startswith("#"):
+            kind, _, answers = line.partition(":")
+            row = {"label": {"g": "general", "u": "unclear"}.get(kind, "valid")}
+            if row["label"] == "valid":
+                identity, _, broader = kind[2:].partition(" < ")
+                row |= {"identity": identity, **({"within": broader} if broader else {})}
+            for answer in [identity] if kind[0] == "x" else [a.strip() for a in answers.split("|")]:
+                if answer in rows:
+                    raise ValueError(f"{answer!r} has two labels")
+                rows[answer] = row
+    asked = {(u["category"], u["answer"]) for u in unlisted}
+    if extra := [(c, a) for c, rows in known.items() for a, row in rows.items() if (c, a) not in asked and a != row.get("identity")]:
+        raise ValueError(f"labels without an answer: {extra}")
+    return [{"category": c, "answer": a, **known.get(c, {}).get(a, {"label": "wrong"})} for c, a in sorted(asked)] + [
+        {"category": c, "answer": a, **row} for c, rows in known.items() for a, row in rows.items() if (c, a) not in asked]  # fmt: skip
+
+
 def judge(result: Mapping, prompts: Mapping[str, Mapping[str, Mapping]], labels: Mapping[str, Mapping[str, Mapping]]) -> dict:
     """Apply the decision rules. Without labels, only listed names are valid, so every value is a lower limit."""
     out: dict = {"conditions": {}, "target": {}, "wording": {}, "repetition": {}}
@@ -409,7 +434,7 @@ def main() -> int:
     parser.add_argument("--tokenizer", type=Path)
     parser.add_argument("--weights", type=Path, help="Krea 2 file, only its text fusion is read")
     parser.add_argument("--slots", type=Path, help="output folder of the slot experiment, only read")
-    parser.add_argument("--labels", type=Path, help="labels for ``judge``, one JSON object per line")
+    parser.add_argument("--labels", type=Path, help="label file for ``judge``")
     parser.add_argument("--out", type=Path, default=Path("runs/krea2-encoder-knowledge"))
     parser.add_argument("--minutes", type=float, default=9.0, help="start no further repetition after this time")
     parser.add_argument("--device", default="cuda")
@@ -418,7 +443,8 @@ def main() -> int:
     prompts, file = groups(inventory.load()[0]), args.out / "answers.json"
     write = lambda name, data: (args.out / name).write_text(json.dumps(data, indent=1))  # noqa: E731
     if args.command == "judge":
-        labels = read_labels([json.loads(line) for line in args.labels.read_text("utf-8").splitlines() if line]) if args.labels else {}
+        unlisted = json.loads((args.out / "unlisted.json").read_text())
+        labels = read_labels(expand_labels(args.labels.read_text("utf-8"), unlisted)) if args.labels else {}
         write("judged.json" if labels else "judged.lists-only.json", judge(json.loads(file.read_text()), prompts, labels))
         return 0
     if None in (args.text_encoder, args.tokenizer, args.weights, args.slots):
