@@ -1,0 +1,1120 @@
+{
+ "note": "Transcribed from the run's reports, rounded to 4 significant digits. The full files, modules and states stay in the run folder.",
+ "date": "2026-12-24",
+ "commit": "e09e4f10d92c1e627719afb8f877b0f84847e405",
+ "arm": "encoder-adapter",
+ "evaluated_step": 500,
+ "repeats_first_try": "losses of steps 10 to 100 equal to 6 decimals",
+ "seconds": {
+  "train_command": 3370,
+  "training": 3114,
+  "checks": 212.0,
+  "saving": 8.111,
+  "evaluate_command": 118,
+  "evaluate_final_command": 159,
+  "file_hashes": 25
+ },
+ "peak_memory": {
+  "training_allocated_gb": 14.12,
+  "training_reserved_gb": 18.52,
+  "training_whole_card_mib": 23000,
+  "evaluate_whole_card_mib": 19513,
+  "evaluate_final_whole_card_mib": 19378
+ },
+ "stability": {
+  "nonfinite_values": 0,
+  "largest_gradient_norm": 2.603,
+  "largest_gradient_norm_step": 30,
+  "interruptions": 0
+ },
+ "model_files_unchanged": true,
+ "history": [
+  {
+   "step": 500,
+   "seen_hit_rate": 0.3073,
+   "dev_hit_rate": 0.01042,
+   "dev_median_names": 0,
+   "dev_unlisted_rate": 0.5703,
+   "wins": 2,
+   "losses": 0,
+   "p_value": 0.25
+  },
+  {
+   "step": 1000,
+   "seen_hit_rate": 0.5247,
+   "dev_hit_rate": 0.009115,
+   "dev_median_names": 0,
+   "dev_unlisted_rate": 0.4727,
+   "wins": 1,
+   "losses": 0,
+   "p_value": 0.5
+  },
+  {
+   "step": 1500,
+   "seen_hit_rate": 0.5846,
+   "dev_hit_rate": 0.007812,
+   "dev_median_names": 0,
+   "dev_unlisted_rate": 0.4167,
+   "wins": 1,
+   "losses": 0,
+   "p_value": 0.5
+  },
+  {
+   "step": 2000,
+   "seen_hit_rate": 0.5924,
+   "dev_hit_rate": 0.0,
+   "dev_median_names": 0,
+   "dev_unlisted_rate": 0.3919,
+   "wins": 0,
+   "losses": 0,
+   "p_value": 1.0
+  }
+ ],
+ "curve": [
+  {
+   "step": 50.0,
+   "loss": 0.547,
+   "gradient_norm_mean": 0.4204,
+   "gradient_norm_max": 0.5241,
+   "steps_per_second": 0.5944,
+   "allocated_gb": 13.26,
+   "reserved_gb": 17.52
+  },
+  {
+   "step": 100.0,
+   "loss": 0.5077,
+   "gradient_norm_mean": 0.4358,
+   "gradient_norm_max": 0.7466,
+   "steps_per_second": 0.6099,
+   "allocated_gb": 13.48,
+   "reserved_gb": 18.09
+  },
+  {
+   "step": 150.0,
+   "loss": 0.4711,
+   "gradient_norm_mean": 0.3944,
+   "gradient_norm_max": 0.4633,
+   "steps_per_second": 0.6176,
+   "allocated_gb": 13.89,
+   "reserved_gb": 18.35
+  },
+  {
+   "step": 200.0,
+   "loss": 0.4406,
+   "gradient_norm_mean": 0.5099,
+   "gradient_norm_max": 0.7702,
+   "steps_per_second": 0.6557,
+   "allocated_gb": 13.85,
+   "reserved_gb": 18.4
+  },
+  {
+   "step": 250.0,
+   "loss": 0.4121,
+   "gradient_norm_mean": 0.4881,
+   "gradient_norm_max": 0.6725,
+   "steps_per_second": 0.6418,
+   "allocated_gb": 14.01,
+   "reserved_gb": 18.42
+  },
+  {
+   "step": 300.0,
+   "loss": 0.3762,
+   "gradient_norm_mean": 0.5762,
+   "gradient_norm_max": 0.7179,
+   "steps_per_second": 0.6378,
+   "allocated_gb": 13.61,
+   "reserved_gb": 18.43
+  },
+  {
+   "step": 350.0,
+   "loss": 0.3609,
+   "gradient_norm_mean": 0.582,
+   "gradient_norm_max": 0.8192,
+   "steps_per_second": 0.63,
+   "allocated_gb": 13.76,
+   "reserved_gb": 18.45
+  },
+  {
+   "step": 400.0,
+   "loss": 0.3387,
+   "gradient_norm_mean": 0.5616,
+   "gradient_norm_max": 0.6393,
+   "steps_per_second": 0.6454,
+   "allocated_gb": 13.89,
+   "reserved_gb": 18.45
+  },
+  {
+   "step": 450.0,
+   "loss": 0.3034,
+   "gradient_norm_mean": 0.6561,
+   "gradient_norm_max": 1.07,
+   "steps_per_second": 0.657,
+   "allocated_gb": 13.61,
+   "reserved_gb": 18.45
+  },
+  {
+   "step": 500.0,
+   "loss": 0.299,
+   "gradient_norm_mean": 0.6103,
+   "gradient_norm_max": 1.031,
+   "steps_per_second": 0.6192,
+   "allocated_gb": 13.77,
+   "reserved_gb": 18.45
+  },
+  {
+   "step": 550.0,
+   "loss": 0.3005,
+   "gradient_norm_mean": 0.6381,
+   "gradient_norm_max": 0.7966,
+   "steps_per_second": 0.6141,
+   "allocated_gb": 13.97,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 600.0,
+   "loss": 0.2735,
+   "gradient_norm_mean": 0.5825,
+   "gradient_norm_max": 0.838,
+   "steps_per_second": 0.6552,
+   "allocated_gb": 13.97,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 650.0,
+   "loss": 0.2817,
+   "gradient_norm_mean": 0.6015,
+   "gradient_norm_max": 0.7661,
+   "steps_per_second": 0.5543,
+   "allocated_gb": 14.05,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 700.0,
+   "loss": 0.2507,
+   "gradient_norm_mean": 0.6316,
+   "gradient_norm_max": 0.7256,
+   "steps_per_second": 0.6536,
+   "allocated_gb": 14.0,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 750.0,
+   "loss": 0.2401,
+   "gradient_norm_mean": 0.6139,
+   "gradient_norm_max": 0.9152,
+   "steps_per_second": 0.6794,
+   "allocated_gb": 13.91,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 800.0,
+   "loss": 0.2329,
+   "gradient_norm_mean": 0.517,
+   "gradient_norm_max": 0.6084,
+   "steps_per_second": 0.6872,
+   "allocated_gb": 14.05,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 850.0,
+   "loss": 0.2371,
+   "gradient_norm_mean": 0.5839,
+   "gradient_norm_max": 0.7375,
+   "steps_per_second": 0.6731,
+   "allocated_gb": 14.0,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 900.0,
+   "loss": 0.2455,
+   "gradient_norm_mean": 0.5593,
+   "gradient_norm_max": 0.6281,
+   "steps_per_second": 0.6219,
+   "allocated_gb": 14.12,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 950.0,
+   "loss": 0.216,
+   "gradient_norm_mean": 0.5399,
+   "gradient_norm_max": 0.6201,
+   "steps_per_second": 0.6453,
+   "allocated_gb": 13.97,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1000.0,
+   "loss": 0.2122,
+   "gradient_norm_mean": 0.4912,
+   "gradient_norm_max": 0.5895,
+   "steps_per_second": 0.6521,
+   "allocated_gb": 14.12,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1050.0,
+   "loss": 0.2058,
+   "gradient_norm_mean": 0.5432,
+   "gradient_norm_max": 0.673,
+   "steps_per_second": 0.7031,
+   "allocated_gb": 14.0,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1100.0,
+   "loss": 0.1948,
+   "gradient_norm_mean": 0.5171,
+   "gradient_norm_max": 0.6183,
+   "steps_per_second": 0.6437,
+   "allocated_gb": 13.97,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1150.0,
+   "loss": 0.194,
+   "gradient_norm_mean": 0.5598,
+   "gradient_norm_max": 0.7982,
+   "steps_per_second": 0.6733,
+   "allocated_gb": 13.96,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1200.0,
+   "loss": 0.1815,
+   "gradient_norm_mean": 0.4894,
+   "gradient_norm_max": 0.5598,
+   "steps_per_second": 0.6451,
+   "allocated_gb": 13.97,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1250.0,
+   "loss": 0.1881,
+   "gradient_norm_mean": 0.4863,
+   "gradient_norm_max": 0.6579,
+   "steps_per_second": 0.6931,
+   "allocated_gb": 14.05,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1300.0,
+   "loss": 0.1843,
+   "gradient_norm_mean": 0.4729,
+   "gradient_norm_max": 0.5689,
+   "steps_per_second": 0.6552,
+   "allocated_gb": 13.65,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1350.0,
+   "loss": 0.1717,
+   "gradient_norm_mean": 0.4947,
+   "gradient_norm_max": 0.6319,
+   "steps_per_second": 0.682,
+   "allocated_gb": 14.05,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1400.0,
+   "loss": 0.1648,
+   "gradient_norm_mean": 0.4858,
+   "gradient_norm_max": 0.7278,
+   "steps_per_second": 0.5975,
+   "allocated_gb": 14.05,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1450.0,
+   "loss": 0.1864,
+   "gradient_norm_mean": 0.4935,
+   "gradient_norm_max": 0.7083,
+   "steps_per_second": 0.6637,
+   "allocated_gb": 13.97,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1500.0,
+   "loss": 0.1818,
+   "gradient_norm_mean": 0.5256,
+   "gradient_norm_max": 0.6314,
+   "steps_per_second": 0.6478,
+   "allocated_gb": 14.12,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1550.0,
+   "loss": 0.1793,
+   "gradient_norm_mean": 0.4448,
+   "gradient_norm_max": 0.4992,
+   "steps_per_second": 0.6501,
+   "allocated_gb": 13.72,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1600.0,
+   "loss": 0.179,
+   "gradient_norm_mean": 0.5228,
+   "gradient_norm_max": 0.6846,
+   "steps_per_second": 0.6195,
+   "allocated_gb": 14.03,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1650.0,
+   "loss": 0.1616,
+   "gradient_norm_mean": 0.4843,
+   "gradient_norm_max": 0.5613,
+   "steps_per_second": 0.6757,
+   "allocated_gb": 14.03,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1700.0,
+   "loss": 0.1701,
+   "gradient_norm_mean": 0.4635,
+   "gradient_norm_max": 0.5584,
+   "steps_per_second": 0.6609,
+   "allocated_gb": 13.65,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1750.0,
+   "loss": 0.1743,
+   "gradient_norm_mean": 0.4974,
+   "gradient_norm_max": 0.7044,
+   "steps_per_second": 0.6344,
+   "allocated_gb": 13.9,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1800.0,
+   "loss": 0.1653,
+   "gradient_norm_mean": 0.4836,
+   "gradient_norm_max": 0.6282,
+   "steps_per_second": 0.5939,
+   "allocated_gb": 13.97,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1850.0,
+   "loss": 0.171,
+   "gradient_norm_mean": 0.5194,
+   "gradient_norm_max": 0.7674,
+   "steps_per_second": 0.6561,
+   "allocated_gb": 14.12,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1900.0,
+   "loss": 0.1803,
+   "gradient_norm_mean": 0.4711,
+   "gradient_norm_max": 0.5817,
+   "steps_per_second": 0.6087,
+   "allocated_gb": 14.03,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 1950.0,
+   "loss": 0.1795,
+   "gradient_norm_mean": 0.4737,
+   "gradient_norm_max": 0.5667,
+   "steps_per_second": 0.6747,
+   "allocated_gb": 13.97,
+   "reserved_gb": 18.52
+  },
+  {
+   "step": 2000.0,
+   "loss": 0.1595,
+   "gradient_norm_mean": 0.4678,
+   "gradient_norm_max": 0.8739,
+   "steps_per_second": 0.6664,
+   "allocated_gb": 14.0,
+   "reserved_gb": 18.52
+  }
+ ],
+ "loss_references": {
+  "category_average": 0.3621,
+  "other_name": 0.7508,
+  "same_name_other_wording": 0.01655
+ },
+ "withheld_names": {
+  "hits_in_all_training_categories": 2246,
+  "hits_on_withheld_names": 0,
+  "share_of_withheld_names": 0.1978
+ },
+ "verdicts": {
+  "dev": {
+   "verdict": "undecided",
+   "wins": 2,
+   "losses": 0,
+   "p_value": 0.25
+  },
+  "near": {
+   "verdict": "undecided",
+   "wins": 1,
+   "losses": 0,
+   "p_value": 0.5
+  },
+  "far": {
+   "verdict": "undecided",
+   "wins": 0,
+   "losses": 0,
+   "p_value": 1.0
+  },
+  "moved_and_dictionary_in_all_groups": {
+   "verdict": "fail",
+   "hit_rate": 0.0
+  }
+ },
+ "categories": {
+  "seen": {
+   "a flowering shrub": {
+    "hit_rate": 0.01562,
+    "names": 1.0,
+    "unlisted_rate": 0.25,
+    "on_category": 0.4531
+   },
+   "a professional at work": {
+    "hit_rate": 0.4531,
+    "names": 4.0,
+    "unlisted_rate": 0.1875,
+    "on_category": 0.6406
+   },
+   "a game fish": {
+    "hit_rate": 0.3438,
+    "names": 5.0,
+    "unlisted_rate": 0.3438,
+    "on_category": 0.7812
+   },
+   "a berry": {
+    "hit_rate": 0.1406,
+    "names": 2.0,
+    "unlisted_rate": 0.7656,
+    "on_category": 0.9062
+   },
+   "a mineral or rock": {
+    "hit_rate": 0.3281,
+    "names": 5.0,
+    "unlisted_rate": 0.5156,
+    "on_category": 1.0
+   },
+   "a kitchen herb": {
+    "hit_rate": 0.4688,
+    "names": 4.0,
+    "unlisted_rate": 0.4375,
+    "on_category": 1.0
+   },
+   "a hoofed animal": {
+    "hit_rate": 0.2031,
+    "names": 3.0,
+    "unlisted_rate": 0.2812,
+    "on_category": 0.6406
+   },
+   "a cake": {
+    "hit_rate": 0.1875,
+    "names": 4.0,
+    "unlisted_rate": 0.07812,
+    "on_category": 0.8125
+   },
+   "a knife": {
+    "hit_rate": 0.3594,
+    "names": 6.0,
+    "unlisted_rate": 0.4219,
+    "on_category": 0.7812
+   },
+   "a photograph type": {
+    "hit_rate": 0.4531,
+    "names": 6.0,
+    "unlisted_rate": 0.2344,
+    "on_category": 0.6875
+   },
+   "a weather event": {
+    "hit_rate": 0.4531,
+    "names": 6.0,
+    "unlisted_rate": 0.4062,
+    "on_category": 0.8594
+   },
+   "a power tool": {
+    "hit_rate": 0.2812,
+    "names": 4.0,
+    "unlisted_rate": 0.4219,
+    "on_category": 0.7031
+   }
+  },
+  "dev": {
+   "a performer": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.9062,
+    "on_category": 0.9531
+   },
+   "a military vehicle": {
+    "hit_rate": 0.01562,
+    "names": 1.0,
+    "unlisted_rate": 0.25,
+    "on_category": 0.2656
+   },
+   "a two-wheeled vehicle": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.2344,
+    "on_category": 0.2344
+   },
+   "a dress": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.25,
+    "on_category": 0.25
+   },
+   "a carnivorous or parasitic plant": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.6875,
+    "on_category": 0.6875
+   },
+   "a coat or jacket": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 1.0,
+    "on_category": 1.0
+   },
+   "a rodent": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.2969,
+    "on_category": 0.4062
+   },
+   "a pasta shape": {
+    "hit_rate": 0.1094,
+    "names": 1.0,
+    "unlisted_rate": 0.7812,
+    "on_category": 0.9062
+   },
+   "a piece of laboratory equipment": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.7188,
+    "on_category": 0.7812
+   },
+   "a horse-drawn or animal-drawn vehicle": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.3906,
+    "on_category": 0.3906
+   },
+   "a toy": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.5469,
+    "on_category": 0.5469
+   },
+   "a board or table game": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.7812,
+    "on_category": 0.9844
+   }
+  },
+  "near": {
+   "a writing or drawing instrument": {
+    "hit_rate": 0.09375,
+    "names": 1.0,
+    "unlisted_rate": 0.6094,
+    "on_category": 0.7031
+   },
+   "an arachnid": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.5781,
+    "on_category": 0.5781
+   },
+   "a kind of bread": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.5938,
+    "on_category": 0.5938
+   },
+   "a jellyfish or coral": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.5469,
+    "on_category": 0.5469
+   },
+   "a spacecraft": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.6406,
+    "on_category": 0.6406
+   },
+   "a candy": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.375,
+    "on_category": 0.375
+   },
+   "a crustacean": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.5938,
+    "on_category": 0.6875
+   },
+   "a piece of storage furniture": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.125,
+    "on_category": 0.125
+   },
+   "a robot": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.6406,
+    "on_category": 0.7344
+   },
+   "a mollusk": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.3125,
+    "on_category": 0.3125
+   },
+   "a marsupial": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.7344,
+    "on_category": 0.7344
+   },
+   "a snake": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.4844,
+    "on_category": 0.5
+   }
+  },
+  "far": {
+   "a string instrument": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.8125,
+    "on_category": 0.8125
+   },
+   "a wind instrument": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.9062,
+    "on_category": 0.9062
+   },
+   "a percussion instrument": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.7812,
+    "on_category": 0.9375
+   },
+   "a keyboard instrument": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.5312,
+    "on_category": 0.5312
+   },
+   "a ball": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.5781,
+    "on_category": 0.7031
+   },
+   "a winter sport": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.8125,
+    "on_category": 0.8125
+   },
+   "a water sport": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.9531,
+    "on_category": 1.0
+   },
+   "an athletics or combat sport": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.9062,
+    "on_category": 1.0
+   },
+   "a boat": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.8281,
+    "on_category": 0.8281
+   },
+   "a ship": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.6719,
+    "on_category": 0.6719
+   },
+   "an item on a ship": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.1562,
+    "on_category": 0.2656
+   },
+   "a knot": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.7812,
+    "on_category": 0.7812
+   }
+  }
+ },
+ "wrong_category": {
+  "dev": {
+   "a military vehicle": {
+    "hit_rate": 0,
+    "names": 0,
+    "unlisted_rate": 0.09375,
+    "on_category": 0.09375
+   }
+  },
+  "near": {},
+  "far": {
+   "a wind instrument": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.0625,
+    "on_category": 0.0625
+   },
+   "a percussion instrument": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.2656,
+    "on_category": 0.2656
+   },
+   "a boat": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.1719,
+    "on_category": 0.1719
+   },
+   "a ship": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.2344,
+    "on_category": 0.2969
+   },
+   "an item on a ship": {
+    "hit_rate": 0.0,
+    "names": 0.0,
+    "unlisted_rate": 0.0,
+    "on_category": 0.01562
+   }
+  },
+  "all_other_categories": {
+   "hit_rate": 0,
+   "names": 0,
+   "unlisted_rate": 0,
+   "on_category": 0
+  }
+ },
+ "parts": {
+  "trained/seen": {
+   "hit_rate": 0.3073,
+   "names": 4.167,
+   "unlisted_rate": 0.362,
+   "on_category": 0.7721,
+   "states": 53.08,
+   "specificity": 0.384,
+   "compatibility": 0.8614,
+   "names_nearest": 8.167,
+   "names_effective": 6.48,
+   "largest_name_share": 0.3177,
+   "spread_of_seeds": 0.3424,
+   "distance_to_nearest_name": 0.3063
+  },
+  "trained/dev": {
+   "hit_rate": 0.01042,
+   "names": 0.1667,
+   "unlisted_rate": 0.5703,
+   "on_category": 0.6172,
+   "states": 53.17,
+   "specificity": 0.04333,
+   "compatibility": 0.6431,
+   "names_nearest": 5.75,
+   "names_effective": 4.705,
+   "largest_name_share": 0.3759,
+   "spread_of_seeds": 0.3474,
+   "distance_to_nearest_name": 0.59
+  },
+  "trained/near": {
+   "hit_rate": 0.007812,
+   "names": 0.08333,
+   "unlisted_rate": 0.5195,
+   "on_category": 0.5443,
+   "states": 52.25,
+   "specificity": 0.04126,
+   "compatibility": 0.632,
+   "names_nearest": 5.417,
+   "names_effective": 4.469,
+   "largest_name_share": 0.3772,
+   "spread_of_seeds": 0.2992,
+   "distance_to_nearest_name": 0.5784
+  },
+  "trained/far": {
+   "hit_rate": 0.0,
+   "names": 0.0,
+   "unlisted_rate": 0.7266,
+   "on_category": 0.7708,
+   "states": 51.0,
+   "specificity": 0.0273,
+   "compatibility": 0.8585,
+   "names_nearest": 5.5,
+   "names_effective": 4.712,
+   "largest_name_share": 0.3411,
+   "spread_of_seeds": 0.3063,
+   "distance_to_nearest_name": 0.5542
+  },
+  "without_adapter/seen": {
+   "hit_rate": 0.0,
+   "names": 0.0,
+   "unlisted_rate": 0.1068,
+   "on_category": 0.1289,
+   "states": 53.08,
+   "specificity": 0.4758,
+   "compatibility": 0.1495,
+   "names_nearest": 6.417,
+   "names_effective": 4.911,
+   "largest_name_share": 0.3901,
+   "spread_of_seeds": 0.632,
+   "distance_to_nearest_name": 0.8959
+  },
+  "without_adapter/dev": {
+   "hit_rate": 0.0,
+   "names": 0.0,
+   "unlisted_rate": 0.09375,
+   "on_category": 0.1029,
+   "states": 53.17,
+   "specificity": 0.5206,
+   "compatibility": 0.1211,
+   "names_nearest": 6.667,
+   "names_effective": 5.166,
+   "largest_name_share": 0.3743,
+   "spread_of_seeds": 0.5999,
+   "distance_to_nearest_name": 0.8933
+  },
+  "without_adapter/near": {
+   "hit_rate": 0.0,
+   "names": 0.0,
+   "unlisted_rate": 0.09896,
+   "on_category": 0.1276,
+   "states": 52.25,
+   "specificity": 0.4771,
+   "compatibility": 0.1568,
+   "names_nearest": 6.333,
+   "names_effective": 4.998,
+   "largest_name_share": 0.3556,
+   "spread_of_seeds": 0.6444,
+   "distance_to_nearest_name": 0.8837
+  },
+  "without_adapter/far": {
+   "hit_rate": 0.0,
+   "names": 0.0,
+   "unlisted_rate": 0.1016,
+   "on_category": 0.1107,
+   "states": 51.0,
+   "specificity": 0.3992,
+   "compatibility": 0.125,
+   "names_nearest": 6.833,
+   "names_effective": 5.503,
+   "largest_name_share": 0.3087,
+   "spread_of_seeds": 0.6432,
+   "distance_to_nearest_name": 0.8826
+  },
+  "start/seen": {
+   "hit_rate": 0.0,
+   "names": 0.0,
+   "unlisted_rate": 0.0,
+   "on_category": 0.0,
+   "states": 53.08,
+   "specificity": 0.9092,
+   "compatibility": 0.0,
+   "names_nearest": 3.0,
+   "names_effective": 2.468,
+   "largest_name_share": 0.5984,
+   "spread_of_seeds": 0.01313,
+   "distance_to_nearest_name": 0.9792
+  },
+  "start/dev": {
+   "hit_rate": 0.0,
+   "names": 0.0,
+   "unlisted_rate": 0.0,
+   "on_category": 0.00651,
+   "states": 53.17,
+   "specificity": 0.8882,
+   "compatibility": 0.0,
+   "names_nearest": 3.083,
+   "names_effective": 2.599,
+   "largest_name_share": 0.5697,
+   "spread_of_seeds": 0.01234,
+   "distance_to_nearest_name": 0.968
+  },
+  "start/near": {
+   "hit_rate": 0.0,
+   "names": 0.0,
+   "unlisted_rate": 0.0,
+   "on_category": 0.0,
+   "states": 52.25,
+   "specificity": 0.8311,
+   "compatibility": 0.0,
+   "names_nearest": 3.25,
+   "names_effective": 2.529,
+   "largest_name_share": 0.6021,
+   "spread_of_seeds": 0.01272,
+   "distance_to_nearest_name": 0.9736
+  },
+  "start/far": {
+   "hit_rate": 0.0,
+   "names": 0.0,
+   "unlisted_rate": 0.0,
+   "on_category": 0.0,
+   "states": 51.0,
+   "specificity": 0.8502,
+   "compatibility": 0.0,
+   "names_nearest": 3.0,
+   "names_effective": 2.495,
+   "largest_name_share": 0.5789,
+   "spread_of_seeds": 0.01417,
+   "distance_to_nearest_name": 0.9663
+  }
+ },
+ "references": {
+  "real_names/dev": {
+   "states": 11.42,
+   "specificity": 1.0,
+   "compatibility": 1.0,
+   "names_nearest": 11.42,
+   "names_effective": 11.42,
+   "largest_name_share": 0.09073,
+   "spread_of_seeds": 1.018,
+   "distance_to_nearest_name": 0.2256
+  },
+  "real_names/near": {
+   "states": 11.25,
+   "specificity": 1.0,
+   "compatibility": 1.0,
+   "names_nearest": 11.25,
+   "names_effective": 11.25,
+   "largest_name_share": 0.09578,
+   "spread_of_seeds": 1.001,
+   "distance_to_nearest_name": 0.2228
+  },
+  "real_names/far": {
+   "states": 11.92,
+   "specificity": 1.0,
+   "compatibility": 1.0,
+   "names_nearest": 11.92,
+   "names_effective": 11.92,
+   "largest_name_share": 0.08611,
+   "spread_of_seeds": 1.017,
+   "distance_to_nearest_name": 0.2277
+  },
+  "moved/near": {
+   "states": 52.25,
+   "specificity": 0.3576,
+   "compatibility": 0.0,
+   "names_nearest": 10.08,
+   "names_effective": 7.83,
+   "largest_name_share": 0.2585,
+   "spread_of_seeds": 1.177,
+   "distance_to_nearest_name": 0.8575
+  },
+  "gaussian/near": {
+   "states": 52.25,
+   "specificity": 0.3512,
+   "compatibility": 0.001667,
+   "names_nearest": 9.5,
+   "names_effective": 7.766,
+   "largest_name_share": 0.241,
+   "spread_of_seeds": 1.175,
+   "distance_to_nearest_name": 0.8561
+  },
+  "moved/far": {
+   "states": 51.0,
+   "specificity": 0.5229,
+   "compatibility": 0.0,
+   "names_nearest": 11.08,
+   "names_effective": 8.742,
+   "largest_name_share": 0.2358,
+   "spread_of_seeds": 1.246,
+   "distance_to_nearest_name": 0.8842
+  },
+  "gaussian/far": {
+   "states": 51.0,
+   "specificity": 0.4985,
+   "compatibility": 0.0,
+   "names_nearest": 10.0,
+   "names_effective": 8.117,
+   "largest_name_share": 0.2196,
+   "spread_of_seeds": 1.245,
+   "distance_to_nearest_name": 0.8804
+  }
+ },
+ "taps_development": {
+  "2": {
+   "length_ratio": 1.681,
+   "length_outside_range": 0.2109,
+   "deviation_in_real_units": 1.957
+  },
+  "5": {
+   "length_ratio": 1.022,
+   "length_outside_range": 0.04978,
+   "deviation_in_real_units": 0.9288
+  },
+  "8": {
+   "length_ratio": 0.8561,
+   "length_outside_range": 0.04922,
+   "deviation_in_real_units": 0.7192
+  },
+  "11": {
+   "length_ratio": 0.9204,
+   "length_outside_range": 0.01678,
+   "deviation_in_real_units": 0.9037
+  },
+  "14": {
+   "length_ratio": 0.9314,
+   "length_outside_range": 0.0,
+   "deviation_in_real_units": 0.9513
+  },
+  "17": {
+   "length_ratio": 0.9558,
+   "length_outside_range": 0.0,
+   "deviation_in_real_units": 1.006
+  },
+  "20": {
+   "length_ratio": 0.968,
+   "length_outside_range": 0.0005593,
+   "deviation_in_real_units": 0.9662
+  },
+  "23": {
+   "length_ratio": 0.9311,
+   "length_outside_range": 0.02293,
+   "deviation_in_real_units": 0.9269
+  },
+  "26": {
+   "length_ratio": 0.9507,
+   "length_outside_range": 0.02908,
+   "deviation_in_real_units": 0.8379
+  },
+  "29": {
+   "length_ratio": 0.9698,
+   "length_outside_range": 0.0,
+   "deviation_in_real_units": 0.8214
+  },
+  "32": {
+   "length_ratio": 0.9914,
+   "length_outside_range": 0.006152,
+   "deviation_in_real_units": 0.9588
+  },
+  "35": {
+   "length_ratio": 1.059,
+   "length_outside_range": 0.0962,
+   "deviation_in_real_units": 1.554
+  }
+ }
+}
