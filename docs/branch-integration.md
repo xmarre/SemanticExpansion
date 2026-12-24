@@ -1,0 +1,74 @@
+# Branch relations and integration
+
+Four draft pull requests hold the project. This document records how they relate, which shared files drifted, and in which order they can be integrated. Nothing has been merged into `main`.
+
+## Topology
+
+```
+main
+└── PR 1  contracts, concept lists, judge, visual labels
+    └── PR 2  generation backend, baselines, gap results
+        ├── PR 3  interventions and architecture notes
+        └── PR 4  scene, setting and readout analyses
+```
+
+PR 3 and PR 4 are siblings. Both take PR 2, and neither contains the other.
+
+## Divergence at the reviewed revisions
+
+Commits in the column branch that the row branch lacks, at `7971190`, `022938d`, `494afba` and `995da36`:
+
+| | PR 1 | PR 2 | PR 3 | PR 4 |
+|---|---|---|---|---|
+| **PR 1** | – | 49 | 115 | 62 |
+| **PR 2** | 8 | – | 78 | 25 |
+| **PR 3** | 8 | 12 | – | 25 |
+| **PR 4** | 25 | 29 | 95 | – |
+
+A count in the upper right is normal, because later branches build on earlier ones. **The lower left is the problem:** a branch that lacks commits of its own base works with old rules.
+
+| Shared state | Drift | Consequence |
+|---|---|---|
+| `docs/visual-labeling.md` | PR 4 held an older version without `morphology`, `target_prominence` and equal rank of both label readings | Documents on PR 4 ranked confirmed labels first |
+| Schemas, `records.py`, `evaluation-protocol.md`, `research-contracts.md` | Equal on all branches | None |
+| Gap-check and second-gap-check results | Older text on PR 3 and PR 4 | The statement on the two readings was missing |
+| Human check, second labeler, phrase check | Missing in part on PR 3 and PR 4 | Conclusions could be drawn without known limits of the labels |
+| `experiments/latent-components.json` and `components.py` on PR 3, results and `latent_kinds.py` on PR 4 | Code and data of one measurement on siblings | No single branch reproduces it from the start |
+
+The labels themselves were always written on PR 1 with the current rules, so no label set follows an old one.
+
+## Rules against stale contracts
+
+1. **One owner.** Shared files change only on PR 1. Other branches take them unchanged.
+2. **Downward only.** Changes flow PR 1, PR 2, then PR 3 and PR 4, by merge commits. No branch is rebased, so commit hashes in documents stay valid.
+3. **Version before a run.** Every new plan names the contract version. The runner compares it with the branch and checks the hashes of all shared files before it loads a model ([contracts](research-contracts.md#contract-version)).
+4. **One revision for a run.** A run starts from a committed revision of one branch that contains all of its code. A run never combines files from two branches by hand.
+5. **Results name their revision.** A result on one branch that uses code of another one gives the commit of that code.
+
+A branch passes when `python -m semantic_expansion.contract files` prints `ok` and its version equals that of PR 1.
+
+## Known conflicts
+
+A trial merge without any change to the branches shows two places:
+
+| Merge | File | Resolution |
+|---|---|---|
+| PR 2 into PR 3, and PR 3 with PR 4 | `README.md` of `place-context`, `place-strength` and `place-tokens` in `results/krea2-swaps/` | Take the version of PR 1, which owns the label descriptions and holds the additions of PR 3 |
+| PR 2 into PR 4 | `semantic_expansion/baseline.py` | Keep both: the `scene-settings` profile with `phrases` of PR 4, and the sampling arms and contract check of PR 2 |
+
+All other files merge without conflict. `.gitignore` on PR 4 allows two kinds of `.npz` result files and must keep these lines.
+
+## Order of integration
+
+1. Bring the current contract into PR 2, then into PR 3 and PR 4, and resolve the conflicts above on the dependent branch.
+2. Run the tests of each branch and the file check.
+3. Merge PR 1 into `main`, then PR 2, PR 3 and PR 4. GitHub changes the base of a dependent pull request when its base branch is deleted after the merge. If the branch is kept, the base is changed by hand on the pull request.
+4. Use merge commits. A squash gives the shared commits new hashes. The dependent branches would then show them again as conflicts, and cited commits would leave the history of `main`.
+5. Before PR 4 is merged, bring in `main` with PR 3. This puts the code and the data of the readout on one branch for the first time. Run all tests there.
+
+The merges into `main` need the owner's decision. An experiment does not need them: it needs step 1 on the branch that runs it.
+
+## What stays separate
+
+- PR 3 and PR 4 are not joined now. Neither needs the code of the other for a new run, and a joint branch would mix two owners.
+- The branch `review/gemini-independent-audit` starts from PR 4 and holds the review, its scripts and tests. It is kept unchanged as a record and is not merged. The [adjudication](reviews/independent-review-adjudication.md) contains what the project takes from it.
