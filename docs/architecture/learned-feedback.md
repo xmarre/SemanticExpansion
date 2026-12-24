@@ -95,12 +95,12 @@ Earlier values for names used the *correct* tokens before each predicted token. 
 - `closing = mean_i mean_t (1 - cos(E_t, E'_t))` for the five closing tokens. They have the same count for every name, so they need no alignment.
 - `L = agree + 0.2 specific + 0.5 closing`. The code gets random noise of up to 0.3 of its length, because a chosen code is never exact.
 
-**Selector.** `c = unit(m + e_1 + … + e_6)`. `m` is the constant centre of all codes, and each `e_l` is one of 64 vectors of its level.
+**Selector.** `c = unit(m + e_1 + … + e_L)`. `m` is the constant centre of all codes, and each `e_l` is one of 64 vectors of its level. `L` is 6, 12 or 24: the smallest number that keeps the training kinds clear.
 
 - `L = - mean over contexts and their kinds of Σ_l log p(e_l | h, e_1 … e_{l-1})`.
-- A sample is always one combination, so a mean of several kinds is not a cheap answer. 64⁶ combinations exist and no entry stands for a kind. A combination that no training kind used can be written.
+- A sample is always one combination, so a mean of several kinds is not a cheap answer. At least 64⁶ combinations exist and no entry stands for a kind. A combination that no training kind used can be written.
 - Dropout on the context, and a number of steps chosen on held-out categories. Training for too long keeps the valid share and loses kinds.
-- A seed is six uniform numbers. It gives one kind, repeatably.
+- A seed is one uniform number for each level. It gives one kind, repeatably.
 
 **Why the old failure should shrink.** The assignment loss chose the target by the distance to the output. For an unseen category the right target is not known, and the average has the lowest expected distance. Here the constructor always knows its target from its input. The selector does not minimize a distance to targets at all.
 
@@ -132,11 +132,11 @@ All text comes from the frozen encoder with an explicit instruction. It is super
 2. **Categories.** Up to 30 general phrases per domain, at most 3,200 in total.
 3. **Members.** 24 names for each category.
 4. **Narrower requests.** Up to 12 phrases such as "a small dog with long hair", without a kind. 8 drawn answers for each. This gives the choice many contexts with different answers, and not one list for each category.
-5. **Check.** A yes-or-no question for every name. Its limit comes from known right and wrong pairs of the reviewed word list.
+5. **Check.** A yes-or-no question for every name. Its limit comes from one half of the known pairs in `training/membership-controls.txt`, and the other half tests it. The same question with the narrower request in place of the category removes answers that do not fit the request.
 
-**Audit** (`teacher.audit`, on the CPU, before any training): removes repeated names and categories, names equal to the category, protected concepts of all evaluation hierarchies, names of more than 6 tokens, rejected members, requests that name a kind, and categories with fewer than 8 names. Two categories that share 60% of their members count as one. A training category that shares 25% of its members with a test category is dropped. It reports the use of the most frequent names.
+**Audit** (`teacher.audit`, on the CPU, before any training): removes repeated names and categories, names equal to the category, protected concepts of all evaluation hierarchies, names of more than 6 tokens, rejected members, requests that name a kind, and categories with fewer than 8 names. Two categories that share 60% of their members count as one. A training category is dropped if its written and drawn names cover 25% of a test category. Training requests that hold a withheld name, a name of a test category only, or the phrase of a test category are removed. Every name has a level of exposure: seen, related or absent. The report also holds the use of the most frequent names.
 
-*Not found by these rules:* two names for one kind, invented names, wrong members that the encoder also accepts, and kinds that the encoder never writes. A person or a second reader must therefore read `sample.txt`. Dominant names are limited, because each context uses a set and no counts.
+*Not found by these rules:* two names for one kind, invented names, wrong members that the encoder also accepts, and kinds that the encoder never writes. A second reader must therefore judge 150 sampled relations of category, request and name by fixed limits before the training can start (`sample.json`, `supervision.CRITERIA`), and the lists of 60 categories (`sample.txt`). Dominant names are limited, because each context uses a set and no counts.
 
 **Splits.** 12 far domains. In the others, a hash of the phrase puts 6% of the categories into "near" and 3% into "dev". 15% of all names are withheld in every category. Categories that an earlier experiment tested cannot be test categories.
 

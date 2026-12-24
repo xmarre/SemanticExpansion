@@ -84,7 +84,7 @@ class SecondPass:
         self.plain: Sequence[Callable] = list(self.model.layers if whole else self.model.layers[: max(TAP_LAYERS)])
         self.layers, self.fusion = self.plain, fused
         self.before = encoder.prefix if prefix is None else prefix
-        self.start = list(encoder.tokenizer(self.before).input_ids)
+        self.start, self._known = list(encoder.tokenizer(self.before).input_ids), {}
         with torch.no_grad():
             found = self.model(input_ids=torch.tensor([self.start], device=self.device), use_cache=True).past_key_values.layers
         self.shared = [(layer.keys, layer.values) for layer in found[: len(self.plain)]]
@@ -97,11 +97,14 @@ class SecondPass:
         self.fusion = torch.compile(fused, mode=mode, fullgraph=True)
 
     def own_ids(self, text: str) -> list[int]:
-        """Token ids after the template."""
+        """Token ids after the template. Prompts repeat often, so results are stored."""
+        if text in self._known:
+            return self._known[text]
         ids = list(self.encoder.tokenizer(self.before + text).input_ids)
         if ids[: len(self.start)] != self.start or len(ids) == len(self.start):
             raise ValueError(f"{text!r} changes the template or is empty")
-        return ids[len(self.start) :]
+        self._known[text] = ids[len(self.start) :]
+        return self._known[text]
 
     @torch.no_grad()
     def read(self, prompts: Sequence[str]) -> Read:

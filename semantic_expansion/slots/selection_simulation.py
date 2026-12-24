@@ -190,14 +190,14 @@ class Choices:
         return self.stored[0][rows], self.stored[1][rows]
 
 
-def distill(w: World, count: int | None, steps: int, seed: int, groups: int | None = None, teacher: str = "draws", stop: bool = False, dropout: float = 0.0, batch: int = 256) -> tuple[torch.nn.Module, torch.Tensor, torch.Tensor, int]:
+def distill(w: World, count: int | None, steps: int, seed: int, groups: int | None = None, teacher: str = "draws", stop: bool = False, dropout: float = 0.0, levels: int = 6, batch: int = 256) -> tuple[torch.nn.Module, torch.Tensor, torch.Tensor, int]:
     """Learn the choice itself. Returns the model, the units of its context and the step of its weights. With ``stop``,
     these are the weights with the lowest loss on 1,024 other contexts."""
     torch.manual_seed(seed)
     source = Choices(w, count, seed, groups, teacher)
     start = source.new(4096)[0]
     mean, std, middle = start.mean(0), start.std(0), source.pool.mean(0)
-    book = selection.Codebook(CODE, 6, 64).fit(source.pool - middle, source.g)
+    book = selection.Codebook(CODE, levels, 64).fit(source.pool - middle, source.g)
     model = selection.DiscreteSelector(CONTEXT, book, 512, dropout, middle)
     entries = book.write(source.pool - middle)
     optimizer = torch.optim.AdamW(model.parameters(), 1e-3, weight_decay=0.01)
@@ -283,12 +283,12 @@ def run(seed: int, train: int, objective: str, steps: int, blind: bool = False) 
     return out
 
 
-def run_contexts(seed: int, count: int | None, groups: int | None, teacher: str, steps: int, kinds: int = POOL, stop: bool = False, dropout: float = 0.0) -> dict:
+def run_contexts(seed: int, count: int | None, groups: int | None, teacher: str, steps: int, kinds: int = POOL, stop: bool = False, dropout: float = 0.0, levels: int = 6) -> dict:
     """The kinds of the test categories never appear together in training, and every fifth kind never appears at all."""
     w = world(seed, 512 + UNSEEN, kinds)
-    model, *units, taken = distill(w, count, steps, seed, groups, teacher, stop, dropout)
+    model, *units, taken = distill(w, count, steps, seed, groups, teacher, stop, dropout, levels)
     unseen = list(range(512, 512 + UNSEEN))
-    out = {"seed": seed, "kinds": kinds, "contexts": count, "places": groups, "teacher": teacher, "steps": steps, "stop": stop, "dropout": dropout, "taken": taken, "reference": reference(w, unseen)}
+    out = {"seed": seed, "kinds": kinds, "contexts": count, "places": groups, "teacher": teacher, "steps": steps, "stop": stop, "dropout": dropout, "levels": levels, "taken": taken, "reference": reference(w, unseen)}
     out |= {f"unseen, temperature {t}": test(model, w, unseen, 512, units=units, temperature=t) for t in (0.7, 0.5)}
     return out | {"unseen": test(model, w, unseen, 512, units=units), "unseen, other context": test(model, w, unseen, 512, 1, units=units)}
 
@@ -299,7 +299,8 @@ JOBS = {
     "contexts": [(2048, None, "draws", 2500), (16384, None, "draws", 2500), (16384, 2048, "draws", 2500), (131072, None, "draws", 2500), (None, None, "draws", 2500),
                  (16384, 2048, "set", 2500), (2048, None, "list", 2500), (16384, None, "list", 2500), (None, None, "draws", 2500, 32768),
                  (16384, 2048, "set", 2500, POOL, True), (49152, 3072, "set", 2500), (49152, 3072, "set", 2500, POOL, True),
-                 (None, None, "draws", 8000, 32768), (16384, 2048, "set", 800), (16384, 2048, "set", 2500, POOL, False, 0.3)],
+                 (None, None, "draws", 8000, 32768), (16384, 2048, "set", 800), (16384, 2048, "set", 2500, POOL, False, 0.3),
+                 (None, None, "draws", 2500, 32768, False, 0.0, 12), (None, None, "draws", 8000, 32768, False, 0.0, 12)],
     # One list for each category: which objective gives clear kinds?
     "objectives": [(n, o, 2000) for n in (128, 2048) for o in ("assignment", "energy", "energy+critic", "codes")],
     # Breadth at equal steps, and at equal exposure of each category.

@@ -6,11 +6,11 @@ import math
 import pytest
 import torch
 
-from semantic_expansion.slots import alignment, controls, inventory, learned_feedback, loop, selection, teacher, train
+from semantic_expansion.slots import alignment, controls, density, inventory, learned_feedback, loop, selection, supervision, teacher, train
 from tests.test_slot_knowledge import Words
 from tests.test_slots import fusion_model
 
-SMALL = learned_feedback.Settings(steps=6, categories=2, names=3, sizes=(3,), select_steps=30, select_batch=4, entries=8, levels=2, width=32, answers=2, requests=2, seeds=4, judged=3, kinds=2)
+SMALL = learned_feedback.Settings(steps=6, categories=2, names=3, sizes=(3,), select_steps=30, select_batch=4, entries=8, levels=(2,), width=32, answers=2, requests=2, seeds=4, judged=3, kinds=2)
 
 
 @pytest.fixture(scope="module")
@@ -102,6 +102,15 @@ def test_alignment_is_the_cheapest_monotone_path():
     assert torch.allclose(weight.sum((1, 2)), torch.ones(6)) and all(not w[:, n:].any() for w, n in zip(weight, lengths))
     for c, w, n in zip(cost, weight, lengths):
         assert float((c * w).sum()) == pytest.approx(brute(c[:, :n]), abs=1e-6)
+
+
+@pytest.mark.parametrize("shape", [(4, 6), (1, 5), (6, 6)])
+def test_listed_paths_equal_the_step_by_step_search(monkeypatch, shape):
+    g = torch.Generator().manual_seed(1)
+    cost, lengths = torch.rand(300, *shape, generator=g), torch.randint(1, shape[1] + 1, (300,), generator=g)
+    fast = alignment.path(cost, lengths)
+    monkeypatch.setattr(alignment, "LISTED", (0, 0))
+    assert torch.allclose(fast, alignment.path(cost, lengths), atol=1e-6)
 
 
 def test_fixed_rows_can_hold_shorter_names_and_a_blend_is_specific_to_none():
@@ -296,6 +305,7 @@ def command(monkeypatch, tmp_path):
     monkeypatch.setattr(learned_feedback, "load_plan", lambda path: (SMALL, {}))
     (tmp_path / "entries.json").write_text(json.dumps(teacher.dump(tiny_entries())))
     (tmp_path / "audit.json").write_text(json.dumps({"member check": {"limit": 0.0}, "ready": {"far categories": True}}))
+    (tmp_path / "accepted.json").write_text(json.dumps({"passed": True}))
     file = str(tmp_path / "x")
     return lambda name, *more: learned_feedback.main([name, "--text-encoder", file, "--weights", file, "--tokenizer", file, "--device", "cpu", "--out", str(tmp_path), "--code-limit", "0", "--reserve", "0", *more])
 
@@ -313,14 +323,21 @@ def test_a_stopped_run_continues_to_the_same_result(command, tmp_path, monkeypat
     assert training["taken"] == min(training["loss on dev"], key=lambda x: x[1])[0]
     assert command("judge") == 0
     judged = json.loads((tmp_path / "judged.json").read_text())
+    assert set(judged["B and C selection in codes"]["5 categories"]) == {"train", "near", "far"} and set(result["selection in codes"]["5 categories"]["near"]) == {"trained", "other prompt", "one seed"}
+    assert command("report") == 0
+    report = json.loads((tmp_path / "report.json").read_text())
+    main = report["selection"]["states | 5 categories | near | wording 0"]["trained"]
+    assert main["answers"] == 2 * SMALL.seeds and main["domains"] == {"x": [main["categories_passing"], 2]} and set(report["construction"]["near names"]["by_exposure"]) <= {"related", "absent"}
+    assert training["updates in total"] >= training["steps"] and training["different kinds"] >= training["effective kinds"] - 0.1
     assert judged["next"] and set(judged["B and C selection"]["5 categories"]) == {"train", "near", "far"}
     (tmp_path / "constructor.pt").unlink()
-    calls = iter([True] + [False] * 100)
-    monkeypatch.setattr(learned_feedback.transfer.Budget, "allows_batch", lambda self: next(calls))
+    calls = iter([1.0] + [-1.0] * 100)
+    left = learned_feedback.Clock.left
+    monkeypatch.setattr(learned_feedback.Clock, "left", lambda self, reserve=None: next(calls) if reserve is not None else left(self))
     monkeypatch.setattr(learned_feedback, "CHECK_EVERY", 3)
     command("run")
     assert torch.load(tmp_path / "constructor.pt", weights_only=True)["step"] == 3
-    monkeypatch.setattr(learned_feedback.transfer.Budget, "allows_batch", lambda self: True)
+    monkeypatch.setattr(learned_feedback.Clock, "left", left)
     command("run")
     again = torch.load(tmp_path / "constructor.pt", weights_only=True)
     assert again["step"] == 6 and all(torch.allclose(again["module"][k], v, atol=1e-6) for k, v in whole["module"].items())
@@ -332,7 +349,7 @@ def test_lists_and_audit_run_on_text_of_the_encoder(command, tmp_path, monkeypat
     monkeypatch.setattr(learned_feedback.Writer, "__call__", lambda self, rows, steps, **k: answer(rows, steps, **k))
     command("lists", "--categories", "30")
     raw = json.loads((tmp_path / "raw.json").read_text())
-    assert sum(map(len, raw.values())) == 3 and len(json.loads((tmp_path / "belongs.json").read_text())["scores"]) == 39
+    assert sum(map(len, raw.values())) == 3 and len(json.loads((tmp_path / "belongs.json").read_text())) == 39 and len(json.loads((tmp_path / "controls.json").read_text())) == sum(p.kind != "" for p in supervision.pairs())
     choices = json.loads((tmp_path / "choices.json").read_text())
     # A request that names a kind is not used. Every other request keeps its own answers.
     assert set(choices) == {"a dog", "a cat", "a bird"} and choices["a dog"] == {"a small dog with hair": ["zkind"], "a fast one": ["zkind"]}
@@ -399,3 +416,102 @@ def test_best_weights_come_back():
         best.look(step)
     best.restore()
     assert best.step == 2 and model.weight.item() == 1.5 and model.training
+
+
+# Leakage, supervision and time
+
+
+def named(prompt, split_wanted, taken=set()):
+    """A category phrase whose hash gives this split."""
+    for i in range(500):
+        p = f"{prompt} {chr(97 + i // 26)}{chr(97 + i % 26)}x"
+        if p not in taken and teacher.split_of(teacher.Entry("", p, []), "train") == split_wanted:
+            return p
+
+
+def test_names_that_only_requests_bring_count_for_the_overlap():
+    where = [d for d, s in teacher.domains().items() if s == "train"]
+    near, train_one, other = named("a thing", "near"), named("a thing", "train"), named("a stuff", "train")
+    test_names = [f"tk{chr(97 + j)}" for j in range(12)]
+    raw = {where[0]: {near: test_names}, where[1]: {train_one: [f"ak{chr(97 + j)}" for j in range(12)], other: [f"bk{chr(97 + j)}" for j in range(12)]}}
+    choices = {train_one: {"a red thing": test_names[:4], "a small thing": ["aka"]}, other: {"a red stuff": ["bkc"], f"a stuff like {test_names[0]}": ["bkd"], f"a round {near[2:]}": ["bke"]}}
+    every = [(p, n) for by in raw.values() for p, names in by.items() for n in (*names, *test_names)]
+    scores = {x: 1.0 for x in every}
+    entries, report = teacher.audit(raw, scores, [], lambda p, n: 1, choices=choices)
+    assert train_one not in [e.prompt for e in entries] and report["removed"]["category"] == {"shares members with a test category, only through drawn names": 1}
+    kept = next(e for e in entries if e.prompt == other)
+    assert [t for t, _ in kept.requests] == ["a red stuff"]
+    assert report["removed"]["request"] == {"holds a withheld name or a name of a test category": 1, "holds the phrase of a test category": 1}
+    assert report["splits"]["near"]["listed names by exposure"] == {"absent": 12}
+    # An answer can belong to the category and still not fit the request.
+    fits = {("a red stuff", "bkc"): -1.0}
+    strict, removed = teacher.audit(raw, scores, [], lambda p, n: 1, choices=choices, fits=fits)
+    assert next(e for e in strict if e.prompt == other).requests == [] and removed["removed"]["name of a request"]["does not fit the request"] >= 1
+
+
+def test_exposure_sees_other_spellings_and_wider_names():
+    seen = supervision.Exposure({"king cobra", "sea lion", "lemon"}, ["small red tin toy"])
+    assert [seen.level(k) for k in ("king cobra", "sealion", "cobra", "tin toy", "spitting cobra", "melon")] == ["seen", "related", "related", "related", "absent", "absent"]
+
+
+def test_the_member_limit_is_judged_on_other_categories():
+    known = supervision.pairs()
+    first, second = ({(p.category, p.name) for p in known if p.half == h} for h in ("set", "test"))
+    assert not {c for c, _ in first} & {c for c, _ in second} and not {n for _, n in first} & {n for _, n in second}
+    good = supervision.member_check({(p.category, p.name): 1.0 if p.kind == "right" else -1.0 for p in known}, known)
+    assert good["passed"] and good["test"]["keeps_right"] == 1 and good["test"]["accepts_wrong"] == 0
+    # A check that only sees the domain accepts related pairs. It passes on unrelated ones and fails in total.
+    weak = supervision.member_check({(p.category, p.name): -1.0 if p.kind == "unrelated" else 1.0 for p in known}, known)
+    assert not weak["passed"] and weak["test"]["accepts_wrong"] == 0.5
+    # The limit fits one half only: the other half shows it.
+    split = supervision.member_check({(p.category, p.name): (1.0 if p.kind == "right" else 0.0) + (5.0 if p.half == "test" else 0.0) for p in known}, known)
+    assert split["set"]["accepts_wrong"] == 0 and split["test"]["accepts_wrong"] == 1 and not split["passed"]
+
+
+def test_the_sample_is_accepted_by_fixed_limits():
+    entries = [teacher.Entry("x", f"a thing{i}", ["a", "b"], "train", requests=[("a red thing", ["a", "b"])]) for i in range(200)]
+    rows = supervision.sample(entries, teacher.share)
+    assert len(rows) == supervision.SAMPLE and rows == supervision.sample(entries[::-1], teacher.share) and len({r["category"] for r in rows}) == len(rows)
+    fine = {"names": 100, "wrong": 5}
+    good = [{"id": r["id"], "member": True, "fits": True, "narrows": True, "leaks": False, "real": True, "visual": True, "redundant": 0} for r in rows]
+    assert supervision.accept(rows, good, fine)["passed"] and not supervision.accept(rows, good, {"names": 10, "wrong": 3})["passed"]
+    # Correct members that do not fit the request are not accepted.
+    assert not supervision.accept(rows, [{**r, "fits": r["id"] % 2 == 0} for r in good], fine)["passed"]
+    with pytest.raises(ValueError):
+        supervision.accept(rows, good[1:], fine)
+
+
+def test_the_limit_counts_earlier_processes_and_keeps_complete_parts(command, tmp_path):
+    (tmp_path / "time.json").write_text(json.dumps({"run": 1799.0, "lists": 3.0}))
+    assert command("run") == 0
+    timing = json.loads((tmp_path / "run.json").read_text())
+    assert timing["stopped"] == "the time limit" and json.loads((tmp_path / "time.json").read_text())["run"] >= 1799 and not (tmp_path / "constructor.pt").exists()
+    clock = learned_feedback.Clock(tmp_path / "time.json", "lists", 1, 0)
+    assert 50 > clock.left() and clock.earlier == 3
+    (tmp_path / "accepted.json").unlink()
+    with pytest.raises(ValueError, match="sample that a reader accepted"):
+        command("run")
+
+
+def test_a_kind_of_many_categories_does_not_hide_its_neighbor():
+    # 90 rows of one kind are nearer than the only row of the next kind.
+    states = torch.cat([torch.tensor([[1.0, 0.0, 0.0]]).expand(90, -1), torch.tensor([[0.9, 0.4, 0.0], [0.0, 0.0, 1.0]])])[:, None]
+    count = len(states)
+    s = learned_feedback.States([], torch.zeros(count, dtype=torch.long), ["a"] * 90 + ["b", "c"], ["a"] * 90 + ["b", "c"], torch.ones(count, dtype=torch.bool), states, torch.ones(count, dtype=torch.long), *[torch.zeros(0)] * 5, [], *[torch.zeros(0)] * 3)
+    bank = learned_feedback.Bank(s, loop.Codes(torch.zeros(6), torch.eye(6)), torch.device("cpu"))
+    found = bank.read(torch.tensor([[[1.0, 0.05, 0.0]]]))
+    assert found["other"].isfinite().all() and s.keys[int(found["kind"])] == "a" and bank.read_codes(bank.table[:1])["other"].isfinite().all()
+
+
+def test_density_separates_crowded_and_free_kinds():
+    g = torch.Generator().manual_seed(0)
+    centres = selection.unit(torch.randn(40, 24, generator=g))
+    number, category = torch.arange(400), torch.arange(40).repeat_interleave(10)
+    out = []
+    for spread in (0.2, 1.0):
+        table = selection.unit(centres[category] + spread * selection.unit(torch.randn(400, 24, generator=g)))
+        again = selection.unit(table + 0.1 * selection.unit(torch.randn(400, 24, generator=g)))
+        out.append(density.report(table, number, category, again, number, torch.ones(400, dtype=torch.long)))
+    assert out[0]["crowding"] < out[1]["crowding"] and out[0]["another_kind_is_nearer"] >= out[1]["another_kind_is_nearer"]
+    assert out[1]["by_tokens"]["1"]["same_name"] > 0.95 and out[1]["by_crowding"][0]["nearest_other"] < out[1]["by_crowding"][-1]["nearest_other"]
+    assert density.dimensions(torch.randn(4000, 8, generator=g)) > 7.5

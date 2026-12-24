@@ -30,6 +30,12 @@
     ],
     "select_steps": 12000,
     "seeds": 32,
-    "judged": 48
+    "judged": 48,
+    "levels": [
+      6,
+      12,
+      24
+    ],
+    "select_minutes": 7.0
   }
 }

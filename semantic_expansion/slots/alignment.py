@@ -8,6 +8,7 @@ fewer tokens than rows can reach zero, because neighboring rows may share a toke
 from __future__ import annotations
 
 from collections.abc import Sequence
+from functools import lru_cache
 
 import torch
 
@@ -18,12 +19,49 @@ def token_cost(rows: torch.Tensor, tokens: torch.Tensor) -> torch.Tensor:
     return 1 - a @ b.transpose(-1, -2)
 
 
+LISTED = (6, 6)  # up to this size, all monotone paths are listed and compared at once
+
+
+@lru_cache(maxsize=None)
+def _paths(rows: int, tokens: int) -> tuple[torch.Tensor, torch.Tensor]:
+    """All monotone paths from the first cell as ``(P, rows * tokens)``, and the token of their last cell."""
+    found: list[tuple[tuple[int, int], ...]] = []
+
+    def walk(way: tuple[tuple[int, int], ...]) -> None:
+        i, j = way[-1]
+        if i == rows - 1:
+            found.append(way)
+        for a, b in ((1, 1), (1, 0), (0, 1)):
+            if i + a < rows and j + b < tokens:
+                walk((*way, (i + a, j + b)))
+
+    walk(((0, 0),))
+    table = torch.zeros(len(found), rows * tokens)
+    for p, way in enumerate(found):
+        table[p, [i * tokens + j for i, j in way]] = 1
+    return table, torch.tensor([way[-1][1] for way in found])
+
+
+@torch.no_grad()
+def _listed(cost: torch.Tensor, lengths: torch.Tensor) -> torch.Tensor:
+    size, rows, tokens = cost.shape
+    table, last = (x.to(cost.device) for x in _paths(rows, tokens))
+    flat, ends, out = cost.detach().float().flatten(1), lengths.to(cost.device) - 1, torch.empty(size, rows, tokens, device=cost.device)
+    for k in range(0, size, 16384):
+        total = (flat[k : k + 16384] @ table.T).masked_fill_(last != ends[k : k + 16384, None], torch.inf)
+        best = table[total.argmin(1)]
+        out[k : k + 16384] = (best / best.sum(1, keepdim=True)).unflatten(1, (rows, tokens))
+    return out.to(cost)
+
+
 @torch.no_grad()
 def path(cost: torch.Tensor, lengths: torch.Tensor) -> torch.Tensor:
     """Weights ``(B, K, N)`` of the cheapest monotone path through ``cost``. Each path has weight 1 in total.
 
     ``lengths`` holds the number of real tokens. The mean over the path keeps the cost comparable between lengths.
     """
+    if cost.shape[1] <= LISTED[0] and cost.shape[2] <= LISTED[1]:
+        return _listed(cost, lengths)
     c = cost.detach().double().cpu()
     size, rows, tokens = c.shape
     total, steps = torch.full((size, rows, tokens), torch.inf, dtype=torch.float64), torch.zeros(size, rows, tokens, dtype=torch.long)

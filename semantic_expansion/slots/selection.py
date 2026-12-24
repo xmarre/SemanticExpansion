@@ -192,6 +192,23 @@ class Best:
             self.model.load_state_dict(self.weights)
 
 
+class Levels(nn.Module):
+    """One small network for each level, stored together. Training runs all levels in one product."""
+
+    def __init__(self, levels: int, width: int, entries: int):
+        super().__init__()
+        start = lambda *shape: nn.Parameter(torch.empty(levels, *shape).uniform_(-(width**-0.5), width**-0.5))  # noqa: E731
+        self.scale, self.shift = nn.Parameter(torch.ones(levels, 1, width)), nn.Parameter(torch.zeros(levels, 1, width))
+        self.first, self.first_bias, self.last, self.last_bias = start(width, width), start(1, width), start(width, entries), start(1, entries)
+
+    def forward(self, x: torch.Tensor, level: int | slice = slice(None)) -> torch.Tensor:
+        """``(L, N, W)`` gives ``(L, N, entries)``."""
+        level = slice(level, level + 1) if isinstance(level, int) else level
+        x = nn.functional.layer_norm(x, x.shape[-1:]) * self.scale[level] + self.shift[level]
+        x = nn.functional.silu(torch.baddbmm(self.first_bias[level], x, self.first[level]))
+        return torch.baddbmm(self.last_bias[level], x, self.last[level])
+
+
 class DiscreteSelector(nn.Module):
     """Choose a kind as a sum of code entries, one level after the other, plus a predicted category centre.
 
@@ -208,7 +225,7 @@ class DiscreteSelector(nn.Module):
         self.drop = nn.Dropout(dropout)
         self.read = nn.Sequential(nn.Linear(context, width), nn.SiLU(), nn.LayerNorm(width), nn.Linear(width, width), nn.SiLU())
         self.before = nn.Linear(dim, width, bias=False)
-        self.steps = nn.ModuleList(nn.Sequential(nn.LayerNorm(width), nn.Linear(width, width), nn.SiLU(), nn.Linear(width, entries)) for _ in range(self.levels))
+        self.steps = Levels(self.levels, width, entries)
         self.middle = nn.Linear(width, dim) if centre is None else None
         self.register_buffer("centre", centre)
 
@@ -225,20 +242,21 @@ class DiscreteSelector(nn.Module):
             centre = (codes * weight[..., None]).sum(1)
             total, left = middle * (self.middle(hidden) - centre).square().sum(-1).mean(), codes - centre[:, None]
         entries = self.codebook.write(left) if entries is None else entries
-        so_far = torch.zeros_like(codes)
-        for level, step in enumerate(self.steps):
-            logits = step(self.drop(hidden)[:, None] + self.before(so_far))
-            each = nn.functional.cross_entropy(logits.flatten(0, 1), entries[..., level].flatten(), reduction="none").unflatten(0, mask.shape)
-            total = total + (each * weight).sum(1).mean()
-            so_far = so_far + self.codebook.table[level][entries[..., level]]
-        return total
+        # (L, C, T, D): the entries of every level, and the sum of the entries before each level.
+        chosen = torch.stack([self.codebook.table[level][entries[..., level]] for level in range(self.levels)])
+        so_far = chosen.cumsum(0) - chosen
+        hidden = self.drop(hidden.expand(self.levels, -1, -1))[:, :, None]
+        logits = self.steps((hidden + self.before(so_far)).flatten(1, 2))
+        each = nn.functional.cross_entropy(logits.flatten(0, 1), entries.movedim(-1, 0).flatten(), reduction="none").view(self.levels, *mask.shape)
+        return total + (each * weight).sum((0, 2)).mean()
 
     def forward(self, context: torch.Tensor, seeds: torch.Tensor, temperature: float = 1.0) -> torch.Tensor:
         """``context`` ``(C, H)`` and uniform ``seeds`` ``(C, S, levels)`` give unit codes ``(C, S, D)``."""
         hidden = self.hidden(context)
         so_far = torch.zeros(*seeds.shape[:2], self.codebook.table.shape[-1], device=context.device)
-        for level, step in enumerate(self.steps):
-            share = (step(hidden[:, None] + self.before(so_far)) / temperature).softmax(-1).cumsum(-1)
+        for level in range(self.levels):
+            logits = self.steps((hidden[:, None] + self.before(so_far)).flatten(0, 1)[None], level)[0].unflatten(0, seeds.shape[:2])
+            share = (logits / temperature).softmax(-1).cumsum(-1)
             # The last sum can be slightly below 1, so the seed is scaled to it.
             chosen = (share <= seeds[..., level : level + 1] * share[..., -1:]).sum(-1).clamp_max(share.shape[-1] - 1)
             so_far = so_far + self.codebook.table[level][chosen]

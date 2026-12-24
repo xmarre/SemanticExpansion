@@ -2,21 +2,51 @@
 
 **Question:** can a small module choose different valid kinds for a category that its training never saw, and write them as input rows that the frozen encoder reads like names?
 
-Design: [learned-feedback.md](../architecture/learned-feedback.md). Plan: `experiments/learned-feedback.json`. Commands: `python -m semantic_expansion.slots.learned_feedback`. No image is generated, nothing is downloaded or installed. **Not run and not approved.**
+Design: [learned-feedback.md](../architecture/learned-feedback.md). Plan: `experiments/learned-feedback.json`. Commands: `python -m semantic_expansion.slots.learned_feedback`. No image is generated, nothing is downloaded or installed. **Authorized for one run with these limits. No images.**
 
 ## Order
 
 | Step | Command | Where | Stops if |
 |---|---|---|---|
-| 1. Text: categories, members, narrower requests, drawn answers, member check | `lists` | GPU | – |
-| 2. Audit, splits, exposures. Then `audit.json` and `sample.txt` are read | `audit`, `plan` | CPU | Fewer than 1,000 training, 48 near or 48 far categories, or the member check keeps fewer than 80% of known right or more than 20% of known wrong pairs, or more than 20% of the names in `sample.txt` are wrong |
-| 3. Teacher states and the check of the codes | `run` | GPU | Codes keep fewer than 80% of withheld names |
-| 4. Selectors, on stored states only | `run` | GPU | – |
-| 5. Constructor behind the second pass | `run --compile` | GPU | Time limit. The state is saved, and `run` continues from it |
-| 6. Margin, reader check, evaluation | `run` | GPU | – |
-| 7. Verdict | `judge` | CPU | – |
+| 1. Text: categories, members, narrower requests, drawn answers, member check, check of answers against requests | `lists` | GPU, at most 20 min | Time limit |
+| 2. Audit, splits, exposure, samples | `audit`, `plan` | CPU | Fewer than 1,000 training, 48 near or 48 far categories, or the member check fails on its independent half |
+| 3. A reader answers the questions below for every sampled relation | `read.json`, `accept` | – | One criterion fails |
+| 4. Teacher states, check of the codes, density, margins, number of code levels | `run` | GPU, at most 30 min with steps 5 to 7 | Codes keep fewer than 80% of withheld names |
+| 5. Selectors, on stored states only. The choice is judged in the space of codes | `run` | GPU | – |
+| 6. Constructor behind the second pass | `run --compile` | GPU | Time limit minus 7 min for the evaluation |
+| 7. Evaluation: construction, main selection, words of the encoder, reader, other arms, other wordings, in this order | `run` | GPU | Time limit. Complete parts stay |
+| 8. Verdict and report | `judge`, `report` | CPU | – |
 
-If fewer than 48 far categories remain, more far domains are added before step 3, and step 1 runs for these only. No other change of the data follows from a look at them.
+Both limits count loading, compilation and earlier processes of the same step. No data are changed after a look at them, and there is no second training.
+
+## Acceptance of the training text
+
+Fixed before any text exists.
+
+**Member check.** `training/membership-controls.txt` holds known pairs of the reviewed word list: 690 right ones, 476 wrong ones from a related category, 412 wrong ones from another domain. 54 pairs that looked wrong but can be valid ("a catfish" for "a tropical fish") are left out. The pairs are in two halves without a common category or name. One half sets the limit. The other half must show at least 80% of the right pairs kept and at most 20% of the wrong pairs accepted. Related and unrelated pairs count equally, and both values are reported.
+
+**Sampled relations.** 150 training categories by hash, one request each, one of its answers. The questions are independent of each other, because a correct member can still be a wrong answer to the request.
+
+| Question | Needs |
+|---|---|
+| Does the name belong to the category? | At least 80% |
+| Does it also fit the narrower request? | At least 75% |
+| Is the request a real, visible restriction? | At least 80% |
+| Does the request name or define one kind? | At most 5% |
+| Is it a real, established kind? | At least 90% |
+| Is it specific, and can a picture show it? | At least 85% |
+| Share of answers to a request that repeat another answer in other words | At most 20% |
+
+The lists of 60 categories in `sample.txt` are read, too. At most 20% of their names may be wrong.
+
+The point value decides, and the interval is reported. The sample is taken after the encoder's own check of the answers. The reader is a language model and no person, which is a limit of this test.
+
+**Leakage.** Training must not hold what a test measures:
+
+- The overlap of a training category with a test category counts written *and* drawn names. From 25% on, the training category is dropped.
+- A training request is removed if its text holds a withheld name, a name that only test categories have, or the phrase of a near or far category.
+- Joined and separate spellings of a name are withheld together.
+- Every judged name has a level of exposure. *Seen*: it is a training name. *Related*: another spelling, a wider or narrower name with the same last words, or it occurs in a training phrase or request. *Absent*: none of these. Results are reported for each level. Synonyms with other words are not found by these rules.
 
 ## Splits
 
@@ -44,11 +74,17 @@ If fewer than 48 far categories remain, more far domains are added before step 3
 
 **Steps.** Training for too long removes kinds, because the module stores the contexts. If the loss on the dev categories was lowest earlier, the arm trains once more with that number of steps, and the weights with the lower loss stay. Both numbers are reported. The 512 arms have fewer contexts, so they can stop earlier. "Equal compute" then means equal limits.
 
+**One limit for all arms.** The speed of the selector is measured before any result. If the arms would need more than 7 min together, the limit of 12,000 steps becomes smaller for all of them. Updates, draws per category and kind, contexts, different kinds and effective kinds are reported for each arm, because arms with equal steps still differ in these.
+
+**Code levels.** 6, 12 or 24 levels of 64 entries. The run takes the smallest number that keeps at least 90% of the *training* kinds clear and right after coding. No result of a selector is known then.
+
 **Controls of the main arm in the evaluation:** expectation of another category's prompt, one fixed seed, untrained constructor. **Controls of the construction:** code of another member, random code, untrained constructor. **Reference:** words that the frozen encoder samples at the same place. This is text generation and no candidate. It shows how much valid choice is available there.
 
 ## Measures
 
 **A generated state is a clear kind** if its aligned distance to the nearest kind is at most `margin` times the distance to the nearest *other* kind. The bank holds all kinds of all categories. The margin is set on known content before any generated state is read: 95% of the real names that are recognized after another wording must pass, and it is never above 0.7. The false rate is measured on mixtures of the *states* of two names with 50, 65 and 80% of the first. They are no kind by construction. Mixtures of input vectors are not used here, because the encoder can read them as one of the two names.
+
+**The choice is also judged without the constructor.** The chosen code is compared with the codes of all real names, with an own margin by the same rule. A failed constructor therefore leaves a result for the selector, and the constructor is judged on codes of real names without any selector.
 
 **It is valid** if this kind is listed for the category, or if the member check accepts the pair. A valid kind that no list holds therefore counts.
 
@@ -63,6 +99,8 @@ If fewer than 48 far categories remain, more far domains are added before step 3
 "Not shown" means that the interval is below 50% or that the control is as good. Everything else is "undecided". With 48 categories, "shown" needs 31 passing ones, and 17 or fewer give "not shown".
 
 **The temperature** is the one with the most passing dev categories. For equal numbers, the mean of valid share times effective kinds decides.
+
+Reported for each answer level: listed or accepted by the member check only, exposure, dominant kinds, nearest trained kind, overlap between categories and with another prompt, distance between seeds with the same kind, and values for margins from 0.5 to 1. Passing categories are also given by domain and without each single domain, because the far categories come from only 12 domains.
 
 Reported beside them: clear share, share whose nearest kind belongs to the category even if it is not clear, effective number of kinds, share of the largest kind, share of kinds that training never saw, both other wordings, values by token count, distances.
 
@@ -139,11 +177,24 @@ Estimates for one RTX PRO 6000. **Not measured for this workload.** The basis is
 | **Sum** | | **12 to 31 min** |
 | **Both** | | **21 to 50 min** |
 
-- **Limit:** 20 min for process 1 and 30 min for process 2. The constructor stops 4 min before the limit, saves its state, and the evaluation uses this state.
+- **Limit:** 20 min for process 1 and 30 min for process 2. After 60 steps, the speed of the constructor sets its number of steps once, so that its learning rate ends on time and 7 min remain.
 - **Memory:** about 20 to 35 GB reserved: 8 GB encoder, 5 GB stored states, and the backward pass. Batches of text answers need the most and can be halved.
 - **Storage:** 5 to 9 GB, mostly teacher states in half precision.
-- **PR 6 ideas in use:** several prompts in one batch with left padding, stored template states, teacher states on the GPU, one fixed shape, compiled layers, only the layers that a tap reads. CUDA Graphs are left out, because they gave 2% there.
-- **Different from PR 6:** prompts change in every step and are read anew, because storing 2,200 of them saves little. There is no assignment on the CPU, but the alignment path is computed there.
+- **PR 6 ideas in use:** several prompts in one batch with left padding, stored template states, teacher states on the GPU, one fixed shape, compiled layers, only the layers that a tap reads. CUDA Graphs are left out, because they gave 2% there. The compiled layers must give the same states and gradients as the plain ones on one batch, otherwise the plain ones are used.
+- **Different from PR 6:** prompts change in every step and are read anew, because storing 2,200 of them saves little. There is no assignment on the CPU. The alignment compares all listed monotone paths at once on the GPU.
+
+## Density
+
+The simulation failed with 32,768 kinds. **Its kinds are not nearer to each other than the 4,096 kinds** (nearest other kind at 0.53 of the distance of two random kinds in both worlds). What differs is the number of kinds: a code with 6 levels keeps 97% of 4,096 kinds clear and 73% of 32,768, and each kind is drawn eight times less often. "Dense" therefore means *too many kinds for the code and for the draws*.
+
+The real states are called *like the large world* if 6 levels keep fewer than 90% of the training kinds clear, and *like the small world* otherwise. Reported beside it: distance to the nearest other kind, distances inside and between categories, effective dimensions, distance of one name between two wordings, share of names where another kind is nearer, and all values by crowding and token count.
+
+| Pattern | Limit |
+|---|---|
+| Codes of the choice are unclear, codes of real names are rebuilt | Selector precision |
+| Chosen codes are clear, their states are not. Rebuilding from real codes fails in the same way | Constructor |
+| The nearest kind is right and belongs, but the ratio is above the margin | Margin, or states between two kinds. Shown by the values for other margins |
+| Names after another wording are already unclear | The code or the states themselves |
 
 ## Ablations, in this order, only after the first result
 
@@ -156,7 +207,7 @@ Estimates for one RTX PRO 6000. **Not measured for this workload.** The basis is
 
 ## Limits that this run keeps
 
-- The encoder writes the data, checks the members and supplies the bank. Its errors can agree with each other. The reviewed word list and `sample.txt` are the only outside checks.
+- The encoder writes the data, checks the members and supplies the bank. Its errors can agree with each other. The reviewed word list and the read samples are the only outside checks.
 - One training seed. The intervals cover the categories and not the training.
 - Category phrases, not full prompts.
 - A state match is no image.

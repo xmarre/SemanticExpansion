@@ -13,7 +13,7 @@ from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from semantic_expansion.slots import inventory
+from semantic_expansion.slots import inventory, supervision
 
 DOMAINS = inventory.ROOT / "training" / "feedback-domains.txt"
 USER, TURN = "<|im_start|>user\n", "<|im_end|>\n<|im_start|>assistant\n"
@@ -117,10 +117,13 @@ def audit(
     read_before: Iterable[str] = (),
     limit: float = 0.0,
     choices: Mapping[str, Mapping[str, Sequence[str]]] | None = None,
+    fits: Mapping[tuple[str, str], float] | None = None,
 ) -> tuple[list[Entry], dict]:
     """``raw`` holds the written names by domain and category. ``belongs`` is the encoder's yes-minus-no score.
 
-    ``choices`` holds, by category and request, the kinds that the encoder gave for this request.
+    ``choices`` holds, by category and request, the kinds that the encoder gave for this request. ``fits`` is the score
+    of (request, name), with the same question and limit as the membership. Without it, no answer is removed for this.
+    Overlap is counted over everything that training reads: the written names and the names drawn for requests.
     ``read_before`` holds test categories of earlier experiments. They cannot be test categories again.
     """
     where, phrases, removed = domains(), inventory.protected_phrases(hierarchies), defaultdict(Counter)
@@ -158,13 +161,14 @@ def audit(
             else:
                 entry = Entry(domain, prompt, kept[:MOST])
                 spelled = {key(n): n for n in reversed(kept)}
+                every = [*names, *(n for given in (choices or {}).get(prompt, {}).values() for n in given)]
                 for text, given in (choices or {}).get(prompt, {}).items():
-                    if request(text, prompt, [*kept, *given]) is None or inventory.conflicts(text, phrases):
+                    if request(text, prompt, every) is None or inventory.conflicts(text, phrases):
                         removed["request"]["names a kind or is no short phrase"] += 1
                         continue
                     good = []
                     for name in dict.fromkeys(given):
-                        if reason := fault(prompt, name):
+                        if reason := fault(prompt, name) or ("does not fit the request" if fits is not None and fits.get((text, name), float("-inf")) < limit else None):
                             removed["name of a request"][reason] += 1
                         else:
                             good.append(spelled.setdefault(key(name), small(name)))
@@ -191,16 +195,52 @@ def audit(
                 e.split = "drop"
             else:
                 e.split = "train"
-    tests = [{key(n) for n in e.names} for e in kept_entries if e.split in ("near", "far", "dev")]
+    apart = [e for e in kept_entries if e.split in ("near", "far", "dev")]
+    tests = [{key(n) for n in e.names} for e in apart]
+    crowded = lambda own: any(len(own & t) / min(len(own), len(t)) >= SHARED for t in tests)  # noqa: E731
     for e in kept_entries:
-        own = {key(n) for n in e.names}
-        if e.split == "train" and any(len(own & t) / min(len(own), len(t)) >= SHARED for t in tests):
+        if e.split == "train" and crowded({key(n) for n in (*e.names, *e.drawn)}):
             e.split = "drop"
-            removed["category"]["shares members with a test category"] += 1
+            alone = crowded({key(n) for n in e.names})
+            removed["category"]["shares members with a test category" + ("" if alone else ", only through drawn names")] += 1
         elif e.split == "train":
-            e.withheld = [n for n in (*e.names, *e.drawn) if share(key(n)) < 0.15]
+            e.withheld = [n for n in (*e.names, *e.drawn) if withheld(n)]
+    _clean_requests(kept_entries, apart, removed["request"])
     kept_entries = [e for e in kept_entries if e.split != "drop" and sum(n not in e.withheld for n in e.names) >= LEAST // 2]
     return kept_entries, report(kept_entries, removed)
+
+
+def withheld(name: str) -> bool:
+    """15% of all names never train, in any category. Joined and separate spellings share one decision."""
+    return share(key(name).replace(" ", "")) < 0.15
+
+
+def _clean_requests(entries: Sequence[Entry], tests: Sequence[Entry], removed: Counter) -> None:
+    """Remove training requests whose text holds a name that must stay unknown, or the phrase of a near or far category."""
+    known = trained(entries)
+    hidden = {key(n) for e in entries for n in (*e.names, *e.drawn)} - known
+    phrases = {key(e.prompt) for e in tests if e.split in ("near", "far")}
+    for e in entries:
+        if e.split != "train":
+            continue
+        own, kept = supervision.grams(key(e.prompt)), []
+        for text, names in e.requests:
+            parts = supervision.grams(key(text)) - own
+            if parts & hidden:
+                removed["holds a withheld name or a name of a test category"] += 1
+            elif parts & phrases:
+                removed["holds the phrase of a test category"] += 1
+            else:
+                kept.append((text, names))
+        e.requests = kept
+        e.drawn = [n for n in dict.fromkeys(n for _, found in kept for n in found) if n not in e.names]
+        e.withheld = [n for n in e.withheld if n in e.names or n in e.drawn]
+
+
+def exposure(entries: Sequence[Entry]) -> supervision.Exposure:
+    """Everything that training reads: names, category phrases and request texts of the training categories."""
+    part = [e for e in entries if e.split == "train"]
+    return supervision.Exposure(trained(entries), [key(t) for e in part for t in (e.prompt, *(r for r, _ in e.requests))])
 
 
 def trained(entries: Sequence[Entry]) -> set[str]:
@@ -210,16 +250,22 @@ def trained(entries: Sequence[Entry]) -> set[str]:
 
 def report(entries: Sequence[Entry], removed: Mapping[str, Counter]) -> dict:
     known, uses = trained(entries), Counter(key(n) for e in entries if e.split == "train" for n in e.names if n not in e.withheld)
+    seen = exposure(entries)
     out: dict = {"removed": {k: dict(v) for k, v in removed.items()}, "splits": {}}
     for split in ("train", "dev", "near", "far"):
         part = [e for e in entries if e.split == split]
         names = [key(n) for e in part for n in (*e.names, *e.drawn)]
         new = [n for n in names if n not in known]
-        out["splits"][split] = {"categories": len(part), "requests": sum(len(e.requests) for e in part), "names": len(names), "different names": len(set(names)), "names that training never sees": len(new)}
+        # Withheld names can only be judged against the names that training really uses.
+        levels = Counter(seen.level(n) for n in {key(n) for e in part for n in e.names})
+        out["splits"][split] = {"categories": len(part), "requests": sum(len(e.requests) for e in part), "names": len(names), "different names": len(set(names)), "names that training never sees": len(new), "listed names by exposure": dict(levels)}
     out["used most often"] = uses.most_common(20)
     out["share of the 20 most used names"] = round(sum(c for _, c in uses.most_common(20)) / max(sum(uses.values()), 1), 4)
     # A listed name that is a training category itself is rather general than specific.
     general = {key(e.prompt) for e in entries}
+    phrases = {key(e.prompt) for e in entries if e.split in ("near", "far")}
+    out["training categories that hold the phrase of a test category"] = sorted(e.prompt for e in entries if e.split == "train" and supervision.grams(key(e.prompt)) & phrases)[:100]
+    out["names after requests"] = sum(len(names) for e in entries if e.split == "train" for _, names in e.requests)
     out["names that are categories themselves"] = sorted({n for n in uses if n in general})[:50]
     out["not detected by rules"] = ["two names for one kind", "invented names", "wrong members that the encoder also accepts", "kinds that all lists leave out"]
     return out
