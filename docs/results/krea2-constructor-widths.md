@@ -193,6 +193,8 @@ B leads by a small margin and only on geometry. The image test below can reverse
 
 ## Recommended next experiment: rebuilt states in images
 
+*Fixed since in a [protocol](../experiments/krea2-rebuilt-states.md) with 42 images. The arm with the code of another plant would only repeat images of route B.*
+
 *Proposal. Not authorized and not started.*
 
 **Question:** does Krea 2 Turbo draw an unseen kind from a rebuilt state, and does the picture follow the code? States from existing files and weights, no training.

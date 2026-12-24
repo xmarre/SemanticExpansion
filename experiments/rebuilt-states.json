@@ -1,0 +1,12 @@
+{
+  "experiment": "krea2-semantic-slots",
+  "purpose": "development",
+  "image_seeds": [2108, 2109],
+  "prompt": "a prairie or meadow wildflower",
+  "plants": {
+    "coneflower": "purple coneflower",
+    "clover": "red clover",
+    "smoke": "prairie smoke",
+    "robin": "ragged robin"
+  }
+}
