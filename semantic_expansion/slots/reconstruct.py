@@ -812,19 +812,24 @@ def anchored(source: feedback.Reader, states: torch.Tensor, tokens: torch.Tensor
     return torch.cat(out)
 
 
-def offline(args) -> dict:
-    """Analyze the stored states and the input matrix. Then read the best embedding rule with the encoder, on the CPU."""
-    out, began = args.out, time.monotonic()
-    log = lambda text: print(f"{time.monotonic() - began:.0f} s: {text}", flush=True)  # noqa: E731
-    source, bench, splits, listed, _ = setup(args)
-    data = torch.load(out / "pairs.pt", weights_only=True)
-    device = source.table.device
+def load_pairs(file: Path, device) -> tuple[list[Pairs], dict[str, Pairs], dict[str, dict[str, Pairs]]]:
+    data = torch.load(file, weights_only=True)
     open_pairs = lambda d: Pairs(*(d[k].to(device) for k in ("states", "tokens", "p", "top", "item", "place")), [tuple(n) for n in d["names"]], d["context"])  # noqa: E731
     fit = [open_pairs(d) for d in data["fit"]]
     val = {k: open_pairs(d) for k, d in data["val"].items()}
     test = {s: {k: open_pairs(d) for k, d in by.items()} for s, by in data["test"].items()}
     for p in (*fit, *val.values(), *(p for by in test.values() for p in by.values())):
         p.states = p.states.float()
+    return fit, val, test
+
+
+def offline(args) -> dict:
+    """Analyze the stored states and the input matrix. Then read the best embedding rule with the encoder, on the CPU."""
+    out, began = args.out, time.monotonic()
+    log = lambda text: print(f"{time.monotonic() - began:.0f} s: {text}", flush=True)  # noqa: E731
+    source, bench, splits, listed, _ = setup(args)
+    device = source.table.device
+    fit, val, test = load_pairs(out / "pairs.pt", device)
     x, t = merge(fit)
     y, held = source.table[t], merge(list(val.values()))
     words, names = merge([test["unseen words"][c] for c in FITTED]), merge([test["unseen names of unseen tokens"][c] for c in ("place", "ask")])
@@ -896,9 +901,83 @@ def offline(args) -> dict:
     return {"reader": reader, "function": function}
 
 
+# Analysis chosen after the run
+
+
+def related(word: str, others: Sequence[str]) -> bool:
+    """Does another word share the start, as other forms of a word do?"""
+    start = word[: max(4, len(word) - 3)]
+    return any(o.startswith(start) and o != word for o in others)
+
+
+def explore(args) -> None:
+    """Which fit pairs were useful? This was chosen after the results were seen. It describes and decides nothing.
+
+    Many announced words were not what the encoder expected next. The same fits are repeated on parts of the pairs, and
+    with the encoder's own expectation as the target, which needs no announcement.
+    """
+    out, began = args.out, time.monotonic()
+    log = lambda text: print(f"{time.monotonic() - began:.0f} s: {text}", flush=True)  # noqa: E731
+    source, bench, splits, listed, _ = setup(args)
+    fit, val, test = load_pairs(out / "pairs.pt", source.table.device)
+    open_ = torch.tensor([key(w) not in splits.closed for w in source.words], device=source.table.device)
+    sure = lambda p: p.take(p.top == p.tokens)  # noqa: E731
+
+    def own(p: Pairs) -> Pairs:
+        """The encoder's first choice takes the place of the announced token."""
+        return Pairs(p.states, p.top, p.p, p.top, p.item, p.place, p.names, p.context).take(open_[p.top])
+
+    groups = {"all": (fit, list(val.values()))}
+    groups |= {c: ([p for p in fit if p.context == c], [val[c]]) for c in FITTED}
+    groups |= {"expected tokens": ([sure(p) for p in fit], [sure(p) for p in val.values()]), "own first choice": ([own(p) for p in fit], [sure(p) for p in val.values()])}
+    y_all = source.table[merge(fit)[1]]
+    report: dict = {"fits": {}, "relatives": {}}
+    write = lambda: (out / "explored.json").write_text(json.dumps(report, indent=1))  # noqa: E731
+    kept = {}
+    for name, (rows, held) in groups.items():
+        x, t = merge(rows)
+        h = merge(held)
+        entry = {"rows": len(x), "tokens": len(t.unique()), "validation_rows": len(h[0])}
+        for family, kinds in (("linear", ("plain", "standard")), ("nonlinear", (("cos", 1.0), ("cos", 2.0), ("relu", 1.0)))):
+            if len(x) < 2 or not len(h[0]):
+                continue
+            rule, facts = choose(source, x, source.table[t], h, kinds, (1e-4, 1e-3, 1e-2, 1e-1))
+            entry[family] = {"chosen": facts["chosen"], "effective_rank": facts["spectrum"]["effective_rank"],
+                             "strata": {s: {c: {k: v for k, v in table_of(source, rule, p).items() if k in ("all", "encoder_right", "first_token", "later_tokens")} for c, p in by.items()}
+                                        for s, by in test.items()}}  # fmt: skip
+            kept[name, family] = rule
+        report["fits"][name] = entry
+        write()
+        log(name)
+    # Other forms of a word in the fit could carry the result for unseen words.
+    function = json.loads((out / "function.json").read_text())["function"].get("words, plain", [])
+    for form in ("linear", "nonlinear"):
+        rows = [r for r in function if r["form"] == form]
+        parts = {k: [r for r in rows if related(r["name"], splits.fit) == v] for k, v in (("with", True), ("without", False))}
+        report["relatives"][form] = {k: {"words": len(p), **{m: feedback.mean(r[m] for r in p) for m in ("named", "identified", "rebuilt", "tokens_right", "centered")}} for k, p in parts.items()}
+    write()
+    log("relatives")
+    # States only. The reader stays out, because its question did not pass for names.
+    f, found = Function(bench, y_all, listed), {}
+    rules = {n: kept[n, "nonlinear"] for n in ("expected tokens", "own first choice") if (n, "nonlinear") in kept}
+    for context in ("place", "ask"):
+        items = f.items(splits.dev_names, context, test["unseen names of unseen tokens"][context], rules)
+        found[f"names, {context}"] = f.measure(items, context, None)
+        log(f"read {context}")
+    items = f.items([("", w) for w in splits.test[:JUDGED_WORDS]], "plain")
+    g = torch.Generator(y_all.device).manual_seed(8)
+    for item in items:
+        noise = noise_like(y_all, len(item.ids), g)
+        item.vectors |= {f"cosine {c}": at_length(disturbed(item.vectors["real"], noise, f.centre, c), f.length) for c in (0.5, 0.35, 0.23)}
+    found["dose, plain"] = f.measure(items, "plain", None)
+    report["states"] = {part: summarize(rows) for part, rows in found.items()}
+    write()
+    log("done")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("prepare", "run", "offline", "judge"))
+    parser.add_argument("command", choices=("prepare", "run", "offline", "explore", "judge"))
     for name in ("text-encoder", "tokenizer", "weights", "slots"):
         parser.add_argument(f"--{name}", type=Path)
     parser.add_argument("--out", type=Path, default=Path("runs/krea2-reconstruction"))
@@ -919,7 +998,10 @@ def main() -> int:
         (args.out / "judged.json").write_text(json.dumps(judge(run(args)), indent=1))
     else:
         if args.device != "cpu":
-            parser.error("offline runs on the CPU; use --device cpu")
+            parser.error(f"{args.command} runs on the CPU; use --device cpu")
+        if args.command == "explore":
+            explore(args)
+            return 0
         (args.out / "judged-offline.json").write_text(json.dumps(judge(offline(args)), indent=1))
     return 0
 

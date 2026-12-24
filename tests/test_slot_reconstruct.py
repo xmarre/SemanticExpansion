@@ -176,6 +176,10 @@ def test_the_commands_run_on_a_tiny_model(setting, monkeypatch, tmp_path):
     geometry = read("geometry.json")
     assert geometry["chosen_embedding_rule"] in geometry["embedding"] and set(geometry["samples"]) == {"0.0625", "0.125", "0.25", "0.5", "1"}
     assert "embedding" in read("judged-offline.json")["function"]["names, place"]["forms"]
+    assert call("explore") == 0
+    explored = read("explored.json")
+    assert set(explored["fits"]) == {"all", "place", "ask", "plain", "expected tokens", "own first choice"} and explored["states"]["dose, plain"]["real"]["identified"] == 1
+    assert reconstruct.related("injuries", ["injury", "injuring"]) and not reconstruct.related("cat", ["cat", "dog"])
     assert call("judge") == 0
     monkeypatch.setattr(transfer.Budget, "allows_batch", lambda self: False)
     assert call("run", "late") == 0

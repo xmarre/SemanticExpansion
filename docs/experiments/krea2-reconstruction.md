@@ -124,6 +124,14 @@ It uses the saved pairs and the encoder's own input matrix E. It opens no GPU.
 - Validation words choose one rule from E. The encoder then reads its output and that of the linear fit, **on the CPU**, with the parts `names, place` and `names, ask`. This is an additional description and has no part in the decision above.
 - **A linear round trip cannot select.** For a state that holds several kinds, it returns their mixture.
 
+## Added after the results were seen: `explore`
+
+CPU only, on the saved pairs. **Exploratory, without any verdict.** Reason: the encoder expected the announced word in only 1% of the single words at `place` and 8% at `plain`, but in 74% of the name tokens. Many fit pairs thus joined a state to a word that the encoder did not expect.
+
+- The same fits on: pairs of one context alone; pairs whose announced token is the encoder's first choice; and all states with **the encoder's own first choice as the target**, which needs no announcement. Tokens with a closed key stay out as targets.
+- Unseen words with and without a related form in the fit (equal first letters).
+- State measures without the reader: the last two fits on the development names, and random errors of known size for `words, plain`.
+
 ## Left out
 
 | Item | Reason |
