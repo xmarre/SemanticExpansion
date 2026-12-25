@@ -96,6 +96,16 @@ def conditions(text, prompt: str, states: Sequence[torch.Tensor]) -> tuple[krea2
     return krea2.TextConditioning(embeds, mask), rows
 
 
+def hidden(text, cond: krea2.TextConditioning, leading: str) -> tuple[krea2.TextConditioning, int]:
+    """``cond`` with the rows of ``leading`` closed in the mask. All numbers of the rows stay. Also gives their count."""
+    count = len(text.tokenizer(text.PREFIX + leading).input_ids) - len(text.tokenizer(text.PREFIX).input_ids)
+    if count < 1 or not cond.mask[:, : count + 1].all():
+        raise ValueError(f"{leading!r} is not the open start of the conditioning")
+    mask = cond.mask.clone()
+    mask[:, :count] = False
+    return krea2.TextConditioning(cond.embeds, mask), count
+
+
 @contextlib.contextmanager
 def placed(transformer, states: Sequence[torch.Tensor], rows: Sequence[slice]):
     """Replace the output of the projector at ``rows``, in every step."""

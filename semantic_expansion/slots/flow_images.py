@@ -138,8 +138,12 @@ def run(args, plan: Mapping, run_id: str = RUN_ID, jobs: Callable[[Mapping, Mapp
         return 1
     log("states ready")
     if before:
-        write("paths.json", before(sampler, s, states, plan))
+        found = before(sampler, s, states, plan)
+        write("paths.json", found)
         log("paths compared")
+        if found.get("stop"):
+            log(f"stopped: {found['stop']}")
+            return 1
     done = rebuilt_wide.draw(sampler, jobs(plan, states), run_dir, budget, log, run_id)
     if args.device == "cuda":
         write("memory.json", {"peak_allocated_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2)})

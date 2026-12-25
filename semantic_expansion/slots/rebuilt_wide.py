@@ -144,7 +144,7 @@ def count_forecast(s: learned_feedback.States, inputs: torch.Tensor, plan: Mappi
 
 
 def draw(sampler, jobs: Sequence[Mapping], run_dir: Path, budget, log: Callable[[str], None], run_id: str = RUN_ID) -> int:
-    """One batch for each job. A job holds the prompt, the seed and its arms with their rows and, if given, closing rows."""
+    """One batch for each job. A job holds the prompt, the seed and its arms with their rows and, if given, closing rows. ``hidden``: the start of the prompt whose rows are masked behind the encoder."""
     (run_dir / "images").mkdir(parents=True, exist_ok=True)
     total, done, tail = sum(len(j["arms"]) for j in jobs), 0, sampler.text.prompt_template_encode_num_suffix_tokens
     for job in jobs:
@@ -156,6 +156,8 @@ def draw(sampler, jobs: Sequence[Mapping], run_dir: Path, budget, log: Callable[
         with contextlib.ExitStack() as hooks:
             if job["arms"][names[0]] is None:
                 cond = sampler.text.encode([job["prompt"]])
+                if job.get("hidden"):
+                    cond, _ = rebuilt.hidden(sampler.text, cond, job["hidden"])
             else:
                 cond, rows = rebuilt.conditions(sampler.text, job["prompt"], [x for x, _ in job["arms"].values()])
                 hooks.enter_context(rebuilt.placed(sampler.transformer, [x for x, _ in job["arms"].values()], rows))

@@ -120,14 +120,20 @@ def compare(sampler, s, states: Mapping[str, torch.Tensor], plan: Mapping) -> di
 
 def pack(run_dir: Path, earlier_dir: Path, target: Path, plan: Mapping, size: int = 768) -> str:
     """The new images and the earlier ones of the reader and the generic prompt under one image seed, shuffled and renamed."""
-    from PIL import Image
-
     seed = plan["evaluation"]["image_seeds"][0]
     wanted = {f"{c}.{clean_images.GENERIC}": f"{c}.{clean_images.GENERIC}" for c in plan["categories"]} | {f"{c}.{clean_images.EXACT}-{i}": f"{c}.reader-{i}" for c, i, _, _ in pairs(plan)}
     rows = [(run_dir / r["path"], r["sha256"], r["prompt_id"]) for r in records.load("image", run_dir / "images.jsonl") if r["path"]]
     rows += [(earlier_dir / r["path"], r["sha256"], wanted[r["prompt_id"]]) for r in records.load("image", EARLIER / "images.jsonl") if r["path"] and r["seed"] == seed and r["prompt_id"] in wanted]
     if len(rows) != 2 * len(pairs(plan)) + len(wanted):
         raise ValueError(f"{len(rows)} images are not all images of the three paths")
+    return blind(rows, run_dir, target, plan, size)
+
+
+def blind(rows: list[tuple[Path, str, str]], run_dir: Path, target: Path, plan: Mapping, size: int = 768) -> str:
+    """Write shuffled and renamed copies of ``rows`` (file, hash, prompt id). The key stays in ``run_dir``. Returns its hash."""
+    from PIL import Image
+
+    seed = plan["evaluation"]["image_seeds"][0]
     if (run_dir / "key.json").exists():
         raise FileExistsError("the images already have a key")
     if wrong := [k for f, sha, k in rows if hashlib.sha256(f.read_bytes()).hexdigest() != sha]:
