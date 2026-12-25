@@ -1,6 +1,6 @@
 # Protocol: can the useful change of preference be moved to other categories without the excluded name?
 
-**Status: ready, not run. Fixed before the run.** Code: `semantic_expansion/slots/preference_shift.py`. Plan: `experiments/preference-shift.json`. One run of the frozen encoder, at most three GPU minutes with loading (the runner stops at 165 s). No images, no training, no fitted map, no downloads. The 25 reserved categories are not read, neither for evaluation nor as donors.
+**Status: done, see the [result](../results/krea2-preference-shift.md). Fixed before the run.** Code: `semantic_expansion/slots/preference_shift.py`. Plan: `experiments/preference-shift.json`. One run of the frozen encoder, at most three GPU minutes with loading (the runner stops at 165 s). No images, no training, no fitted map, no downloads. The 25 reserved categories are not read, neither for evaluation nor as donors.
 
 **Question.** Together, a wish for variety and the exclusion of the encoder's default [widened its answers](../results/krea2-enumeration.md). Is there one common change of the internal state that does the same in categories it was not taken from?
 

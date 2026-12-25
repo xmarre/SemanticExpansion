@@ -134,6 +134,8 @@
 
 ## 8. What follows for the mechanism
 
+**Later finding:** the instruction and the excluded default were compared here with unequal procedures. A [comparison with equal ones](krea2-preference-shift.md) finds that their effects add up and does not confirm that they work only together.
+
 1. **The target of a learned part is now concrete:** lower the preference for the encoder's own default, and for what was already named, inside the prompt's conditions. It does not need to produce identities.
 2. **Possible routes, by evidence.** (a) Exclusion of the default: tested, cheap, no list. (b) Two or three steps of exclusion: a short version of the list, untested. (c) The same effect without written names, by a change of the internal state between *with* and *without* exclusion: untested, closest to the goal of an adapter. (d) Lists as training data for such an adapter: possible, but only from training categories and only after filtering, because a third of the late names is wrong.
 3. **Open or fixed: let the user mark it.** The user marks the phrase that may vary, as with the present semantic groups. The request gets the marked phrase and its context. Unmarked tokens keep their conditioning. No kinds are supplied, and no unreliable detection is needed. Conditions inside the marked phrase still need protection. Automatic detection stays a separate task.

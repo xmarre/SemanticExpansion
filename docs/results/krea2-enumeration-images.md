@@ -81,14 +81,14 @@ Beyond the generic and the single images, the list adds *ratatouille*, *surreali
 
 1. **The image model is not the limit for most of these kinds.** The encoder's knowledge, the transfer and the drawing work. The open parts are a varied *and valid* choice, and the category prototype.
 2. **The list stays the training-free reference.** Its cost of 1.7 to 3.5 s arises once for each prompt or marked phrase if the list is stored.
-3. **The finding behind the list matters more than the list.** In the [encoder test](krea2-enumeration.md) the request for variety alone gave +0.34 kinds and the excluded default alone +0.25, both with intervals across zero. Together they gave +1.68 [+1.01, +2.34]. So suppression of the default alone is not expected to be enough. **Hypothesis:** the encoder needs a wider search *and* a lower preference for its default. In narrow categories, half of the seeds with an excluded default gave about 2.0 kinds, the first eight names 3.6, the whole list 4.5. These categories are the core of the goal and are reported apart from averages.
+3. **The finding behind the list matters more than the list.** In the [encoder test](krea2-enumeration.md) the request for variety alone gave +0.34 kinds and the excluded default alone +0.25, both with intervals across zero. Together they gave +1.68 [+1.01, +2.34]. A [later comparison with equal procedures](krea2-preference-shift.md) finds that both effects add up and does not confirm an interaction. **Hypothesis:** the encoder needs a wider search *and* a lower preference for its default. In narrow categories, half of the seeds with an excluded default gave about 2.0 kinds, the first eight names 3.6, the whole list 4.5. These categories are the core of the goal and are reported apart from averages.
 4. **Validity needs protection inside the choice.** Clear images of wrong choices are worse than unclear ones, because nothing downstream corrects them.
 
 **Later use in ComfyUI, not built:** the user marks the group that may vary, and all other tokens keep their conditioning. A semantic seed picks independently, or a series runs without repetition. The chosen tokens are stored once and reused for all steps, planner passes and refinement stages. The list is stored by phrase and context.
 
 ## 7. One recommendation
 
-**Encoder only, at most 3 GPU minutes, no images, no training, needs approval: can the useful change be moved into the encoder without writing the excluded name?** Read the state at the answer position for four requests: ordinary, with the wish for variety, with the excluded default, with both. Then change only the ordinary request.
+**Done, see [a preference change moved to other categories](krea2-preference-shift.md). Encoder only, at most 3 GPU minutes, no images, no training: can the useful change be moved into the encoder without writing the excluded name?** Read the state at the answer position for four requests: ordinary, with the wish for variety, with the excluded default, with both. Then change only the ordinary request.
 
 | Arm on held-out categories | What it tests |
 |---|---|
