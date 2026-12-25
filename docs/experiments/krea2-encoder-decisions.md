@@ -1,6 +1,6 @@
 # Protocol: a translator fitted on the encoder's own choices
 
-**Status: fixed before the run.** Code: `semantic_expansion/slots/encoder_decisions.py`. Plan: `experiments/encoder-decisions.json`. One run with the frozen text encoder of Krea 2, at most 180 s from process start to exit, loading included. The runner stops at 160 s. No gradient training, no images, no downloads. Fits and scoring run on the CPU from saved states. The 25 reserved categories are neither read nor used.
+**Status: done, see the [result](../results/krea2-encoder-decisions.md). The text below is as fixed before the run.** Code: `semantic_expansion/slots/encoder_decisions.py`. Plan: `experiments/encoder-decisions.json`. One run with the frozen text encoder of Krea 2, at most 180 s from process start to exit, loading included. The runner stops at 160 s. No gradient training, no images, no downloads. Fits and scoring run on the CPU from saved states. The 25 reserved categories are neither read nor used.
 
 **Question.** A map fitted on [requests that name a kind](../results/krea2-encoder-translation.md) reads the name and does not follow a choice that the encoder makes itself. Does the same kind of map follow it if it is fitted on such choices? And does the *change* of the encoder state carry the change of the kind?
 
