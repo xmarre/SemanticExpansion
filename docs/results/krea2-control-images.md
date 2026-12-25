@@ -24,7 +24,7 @@ Yes. The run compared the real tensors before the images. Values are the length 
 | First velocity | 0.10 to 0.31 | 0.14 to 0.52 |
 
 - **The full text and the stored states differ only in the closing rows**, apart from the small storage error. The closing rows of the full text have read the name. Those of the other two paths have read only the prompt.
-- **The reader is a coarse copy.** Its rows have the right length (0.94 to 1.09). Three of its four rows mostly resemble the last name token (cosine 0.82 to 0.87 for its best row in seven kinds, 0.76 for the condenser). The first name token is matched at 0.56 to 0.71 only, and the middle token of the three-token names at 0.48 to 0.54.
+- **The reader is a coarse copy.** Its rows have the right length (0.94 to 1.09). Three of its four rows mostly resemble the last name token (cosine 0.82 to 0.87 for its best row in seven kinds, 0.76 for the condenser). The first name token is matched at 0.46 to 0.71 only, and the middle token of the three-token names at 0.48 to 0.54.
 - Template, positions, normalization and all later layers are the same code for all paths. Text rows have no rotary order.
 
 ## Result for each kind
