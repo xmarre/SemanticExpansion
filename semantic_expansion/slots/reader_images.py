@@ -99,6 +99,18 @@ def assignment(chosen: Mapping[str, Sequence[Sequence[str]]], own: Mapping[str, 
     return {"right": found, "of": sum(len(p) for v in chosen.values() for p in v), "expected": round(sum(k * v for k, v in total.items()) / n, 3), "p, one-sided": round(sum(v for k, v in total.items() if k >= found) / n, 4)}
 
 
+def join(blind: Mapping, names: Mapping, keys: Mapping[str, Mapping], plan: Mapping) -> dict:
+    """Blind answers with the opaque names replaced. ``names``: the set ("new", "old") and the image of each opaque name."""
+    where = {n: keys[part]["images"][i] for n, (part, i) in names.items()}
+    split = lambda n: where[n]["prompt_id"].split(".")  # noqa: E731
+    neighbor = lambda n: plan["categories"][split(n)[0]]["neighbors"][int(split(n)[1][-1])]  # noqa: E731
+    flow: dict = {c: [[None, None] for _ in plan["codes"]] for c in plan["categories"]}
+    for a in blind["assign"]:
+        c, arm = split(a["image"])
+        flow[c][int(arm[-1])][where[a["image"]]["seed"] - plan["seed"]] = neighbor(a["pick"])
+    return {"flow": flow, "reader": {where[a["image"]]["prompt_id"]: {split(n)[1]: v for n, v in a["same"].items()} for a in blind["pairs"]}}
+
+
 def score(answers: Mapping, plan: Mapping) -> dict:
     """``answers``: the blind answers after the opaque names are replaced.
 
@@ -145,7 +157,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     elif args.command == "about":
         print(json.dumps(about(load(args.key), plan), indent=1))
     else:
-        print(json.dumps(score(load(args.answers), plan), indent=1, ensure_ascii=False))
+        folder = args.answers
+        keys = {"new": load(folder / "key.json"), "old": load(contract.ROOT / "results" / "krea2-flow-images" / "key.json")}
+        print(json.dumps(score(join(load(folder / "blind_answers.json"), load(folder / "blind_names.json"), keys, plan), plan), indent=1, ensure_ascii=False))
     return 0
 
 

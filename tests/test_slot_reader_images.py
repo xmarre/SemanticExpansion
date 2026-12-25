@@ -75,3 +75,10 @@ def test_repeated_neighbors_and_pairs_are_no_extra_evidence():
     out = reader_images.score({"flow": right, "reader": kept}, PLAN)
     assert out["reader"]["kept"] == 6 and out["verdict of the assignment"] == "supported"
     assert out["assignment"]["before the reader"]["codes with a drawn neighbor"] == 7
+
+
+def test_the_published_answers_give_the_published_score():
+    read = lambda run, name: json.loads((contract.ROOT / "results" / run / name).read_text())  # noqa: E731
+    own = "krea2-reader-control"
+    keys = {"new": read(own, "key.json"), "old": read("krea2-flow-images", "key.json")}
+    assert reader_images.score(reader_images.join(read(own, "blind_answers.json"), read(own, "blind_names.json"), keys, PLAN), PLAN) == read(own, "score.json")
