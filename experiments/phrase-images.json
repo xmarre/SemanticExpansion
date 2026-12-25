@@ -1,0 +1,48 @@
+{
+ "evaluation": {"contract": "2.8", "experiment": "krea2-semantic-slots", "purpose": "development", "hierarchies": [], "image_seeds": [2111, 2112, 2113]},
+ "draw_seed": 20251248,
+ "prompts": [
+  {
+   "category": 474,
+   "phrase": "a piece of camping gear",
+   "text": "Night in a small mountain hut. On a wooden table stands a piece of camping gear that lights up the dark room, to the left of exactly three red enamel mugs. An old man with a white beard and a blue wool sweater sits behind the table and reads a book.",
+   "conditions": {"dependency": "the camping gear gives the light in the room", "place": "the camping gear stands to the left of the mugs", "count": "exactly three mugs", "attribute": "the mugs are red", "other subject": "an old man with a white beard and a blue sweater sits behind the table and reads a book"}
+  },
+  {
+   "category": 350,
+   "phrase": "an artillery piece",
+   "text": "In the snowy courtyard of an old stone fortress stands an artillery piece from the time before motor vehicles, to the right of a round fountain. Exactly two brown horses stand in front of the fortress gate, and a woman in a long green coat holds a black umbrella.",
+   "conditions": {"dependency": "the artillery piece is of a type from the time before motor vehicles", "place": "the artillery piece stands to the right of a round fountain", "count": "exactly two horses", "attribute": "the horses are brown", "other subject": "a woman in a long green coat holds a black umbrella"}
+  },
+  {
+   "category": 259,
+   "phrase": "a carrying bag",
+   "text": "A young woman in a yellow raincoat walks along a grey beach on her way to work, with a carrying bag made of brown leather that is large enough for her laptop. To the left of her run exactly two black dogs, and a white lighthouse stands in the distance.",
+   "conditions": {"dependency": "the bag is made of brown leather and large enough for a laptop", "place": "the dogs are to the left of the woman, from her side or in the picture", "count": "exactly two dogs", "attribute": "the dogs are black", "other subject": "a young woman in a yellow raincoat walks, and a white lighthouse stands in the distance"}
+  },
+  {
+   "category": 674,
+   "phrase": "a hunting spider",
+   "text": "Close-up photograph in a tropical rainforest after rain. On a broad green leaf sits a hunting spider that lives in such forests, to the left of exactly three white mushrooms. A small red frog with black spots watches it from a branch above.",
+   "conditions": {"dependency": "the spider is of a kind that lives in warm forests and sits on a leaf without a web", "place": "the spider is to the left of the mushrooms", "count": "exactly three mushrooms", "attribute": "the mushrooms are white", "other subject": "a small red frog with black spots sits on a branch above the spider"}
+  },
+  {
+   "category": 55,
+   "phrase": "a strange looking fish",
+   "text": "Deep below the surface of a black ocean, a strange looking fish that lives at such depths swims to the right of a small yellow submarine. Exactly four pale jellyfish float above them, and an old anchor lies on the sea floor.",
+   "conditions": {"dependency": "the fish is of a kind that lives in the deep sea", "place": "the fish is to the right of the submarine", "count": "exactly four jellyfish", "attribute": "the submarine is small and yellow", "other subject": "an old anchor lies on the sea floor"}
+  }
+ ],
+ "draws": 3,
+ "skipped": {"504": "a gym exercise, no object"},
+ "request": "Picture: {picture} Subject: {phrase}.{out} Which specific kind is it? Answer with the name only.",
+ "seeds": 16,
+ "answer_tokens": 8,
+ "heat": 2.0,
+ "gate": 0.01,
+ "candidates": 1024,
+ "rows_in_a_batch": 64,
+ "text_rows": 512,
+ "layout_limit": 0.03,
+ "rule": {"prompts": 3, "kept_loss": 3}
+}
