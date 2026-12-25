@@ -1,0 +1,2934 @@
+{
+ "gains": {
+  "low": {
+   "asked": 0.00390625,
+   "in the precision of the queries": 0.003961034699868069
+  },
+  "quarter": {
+   "asked": 0.25,
+   "in the precision of the queries": 0.25087198245993886
+  }
+ },
+ "prompts": {
+  "volumetric flask": {
+   "masked tokens": [
+    "a",
+    "\u0120piece",
+    "\u0120of",
+    "\u0120laboratory",
+    "\u0120glass",
+    "ware",
+    ","
+   ],
+   "masked rows": [
+    0,
+    7
+   ],
+   "first velocity against the full text": {
+    "full mask": 0.28393,
+    "gain 1": 0.0,
+    "low": 0.19835,
+    "quarter": 0.16579
+   },
+   "first velocity against the full mask": {
+    "low": 0.22387,
+    "quarter": 0.20476
+   },
+   "part of the mask's change in the first velocity": {
+    "low": 0.4118,
+    "quarter": 0.3926
+   },
+   "untouched": {
+    "low": {
+     "refiner": 0.0,
+     "text rows, first attention": 0.0,
+     "image rows, first attention": 0.02468
+    },
+    "quarter": {
+     "refiner": 0.0,
+     "text rows, first attention": 0.0,
+     "image rows, first attention": 0.01812
+    }
+   },
+   "numerical error": {
+    "low": {
+     "dense bias against joined partitions, FP32": 1.206381170959503e-06,
+     "attention as used against joined partitions, FP32": 0.00173647899646312
+    },
+    "quarter": {
+     "dense bias against joined partitions, FP32": 5.375564342102734e-06,
+     "attention as used against joined partitions, FP32": 0.0017715570284053683
+    }
+   },
+   "shares at the first step": {
+    "low": [
+     {
+      "step": 0,
+      "block": 0,
+      "before": {
+       "mean": 0.01651,
+       "median": 5e-05,
+       "p90": 0.05495,
+       "p99": 0.26904,
+       "max": 0.53248,
+       "above 0.01": 0.16484,
+       "above 0.05": 0.10539,
+       "above 0.1": 0.04698,
+       "above 0.28": 0.00414,
+       "above 0.5": 5e-05
+      },
+      "after": {
+       "mean": 8e-05,
+       "median": 0.0,
+       "p90": 0.00023,
+       "p99": 0.00144,
+       "max": 0.00443,
+       "above 0.01": 0.0,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.08401,
+      "share of the text": 0.28248,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 6,
+      "before": {
+       "mean": 0.14683,
+       "median": 0.04921,
+       "p90": 0.45633,
+       "p99": 0.69967,
+       "max": 0.96237,
+       "above 0.01": 0.68089,
+       "above 0.05": 0.49776,
+       "above 0.1": 0.40696,
+       "above 0.28": 0.217,
+       "above 0.5": 0.0767
+      },
+      "after": {
+       "mean": 0.00107,
+       "median": 0.0002,
+       "p90": 0.00327,
+       "p99": 0.00902,
+       "max": 0.09082,
+       "above 0.01": 0.00762,
+       "above 0.05": 0.0001,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.37323,
+      "share of the text": 0.36301,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 13,
+      "before": {
+       "mean": 0.05953,
+       "median": 0.01074,
+       "p90": 0.18085,
+       "p99": 0.59765,
+       "max": 0.88926,
+       "above 0.01": 0.50965,
+       "above 0.05": 0.26202,
+       "above 0.1": 0.16692,
+       "above 0.28": 0.06113,
+       "above 0.5": 0.01944
+      },
+      "after": {
+       "mean": 0.00039,
+       "median": 4e-05,
+       "p90": 0.00086,
+       "p99": 0.00577,
+       "max": 0.03041,
+       "above 0.01": 0.00373,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.1997,
+      "share of the text": 0.30181,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 20,
+      "before": {
+       "mean": 0.06111,
+       "median": 0.01419,
+       "p90": 0.19536,
+       "p99": 0.47453,
+       "max": 0.89374,
+       "above 0.01": 0.55648,
+       "above 0.05": 0.30137,
+       "above 0.1": 0.19782,
+       "above 0.28": 0.05417,
+       "above 0.5": 0.00783
+      },
+      "after": {
+       "mean": 0.00034,
+       "median": 6e-05,
+       "p90": 0.00095,
+       "p99": 0.00352,
+       "max": 0.03181,
+       "above 0.01": 0.00081,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.29021,
+      "share of the text": 0.21514,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 27,
+      "before": {
+       "mean": 0.04074,
+       "median": 0.00024,
+       "p90": 0.09742,
+       "p99": 0.78495,
+       "max": 0.86668,
+       "above 0.01": 0.27752,
+       "above 0.05": 0.15777,
+       "above 0.1": 0.09858,
+       "above 0.28": 0.03712,
+       "above 0.5": 0.02337
+      },
+      "after": {
+       "mean": 0.00042,
+       "median": 0.0,
+       "p90": 0.00042,
+       "p99": 0.01406,
+       "max": 0.02476,
+       "above 0.01": 0.01784,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.12115,
+      "share of the text": 0.33156,
+      "against the formula": 0.0
+     }
+    ],
+    "quarter": [
+     {
+      "step": 0,
+      "block": 0,
+      "before": {
+       "mean": 0.01651,
+       "median": 5e-05,
+       "p90": 0.05495,
+       "p99": 0.26904,
+       "max": 0.53248,
+       "above 0.01": 0.16484,
+       "above 0.05": 0.10539,
+       "above 0.1": 0.04698,
+       "above 0.28": 0.00414,
+       "above 0.5": 5e-05
+      },
+      "after": {
+       "mean": 0.00479,
+       "median": 1e-05,
+       "p90": 0.01433,
+       "p99": 0.08426,
+       "max": 0.22163,
+       "above 0.01": 0.11789,
+       "above 0.05": 0.03161,
+       "above 0.1": 0.00277,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.08401,
+      "share of the text": 0.28248,
+      "against the formula": 1e-05
+     },
+     {
+      "step": 0,
+      "block": 6,
+      "before": {
+       "mean": 0.14532,
+       "median": 0.04691,
+       "p90": 0.45468,
+       "p99": 0.70947,
+       "max": 0.94832,
+       "above 0.01": 0.67993,
+       "above 0.05": 0.49144,
+       "above 0.1": 0.4015,
+       "above 0.28": 0.21265,
+       "above 0.5": 0.07594
+      },
+      "after": {
+       "mean": 0.05389,
+       "median": 0.01215,
+       "p90": 0.17249,
+       "p99": 0.37907,
+       "max": 0.82103,
+       "above 0.01": 0.52459,
+       "above 0.05": 0.31684,
+       "above 0.1": 0.1919,
+       "above 0.28": 0.03168,
+       "above 0.5": 0.00213
+      },
+      "all text": 0.37513,
+      "share of the text": 0.35654,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 13,
+      "before": {
+       "mean": 0.05852,
+       "median": 0.01053,
+       "p90": 0.1781,
+       "p99": 0.59289,
+       "max": 0.87408,
+       "above 0.01": 0.50833,
+       "above 0.05": 0.25574,
+       "above 0.1": 0.16339,
+       "above 0.28": 0.06037,
+       "above 0.5": 0.01857
+      },
+      "after": {
+       "mean": 0.01973,
+       "median": 0.00265,
+       "p90": 0.05139,
+       "p99": 0.26691,
+       "max": 0.63442,
+       "above 0.01": 0.29469,
+       "above 0.05": 0.10221,
+       "above 0.1": 0.05241,
+       "above 0.28": 0.00884,
+       "above 0.5": 0.00064
+      },
+      "all text": 0.19783,
+      "share of the text": 0.30244,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 20,
+      "before": {
+       "mean": 0.05957,
+       "median": 0.01407,
+       "p90": 0.18952,
+       "p99": 0.46665,
+       "max": 0.89881,
+       "above 0.01": 0.55434,
+       "above 0.05": 0.30025,
+       "above 0.1": 0.19324,
+       "above 0.28": 0.05094,
+       "above 0.5": 0.00691
+      },
+      "after": {
+       "mean": 0.01851,
+       "median": 0.00356,
+       "p90": 0.05523,
+       "p99": 0.17948,
+       "max": 0.68949,
+       "above 0.01": 0.33885,
+       "above 0.05": 0.11214,
+       "above 0.1": 0.04075,
+       "above 0.28": 0.00229,
+       "above 0.5": 0.0003
+      },
+      "all text": 0.2825,
+      "share of the text": 0.21952,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 27,
+      "before": {
+       "mean": 0.03976,
+       "median": 0.0002,
+       "p90": 0.08425,
+       "p99": 0.89704,
+       "max": 0.94484,
+       "above 0.01": 0.27182,
+       "above 0.05": 0.1424,
+       "above 0.1": 0.08803,
+       "above 0.28": 0.03158,
+       "above 0.5": 0.0221
+      },
+      "after": {
+       "mean": 0.02033,
+       "median": 5e-05,
+       "p90": 0.02248,
+       "p99": 0.68534,
+       "max": 0.8107,
+       "above 0.01": 0.16606,
+       "above 0.05": 0.05221,
+       "above 0.1": 0.02879,
+       "above 0.28": 0.02083,
+       "above 0.5": 0.02083
+      },
+      "all text": 0.11698,
+      "share of the text": 0.32116,
+      "against the formula": 0.0
+     }
+    ]
+   }
+  },
+  "lug wrench": {
+   "masked tokens": [
+    "a",
+    "\u0120screw",
+    "driver",
+    "\u0120or",
+    "\u0120wrench",
+    ","
+   ],
+   "masked rows": [
+    0,
+    6
+   ],
+   "first velocity against the full text": {
+    "full mask": 0.4602,
+    "gain 1": 0.0,
+    "low": 0.50171,
+    "quarter": 0.24552
+   },
+   "first velocity against the full mask": {
+    "low": 0.35225,
+    "quarter": 0.37837
+   },
+   "part of the mask's change in the first velocity": {
+    "low": 0.8227,
+    "quarter": 0.329
+   },
+   "untouched": {
+    "low": {
+     "refiner": 0.0,
+     "text rows, first attention": 0.0,
+     "image rows, first attention": 0.01576
+    },
+    "quarter": {
+     "refiner": 0.0,
+     "text rows, first attention": 0.0,
+     "image rows, first attention": 0.01156
+    }
+   },
+   "numerical error": {
+    "low": {
+     "dense bias against joined partitions, FP32": 1.2135080851294333e-06,
+     "attention as used against joined partitions, FP32": 0.0017390964785590768
+    },
+    "quarter": {
+     "dense bias against joined partitions, FP32": 1.7717364926284063e-06,
+     "attention as used against joined partitions, FP32": 0.0018158262828364968
+    }
+   },
+   "shares at the first step": {
+    "low": [
+     {
+      "step": 0,
+      "block": 0,
+      "before": {
+       "mean": 0.01173,
+       "median": 1e-05,
+       "p90": 0.02879,
+       "p99": 0.23499,
+       "max": 0.47113,
+       "above 0.01": 0.13831,
+       "above 0.05": 0.05109,
+       "above 0.1": 0.0344,
+       "above 0.28": 0.00267,
+       "above 0.5": 0.0
+      },
+      "after": {
+       "mean": 6e-05,
+       "median": 0.0,
+       "p90": 0.00012,
+       "p99": 0.0012,
+       "max": 0.00347,
+       "above 0.01": 0.0,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.07435,
+      "share of the text": 0.24141,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 6,
+      "before": {
+       "mean": 0.15734,
+       "median": 0.04042,
+       "p90": 0.51245,
+       "p99": 0.85483,
+       "max": 0.98991,
+       "above 0.01": 0.66105,
+       "above 0.05": 0.47241,
+       "above 0.1": 0.38316,
+       "above 0.28": 0.22924,
+       "above 0.5": 0.10546
+      },
+      "after": {
+       "mean": 0.00182,
+       "median": 0.00016,
+       "p90": 0.00409,
+       "p99": 0.02249,
+       "max": 0.27699,
+       "above 0.01": 0.03189,
+       "above 0.05": 0.00391,
+       "above 0.1": 0.00124,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.37998,
+      "share of the text": 0.36896,
+      "against the formula": 1e-05
+     },
+     {
+      "step": 0,
+      "block": 13,
+      "before": {
+       "mean": 0.06788,
+       "median": 0.0098,
+       "p90": 0.22328,
+       "p99": 0.62512,
+       "max": 0.96939,
+       "above 0.01": 0.49776,
+       "above 0.05": 0.28399,
+       "above 0.1": 0.19085,
+       "above 0.28": 0.07619,
+       "above 0.5": 0.02558
+      },
+      "after": {
+       "mean": 0.00048,
+       "median": 4e-05,
+       "p90": 0.00112,
+       "p99": 0.00647,
+       "max": 0.11007,
+       "above 0.01": 0.00447,
+       "above 0.05": 0.0002,
+       "above 0.1": 3e-05,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.22163,
+      "share of the text": 0.28769,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 20,
+      "before": {
+       "mean": 0.06361,
+       "median": 0.01483,
+       "p90": 0.18702,
+       "p99": 0.61668,
+       "max": 0.98901,
+       "above 0.01": 0.56225,
+       "above 0.05": 0.30122,
+       "above 0.1": 0.19273,
+       "above 0.28": 0.05424,
+       "above 0.5": 0.01728
+      },
+      "after": {
+       "mean": 0.00043,
+       "median": 6e-05,
+       "p90": 0.0009,
+       "p99": 0.00625,
+       "max": 0.26007,
+       "above 0.01": 0.0048,
+       "above 0.05": 0.00013,
+       "above 0.1": 0.0001,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.27963,
+      "share of the text": 0.21949,
+      "against the formula": 1e-05
+     },
+     {
+      "step": 0,
+      "block": 27,
+      "before": {
+       "mean": 0.05455,
+       "median": 0.00028,
+       "p90": 0.10314,
+       "p99": 0.87604,
+       "max": 0.91808,
+       "above 0.01": 0.30147,
+       "above 0.05": 0.16606,
+       "above 0.1": 0.10236,
+       "above 0.28": 0.05302,
+       "above 0.5": 0.04174
+      },
+      "after": {
+       "mean": 0.00092,
+       "median": 0.0,
+       "p90": 0.00045,
+       "p99": 0.02687,
+       "max": 0.04194,
+       "above 0.01": 0.03941,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.15034,
+      "share of the text": 0.34683,
+      "against the formula": 0.0
+     }
+    ],
+    "quarter": [
+     {
+      "step": 0,
+      "block": 0,
+      "before": {
+       "mean": 0.01173,
+       "median": 1e-05,
+       "p90": 0.02879,
+       "p99": 0.23499,
+       "max": 0.47113,
+       "above 0.01": 0.13831,
+       "above 0.05": 0.05109,
+       "above 0.1": 0.0344,
+       "above 0.28": 0.00267,
+       "above 0.5": 0.0
+      },
+      "after": {
+       "mean": 0.00337,
+       "median": 0.0,
+       "p90": 0.00736,
+       "p99": 0.07132,
+       "max": 0.18215,
+       "above 0.01": 0.08145,
+       "above 0.05": 0.02838,
+       "above 0.1": 0.0018,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.07435,
+      "share of the text": 0.24141,
+      "against the formula": 1e-05
+     },
+     {
+      "step": 0,
+      "block": 6,
+      "before": {
+       "mean": 0.16432,
+       "median": 0.0419,
+       "p90": 0.53511,
+       "p99": 0.88848,
+       "max": 0.99438,
+       "above 0.01": 0.6656,
+       "above 0.05": 0.47797,
+       "above 0.1": 0.38961,
+       "above 0.28": 0.23783,
+       "above 0.5": 0.11484
+      },
+      "after": {
+       "mean": 0.07157,
+       "median": 0.01081,
+       "p90": 0.22346,
+       "p99": 0.66574,
+       "max": 0.97789,
+       "above 0.01": 0.51019,
+       "above 0.05": 0.31408,
+       "above 0.1": 0.21862,
+       "above 0.28": 0.07487,
+       "above 0.5": 0.02259
+      },
+      "all text": 0.3906,
+      "share of the text": 0.37052,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 13,
+      "before": {
+       "mean": 0.06258,
+       "median": 0.00937,
+       "p90": 0.18975,
+       "p99": 0.64483,
+       "max": 0.95444,
+       "above 0.01": 0.49164,
+       "above 0.05": 0.26911,
+       "above 0.1": 0.17533,
+       "above 0.28": 0.06461,
+       "above 0.5": 0.02434
+      },
+      "after": {
+       "mean": 0.02211,
+       "median": 0.00236,
+       "p90": 0.05531,
+       "p99": 0.31219,
+       "max": 0.83967,
+       "above 0.01": 0.30567,
+       "above 0.05": 0.10861,
+       "above 0.1": 0.05676,
+       "above 0.28": 0.01247,
+       "above 0.5": 0.00241
+      },
+      "all text": 0.21557,
+      "share of the text": 0.2823,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 20,
+      "before": {
+       "mean": 0.04649,
+       "median": 0.00558,
+       "p90": 0.13967,
+       "p99": 0.54975,
+       "max": 0.97785,
+       "above 0.01": 0.42429,
+       "above 0.05": 0.21944,
+       "above 0.1": 0.13605,
+       "above 0.28": 0.03935,
+       "above 0.5": 0.01255
+      },
+      "after": {
+       "mean": 0.0157,
+       "median": 0.0014,
+       "p90": 0.039,
+       "p99": 0.23386,
+       "max": 0.91693,
+       "above 0.01": 0.24952,
+       "above 0.05": 0.07764,
+       "above 0.1": 0.03399,
+       "above 0.28": 0.00709,
+       "above 0.5": 0.00158
+      },
+      "all text": 0.25059,
+      "share of the text": 0.16982,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 27,
+      "before": {
+       "mean": 0.05306,
+       "median": 0.00023,
+       "p90": 0.10163,
+       "p99": 0.92414,
+       "max": 0.97099,
+       "above 0.01": 0.28905,
+       "above 0.05": 0.15917,
+       "above 0.1": 0.1013,
+       "above 0.28": 0.04779,
+       "above 0.5": 0.04167
+      },
+      "after": {
+       "mean": 0.02964,
+       "median": 6e-05,
+       "p90": 0.0275,
+       "p99": 0.75281,
+       "max": 0.89324,
+       "above 0.01": 0.17927,
+       "above 0.05": 0.06402,
+       "above 0.1": 0.04632,
+       "above 0.28": 0.04111,
+       "above 0.5": 0.02586
+      },
+      "all text": 0.13757,
+      "share of the text": 0.3413,
+      "against the formula": 0.0
+     }
+    ]
+   }
+  },
+  "juggling ball": {
+   "masked tokens": [
+    "a",
+    "\u0120j",
+    "uggling",
+    "\u0120or",
+    "\u0120balancing",
+    "\u0120prop",
+    ","
+   ],
+   "masked rows": [
+    0,
+    7
+   ],
+   "first velocity against the full text": {
+    "full mask": 0.75835,
+    "gain 1": 0.0,
+    "low": 0.8778,
+    "quarter": 0.71465
+   },
+   "first velocity against the full mask": {
+    "low": 0.5073,
+    "quarter": 0.27734
+   },
+   "part of the mask's change in the first velocity": {
+    "low": 0.9434,
+    "quarter": 0.8763
+   },
+   "untouched": {
+    "low": {
+     "refiner": 0.0,
+     "text rows, first attention": 0.0,
+     "image rows, first attention": 0.01318
+    },
+    "quarter": {
+     "refiner": 0.0,
+     "text rows, first attention": 0.0,
+     "image rows, first attention": 0.00977
+    }
+   },
+   "numerical error": {
+    "low": {
+     "dense bias against joined partitions, FP32": 1.1981106808889308e-06,
+     "attention as used against joined partitions, FP32": 0.0017116799717769027
+    },
+    "quarter": {
+     "dense bias against joined partitions, FP32": 1.832558041314769e-06,
+     "attention as used against joined partitions, FP32": 0.0017722826451063156
+    }
+   },
+   "shares at the first step": {
+    "low": [
+     {
+      "step": 0,
+      "block": 0,
+      "before": {
+       "mean": 0.01266,
+       "median": 4e-05,
+       "p90": 0.03189,
+       "p99": 0.2662,
+       "max": 0.43878,
+       "above 0.01": 0.15226,
+       "above 0.05": 0.05625,
+       "above 0.1": 0.03359,
+       "above 0.28": 0.00107,
+       "above 0.5": 0.0
+      },
+      "after": {
+       "mean": 6e-05,
+       "median": 0.0,
+       "p90": 0.00013,
+       "p99": 0.00142,
+       "max": 0.00304,
+       "above 0.01": 0.0,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.07737,
+      "share of the text": 0.26951,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 6,
+      "before": {
+       "mean": 0.14158,
+       "median": 0.04111,
+       "p90": 0.44051,
+       "p99": 0.78259,
+       "max": 0.9875,
+       "above 0.01": 0.66545,
+       "above 0.05": 0.4735,
+       "above 0.1": 0.37421,
+       "above 0.28": 0.20501,
+       "above 0.5": 0.07688
+      },
+      "after": {
+       "mean": 0.00123,
+       "median": 0.00017,
+       "p90": 0.00307,
+       "p99": 0.01387,
+       "max": 0.23584,
+       "above 0.01": 0.01893,
+       "above 0.05": 0.00064,
+       "above 0.1": 0.0002,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.37809,
+      "share of the text": 0.34167,
+      "against the formula": 1e-05
+     },
+     {
+      "step": 0,
+      "block": 13,
+      "before": {
+       "mean": 0.05245,
+       "median": 0.01128,
+       "p90": 0.15824,
+       "p99": 0.51228,
+       "max": 0.85178,
+       "above 0.01": 0.5185,
+       "above 0.05": 0.25757,
+       "above 0.1": 0.15643,
+       "above 0.28": 0.04294,
+       "above 0.5": 0.0112
+      },
+      "after": {
+       "mean": 0.0003,
+       "median": 4e-05,
+       "p90": 0.00073,
+       "p99": 0.00409,
+       "max": 0.02195,
+       "above 0.01": 0.00053,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.19399,
+      "share of the text": 0.29899,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 20,
+      "before": {
+       "mean": 0.04916,
+       "median": 0.01446,
+       "p90": 0.13823,
+       "p99": 0.4291,
+       "max": 0.96602,
+       "above 0.01": 0.56603,
+       "above 0.05": 0.27376,
+       "above 0.1": 0.15142,
+       "above 0.28": 0.03039,
+       "above 0.5": 0.00501
+      },
+      "after": {
+       "mean": 0.00026,
+       "median": 6e-05,
+       "p90": 0.00063,
+       "p99": 0.00293,
+       "max": 0.09996,
+       "above 0.01": 0.00064,
+       "above 0.05": 5e-05,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.26711,
+      "share of the text": 0.18835,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 27,
+      "before": {
+       "mean": 0.03802,
+       "median": 0.00037,
+       "p90": 0.05623,
+       "p99": 0.79975,
+       "max": 0.92141,
+       "above 0.01": 0.2766,
+       "above 0.05": 0.11075,
+       "above 0.1": 0.06438,
+       "above 0.28": 0.03836,
+       "above 0.5": 0.03354
+      },
+      "after": {
+       "mean": 0.00047,
+       "median": 0.0,
+       "p90": 0.00023,
+       "p99": 0.01536,
+       "max": 0.04379,
+       "above 0.01": 0.01631,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.12643,
+      "share of the text": 0.33438,
+      "against the formula": 0.0
+     }
+    ],
+    "quarter": [
+     {
+      "step": 0,
+      "block": 0,
+      "before": {
+       "mean": 0.01266,
+       "median": 4e-05,
+       "p90": 0.03189,
+       "p99": 0.2662,
+       "max": 0.43878,
+       "above 0.01": 0.15226,
+       "above 0.05": 0.05625,
+       "above 0.1": 0.03359,
+       "above 0.28": 0.00107,
+       "above 0.5": 0.0
+      },
+      "after": {
+       "mean": 0.00366,
+       "median": 1e-05,
+       "p90": 0.00817,
+       "p99": 0.08315,
+       "max": 0.1635,
+       "above 0.01": 0.08862,
+       "above 0.05": 0.02721,
+       "above 0.1": 0.00043,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.07737,
+      "share of the text": 0.26951,
+      "against the formula": 1e-05
+     },
+     {
+      "step": 0,
+      "block": 6,
+      "before": {
+       "mean": 0.14243,
+       "median": 0.04009,
+       "p90": 0.44603,
+       "p99": 0.79202,
+       "max": 0.98656,
+       "above 0.01": 0.66344,
+       "above 0.05": 0.47045,
+       "above 0.1": 0.37269,
+       "above 0.28": 0.20577,
+       "above 0.5": 0.07833
+      },
+      "after": {
+       "mean": 0.05602,
+       "median": 0.01033,
+       "p90": 0.16756,
+       "p99": 0.48772,
+       "max": 0.94833,
+       "above 0.01": 0.50424,
+       "above 0.05": 0.29258,
+       "above 0.1": 0.18567,
+       "above 0.28": 0.04708,
+       "above 0.5": 0.00927
+      },
+      "all text": 0.37849,
+      "share of the text": 0.34061,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 13,
+      "before": {
+       "mean": 0.05299,
+       "median": 0.01131,
+       "p90": 0.16196,
+       "p99": 0.49944,
+       "max": 0.85471,
+       "above 0.01": 0.51824,
+       "above 0.05": 0.26425,
+       "above 0.1": 0.16199,
+       "above 0.28": 0.04428,
+       "above 0.5": 0.00996
+      },
+      "after": {
+       "mean": 0.01667,
+       "median": 0.00285,
+       "p90": 0.04609,
+       "p99": 0.19964,
+       "max": 0.59527,
+       "above 0.01": 0.30498,
+       "above 0.05": 0.09179,
+       "above 0.1": 0.03669,
+       "above 0.28": 0.00333,
+       "above 0.5": 0.00013
+      },
+      "all text": 0.19607,
+      "share of the text": 0.29966,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 20,
+      "before": {
+       "mean": 0.0461,
+       "median": 0.01311,
+       "p90": 0.1299,
+       "p99": 0.40067,
+       "max": 0.97278,
+       "above 0.01": 0.54647,
+       "above 0.05": 0.26222,
+       "above 0.1": 0.14217,
+       "above 0.28": 0.02663,
+       "above 0.5": 0.00381
+      },
+      "after": {
+       "mean": 0.01388,
+       "median": 0.00331,
+       "p90": 0.03598,
+       "p99": 0.1432,
+       "max": 0.89933,
+       "above 0.01": 0.30678,
+       "above 0.05": 0.06336,
+       "above 0.1": 0.02121,
+       "above 0.28": 0.00191,
+       "above 0.5": 0.00064
+      },
+      "all text": 0.26715,
+      "share of the text": 0.18111,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 27,
+      "before": {
+       "mean": 0.03745,
+       "median": 0.00042,
+       "p90": 0.05388,
+       "p99": 0.81571,
+       "max": 0.90457,
+       "above 0.01": 0.26822,
+       "above 0.05": 0.10714,
+       "above 0.1": 0.06128,
+       "above 0.28": 0.03928,
+       "above 0.5": 0.03102
+      },
+      "after": {
+       "mean": 0.01766,
+       "median": 0.0001,
+       "p90": 0.01404,
+       "p99": 0.52529,
+       "max": 0.70323,
+       "above 0.01": 0.13331,
+       "above 0.05": 0.04675,
+       "above 0.1": 0.03803,
+       "above 0.28": 0.02149,
+       "above 0.5": 0.0122
+      },
+      "all text": 0.12442,
+      "share of the text": 0.32406,
+      "against the formula": 0.0
+     }
+    ]
+   }
+  },
+  "bearskin": {
+   "masked tokens": [
+    "a",
+    "\u0120military",
+    "\u0120hat",
+    ","
+   ],
+   "masked rows": [
+    0,
+    4
+   ],
+   "first velocity against the full text": {
+    "full mask": 0.49081,
+    "gain 1": 0.0,
+    "low": 0.34909,
+    "quarter": 0.18079
+   },
+   "first velocity against the full mask": {
+    "low": 0.32183,
+    "quarter": 0.46465
+   },
+   "part of the mask's change in the first velocity": {
+    "low": 0.5207,
+    "quarter": 0.0837
+   },
+   "untouched": {
+    "low": {
+     "refiner": 0.0,
+     "text rows, first attention": 0.0,
+     "image rows, first attention": 0.03134
+    },
+    "quarter": {
+     "refiner": 0.0,
+     "text rows, first attention": 0.0,
+     "image rows, first attention": 0.02249
+    }
+   },
+   "numerical error": {
+    "low": {
+     "dense bias against joined partitions, FP32": 1.1056214361815364e-06,
+     "attention as used against joined partitions, FP32": 0.0017160739516839385
+    },
+    "quarter": {
+     "dense bias against joined partitions, FP32": 2.266659294036799e-06,
+     "attention as used against joined partitions, FP32": 0.0017725187353789806
+    }
+   },
+   "shares at the first step": {
+    "low": [
+     {
+      "step": 0,
+      "block": 0,
+      "before": {
+       "mean": 0.01721,
+       "median": 1e-05,
+       "p90": 0.04839,
+       "p99": 0.32666,
+       "max": 0.80601,
+       "above 0.01": 0.1456,
+       "above 0.05": 0.09817,
+       "above 0.1": 0.0437,
+       "above 0.28": 0.02685,
+       "above 0.5": 0.00033
+      },
+      "after": {
+       "mean": 9e-05,
+       "median": 0.0,
+       "p90": 0.0002,
+       "p99": 0.00189,
+       "max": 0.01597,
+       "above 0.01": 5e-05,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.08047,
+      "share of the text": 0.22247,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 6,
+      "before": {
+       "mean": 0.12942,
+       "median": 0.02828,
+       "p90": 0.41707,
+       "p99": 0.77974,
+       "max": 0.9918,
+       "above 0.01": 0.62304,
+       "above 0.05": 0.42904,
+       "above 0.1": 0.34708,
+       "above 0.28": 0.19474,
+       "above 0.5": 0.0607
+      },
+      "after": {
+       "mean": 0.00118,
+       "median": 0.00011,
+       "p90": 0.00279,
+       "p99": 0.01364,
+       "max": 0.32093,
+       "above 0.01": 0.01499,
+       "above 0.05": 0.00188,
+       "above 0.1": 0.00043,
+       "above 0.28": 5e-05,
+       "above 0.5": 0.0
+      },
+      "all text": 0.36657,
+      "share of the text": 0.30289,
+      "against the formula": 1e-05
+     },
+     {
+      "step": 0,
+      "block": 13,
+      "before": {
+       "mean": 0.04694,
+       "median": 0.00853,
+       "p90": 0.12596,
+       "p99": 0.60062,
+       "max": 0.91284,
+       "above 0.01": 0.47569,
+       "above 0.05": 0.22149,
+       "above 0.1": 0.12828,
+       "above 0.28": 0.03572,
+       "above 0.5": 0.01535
+      },
+      "after": {
+       "mean": 0.00031,
+       "median": 3e-05,
+       "p90": 0.00056,
+       "p99": 0.00584,
+       "max": 0.0393,
+       "above 0.01": 0.00407,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.17542,
+      "share of the text": 0.27476,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 20,
+      "before": {
+       "mean": 0.03239,
+       "median": 0.0068,
+       "p90": 0.08746,
+       "p99": 0.34553,
+       "max": 0.98358,
+       "above 0.01": 0.44215,
+       "above 0.05": 0.1893,
+       "above 0.1": 0.08196,
+       "above 0.28": 0.01527,
+       "above 0.5": 0.00412
+      },
+      "after": {
+       "mean": 0.00019,
+       "median": 3e-05,
+       "p90": 0.00037,
+       "p99": 0.00206,
+       "max": 0.18961,
+       "above 0.01": 0.00122,
+       "above 0.05": 0.00015,
+       "above 0.1": 8e-05,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.24351,
+      "share of the text": 0.14884,
+      "against the formula": 1e-05
+     },
+     {
+      "step": 0,
+      "block": 27,
+      "before": {
+       "mean": 0.0415,
+       "median": 0.00017,
+       "p90": 0.08327,
+       "p99": 0.77246,
+       "max": 0.84273,
+       "above 0.01": 0.29695,
+       "above 0.05": 0.15234,
+       "above 0.1": 0.08544,
+       "above 0.28": 0.04007,
+       "above 0.5": 0.03229
+      },
+      "after": {
+       "mean": 0.00042,
+       "median": 0.0,
+       "p90": 0.00035,
+       "p99": 0.01309,
+       "max": 0.0205,
+       "above 0.01": 0.01761,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.126,
+      "share of the text": 0.25455,
+      "against the formula": 0.0
+     }
+    ],
+    "quarter": [
+     {
+      "step": 0,
+      "block": 0,
+      "before": {
+       "mean": 0.01721,
+       "median": 1e-05,
+       "p90": 0.04839,
+       "p99": 0.32666,
+       "max": 0.80601,
+       "above 0.01": 0.1456,
+       "above 0.05": 0.09817,
+       "above 0.1": 0.0437,
+       "above 0.28": 0.02685,
+       "above 0.5": 0.00033
+      },
+      "after": {
+       "mean": 0.00524,
+       "median": 0.0,
+       "p90": 0.01255,
+       "p99": 0.10816,
+       "max": 0.50949,
+       "above 0.01": 0.10927,
+       "above 0.05": 0.0342,
+       "above 0.1": 0.02556,
+       "above 0.28": 8e-05,
+       "above 0.5": 3e-05
+      },
+      "all text": 0.08047,
+      "share of the text": 0.22247,
+      "against the formula": 1e-05
+     },
+     {
+      "step": 0,
+      "block": 6,
+      "before": {
+       "mean": 0.13316,
+       "median": 0.02869,
+       "p90": 0.42435,
+       "p99": 0.8182,
+       "max": 0.99469,
+       "above 0.01": 0.62584,
+       "above 0.05": 0.43008,
+       "above 0.1": 0.35064,
+       "above 0.28": 0.19914,
+       "above 0.5": 0.06552
+      },
+      "after": {
+       "mean": 0.05254,
+       "median": 0.00733,
+       "p90": 0.15561,
+       "p99": 0.52945,
+       "max": 0.9791,
+       "above 0.01": 0.46169,
+       "above 0.05": 0.28222,
+       "above 0.1": 0.17812,
+       "above 0.28": 0.03549,
+       "above 0.5": 0.01128
+      },
+      "all text": 0.37016,
+      "share of the text": 0.30803,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 13,
+      "before": {
+       "mean": 0.04656,
+       "median": 0.00815,
+       "p90": 0.12099,
+       "p99": 0.63509,
+       "max": 0.919,
+       "above 0.01": 0.47012,
+       "above 0.05": 0.21621,
+       "above 0.1": 0.12287,
+       "above 0.28": 0.03636,
+       "above 0.5": 0.01682
+      },
+      "after": {
+       "mean": 0.01621,
+       "median": 0.00205,
+       "p90": 0.03327,
+       "p99": 0.30319,
+       "max": 0.73934,
+       "above 0.01": 0.2534,
+       "above 0.05": 0.06514,
+       "above 0.1": 0.03242,
+       "above 0.28": 0.01138,
+       "above 0.5": 0.00239
+      },
+      "all text": 0.17266,
+      "share of the text": 0.27722,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 20,
+      "before": {
+       "mean": 0.03129,
+       "median": 0.00563,
+       "p90": 0.08432,
+       "p99": 0.36795,
+       "max": 0.96163,
+       "above 0.01": 0.4155,
+       "above 0.05": 0.17632,
+       "above 0.1": 0.07985,
+       "above 0.28": 0.01753,
+       "above 0.5": 0.00391
+      },
+      "after": {
+       "mean": 0.00939,
+       "median": 0.00141,
+       "p90": 0.0225,
+       "p99": 0.12705,
+       "max": 0.86237,
+       "above 0.01": 0.21522,
+       "above 0.05": 0.03684,
+       "above 0.1": 0.01481,
+       "above 0.28": 0.0015,
+       "above 0.5": 0.00025
+      },
+      "all text": 0.24795,
+      "share of the text": 0.14444,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 27,
+      "before": {
+       "mean": 0.04452,
+       "median": 0.00018,
+       "p90": 0.07763,
+       "p99": 0.84392,
+       "max": 0.89497,
+       "above 0.01": 0.27495,
+       "above 0.05": 0.13493,
+       "above 0.1": 0.08206,
+       "above 0.28": 0.04378,
+       "above 0.5": 0.0346
+      },
+      "after": {
+       "mean": 0.02215,
+       "median": 5e-05,
+       "p90": 0.02061,
+       "p99": 0.57479,
+       "max": 0.68054,
+       "above 0.01": 0.15653,
+       "above 0.05": 0.0562,
+       "above 0.1": 0.04169,
+       "above 0.28": 0.03333,
+       "above 0.5": 0.02005
+      },
+      "all text": 0.12813,
+      "share of the text": 0.25346,
+      "against the formula": 0.0
+     }
+    ]
+   }
+  },
+  "monkey wrench": {
+   "masked tokens": [
+    "a",
+    "\u0120screw",
+    "driver",
+    "\u0120or",
+    "\u0120wrench",
+    ","
+   ],
+   "masked rows": [
+    0,
+    6
+   ],
+   "first velocity against the full text": {
+    "full mask": 0.60059,
+    "gain 1": 0.0,
+    "low": 0.71393,
+    "quarter": 0.41477
+   },
+   "first velocity against the full mask": {
+    "low": 0.3064,
+    "quarter": 0.29845
+   },
+   "part of the mask's change in the first velocity": {
+    "low": 1.0619,
+    "quarter": 0.6012
+   },
+   "untouched": {
+    "low": {
+     "refiner": 0.0,
+     "text rows, first attention": 0.0,
+     "image rows, first attention": 0.01549
+    },
+    "quarter": {
+     "refiner": 0.0,
+     "text rows, first attention": 0.0,
+     "image rows, first attention": 0.01138
+    }
+   },
+   "numerical error": {
+    "low": {
+     "dense bias against joined partitions, FP32": 1.1523075045261066e-06,
+     "attention as used against joined partitions, FP32": 0.0017172611551359296
+    },
+    "quarter": {
+     "dense bias against joined partitions, FP32": 1.8763969364954391e-06,
+     "attention as used against joined partitions, FP32": 0.0017859687795862556
+    }
+   },
+   "shares at the first step": {
+    "low": [
+     {
+      "step": 0,
+      "block": 0,
+      "before": {
+       "mean": 0.01082,
+       "median": 1e-05,
+       "p90": 0.02754,
+       "p99": 0.20479,
+       "max": 0.44655,
+       "above 0.01": 0.13643,
+       "above 0.05": 0.0497,
+       "above 0.1": 0.0343,
+       "above 0.28": 0.00224,
+       "above 0.5": 0.0
+      },
+      "after": {
+       "mean": 5e-05,
+       "median": 0.0,
+       "p90": 0.00011,
+       "p99": 0.001,
+       "max": 0.00314,
+       "above 0.01": 0.0,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.07504,
+      "share of the text": 0.23948,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 6,
+      "before": {
+       "mean": 0.16027,
+       "median": 0.05053,
+       "p90": 0.51124,
+       "p99": 0.81677,
+       "max": 0.98274,
+       "above 0.01": 0.6783,
+       "above 0.05": 0.50114,
+       "above 0.1": 0.40971,
+       "above 0.28": 0.22729,
+       "above 0.5": 0.10447
+      },
+      "after": {
+       "mean": 0.00149,
+       "median": 0.00021,
+       "p90": 0.00407,
+       "p99": 0.01711,
+       "max": 0.18193,
+       "above 0.01": 0.03054,
+       "above 0.05": 0.00036,
+       "above 0.1": 5e-05,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.39185,
+      "share of the text": 0.37454,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 13,
+      "before": {
+       "mean": 0.06486,
+       "median": 0.01165,
+       "p90": 0.21226,
+       "p99": 0.56011,
+       "max": 0.91137,
+       "above 0.01": 0.51908,
+       "above 0.05": 0.28986,
+       "above 0.1": 0.19502,
+       "above 0.28": 0.06791,
+       "above 0.5": 0.01687
+      },
+      "after": {
+       "mean": 0.0004,
+       "median": 5e-05,
+       "p90": 0.00105,
+       "p99": 0.00495,
+       "max": 0.03862,
+       "above 0.01": 0.00191,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.22722,
+      "share of the text": 0.29876,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 20,
+      "before": {
+       "mean": 0.04369,
+       "median": 0.00925,
+       "p90": 0.12349,
+       "p99": 0.46056,
+       "max": 0.90611,
+       "above 0.01": 0.48877,
+       "above 0.05": 0.23061,
+       "above 0.1": 0.12581,
+       "above 0.28": 0.03115,
+       "above 0.5": 0.00752
+      },
+      "after": {
+       "mean": 0.00024,
+       "median": 4e-05,
+       "p90": 0.00055,
+       "p99": 0.00332,
+       "max": 0.03633,
+       "above 0.01": 0.00076,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.26618,
+      "share of the text": 0.17435,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 27,
+      "before": {
+       "mean": 0.04391,
+       "median": 0.00024,
+       "p90": 0.06572,
+       "p99": 0.77149,
+       "max": 0.88828,
+       "above 0.01": 0.27807,
+       "above 0.05": 0.11992,
+       "above 0.1": 0.07431,
+       "above 0.28": 0.04728,
+       "above 0.5": 0.04164
+      },
+      "after": {
+       "mean": 0.00052,
+       "median": 0.0,
+       "p90": 0.00027,
+       "p99": 0.01302,
+       "max": 0.03012,
+       "above 0.01": 0.02058,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.12828,
+      "share of the text": 0.34634,
+      "against the formula": 0.0
+     }
+    ],
+    "quarter": [
+     {
+      "step": 0,
+      "block": 0,
+      "before": {
+       "mean": 0.01082,
+       "median": 1e-05,
+       "p90": 0.02754,
+       "p99": 0.20479,
+       "max": 0.44655,
+       "above 0.01": 0.13643,
+       "above 0.05": 0.0497,
+       "above 0.1": 0.0343,
+       "above 0.28": 0.00224,
+       "above 0.5": 0.0
+      },
+      "after": {
+       "mean": 0.00307,
+       "median": 0.0,
+       "p90": 0.00703,
+       "p99": 0.06049,
+       "max": 0.16785,
+       "above 0.01": 0.07637,
+       "above 0.05": 0.0283,
+       "above 0.1": 0.0014,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.07504,
+      "share of the text": 0.23948,
+      "against the formula": 1e-05
+     },
+     {
+      "step": 0,
+      "block": 6,
+      "before": {
+       "mean": 0.16312,
+       "median": 0.05033,
+       "p90": 0.52241,
+       "p99": 0.83687,
+       "max": 0.98497,
+       "above 0.01": 0.67627,
+       "above 0.05": 0.50084,
+       "above 0.1": 0.41072,
+       "above 0.28": 0.2314,
+       "above 0.5": 0.10915
+      },
+      "after": {
+       "mean": 0.06784,
+       "median": 0.01308,
+       "p90": 0.21474,
+       "p99": 0.56189,
+       "max": 0.94247,
+       "above 0.01": 0.53095,
+       "above 0.05": 0.322,
+       "above 0.1": 0.21113,
+       "above 0.28": 0.06903,
+       "above 0.5": 0.01684
+      },
+      "all text": 0.39654,
+      "share of the text": 0.37223,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 13,
+      "before": {
+       "mean": 0.0602,
+       "median": 0.0108,
+       "p90": 0.19383,
+       "p99": 0.53847,
+       "max": 0.97067,
+       "above 0.01": 0.51059,
+       "above 0.05": 0.27894,
+       "above 0.1": 0.18267,
+       "above 0.28": 0.05998,
+       "above 0.5": 0.01382
+      },
+      "after": {
+       "mean": 0.01962,
+       "median": 0.00272,
+       "p90": 0.0567,
+       "p99": 0.22582,
+       "max": 0.89217,
+       "above 0.01": 0.31522,
+       "above 0.05": 0.11194,
+       "above 0.1": 0.05086,
+       "above 0.28": 0.00493,
+       "above 0.5": 0.00038
+      },
+      "all text": 0.22391,
+      "share of the text": 0.28693,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 20,
+      "before": {
+       "mean": 0.04307,
+       "median": 0.00834,
+       "p90": 0.12286,
+       "p99": 0.46404,
+       "max": 0.99106,
+       "above 0.01": 0.47332,
+       "above 0.05": 0.22424,
+       "above 0.1": 0.12505,
+       "above 0.28": 0.03051,
+       "above 0.5": 0.00785
+      },
+      "after": {
+       "mean": 0.0135,
+       "median": 0.0021,
+       "p90": 0.03383,
+       "p99": 0.17794,
+       "max": 0.96518,
+       "above 0.01": 0.26468,
+       "above 0.05": 0.06425,
+       "above 0.1": 0.02548,
+       "above 0.28": 0.00312,
+       "above 0.5": 0.00053
+      },
+      "all text": 0.26265,
+      "share of the text": 0.17173,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 27,
+      "before": {
+       "mean": 0.03507,
+       "median": 0.00021,
+       "p90": 0.05606,
+       "p99": 0.61786,
+       "max": 0.85197,
+       "above 0.01": 0.2718,
+       "above 0.05": 0.10902,
+       "above 0.1": 0.06438,
+       "above 0.28": 0.04573,
+       "above 0.5": 0.02685
+      },
+      "after": {
+       "mean": 0.01382,
+       "median": 5e-05,
+       "p90": 0.01463,
+       "p99": 0.28785,
+       "max": 0.58998,
+       "above 0.01": 0.1312,
+       "above 0.05": 0.0497,
+       "above 0.1": 0.04456,
+       "above 0.28": 0.01082,
+       "above 0.5": 0.00135
+      },
+      "all text": 0.11981,
+      "share of the text": 0.31945,
+      "against the formula": 0.0
+     }
+    ]
+   }
+  },
+  "kepi": {
+   "masked tokens": [
+    "a",
+    "\u0120military",
+    "\u0120hat",
+    ","
+   ],
+   "masked rows": [
+    0,
+    4
+   ],
+   "first velocity against the full text": {
+    "full mask": 0.35956,
+    "gain 1": 0.0,
+    "low": 0.31079,
+    "quarter": 0.19252
+   },
+   "first velocity against the full mask": {
+    "low": 0.3425,
+    "quarter": 0.2982
+   },
+   "part of the mask's change in the first velocity": {
+    "low": 0.3792,
+    "quarter": 0.2686
+   },
+   "untouched": {
+    "low": {
+     "refiner": 0.0,
+     "text rows, first attention": 0.0,
+     "image rows, first attention": 0.0316
+    },
+    "quarter": {
+     "refiner": 0.0,
+     "text rows, first attention": 0.0,
+     "image rows, first attention": 0.02277
+    }
+   },
+   "numerical error": {
+    "low": {
+     "dense bias against joined partitions, FP32": 1.1667116268654354e-06,
+     "attention as used against joined partitions, FP32": 0.0017235158011317253
+    },
+    "quarter": {
+     "dense bias against joined partitions, FP32": 2.2193012227944564e-06,
+     "attention as used against joined partitions, FP32": 0.0017755324952304363
+    }
+   },
+   "shares at the first step": {
+    "low": [
+     {
+      "step": 0,
+      "block": 0,
+      "before": {
+       "mean": 0.01656,
+       "median": 1e-05,
+       "p90": 0.05252,
+       "p99": 0.27395,
+       "max": 0.68537,
+       "above 0.01": 0.14784,
+       "above 0.05": 0.10236,
+       "above 0.1": 0.04581,
+       "above 0.28": 0.0065,
+       "above 0.5": 0.00018
+      },
+      "after": {
+       "mean": 8e-05,
+       "median": 0.0,
+       "p90": 0.00022,
+       "p99": 0.00147,
+       "max": 0.00844,
+       "above 0.01": 0.0,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.08207,
+      "share of the text": 0.2323,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 6,
+      "before": {
+       "mean": 0.14534,
+       "median": 0.03653,
+       "p90": 0.45805,
+       "p99": 0.7645,
+       "max": 0.97444,
+       "above 0.01": 0.64157,
+       "above 0.05": 0.4607,
+       "above 0.1": 0.38148,
+       "above 0.28": 0.22218,
+       "above 0.5": 0.08067
+      },
+      "after": {
+       "mean": 0.00119,
+       "median": 0.00015,
+       "p90": 0.00329,
+       "p99": 0.01252,
+       "max": 0.12963,
+       "above 0.01": 0.01618,
+       "above 0.05": 0.00041,
+       "above 0.1": 5e-05,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.36573,
+      "share of the text": 0.33207,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 13,
+      "before": {
+       "mean": 0.06019,
+       "median": 0.01034,
+       "p90": 0.1829,
+       "p99": 0.59331,
+       "max": 0.87826,
+       "above 0.01": 0.50445,
+       "above 0.05": 0.27856,
+       "above 0.1": 0.178,
+       "above 0.28": 0.05694,
+       "above 0.5": 0.01875
+      },
+      "after": {
+       "mean": 0.00037,
+       "median": 4e-05,
+       "p90": 0.00087,
+       "p99": 0.00567,
+       "max": 0.02741,
+       "above 0.01": 0.00229,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.20825,
+      "share of the text": 0.27527,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 20,
+      "before": {
+       "mean": 0.04686,
+       "median": 0.00913,
+       "p90": 0.1343,
+       "p99": 0.47581,
+       "max": 0.93125,
+       "above 0.01": 0.48694,
+       "above 0.05": 0.25041,
+       "above 0.1": 0.14319,
+       "above 0.28": 0.03374,
+       "above 0.5": 0.00851
+      },
+      "after": {
+       "mean": 0.00027,
+       "median": 4e-05,
+       "p90": 0.00061,
+       "p99": 0.00353,
+       "max": 0.05026,
+       "above 0.01": 0.00152,
+       "above 0.05": 3e-05,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.28277,
+      "share of the text": 0.16464,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 27,
+      "before": {
+       "mean": 0.03797,
+       "median": 0.0002,
+       "p90": 0.0628,
+       "p99": 0.67079,
+       "max": 0.73664,
+       "above 0.01": 0.26674,
+       "above 0.05": 0.1185,
+       "above 0.1": 0.07231,
+       "above 0.28": 0.0454,
+       "above 0.5": 0.0326
+      },
+      "after": {
+       "mean": 0.00032,
+       "median": 0.0,
+       "p90": 0.00026,
+       "p99": 0.0079,
+       "max": 0.01081,
+       "above 0.01": 0.0001,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.11914,
+      "share of the text": 0.27491,
+      "against the formula": 0.0
+     }
+    ],
+    "quarter": [
+     {
+      "step": 0,
+      "block": 0,
+      "before": {
+       "mean": 0.01656,
+       "median": 1e-05,
+       "p90": 0.05252,
+       "p99": 0.27395,
+       "max": 0.68537,
+       "above 0.01": 0.14784,
+       "above 0.05": 0.10236,
+       "above 0.1": 0.04581,
+       "above 0.28": 0.0065,
+       "above 0.5": 0.00018
+      },
+      "after": {
+       "mean": 0.0049,
+       "median": 0.0,
+       "p90": 0.01367,
+       "p99": 0.0862,
+       "max": 0.35258,
+       "above 0.01": 0.11245,
+       "above 0.05": 0.03407,
+       "above 0.1": 0.00462,
+       "above 0.28": 3e-05,
+       "above 0.5": 0.0
+      },
+      "all text": 0.08207,
+      "share of the text": 0.2323,
+      "against the formula": 1e-05
+     },
+     {
+      "step": 0,
+      "block": 6,
+      "before": {
+       "mean": 0.14416,
+       "median": 0.03575,
+       "p90": 0.45595,
+       "p99": 0.76351,
+       "max": 0.96591,
+       "above 0.01": 0.64116,
+       "above 0.05": 0.45854,
+       "above 0.1": 0.37843,
+       "above 0.28": 0.21979,
+       "above 0.5": 0.07967
+      },
+      "after": {
+       "mean": 0.05551,
+       "median": 0.00918,
+       "p90": 0.17323,
+       "p99": 0.44663,
+       "max": 0.8763,
+       "above 0.01": 0.49004,
+       "above 0.05": 0.31197,
+       "above 0.1": 0.19771,
+       "above 0.28": 0.03986,
+       "above 0.5": 0.00602
+      },
+      "all text": 0.36778,
+      "share of the text": 0.33031,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 13,
+      "before": {
+       "mean": 0.05707,
+       "median": 0.01051,
+       "p90": 0.16576,
+       "p99": 0.58545,
+       "max": 0.85054,
+       "above 0.01": 0.50602,
+       "above 0.05": 0.27129,
+       "above 0.1": 0.16629,
+       "above 0.28": 0.05124,
+       "above 0.5": 0.01763
+      },
+      "after": {
+       "mean": 0.01893,
+       "median": 0.00265,
+       "p90": 0.04732,
+       "p99": 0.26093,
+       "max": 0.58724,
+       "above 0.01": 0.30793,
+       "above 0.05": 0.09469,
+       "above 0.1": 0.0453,
+       "above 0.28": 0.00833,
+       "above 0.5": 0.00023
+      },
+      "all text": 0.19726,
+      "share of the text": 0.28025,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 20,
+      "before": {
+       "mean": 0.04597,
+       "median": 0.00884,
+       "p90": 0.13089,
+       "p99": 0.46208,
+       "max": 0.95371,
+       "above 0.01": 0.48249,
+       "above 0.05": 0.24756,
+       "above 0.1": 0.13981,
+       "above 0.28": 0.03321,
+       "above 0.5": 0.00744
+      },
+      "after": {
+       "mean": 0.01433,
+       "median": 0.00222,
+       "p90": 0.03629,
+       "p99": 0.17679,
+       "max": 0.83742,
+       "above 0.01": 0.28618,
+       "above 0.05": 0.06829,
+       "above 0.1": 0.02769,
+       "above 0.28": 0.00307,
+       "above 0.5": 0.00036
+      },
+      "all text": 0.27731,
+      "share of the text": 0.16762,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 27,
+      "before": {
+       "mean": 0.032,
+       "median": 0.0002,
+       "p90": 0.06273,
+       "p99": 0.50731,
+       "max": 0.63697,
+       "above 0.01": 0.25798,
+       "above 0.05": 0.11791,
+       "above 0.1": 0.07449,
+       "above 0.28": 0.04355,
+       "above 0.5": 0.01113
+      },
+      "after": {
+       "mean": 0.01093,
+       "median": 5e-05,
+       "p90": 0.01646,
+       "p99": 0.20472,
+       "max": 0.3049,
+       "above 0.01": 0.14123,
+       "above 0.05": 0.05648,
+       "above 0.1": 0.03996,
+       "above 0.28": 0.00061,
+       "above 0.5": 0.0
+      },
+      "all text": 0.11908,
+      "share of the text": 0.26642,
+      "against the formula": 0.0
+     }
+    ]
+   }
+  },
+  "sea whip": {
+   "masked tokens": [
+    "\u0120cor",
+    "als"
+   ],
+   "masked rows": [
+    2,
+    4
+   ],
+   "first velocity against the full text": {
+    "full mask": 0.3973,
+    "gain 1": 0.0,
+    "low": 0.18152,
+    "quarter": 0.10418
+   },
+   "first velocity against the full mask": {
+    "low": 0.28132,
+    "quarter": 0.33908
+   },
+   "part of the mask's change in the first velocity": {
+    "low": 0.3581,
+    "quarter": 0.1766
+   },
+   "untouched": {
+    "low": {
+     "refiner": 0.0,
+     "text rows, first attention": 0.0,
+     "image rows, first attention": 0.00847
+    },
+    "quarter": {
+     "refiner": 0.0,
+     "text rows, first attention": 0.0,
+     "image rows, first attention": 0.00645
+    }
+   },
+   "numerical error": {
+    "low": {
+     "dense bias against joined partitions, FP32": 7.084177013894077e-07,
+     "attention as used against joined partitions, FP32": 0.0017258177977055311
+    },
+    "quarter": {
+     "dense bias against joined partitions, FP32": 1.9516626252880087e-06,
+     "attention as used against joined partitions, FP32": 0.0017549005569890141
+    }
+   },
+   "shares at the first step": {
+    "low": [
+     {
+      "step": 0,
+      "block": 0,
+      "before": {
+       "mean": 0.00406,
+       "median": 0.0,
+       "p90": 0.01203,
+       "p99": 0.06478,
+       "max": 0.15865,
+       "above 0.01": 0.10884,
+       "above 0.05": 0.03021,
+       "above 0.1": 0.00036,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "after": {
+       "mean": 2e-05,
+       "median": 0.0,
+       "p90": 5e-05,
+       "p99": 0.00027,
+       "max": 0.00074,
+       "above 0.01": 0.0,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.09025,
+      "share of the text": 0.10333,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 6,
+      "before": {
+       "mean": 0.05203,
+       "median": 0.00249,
+       "p90": 0.16598,
+       "p99": 0.6376,
+       "max": 0.96229,
+       "above 0.01": 0.364,
+       "above 0.05": 0.21263,
+       "above 0.1": 0.14837,
+       "above 0.28": 0.05617,
+       "above 0.5": 0.02081
+      },
+      "after": {
+       "mean": 0.0004,
+       "median": 1e-05,
+       "p90": 0.00078,
+       "p99": 0.00683,
+       "max": 0.09065,
+       "above 0.01": 0.0064,
+       "above 0.05": 0.00018,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.41858,
+      "share of the text": 0.07481,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 13,
+      "before": {
+       "mean": 0.01182,
+       "median": 0.00095,
+       "p90": 0.02631,
+       "p99": 0.20525,
+       "max": 0.65657,
+       "above 0.01": 0.20282,
+       "above 0.05": 0.05351,
+       "above 0.1": 0.02518,
+       "above 0.28": 0.00544,
+       "above 0.5": 0.00036
+      },
+      "after": {
+       "mean": 5e-05,
+       "median": 0.0,
+       "p90": 0.00011,
+       "p99": 0.00101,
+       "max": 0.00741,
+       "above 0.01": 0.0,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.17148,
+      "share of the text": 0.05465,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 20,
+      "before": {
+       "mean": 0.01443,
+       "median": 0.00166,
+       "p90": 0.03849,
+       "p99": 0.18568,
+       "max": 0.82743,
+       "above 0.01": 0.26499,
+       "above 0.05": 0.07368,
+       "above 0.1": 0.02726,
+       "above 0.28": 0.00485,
+       "above 0.5": 0.00081
+      },
+      "after": {
+       "mean": 7e-05,
+       "median": 1e-05,
+       "p90": 0.00016,
+       "p99": 0.00089,
+       "max": 0.01839,
+       "above 0.01": 3e-05,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.30234,
+      "share of the text": 0.04221,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 27,
+      "before": {
+       "mean": 0.00835,
+       "median": 8e-05,
+       "p90": 0.02084,
+       "p99": 0.13507,
+       "max": 0.36549,
+       "above 0.01": 0.17436,
+       "above 0.05": 0.04212,
+       "above 0.1": 0.01687,
+       "above 0.28": 0.00058,
+       "above 0.5": 0.0
+      },
+      "after": {
+       "mean": 4e-05,
+       "median": 0.0,
+       "p90": 8e-05,
+       "p99": 0.00061,
+       "max": 0.00225,
+       "above 0.01": 0.0,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.12248,
+      "share of the text": 0.06476,
+      "against the formula": 0.0
+     }
+    ],
+    "quarter": [
+     {
+      "step": 0,
+      "block": 0,
+      "before": {
+       "mean": 0.00406,
+       "median": 0.0,
+       "p90": 0.01203,
+       "p99": 0.06478,
+       "max": 0.15865,
+       "above 0.01": 0.10884,
+       "above 0.05": 0.03021,
+       "above 0.1": 0.00036,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "after": {
+       "mean": 0.00105,
+       "median": 0.0,
+       "p90": 0.00304,
+       "p99": 0.01702,
+       "max": 0.04502,
+       "above 0.01": 0.03534,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.09025,
+      "share of the text": 0.10333,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 6,
+      "before": {
+       "mean": 0.05161,
+       "median": 0.00248,
+       "p90": 0.16429,
+       "p99": 0.63807,
+       "max": 0.96491,
+       "above 0.01": 0.3623,
+       "above 0.05": 0.21004,
+       "above 0.1": 0.14687,
+       "above 0.28": 0.05554,
+       "above 0.5": 0.02078
+      },
+      "after": {
+       "mean": 0.01879,
+       "median": 0.00062,
+       "p90": 0.04684,
+       "p99": 0.30591,
+       "max": 0.87301,
+       "above 0.01": 0.23285,
+       "above 0.05": 0.09393,
+       "above 0.1": 0.0497,
+       "above 0.28": 0.01174,
+       "above 0.5": 0.00295
+      },
+      "all text": 0.41925,
+      "share of the text": 0.07412,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 13,
+      "before": {
+       "mean": 0.01159,
+       "median": 0.00093,
+       "p90": 0.02533,
+       "p99": 0.20083,
+       "max": 0.66091,
+       "above 0.01": 0.19705,
+       "above 0.05": 0.05282,
+       "above 0.1": 0.02515,
+       "above 0.28": 0.00503,
+       "above 0.5": 0.00046
+      },
+      "after": {
+       "mean": 0.00328,
+       "median": 0.00023,
+       "p90": 0.00646,
+       "p99": 0.05911,
+       "max": 0.32762,
+       "above 0.01": 0.06659,
+       "above 0.05": 0.0127,
+       "above 0.1": 0.00381,
+       "above 0.28": 0.0001,
+       "above 0.5": 0.0
+      },
+      "all text": 0.16825,
+      "share of the text": 0.05545,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 20,
+      "before": {
+       "mean": 0.01528,
+       "median": 0.00161,
+       "p90": 0.0397,
+       "p99": 0.21056,
+       "max": 0.73301,
+       "above 0.01": 0.26504,
+       "above 0.05": 0.07708,
+       "above 0.1": 0.0311,
+       "above 0.28": 0.00554,
+       "above 0.5": 0.00124
+      },
+      "after": {
+       "mean": 0.00434,
+       "median": 0.0004,
+       "p90": 0.01023,
+       "p99": 0.06251,
+       "max": 0.40701,
+       "above 0.01": 0.10224,
+       "above 0.05": 0.01408,
+       "above 0.1": 0.00452,
+       "above 0.28": 0.0003,
+       "above 0.5": 0.0
+      },
+      "all text": 0.30037,
+      "share of the text": 0.04429,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 27,
+      "before": {
+       "mean": 0.00945,
+       "median": 9e-05,
+       "p90": 0.0217,
+       "p99": 0.18556,
+       "max": 0.47644,
+       "above 0.01": 0.17447,
+       "above 0.05": 0.04123,
+       "above 0.1": 0.02228,
+       "above 0.28": 0.00282,
+       "above 0.5": 0.0
+      },
+      "after": {
+       "mean": 0.0026,
+       "median": 2e-05,
+       "p90": 0.00552,
+       "p99": 0.05389,
+       "max": 0.18533,
+       "above 0.01": 0.05236,
+       "above 0.05": 0.01075,
+       "above 0.1": 0.0013,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.12241,
+      "share of the text": 0.06702,
+      "against the formula": 0.0
+     }
+    ]
+   }
+  },
+  "pointe shoe": {
+   "masked tokens": [
+    "\u0120dance",
+    "wear",
+    "\u0120items"
+   ],
+   "masked rows": [
+    2,
+    5
+   ],
+   "first velocity against the full text": {
+    "full mask": 0.4785,
+    "gain 1": 0.0,
+    "low": 0.2061,
+    "quarter": 0.13967
+   },
+   "first velocity against the full mask": {
+    "low": 0.41883,
+    "quarter": 0.44244
+   },
+   "part of the mask's change in the first velocity": {
+    "low": 0.2419,
+    "quarter": 0.151
+   },
+   "untouched": {
+    "low": {
+     "refiner": 0.0,
+     "text rows, first attention": 0.0,
+     "image rows, first attention": 0.0031
+    },
+    "quarter": {
+     "refiner": 0.0,
+     "text rows, first attention": 0.0,
+     "image rows, first attention": 0.00249
+    }
+   },
+   "numerical error": {
+    "low": {
+     "dense bias against joined partitions, FP32": 6.314915026450763e-07,
+     "attention as used against joined partitions, FP32": 0.0017253978876397014
+    },
+    "quarter": {
+     "dense bias against joined partitions, FP32": 1.5171756331255892e-06,
+     "attention as used against joined partitions, FP32": 0.0017384120728820562
+    }
+   },
+   "shares at the first step": {
+    "low": [
+     {
+      "step": 0,
+      "block": 0,
+      "before": {
+       "mean": 0.00165,
+       "median": 0.0,
+       "p90": 0.00609,
+       "p99": 0.02827,
+       "max": 0.13286,
+       "above 0.01": 0.05312,
+       "above 0.05": 0.00252,
+       "above 0.1": 0.00025,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "after": {
+       "mean": 1e-05,
+       "median": 0.0,
+       "p90": 2e-05,
+       "p99": 0.00011,
+       "max": 0.0006,
+       "above 0.01": 0.0,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.09187,
+      "share of the text": 0.02084,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 6,
+      "before": {
+       "mean": 0.04012,
+       "median": 0.00209,
+       "p90": 0.11806,
+       "p99": 0.53794,
+       "max": 0.99444,
+       "above 0.01": 0.33758,
+       "above 0.05": 0.19593,
+       "above 0.1": 0.11847,
+       "above 0.28": 0.03382,
+       "above 0.5": 0.01169
+      },
+      "after": {
+       "mean": 0.00038,
+       "median": 1e-05,
+       "p90": 0.00052,
+       "p99": 0.00453,
+       "max": 0.41117,
+       "above 0.01": 0.00495,
+       "above 0.05": 0.00071,
+       "above 0.1": 0.00036,
+       "above 0.28": 3e-05,
+       "above 0.5": 0.0
+      },
+      "all text": 0.41088,
+      "share of the text": 0.07113,
+      "against the formula": 2e-05
+     },
+     {
+      "step": 0,
+      "block": 13,
+      "before": {
+       "mean": 0.0038,
+       "median": 0.00046,
+       "p90": 0.00821,
+       "p99": 0.05873,
+       "max": 0.41255,
+       "above 0.01": 0.08356,
+       "above 0.05": 0.01207,
+       "above 0.1": 0.00391,
+       "above 0.28": 0.0002,
+       "above 0.5": 0.0
+      },
+      "after": {
+       "mean": 2e-05,
+       "median": 0.0,
+       "p90": 3e-05,
+       "p99": 0.00024,
+       "max": 0.00274,
+       "above 0.01": 0.0,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.20785,
+      "share of the text": 0.03066,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 20,
+      "before": {
+       "mean": 0.00463,
+       "median": 0.00059,
+       "p90": 0.01041,
+       "p99": 0.05993,
+       "max": 0.91324,
+       "above 0.01": 0.10437,
+       "above 0.05": 0.01306,
+       "above 0.1": 0.00462,
+       "above 0.28": 0.00074,
+       "above 0.5": 0.00015
+      },
+      "after": {
+       "mean": 2e-05,
+       "median": 0.0,
+       "p90": 4e-05,
+       "p99": 0.00025,
+       "max": 0.03949,
+       "above 0.01": 5e-05,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.29024,
+      "share of the text": 0.01844,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 27,
+      "before": {
+       "mean": 0.00142,
+       "median": 0.00018,
+       "p90": 0.00456,
+       "p99": 0.01426,
+       "max": 0.04245,
+       "above 0.01": 0.02307,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "after": {
+       "mean": 1e-05,
+       "median": 0.0,
+       "p90": 2e-05,
+       "p99": 6e-05,
+       "max": 0.00017,
+       "above 0.01": 0.0,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.13563,
+      "share of the text": 0.07241,
+      "against the formula": 0.0
+     }
+    ],
+    "quarter": [
+     {
+      "step": 0,
+      "block": 0,
+      "before": {
+       "mean": 0.00165,
+       "median": 0.0,
+       "p90": 0.00609,
+       "p99": 0.02827,
+       "max": 0.13286,
+       "above 0.01": 0.05312,
+       "above 0.05": 0.00252,
+       "above 0.1": 0.00025,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "after": {
+       "mean": 0.00042,
+       "median": 0.0,
+       "p90": 0.00153,
+       "p99": 0.00722,
+       "max": 0.03689,
+       "above 0.01": 0.00539,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.09187,
+      "share of the text": 0.02084,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 6,
+      "before": {
+       "mean": 0.04038,
+       "median": 0.0021,
+       "p90": 0.11749,
+       "p99": 0.54415,
+       "max": 0.9948,
+       "above 0.01": 0.33831,
+       "above 0.05": 0.19593,
+       "above 0.1": 0.11834,
+       "above 0.28": 0.03399,
+       "above 0.5": 0.01212
+      },
+      "after": {
+       "mean": 0.01442,
+       "median": 0.00053,
+       "p90": 0.03221,
+       "p99": 0.22984,
+       "max": 0.97953,
+       "above 0.01": 0.22276,
+       "above 0.05": 0.06275,
+       "above 0.1": 0.02919,
+       "above 0.28": 0.00816,
+       "above 0.5": 0.00328
+      },
+      "all text": 0.41,
+      "share of the text": 0.07155,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 13,
+      "before": {
+       "mean": 0.00401,
+       "median": 0.00046,
+       "p90": 0.00846,
+       "p99": 0.06266,
+       "max": 0.37703,
+       "above 0.01": 0.08592,
+       "above 0.05": 0.01402,
+       "above 0.1": 0.00442,
+       "above 0.28": 0.00025,
+       "above 0.5": 0.0
+      },
+      "after": {
+       "mean": 0.00105,
+       "median": 0.00012,
+       "p90": 0.00213,
+       "p99": 0.01644,
+       "max": 0.13142,
+       "above 0.01": 0.01936,
+       "above 0.05": 0.00132,
+       "above 0.1": 0.0001,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.20763,
+      "share of the text": 0.03202,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 20,
+      "before": {
+       "mean": 0.00533,
+       "median": 0.00065,
+       "p90": 0.01173,
+       "p99": 0.07125,
+       "max": 0.78173,
+       "above 0.01": 0.11778,
+       "above 0.05": 0.01644,
+       "above 0.1": 0.0064,
+       "above 0.28": 0.00099,
+       "above 0.5": 0.00033
+      },
+      "after": {
+       "mean": 0.00145,
+       "median": 0.00016,
+       "p90": 0.00296,
+       "p99": 0.01882,
+       "max": 0.4724,
+       "above 0.01": 0.02327,
+       "above 0.05": 0.00236,
+       "above 0.1": 0.00084,
+       "above 0.28": 0.00018,
+       "above 0.5": 0.0
+      },
+      "all text": 0.29056,
+      "share of the text": 0.02101,
+      "against the formula": 0.0
+     },
+     {
+      "step": 0,
+      "block": 27,
+      "before": {
+       "mean": 0.00189,
+       "median": 0.00018,
+       "p90": 0.00632,
+       "p99": 0.01835,
+       "max": 0.0778,
+       "above 0.01": 0.04588,
+       "above 0.05": 5e-05,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "after": {
+       "mean": 0.00048,
+       "median": 4e-05,
+       "p90": 0.00159,
+       "p99": 0.00465,
+       "max": 0.02066,
+       "above 0.01": 0.00023,
+       "above 0.05": 0.0,
+       "above 0.1": 0.0,
+       "above 0.28": 0.0,
+       "above 0.5": 0.0
+      },
+      "all text": 0.13607,
+      "share of the text": 0.07031,
+      "against the formula": 0.0
+     }
+    ]
+   }
+  }
+ },
+ "stop": "the weakening is not exact for ['juggling ball', 'sea whip', 'pointe shoe']"
+}
