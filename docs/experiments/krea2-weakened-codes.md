@@ -19,9 +19,11 @@ For each of four categories: 2 exact codes, 1 linear anchor, 3 flow codes, 3 ran
 
 **Checks before the images** (`paths.json`): the weakened tokens are listed and are exactly the category words and the comma. The code rows start directly behind them, reach the refiner with exactly the saved numbers and carry no bias. The refiner output is the same as with full strength. Gain 1 gives the full-strength velocity (within 1%). Every state has a hash. The encoder gives the eight stored names again within 5%. The run stops if a check fails.
 
+**Change after the run, before any label was made and any image was seen:** the runner stopped at its time limit with 32 of 36 images (292 s with loading). Missing are flow and random residual of *a military hat* for semantic seeds 1 and 2. No second start was made. **Exact control and anchor are complete.** Flow and random residual have 10 pairs each. For their comparisons, every missing image is filled in with *nothing valid*, *a new valid kind* and *a kind shown already*. A comparison or verdict counts only if all these cases agree, otherwise it is *undecided*. The rules below stay the same.
+
 ## Labels
 
-**All 84 images are shuffled together and labeled again:** 36 new, 36 earlier with codes, 12 generic. The labels published earlier stay as they are. New labels are committed before the key is opened. Two readers share the work by category, so both images of a pair have the same reader. Their labels decide. The author writes a second set.
+**All 80 images are shuffled together and labeled again:** 32 new, 36 earlier with codes, 12 generic. The labels published earlier stay as they are. New labels are committed before the key is opened. Two readers share the work by category, so both images of a pair have the same reader. Their labels decide. The author writes a second set.
 
 1. With the category only: the fields of the [earlier protocol](krea2-clean-images.md#labels) and structural defect. **Valid** means as before: confirmed or probable, valid in the category, no hybrid, not invented.
 2. With one asked kind for each coded image: recognizable (`yes`, `partly`, `no`) and form. The asked kind is the name of an exact code, otherwise the nearest neutral reference of the code. The name does not tell the strength.

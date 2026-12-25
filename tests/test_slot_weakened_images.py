@@ -47,7 +47,8 @@ def test_run_and_pack(sampler, tiny, monkeypatch, tmp_path):  # noqa: F811
     assert len(rows) == 9
     # The pack joins both runs. The copies here stand for all 84 images.
     fake = [{**rows[0], "prompt_id": f"{c}.{k}", "seed": seed} for c in PLAN["categories"] for k, seed in [(k, 2111) for k in CODES] + [("generic", 2111 + i) for i in range(3)]]
-    (run / "images.jsonl").write_text("".join(json.dumps(r) + "\n" for r in fake if "generic" not in r["prompt_id"]))
+    fake = [{**r, "seed": 2111 + int(r["prompt_id"][-1])} if "flow" in r["prompt_id"] or "random" in r["prompt_id"] else r for r in fake]
+    (run / "images.jsonl").write_text("".join(json.dumps(r) + "\n" for r in fake if "generic" not in r["prompt_id"] and (r["prompt_id"], r["seed"]) not in images.MISSING))
     other = tmp_path / "runs" / f"{images.SOURCE}.turbo" / rows[0]["path"]
     other.parent.mkdir(parents=True)
     other.write_bytes((run / rows[0]["path"]).read_bytes())
@@ -56,7 +57,7 @@ def test_run_and_pack(sampler, tiny, monkeypatch, tmp_path):  # noqa: F811
     images.pack(tmp_path / "runs", tmp_path / "blind.zip", PLAN, GEOMETRY, 16)
     with zipfile.ZipFile(tmp_path / "blind.zip") as z:
         targets = json.loads(z.read("open-last/targets.json"))
-        assert len([n for n in z.namelist() if n.endswith(".png")]) == 84 and len(targets) == 72 and list(targets.values()).count("kepi") >= 2
+        assert len([n for n in z.namelist() if n.endswith(".png")]) == 80 and len(targets) == 68 and list(targets.values()).count("kepi") >= 2
 
 
 def test_a_wrong_operation_stops_the_run(sampler, monkeypatch):  # noqa: F811
@@ -76,6 +77,8 @@ def result(full, weak, exact=(2, 6)):
             drawn += [(f"exact-{i}", 2111, "own" if 2 * n + i < good else None) for i in range(2)]
             drawn += [("generic", 2111 + i, "g") for i in range(3)] if strength == images.FULL else []
             for code, seed, kind in drawn:
+                if strength == images.WEAK and (f"{c}.{code}", seed) in images.MISSING:
+                    continue
                 image = f"i{len(key)}"
                 key[image] = {"prompt_id": f"{c}.{code}.s{seed}.{strength}"}
                 one.append({"image_id": image, "identity": kind, "level": "confirmed" if kind else "absent", "valid": bool(kind), "hybrid": False, "invented": False, "defect": False, "in_category": "yes", "morphology": "correct", "quality": "good"})
@@ -93,8 +96,9 @@ NONE = {"flow": [None] * 3, "random": [None] * 3, "linear": None}
     ({"flow": ["a", None, None], "random": ["a", None, None], "linear": "a"}, (2, 5), "the weakening shows what the linear anchor holds"),
     (NONE, (2, 5), "the exact codes work, the selector codes do not"),
     ({"flow": ["a", "b", "c"], "random": [None] * 3, "linear": "a"}, (2, 4), "the exact control fails"),
-    ({"flow": ["a", "b", "c"], "random": [None] * 3, "linear": "a"}, (4, 6), "the exact control fails")])  # fmt: skip
+    ({"flow": ["a", "b", "c"], "random": [None] * 3, "linear": "a"}, (4, 6), "the exact control fails"),
+    ({"flow": ["a", "b", "c"], "random": ["a", "a", None], "linear": "a"}, (2, 6), "undecided, it depends on the missing images")])  # fmt: skip
 def test_the_fixed_verdicts(weak, exact, verdict):
     out = result(NONE, weak, exact)
     assert out["verdict"].startswith(verdict) and out["exact control"]["recognizable"] == exact[1]
-    assert out["arms"]["flow"]["pairs"] == 12 and len(out["matched seed"]["weak"]["flow"]) == 4
+    assert out["arms"]["flow"]["pairs"] == 10 and len(out["matched seed"]["weak"]["flow"]) == 4

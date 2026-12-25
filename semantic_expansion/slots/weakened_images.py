@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import hashlib
+import itertools
 import json
 import statistics
 import sys
@@ -35,6 +36,8 @@ GAIN = 2**-8
 FULL, WEAK = "full", "weak"
 CODED = (EXACT, POINT, FLOW, RANDOM)
 PASS, GAINED, LOST, MORE = 5, 3, 1, 3
+# The time limit stopped the run before these images: code and image seed.
+MISSING = (("797.flow-1", 2112), ("797.random-1", 2112), ("797.flow-2", 2113), ("797.random-2", 2113))
 
 
 def category_rows(text, prompt: str) -> slice:
@@ -124,7 +127,7 @@ def pack(runs: Path, target: Path, plan: Mapping, geometry: Mapping, size: int =
                 key = f"{r['prompt_id']}.s{r['seed']}.{strength}"
                 rows.append((folder / r["path"], r["sha256"], key))
                 code[key] = r["prompt_id"]
-    if len({k for _, _, k in rows}) != 84:
+    if len({k for _, _, k in rows}) != 84 - len(MISSING):
         raise ValueError(f"{len(rows)} images are not all images of the comparison")
     digest = control_images.blind(rows, runs / RUN_ID, target, plan["evaluation"]["image_seeds"][0], {k: plan["categories"][c.split(".")[0]]["prompt"] for k, c in code.items()}, size)
     key = json.loads((runs / RUN_ID / "key.json").read_text())
@@ -171,9 +174,8 @@ def score(first: Sequence[Mapping], second: Sequence[Mapping], key: Mapping, pla
     marks = {"valid": lambda r: r["kind"] is not None, "goal recognizable": lambda r: r["goal recognizable"] == "yes", "goal named without help": lambda r: r["named goal"], "goal form correct": lambda r: r["goal form"] == "correct", "form correct": lambda r: r["morphology"] == "correct", "category right": lambda r: r["in_category"] == "yes", "no hybrid": lambda r: not r["hybrid"], "not invented": lambda r: not r["invented"], "no defect": lambda r: not r["defect"], "good quality": lambda r: r["quality"] == "good"}
     out: dict = {"arms": {}, "images": {}}
     for arm in CODED:
-        pairs = list(zip(part(arm, FULL), part(arm, WEAK), strict=True))
-        if any(a["code"] != b["code"] or a["seed"] != b["seed"] for a, b in pairs):
-            raise ValueError("the pairs do not match")
+        weak = {(r["code"], r["seed"]): r for r in part(arm, WEAK)}
+        pairs = [(r, weak[r["code"], r["seed"]]) for r in part(arm, FULL) if (r["code"], r["seed"]) not in MISSING]
         out["arms"][arm] = {"pairs": len(pairs), **{n: {FULL: sum(map(f, (a for a, _ in pairs))), WEAK: sum(map(f, (b for _, b in pairs))), "gained": [b["code"] for a, b in pairs if f(b) and not f(a)], "lost": [b["code"] for a, b in pairs if f(a) and not f(b)]} for n, f in marks.items()}}
         for a, b in pairs:
             out["images"][a["code"]] = {"goal": a["goal"], "ratio": geometry["states"][a["code"]]["ratio"], **{s: {k: r[k] for k in ("image_id", "identity", "level", "kind", "goal recognizable", "in_category", "hybrid", "invented", "defect", "morphology", "quality")} for s, r in ((FULL, a), (WEAK, b))}}
@@ -186,12 +188,27 @@ def score(first: Sequence[Mapping], second: Sequence[Mapping], key: Mapping, pla
     out["matched seed"] = {s: {a: [r["kind"] for r in part(a, FULL if a == GENERIC else s, None, seed)] for a in (GENERIC, POINT, FLOW, RANDOM)} for s in (FULL, WEAK)}
     exact, net = out["arms"][EXACT]["goal recognizable"], lambda a: len(out["arms"][a]["valid"]["gained"]) - len(out["arms"][a]["valid"]["lost"])  # noqa: E731
     out["exact control"] = {"recognizable": exact[WEAK], "recovered": len(exact["gained"]), "lost": len(exact["lost"]), "passes": exact[WEAK] >= PASS and len(exact["gained"]) >= GAINED and len(exact["lost"]) <= LOST}
-    better = lambda a, b: clean_images.better(three[a], three[b])  # noqa: E731
-    weak = {a: f"{a}, {WEAK}" for a in (FLOW, RANDOM)}
-    out["interaction"] = {"net valid images": {a: net(a) for a in CODED}, "flow better than random": better(weak[FLOW], weak[RANDOM]), "flow better than generic": better(weak[FLOW], GENERIC), "random better than generic": better(weak[RANDOM], GENERIC), "anchor works well": out["arms"][POINT]["valid"][WEAK] >= 3}
-    i = out["interaction"]
-    i["flow gains more"] = net(FLOW) - net(RANDOM) >= MORE and i["flow better than random"]
-    out["verdict"] = conclude(out["exact control"]["passes"], i["flow gains more"], i["flow better than generic"], i["random better than generic"], i["anchor works well"])
+    point = out["arms"][POINT]["valid"][WEAK] >= 3
+    seen = {a: {c: [r["kind"] for r in part(a, WEAK, c)] for c in plan["categories"]} for a in (FLOW, RANDOM)}
+    before = {(r["code"], r["seed"]): r["kind"] is not None for a in (FLOW, RANDOM) for r in part(a, FULL)}
+
+    def judge(filled: Mapping[tuple[str, int], str | None]) -> dict:
+        """The comparisons if the missing images showed ``filled``."""
+        kinds, gain = {a: {c: list(v) for c, v in x.items()} for a, x in seen.items()}, {a: net(a) for a in seen}
+        for (code, seed), kind in filled.items():
+            c, arm = code.split("-")[0].split(".")
+            kinds[arm][c].append(kind)
+            gain[arm] += (kind is not None) - before[code, seed]
+        flow_random = clean_images.better(kinds[FLOW], kinds[RANDOM])
+        return {"flow better than random": flow_random, "flow better than generic": clean_images.better(kinds[FLOW], three[GENERIC]), "random better than generic": clean_images.better(kinds[RANDOM], three[GENERIC]), "flow gains more": gain[FLOW] - gain[RANDOM] >= MORE and flow_random}
+
+    # Every missing image can show nothing valid, a new kind, or a kind that its arm shows already.
+    ways = [(None, f"new {i}", next((k for k in seen[code.split("-")[0].split(".")[1]][code.split(".")[0]] if k), None)) for i, (code, _) in enumerate(MISSING)]
+    cases = [judge(dict(zip(MISSING, x))) for x in itertools.product(*ways)]
+    out["interaction"] = {"net valid images": {a: net(a) for a in CODED}, "anchor works well": point, **{k: next(iter(v)) if len(v) == 1 else "depends on the missing images" for k in cases[0] for v in [{c[k] for c in cases}]}}
+    verdicts = {conclude(out["exact control"]["passes"], c["flow gains more"], c["flow better than generic"], c["random better than generic"], point) for c in cases}
+    out["verdict"] = verdicts.pop() if len(verdicts) == 1 else "undecided, it depends on the missing images"
+    out["possible verdicts"] = sorted({conclude(out["exact control"]["passes"], c["flow gains more"], c["flow better than generic"], c["random better than generic"], point) for c in cases})
     return out
 
 
