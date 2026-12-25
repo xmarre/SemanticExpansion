@@ -1,6 +1,6 @@
 # Protocol: does a flow settle on one kind if it forecasts the clean code?
 
-**Status: fixed before the training.** Code: `semantic_expansion/slots/clean.py`. Stored codes only: no images, no new text, no encoder pass. At most 5 GPU minutes with loading and evaluation, the runner stops at 4.5. 25 reserved categories stay unread.
+**Status: done, [result](../results/krea2-clean-code.md). Fixed before the training.** Code: `semantic_expansion/slots/clean.py`. Stored codes only: no images, no new text, no encoder pass. At most 5 GPU minutes with loading and evaluation, the runner stops at 4.5. 25 reserved categories stay unread.
 
 The codes of the saved flows lie between kinds, also on their training categories: at most 1.2% of the answers are listed and clear, exact codes 74% ([result](../results/krea2-neutral-references.md)). Question: does the form of the forecast cause this?
 

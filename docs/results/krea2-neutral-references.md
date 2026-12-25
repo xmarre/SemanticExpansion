@@ -132,6 +132,8 @@ A candidate for the missing decision is visible in the code (`choice.Flow`): the
 
 ## Recommended next experiment
 
+**Done: [clean-code prediction](krea2-clean-code.md).**
+
 **One matched training that tests the decision, judged first on training categories.** The residual flow stays, with two changes in separate arms:
 
 1. The network forecasts the clean code instead of the velocity. Targets as before.
