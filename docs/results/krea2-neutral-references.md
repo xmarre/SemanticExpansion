@@ -84,7 +84,7 @@ The same networks, prompts and seeds, 60 unseen categories, 5 answers each, blin
 | Residual flow | 31% | 19% | |
 | Linear map | 30% | 15% | |
 
-The present flow stays near trained kinds, so its value did not change (−0.01 [−0.06, 0.04]). The residual flow gained 0.23 [0.13, 0.32], the random residuals 0.29, the map's point 0.45. The order of the nine selectors is similar for the valid share (rank correlation 0.88) and less so for different valid kinds (0.60). Draws by similarity move from the sixth to the third place in the valid share and to the first place in different valid kinds.
+The present flow stays near trained kinds, so its value did not change (−0.01 [−0.06, 0.04]). The residual flow gained 0.23 [0.13, 0.32], the random residuals 0.29, the map's point 0.45. The order of the nine selectors is similar for the valid share (rank correlation 0.88) and less so for different valid kinds (0.60). Draws by similarity move from the fifth to the third place in the valid share and to the first place in different valid kinds.
 
 **Older values from the clean stored codes have the same fault.** This concerns the [selector comparison](krea2-selector-comparison.md) and the [relation reading](../architecture/relation-supervision.md). Values near the training kinds are little affected, values of the linear map much. They were not computed again.
 
