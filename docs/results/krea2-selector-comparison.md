@@ -135,11 +135,13 @@ Mixtures of two real states of equal length, dev names:
 | Quantization | Limit of the three structured arms |
 | Choice (flow) | Limit of the flow. Objective, random draw and training length are not separated |
 | Reader | Not the limit of the flow |
-| Clarity limit | A stand-in. No image has tested codes of a selector |
+| Clarity limit | A stand-in. The later [image test](krea2-flow-images.md) shows valid kinds from codes above the limit |
 
 **A transformation that keeps the pretrained geometry is the better base for localization.** It cannot choose alone: a mean of kinds is no kind. A choice also needs something that tells a kind from a point between kinds. Training kinds can teach this only for themselves. For new kinds, it must come from a pretrained model.
 
 ## Recommendation: images of the saved flow outputs, before another selector
+
+**Done in a changed design: [result](krea2-flow-images.md).** The text below is the proposal before the run.
 
 **Question: does the image model itself turn such a state into one valid kind?** If yes, the clarity limit asks for too much. If it draws mixtures or the usual picture, a choice with its own commitment is needed.
 

@@ -1,6 +1,6 @@
 # Protocol: what does Krea 2 Turbo draw from the saved codes of the flow selector?
 
-**Status: fixed before the first image.** Plan: [`flow-images.json`](../../experiments/flow-images.json). Code: `semantic_expansion/slots/flow_images.py`. Exploratory. One run, 60 images, at most 12 GPU minutes with loading. No training.
+**Status: done, [result](../results/krea2-flow-images.md). The text below was fixed before the first image.** Plan: [`flow-images.json`](../../experiments/flow-images.json). Code: `semantic_expansion/slots/flow_images.py`. Exploratory. One run, 60 images, at most 12 GPU minutes with loading. No training.
 
 ## Questions
 
