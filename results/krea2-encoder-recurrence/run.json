@@ -1,0 +1,88 @@
+{
+ "code": [
+  "227b6d894d739145cea07f9df9e378a0be394823",
+  false
+ ],
+ "limit in seconds, from the start of the process": 110.0,
+ "stopped": null,
+ "seconds": {
+  "started": 2.0,
+  "encoder loaded": 6.7,
+  "place of the rows chosen on training categories": 7.5,
+  "feedback rows of 132 categories at 4 temperatures": 36.7,
+  "6218 sequences of real tokens read behind the prompt": 41.5,
+  "rows at T = 0.25 read behind the prompt": 44.6,
+  "rows at T = 1 read behind the prompt": 47.7,
+  "rows at T = 1.5 read behind the prompt": 50.9,
+  "rows at T = 2.5 read behind the prompt": 54.1,
+  "interventions on the subset": 59.8,
+  "codes saved": 59.9,
+  "end": 60.9
+ },
+ "peak allocated gb": 22.13,
+ "embedding matrix": {
+  "rows": 151936,
+  "width": 2560,
+  "precision": "torch.bfloat16",
+  "rows that belong to a token": 151669,
+  "end tokens, never part of a row": [
+   198,
+   151643,
+   151645
+  ],
+  "median length of a row": 1.1055,
+  "setting for one shared matrix": null,
+  "own output matrix loaded": false
+ },
+ "place of the rows": {
+  ",": {
+   "answers": 256,
+   "nearest kind as for the usual spelling": 0.8125,
+   "and clear": 0.2461,
+   "cosine to the usual spelling": 0.8589
+  },
+  ", ": {
+   "answers": 256,
+   "nearest kind as for the usual spelling": 0.8477,
+   "and clear": 0.2773,
+   "cosine to the usual spelling": 0.8845
+  }
+ },
+ "chosen place": ", ",
+ "subset": [
+  101,
+  149,
+  196,
+  210,
+  266,
+  280,
+  372,
+  390,
+  459,
+  520,
+  524,
+  528,
+  532,
+  545,
+  548,
+  551,
+  559,
+  561,
+  575,
+  579,
+  591,
+  595,
+  656,
+  776,
+  803,
+  942,
+  948,
+  1005,
+  1064,
+  1082,
+  1175,
+  1180
+ ],
+ "wall time in seconds, process start to exit": 61.7,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell"
+}
