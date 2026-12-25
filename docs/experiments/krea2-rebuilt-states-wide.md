@@ -1,6 +1,6 @@
 # Protocol: for which unseen names does Krea 2 Turbo draw the kind from a rebuilt state?
 
-**Status: fixed before the first image.** Plan: [`rebuilt-states-wide.json`](../../experiments/rebuilt-states-wide.json). Code: `semantic_expansion/slots/rebuilt_wide.py`.
+**Status: done. Fixed before the first image. [Result](../results/krea2-rebuilt-states-wide.md).** Plan: [`rebuilt-states-wide.json`](../../experiments/rebuilt-states-wide.json). Code: `semantic_expansion/slots/rebuilt_wide.py`.
 
 ## Questions
 
