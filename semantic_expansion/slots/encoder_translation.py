@@ -599,7 +599,7 @@ def judge_named(found: Mapping, names, plan, valid: Callable) -> dict:
     out: dict = {}
     for a, v in {**found["codes"], "exact codes": found["exact codes"]}.items():
         good = [valid(r["category"], names[k], k)[0] == "V" for r, k in zip(rows, v["nearest"])]
-        one = lambda i: {"exact kind": v["rank"][i] == 0, "among the first five": v["rank"][i] < 5, "nearest kind valid": good[i], "clear": v["ratio"][i] <= plan["clear"], "exact and clear": v["rank"][i] == 0 and v["ratio"][i] <= plan["clear"], "ratio": v["ratio"][i]} | ({n: v[n][i] for n in ("distance to the own reference", "distance to the stored code", "first among all with this first token", "first among these in the category") if v[n][i] is not None} if "distance to the stored code" in v else {})  # noqa: E731, B023
+        one = lambda i: {"exact kind": v["nearest"][i] == rows[i]["kind"], "among the first five": v["rank"][i] < 5, "nearest kind valid": good[i], "clear": v["ratio"][i] <= plan["clear"], "exact and clear": v["nearest"][i] == rows[i]["kind"] and v["ratio"][i] <= plan["clear"], "ratio": v["ratio"][i]} | ({n: v[n][i] for n in ("distance to the own reference", "distance to the stored code", "first among all with this first token", "first among these in the category") if v[n][i] is not None} if "distance to the stored code" in v else {})  # noqa: E731, B023
         for cut, f in cuts.items():
             by = defaultdict(lambda: defaultdict(list))
             for i, r in enumerate(rows):
