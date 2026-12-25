@@ -1,6 +1,6 @@
 # Protocol: does the code of a kind follow the encoder's own choice?
 
-**Status: fixed before the run.** Code: `semantic_expansion/slots/encoder_translation.py`. Plan: `experiments/encoder-translation.json`. One run with the frozen text encoder of Krea 2, at most 180 s from process start to exit, loading included. The runner stops at 160 s. No gradient training, no images, no downloads. Preparation, fits and scoring run on the CPU.
+**Status: done, [result](../results/krea2-encoder-translation.md). The text below was fixed before the run.** Code: `semantic_expansion/slots/encoder_translation.py`. Plan: `experiments/encoder-translation.json`. One run with the frozen text encoder of Krea 2, at most 180 s from process start to exit, loading included. The runner stops at 160 s. No gradient training, no images, no downloads. Preparation, fits and scoring run on the CPU.
 
 **Hypothesis.** The frozen encoder makes the choice of a kind. One fixed map translates its state into a stored representation of this kind. The map does not choose.
 

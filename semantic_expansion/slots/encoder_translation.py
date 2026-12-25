@@ -629,13 +629,11 @@ def verdict(value: Mapping, gaps: Mapping, main: str, named: float, plan) -> dic
     return {"seeded": seeded_, "named, unseen categories": "transfers" if named >= rule["exact"] else "does not transfer"}
 
 
-def judge(out: Path, plan, entries) -> dict:
-    load = lambda n: json.loads((out / n).read_text("utf-8"))  # noqa: E731
-    names, notes, run = load("kinds.json"), load("seeded.json"), load("fit.json")
-    label = earlier()
-    for c, own in choice.read_labels(*((out / n).read_text("utf-8").splitlines() for n in ("blind.txt", "letters.txt")), entries).items():
-        label |= {(c, k): v for k, v in own.items()}
-    listed, at = {c: choice.known(e) for c, e in enumerate(entries)}, {}
+def reader_of(out: Path, entries) -> Callable:
+    """The letter of an answer in a category, and the reference that it belongs to."""
+    names, label, listed, at = json.loads((out / "kinds.json").read_text("utf-8")), earlier(), {c: choice.known(e) for c, e in enumerate(entries)}, {}
+    for own in ((c, k, v) for c, found in choice.read_labels(*((out / n).read_text("utf-8").splitlines() for n in ("blind.txt", "letters.txt")), entries).items() for k, v in found.items()):
+        label[own[:2]] = own[2]
     for i, n in enumerate(names):
         at.setdefault(choice.plain(n), i)
 
@@ -649,7 +647,12 @@ def judge(out: Path, plan, entries) -> dict:
         inside = knowledge.find(text, listed[c]) if entries[c]["split"] == "train" else None
         return ("V", kind) if inside else ("?", kind)
 
-    main = run["main fit"]
+    return valid
+
+
+def judge(out: Path, plan, entries) -> dict:
+    load = lambda n: json.loads((out / n).read_text("utf-8"))  # noqa: E731
+    names, notes, main, valid = load("kinds.json"), load("seeded.json"), load("fit.json")["main fit"], reader_of(out, entries)
     found = {"main fit": main, "seeded": {p: judge_seeded([r for r in notes if r["part"] == p], np.load(out / "near.npz"), names, plan, main, valid) for p in dict.fromkeys(r["part"] for r in notes)}, "states": {p: judge_states([r for r in notes if r["part"] == p], plan) for p in dict.fromkeys(r["part"] for r in notes)}, "named": judge_named(load("named.json"), names, plan, valid)}
     part = found["seeded"][UNSEEN]
     return {"verdict": verdict(part["values, last number: categories"], part["differences of the main fit"], main, found["named"]["part"][UNSEEN][main]["exact kind, over categories"][0], plan), **found}

@@ -1,0 +1,422 @@
+{
+ "named requests": {
+  "values": {
+   "two choices, both followed": [
+    0.1737,
+    0.1013,
+    0.2598,
+    48
+   ],
+   "alternative, exact kind": [
+    0.1266,
+    0.066,
+    0.1947,
+    72
+   ],
+   "alternative, among the first five": [
+    0.3974,
+    0.3018,
+    0.4973,
+    72
+   ],
+   "alternative, nearer to it than to the original": [
+    0.6165,
+    0.4947,
+    0.7374,
+    50
+   ],
+   "original kept, exact kind": [
+    0.1847,
+    0.1043,
+    0.2689,
+    69
+   ],
+   "all seeds, nearest kind valid": [
+    0.763,
+    0.701,
+    0.822,
+    132
+   ],
+   "all seeds, different valid nearest kinds": [
+    2.0758,
+    1.8258,
+    2.3333,
+    132
+   ],
+   "different valid answers translated": [
+    0.4697,
+    0.3561,
+    0.5833,
+    132
+   ]
+  },
+  "random pairing": [
+   0.0513,
+   0.0297,
+   0.0758,
+   48
+  ],
+  "above random pairing": [
+   0.1224,
+   0.0578,
+   0.1989,
+   48
+  ],
+  "alternative, exact kind, above the unchanged answer": [
+   0.0308,
+   -0.0069,
+   0.0739,
+   72
+  ]
+ },
+ "own answers": {
+  "values": {
+   "two choices, both followed": [
+    0.0933,
+    0.0369,
+    0.1617,
+    48
+   ],
+   "alternative, exact kind": [
+    0.0185,
+    0.0,
+    0.0509,
+    72
+   ],
+   "alternative, among the first five": [
+    0.0677,
+    0.0153,
+    0.128,
+    72
+   ],
+   "alternative, nearer to it than to the original": [
+    0.5133,
+    0.39,
+    0.6367,
+    50
+   ],
+   "original kept, exact kind": [
+    0.0145,
+    0.0,
+    0.0435,
+    69
+   ],
+   "all seeds, nearest kind valid": [
+    0.0743,
+    0.0353,
+    0.1198,
+    132
+   ],
+   "all seeds, different valid nearest kinds": [
+    0.2045,
+    0.1212,
+    0.303,
+    132
+   ],
+   "different valid answers translated": [
+    0.053,
+    0.0152,
+    0.0909,
+    132
+   ]
+  },
+  "random pairing": [
+   0.044,
+   0.0229,
+   0.0678,
+   48
+  ],
+  "above random pairing": [
+   0.0493,
+   0.0048,
+   0.1043,
+   48
+  ],
+  "alternative, exact kind, above the unchanged answer": [
+   0.0185,
+   0.0,
+   0.0509,
+   72
+  ]
+ },
+ "named requests and own answers": {
+  "values": {
+   "two choices, both followed": [
+    0.1658,
+    0.0886,
+    0.2524,
+    48
+   ],
+   "alternative, exact kind": [
+    0.1233,
+    0.0649,
+    0.1891,
+    72
+   ],
+   "alternative, among the first five": [
+    0.3666,
+    0.271,
+    0.4653,
+    72
+   ],
+   "alternative, nearer to it than to the original": [
+    0.5939,
+    0.4695,
+    0.7173,
+    50
+   ],
+   "original kept, exact kind": [
+    0.1935,
+    0.1157,
+    0.2777,
+    69
+   ],
+   "all seeds, nearest kind valid": [
+    0.7256,
+    0.6603,
+    0.7872,
+    132
+   ],
+   "all seeds, different valid nearest kinds": [
+    1.9621,
+    1.7348,
+    2.2045,
+    132
+   ],
+   "different valid answers translated": [
+    0.4697,
+    0.3561,
+    0.5833,
+    132
+   ]
+  },
+  "random pairing": [
+   0.0499,
+   0.0288,
+   0.0727,
+   48
+  ],
+  "above random pairing": [
+   0.1159,
+   0.0546,
+   0.1878,
+   48
+  ],
+  "alternative, exact kind, above the unchanged answer": [
+   0.0236,
+   -0.0363,
+   0.0864,
+   72
+  ]
+ },
+ "named requests, relative": {
+  "values": {
+   "two choices, both followed": [
+    0.1493,
+    0.0772,
+    0.2349,
+    48
+   ],
+   "alternative, exact kind": [
+    0.0789,
+    0.0333,
+    0.1353,
+    72
+   ],
+   "alternative, among the first five": [
+    0.2647,
+    0.1789,
+    0.3557,
+    72
+   ],
+   "alternative, nearer to it than to the original": [
+    0.6334,
+    0.5147,
+    0.7483,
+    50
+   ],
+   "original kept, exact kind": [
+    0.0736,
+    0.0283,
+    0.1291,
+    69
+   ],
+   "all seeds, nearest kind valid": [
+    0.6884,
+    0.6259,
+    0.7483,
+    132
+   ],
+   "all seeds, different valid nearest kinds": [
+    2.0606,
+    1.8258,
+    2.2955,
+    132
+   ],
+   "different valid answers translated": [
+    0.3864,
+    0.2879,
+    0.4848,
+    132
+   ]
+  },
+  "random pairing": [
+   0.0594,
+   0.0311,
+   0.0941,
+   48
+  ],
+  "above random pairing": [
+   0.0898,
+   0.0365,
+   0.1545,
+   48
+  ],
+  "alternative, exact kind, above the unchanged answer": [
+   0.0115,
+   -0.0539,
+   0.0802,
+   72
+  ]
+ },
+ "own answers, relative": {
+  "values": {
+   "two choices, both followed": [
+    0.0096,
+    0.0014,
+    0.0204,
+    48
+   ],
+   "alternative, exact kind": [
+    0.0797,
+    0.0273,
+    0.1412,
+    72
+   ],
+   "alternative, among the first five": [
+    0.2669,
+    0.1817,
+    0.36,
+    72
+   ],
+   "alternative, nearer to it than to the original": [
+    0.5474,
+    0.4237,
+    0.6707,
+    50
+   ],
+   "original kept, exact kind": [
+    0.0808,
+    0.0277,
+    0.1443,
+    69
+   ],
+   "all seeds, nearest kind valid": [
+    0.7753,
+    0.7124,
+    0.8329,
+    132
+   ],
+   "all seeds, different valid nearest kinds": [
+    1.2879,
+    1.1439,
+    1.4318,
+    132
+   ],
+   "different valid answers translated": [
+    0.2727,
+    0.197,
+    0.3561,
+    132
+   ]
+  },
+  "random pairing": [
+   0.0198,
+   0.0067,
+   0.0364,
+   48
+  ],
+  "above random pairing": [
+   -0.0102,
+   -0.0248,
+   -0.0002,
+   48
+  ],
+  "alternative, exact kind, above the unchanged answer": [
+   0.0265,
+   -0.0034,
+   0.0694,
+   72
+  ]
+ },
+ "named requests and own answers, relative": {
+  "values": {
+   "two choices, both followed": [
+    0.0074,
+    0.0002,
+    0.0198,
+    48
+   ],
+   "alternative, exact kind": [
+    0.0671,
+    0.0208,
+    0.1238,
+    72
+   ],
+   "alternative, among the first five": [
+    0.2648,
+    0.1789,
+    0.359,
+    72
+   ],
+   "alternative, nearer to it than to the original": [
+    0.5667,
+    0.4423,
+    0.6867,
+    50
+   ],
+   "original kept, exact kind": [
+    0.087,
+    0.029,
+    0.1594,
+    69
+   ],
+   "all seeds, nearest kind valid": [
+    0.7708,
+    0.7053,
+    0.83,
+    132
+   ],
+   "all seeds, different valid nearest kinds": [
+    1.0758,
+    0.9697,
+    1.1894,
+    132
+   ],
+   "different valid answers translated": [
+    0.2348,
+    0.1667,
+    0.303,
+    132
+   ]
+  },
+  "random pairing": [
+   0.0055,
+   0.001,
+   0.0112,
+   48
+  ],
+  "above random pairing": [
+   0.0019,
+   -0.0048,
+   0.0116,
+   48
+  ],
+  "alternative, exact kind, above the unchanged answer": [
+   0.0139,
+   0.0,
+   0.0417,
+   72
+  ]
+ }
+}

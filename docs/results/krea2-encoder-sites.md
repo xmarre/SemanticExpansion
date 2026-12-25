@@ -107,6 +107,8 @@ The same pattern appeared at the last request token at layer 26 ([result](krea2-
 
 ## Recommendation
 
+**Done: [result](krea2-encoder-translation.md).** Named requests transfer to unseen categories, the encoder's own seeded choice is not followed.
+
 **Test the missing step alone: can the answer state of the encoder be translated into the code of a kind, for categories the translation never saw? Not authorized.** No images. At most 3 GPU minutes with loading, with two closed-form fits and no gradient training.
 
 - **Input:** the last request row after layers 32 and 35. **Target:** the stored 512-value code of the kind's name rows, for which a reader to Krea 2 exists.
