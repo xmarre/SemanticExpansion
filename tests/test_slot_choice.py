@@ -115,9 +115,10 @@ def test_the_rule_equals_the_earlier_rule_and_needs_no_length():
     assert states.shape[:2] == (len(rows), int(d.counts.max())) and set(counts.tolist()) <= set(d.counts.tolist())
 
 
-@pytest.mark.parametrize("name", list(choice.ARMS))
+@pytest.mark.parametrize("name", list(choice.ARMS | choice.EXTRA))
 def test_every_arm_learns_and_a_seed_is_repeatable(name, monkeypatch):
     monkeypatch.setattr(choice, "ARMS", {"A 2x128": (2, 16), "A 6x64": (6, 8), "B flow": None})
+    monkeypatch.setattr(choice, "EXTRA", {"A 6x64" + choice.MAPPED: (6, 8)})
     d = data(3.0, 0.2)
     arm = choice.Arm(name, d, SMALL, 200)
     first = []
@@ -126,7 +127,7 @@ def test_every_arm_learns_and_a_seed_is_repeatable(name, monkeypatch):
         if step in (19, 199):
             first.append((arm.choice.mean(), arm.reader.mean()))
     assert first[1][0] < first[0][0] and first[1][1] < first[0][1]
-    x = d.place[d.of("near", 0)]
+    x = torch.tensor(d.of("near", 0))
     a, b = arm.codes(x, 4), arm.codes(x, 4)
     assert torch.equal(a, b) and a.shape == (8, 4, WIDE) and not torch.allclose(a[:, 0], a[:, 1])
     assert arm.read(a.flatten(0, 1)).shape == (32, loop.ROWS, DIM)
@@ -140,6 +141,60 @@ def test_a_verdict_needs_every_part():
     assert choice.verdict(good, best, settings)["passed"]
     for change in ({"own prompt": row(0.07, 3.0)}, {"other prompt": row(0.06, 1.0)}, {"own prompt": row(0.1, 1.5)}):
         assert not choice.verdict(good | {"far": good["far"] | change}, best, settings)["passed"]
+
+
+def test_the_linear_map_never_saw_the_category_that_it_forecasts():
+    d = data(3.0, 0.2)
+    context, place = choice.mapped(d)
+    before = context.clone(), place.clone()
+    owner = d.category[torch.stack([r[0] for r in d.rows])]
+    c = int(owner[0])
+    # Other kinds in the list of one category must not change what this category gets.
+    i = int((owner == c).nonzero()[0])
+    d.rows[i] = torch.tensor([int((d.category == c).nonzero()[0])])
+    after = choice.mapped(d)
+    assert torch.allclose(after[0][owner == c], before[0][owner == c], atol=1e-4) and torch.allclose(after[1][c], before[1][c], atol=1e-4)
+    assert not torch.allclose(after[0], before[0], atol=1e-4)
+
+
+def test_an_outcome_is_passed_failed_or_undecided():
+    settings = choice.load_plan()
+    row = lambda c, good: {"category": c, "clean listed": good, "clean ratio": 0.1}  # noqa: E731
+
+    def parts(own: float, other: float, copy: float, spread: float = 0.0) -> dict:
+        out = {}
+        for split in ("near", "far"):
+            for name, value in ((("arm", "r", split, "own prompt"), own), (("arm", "r", split, "other prompt"), other), (("copy", "stored states", split, "own prompt"), copy), (("perfect choice", "exact states", split, "own prompt"), 0.8)):
+                out[name] = [row(c, k < 100 * (value + (spread if c % 2 else -spread) * (name[0] == "arm" and name[3] == "own prompt"))) for c in range(20) for k in range(100)]
+        return out
+
+    found = lambda *a: (x := choice.outcome(parts(*a), ("arm", "r"), settings))["choice"] + ", " + x["against a copy"]  # noqa: E731
+    assert found(0.5, 0.1, 0.2) == "passed, better" and found(0.1, 0.0, 0.2) == "failed, worse"
+    assert found(0.21, 0.0, 0.2, 0.2) == "undecided, undecided"
+
+
+def test_a_released_comparison_skips_the_rank_test(tmp_path, monkeypatch):
+    s, bank, relative, codes = world(3.0, 0.2)
+    learned_feedback.save_states(s, tmp_path / "states.pt")
+    torch.save({"mean": relative.mean, "std": relative.std, "basis": relative.basis}, tmp_path / "relative.pt")
+    torch.save({"512": codes}, tmp_path / "inputs.pt")
+    monkeypatch.setattr(choice.widths, "bank_of", lambda *a: bank)
+    monkeypatch.setattr(choice, "present", lambda *a: [])
+    monkeypatch.setattr(choice, "ARMS", {"A 6x64": (6, 8)})
+    monkeypatch.setattr(choice, "EXTRA", {"A 6x64" + choice.MAPPED: (6, 8)})
+    monkeypatch.setattr(choice, "load_plan", lambda *_: replace(SMALL, check={"trained": 0.0, "dev": 0.0, "even mixtures": 1.0}))
+    out, gate = tmp_path / "out", tmp_path / "gate.json"
+    gate.write_text(json.dumps({"verdict": {"rank test": "not better than the nearest contexts"}, "commit": "x"}))
+    assert choice.main(["compare", "--base", str(tmp_path), "--widths", str(tmp_path), "--out", str(out), "--device", "cpu", "--reserve", "0", "--gate", str(gate)]) == 0
+    result = json.loads((out / "result.json").read_text())
+    assert result["stopped"] is None and "rank test" not in result and len(result["looks"]) == 2
+    assert result["original verdict"] and set(result["category found"]["near"]) == {"linear map", "A 6x64", "A 6x64" + choice.MAPPED}
+    assert result["category found"]["near"]["linear map"]["first"] >= 0.5
+    with gzip.open(out / "answers.json.gz", "rt") as f:
+        assert all("code ratio" in r and "held by the 4 nearest contexts" in r for r in json.load(f))
+    with pytest.raises(SystemExit):
+        choice.main(["compare", "--base", str(tmp_path), "--widths", str(tmp_path), "--out", str(out), "--device", "cpu", "--gate", str(gate)])
+    assert {v["choice"] for v in result["selection"]["outcomes"].values()} <= {"passed", "failed", "undecided"}
 
 
 def test_a_complete_run_stops_or_judges(tmp_path, monkeypatch):
@@ -162,10 +217,10 @@ def test_a_complete_run_stops_or_judges(tmp_path, monkeypatch):
     assert call("whole", SMALL, "--go-on") == 0
     result = json.loads((tmp_path / "whole" / "result.json").read_text())
     assert result["stopped"] is None and set(result["looks"]) == set(choice.ARMS) and result["timing of the arms"]["steps of each arm"] == 30
-    assert set(result["verdict"]) == {f"{a} | {r}" for a in choice.ARMS for r in ("trained reader", "closed-form rule")}
+    assert set(result["verdict"]) == {f"{a} | {r}" for a in choice.ARMS for r in ("trained reader", "closed-form rule")} | {"copy | stored states"}
     best = result["selection"]["perfect choice"]["near"]
     assert best["valid"] > 0.95 and best["clean valid"] <= best["valid"]
     with gzip.open(tmp_path / "whole" / "answers.json.gz", "rt") as f:
         rows = json.load(f)
-    assert len(rows) == 4 * (4 + 8 * 3) * (1 + 3 * 2 * 2)
+    assert len(rows) == 4 * (4 + 8 * 3) * (1 + 2 + 3 * 2 * 2)
     assert set(result["memory"]["exact codes"]) >= {"rule, exact code", "reader, B flow", "pure memory: state of the nearest trained code"}

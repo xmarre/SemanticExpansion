@@ -4,6 +4,8 @@ Everything runs on the stored states of the first training. No encoder, no image
 
 ``run``   checks the limits on perfect answers, ranks kinds with a trained score, and stops there if this fails.
           Otherwise it trains three selectors under equal conditions, each with its own reader, and judges all answers.
+``compare`` trains and judges the selectors without a new rank test. It needs its own release, because the gate of ``run``
+          was missed. Rules: ``docs/experiments/krea2-selector-comparison.md``.
 ``check`` only checks the limits on perfect answers and trains nothing. CPU.
 
 A stored code carries a trace of the prompt after which its name was read. A listed kind of a new category would be found
@@ -36,6 +38,9 @@ from semantic_expansion.slots.selection import unit
 
 PLAN = contract.ROOT / "experiments" / "selector-choice.json"
 ARMS = {"A 2x128": (2, 128), "A 6x64": (6, 64), "B flow": None}
+MAPPED = " after the linear map"  # an arm with this ending reads the output of the linear map, not the expectation
+EXTRA = {"A 6x64" + MAPPED: (6, 64)}
+EARLY = (60, 125)  # shown for compare, they never choose
 LOOKS = (250, 500, 1000, 2000, 4000, 8000, 12000, 16000)
 SPLITS = ("train", "dev", "near", "far")
 SHORT = 64
@@ -252,6 +257,33 @@ def interval(values: Sequence[float], draws: int = 4000, seed: int = 0) -> list[
 def compared(a: Mapping[int, float], b: Mapping[int, float]) -> dict:
     change = [a[c] - b[c] for c in a]
     return {"difference": round(statistics.mean(change), 4), "interval": interval(change), "categories": len(change)}
+
+
+def linear_map(context: torch.Tensor, target: torch.Tensor, ridge: float) -> Callable[[torch.Tensor], torch.Tensor]:
+    f = torch.cat([context, torch.ones(len(context), 1, device=context.device)], 1)
+    square = (f.T @ f).double()
+    w = torch.linalg.solve(square + ridge * square.diagonal().mean() * torch.eye(len(square), device=f.device, dtype=torch.float64), (f.T @ target).double()).float()
+    return lambda x: unit(x @ w[:-1] + w[-1])
+
+
+def mapped(d: Data, ridge: float = 0.01, folds: int = 10) -> tuple[torch.Tensor, torch.Tensor]:
+    """The expectation of every training context and of every category as the mean code that the linear map forecasts.
+
+    The map fits its own training contexts too well. A selector would learn from better inputs than a new category
+    gives. So every training category gets the forecast of a map that did not see this category."""
+    middle = unit(torch.stack([d.x[r.to(d.device)].mean(0) for r in d.rows]))
+    owner = d.category[torch.stack([r[0] for r in d.rows]).to(d.device)]
+    own = owner.unique()
+    fold = torch.full((len(d.place),), -1, device=d.device)
+    fold[own[torch.randperm(len(own), generator=torch.Generator().manual_seed(9)).to(d.device)]] = torch.arange(len(own), device=d.device) % folds
+    context, place = torch.zeros(len(d.context), d.x.shape[1], device=d.device), linear_map(d.context, middle, ridge)(d.place)
+    for k in range(folds):
+        mine = fold[owner] == k
+        if mine.any():
+            forecast = linear_map(d.context[~mine], middle[~mine], ridge)
+            context[mine], place[fold == k] = forecast(d.context[mine]), forecast(d.place[fold == k])
+    scale = context.shape[1] ** 0.5
+    return context * scale, place * scale
 
 
 def nearest_contexts(d: Data, query: torch.Tensor, most: int) -> tuple[torch.Tensor, torch.Tensor]:
@@ -514,6 +546,21 @@ def identify(d: Data, states: torch.Tensor, counts: torch.Tensor | None = None, 
     return found | {"ratio": found["distance"] / found["other"].clamp_min(1e-9)}
 
 
+def code_view(d: Data, codes: torch.Tensor, without: torch.Tensor | None = None, part: int = 4096) -> tuple[torch.Tensor, torch.Tensor]:
+    """Nearest kind of a code itself, before any reader, and its distance as a part of the distance to the next kind."""
+    kind, ratio = [], []
+    for k in range(0, len(codes), part):
+        near = codes[k : k + part] @ d.x.T
+        if without is not None:
+            near = near.masked_fill(without[k : k + part, None] == d.category[None], -2)
+        best = torch.full((len(near), d.kinds), -2.0, device=d.device).scatter_reduce_(1, d.number.expand(len(near), -1), near, "amax")
+        value, at = best.topk(2, 1)
+        away = (2 - 2 * value).clamp_min(0).sqrt()
+        kind.append(at[:, 0])
+        ratio.append(away[:, 0] / away[:, 1].clamp_min(1e-6))
+    return torch.cat(kind), torch.cat(ratio)
+
+
 def own_distance(d: Data, states: torch.Tensor, counts: torch.Tensor, rows: torch.Tensor) -> torch.Tensor:
     out = torch.empty(len(states), device=d.device)
     for m in counts.unique().tolist():
@@ -537,16 +584,18 @@ class Arm:
         torch.manual_seed(seed)
         self.g = torch.Generator(device).manual_seed(seed)
         known = d.x[torch.cat(d.rows).unique().to(device)]
-        size, form = d.x.shape[1], ARMS[name]
+        size, form = d.x.shape[1], (ARMS | EXTRA)[name]
+        self.context, self.place = mapped(d) if name.endswith(MAPPED) else (d.context, d.place)
+        self.levels = form[0] if form else 0
         if form:
             middle = known.mean(0)
             book = selection.Codebook(size, *form).to(device).fit(known - middle, torch.Generator(device).manual_seed(seed))
             self.entries = torch.cat([book.write(x - middle) for x in d.x.split(2048)])
             self.written = unit(book.read(self.entries) + middle)
-            model = selection.DiscreteSelector(d.context.shape[1], book, settings.width, settings.dropout, middle)
+            model = selection.DiscreteSelector(self.context.shape[1], book, settings.width, settings.dropout, middle)
         else:
             self.entries, self.written = None, d.x
-            model = Flow(d.context.shape[1], known.mean(0), known.std(0).clamp_min(1e-4), settings.width, settings.dropout)
+            model = Flow(self.context.shape[1], known.mean(0), known.std(0).clamp_min(1e-4), settings.width, settings.dropout)
         self.choice = Trainer(model.to(device), settings, steps, device)
         self.reader = Trainer(Reader(size, d.states.shape[2], settings.width).to(device), settings, steps, device)
         self.kept: dict[int, tuple[dict, dict]] = {}
@@ -565,9 +614,9 @@ class Arm:
         rows = d.choices[c].gather(1, (torch.rand(z.batch, z.targets, generator=g, device=d.device) * d.choice_count[c][:, None]).long())
         model = self.choice.model
         if self.entries is None:
-            self.choice.step(model.loss(d.context[c], d.x[rows], g))
+            self.choice.step(model.loss(self.context[c], d.x[rows], g))
         else:
-            self.choice.step(model.loss(d.context[c], d.x[rows], torch.ones(rows.shape, device=d.device), self.entries[rows]))
+            self.choice.step(model.loss(self.context[c], d.x[rows], torch.ones(rows.shape, device=d.device), self.entries[rows]))
         names = d.trained_rows[torch.randint(len(d.trained_rows), (z.names,), generator=g, device=d.device)]
         self.reader.step(reader_loss(d, self.reader.model(self.noisy(self.written[names])), names))
         self.taken += 1
@@ -583,8 +632,10 @@ class Arm:
             self.reader.average.copy.load_state_dict(self.kept[reader][1])
 
     @torch.no_grad()
-    def codes(self, context: torch.Tensor, seeds: int) -> torch.Tensor:
-        model, size = self.choice.average.copy, self.d.x.shape[1] if self.entries is None else ARMS[self.name][0]
+    def codes(self, categories: torch.Tensor, seeds: int) -> torch.Tensor:
+        """One code for each seed after the prompts of these categories."""
+        context = self.place[categories]
+        model, size = self.choice.average.copy, self.d.x.shape[1] if self.entries is None else self.levels
         first = train.FIRST_EVALUATION_SEED
         draw = torch.randn if self.entries is None else torch.rand
         numbers = torch.stack([draw(size, generator=torch.Generator().manual_seed(first + i)) for i in range(seeds)]).to(context)
@@ -647,28 +698,66 @@ def memory(d: Data, settings: Settings, arms: Mapping[str, Arm], rule: Rule) -> 
             out[f"reader, {arm.name}"][name]["distance of the answer to the state of the nearest trained code"] = round(float(own_distance(d, made, fixed(rows), stored).median()), 4)
             if arm.entries is not None:
                 out.setdefault(f"rule, written code, {arm.name}", {})[name] = restored(d, settings, *rule(arm.written[rows]), rows)
+                out.setdefault(f"code itself, written, {arm.name}", {})[name] = code_answer(d, arm.written[rows], rows)
+        out.setdefault("code itself, exact, own prompt left out", {})[name] = code_answer(d, d.x[rows], rows)
+    return {"exact codes": out, "between two trained kinds of a category": between(d, settings, arms, rule, parts["trained names"], d.trained_rows),
+            "between two new kinds of a category": {k: between(d, settings, arms, rule, parts[k], parts[k]) for k in ("near names", "far names")}, **base}  # fmt: skip
+
+
+def code_answer(d: Data, codes: torch.Tensor, rows: torch.Tensor) -> dict:
+    kind, ratio = code_view(d, codes, d.category[rows])
+    # A kind that only its own prompt holds has no other code.
+    held = torch.tensor([bool(((d.number == d.number[r]) & (d.category != d.category[r])).any()) for r in rows], device=d.device)
+    return {"names with another code": int(held.sum()), "right": round(float((kind == d.number[rows])[held].float().mean()), 4) if held.any() else None, "ratio": round(float(ratio[held].median()), 4) if held.any() else None}
+
+
+def between(d: Data, settings: Settings, arms: Mapping[str, Arm], rule: Rule, first: torch.Tensor, usable: torch.Tensor) -> dict:
+    """Codes on the way between two kinds. ``code itself`` shows how unclear a code is before a reader sees it."""
+    fixed = torch.full((len(first),), loop.ROWS, device=d.device)
     g = torch.Generator().manual_seed(8)
-    first = parts["trained names"]
-    second = d.trained_rows[torch.randint(len(d.trained_rows), (len(first),), generator=g).to(d.device)]
+    second = usable[torch.randint(len(usable), (len(first),), generator=g).to(d.device)]
     # A partner from the same category where one exists: the difficult and usual case.
     for i, r in enumerate(first.tolist()):
-        alike = d.trained_rows[(d.category[d.trained_rows] == d.category[r]) & (d.number[d.trained_rows] != d.number[r])]
+        alike = usable[(d.category[usable] == d.category[r]) & (d.number[usable] != d.number[r])]
         if len(alike):
             second[i] = alike[int(torch.randint(len(alike), (1,), generator=g))]
-    between: dict = {}
+    out: dict = {}
     for share in (0.5, 0.65, 0.8):
         codes = unit(share * d.x[first] + (1 - share) * d.x[second])
-        made = {"rule": rule(codes)} | {f"reader, {a.name}": (a.read(codes), fixed(first)) for a in arms.values()}
+        made = {"rule": rule(codes)} | {f"reader, {a.name}": (a.read(codes), fixed) for a in arms.values()}
         for name, (states, counts) in made.items():
             found = identify(d, states, counts)
             parent = (found["kind"] == d.number[first]) | (found["kind"] == d.number[second])
             clear = found["ratio"] <= settings.limit
-            between.setdefault(name, {})[str(share)] = {"clear": round(float(clear.float().mean()), 4), "clear and one of both": round(float((clear & parent).float().mean()), 4), "clear and a third kind": round(float((clear & ~parent).float().mean()), 4), "ratio": round(float(found["ratio"].median()), 4)}
-    return {"exact codes": out, "between two trained kinds of a category": between, **base}
+            out.setdefault(name, {})[str(share)] = {"clear and a trained kind": round(float((clear & d.known[found["kind"]]).float().mean()), 4), "ratio at most 0.5": round(float((found["ratio"] <= 0.5).float().mean()), 4), "ratio at most 0.25": round(float((found["ratio"] <= 0.25).float().mean()), 4), "clear": round(float(clear.float().mean()), 4), "clear and one of both": round(float((clear & parent).float().mean()), 4), "clear and a third kind": round(float((clear & ~parent).float().mean()), 4), "ratio": round(float(found["ratio"].median()), 4)}
+        kind, ratio = code_view(d, codes)
+        out.setdefault("code itself", {})[str(share)] = {"one of both": round(float(((kind == d.number[first]) | (kind == d.number[second])).float().mean()), 4), "ratio": round(float(ratio.median()), 4)}
+    return out
 
 
 @torch.no_grad()
-def answers(d: Data, name: str, reading: str, prompt: str, split: str, chosen: Sequence[int], states: torch.Tensor, counts: torch.Tensor, seeds: int) -> list[dict]:
+def located(d: Data, points: Mapping[str, tuple[torch.Tensor, torch.Tensor]], split: str) -> dict:
+    """Does a set of codes point to its own category? The rank of this category among all categories of the split.
+
+    Every category stands as the mean clean code of its listed kinds, so no code was read after its own prompt. This is
+    localization only. It says nothing about the choice of one kind."""
+    kinds = Kinds(d)
+    chosen = [c for c in d.of(split, len(d.s.entries)) if len(kinds.clean(c)[0]) > 1]
+    middle = unit(torch.stack([kinds.clean(c)[1].mean(0) for c in chosen]))
+    middle = unit(middle - middle.mean(0))
+    out = {}
+    for name, (where, codes) in points.items():
+        code = dict(zip(where.tolist(), codes))
+        both = [i for i, c in enumerate(chosen) if c in code]
+        x = torch.stack([code[chosen[i]] for i in both])
+        near = unit(x - x.mean(0)) @ middle.T
+        rank = (near > near[torch.arange(len(both)), torch.tensor(both, device=d.device)][:, None]).sum(1).tolist()
+        out[name] = {"categories": len(both), "among": len(chosen), "first": round(statistics.mean(r == 0 for r in rank), 4), "among the first five": round(statistics.mean(r < 5 for r in rank), 4), "median rank": statistics.median(rank)}
+    return out
+
+
+@torch.no_grad()
+def answers(d: Data, name: str, reading: str, prompt: str, split: str, chosen: Sequence[int], states: torch.Tensor, counts: torch.Tensor, seeds: int, codes: torch.Tensor | None = None) -> list[dict]:
     """One row for each category and seed. ``states`` ``(C * S, K, D)`` in this order."""
     where = torch.tensor(chosen, device=d.device).repeat_interleave(seeds)
     full, clean = identify(d, states, counts), identify(d, states, counts, without=where)
@@ -676,10 +765,14 @@ def answers(d: Data, name: str, reading: str, prompt: str, split: str, chosen: S
     lean = full["lean"].tolist()
     right = [d.is_listed[where, f["kind"]].tolist() for f in (full, clean)]
     known = [d.known[f["kind"]].tolist() for f in (full, clean)]
+    more: list[dict] = [{} for _ in where]
+    if codes is not None:
+        k, ratio = code_view(d, codes, where)
+        more = [{"code kind": d.key[a], "code ratio": round(b, 4), "code listed": x, "code trained": y} for a, b, x, y in zip(k.tolist(), ratio.tolist(), d.is_listed[where, k].tolist(), d.known[k].tolist())]
     return [
         {"arm": name, "reading": reading, "prompt": prompt, "split": split, "category": int(c), "seed": i % seeds,
          "kind": d.key[lists[0][0][i]], "ratio": round(lists[1][0][i], 4), "lean": round(lean[i], 3), "listed": right[0][i], "trained": known[0][i],
-         "clean kind": d.key[lists[0][1][i]], "clean ratio": round(lists[1][1][i], 4), "clean listed": right[1][i], "clean trained": known[1][i]}
+         "clean kind": d.key[lists[0][1][i]], "clean ratio": round(lists[1][1][i], 4), "clean listed": right[1][i], "clean trained": known[1][i]} | more[i]
         for i, c in enumerate(where.tolist())
     ]  # fmt: skip
 
@@ -722,6 +815,30 @@ def verdict(table: Mapping[str, Mapping], ceiling: Mapping[str, Mapping], settin
     return out | {"passed": all(v[k] for v in (out["near"], out["far"]) for k in ("enough", "against other prompt", "several kinds"))}
 
 
+def outcome(parts: Mapping[tuple, Sequence[Mapping]], own: tuple[str, str], settings: Settings) -> dict:
+    """Passed, failed or undecided, from paired differences over categories. The three exclude each other."""
+
+    def share(arm: str, reading: str, split: str, prompt: str) -> dict[int, float]:
+        by = defaultdict(list)
+        for r in parts[arm, reading, split, prompt]:
+            by[r["category"]].append(r["clean listed"] and r["clean ratio"] <= settings.limit)
+        return {c: statistics.mean(v) for c, v in by.items()}
+
+    out: dict = {}
+    for split in ("near", "far"):
+        a, o = share(*own, split, "own prompt"), share(*own, split, "other prompt")
+        best, copy_ = share("perfect choice", "exact states", split, "own prompt"), share("copy", "stored states", split, "own prompt")
+        out[split] = {
+            "above the needed part of the perfect choice": compared(a, {c: settings.part_of_ceiling * v for c, v in best.items()}),
+            "above the other prompt": compared(a, {c: settings.against_other_prompt * v for c, v in o.items()}),
+            "above a copy": compared(a, copy_),
+        }
+    first = [v[k]["interval"] for v in out.values() for k in list(v)[:2]]
+    copies = [v["above a copy"]["interval"] for v in out.values()]
+    word = lambda x, yes, no: yes if all(low > 0 for low, _ in x) else no if any(high < 0 for _, high in x) else "undecided"  # noqa: E731
+    return out | {"choice": word(first, "passed", "failed"), "against a copy": word(copies, "better", "worse")}
+
+
 def summary(d: Data, rows: Sequence[Mapping], settings: Settings) -> dict:
     contexts = {}
     for split in SPLITS:
@@ -735,7 +852,8 @@ def summary(d: Data, rows: Sequence[Mapping], settings: Settings) -> dict:
     for (arm, reading, split, prompt), own in parts.items():
         by[f"{arm} | {reading}"][split][prompt] = rates(own, settings.limit, contexts)
     ceiling = {split: v["own prompt"] for split, v in by.pop("perfect choice | exact states").items()}
-    return {"answers": by, "perfect choice": ceiling, "verdicts": {k: verdict(v, ceiling, settings) for k, v in by.items() if "near" in v and "other prompt" in v["near"]}}
+    return {"answers": by, "perfect choice": ceiling, "verdicts": (found := {k: verdict(v, ceiling, settings) for k, v in by.items() if "near" in v and "other prompt" in v["near"]}),
+            "outcomes": {k: outcome(parts, tuple(k.split(" | ")), settings) for k in found if ("copy", "stored states", "near", "own prompt") in parts}}  # fmt: skip
 
 
 def shift(x: torch.Tensor) -> torch.Tensor:
@@ -751,7 +869,7 @@ def perfect(d: Data, settings: Settings, split: str) -> list[dict]:
         own = [i for i in (d.category == c).nonzero()[:, 0].tolist() if d.is_listed[c, d.number[i]]]
         rows += [own[int(k)] for k in torch.randint(len(own), (settings.seeds,), generator=g)]
     rows = torch.tensor(rows, device=d.device)
-    return answers(d, "perfect choice", "exact states", "own prompt", split, chosen, d.states[rows], d.counts[rows], settings.seeds)
+    return answers(d, "perfect choice", "exact states", "own prompt", split, chosen, d.states[rows], d.counts[rows], settings.seeds, d.x[rows])
 
 
 def check(d: Data, settings: Settings, rule: Rule) -> dict:
@@ -759,9 +877,9 @@ def check(d: Data, settings: Settings, rule: Rule) -> dict:
     parts = groups(d)
     out: dict = {k: restored(d, settings, *rule(d.x[rows], d.counts[rows]), rows) for k, rows in parts.items()}
     dev = parts["dev names"]
-    mixtures = {}
-    for share in (0.5, 0.55, 0.65, 0.8):
-        clear, total = 0, 0
+    mixtures, spread = {}, {}
+    for share in (0.5, 0.55, 0.6, 0.65, 0.8):
+        ratios = []
         for n in d.counts[dev].unique().tolist():
             own = dev[d.counts[dev] == n]
             other = own.roll(1)
@@ -771,19 +889,19 @@ def check(d: Data, settings: Settings, rule: Rule) -> dict:
                 # The distance sees directions alone. Without equal lengths, the longer state would take the larger share.
                 b = b * a.norm(dim=-1, keepdim=True) / b.norm(dim=-1, keepdim=True).clamp_min(1e-6)
                 mixed = share * a + (1 - share) * b
-                found = identify(d, mixed, d.counts[own[keep]])
-                clear, total = clear + int((found["ratio"] <= settings.limit).sum()), total + int(keep.sum())
-        mixtures[str(share)] = round(clear / max(total, 1), 4)
+                ratios += identify(d, mixed, d.counts[own[keep]])["ratio"].tolist()
+        mixtures[str(share)] = round(sum(r <= settings.limit for r in ratios) / max(len(ratios), 1), 4)
+        spread[str(share)] = {str(q): round(sorted(ratios)[int(q * len(ratios))], 4) for q in (0.05, 0.25, 0.5, 0.75, 0.95)} | {f"at most {x}": round(sum(r <= x for r in ratios) / len(ratios), 4) for x in (0.5, 0.25)} if ratios else {}
     need = settings.check
-    return {"states from exact codes, closed-form rule, true number of tokens": out, "mixtures of equal length that are clear, by share of the first name": mixtures, "right number of tokens from the code": {k: round(float((rule.counts(d.x[r]) == d.counts[r]).float().mean()), 4) for k, r in parts.items()},
+    return {"states from exact codes, closed-form rule, true number of tokens": out, "mixtures of equal length that are clear, by share of the first name": mixtures, "ratios of these mixtures": spread, "right number of tokens from the code": {k: round(float((rule.counts(d.x[r]) == d.counts[r]).float().mean()), 4) for k, r in parts.items()},
             "passed": out["trained names"]["right and clear"] >= need["trained"] and out["dev names"]["right and clear"] >= need["dev"] and mixtures["0.5"] <= need["even mixtures"]}  # fmt: skip
 
 
-def fit_arms(d: Data, settings: Settings, left: Callable[[], float], need: Callable[[], None], log: Callable[[str], None], record: Callable[[dict], None]) -> tuple[dict[str, Arm], dict]:
+def fit_arms(d: Data, settings: Settings, names: Sequence[str], left: Callable[[], float], need: Callable[[], None], log: Callable[[str], None], record: Callable[[dict], None]) -> tuple[dict[str, Arm], dict]:
     """All arms get the same number of steps. Their measured speed and the time that is left set it once, before the training."""
     sync = torch.cuda.synchronize if d.device.type == "cuda" else lambda: None
     each = {}
-    for name in ARMS:
+    for name in names:
         trial = Arm(name, d, settings, settings.steps)
         for _ in range(20):
             trial.step()
@@ -795,15 +913,17 @@ def fit_arms(d: Data, settings: Settings, left: Callable[[], float], need: Calla
         each[name] = (time.monotonic() - began) / 100
         del trial
     steps = min(settings.steps, int(left() / (1.1 * sum(each.values()))))
-    timing: dict = {"measured steps per second": {k: round(1 / v, 1) for k, v in each.items()}, "steps of each arm": steps}
+    timing: dict = {"measured steps per second": {k: round(1 / v, 1) for k, v in each.items()}, "steps of each arm": steps, "steps without the added arm": min(settings.steps, int(left() / (1.1 * sum(v for k, v in each.items() if k not in EXTRA))))}
     log(f"measured {timing['measured steps per second']}, {steps} steps for each arm")
     if steps < settings.least_steps:
         raise learned_feedback.OutOfTime
     arms = {}
-    for name in ARMS:
+    for name in names:
         began = time.monotonic()
+        if d.device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats()
         arm = arms[name] = Arm(name, d, settings, steps)
-        looks = {k for k in LOOKS if k < steps} | {steps}
+        looks = {k for k in LOOKS + (EARLY if set(names) & set(EXTRA) else ()) if k < steps} | {steps}
         for step in range(1, steps + 1):
             arm.step()
             if step in looks:
@@ -813,6 +933,8 @@ def fit_arms(d: Data, settings: Settings, left: Callable[[], float], need: Calla
         sync()
         arm.seconds = time.monotonic() - began
         timing[name] = {"seconds": round(arm.seconds, 1), "steps per second": round(steps / arm.seconds, 1), "values in the selector": sum(p.numel() for p in arm.choice.model.parameters()), "values in the reader": sum(p.numel() for p in arm.reader.model.parameters())}
+        if d.device.type == "cuda":
+            timing[name]["peak allocated gb"] = round(torch.cuda.max_memory_allocated() / 1e9, 2)
         log(f"trained {name}")
     return arms, timing
 
@@ -828,33 +950,49 @@ def choose(d: Data, settings: Settings, arm: Arm, record: Callable[[dict], None]
         got = restored(d, settings, arm.read(arm.written[rows]), counts, rows)
         found[step] = got["right and clear"] + got["right"]
         record({"part": "look at the reader", "arm": arm.name, "step": step, **got})
-    reader = max(found, key=lambda k: (found[k], -k))
+    allowed = [k for k in arm.kept if k not in EARLY] or list(arm.kept)
+    reader = max(allowed, key=lambda k: (found[k], -k))
     arm.take(reader=reader)
     found, where = {}, torch.tensor(chosen, device=d.device).repeat_interleave(settings.seeds)
     for step in arm.kept:
         arm.take(choice=step)
-        made = identify(d, arm.read(arm.codes(d.place[chosen], settings.seeds).flatten(0, 1)))
+        made = identify(d, arm.read(arm.codes(torch.tensor(chosen, device=d.device), settings.seeds).flatten(0, 1)))
         listed, clear = d.is_listed[where, made["kind"]], made["ratio"] <= settings.limit
         value = {"listed": float(listed.float().mean()), "valid": float((listed & clear).float().mean()), "clear": float(clear.float().mean())}
         found[step] = value["listed"] + value["valid"]
         record({"part": "look at the selector", "arm": arm.name, "step": step, **{k: round(v, 4) for k, v in value.items()}})
-    choice = max(found, key=lambda k: (found[k], -k))
+    choice = max(allowed, key=lambda k: (found[k], -k))
     arm.take(choice=choice)
-    return {"step of the reader": reader, "step of the selector": choice, "last look was best": {"reader": reader == max(arm.kept), "selector": choice == max(arm.kept)}}
+    return {"step of the reader": reader, "step of the selector": choice, "first look was best": {"reader": reader == min(allowed), "selector": choice == min(allowed)}, "last look was best": {"reader": reader == max(arm.kept), "selector": choice == max(arm.kept)}}
+
+
+def copied(d: Data, x: torch.Tensor, seeds: int, most: int = 4) -> torch.Tensor:
+    """Simple retrieval as a control: draw one of the nearest training contexts, then one of its kinds."""
+    near, at = nearest_contexts(d, x, most)
+    g = torch.Generator().manual_seed(6)
+    pick = torch.multinomial((near / 0.05).softmax(1).cpu(), seeds, replacement=True, generator=g).to(d.device)
+    c = at.gather(1, pick).flatten()
+    return d.choices[c].gather(1, (torch.rand(len(c), generator=g).to(d.device) * d.choice_count[c]).long()[:, None])[:, 0]
 
 
 @torch.no_grad()
-def answer_all(d: Data, settings: Settings, arms: Mapping[str, Arm], rule: Rule, need: Callable[[], None]) -> list[dict]:
+def answer_all(d: Data, settings: Settings, arms: Mapping[str, Arm], rule: Rule, need: Callable[[], None], kept: dict | None = None) -> list[dict]:
     rows = [r for split in SPLITS for r in perfect(d, settings, split)]
     for split in SPLITS:
         chosen = d.of(split, settings.judged)
         fixed = torch.full((len(chosen) * settings.seeds,), loop.ROWS, device=d.device)
+        at = torch.tensor(chosen, device=d.device)
+        for prompt, x in (("own prompt", at), ("other prompt", shift(at))):
+            copies = copied(d, d.place[x], settings.seeds)
+            rows += answers(d, "copy", "stored states", prompt, split, chosen, d.states[copies], d.counts[copies], settings.seeds, d.x[copies])
         for arm in arms.values():
-            for prompt, x in (("own prompt", d.place[chosen]), ("other prompt", shift(d.place[chosen]))):
+            for prompt, x in (("own prompt", at), ("other prompt", shift(at))):
                 need()
                 codes = arm.codes(x, settings.seeds).flatten(0, 1)
-                rows += answers(d, arm.name, "trained reader", prompt, split, chosen, arm.read(codes), fixed, settings.seeds)
-                rows += answers(d, arm.name, "closed-form rule", prompt, split, chosen, *rule(codes), settings.seeds)
+                if kept is not None:
+                    kept[arm.name, split, prompt] = at, codes.view(len(at), settings.seeds, -1)
+                rows += answers(d, arm.name, "trained reader", prompt, split, chosen, arm.read(codes), fixed, settings.seeds, codes)
+                rows += answers(d, arm.name, "closed-form rule", prompt, split, chosen, *rule(codes), settings.seeds, codes)
     return rows
 
 
@@ -880,12 +1018,16 @@ def stored(args) -> tuple[learned_feedback.States, learned_feedback.Bank, loop.R
 
 
 def run(args, settings: Settings) -> int:
+    released = args.command == "compare"
     clock = learned_feedback.Clock(args.out / "time.json", "choice", args.minutes, args.reserve)
     device = torch.device(args.device)
     if device.type == "cuda":
         torch.set_float32_matmul_precision("high")
     commit, changed = generate.code_state(contract.ROOT)
-    result: dict = {"commit": commit, "uncommitted changes": changed, "settings": asdict(settings), "limit in minutes": args.minutes, "stopped": None, "seconds": {}, "verdict": {}}
+    if released and (args.out / "result.json").exists():
+        raise SystemExit("this folder holds an earlier result")
+    first = json.loads(args.gate.read_text("utf-8")) if released else {}
+    result: dict = ({"status": "exploratory continuation after a missed gate, released separately", "original verdict": first["verdict"], "original commit": first["commit"]} if released else {}) | {"commit": commit, "uncommitted changes": changed, "settings": asdict(settings), "limit in minutes": args.minutes, "stopped": None, "seconds": {}, "verdict": {}}
     last = [clock.elapsed()]
     result["seconds"]["start and imports"] = round(last[0], 1)
 
@@ -895,7 +1037,7 @@ def run(args, settings: Settings) -> int:
         last[0] = now
         result["total seconds"] = round(now, 1)
         if device.type == "cuda":
-            result["peak allocated gb"] = round(torch.cuda.max_memory_allocated() / 1e9, 2)
+            result["peak allocated gb"] = max(result.get("peak allocated gb", 0), round(torch.cuda.max_memory_allocated() / 1e9, 2))
         (args.out / "result.json").write_text(json.dumps(result, indent=1, ensure_ascii=False), "utf-8")
         (args.out / "progress.txt").write_text(f"{now:.0f} s: {text}\n")
         clock.write()
@@ -921,21 +1063,43 @@ def run(args, settings: Settings) -> int:
             result["stopped"] = result["verdict"]["check"] = "a perfect answer does not pass the limits"
             log("end")
             return 0
-        found = rank_test(d, settings, record, clock.need)
-        store("ranks.json.gz", found["rows"])
-        result["rank test"], result["timing of the rank test"] = found["summary"] | {"training": found["chosen"]}, found["timing"]
-        log("rank test")
-        if not found["summary"]["passed"] and not args.go_on:
+        if not released:
+            found = rank_test(d, settings, record, clock.need)
+            store("ranks.json.gz", found["rows"])
+            result["rank test"], result["timing of the rank test"] = found["summary"] | {"training": found["chosen"]}, found["timing"]
+            log("rank test")
+        if not released and not found["summary"]["passed"] and not args.go_on:
             result["stopped"] = result["verdict"]["rank test"] = "not better than another category" if not found["summary"]["better than another category"] else "not better than the nearest contexts"
             log("end")
             return 0
-        arms, result["timing of the arms"] = fit_arms(d, settings, lambda: clock.left(clock.reserve), clock.need, log, record)
+        arms, result["timing of the arms"] = fit_arms(d, settings, list(ARMS | EXTRA) if released else list(ARMS), lambda: clock.left(clock.reserve), clock.need, log, record)
         result["looks"] = {k: choose(d, settings, a, record) for k, a in arms.items()}
         log("looks chosen on dev")
         torch.save({k: {"selector": a.choice.average.copy.state_dict(), "reader": a.reader.average.copy.state_dict()} for k, a in arms.items()}, args.out / "arms.pt")
         result["memory"] = memory(d, settings, arms, rule)
         log("readers judged")
-        rows = answer_all(d, settings, arms, rule, clock.need)
+        kept: dict = {}
+        rows = answer_all(d, settings, arms, rule, clock.need, kept)
+        if released:
+            linear = mapped(d)[1]
+            result["category found"], result["spread of the codes over seeds"] = {}, defaultdict(dict)
+            for split in SPLITS:
+                at = torch.tensor(d.of(split, settings.judged), device=d.device)
+                points = {"linear map": (at, unit(linear[at]))} | {arm: (w, unit(x.mean(1))) for (arm, s_, prompt), (w, x) in kept.items() if s_ == split and prompt == "own prompt"}
+                result["category found"][split] = located(d, points, split)
+                rows += answers(d, "linear map, no choice", "closed-form rule", "own prompt", split, at.tolist(), *rule(unit(linear[at])), 1, unit(linear[at]))
+                for (arm, s_, prompt), (_, x) in kept.items():
+                    if s_ == split and prompt == "own prompt":
+                        same = x @ x.transpose(1, 2)
+                        result["spread of the codes over seeds"][arm][split] = round(float((1 - (same.sum((1, 2)) - settings.seeds) / (settings.seeds * (settings.seeds - 1))).mean()), 4)
+            for split in SPLITS:
+                chosen = d.of(split, settings.judged)
+                at = nearest_contexts(d, d.place[chosen], 16)[1].tolist()
+                held = {c: {n: {d.s.keys[k] for i in own[:n] for k in d.rows[i].tolist()} for n in (4, 16)} for c, own in zip(chosen, at)}
+                for r in rows:
+                    if r["split"] == split:
+                        r |= {f"held by the {n} nearest contexts": r["clean kind"] in held[r["category"]][n] for n in (4, 16)}
+            torch.save({k: (w.cpu(), x.half().cpu()) for k, (w, x) in kept.items()}, args.out / "codes.pt")
         store("answers.json.gz", rows)
         log("answers judged")
         rows += present(d, settings, args.base, bank)
@@ -951,7 +1115,7 @@ def run(args, settings: Settings) -> int:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("check", "run"))
+    parser.add_argument("command", choices=("check", "run", "compare"))
     parser.add_argument("--plan", type=Path, default=PLAN)
     parser.add_argument("--base", type=Path, required=True, help="folder of the first training, only read")
     parser.add_argument("--widths", type=Path, required=True, help="folder with the codes of 512 values, only read")
@@ -959,6 +1123,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--minutes", type=float, default=11.5, help="limit for all processes together, loading included")
     parser.add_argument("--reserve", type=float, default=150, help="seconds that the training leaves for the evaluation")
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--gate", type=Path, help="result.json with the missed gate, copied into the result of compare")
     parser.add_argument("--go-on", action="store_true", help="do not stop after a failed part. For tests on artificial data")
     args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
