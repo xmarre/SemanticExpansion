@@ -1,6 +1,6 @@
 # Protocol: does Krea 2 draw the kinds that only the encoder's own list reaches?
 
-**Status: ready, not run. Fixed before the run.** Code: `semantic_expansion/slots/enumeration_images.py`. Plan: `experiments/enumeration-images.json`, all choices: `experiments/enumeration-images-draws.json`. One run, 30 Turbo images, at most five GPU minutes with loading (the runner stops at 4.75). No training, no downloads. The 25 reserved categories are not read.
+**Status: done, see the [result](../results/krea2-enumeration-images.md). Fixed before the run.** Code: `semantic_expansion/slots/enumeration_images.py`. Plan: `experiments/enumeration-images.json`, all choices: `experiments/enumeration-images-draws.json`. One run, 30 Turbo images, at most five GPU minutes with loading (the runner stops at 4.75). No training, no downloads. The 25 reserved categories are not read.
 
 **Question.** [One request for several kinds](../results/krea2-enumeration.md) shows that the encoder knows many kinds that its single answers never give. Does the image model draw them? Do images of several seeds then show more valid kinds?
 

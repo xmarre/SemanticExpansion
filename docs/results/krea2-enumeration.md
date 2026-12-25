@@ -142,7 +142,7 @@
 
 ## 9. One recommendation
 
-**A small image test, at most 30 Turbo images and 5 GPU minutes, needs approval: does Krea 2 draw the kinds that single answers never reach?** The [image test before](krea2-recurrence-images.md) used mostly easy defaults. The new names are rarer, and the encoder's knowledge says nothing about the drawing. If they do not appear in images, neither a list nor an adapter trained on it helps.
+**Done, see [images of the listed kinds](krea2-enumeration-images.md). A small image test, at most 30 Turbo images and 5 GPU minutes: does Krea 2 draw the kinds that single answers never reach?** The [image test before](krea2-recurrence-images.md) used mostly easy defaults. The new names are rarer, and the encoder's knowledge says nothing about the drawing. If they do not appear in images, neither a list nor an adapter trained on it helps.
 
 | 5 of the 24 narrow categories: the first ones in the random order of the run, whatever their lists hold | Images |
 |---|---:|
