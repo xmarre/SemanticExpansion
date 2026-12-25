@@ -27,7 +27,11 @@ def test_the_fixed_draws_follow_the_rule():
     got = load(enumeration.FOLDER / "answers.json")
     again = images.draw(PLAN, got, load(single.FOLDER / "answers.json"), load(enumeration.FOLDER / "score.json"), {k: sets[0][k] | sets[1][k] for k in got})
     assert list(again) == list(DRAWS) and not {int(c) for c in DRAWS} & residual.reserved(relations.load(relations.ENTRIES))
-    assert all(again[c][arm] == DRAWS[c][arm] for c in DRAWS for arm in ("single", "list"))
+    chance = "probability in the single request"  # its last digit depends on the platform
+    for c in DRAWS:
+        for x, y in zip(again[c]["single"] + again[c]["list"], DRAWS[c]["single"] + DRAWS[c]["list"], strict=True):
+            assert {k: v for k, v in x.items() if k != chance} == {k: v for k, v in y.items() if k != chance}
+            assert x.get(chance) == (pytest.approx(y[chance], rel=1e-9) if chance in y else None)
     jobs = images.allocate(DRAWS, PLAN)
     assert len(jobs) == len(set(jobs)) == 30 and [sum(j[1] == a for j in jobs) for a in images.ARMS] == [5, 10, 15]
 
