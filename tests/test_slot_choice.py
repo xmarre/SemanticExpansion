@@ -10,7 +10,7 @@ import torch
 from semantic_expansion.slots import choice, learned_feedback, loop, teacher
 from semantic_expansion.slots.selection import unit
 
-SMALL = choice.Settings(score_steps=150, score_seeds=2, score_batch=64, steps=30, least_steps=1, batch=16, names=16, width=64, seeds=4, judged=4, flow_parts=4, dropout=0.0)
+SMALL = choice.Settings(reader_steps=40, score_steps=150, score_seeds=2, score_batch=64, steps=30, least_steps=1, batch=16, names=16, width=64, seeds=4, judged=4, flow_parts=4, dropout=0.0)
 WIDE, DIM = 24, 32
 
 
@@ -173,6 +173,17 @@ def test_an_outcome_is_passed_failed_or_undecided():
     assert found(0.21, 0.0, 0.2, 0.2) == "undecided, undecided"
 
 
+def test_an_arm_that_cannot_return_a_kind_does_not_train(monkeypatch):
+    monkeypatch.setattr(choice, "ARMS", {"A 2x128": (1, 2), "B flow": None})
+    d, rows = data(3.0, 0.2), []
+    # The artificial codes hardly tell the number of tokens, so the limits are lower than for real states.
+    settings = replace(SMALL, check={"trained": 0.3, "dev": 0.3, "even mixtures": 1.0})
+    found = choice.complete_path(d, settings, list(choice.ARMS), choice.Rule(d, d.x, 0.1), lambda: None, rows.append)
+    # Two entries cannot hold hundreds of kinds. The code of the flow is exact.
+    assert not found["A 2x128"]["passed"] and found["B flow"]["passed"]
+    assert {r["part"] for r in rows} == {"complete path"}
+
+
 def test_a_released_comparison_skips_the_rank_test(tmp_path, monkeypatch):
     s, bank, relative, codes = world(3.0, 0.2)
     learned_feedback.save_states(s, tmp_path / "states.pt")
@@ -187,9 +198,13 @@ def test_a_released_comparison_skips_the_rank_test(tmp_path, monkeypatch):
     gate.write_text(json.dumps({"verdict": {"rank test": "not better than the nearest contexts"}, "commit": "x"}))
     assert choice.main(["compare", "--base", str(tmp_path), "--widths", str(tmp_path), "--out", str(out), "--device", "cpu", "--reserve", "0", "--gate", str(gate)]) == 0
     result = json.loads((out / "result.json").read_text())
-    assert result["stopped"] is None and "rank test" not in result and len(result["looks"]) == 2
+    assert result["stopped"] is None and "rank test" not in result and len(result["looks"]) == 2 and all(v["passed"] for v in result["complete path"].values())
     assert result["original verdict"] and set(result["category found"]["near"]) == {"linear map", "A 6x64", "A 6x64" + choice.MAPPED}
     assert result["category found"]["near"]["linear map"]["first"] >= 0.5
+    looks = [json.loads(x) for x in (out / "curve.jsonl").read_text().splitlines()]
+    assert all("clear" in x["trained categories"] for x in looks if x["part"] == "look at the selector")
+    saved = torch.load(out / "arms.pt", weights_only=True)["A 6x64"]
+    assert saved["last"]["step"] == 30 and set(saved["last"]["selector"]) == set(saved["selector"])
     with gzip.open(out / "answers.json.gz", "rt") as f:
         assert all("code ratio" in r and "held by the 4 nearest contexts" in r for r in json.load(f))
     with pytest.raises(SystemExit):

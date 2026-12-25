@@ -52,6 +52,7 @@ class Settings:
     limit: float = 0.75
     check: Mapping[str, float] = field(default_factory=lambda: {"trained": 0.7, "dev": 0.6, "even mixtures": 0.05})
     score_steps: int = 2000
+    reader_steps: int = 2000  # of the check of the complete path
     score_seeds: int = 3
     score_batch: int = 256
     steps: int = 16000
@@ -609,6 +610,11 @@ class Arm:
         return unit(codes + 0.5 * torch.rand(len(codes), 1, generator=self.g, device=codes.device) * noise)
 
     def step(self) -> None:
+        self.choice_step()
+        self.reader_step()
+        self.taken += 1
+
+    def choice_step(self) -> None:
         d, z, g = self.d, self.settings, self.g
         c = torch.randint(len(d.rows), (z.batch,), generator=g, device=d.device)
         rows = d.choices[c].gather(1, (torch.rand(z.batch, z.targets, generator=g, device=d.device) * d.choice_count[c][:, None]).long())
@@ -617,9 +623,11 @@ class Arm:
             self.choice.step(model.loss(self.context[c], d.x[rows], g))
         else:
             self.choice.step(model.loss(self.context[c], d.x[rows], torch.ones(rows.shape, device=d.device), self.entries[rows]))
+
+    def reader_step(self) -> None:
+        d, z, g = self.d, self.settings, self.g
         names = d.trained_rows[torch.randint(len(d.trained_rows), (z.names,), generator=g, device=d.device)]
         self.reader.step(reader_loss(d, self.reader.model(self.noisy(self.written[names])), names))
-        self.taken += 1
 
     def keep(self) -> None:
         copy_of = lambda t: {k: v.clone() for k, v in t.average.copy.state_dict().items()}  # noqa: E731
@@ -897,6 +905,35 @@ def check(d: Data, settings: Settings, rule: Rule) -> dict:
             "passed": out["trained names"]["right and clear"] >= need["trained"] and out["dev names"]["right and clear"] >= need["dev"] and mixtures["0.5"] <= need["even mixtures"]}  # fmt: skip
 
 
+def complete_path(d: Data, settings: Settings, names: Sequence[str], rule: Rule, need: Callable[[], None], record: Callable[[dict], None]) -> dict:
+    """Can an exact kind pass everything behind the choice of an arm? Required before any selector trains.
+
+    The path holds the codebook of the arm, its reader and the limits of the judgment. A reader is trained first, alone and
+    on trained names, so a poor reader is not taken for a poor selector. Dev names choose its look. An arm passes if the
+    learned reader or the closed-form rule gives enough right and clear kinds, for trained and for dev names. An arm that
+    fails cannot be judged, and its selector does not train."""
+    parts, out = groups(d), {}
+    limits = {"trained names": settings.check["trained"], "dev names": settings.check["dev"]}
+    for name in names:
+        arm = Arm(name, d, settings, settings.reader_steps)
+        by_rule = {k: restored(d, settings, *rule(arm.written[parts[k]]), parts[k])["right and clear"] for k in limits}
+        looks = {}
+        for step in range(1, settings.reader_steps + 1):
+            arm.reader_step()
+            if step == settings.reader_steps or step * 8 % settings.reader_steps < 8:
+                need()
+                found = {}
+                for k in limits:
+                    made = torch.cat([arm.reader.average.copy(x).detach() for x in arm.written[parts[k]].split(4096)])
+                    found[k] = restored(d, settings, made, torch.full((len(made),), loop.ROWS, device=d.device), parts[k])["right and clear"]
+                looks[step] = found
+                record({"part": "complete path", "arm": name, "step": step, **found})
+        best = max(looks, key=lambda k: (looks[k]["dev names"], -k))
+        readings = {"trained reader": looks[best], "closed-form rule": by_rule}
+        out[name] = {"right and clear": readings, "step of the reader": best, "last look was best": best == max(looks), "passed": any(all(v[k] >= limits[k] for k in limits) for v in readings.values())}
+    return out
+
+
 def fit_arms(d: Data, settings: Settings, names: Sequence[str], left: Callable[[], float], need: Callable[[], None], log: Callable[[str], None], record: Callable[[dict], None]) -> tuple[dict[str, Arm], dict]:
     """All arms get the same number of steps. Their measured speed and the time that is left set it once, before the training."""
     sync = torch.cuda.synchronize if d.device.type == "cuda" else lambda: None
@@ -954,13 +991,18 @@ def choose(d: Data, settings: Settings, arm: Arm, record: Callable[[dict], None]
     reader = max(allowed, key=lambda k: (found[k], -k))
     arm.take(reader=reader)
     found, where = {}, torch.tensor(chosen, device=d.device).repeat_interleave(settings.seeds)
+    seen = torch.tensor(d.of("train", settings.judged), device=d.device)
     for step in arm.kept:
         arm.take(choice=step)
         made = identify(d, arm.read(arm.codes(torch.tensor(chosen, device=d.device), settings.seeds).flatten(0, 1)))
         listed, clear = d.is_listed[where, made["kind"]], made["ratio"] <= settings.limit
         value = {"listed": float(listed.float().mean()), "valid": float((listed & clear).float().mean()), "clear": float(clear.float().mean())}
         found[step] = value["listed"] + value["valid"]
-        record({"part": "look at the selector", "arm": arm.name, "step": step, **{k: round(v, 4) for k, v in value.items()}})
+        # The same for trained categories. It separates too little training from a loss of transfer.
+        fitted = identify(d, arm.read(arm.codes(seen, settings.seeds).flatten(0, 1)))
+        own, sure = d.is_listed[seen.repeat_interleave(settings.seeds), fitted["kind"]], fitted["ratio"] <= settings.limit
+        trained = {"listed": own, "valid": own & sure, "clear": sure}
+        record({"part": "look at the selector", "arm": arm.name, "step": step, **{k: round(v, 4) for k, v in value.items()}, "trained categories": {k: round(float(v.float().mean()), 4) for k, v in trained.items()}})
     choice = max(allowed, key=lambda k: (found[k], -k))
     arm.take(choice=choice)
     return {"step of the reader": reader, "step of the selector": choice, "first look was best": {"reader": reader == min(allowed), "selector": choice == min(allowed)}, "last look was best": {"reader": reader == max(arm.kept), "selector": choice == max(arm.kept)}}
@@ -1072,10 +1114,18 @@ def run(args, settings: Settings) -> int:
             result["stopped"] = result["verdict"]["rank test"] = "not better than another category" if not found["summary"]["better than another category"] else "not better than the nearest contexts"
             log("end")
             return 0
-        arms, result["timing of the arms"] = fit_arms(d, settings, list(ARMS | EXTRA) if released else list(ARMS), lambda: clock.left(clock.reserve), clock.need, log, record)
+        names = list(ARMS | EXTRA) if released else list(ARMS)
+        result["complete path"] = complete_path(d, settings, names, rule, clock.need, record)
+        log("complete path checked")
+        names = [k for k in names if result["complete path"][k]["passed"] or args.go_on]
+        if not names:
+            result["stopped"] = result["verdict"]["complete path"] = "no arm gives an exact kind back, so no selector can be judged"
+            log("end")
+            return 0
+        arms, result["timing of the arms"] = fit_arms(d, settings, names, lambda: clock.left(clock.reserve), clock.need, log, record)
         result["looks"] = {k: choose(d, settings, a, record) for k, a in arms.items()}
         log("looks chosen on dev")
-        torch.save({k: {"selector": a.choice.average.copy.state_dict(), "reader": a.reader.average.copy.state_dict()} for k, a in arms.items()}, args.out / "arms.pt")
+        torch.save({k: {"selector": a.choice.average.copy.state_dict(), "reader": a.reader.average.copy.state_dict(), "last": dict(zip(("step", "selector", "reader"), (max(a.kept), *a.kept[max(a.kept)])))} for k, a in arms.items()}, args.out / "arms.pt")
         result["memory"] = memory(d, settings, arms, rule)
         log("readers judged")
         kept: dict = {}

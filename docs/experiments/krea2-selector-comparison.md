@@ -72,3 +72,13 @@ One training seed for each arm. **A difference between two arms is therefore no 
 | All arms fail | A limit of these four implementations. It does not exclude this place in the encoder |
 
 **Limits:** lists are incomplete, so an unlisted kind can still be valid. Nothing here shows what Krea 2 draws.
+
+## Added after the run: required for later comparisons
+
+The structured arms of this run could not pass, because no check had passed exact codes through their codebook. The program now holds the check. **It changes no result of this page**, which belongs to commit `b005366`.
+
+1. **Complete path first** (`complete_path`). For each arm, exact codes of trained and dev names pass the codebook, the reader and the judgment. The reader trains before and alone, so its best result is known before any selector is judged. An arm below the limits (70% of trained and 60% of dev names right and clear) does not train its selector and gets no verdict.
+2. **Both checkpoints.** `arms.pt` holds the look that dev chose and the last one.
+3. **Localization and commitment at every look, also for trained categories** (`listed`, `valid`, `clear`). This separates too little training, a loss of transfer, and goals that compete.
+
+A test in the image model needs the same for the rest of the path: exact codes through the reader that the selector uses, beside the exact states.
