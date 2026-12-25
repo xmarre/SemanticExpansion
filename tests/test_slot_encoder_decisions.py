@@ -72,7 +72,8 @@ def test_answers_take_the_spelling_of_the_lists():
     assert decisions.spelled("A Saint Bernard.", names) == "saint bernard" and decisions.spelled("The Blue Thing", names) == "blue thing"
 
 
-def test_complete_path(tmp_path, monkeypatch, encoder):
+def collected(tmp_path, monkeypatch, encoder):
+    """The artificial world with both runs collected and fitted."""
     s, bank, relative, _ = world(3.0, 0.2)
     second = loop.SecondPass(encoder)
     states, counts, closing = second.names([f"{learned_feedback.wordings(s.entries[c].prompt)[0]}," for c in s.category.tolist()], s.names)
@@ -132,6 +133,11 @@ def test_complete_path(tmp_path, monkeypatch, encoder):
     found = decisions.fit(args, SMALL, entries)
     assert found["main fit"] in decisions.DIRECT and set(found["fits"]) == {*decisions.DIRECT, *decisions.DIAGNOSIS, decisions.SPLIT, decisions.CHANGE, decisions.CENTERED}
 
+    return old, args, old_plan, entries, hidden, found
+
+
+def test_complete_path(tmp_path, monkeypatch, encoder):
+    old, args, old_plan, entries, _, found = collected(tmp_path, monkeypatch, encoder)
     monkeypatch.setattr(before, "FOLDER", old.out)
     monkeypatch.setattr(before, "earlier", dict)
     (old.out / "blind.txt").write_text("")

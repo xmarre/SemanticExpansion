@@ -1,0 +1,21 @@
+{
+ "seed": 20251238,
+ "steps": 2500,
+ "check_every": 100,
+ "development_share": 0.1,
+ "own_categories": 128,
+ "named_categories": 64,
+ "answers_of_a_category": 4,
+ "slots": 2048,
+ "heads": 8,
+ "width": 64,
+ "sharpness": 10.0,
+ "learning_rates": [0.0003, 0.001],
+ "dropouts": [0.2, 0.6],
+ "weight_decay": 0.05,
+ "warmup": 100,
+ "temperature": 0.05,
+ "weights": {"all kinds": 1.0, "siblings": 0.5, "distance": 1.0, "change": 0.5},
+ "runs": 3,
+ "rule": {"gate_pairs": 0.5, "gate_exact": 0.35, "gate_exact_and_clear": 0.2, "margin": 0.1}
+}
