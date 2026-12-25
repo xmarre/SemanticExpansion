@@ -12,7 +12,7 @@
 | T = 2.5 | 0.43 [0.32, 0.53] | 0.22 [0.14, 0.31] | 0.03 [0.01, 0.06] | 0.06 [0.02, 0.11] | 6,242 |
 | *Exact code of the answer (control)* | 0.90 [0.81, 0.97] | 0.87 [0.79, 0.94] | 0.64 [0.54, 0.73] | 0.63 [0.50, 0.74] | – |
 
-- **The frozen encoder completes its own choice without any training**, also for kinds that no earlier fit has seen (exact 0.86). A learned translator found 0.11 to 0.21.
+- **The frozen encoder completes its own choice without any training**, also for kinds that no earlier fit has seen (exact 0.86). Learned translators found 0.11 to 0.20 of these new kinds.
 - **The mechanism is token selection in continuous form.** The strongest token alone is as good or better at every T. Without it, the kind is gone (0.59 to 0.10). With random tokens in place of all others, it stays (0.55).
 - **The rows must stop at the right time.** Always four rows cut exact and clear from 0.48 to 0.08. The encoder's own end signal is as good as the known length.
 

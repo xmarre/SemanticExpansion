@@ -10,7 +10,7 @@ from semantic_expansion.slots import encoder_sites as sites
 from semantic_expansion.slots import relations
 
 HERE = Path(__file__).parent
-load = lambda folder, n: json.loads((folder / n).read_text("utf-8"))  # noqa: E731
+load = lambda folder, n: json.loads((folder / n).read_text("utf-8"))
 codes, lengths, said = load(HERE, "read.json"), load(HERE, "lengths.json"), load(HERE, "said.json")
 names, by = load(m.before.FOLDER, "kinds.json"), {r["category"]: r for r in load(m.before.FOLDER, "seeded.json")}
 valid, size = m.label_of(HERE, relations.load(relations.ENTRIES)), 33
@@ -39,7 +39,7 @@ for form in ("T = 1", "T = 1.5"):
     for g, d in got.items():
         out[form][g] = {}
         for a, v in d.items():
-            f = lambda j: sites.interval([float(np.mean(x)) for x in ([y[j] for y in rows if y[j] is not None] for rows in v.values()) if x])  # noqa: B023, E731
+            f = lambda j: sites.interval([float(np.mean(x)) for x in ([y[j] for y in rows if y[j] is not None] for rows in v.values()) if x])  # noqa: B023
             out[form][g][a] = {"nearest kind valid": f(0), "valid and clear": f(1), "exact": f(2), "exact and clear": f(3), "seeds": sum(map(len, v.values()))}
 (HERE / "mixing.json").write_text(json.dumps(out, indent=1) + "\n", "utf-8")
 for t, d in out.items():
