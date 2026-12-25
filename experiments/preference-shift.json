@@ -1,0 +1,22 @@
+{
+ "seed": 20251246,
+ "seeds": 16,
+ "answer_tokens": 8,
+ "heat": 2.0,
+ "gate": 0.01,
+ "candidates": 1024,
+ "rows_in_a_batch": 1032,
+ "points": [11, 17, 23, 29],
+ "donors_in_a_domain": 5,
+ "related": {"least": 3, "most": 6},
+ "diversity": [
+  "Many different specific kinds of it exist.",
+  "Many different specific kinds of it fit, common and rare ones.",
+  "Think of 16 different specific kinds of it and choose one of them."
+ ],
+ "exclusion": "It is not {}.",
+ "request": "Subject: {}.{} Which specific kind is it? Answer with the name only.",
+ "earlier reference": "every token, T 2",
+ "narrow": 1.5,
+ "rule": {"valid_loss": 0.05}
+}
