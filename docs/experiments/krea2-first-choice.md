@@ -1,6 +1,8 @@
 # Protocol: can the encoder's first choice be wider and stay valid?
 
-**Status: ready, not run. Fixed before the run.** Code: `semantic_expansion/slots/first_choice.py`. Plan: `experiments/first-choice.json`. One run with the encoder only, at most 120 GPU seconds with loading (the runner stops at 110). No images, no training, no downloads. The 25 reserved categories are not read.
+**Status: run ended early, labels open. Fixed before the run.** Code: `semantic_expansion/slots/first_choice.py`. Plan: `experiments/first-choice.json`. One run with the encoder only, at most 120 GPU seconds with loading (the runner stops at 110). No images, no training, no downloads. The 25 reserved categories are not read.
+
+**Stopped by the time limit.** The run reached 43 of the 132 unseen categories; fixed, open and development prompts are complete. The repetition with other batches did not run, so stability is not measured. The order of the unseen batches was drawn before the run, but a batch holds requests of one length. So the 43 are a mixed, not an independent sample: more from far domains (29 of 43, against 67 of 132), several from the same domain. In the earlier data they repeat the default a little less than the other 89 (45% against 51%). The rules stay as they are and are applied to the 43.
 
 **Question.** [The encoder's own choice reaches the image](../results/krea2-recurrence-images.md), but about half of the semantic seeds repeat one default answer. Which change of the *first token* gives more different valid kinds? Does a push inside the encoder do more than plain sampling of the first token?
 
