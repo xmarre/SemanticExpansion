@@ -1,0 +1,27 @@
+{
+ "seed": 20251247,
+ "seeds": 16,
+ "answer_tokens": 8,
+ "heat": 2.0,
+ "gate": 0.01,
+ "candidates": 1024,
+ "rows_in_a_batch": 1032,
+ "open": 100,
+ "constrained": 30,
+ "wish": "Think of 16 different specific kinds of the subject and choose one of them.",
+ "neutral": [
+  "Read the subject with care and then answer the question that comes after it.",
+  "Read the subject and then answer the question that comes after it.",
+  "Read the subject with great care and then answer the short question that comes right after it."
+ ],
+ "exclusion": "It is not {}.",
+ "request": "Subject: {}.{} Which specific kind is it? Answer with the name only.",
+ "heats": [2.5, 3.0, 4.0, 5.0, 7.0, 10.0],
+ "gates": [0.01, 0.001],
+ "near": 0.05,
+ "histories": {"answers": 4},
+ "promoted": {"most": 5, "factor": 2.0},
+ "narrow": 1.5,
+ "rule": {"valid_loss": 0.05},
+ "fixed prompts": ["a golden retriever", "a snow leopard", "a violin", "a harmonica", "a croissant", "a fedora", "an emperor penguin", "the eiffel tower", "a sudoku puzzle", "a fiat 500", "a ginkgo tree", "a pomegranate", "a dachshund", "an avocado", "a monkey wrench", "the sydney opera house", "a dandelion", "a lava lamp", "a koala", "a triceratops"]
+}

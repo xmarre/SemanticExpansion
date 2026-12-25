@@ -61,15 +61,25 @@ class Writer(single.Sampler):
             torch.cuda.synchronize()
         return time.perf_counter()
 
+    def stored(self, front: Sequence[tuple] | None, rows: int) -> tuple[DynamicCache | None, int]:
+        if front is None:
+            return None, 0
+        cache = DynamicCache()
+        for i, (k, v) in enumerate(front):
+            cache.update(k.expand(rows, -1, -1, -1), v.expand(rows, -1, -1, -1), i)
+        return cache, front[0][0].shape[2]
+
     @torch.no_grad()
-    def write(self, texts: Sequence[str], keys: Sequence[str], slots: Sequence[int], heat: float, items: int, steps: int, gumbel: torch.Tensor | None, plan: Mapping, timed: bool = False) -> dict:
-        """One row for each text and slot. A row ends with the end token or after ``items`` lines."""
+    def write(self, texts: Sequence[str], keys: Sequence[str], slots: Sequence[int], heat: float, items: int, steps: int, gumbel: torch.Tensor | None, plan: Mapping, timed: bool = False, front: Sequence[tuple] | None = None) -> dict:
+        """One row for each text and slot. A row ends with the end token or after ``items`` lines. ``front``: keys and values of rows before every text. A text may be a list of token ids."""
         began = self.tick()
-        ids, n = [self.ids(t) for t in texts], len(slots)
+        ids, n = [t if isinstance(t, list) else self.ids(t) for t in texts], len(slots)
         longest = max(map(len, ids))
         x = torch.tensor([[0] * (longest - len(i)) + i for i in ids], device=self.device)
         mask = torch.tensor([[0] * (longest - len(i)) + [1] * len(i) for i in ids], device=self.device)
-        out = self.model(input_ids=x, attention_mask=mask, position_ids=(mask.cumsum(1) - 1).clamp_min(0), use_cache=True)
+        given, stored = self.stored(front, len(ids))
+        mask = torch.cat([torch.ones(len(ids), stored, dtype=mask.dtype, device=self.device), mask], 1)
+        out = self.model(input_ids=x, attention_mask=mask, position_ids=(mask.cumsum(1) - 1).clamp_min(0)[:, stored:], past_key_values=given, use_cache=True)
         state = out.last_hidden_state[:, -1].repeat_interleave(n, 0)
         cache = out.past_key_values
         if n > 1:
