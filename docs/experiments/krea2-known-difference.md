@@ -1,6 +1,6 @@
 # Protocol: can the known difference between a named and a generic prompt set the kind from the image rows?
 
-**Status: fixed before the run, not run.** Plan: [`known-difference.json`](../../experiments/known-difference.json). Code: `semantic_expansion/slots/known_images.py`. One run, 24 Turbo images, at most 6 GPU minutes with loading and measures (the runner stops at 5.4). No training, no download, no production change. 25 reserved categories stay unread.
+**Status: done, [result](../results/krea2-known-difference.md). The text below was fixed before the run.** Plan: [`known-difference.json`](../../experiments/known-difference.json). Code: `semantic_expansion/slots/known_images.py`. One run, 24 Turbo images, at most 6 GPU minutes with loading and measures (the runner stops at 5.4). No training, no download, no production change. 25 reserved categories stay unread.
 
 **This is a diagnosis with supplied names.** It is no part of an autonomous path.
 

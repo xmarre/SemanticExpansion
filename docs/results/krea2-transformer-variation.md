@@ -100,7 +100,7 @@ The idea: a small learned part predicts blocks, strengths, subspaces and schedul
 
 **Stop undirected variation. Test once whether directions that change a kind exist at this site, and whether they are shared between categories.** Names serve only as a diagnostic answer, never at runtime.
 
-**Smallest decisive experiment, not authorized.** Eight known names from earlier tests, one diffusion seed, steps 2 to 7, no training. On the same noisy state, the image rows of the named and of the generic prompt are subtracted behind block 10, where name rows have acted.
+**Done, with block 7 as a control in place of arm 3: [result](krea2-known-difference.md). Even the exact difference behind block 7 sets no kind, so the failure of this run says little about its directions.** The plan as proposed: eight known names from earlier tests, one diffusion seed, steps 2 to 7, no training. On the same noisy state, the image rows of the named and of the generic prompt are subtracted behind block 10, where name rows have acted.
 
 | Arm, 8 images each | Tests |
 |---|---|
