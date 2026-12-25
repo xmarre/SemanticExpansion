@@ -1,0 +1,3830 @@
+{
+ "plants.b1": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 595.4107666015625,
+    "site": {
+     "norm": 101209.1796875,
+     "norm of the spatial mean": 48671.3984375,
+     "norm of the centred part": 88737.7734375,
+     "relative change": 0.22559388333645317,
+     "change against the centred part": 0.25729935506079843,
+     "norm after": 96741.6171875,
+     "largest value": 2176.0,
+     "largest value after": 1984.0
+    },
+    "velocity change": 0.2845616042613983,
+    "cosine to the unmodified velocity": 0.9606839249404437,
+    "velocity change by the attenuation": 0.18133631348609924,
+    "velocity change by the directions": 0.24345476925373077,
+    "velocity change by random directions": 0.2703665792942047
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 588.2777709960938,
+    "site": {
+     "norm": 98485.0078125,
+     "norm of the spatial mean": 48740.453125,
+     "norm of the centred part": 85578.421875,
+     "relative change": 0.21611093883975518,
+     "change against the centred part": 0.24870390261563818,
+     "norm after": 93842.3125,
+     "largest value": 2080.0,
+     "largest value after": 1896.0
+    },
+    "velocity change": 0.28414759039878845,
+    "cosine to the unmodified velocity": 0.9610935297536272,
+    "velocity change by the attenuation": 0.15835845470428467,
+    "velocity change by the directions": 0.2547032833099365,
+    "velocity change by random directions": 0.18949271738529205
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 575.7654418945312,
+    "site": {
+     "norm": 98239.8515625,
+     "norm of the spatial mean": 52736.515625,
+     "norm of the centred part": 82885.0390625,
+     "relative change": 0.2029659989529771,
+     "change against the centred part": 0.2405663293992008,
+     "norm after": 92695.125,
+     "largest value": 2048.0,
+     "largest value after": 1872.0
+    },
+    "velocity change": 0.22059322893619537,
+    "cosine to the unmodified velocity": 0.9763851585759539,
+    "velocity change by the attenuation": 0.1477130502462387,
+    "velocity change by the directions": 0.20248198509216309,
+    "velocity change by random directions": 0.14901600778102875
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 560.591796875,
+    "site": {
+     "norm": 97185.5703125,
+     "norm of the spatial mean": 56937.1328125,
+     "norm of the centred part": 78760.3828125,
+     "relative change": 0.18390624395838084,
+     "change against the centred part": 0.2269292322470579,
+     "norm after": 90938.2890625,
+     "largest value": 1928.0,
+     "largest value after": 1760.0
+    },
+    "velocity change": 0.17982986569404602,
+    "cosine to the unmodified velocity": 0.984192079537108,
+    "velocity change by the attenuation": 0.08609811216592789,
+    "velocity change by the directions": 0.16333402693271637,
+    "velocity change by random directions": 0.10854741185903549
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 546.5272827148438,
+    "site": {
+     "norm": 94586.015625,
+     "norm of the spatial mean": 59475.47265625,
+     "norm of the centred part": 73547.1484375,
+     "relative change": 0.1520288762460756,
+     "change against the centred part": 0.19551819437680018,
+     "norm after": 88546.0,
+     "largest value": 1752.0,
+     "largest value after": 1616.0
+    },
+    "velocity change": 0.1457209438085556,
+    "cosine to the unmodified velocity": 0.9894315976907609,
+    "velocity change by the attenuation": 0.06198121979832649,
+    "velocity change by the directions": 0.1341208815574646,
+    "velocity change by random directions": 0.059152595698833466
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 522.5292358398438,
+    "site": {
+     "norm": 94518.84375,
+     "norm of the spatial mean": 67953.1875,
+     "norm of the centred part": 65697.609375,
+     "relative change": 0.0994905571078254,
+     "change against the centred part": 0.1431365998144434,
+     "norm after": 89293.171875,
+     "largest value": 1712.0,
+     "largest value after": 1608.0
+    },
+    "velocity change": 0.10574416816234589,
+    "cosine to the unmodified velocity": 0.9943937159145004,
+    "velocity change by the attenuation": 0.035114139318466187,
+    "velocity change by the directions": 0.09810788184404373,
+    "velocity change by random directions": 0.025649942457675934
+   }
+  ],
+  "sigma-weighted direct displacement": {
+   "all": {
+    "sum": 0.14428418984805844,
+    "path": 0.17218525039425267
+   },
+   "change": {
+    "sum": 0.13595189994367357,
+    "path": 0.15626789770376395
+   },
+   "random": {
+    "sum": 0.04605443884037447,
+    "path": 0.09586399434885975
+   }
+  }
+ },
+ "hat.b1": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 617.6611938476562,
+    "site": {
+     "norm": 102510.8984375,
+     "norm of the spatial mean": 47751.30078125,
+     "norm of the centred part": 90709.9609375,
+     "relative change": 0.24738631067809483,
+     "change against the centred part": 0.2795701013058878,
+     "norm after": 98980.859375,
+     "largest value": 1952.0,
+     "largest value after": 1752.0
+    },
+    "velocity change": 0.29613196849823,
+    "cosine to the unmodified velocity": 0.958086897482365,
+    "velocity change by the attenuation": 0.1655128300189972,
+    "velocity change by the directions": 0.27770379185676575,
+    "velocity change by random directions": 0.27703720331192017
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 594.029052734375,
+    "site": {
+     "norm": 98603.6875,
+     "norm of the spatial mean": 44883.85546875,
+     "norm of the centred part": 87795.9375,
+     "relative change": 0.23513741324963125,
+     "change against the centred part": 0.2640830165476051,
+     "norm after": 95367.671875,
+     "largest value": 1912.0,
+     "largest value after": 1736.0
+    },
+    "velocity change": 0.23300133645534515,
+    "cosine to the unmodified velocity": 0.9734469850727961,
+    "velocity change by the attenuation": 0.10718595236539841,
+    "velocity change by the directions": 0.22421696782112122,
+    "velocity change by random directions": 0.12934039533138275
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 587.516845703125,
+    "site": {
+     "norm": 97570.7109375,
+     "norm of the spatial mean": 47322.47265625,
+     "norm of the centred part": 85326.6015625,
+     "relative change": 0.2187952070978011,
+     "change against the centred part": 0.2501916578807258,
+     "norm after": 93590.6484375,
+     "largest value": 1928.0,
+     "largest value after": 1760.0
+    },
+    "velocity change": 0.2075304239988327,
+    "cosine to the unmodified velocity": 0.9789059116779708,
+    "velocity change by the attenuation": 0.0929689034819603,
+    "velocity change by the directions": 0.20064452290534973,
+    "velocity change by random directions": 0.1087915450334549
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 574.9634399414062,
+    "site": {
+     "norm": 95671.75,
+     "norm of the spatial mean": 49939.6796875,
+     "norm of the centred part": 81603.3828125,
+     "relative change": 0.1964891510555624,
+     "change against the centred part": 0.2303637458350618,
+     "norm after": 91053.4921875,
+     "largest value": 1904.0,
+     "largest value after": 1752.0
+    },
+    "velocity change": 0.18263986706733704,
+    "cosine to the unmodified velocity": 0.9834500857154691,
+    "velocity change by the attenuation": 0.06307514011859894,
+    "velocity change by the directions": 0.17638470232486725,
+    "velocity change by random directions": 0.07495439052581787
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 567.3936157226562,
+    "site": {
+     "norm": 91652.609375,
+     "norm of the spatial mean": 50939.33984375,
+     "norm of the centred part": 76193.0703125,
+     "relative change": 0.16284726703259778,
+     "change against the centred part": 0.1958889029134765,
+     "norm after": 87041.5859375,
+     "largest value": 1824.0,
+     "largest value after": 1704.0
+    },
+    "velocity change": 0.1550317108631134,
+    "cosine to the unmodified velocity": 0.9880296953023108,
+    "velocity change by the attenuation": 0.054944731295108795,
+    "velocity change by the directions": 0.1509127914905548,
+    "velocity change by random directions": 0.05391739308834076
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 535.99560546875,
+    "site": {
+     "norm": 89540.3125,
+     "norm of the spatial mean": 60425.34765625,
+     "norm of the centred part": 66077.5703125,
+     "relative change": 0.10860428830938579,
+     "change against the centred part": 0.14716736508428954,
+     "norm after": 84936.484375,
+     "largest value": 1848.0,
+     "largest value after": 1760.0
+    },
+    "velocity change": 0.12234564870595932,
+    "cosine to the unmodified velocity": 0.9924893283264618,
+    "velocity change by the attenuation": 0.06664662808179855,
+    "velocity change by the directions": 0.12020917981863022,
+    "velocity change by random directions": 0.0532556027173996
+   }
+  ],
+  "sigma-weighted direct displacement": {
+   "all": {
+    "sum": 0.15315189074710023,
+    "path": 0.17390338195809413
+   },
+   "change": {
+    "sum": 0.1495758750234249,
+    "path": 0.1682195760811789
+   },
+   "random": {
+    "sum": 0.045044201719752854,
+    "path": 0.08796820875675007
+   }
+  }
+ },
+ "glassware.b1": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 634.1296997070312,
+    "site": {
+     "norm": 101249.640625,
+     "norm of the spatial mean": 47324.75,
+     "norm of the centred part": 89508.9765625,
+     "relative change": 0.2616174216359101,
+     "change against the centred part": 0.2959331112827458,
+     "norm after": 98201.171875,
+     "largest value": 1920.0,
+     "largest value after": 1720.0
+    },
+    "velocity change": 0.2515047788619995,
+    "cosine to the unmodified velocity": 0.9694823419820634,
+    "velocity change by the attenuation": 0.12240021675825119,
+    "velocity change by the directions": 0.2659941017627716,
+    "velocity change by random directions": 0.2645140290260315
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 629.0309448242188,
+    "site": {
+     "norm": 97798.0859375,
+     "norm of the spatial mean": 46167.73046875,
+     "norm of the centred part": 86214.8828125,
+     "relative change": 0.24999103302363648,
+     "change against the centred part": 0.283578005718814,
+     "norm after": 94641.0625,
+     "largest value": 1888.0,
+     "largest value after": 1712.0
+    },
+    "velocity change": 0.2438698559999466,
+    "cosine to the unmodified velocity": 0.9714346367125506,
+    "velocity change by the attenuation": 0.22591088712215424,
+    "velocity change by the directions": 0.3227901756763458,
+    "velocity change by random directions": 0.2974109351634979
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 605.8557739257812,
+    "site": {
+     "norm": 96640.828125,
+     "norm of the spatial mean": 49073.50390625,
+     "norm of the centred part": 83254.078125,
+     "relative change": 0.23299730736216723,
+     "change against the centred part": 0.27046185894422214,
+     "norm after": 92548.359375,
+     "largest value": 1880.0,
+     "largest value after": 1712.0
+    },
+    "velocity change": 0.2666718661785126,
+    "cosine to the unmodified velocity": 0.9643101442659804,
+    "velocity change by the attenuation": 0.22993317246437073,
+    "velocity change by the directions": 0.2694813311100006,
+    "velocity change by random directions": 0.2571333348751068
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 593.3981323242188,
+    "site": {
+     "norm": 95698.8046875,
+     "norm of the spatial mean": 55060.24609375,
+     "norm of the centred part": 78272.796875,
+     "relative change": 0.21135111242164648,
+     "change against the centred part": 0.2584045752245901,
+     "norm after": 90151.78125,
+     "largest value": 1824.0,
+     "largest value after": 1656.0
+    },
+    "velocity change": 0.28885018825531006,
+    "cosine to the unmodified velocity": 0.9579896805253671,
+    "velocity change by the attenuation": 0.2516459822654724,
+    "velocity change by the directions": 0.24026824533939362,
+    "velocity change by random directions": 0.25100165605545044
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 577.5171508789062,
+    "site": {
+     "norm": 92892.984375,
+     "norm of the spatial mean": 57690.85546875,
+     "norm of the centred part": 72807.0859375,
+     "relative change": 0.17434277531386502,
+     "change against the centred part": 0.2224401717853055,
+     "norm after": 87170.828125,
+     "largest value": 1736.0,
+     "largest value after": 1600.0
+    },
+    "velocity change": 0.19661007821559906,
+    "cosine to the unmodified velocity": 0.9804861342876021,
+    "velocity change by the attenuation": 0.13325704634189606,
+    "velocity change by the directions": 0.17222146689891815,
+    "velocity change by random directions": 0.162992462515831
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 561.71240234375,
+    "site": {
+     "norm": 93450.53125,
+     "norm of the spatial mean": 67812.7265625,
+     "norm of the centred part": 64299.5703125,
+     "relative change": 0.11284394032671698,
+     "change against the centred part": 0.16400305819500885,
+     "norm after": 88048.8984375,
+     "largest value": 1632.0,
+     "largest value after": 1536.0
+    },
+    "velocity change": 0.1256761997938156,
+    "cosine to the unmodified velocity": 0.9921180703395619,
+    "velocity change by the attenuation": 0.058760061860084534,
+    "velocity change by the directions": 0.11828067898750305,
+    "velocity change by random directions": 0.0622481033205986
+   }
+  ],
+  "sigma-weighted direct displacement": {
+   "all": {
+    "sum": 0.17172358279350286,
+    "path": 0.21059084818332108
+   },
+   "change": {
+    "sum": 0.16518185336337976,
+    "path": 0.20352398821919873
+   },
+   "random": {
+    "sum": 0.08576881585454932,
+    "path": 0.17990615815323963
+   }
+  }
+ },
+ "plants.a1": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 597.696533203125,
+    "site": {
+     "norm": 101209.1796875,
+     "norm of the spatial mean": 48671.3984375,
+     "norm of the centred part": 88737.7734375,
+     "relative change": 0.17356337721033363,
+     "change against the centred part": 0.19795636458719884,
+     "norm after": 102798.1796875,
+     "largest value": 2176.0,
+     "largest value after": 2192.0
+    },
+    "velocity change": 0.24449531733989716,
+    "cosine to the unmodified velocity": 0.9712502296284239,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.24449531733989716
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 582.9436645507812,
+    "site": {
+     "norm": 98840.53125,
+     "norm of the spatial mean": 49259.44921875,
+     "norm of the centred part": 85691.0625,
+     "relative change": 0.1651130573490063,
+     "change against the centred part": 0.19044999359982845,
+     "norm after": 100067.90625,
+     "largest value": 2096.0,
+     "largest value after": 2112.0
+    },
+    "velocity change": 0.21103902161121368,
+    "cosine to the unmodified velocity": 0.9782993652371482,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.21103902161121368
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 571.3675537109375,
+    "site": {
+     "norm": 98540.1171875,
+     "norm of the spatial mean": 53504.359375,
+     "norm of the centred part": 82749.25,
+     "relative change": 0.14968574426579911,
+     "change against the centred part": 0.17824996336824805,
+     "norm after": 99354.5703125,
+     "largest value": 2048.0,
+     "largest value after": 2064.0
+    },
+    "velocity change": 0.17432977259159088,
+    "cosine to the unmodified velocity": 0.9850581694238048,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.17432977259159088
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 558.7247924804688,
+    "site": {
+     "norm": 97810.4765625,
+     "norm of the spatial mean": 58058.31640625,
+     "norm of the centred part": 78715.4453125,
+     "relative change": 0.12997021064573142,
+     "change against the centred part": 0.1614987781841179,
+     "norm after": 98182.4765625,
+     "largest value": 1936.0,
+     "largest value after": 1944.0
+    },
+    "velocity change": 0.15565833449363708,
+    "cosine to the unmodified velocity": 0.9879912478457962,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.15565833449363708
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 549.1068115234375,
+    "site": {
+     "norm": 95035.8515625,
+     "norm of the spatial mean": 60371.73046875,
+     "norm of the centred part": 73396.6484375,
+     "relative change": 0.10480622279963589,
+     "change against the centred part": 0.13570576919863186,
+     "norm after": 94979.9765625,
+     "largest value": 1760.0,
+     "largest value after": 1768.0
+    },
+    "velocity change": 0.13192957639694214,
+    "cosine to the unmodified velocity": 0.9913219734956031,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.13192957639694214
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 526.297607421875,
+    "site": {
+     "norm": 94679.484375,
+     "norm of the spatial mean": 68480.28125,
+     "norm of the centred part": 65380.8515625,
+     "relative change": 0.0637941534902212,
+     "change against the centred part": 0.09238175114345047,
+     "norm after": 94368.09375,
+     "largest value": 1648.0,
+     "largest value after": 1656.0
+    },
+    "velocity change": 0.09730445593595505,
+    "cosine to the unmodified velocity": 0.9952571271262922,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.09730445593595505
+   }
+  ],
+  "sigma-weighted direct displacement": {
+   "all": {
+    "sum": 0.13321119302684162,
+    "path": 0.14666138341587712
+   },
+   "change": {
+    "sum": 0.13321119302684162,
+    "path": 0.14666138341587712
+   }
+  }
+ },
+ "plants.c1": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 585.5945434570312,
+    "site": {
+     "norm": 101209.1796875,
+     "norm of the spatial mean": 48671.3984375,
+     "norm of the centred part": 88737.7734375,
+     "relative change": 0.22444370897989352,
+     "change against the centred part": 0.2559875326134278,
+     "norm after": 96531.265625,
+     "largest value": 2176.0,
+     "largest value after": 1960.0
+    },
+    "velocity change": 0.28505662083625793,
+    "cosine to the unmodified velocity": 0.9596398157789476,
+    "velocity change by the attenuation": 0.18133631348609924,
+    "velocity change by the directions": 0.288808137178421
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 579.5361328125,
+    "site": {
+     "norm": 98425.65625,
+     "norm of the spatial mean": 48987.46875,
+     "norm of the centred part": 85368.8359375,
+     "relative change": 0.21495415638897505,
+     "change against the centred part": 0.24783053059010207,
+     "norm after": 93698.6484375,
+     "largest value": 2096.0,
+     "largest value after": 1896.0
+    },
+    "velocity change": 0.2365579754114151,
+    "cosine to the unmodified velocity": 0.9720887148861624,
+    "velocity change by the attenuation": 0.16619446873664856,
+    "velocity change by the directions": 0.2489401251077652
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 570.6363525390625,
+    "site": {
+     "norm": 98453.4375,
+     "norm of the spatial mean": 53901.37109375,
+     "norm of the centred part": 82387.6328125,
+     "relative change": 0.2026396916689679,
+     "change against the centred part": 0.24215496352655325,
+     "norm after": 92788.71875,
+     "largest value": 2040.0,
+     "largest value after": 1840.0
+    },
+    "velocity change": 0.17850451171398163,
+    "cosine to the unmodified velocity": 0.9842976827059985,
+    "velocity change by the attenuation": 0.1135166734457016,
+    "velocity change by the directions": 0.16887637972831726
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 555.240966796875,
+    "site": {
+     "norm": 97275.2109375,
+     "norm of the spatial mean": 57962.890625,
+     "norm of the centred part": 78120.2265625,
+     "relative change": 0.18307639480028756,
+     "change against the centred part": 0.22796650375337932,
+     "norm after": 91132.4296875,
+     "largest value": 1920.0,
+     "largest value after": 1736.0
+    },
+    "velocity change": 0.1448121964931488,
+    "cosine to the unmodified velocity": 0.9896486328030056,
+    "velocity change by the attenuation": 0.08817458152770996,
+    "velocity change by the directions": 0.1408972591161728
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 542.62890625,
+    "site": {
+     "norm": 94727.1484375,
+     "norm of the spatial mean": 60886.45703125,
+     "norm of the centred part": 72567.703125,
+     "relative change": 0.1510600759170562,
+     "change against the centred part": 0.1971881376722987,
+     "norm after": 88905.9375,
+     "largest value": 1704.0,
+     "largest value after": 1552.0
+    },
+    "velocity change": 0.0891072154045105,
+    "cosine to the unmodified velocity": 0.9960418245550523,
+    "velocity change by the attenuation": 0.05703046917915344,
+    "velocity change by the directions": 0.07803001254796982
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 518.1299438476562,
+    "site": {
+     "norm": 94271.6484375,
+     "norm of the spatial mean": 68660.046875,
+     "norm of the centred part": 64598.3046875,
+     "relative change": 0.09823340477746698,
+     "change against the centred part": 0.14335709032611754,
+     "norm after": 89416.546875,
+     "largest value": 1648.0,
+     "largest value after": 1544.0
+    },
+    "velocity change": 0.04690074920654297,
+    "cosine to the unmodified velocity": 0.9988995973555105,
+    "velocity change by the attenuation": 0.03184724971652031,
+    "velocity change by the directions": 0.037875983864068985
+   }
+  ],
+  "sigma-weighted direct displacement": {
+   "all": {
+    "sum": 0.06766155605749918,
+    "path": 0.1254074126234711
+   },
+   "change": {
+    "sum": 0.060842962912392815,
+    "path": 0.1195908888448626
+   }
+  }
+ },
+ "hat.a1": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 619.0595092773438,
+    "site": {
+     "norm": 102510.8984375,
+     "norm of the spatial mean": 47751.30078125,
+     "norm of the centred part": 90709.9609375,
+     "relative change": 0.20467013987460936,
+     "change against the centred part": 0.2312967584269058,
+     "norm after": 104703.484375,
+     "largest value": 1952.0,
+     "largest value after": 1952.0
+    },
+    "velocity change": 0.24690541625022888,
+    "cosine to the unmodified velocity": 0.9711676012578411,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.24690541625022888
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 600.9822387695312,
+    "site": {
+     "norm": 98997.25,
+     "norm of the spatial mean": 45407.34375,
+     "norm of the centred part": 87969.484375,
+     "relative change": 0.19689761347537432,
+     "change against the centred part": 0.22158049923917153,
+     "norm after": 100704.1484375,
+     "largest value": 1920.0,
+     "largest value after": 1920.0
+    },
+    "velocity change": 0.2125641405582428,
+    "cosine to the unmodified velocity": 0.9784089669904256,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.2125641405582428
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 589.5010375976562,
+    "site": {
+     "norm": 97976.53125,
+     "norm of the spatial mean": 47676.93359375,
+     "norm of the centred part": 85593.875,
+     "relative change": 0.17981426674563966,
+     "change against the centred part": 0.20582755629418578,
+     "norm after": 99122.046875,
+     "largest value": 1928.0,
+     "largest value after": 1928.0
+    },
+    "velocity change": 0.19072262942790985,
+    "cosine to the unmodified velocity": 0.982170285735486,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.19072262942790985
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 577.45751953125,
+    "site": {
+     "norm": 96161.5390625,
+     "norm of the spatial mean": 50204.19140625,
+     "norm of the centred part": 82015.734375,
+     "relative change": 0.15788955222401238,
+     "change against the centred part": 0.18512182399451935,
+     "norm after": 96696.9765625,
+     "largest value": 1904.0,
+     "largest value after": 1904.0
+    },
+    "velocity change": 0.17087914049625397,
+    "cosine to the unmodified velocity": 0.9854700163018689,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.17087914049625397
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 571.4636840820312,
+    "site": {
+     "norm": 92105.3515625,
+     "norm of the spatial mean": 51021.5703125,
+     "norm of the centred part": 76682.4296875,
+     "relative change": 0.1291603174354096,
+     "change against the centred part": 0.15513796959477047,
+     "norm after": 92020.25,
+     "largest value": 1824.0,
+     "largest value after": 1824.0
+    },
+    "velocity change": 0.14602190256118774,
+    "cosine to the unmodified velocity": 0.9893656908319922,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.14602190256118774
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 548.9078369140625,
+    "site": {
+     "norm": 89909.1015625,
+     "norm of the spatial mean": 59872.37109375,
+     "norm of the centred part": 67074.1796875,
+     "relative change": 0.08022670357605098,
+     "change against the centred part": 0.10753930757632495,
+     "norm after": 89433.0390625,
+     "largest value": 1848.0,
+     "largest value after": 1848.0
+    },
+    "velocity change": 0.11422164738178253,
+    "cosine to the unmodified velocity": 0.9934903967244512,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.11422164738178253
+   }
+  ],
+  "sigma-weighted direct displacement": {
+   "all": {
+    "sum": 0.14669919619276656,
+    "path": 0.1587058506990757
+   },
+   "change": {
+    "sum": 0.14669919619276656,
+    "path": 0.1587058506990757
+   }
+  }
+ },
+ "hat.c1": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 649.39208984375,
+    "site": {
+     "norm": 102510.8984375,
+     "norm of the spatial mean": 47751.30078125,
+     "norm of the centred part": 90709.9609375,
+     "relative change": 0.32637951223936174,
+     "change against the centred part": 0.36883994530989267,
+     "norm after": 101160.09375,
+     "largest value": 1952.0,
+     "largest value after": 1752.0
+    },
+    "velocity change": 0.4799014925956726,
+    "cosine to the unmodified velocity": 0.8973985840028111,
+    "velocity change by the attenuation": 0.1655128300189972,
+    "velocity change by the directions": 0.49085238575935364
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 600.0823974609375,
+    "site": {
+     "norm": 100709.671875,
+     "norm of the spatial mean": 47781.11328125,
+     "norm of the centred part": 88653.28125,
+     "relative change": 0.30872651568501597,
+     "change against the centred part": 0.350711735147987,
+     "norm after": 99038.484375,
+     "largest value": 1920.0,
+     "largest value after": 1736.0
+    },
+    "velocity change": 0.3008630871772766,
+    "cosine to the unmodified velocity": 0.955741307223851,
+    "velocity change by the attenuation": 0.1257215440273285,
+    "velocity change by the directions": 0.3096771836280823
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 569.5817260742188,
+    "site": {
+     "norm": 98610.4609375,
+     "norm of the spatial mean": 48041.3046875,
+     "norm of the centred part": 86116.5234375,
+     "relative change": 0.28520716655077244,
+     "change against the centred part": 0.32658552660525825,
+     "norm after": 96573.1484375,
+     "largest value": 1904.0,
+     "largest value after": 1736.0
+    },
+    "velocity change": 0.21910318732261658,
+    "cosine to the unmodified velocity": 0.9757447048521448,
+    "velocity change by the attenuation": 0.10160171985626221,
+    "velocity change by the directions": 0.21443922817707062
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 557.7987060546875,
+    "site": {
+     "norm": 96586.3125,
+     "norm of the spatial mean": 50409.4375,
+     "norm of the centred part": 82388.1328125,
+     "relative change": 0.253249077411978,
+     "change against the centred part": 0.296892206392361,
+     "norm after": 93812.5703125,
+     "largest value": 1848.0,
+     "largest value after": 1696.0
+    },
+    "velocity change": 0.1699156016111374,
+    "cosine to the unmodified velocity": 0.9854844658899987,
+    "velocity change by the attenuation": 0.07166143506765366,
+    "velocity change by the directions": 0.1647283285856247
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 550.6978149414062,
+    "site": {
+     "norm": 92434.5390625,
+     "norm of the spatial mean": 52210.59375,
+     "norm of the centred part": 76277.109375,
+     "relative change": 0.20883805777754375,
+     "change against the centred part": 0.253075264224707,
+     "norm after": 89273.1484375,
+     "largest value": 1752.0,
+     "largest value after": 1624.0
+    },
+    "velocity change": 0.09841170907020569,
+    "cosine to the unmodified velocity": 0.9952059567681659,
+    "velocity change by the attenuation": 0.047771040350198746,
+    "velocity change by the directions": 0.09161978214979172
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 529.6713256835938,
+    "site": {
+     "norm": 90268.1796875,
+     "norm of the spatial mean": 61857.51953125,
+     "norm of the centred part": 65741.859375,
+     "relative change": 0.13512473508842185,
+     "change against the centred part": 0.18553572994660222,
+     "norm after": 86563.5625,
+     "largest value": 1792.0,
+     "largest value after": 1704.0
+    },
+    "velocity change": 0.06646216660737991,
+    "cosine to the unmodified velocity": 0.9978093328187765,
+    "velocity change by the attenuation": 0.03966239094734192,
+    "velocity change by the directions": 0.05714630335569382
+   }
+  ],
+  "sigma-weighted direct displacement": {
+   "all": {
+    "sum": 0.08485760912805936,
+    "path": 0.16476112282890687
+   },
+   "change": {
+    "sum": 0.08472229109547047,
+    "path": 0.1603830695842426
+   }
+  }
+ },
+ "glassware.a1": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 642.0287475585938,
+    "site": {
+     "norm": 101249.640625,
+     "norm of the spatial mean": 47324.75,
+     "norm of the centred part": 89508.9765625,
+     "relative change": 0.22335879818709234,
+     "change against the centred part": 0.2526562018177472,
+     "norm after": 103908.0,
+     "largest value": 1920.0,
+     "largest value after": 1920.0
+    },
+    "velocity change": 0.23818399012088776,
+    "cosine to the unmodified velocity": 0.9733924561301608,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.23818399012088776
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 641.8377075195312,
+    "site": {
+     "norm": 98221.7421875,
+     "norm of the spatial mean": 46815.984375,
+     "norm of the centred part": 86346.8203125,
+     "relative change": 0.2139097854400395,
+     "change against the centred part": 0.24332791550209987,
+     "norm after": 100380.5390625,
+     "largest value": 1896.0,
+     "largest value after": 1896.0
+    },
+    "velocity change": 0.218729168176651,
+    "cosine to the unmodified velocity": 0.9777744528793539,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.218729168176651
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 636.6082763671875,
+    "site": {
+     "norm": 97287.171875,
+     "norm of the spatial mean": 49862.73828125,
+     "norm of the centred part": 83537.421875,
+     "relative change": 0.1951912781088334,
+     "change against the centred part": 0.22731857167306194,
+     "norm after": 98825.21875,
+     "largest value": 1904.0,
+     "largest value after": 1904.0
+    },
+    "velocity change": 0.20018811523914337,
+    "cosine to the unmodified velocity": 0.9810244849060368,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.20018811523914337
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 627.56689453125,
+    "site": {
+     "norm": 94794.6484375,
+     "norm of the spatial mean": 51975.17578125,
+     "norm of the centred part": 79275.5078125,
+     "relative change": 0.172647927695681,
+     "change against the centred part": 0.20644585018721792,
+     "norm after": 95650.578125,
+     "largest value": 1832.0,
+     "largest value after": 1832.0
+    },
+    "velocity change": 0.1707119196653366,
+    "cosine to the unmodified velocity": 0.985755329446722,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.1707119196653366
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 618.7168579101562,
+    "site": {
+     "norm": 91017.9453125,
+     "norm of the spatial mean": 54533.3671875,
+     "norm of the centred part": 72872.3515625,
+     "relative change": 0.14088308220811882,
+     "change against the centred part": 0.17596370086777383,
+     "norm after": 91144.0078125,
+     "largest value": 1760.0,
+     "largest value after": 1760.0
+    },
+    "velocity change": 0.1444396674633026,
+    "cosine to the unmodified velocity": 0.9896706608571046,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.1444396674633026
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 599.5982055664062,
+    "site": {
+     "norm": 89476.125,
+     "norm of the spatial mean": 64921.34375,
+     "norm of the centred part": 61572.69140625,
+     "relative change": 0.08688458727293175,
+     "change against the centred part": 0.12625883348372088,
+     "norm after": 89087.0546875,
+     "largest value": 1792.0,
+     "largest value after": 1792.0
+    },
+    "velocity change": 0.10857658833265305,
+    "cosine to the unmodified velocity": 0.9941736731548418,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.10857658833265305
+   }
+  ],
+  "sigma-weighted direct displacement": {
+   "all": {
+    "sum": 0.14665646577394761,
+    "path": 0.15529259362733597
+   },
+   "change": {
+    "sum": 0.14665646577394761,
+    "path": 0.15529259362733597
+   }
+  }
+ },
+ "glassware.c1": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 638.9917602539062,
+    "site": {
+     "norm": 101249.640625,
+     "norm of the spatial mean": 47324.75,
+     "norm of the centred part": 89508.9765625,
+     "relative change": 0.3694400458520146,
+     "change against the centred part": 0.4178985539945409,
+     "norm after": 101390.4765625,
+     "largest value": 1920.0,
+     "largest value after": 1728.0
+    },
+    "velocity change": 0.31154826283454895,
+    "cosine to the unmodified velocity": 0.9535830731083533,
+    "velocity change by the attenuation": 0.12240021675825119,
+    "velocity change by the directions": 0.29251277446746826
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 605.8099975585938,
+    "site": {
+     "norm": 99230.40625,
+     "norm of the spatial mean": 49244.0234375,
+     "norm of the centred part": 86149.2890625,
+     "relative change": 0.35219452958754766,
+     "change against the centred part": 0.4056726019485252,
+     "norm after": 98451.328125,
+     "largest value": 1920.0,
+     "largest value after": 1736.0
+    },
+    "velocity change": 0.22103731334209442,
+    "cosine to the unmodified velocity": 0.975460844266005,
+    "velocity change by the attenuation": 0.12054455280303955,
+    "velocity change by the directions": 0.19393983483314514
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 589.5146484375,
+    "site": {
+     "norm": 97780.28125,
+     "norm of the spatial mean": 51664.46875,
+     "norm of the centred part": 83016.6640625,
+     "relative change": 0.32550656062747824,
+     "change against the centred part": 0.3833943872149916,
+     "norm after": 95957.0234375,
+     "largest value": 1896.0,
+     "largest value after": 1720.0
+    },
+    "velocity change": 0.15026786923408508,
+    "cosine to the unmodified velocity": 0.9886468477189635,
+    "velocity change by the attenuation": 0.07530558109283447,
+    "velocity change by the directions": 0.14172735810279846
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 579.549072265625,
+    "site": {
+     "norm": 95534.7421875,
+     "norm of the spatial mean": 54736.90625,
+     "norm of the centred part": 78299.15625,
+     "relative change": 0.2900933781697709,
+     "change against the centred part": 0.35395012438272605,
+     "norm after": 92592.9453125,
+     "largest value": 1848.0,
+     "largest value after": 1688.0
+    },
+    "velocity change": 0.12688091397285461,
+    "cosine to the unmodified velocity": 0.9919300782910273,
+    "velocity change by the attenuation": 0.07154509425163269,
+    "velocity change by the directions": 0.11558425426483154
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 566.3069458007812,
+    "site": {
+     "norm": 91219.375,
+     "norm of the spatial mean": 56659.64453125,
+     "norm of the centred part": 71488.875,
+     "relative change": 0.2396432920980329,
+     "change against the centred part": 0.3057834009574916,
+     "norm after": 87684.265625,
+     "largest value": 1752.0,
+     "largest value after": 1624.0
+    },
+    "velocity change": 0.12285243719816208,
+    "cosine to the unmodified velocity": 0.9924681901178924,
+    "velocity change by the attenuation": 0.09883704781532288,
+    "velocity change by the directions": 0.12239177525043488
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 540.2182006835938,
+    "site": {
+     "norm": 88384.2890625,
+     "norm of the spatial mean": 64807.015625,
+     "norm of the centred part": 60098.53125,
+     "relative change": 0.1544258320973865,
+     "change against the centred part": 0.22710733688375287,
+     "norm after": 84371.078125,
+     "largest value": 1760.0,
+     "largest value after": 1664.0
+    },
+    "velocity change": 0.07764078676700592,
+    "cosine to the unmodified velocity": 0.9970610229518214,
+    "velocity change by the attenuation": 0.05808108672499657,
+    "velocity change by the directions": 0.05924852937459946
+   }
+  ],
+  "sigma-weighted direct displacement": {
+   "all": {
+    "sum": 0.08799916000799435,
+    "path": 0.13848796899529064
+   },
+   "change": {
+    "sum": 0.07224842887508208,
+    "path": 0.12526489503855404
+   }
+  }
+ },
+ "plants.a2": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 587.0238037109375,
+    "site": {
+     "norm": 101209.1796875,
+     "norm of the spatial mean": 48671.3984375,
+     "norm of the centred part": 88737.7734375,
+     "relative change": 0.17356339650823732,
+     "change against the centred part": 0.1979563865972733,
+     "norm after": 103378.53125,
+     "largest value": 2176.0,
+     "largest value after": 2192.0
+    },
+    "velocity change": 0.2660232484340668,
+    "cosine to the unmodified velocity": 0.9649556813775317,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.2660232484340668
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 578.4314575195312,
+    "site": {
+     "norm": 98209.515625,
+     "norm of the spatial mean": 48389.50390625,
+     "norm of the centred part": 85460.8984375,
+     "relative change": 0.1661764572520261,
+     "change against the centred part": 0.1909658062737939,
+     "norm after": 100054.875,
+     "largest value": 2080.0,
+     "largest value after": 2096.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 564.9034423828125,
+    "site": {
+     "norm": 97823.3359375,
+     "norm of the spatial mean": 52417.18359375,
+     "norm of the centred part": 82594.453125,
+     "relative change": 0.1507784940278581,
+     "change against the centred part": 0.17857924733898406,
+     "norm after": 99270.1171875,
+     "largest value": 2032.0,
+     "largest value after": 2040.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 553.968994140625,
+    "site": {
+     "norm": 96630.203125,
+     "norm of the spatial mean": 56396.6875,
+     "norm of the centred part": 78465.3359375,
+     "relative change": 0.13155785150961308,
+     "change against the centred part": 0.16201373207894448,
+     "norm after": 97598.2578125,
+     "largest value": 1928.0,
+     "largest value after": 1936.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 543.1683349609375,
+    "site": {
+     "norm": 94258.0,
+     "norm of the spatial mean": 59887.8203125,
+     "norm of the centred part": 72787.4921875,
+     "relative change": 0.10567235506535254,
+     "change against the centred part": 0.1368430831232916,
+     "norm after": 94737.984375,
+     "largest value": 1760.0,
+     "largest value after": 1768.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 520.5684814453125,
+    "site": {
+     "norm": 94223.1640625,
+     "norm of the spatial mean": 69077.390625,
+     "norm of the centred part": 64080.55859375,
+     "relative change": 0.06410048990242165,
+     "change against the centred part": 0.09425247078216915,
+     "norm after": 94304.296875,
+     "largest value": 1632.0,
+     "largest value after": 1632.0
+    }
+   }
+  ]
+ },
+ "plants.b2": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 596.6621704101562,
+    "site": {
+     "norm": 101209.1796875,
+     "norm of the spatial mean": 48671.3984375,
+     "norm of the centred part": 88737.7734375,
+     "relative change": 0.21666700116366358,
+     "change against the centred part": 0.24711786879090297,
+     "norm after": 97149.4140625,
+     "largest value": 2176.0,
+     "largest value after": 1976.0
+    },
+    "velocity change": 0.33926987648010254,
+    "cosine to the unmodified velocity": 0.9441719853947053,
+    "velocity change by the attenuation": 0.18133631348609924,
+    "velocity change by the directions": 0.30759549140930176
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 578.2681884765625,
+    "site": {
+     "norm": 98080.8125,
+     "norm of the spatial mean": 48147.40234375,
+     "norm of the centred part": 85449.8359375,
+     "relative change": 0.2072393627257625,
+     "change against the centred part": 0.23787295616333376,
+     "norm after": 94006.4765625,
+     "largest value": 2096.0,
+     "largest value after": 1912.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 568.0121459960938,
+    "site": {
+     "norm": 98048.0234375,
+     "norm of the spatial mean": 52810.25,
+     "norm of the centred part": 82610.484375,
+     "relative change": 0.19523343033352517,
+     "change against the centred part": 0.2317169799686821,
+     "norm after": 92960.796875,
+     "largest value": 2032.0,
+     "largest value after": 1848.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 552.8338012695312,
+    "site": {
+     "norm": 97013.7265625,
+     "norm of the spatial mean": 56988.55859375,
+     "norm of the centred part": 78510.9453125,
+     "relative change": 0.17718111249881924,
+     "change against the centred part": 0.2189376262326481,
+     "norm after": 91224.6484375,
+     "largest value": 1936.0,
+     "largest value after": 1760.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 540.8796997070312,
+    "site": {
+     "norm": 94428.828125,
+     "norm of the spatial mean": 59937.4375,
+     "norm of the centred part": 72967.859375,
+     "relative change": 0.1471163281042518,
+     "change against the centred part": 0.1903855009579346,
+     "norm after": 88738.703125,
+     "largest value": 1776.0,
+     "largest value after": 1632.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 516.0723266601562,
+    "site": {
+     "norm": 94250.5546875,
+     "norm of the spatial mean": 68663.03125,
+     "norm of the centred part": 64564.359375,
+     "relative change": 0.09676495189724928,
+     "change against the centred part": 0.14125673171561612,
+     "norm after": 89259.3359375,
+     "largest value": 1624.0,
+     "largest value after": 1520.0
+    }
+   }
+  ]
+ },
+ "plants.c2": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 602.6687622070312,
+    "site": {
+     "norm": 101209.1796875,
+     "norm of the spatial mean": 48671.3984375,
+     "norm of the centred part": 88737.7734375,
+     "relative change": 0.22281153088340014,
+     "change against the centred part": 0.2541259645364876,
+     "norm after": 96628.6484375,
+     "largest value": 2176.0,
+     "largest value after": 1960.0
+    },
+    "velocity change": 0.32487016916275024,
+    "cosine to the unmodified velocity": 0.949648647445557,
+    "velocity change by the attenuation": 0.18133631348609924,
+    "velocity change by the directions": 0.32988452911376953
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 588.44580078125,
+    "site": {
+     "norm": 98570.765625,
+     "norm of the spatial mean": 49167.0625,
+     "norm of the centred part": 85432.984375,
+     "relative change": 0.2135123338578613,
+     "change against the centred part": 0.2463460029251729,
+     "norm after": 93894.21875,
+     "largest value": 2096.0,
+     "largest value after": 1896.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 577.5032348632812,
+    "site": {
+     "norm": 98508.359375,
+     "norm of the spatial mean": 53931.640625,
+     "norm of the centred part": 82433.46875,
+     "relative change": 0.20125516790691145,
+     "change against the centred part": 0.240500814861682,
+     "norm after": 92924.859375,
+     "largest value": 2040.0,
+     "largest value after": 1840.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 561.3355712890625,
+    "site": {
+     "norm": 97674.78125,
+     "norm of the spatial mean": 58601.9765625,
+     "norm of the centred part": 78141.9921875,
+     "relative change": 0.18224081798237968,
+     "change against the centred part": 0.22779470465173823,
+     "norm after": 91475.9921875,
+     "largest value": 1912.0,
+     "largest value after": 1728.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 548.6566772460938,
+    "site": {
+     "norm": 95072.859375,
+     "norm of the spatial mean": 61214.27734375,
+     "norm of the centred part": 72743.796875,
+     "relative change": 0.15016826938484515,
+     "change against the centred part": 0.19626315055214116,
+     "norm after": 89258.4609375,
+     "largest value": 1712.0,
+     "largest value after": 1560.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 523.3499145507812,
+    "site": {
+     "norm": 95019.609375,
+     "norm of the spatial mean": 69483.5703125,
+     "norm of the centred part": 64813.26953125,
+     "relative change": 0.09759477073400145,
+     "change against the centred part": 0.1430789876711324,
+     "norm after": 90125.71875,
+     "largest value": 1552.0,
+     "largest value after": 1448.0
+    }
+   }
+  ]
+ },
+ "hat.a2": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 607.6851196289062,
+    "site": {
+     "norm": 102510.8984375,
+     "norm of the spatial mean": 47751.30078125,
+     "norm of the centred part": 90709.9609375,
+     "relative change": 0.2046683108007952,
+     "change against the centred part": 0.231294691399227,
+     "norm after": 106102.25,
+     "largest value": 1952.0,
+     "largest value after": 1968.0
+    },
+    "velocity change": 0.2444007247686386,
+    "cosine to the unmodified velocity": 0.9707482949143997,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.2444007247686386
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 588.7001953125,
+    "site": {
+     "norm": 98967.7890625,
+     "norm of the spatial mean": 45261.46484375,
+     "norm of the centred part": 88011.4921875,
+     "relative change": 0.1969543910159532,
+     "change against the centred part": 0.22147267522147987,
+     "norm after": 101961.3671875,
+     "largest value": 1928.0,
+     "largest value after": 1944.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 581.3046264648438,
+    "site": {
+     "norm": 97902.9453125,
+     "norm of the spatial mean": 47175.94140625,
+     "norm of the centred part": 85787.046875,
+     "relative change": 0.17994602754306183,
+     "change against the centred part": 0.20536021154126013,
+     "norm after": 100249.390625,
+     "largest value": 1952.0,
+     "largest value after": 1968.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 569.71435546875,
+    "site": {
+     "norm": 96027.0234375,
+     "norm of the spatial mean": 49705.6640625,
+     "norm of the centred part": 82161.640625,
+     "relative change": 0.15811603406886032,
+     "change against the centred part": 0.18479928095246698,
+     "norm after": 97632.46875,
+     "largest value": 1952.0,
+     "largest value after": 1960.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 560.7057495117188,
+    "site": {
+     "norm": 92217.9609375,
+     "norm of the spatial mean": 51063.515625,
+     "norm of the centred part": 76789.78125,
+     "relative change": 0.1290017603505418,
+     "change against the centred part": 0.15492008315722347,
+     "norm after": 93030.1953125,
+     "largest value": 1872.0,
+     "largest value after": 1880.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 538.8473510742188,
+    "site": {
+     "norm": 89923.6328125,
+     "norm of the spatial mean": 60153.28125,
+     "norm of the centred part": 66841.9296875,
+     "relative change": 0.0802055889437435,
+     "change against the centred part": 0.10790200048692303,
+     "norm after": 90110.953125,
+     "largest value": 1872.0,
+     "largest value after": 1880.0
+    }
+   }
+  ]
+ },
+ "hat.b2": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 601.5015869140625,
+    "site": {
+     "norm": 102510.8984375,
+     "norm of the spatial mean": 47751.30078125,
+     "norm of the centred part": 90709.9609375,
+     "relative change": 0.23157467251004943,
+     "change against the centred part": 0.26170144368964443,
+     "norm after": 100064.21875,
+     "largest value": 1952.0,
+     "largest value after": 1768.0
+    },
+    "velocity change": 0.28721094131469727,
+    "cosine to the unmodified velocity": 0.959021457711513,
+    "velocity change by the attenuation": 0.1655128300189972,
+    "velocity change by the directions": 0.2726448178291321
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 584.5869750976562,
+    "site": {
+     "norm": 98513.421875,
+     "norm of the spatial mean": 44555.3671875,
+     "norm of the centred part": 87861.90625,
+     "relative change": 0.2205298722778733,
+     "change against the centred part": 0.24726475068653544,
+     "norm after": 96356.171875,
+     "largest value": 1920.0,
+     "largest value after": 1760.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 579.9339599609375,
+    "site": {
+     "norm": 97479.671875,
+     "norm of the spatial mean": 46928.6796875,
+     "norm of the centred part": 85439.9453125,
+     "relative change": 0.2054236588429735,
+     "change against the centred part": 0.23437082954739866,
+     "norm after": 94562.7421875,
+     "largest value": 1976.0,
+     "largest value after": 1824.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 566.7135620117188,
+    "site": {
+     "norm": 95552.734375,
+     "norm of the spatial mean": 50107.8203125,
+     "norm of the centred part": 81360.5078125,
+     "relative change": 0.1858801586166016,
+     "change against the centred part": 0.21830440713087823,
+     "norm after": 91822.125,
+     "largest value": 1984.0,
+     "largest value after": 1840.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 555.3722534179688,
+    "site": {
+     "norm": 91788.9453125,
+     "norm of the spatial mean": 52136.14453125,
+     "norm of the centred part": 75544.90625,
+     "relative change": 0.1550124117104584,
+     "change against the centred part": 0.18834394650201847,
+     "norm after": 87799.6171875,
+     "largest value": 1888.0,
+     "largest value after": 1768.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 525.3433227539062,
+    "site": {
+     "norm": 90301.90625,
+     "norm of the spatial mean": 62158.578125,
+     "norm of the centred part": 65503.7890625,
+     "relative change": 0.10285979479945917,
+     "change against the centred part": 0.14179997340325615,
+     "norm after": 86161.6953125,
+     "largest value": 1864.0,
+     "largest value after": 1776.0
+    }
+   }
+  ]
+ },
+ "hat.c2": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 689.5953369140625,
+    "site": {
+     "norm": 102510.8984375,
+     "norm of the spatial mean": 47751.30078125,
+     "norm of the centred part": 90709.9609375,
+     "relative change": 0.325762009298554,
+     "change against the centred part": 0.368142108152917,
+     "norm after": 101211.2421875,
+     "largest value": 1952.0,
+     "largest value after": 1744.0
+    },
+    "velocity change": 0.6079899072647095,
+    "cosine to the unmodified velocity": 0.8499564859140446,
+    "velocity change by the attenuation": 0.1655128300189972,
+    "velocity change by the directions": 0.6322948336601257
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 635.3955078125,
+    "site": {
+     "norm": 101271.7734375,
+     "norm of the spatial mean": 48733.9921875,
+     "norm of the centred part": 88774.828125,
+     "relative change": 0.3076288301273484,
+     "change against the centred part": 0.35093413127911927,
+     "norm after": 99439.390625,
+     "largest value": 1912.0,
+     "largest value after": 1720.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 612.3320922851562,
+    "site": {
+     "norm": 100196.6015625,
+     "norm of the spatial mean": 49483.30078125,
+     "norm of the centred part": 87124.9765625,
+     "relative change": 0.2818561983413079,
+     "change against the centred part": 0.32414394031849186,
+     "norm after": 97926.109375,
+     "largest value": 1896.0,
+     "largest value after": 1720.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 592.34716796875,
+    "site": {
+     "norm": 99302.625,
+     "norm of the spatial mean": 52353.3359375,
+     "norm of the centred part": 84380.921875,
+     "relative change": 0.248025075023193,
+     "change against the centred part": 0.29188518528051455,
+     "norm after": 96242.265625,
+     "largest value": 1920.0,
+     "largest value after": 1760.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 583.2364501953125,
+    "site": {
+     "norm": 95796.3828125,
+     "norm of the spatial mean": 52261.76953125,
+     "norm of the centred part": 80284.8203125,
+     "relative change": 0.201332077468674,
+     "change against the centred part": 0.24023077700806805,
+     "norm after": 92779.515625,
+     "largest value": 1952.0,
+     "largest value after": 1824.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 571.9275512695312,
+    "site": {
+     "norm": 94363.15625,
+     "norm of the spatial mean": 59520.328125,
+     "norm of the centred part": 73223.875,
+     "relative change": 0.12773165489973742,
+     "change against the centred part": 0.16460699613855453,
+     "norm after": 91168.0078125,
+     "largest value": 2000.0,
+     "largest value after": 1912.0
+    }
+   }
+  ]
+ },
+ "glassware.a2": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 629.7068481445312,
+    "site": {
+     "norm": 101249.640625,
+     "norm of the spatial mean": 47324.75,
+     "norm of the centred part": 89508.9765625,
+     "relative change": 0.22336061146513328,
+     "change against the centred part": 0.2526582529388419,
+     "norm after": 104916.53125,
+     "largest value": 1920.0,
+     "largest value after": 1936.0
+    },
+    "velocity change": 0.2407577782869339,
+    "cosine to the unmodified velocity": 0.9717104431401389,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.2407577782869339
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 621.5086059570312,
+    "site": {
+     "norm": 98298.0234375,
+     "norm of the spatial mean": 47111.26953125,
+     "norm of the centred part": 86272.9921875,
+     "relative change": 0.21373806473569257,
+     "change against the centred part": 0.24352962339840023,
+     "norm after": 101376.390625,
+     "largest value": 1904.0,
+     "largest value after": 1920.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 614.2180786132812,
+    "site": {
+     "norm": 97172.6875,
+     "norm of the spatial mean": 49721.09765625,
+     "norm of the centred part": 83488.5859375,
+     "relative change": 0.19541927370924056,
+     "change against the centred part": 0.22744924713230355,
+     "norm after": 99557.3203125,
+     "largest value": 1920.0,
+     "largest value after": 1936.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 602.0123291015625,
+    "site": {
+     "norm": 94738.9375,
+     "norm of the spatial mean": 52234.3515625,
+     "norm of the centred part": 79038.21875,
+     "relative change": 0.17274470081599236,
+     "change against the centred part": 0.20705994736328112,
+     "norm after": 96304.9921875,
+     "largest value": 1880.0,
+     "largest value after": 1896.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 593.172119140625,
+    "site": {
+     "norm": 90983.0859375,
+     "norm of the spatial mean": 54900.48828125,
+     "norm of the centred part": 72552.453125,
+     "relative change": 0.14093405496471487,
+     "change against the centred part": 0.17673579158354613,
+     "norm after": 91714.171875,
+     "largest value": 1808.0,
+     "largest value after": 1816.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 573.2139892578125,
+    "site": {
+     "norm": 89405.0078125,
+     "norm of the spatial mean": 65460.12890625,
+     "norm of the centred part": 60895.21484375,
+     "relative change": 0.08695676892924326,
+     "change against the centred part": 0.1276680052023279,
+     "norm after": 89503.46875,
+     "largest value": 1816.0,
+     "largest value after": 1824.0
+    }
+   }
+  ]
+ },
+ "glassware.b2": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 625.6022338867188,
+    "site": {
+     "norm": 101249.640625,
+     "norm of the spatial mean": 47324.75,
+     "norm of the centred part": 89508.9765625,
+     "relative change": 0.25086618748801115,
+     "change against the centred part": 0.28377166518476804,
+     "norm after": 98981.921875,
+     "largest value": 1920.0,
+     "largest value after": 1736.0
+    },
+    "velocity change": 0.31790807843208313,
+    "cosine to the unmodified velocity": 0.9501266599832325,
+    "velocity change by the attenuation": 0.12240021675825119,
+    "velocity change by the directions": 0.3017778992652893
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 607.6956787109375,
+    "site": {
+     "norm": 98205.734375,
+     "norm of the spatial mean": 47147.375,
+     "norm of the centred part": 86148.078125,
+     "relative change": 0.24057515098644158,
+     "change against the centred part": 0.2742470858226125,
+     "norm after": 95609.1875,
+     "largest value": 1896.0,
+     "largest value after": 1728.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 598.82470703125,
+    "site": {
+     "norm": 96800.734375,
+     "norm of the spatial mean": 49337.93359375,
+     "norm of the centred part": 83283.5546875,
+     "relative change": 0.22432854573837008,
+     "change against the centred part": 0.2607377656997297,
+     "norm after": 93421.359375,
+     "largest value": 1912.0,
+     "largest value after": 1760.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 582.825927734375,
+    "site": {
+     "norm": 94026.6953125,
+     "norm of the spatial mean": 51141.421875,
+     "norm of the centred part": 78902.3046875,
+     "relative change": 0.20274947681497035,
+     "change against the centred part": 0.24161351631938033,
+     "norm after": 90016.4140625,
+     "largest value": 1856.0,
+     "largest value after": 1720.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 558.8873291015625,
+    "site": {
+     "norm": 90709.8828125,
+     "norm of the spatial mean": 54825.77734375,
+     "norm of the centred part": 72266.2890625,
+     "relative change": 0.16942453253913467,
+     "change against the centred part": 0.21266457281203363,
+     "norm after": 86124.625,
+     "largest value": 1768.0,
+     "largest value after": 1648.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 532.5757446289062,
+    "site": {
+     "norm": 89564.203125,
+     "norm of the spatial mean": 64917.40234375,
+     "norm of the centred part": 61704.7578125,
+     "relative change": 0.11133223391250933,
+     "change against the centred part": 0.1615982813318817,
+     "norm after": 84919.6328125,
+     "largest value": 1728.0,
+     "largest value after": 1640.0
+    }
+   }
+  ]
+ },
+ "glassware.c2": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 640.75,
+    "site": {
+     "norm": 101249.640625,
+     "norm of the spatial mean": 47324.75,
+     "norm of the centred part": 89508.9765625,
+     "relative change": 0.3683396947242251,
+     "change against the centred part": 0.416653872617001,
+     "norm after": 101495.546875,
+     "largest value": 1920.0,
+     "largest value after": 1728.0
+    },
+    "velocity change": 0.3304896652698517,
+    "cosine to the unmodified velocity": 0.9479387583780171,
+    "velocity change by the attenuation": 0.12240021675825119,
+    "velocity change by the directions": 0.3235926628112793
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 613.1182861328125,
+    "site": {
+     "norm": 99333.515625,
+     "norm of the spatial mean": 49350.25,
+     "norm of the centred part": 86207.3046875,
+     "relative change": 0.3509010837071136,
+     "change against the centred part": 0.4043304498105267,
+     "norm after": 98630.8125,
+     "largest value": 1904.0,
+     "largest value after": 1720.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 603.1043090820312,
+    "site": {
+     "norm": 97438.6953125,
+     "norm of the spatial mean": 51103.89453125,
+     "norm of the centred part": 82961.984375,
+     "relative change": 0.32514929459252145,
+     "change against the centred part": 0.3818872376975373,
+     "norm after": 95827.3359375,
+     "largest value": 1896.0,
+     "largest value after": 1728.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 588.0338134765625,
+    "site": {
+     "norm": 95092.125,
+     "norm of the spatial mean": 54062.8125,
+     "norm of the centred part": 78228.6640625,
+     "relative change": 0.2899635895848368,
+     "change against the centred part": 0.352469957613243,
+     "norm after": 92368.671875,
+     "largest value": 1856.0,
+     "largest value after": 1704.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 569.8438720703125,
+    "site": {
+     "norm": 91501.296875,
+     "norm of the spatial mean": 57154.2890625,
+     "norm of the centred part": 71455.40625,
+     "relative change": 0.23859845821857376,
+     "change against the centred part": 0.3055341716621337,
+     "norm after": 87949.34375,
+     "largest value": 1784.0,
+     "largest value after": 1656.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 541.7526245117188,
+    "site": {
+     "norm": 87545.453125,
+     "norm of the spatial mean": 63716.265625,
+     "norm of the centred part": 60037.01953125,
+     "relative change": 0.15479825970759117,
+     "change against the centred part": 0.22572545897300214,
+     "norm after": 83712.9453125,
+     "largest value": 1760.0,
+     "largest value after": 1672.0
+    }
+   }
+  ]
+ },
+ "plants.a3": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 591.0881958007812,
+    "site": {
+     "norm": 101209.1796875,
+     "norm of the spatial mean": 48671.3984375,
+     "norm of the centred part": 88737.7734375,
+     "relative change": 0.17356262459209057,
+     "change against the centred part": 0.19795550619429525,
+     "norm after": 102606.8671875,
+     "largest value": 2176.0,
+     "largest value after": 2208.0
+    },
+    "velocity change": 0.2414359152317047,
+    "cosine to the unmodified velocity": 0.9714226303881981,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.2414359152317047
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 578.5045166015625,
+    "site": {
+     "norm": 99095.1484375,
+     "norm of the spatial mean": 49778.859375,
+     "norm of the centred part": 85684.9609375,
+     "relative change": 0.16468809293845507,
+     "change against the centred part": 0.19046272341220907,
+     "norm after": 100104.421875,
+     "largest value": 2096.0,
+     "largest value after": 2128.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 567.0941772460938,
+    "site": {
+     "norm": 98661.9296875,
+     "norm of the spatial mean": 53672.3984375,
+     "norm of the centred part": 82785.5625,
+     "relative change": 0.1495013610635498,
+     "change against the centred part": 0.1781722842486877,
+     "norm after": 99241.8203125,
+     "largest value": 2032.0,
+     "largest value after": 2048.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 553.7593994140625,
+    "site": {
+     "norm": 97423.1015625,
+     "norm of the spatial mean": 57651.703125,
+     "norm of the centred part": 78533.6953125,
+     "relative change": 0.13048461418729532,
+     "change against the centred part": 0.16186957419650583,
+     "norm after": 97556.9765625,
+     "largest value": 1928.0,
+     "largest value after": 1944.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 543.0172729492188,
+    "site": {
+     "norm": 94806.1640625,
+     "norm of the spatial mean": 60565.0234375,
+     "norm of the centred part": 72938.9296875,
+     "relative change": 0.10506301137955082,
+     "change against the centred part": 0.13656110853868225,
+     "norm after": 94547.0390625,
+     "largest value": 1760.0,
+     "largest value after": 1776.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 518.9530639648438,
+    "site": {
+     "norm": 94364.6640625,
+     "norm of the spatial mean": 68811.3828125,
+     "norm of the centred part": 64573.08984375,
+     "relative change": 0.06400657021460214,
+     "change against the centred part": 0.09353677376611326,
+     "norm after": 93919.9765625,
+     "largest value": 1648.0,
+     "largest value after": 1656.0
+    }
+   }
+  ]
+ },
+ "plants.b3": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 591.82958984375,
+    "site": {
+     "norm": 101209.1796875,
+     "norm of the spatial mean": 48671.3984375,
+     "norm of the centred part": 88737.7734375,
+     "relative change": 0.22674888216893,
+     "change against the centred part": 0.25861668002678184,
+     "norm after": 96566.609375,
+     "largest value": 2176.0,
+     "largest value after": 1992.0
+    },
+    "velocity change": 0.3053485155105591,
+    "cosine to the unmodified velocity": 0.9542958353234996,
+    "velocity change by the attenuation": 0.18133631348609924,
+    "velocity change by the directions": 0.2592834532260895
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 579.6057739257812,
+    "site": {
+     "norm": 98903.3671875,
+     "norm of the spatial mean": 49540.67578125,
+     "norm of the centred part": 85601.390625,
+     "relative change": 0.21807655768165754,
+     "change against the centred part": 0.2519644330763464,
+     "norm after": 93883.0625,
+     "largest value": 2096.0,
+     "largest value after": 1920.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 568.5033569335938,
+    "site": {
+     "norm": 98796.4609375,
+     "norm of the spatial mean": 53973.78125,
+     "norm of the centred part": 82750.0546875,
+     "relative change": 0.20553328271896126,
+     "change against the centred part": 0.24538909387050065,
+     "norm after": 92754.671875,
+     "largest value": 2040.0,
+     "largest value after": 1864.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 552.0440063476562,
+    "site": {
+     "norm": 97797.46875,
+     "norm of the spatial mean": 58191.30859375,
+     "norm of the centred part": 78601.0,
+     "relative change": 0.18637235067114147,
+     "change against the centred part": 0.2318894688442259,
+     "norm after": 91057.5234375,
+     "largest value": 1920.0,
+     "largest value after": 1752.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 541.0484008789062,
+    "site": {
+     "norm": 94883.484375,
+     "norm of the spatial mean": 60478.25,
+     "norm of the centred part": 73111.2578125,
+     "relative change": 0.15424801232366736,
+     "change against the centred part": 0.20018242477405743,
+     "norm after": 88451.8515625,
+     "largest value": 1752.0,
+     "largest value after": 1616.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 515.9008178710938,
+    "site": {
+     "norm": 94560.8828125,
+     "norm of the spatial mean": 68815.1796875,
+     "norm of the centred part": 64855.46484375,
+     "relative change": 0.10107453506516512,
+     "change against the centred part": 0.14736918914468405,
+     "norm after": 89079.4609375,
+     "largest value": 1688.0,
+     "largest value after": 1584.0
+    }
+   }
+  ]
+ },
+ "plants.c3": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 583.9566040039062,
+    "site": {
+     "norm": 101209.1796875,
+     "norm of the spatial mean": 48671.3984375,
+     "norm of the centred part": 88737.7734375,
+     "relative change": 0.22287920863156635,
+     "change against the centred part": 0.2542031538675883,
+     "norm after": 96617.6640625,
+     "largest value": 2176.0,
+     "largest value after": 1968.0
+    },
+    "velocity change": 0.2735116481781006,
+    "cosine to the unmodified velocity": 0.9627267502060284,
+    "velocity change by the attenuation": 0.18133631348609924,
+    "velocity change by the directions": 0.29642078280448914
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 572.5660400390625,
+    "site": {
+     "norm": 98305.6171875,
+     "norm of the spatial mean": 48854.12890625,
+     "norm of the centred part": 85306.90625,
+     "relative change": 0.21350404061187056,
+     "change against the centred part": 0.24603689674158122,
+     "norm after": 93690.328125,
+     "largest value": 2080.0,
+     "largest value after": 1888.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 565.863037109375,
+    "site": {
+     "norm": 97974.5859375,
+     "norm of the spatial mean": 53074.27734375,
+     "norm of the centred part": 82353.7578125,
+     "relative change": 0.20077767297275034,
+     "change against the centred part": 0.23886110236507307,
+     "norm after": 92577.28125,
+     "largest value": 2048.0,
+     "largest value after": 1856.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 554.8689575195312,
+    "site": {
+     "norm": 96978.796875,
+     "norm of the spatial mean": 57411.47265625,
+     "norm of the centred part": 78158.875,
+     "relative change": 0.18154169653385896,
+     "change against the centred part": 0.2252552293325614,
+     "norm after": 91030.734375,
+     "largest value": 1936.0,
+     "largest value after": 1760.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 542.3157958984375,
+    "site": {
+     "norm": 94468.7890625,
+     "norm of the spatial mean": 60248.51953125,
+     "norm of the centred part": 72763.1015625,
+     "relative change": 0.14974438689034614,
+     "change against the centred part": 0.19441407244421297,
+     "norm after": 88828.203125,
+     "largest value": 1728.0,
+     "largest value after": 1584.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 515.4603881835938,
+    "site": {
+     "norm": 94287.109375,
+     "norm of the spatial mean": 68721.3359375,
+     "norm of the centred part": 64555.6875,
+     "relative change": 0.09797589849818747,
+     "change against the centred part": 0.1430991538555375,
+     "norm after": 89442.8125,
+     "largest value": 1624.0,
+     "largest value after": 1520.0
+    }
+   }
+  ]
+ },
+ "hat.a3": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 619.6350708007812,
+    "site": {
+     "norm": 102510.8984375,
+     "norm of the spatial mean": 47751.30078125,
+     "norm of the centred part": 90709.9609375,
+     "relative change": 0.20466505276306368,
+     "change against the centred part": 0.23129100950617418,
+     "norm after": 104535.515625,
+     "largest value": 1952.0,
+     "largest value after": 2000.0
+    },
+    "velocity change": 0.25888752937316895,
+    "cosine to the unmodified velocity": 0.9683038826555694,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.25888752937316895
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 595.769287109375,
+    "site": {
+     "norm": 99401.8984375,
+     "norm of the spatial mean": 46114.74609375,
+     "norm of the centred part": 88057.7578125,
+     "relative change": 0.19609631213815318,
+     "change against the centred part": 0.22135864218380105,
+     "norm after": 100947.4453125,
+     "largest value": 1912.0,
+     "largest value after": 1952.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 587.9907836914062,
+    "site": {
+     "norm": 97915.1875,
+     "norm of the spatial mean": 47275.5078125,
+     "norm of the centred part": 85746.1953125,
+     "relative change": 0.17992382837059878,
+     "change against the centred part": 0.2054583917854227,
+     "norm after": 98929.15625,
+     "largest value": 1920.0,
+     "largest value after": 1960.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 575.077880859375,
+    "site": {
+     "norm": 96022.3203125,
+     "norm of the spatial mean": 49768.515625,
+     "norm of the centred part": 82118.09375,
+     "relative change": 0.15811863241106783,
+     "change against the centred part": 0.18489126178419113,
+     "norm after": 96426.828125,
+     "largest value": 1896.0,
+     "largest value after": 1928.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 564.2146606445312,
+    "site": {
+     "norm": 92180.9140625,
+     "norm of the spatial mean": 50947.65234375,
+     "norm of the centred part": 76822.2421875,
+     "relative change": 0.12905174073029116,
+     "change against the centred part": 0.15485238497517656,
+     "norm after": 92021.90625,
+     "largest value": 1816.0,
+     "largest value after": 1840.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 543.8445434570312,
+    "site": {
+     "norm": 90041.59375,
+     "norm of the spatial mean": 59441.97265625,
+     "norm of the centred part": 67632.3984375,
+     "relative change": 0.08010458100787449,
+     "change against the centred part": 0.10664628650262038,
+     "norm after": 89551.390625,
+     "largest value": 1872.0,
+     "largest value after": 1888.0
+    }
+   }
+  ]
+ },
+ "hat.b3": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 624.2180786132812,
+    "site": {
+     "norm": 102510.8984375,
+     "norm of the spatial mean": 47751.30078125,
+     "norm of the centred part": 90709.9609375,
+     "relative change": 0.25019946431000667,
+     "change against the centred part": 0.2827492329389473,
+     "norm after": 98881.484375,
+     "largest value": 1952.0,
+     "largest value after": 1792.0
+    },
+    "velocity change": 0.30710962414741516,
+    "cosine to the unmodified velocity": 0.9557608919984926,
+    "velocity change by the attenuation": 0.1655128300189972,
+    "velocity change by the directions": 0.28979119658470154
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 590.5346069335938,
+    "site": {
+     "norm": 99242.21875,
+     "norm of the spatial mean": 46094.40234375,
+     "norm of the centred part": 87888.1328125,
+     "relative change": 0.23810562840096722,
+     "change against the centred part": 0.2688660016226238,
+     "norm after": 95662.1171875,
+     "largest value": 1920.0,
+     "largest value after": 1776.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 584.4859619140625,
+    "site": {
+     "norm": 98026.015625,
+     "norm of the spatial mean": 47820.6171875,
+     "norm of the centred part": 85570.375,
+     "relative change": 0.22071992607192129,
+     "change against the centred part": 0.25284796194798725,
+     "norm after": 93870.109375,
+     "largest value": 1936.0,
+     "largest value after": 1800.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 574.7750244140625,
+    "site": {
+     "norm": 95996.6328125,
+     "norm of the spatial mean": 50051.16796875,
+     "norm of the centred part": 81916.015625,
+     "relative change": 0.1979912177909235,
+     "change against the centred part": 0.2320241052907656,
+     "norm after": 91286.4140625,
+     "largest value": 1920.0,
+     "largest value after": 1800.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 561.696044921875,
+    "site": {
+     "norm": 91997.265625,
+     "norm of the spatial mean": 51286.01171875,
+     "norm of the centred part": 76375.6640625,
+     "relative change": 0.16387057190048956,
+     "change against the centred part": 0.19738806485418242,
+     "norm after": 87297.5625,
+     "largest value": 1840.0,
+     "largest value after": 1744.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 534.2630615234375,
+    "site": {
+     "norm": 90370.7265625,
+     "norm of the spatial mean": 60370.63671875,
+     "norm of the centred part": 67247.71875,
+     "relative change": 0.10802730298536765,
+     "change against the centred part": 0.14517229789858113,
+     "norm after": 85813.203125,
+     "largest value": 1880.0,
+     "largest value after": 1808.0
+    }
+   }
+  ]
+ },
+ "hat.c3": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 610.6819458007812,
+    "site": {
+     "norm": 102510.8984375,
+     "norm of the spatial mean": 47751.30078125,
+     "norm of the centred part": 90709.9609375,
+     "relative change": 0.3247616964507204,
+     "change against the centred part": 0.3670116593280007,
+     "norm after": 101303.7421875,
+     "largest value": 1952.0,
+     "largest value after": 1752.0
+    },
+    "velocity change": 0.42093172669410706,
+    "cosine to the unmodified velocity": 0.9134897480252457,
+    "velocity change by the attenuation": 0.1655128300189972,
+    "velocity change by the directions": 0.42881980538368225
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 592.2437133789062,
+    "site": {
+     "norm": 99295.9453125,
+     "norm of the spatial mean": 46007.2890625,
+     "norm of the centred part": 87994.390625,
+     "relative change": 0.30941607557143924,
+     "change against the centred part": 0.3491559121044825,
+     "norm after": 98157.6640625,
+     "largest value": 1928.0,
+     "largest value after": 1752.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 577.0779418945312,
+    "site": {
+     "norm": 97849.890625,
+     "norm of the spatial mean": 47873.03125,
+     "norm of the centred part": 85339.1640625,
+     "relative change": 0.28579632019261647,
+     "change against the centred part": 0.3276940778491118,
+     "norm after": 95975.7421875,
+     "largest value": 1944.0,
+     "largest value after": 1776.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 571.0167236328125,
+    "site": {
+     "norm": 96090.65625,
+     "norm of the spatial mean": 51221.84765625,
+     "norm of the centred part": 81300.2890625,
+     "relative change": 0.25414680017340396,
+     "change against the centred part": 0.3003818694140944,
+     "norm after": 93260.8203125,
+     "largest value": 1912.0,
+     "largest value after": 1752.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 558.9717407226562,
+    "site": {
+     "norm": 91976.984375,
+     "norm of the spatial mean": 52970.97265625,
+     "norm of the centred part": 75192.03125,
+     "relative change": 0.20947393938735012,
+     "change against the centred part": 0.25623434996644007,
+     "norm after": 88776.0703125,
+     "largest value": 1840.0,
+     "largest value after": 1712.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 527.9227905273438,
+    "site": {
+     "norm": 89301.7265625,
+     "norm of the spatial mean": 61570.04296875,
+     "norm of the centred part": 64683.29296875,
+     "relative change": 0.13565325978352358,
+     "change against the centred part": 0.18728283234362525,
+     "norm after": 85690.28125,
+     "largest value": 1840.0,
+     "largest value after": 1744.0
+    }
+   }
+  ]
+ },
+ "glassware.a3": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 631.4248046875,
+    "site": {
+     "norm": 101249.640625,
+     "norm of the spatial mean": 47324.75,
+     "norm of the centred part": 89508.9765625,
+     "relative change": 0.22335540311331353,
+     "change against the centred part": 0.2526523614208037,
+     "norm after": 103906.53125,
+     "largest value": 1920.0,
+     "largest value after": 1960.0
+    },
+    "velocity change": 0.24912773072719574,
+    "cosine to the unmodified velocity": 0.9698338987677944,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.24912773072719574
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 625.935791015625,
+    "site": {
+     "norm": 97855.4453125,
+     "norm of the spatial mean": 46385.54296875,
+     "norm of the centred part": 86163.0390625,
+     "relative change": 0.21470936442681676,
+     "change against the centred part": 0.24384562913930702,
+     "norm after": 99953.4453125,
+     "largest value": 1904.0,
+     "largest value after": 1944.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 618.8609008789062,
+    "site": {
+     "norm": 96381.421875,
+     "norm of the spatial mean": 48678.828125,
+     "norm of the centred part": 83185.03125,
+     "relative change": 0.1970214047021186,
+     "change against the centred part": 0.2282766843944655,
+     "norm after": 97857.4765625,
+     "largest value": 1896.0,
+     "largest value after": 1928.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 609.7455444335938,
+    "site": {
+     "norm": 93916.3671875,
+     "norm of the spatial mean": 51015.3515625,
+     "norm of the centred part": 78852.5,
+     "relative change": 0.17426041661900818,
+     "change against the centred part": 0.20755087376351417,
+     "norm after": 94693.171875,
+     "largest value": 1832.0,
+     "largest value after": 1864.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 600.7343139648438,
+    "site": {
+     "norm": 90445.9296875,
+     "norm of the spatial mean": 54377.03125,
+     "norm of the centred part": 72274.515625,
+     "relative change": 0.14177043276633078,
+     "change against the centred part": 0.17741465968835402,
+     "norm after": 90526.2421875,
+     "largest value": 1760.0,
+     "largest value after": 1784.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 576.3197021484375,
+    "site": {
+     "norm": 88635.234375,
+     "norm of the spatial mean": 64711.6015625,
+     "norm of the centred part": 60569.08203125,
+     "relative change": 0.08770874264343592,
+     "change against the centred part": 0.12835071459274452,
+     "norm after": 88242.1640625,
+     "largest value": 1792.0,
+     "largest value after": 1808.0
+    }
+   }
+  ]
+ },
+ "glassware.b3": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 622.1004028320312,
+    "site": {
+     "norm": 101249.640625,
+     "norm of the spatial mean": 47324.75,
+     "norm of the centred part": 89508.9765625,
+     "relative change": 0.2620995221125013,
+     "change against the centred part": 0.2964784476487126,
+     "norm after": 98211.9765625,
+     "largest value": 1920.0,
+     "largest value after": 1760.0
+    },
+    "velocity change": 0.2902458906173706,
+    "cosine to the unmodified velocity": 0.9581552735038061,
+    "velocity change by the attenuation": 0.12240021675825119,
+    "velocity change by the directions": 0.2785205543041229
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 613.9291381835938,
+    "site": {
+     "norm": 97563.8828125,
+     "norm of the spatial mean": 45993.859375,
+     "norm of the centred part": 86042.2890625,
+     "relative change": 0.25128455498348556,
+     "change against the centred part": 0.2849331083833867,
+     "norm after": 94421.9921875,
+     "largest value": 1904.0,
+     "largest value after": 1768.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 596.0641479492188,
+    "site": {
+     "norm": 95917.8828125,
+     "norm of the spatial mean": 48115.81640625,
+     "norm of the centred part": 82976.5546875,
+     "relative change": 0.23420200172852934,
+     "change against the centred part": 0.27072900581197684,
+     "norm after": 92004.9921875,
+     "largest value": 1888.0,
+     "largest value after": 1752.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 578.0469970703125,
+    "site": {
+     "norm": 93113.328125,
+     "norm of the spatial mean": 50401.04296875,
+     "norm of the centred part": 78293.203125,
+     "relative change": 0.211365606561762,
+     "change against the centred part": 0.25137501459358,
+     "norm after": 88509.8515625,
+     "largest value": 1808.0,
+     "largest value after": 1688.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 561.4107666015625,
+    "site": {
+     "norm": 90763.46875,
+     "norm of the spatial mean": 55682.19140625,
+     "norm of the centred part": 71676.3671875,
+     "relative change": 0.17612736582483798,
+     "change against the centred part": 0.223029309259557,
+     "norm after": 85363.3828125,
+     "largest value": 1752.0,
+     "largest value after": 1648.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 538.8211669921875,
+    "site": {
+     "norm": 90240.65625,
+     "norm of the spatial mean": 65654.796875,
+     "norm of the centred part": 61909.80078125,
+     "relative change": 0.11497262441644755,
+     "change against the centred part": 0.16758582562370697,
+     "norm after": 85017.9375,
+     "largest value": 1752.0,
+     "largest value after": 1672.0
+    }
+   }
+  ]
+ },
+ "glassware.c3": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 635.12646484375,
+    "site": {
+     "norm": 101249.640625,
+     "norm of the spatial mean": 47324.75,
+     "norm of the centred part": 89508.9765625,
+     "relative change": 0.36765689909084553,
+     "change against the centred part": 0.41588151642262833,
+     "norm after": 101542.265625,
+     "largest value": 1920.0,
+     "largest value after": 1728.0
+    },
+    "velocity change": 0.3490016460418701,
+    "cosine to the unmodified velocity": 0.9410738015848749,
+    "velocity change by the attenuation": 0.12240021675825119,
+    "velocity change by the directions": 0.3408312201499939
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 603.1076049804688,
+    "site": {
+     "norm": 98592.0859375,
+     "norm of the spatial mean": 48100.35546875,
+     "norm of the centred part": 86062.515625,
+     "relative change": 0.35177911481390295,
+     "change against the centred part": 0.40299352705273656,
+     "norm after": 98205.2421875,
+     "largest value": 1888.0,
+     "largest value after": 1712.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 585.0250244140625,
+    "site": {
+     "norm": 97417.96875,
+     "norm of the spatial mean": 51150.703125,
+     "norm of the centred part": 82908.7890625,
+     "relative change": 0.324963130037291,
+     "change against the centred part": 0.38183223280478124,
+     "norm after": 95816.3046875,
+     "largest value": 1888.0,
+     "largest value after": 1720.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 568.94873046875,
+    "site": {
+     "norm": 94054.8515625,
+     "norm of the spatial mean": 52820.703125,
+     "norm of the centred part": 77822.15625,
+     "relative change": 0.2916752948599392,
+     "change against the centred part": 0.35251498910376183,
+     "norm after": 91611.4765625,
+     "largest value": 1808.0,
+     "largest value after": 1656.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 556.9329223632812,
+    "site": {
+     "norm": 92142.0625,
+     "norm of the spatial mean": 58137.75390625,
+     "norm of the centred part": 71485.390625,
+     "relative change": 0.23753597535870222,
+     "change against the centred part": 0.3061752128111841,
+     "norm after": 88443.734375,
+     "largest value": 1728.0,
+     "largest value after": 1592.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 539.7495727539062,
+    "site": {
+     "norm": 91529.375,
+     "norm of the spatial mean": 67407.7734375,
+     "norm of the centred part": 61917.84375,
+     "relative change": 0.1499362824093358,
+     "change against the centred part": 0.22164166882426362,
+     "norm after": 87353.6640625,
+     "largest value": 1696.0,
+     "largest value after": 1600.0
+    }
+   }
+  ]
+ },
+ "plants.a4": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 596.996337890625,
+    "site": {
+     "norm": 101209.1796875,
+     "norm of the spatial mean": 48671.3984375,
+     "norm of the centred part": 88737.7734375,
+     "relative change": 0.17356362808308134,
+     "change against the centred part": 0.19795665071816673,
+     "norm after": 102631.15625,
+     "largest value": 2176.0,
+     "largest value after": 2160.0
+    },
+    "velocity change": 0.2504408657550812,
+    "cosine to the unmodified velocity": 0.9697512087317751,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.2504408657550812
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 584.1055908203125,
+    "site": {
+     "norm": 99441.7265625,
+     "norm of the spatial mean": 50171.63671875,
+     "norm of the centred part": 85857.2265625,
+     "relative change": 0.16411596191582367,
+     "change against the centred part": 0.19008271362568216,
+     "norm after": 100487.890625,
+     "largest value": 2112.0,
+     "largest value after": 2096.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 570.7985229492188,
+    "site": {
+     "norm": 99575.5546875,
+     "norm of the spatial mean": 54804.9765625,
+     "norm of the centred part": 83136.671875,
+     "relative change": 0.14812964731319364,
+     "change against the centred part": 0.1774198012046053,
+     "norm after": 100196.6328125,
+     "largest value": 2048.0,
+     "largest value after": 2032.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 559.2804565429688,
+    "site": {
+     "norm": 98567.6953125,
+     "norm of the spatial mean": 58724.1796875,
+     "norm of the centred part": 79164.7734375,
+     "relative change": 0.12896773830485314,
+     "change against the centred part": 0.160577137815105,
+     "norm after": 98777.109375,
+     "largest value": 1920.0,
+     "largest value after": 1904.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 549.5143432617188,
+    "site": {
+     "norm": 95722.4765625,
+     "norm of the spatial mean": 61020.8359375,
+     "norm of the centred part": 73751.2734375,
+     "relative change": 0.10405505148061082,
+     "change against the centred part": 0.1350540372025356,
+     "norm after": 95537.84375,
+     "largest value": 1744.0,
+     "largest value after": 1736.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 525.3377685546875,
+    "site": {
+     "norm": 95144.84375,
+     "norm of the spatial mean": 68998.046875,
+     "norm of the centred part": 65511.91015625,
+     "relative change": 0.06347819607276406,
+     "change against the centred part": 0.09219122190865939,
+     "norm after": 94758.96875,
+     "largest value": 1752.0,
+     "largest value after": 1752.0
+    }
+   }
+  ]
+ },
+ "plants.b4": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 598.201171875,
+    "site": {
+     "norm": 101209.1796875,
+     "norm of the spatial mean": 48671.3984375,
+     "norm of the centred part": 88737.7734375,
+     "relative change": 0.22677752025797437,
+     "change against the centred part": 0.25864934297726755,
+     "norm after": 96592.65625,
+     "largest value": 2176.0,
+     "largest value after": 1944.0
+    },
+    "velocity change": 0.318974107503891,
+    "cosine to the unmodified velocity": 0.9508826766134527,
+    "velocity change by the attenuation": 0.18133631348609924,
+    "velocity change by the directions": 0.26838138699531555
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 587.235107421875,
+    "site": {
+     "norm": 99624.5546875,
+     "norm of the spatial mean": 50549.83203125,
+     "norm of the centred part": 85847.34375,
+     "relative change": 0.21829671368512235,
+     "change against the centred part": 0.2533300617192946,
+     "norm after": 94435.734375,
+     "largest value": 2096.0,
+     "largest value after": 1872.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 574.63818359375,
+    "site": {
+     "norm": 99608.6875,
+     "norm of the spatial mean": 54685.3359375,
+     "norm of the centred part": 83255.0546875,
+     "relative change": 0.20508078800857607,
+     "change against the centred part": 0.2453644190334915,
+     "norm after": 93495.46875,
+     "largest value": 2048.0,
+     "largest value after": 1832.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 561.8810424804688,
+    "site": {
+     "norm": 98670.0703125,
+     "norm of the spatial mean": 58649.34765625,
+     "norm of the centred part": 79347.5703125,
+     "relative change": 0.1850864414068064,
+     "change against the centred part": 0.23015817769309846,
+     "norm after": 91972.1953125,
+     "largest value": 1920.0,
+     "largest value after": 1720.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 549.7531127929688,
+    "site": {
+     "norm": 95790.9765625,
+     "norm of the spatial mean": 60855.0234375,
+     "norm of the centred part": 73976.875,
+     "relative change": 0.1529304935999566,
+     "change against the centred part": 0.19802622546741802,
+     "norm after": 89438.8515625,
+     "largest value": 1728.0,
+     "largest value after": 1568.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 523.716064453125,
+    "site": {
+     "norm": 94808.140625,
+     "norm of the spatial mean": 68029.6171875,
+     "norm of the centred part": 66034.4921875,
+     "relative change": 0.0998941056287855,
+     "change against the centred part": 0.14342162861146784,
+     "norm after": 89528.9765625,
+     "largest value": 1640.0,
+     "largest value after": 1536.0
+    }
+   }
+  ]
+ },
+ "plants.c4": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 591.568359375,
+    "site": {
+     "norm": 101209.1796875,
+     "norm of the spatial mean": 48671.3984375,
+     "norm of the centred part": 88737.7734375,
+     "relative change": 0.22406792090175245,
+     "change against the centred part": 0.2555589304336381,
+     "norm after": 96553.2578125,
+     "largest value": 2176.0,
+     "largest value after": 1960.0
+    },
+    "velocity change": 0.32810747623443604,
+    "cosine to the unmodified velocity": 0.9471765002160222,
+    "velocity change by the attenuation": 0.18133631348609924,
+    "velocity change by the directions": 0.3174479007720947
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 575.84521484375,
+    "site": {
+     "norm": 98474.3515625,
+     "norm of the spatial mean": 48985.40234375,
+     "norm of the centred part": 85426.15625,
+     "relative change": 0.21449071407156542,
+     "change against the centred part": 0.2472525384679824,
+     "norm after": 93769.7421875,
+     "largest value": 2096.0,
+     "largest value after": 1896.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 566.549560546875,
+    "site": {
+     "norm": 98617.96875,
+     "norm of the spatial mean": 53832.6953125,
+     "norm of the centred part": 82628.953125,
+     "relative change": 0.20182639367508773,
+     "change against the centred part": 0.24088056585038575,
+     "norm after": 92999.2890625,
+     "largest value": 2048.0,
+     "largest value after": 1848.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 553.1226196289062,
+    "site": {
+     "norm": 97439.3203125,
+     "norm of the spatial mean": 58063.41015625,
+     "norm of the centred part": 78249.9921875,
+     "relative change": 0.18267679091626976,
+     "change against the centred part": 0.22747481304660674,
+     "norm after": 91296.0703125,
+     "largest value": 1920.0,
+     "largest value after": 1736.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 541.498046875,
+    "site": {
+     "norm": 95010.25,
+     "norm of the spatial mean": 61385.3828125,
+     "norm of the centred part": 72517.4609375,
+     "relative change": 0.15108362691459606,
+     "change against the centred part": 0.19794533590239852,
+     "norm after": 89112.8203125,
+     "largest value": 1728.0,
+     "largest value after": 1576.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 518.9666748046875,
+    "site": {
+     "norm": 95026.296875,
+     "norm of the spatial mean": 69865.4375,
+     "norm of the centred part": 64411.3203125,
+     "relative change": 0.09844791318455763,
+     "change against the centred part": 0.14524062819411718,
+     "norm after": 90034.703125,
+     "largest value": 1640.0,
+     "largest value after": 1536.0
+    }
+   }
+  ]
+ },
+ "hat.a4": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 620.5751953125,
+    "site": {
+     "norm": 102510.8984375,
+     "norm of the spatial mean": 47751.30078125,
+     "norm of the centred part": 90709.9609375,
+     "relative change": 0.20466956828904243,
+     "change against the centred part": 0.23129611248075618,
+     "norm after": 104405.1015625,
+     "largest value": 1952.0,
+     "largest value after": 1904.0
+    },
+    "velocity change": 0.2512132525444031,
+    "cosine to the unmodified velocity": 0.970293965603299,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.2512132525444031
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 598.0595092773438,
+    "site": {
+     "norm": 99153.09375,
+     "norm of the spatial mean": 45473.84765625,
+     "norm of the centred part": 88110.53125,
+     "relative change": 0.19658760805181633,
+     "change against the centred part": 0.22122519583889128,
+     "norm after": 100568.7890625,
+     "largest value": 1904.0,
+     "largest value after": 1856.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 591.0492553710938,
+    "site": {
+     "norm": 98093.1640625,
+     "norm of the spatial mean": 47516.109375,
+     "norm of the centred part": 85816.59375,
+     "relative change": 0.1795979189107931,
+     "change against the centred part": 0.20529046138002885,
+     "norm after": 98943.9765625,
+     "largest value": 1936.0,
+     "largest value after": 1896.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 579.902099609375,
+    "site": {
+     "norm": 96203.6796875,
+     "norm of the spatial mean": 50015.12109375,
+     "norm of the centred part": 82180.5078125,
+     "relative change": 0.15782222832725262,
+     "change against the centred part": 0.18475280216330192,
+     "norm after": 96473.1484375,
+     "largest value": 1904.0,
+     "largest value after": 1872.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 568.9470825195312,
+    "site": {
+     "norm": 92472.4609375,
+     "norm of the spatial mean": 51361.77734375,
+     "norm of the centred part": 76896.8359375,
+     "relative change": 0.12864684164837928,
+     "change against the centred part": 0.15470454530445873,
+     "norm after": 92168.0859375,
+     "largest value": 1840.0,
+     "largest value after": 1816.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 544.6466674804688,
+    "site": {
+     "norm": 89989.3984375,
+     "norm of the spatial mean": 59843.3203125,
+     "norm of the centred part": 67207.65625,
+     "relative change": 0.08014639289541312,
+     "change against the centred part": 0.10731404851800273,
+     "norm after": 89351.9765625,
+     "largest value": 1840.0,
+     "largest value after": 1824.0
+    }
+   }
+  ]
+ },
+ "hat.b4": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 621.434814453125,
+    "site": {
+     "norm": 102510.8984375,
+     "norm of the spatial mean": 47751.30078125,
+     "norm of the centred part": 90709.9609375,
+     "relative change": 0.25033917887541685,
+     "change against the centred part": 0.2829071237094534,
+     "norm after": 98745.5234375,
+     "largest value": 1952.0,
+     "largest value after": 1704.0
+    },
+    "velocity change": 0.3160725235939026,
+    "cosine to the unmodified velocity": 0.9526889898105382,
+    "velocity change by the attenuation": 0.1655128300189972,
+    "velocity change by the directions": 0.26937809586524963
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 591.3984375,
+    "site": {
+     "norm": 98844.3984375,
+     "norm of the spatial mean": 45068.7734375,
+     "norm of the centred part": 87971.7109375,
+     "relative change": 0.23787873506678703,
+     "change against the centred part": 0.2672788811104848,
+     "norm after": 95365.7890625,
+     "largest value": 1896.0,
+     "largest value after": 1672.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 585.8196411132812,
+    "site": {
+     "norm": 97899.1796875,
+     "norm of the spatial mean": 47441.02734375,
+     "norm of the centred part": 85636.4296875,
+     "relative change": 0.22144820544413715,
+     "change against the centred part": 0.25315858841105426,
+     "norm after": 93688.296875,
+     "largest value": 1944.0,
+     "largest value after": 1728.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 576.1251220703125,
+    "site": {
+     "norm": 96035.390625,
+     "norm of the spatial mean": 50232.03125,
+     "norm of the centred part": 81850.7109375,
+     "relative change": 0.19906408607503906,
+     "change against the centred part": 0.23356177419427196,
+     "norm after": 91174.953125,
+     "largest value": 1920.0,
+     "largest value after": 1728.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 564.7957153320312,
+    "site": {
+     "norm": 92122.71875,
+     "norm of the spatial mean": 51678.90625,
+     "norm of the centred part": 76261.9453125,
+     "relative change": 0.16526416274894187,
+     "change against the centred part": 0.19963540035582542,
+     "norm after": 87237.6015625,
+     "largest value": 1832.0,
+     "largest value after": 1680.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 531.7922973632812,
+    "site": {
+     "norm": 89615.4765625,
+     "norm of the spatial mean": 60333.82421875,
+     "norm of the centred part": 66262.828125,
+     "relative change": 0.1101042400687451,
+     "change against the centred part": 0.1489076790791217,
+     "norm after": 84905.9296875,
+     "largest value": 1808.0,
+     "largest value after": 1704.0
+    }
+   }
+  ]
+ },
+ "hat.c4": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 626.6258544921875,
+    "site": {
+     "norm": 102510.8984375,
+     "norm of the spatial mean": 47751.30078125,
+     "norm of the centred part": 90709.9609375,
+     "relative change": 0.3235648343792714,
+     "change against the centred part": 0.3656590911537675,
+     "norm after": 101419.6484375,
+     "largest value": 1952.0,
+     "largest value after": 1752.0
+    },
+    "velocity change": 0.4660734534263611,
+    "cosine to the unmodified velocity": 0.8974729031563371,
+    "velocity change by the attenuation": 0.1655128300189972,
+    "velocity change by the directions": 0.4743201434612274
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 600.5894165039062,
+    "site": {
+     "norm": 99420.75,
+     "norm of the spatial mean": 46175.6875,
+     "norm of the centred part": 88047.09375,
+     "relative change": 0.30802340526248295,
+     "change against the centred part": 0.3478129335614783,
+     "norm after": 98368.2109375,
+     "largest value": 1872.0,
+     "largest value after": 1688.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 588.8693237304688,
+    "site": {
+     "norm": 98173.8125,
+     "norm of the spatial mean": 47673.41796875,
+     "norm of the centred part": 85821.578125,
+     "relative change": 0.28354493720002977,
+     "change against the centred part": 0.3243553440540977,
+     "norm after": 96470.0859375,
+     "largest value": 1888.0,
+     "largest value after": 1720.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 565.4584350585938,
+    "site": {
+     "norm": 96607.1015625,
+     "norm of the spatial mean": 50135.046875,
+     "norm of the centred part": 82579.7109375,
+     "relative change": 0.2507104525911131,
+     "change against the centred part": 0.29329734726948953,
+     "norm after": 94136.5234375,
+     "largest value": 1848.0,
+     "largest value after": 1696.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 564.18212890625,
+    "site": {
+     "norm": 91772.921875,
+     "norm of the spatial mean": 49978.49609375,
+     "norm of the centred part": 76970.25,
+     "relative change": 0.20677493378272152,
+     "change against the centred part": 0.24654122656156113,
+     "norm after": 89187.9765625,
+     "largest value": 1776.0,
+     "largest value after": 1656.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 541.3653564453125,
+    "site": {
+     "norm": 89247.4921875,
+     "norm of the spatial mean": 59149.82421875,
+     "norm of the centred part": 66831.234375,
+     "relative change": 0.134025430861634,
+     "change against the centred part": 0.17897968974555545,
+     "norm after": 86009.3359375,
+     "largest value": 1816.0,
+     "largest value after": 1728.0
+    }
+   }
+  ]
+ },
+ "glassware.a4": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 647.1856689453125,
+    "site": {
+     "norm": 101249.640625,
+     "norm of the spatial mean": 47324.75,
+     "norm of the centred part": 89508.9765625,
+     "relative change": 0.22335806515979917,
+     "change against the centred part": 0.25265537264113436,
+     "norm after": 103848.6796875,
+     "largest value": 1920.0,
+     "largest value after": 1880.0
+    },
+    "velocity change": 0.2707503139972687,
+    "cosine to the unmodified velocity": 0.9660265001045042,
+    "velocity change by the attenuation": 0.0,
+    "velocity change by the directions": 0.2707503139972687
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 640.2857055664062,
+    "site": {
+     "norm": 98466.9453125,
+     "norm of the spatial mean": 47406.04296875,
+     "norm of the centred part": 86304.15625,
+     "relative change": 0.21337278158620648,
+     "change against the centred part": 0.24344327004094893,
+     "norm after": 100542.921875,
+     "largest value": 1888.0,
+     "largest value after": 1856.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 633.0,
+    "site": {
+     "norm": 97318.5390625,
+     "norm of the spatial mean": 49883.9375,
+     "norm of the centred part": 83561.3046875,
+     "relative change": 0.19512802392722417,
+     "change against the centred part": 0.22725320397720722,
+     "norm after": 98733.9375,
+     "largest value": 1880.0,
+     "largest value after": 1848.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 622.018310546875,
+    "site": {
+     "norm": 95043.3046875,
+     "norm of the spatial mean": 52724.90234375,
+     "norm of the centred part": 79077.90625,
+     "relative change": 0.1721936599952834,
+     "change against the centred part": 0.20695862179820296,
+     "norm after": 95780.1953125,
+     "largest value": 1808.0,
+     "largest value after": 1784.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 612.2019653320312,
+    "site": {
+     "norm": 91403.3359375,
+     "norm of the spatial mean": 55677.3671875,
+     "norm of the centred part": 72488.625,
+     "relative change": 0.14028695102843877,
+     "change against the centred part": 0.17689251675693946,
+     "norm after": 91436.25,
+     "largest value": 1736.0,
+     "largest value after": 1712.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 591.9132080078125,
+    "site": {
+     "norm": 89016.4921875,
+     "norm of the spatial mean": 65010.921875,
+     "norm of the centred part": 60807.203125,
+     "relative change": 0.08733866994976616,
+     "change against the centred part": 0.12785626754231677,
+     "norm after": 88586.4296875,
+     "largest value": 1760.0,
+     "largest value after": 1744.0
+    }
+   }
+  ]
+ },
+ "glassware.b4": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 643.2283325195312,
+    "site": {
+     "norm": 101249.640625,
+     "norm of the spatial mean": 47324.75,
+     "norm of the centred part": 89508.9765625,
+     "relative change": 0.26332664838162234,
+     "change against the centred part": 0.2978665329393901,
+     "norm after": 98184.96875,
+     "largest value": 1920.0,
+     "largest value after": 1680.0
+    },
+    "velocity change": 0.28703540563583374,
+    "cosine to the unmodified velocity": 0.9611839482912018,
+    "velocity change by the attenuation": 0.12240021675825119,
+    "velocity change by the directions": 0.2875232994556427
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 624.0418701171875,
+    "site": {
+     "norm": 98362.6875,
+     "norm of the spatial mean": 47303.64453125,
+     "norm of the centred part": 86241.421875,
+     "relative change": 0.2520711574129672,
+     "change against the centred part": 0.28749985732276634,
+     "norm after": 94923.359375,
+     "largest value": 1888.0,
+     "largest value after": 1672.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 617.2711791992188,
+    "site": {
+     "norm": 97252.796875,
+     "norm of the spatial mean": 50048.1015625,
+     "norm of the centred part": 83386.421875,
+     "relative change": 0.23495881946839897,
+     "change against the centred part": 0.2740302537264854,
+     "norm after": 92888.7265625,
+     "largest value": 1872.0,
+     "largest value after": 1672.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 599.7932739257812,
+    "site": {
+     "norm": 94717.7265625,
+     "norm of the spatial mean": 52595.29296875,
+     "norm of the centred part": 78772.984375,
+     "relative change": 0.2117971169104516,
+     "change against the centred part": 0.25466778446211435,
+     "norm after": 89641.828125,
+     "largest value": 1832.0,
+     "largest value after": 1648.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 579.0324096679688,
+    "site": {
+     "norm": 91158.8203125,
+     "norm of the spatial mean": 55919.15625,
+     "norm of the centred part": 71992.90625,
+     "relative change": 0.17689873374328063,
+     "change against the centred part": 0.22399262264554712,
+     "norm after": 85640.078125,
+     "largest value": 1728.0,
+     "largest value after": 1576.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 550.5921630859375,
+    "site": {
+     "norm": 89053.484375,
+     "norm of the spatial mean": 64671.9296875,
+     "norm of the centred part": 61221.4375,
+     "relative change": 0.1167100599481737,
+     "change against the centred part": 0.16976794280598198,
+     "norm after": 83829.1953125,
+     "largest value": 1704.0,
+     "largest value after": 1600.0
+    }
+   }
+  ]
+ },
+ "glassware.c4": {
+  "steps": [
+   {
+    "step": 2,
+    "sigma": 0.9045,
+    "velocity": 615.4888916015625,
+    "site": {
+     "norm": 101249.640625,
+     "norm of the spatial mean": 47324.75,
+     "norm of the centred part": 89508.9765625,
+     "relative change": 0.3682984908742732,
+     "change against the centred part": 0.41660726416318755,
+     "norm after": 101487.7890625,
+     "largest value": 1920.0,
+     "largest value after": 1720.0
+    },
+    "velocity change": 0.2871752679347992,
+    "cosine to the unmodified velocity": 0.9585876331321646,
+    "velocity change by the attenuation": 0.12240021675825119,
+    "velocity change by the directions": 0.2818337678909302
+   },
+   {
+    "step": 3,
+    "sigma": 0.8403,
+    "velocity": 599.8433837890625,
+    "site": {
+     "norm": 99365.578125,
+     "norm of the spatial mean": 49549.48828125,
+     "norm of the centred part": 86129.9375,
+     "relative change": 0.351054117237845,
+     "change against the centred part": 0.4050008199820184,
+     "norm after": 98607.1171875,
+     "largest value": 1912.0,
+     "largest value after": 1720.0
+    }
+   },
+   {
+    "step": 4,
+    "sigma": 0.7595,
+    "velocity": 584.5510864257812,
+    "site": {
+     "norm": 97980.7578125,
+     "norm of the spatial mean": 52239.28515625,
+     "norm of the centred part": 82893.2265625,
+     "relative change": 0.3245564120250971,
+     "change against the centred part": 0.3836294534770963,
+     "norm after": 96113.2265625,
+     "largest value": 1896.0,
+     "largest value after": 1712.0
+    }
+   },
+   {
+    "step": 5,
+    "sigma": 0.6546,
+    "velocity": 570.548828125,
+    "site": {
+     "norm": 95867.1171875,
+     "norm of the spatial mean": 55524.3046875,
+     "norm of the centred part": 78150.8515625,
+     "relative change": 0.289048781797656,
+     "change against the centred part": 0.3545741714066815,
+     "norm after": 92840.1640625,
+     "largest value": 1864.0,
+     "largest value after": 1696.0
+    }
+   },
+   {
+    "step": 6,
+    "sigma": 0.5128,
+    "velocity": 549.088623046875,
+    "site": {
+     "norm": 91886.375,
+     "norm of the spatial mean": 58000.5,
+     "norm of the centred part": 71267.4375,
+     "relative change": 0.23839002160956943,
+     "change against the centred part": 0.30736049576463303,
+     "norm after": 88174.625,
+     "largest value": 1776.0,
+     "largest value after": 1640.0
+    }
+   },
+   {
+    "step": 7,
+    "sigma": 0.3109,
+    "velocity": 523.201416015625,
+    "site": {
+     "norm": 87633.5546875,
+     "norm of the spatial mean": 63909.640625,
+     "norm of the centred part": 59959.97265625,
+     "relative change": 0.15482152464608706,
+     "change against the centred part": 0.22627696354462512,
+     "norm after": 83771.0859375,
+     "largest value": 1768.0,
+     "largest value after": 1672.0
+    }
+   }
+  ]
+ }
+}
