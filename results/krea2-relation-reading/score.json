@@ -1,0 +1,386 @@
+{
+ "relations": {
+  "V": "valid subordinate kind",
+  "S": "sibling or similar object of another category",
+  "X": "right general class, contradicts an explicit word of the category",
+  "P": "component",
+  "A": "accessory, tool or thing that goes with it",
+  "O": "occupant or user",
+  "E": "typical environment",
+  "T": "attribute, material or technique",
+  "U": "unrelated"
+ },
+ "answers": {
+  "copy | all": {
+   "V": 18,
+   "S": 54,
+   "X": 6,
+   "P": 4,
+   "E": 4,
+   "U": 6,
+   "O": 5,
+   "A": 3
+  },
+  "copy | far": {
+   "V": 7,
+   "S": 31,
+   "E": 2,
+   "U": 3,
+   "P": 2,
+   "O": 4,
+   "A": 1
+  },
+  "copy | near": {
+   "V": 11,
+   "S": 23,
+   "X": 6,
+   "P": 2,
+   "E": 2,
+   "U": 3,
+   "O": 1,
+   "A": 2
+  },
+  "flow, code | all": {
+   "S": 45,
+   "V": 24,
+   "X": 8,
+   "U": 8,
+   "T": 4,
+   "O": 5,
+   "P": 2,
+   "A": 4
+  },
+  "flow, code | far": {
+   "S": 24,
+   "V": 11,
+   "U": 5,
+   "A": 3,
+   "O": 4,
+   "T": 3
+  },
+  "flow, code | near": {
+   "S": 21,
+   "V": 13,
+   "X": 8,
+   "U": 3,
+   "T": 1,
+   "O": 1,
+   "P": 2,
+   "A": 1
+  },
+  "flow, other prompt | all": {
+   "U": 89,
+   "O": 2,
+   "P": 2,
+   "S": 6,
+   "A": 1
+  },
+  "flow, other prompt | far": {
+   "U": 45,
+   "A": 1,
+   "S": 4
+  },
+  "flow, other prompt | near": {
+   "U": 44,
+   "O": 2,
+   "P": 2,
+   "S": 2
+  },
+  "flow, state | all": {
+   "S": 45,
+   "V": 21,
+   "U": 14,
+   "X": 9,
+   "T": 1,
+   "O": 5,
+   "P": 2,
+   "A": 3
+  },
+  "flow, state | far": {
+   "V": 10,
+   "S": 25,
+   "U": 9,
+   "A": 2,
+   "O": 4
+  },
+  "flow, state | near": {
+   "S": 20,
+   "V": 11,
+   "U": 5,
+   "X": 9,
+   "T": 1,
+   "O": 1,
+   "P": 2,
+   "A": 1
+  },
+  "linear, code | all": {
+   "V": 51,
+   "S": 34,
+   "X": 8,
+   "O": 2,
+   "A": 2,
+   "P": 1,
+   "T": 1,
+   "U": 1
+  },
+  "linear, code | far": {
+   "V": 26,
+   "S": 18,
+   "A": 2,
+   "P": 1,
+   "O": 1,
+   "T": 1,
+   "U": 1
+  },
+  "linear, code | near": {
+   "V": 25,
+   "S": 16,
+   "X": 8,
+   "O": 1
+  },
+  "linear, state | all": {
+   "S": 47,
+   "X": 10,
+   "V": 34,
+   "O": 3,
+   "A": 2,
+   "P": 2,
+   "T": 1,
+   "U": 1
+  },
+  "linear, state | far": {
+   "V": 20,
+   "S": 22,
+   "A": 2,
+   "P": 2,
+   "O": 2,
+   "T": 1,
+   "U": 1
+  },
+  "linear, state | near": {
+   "S": 25,
+   "X": 10,
+   "V": 14,
+   "O": 1
+  },
+  "listed | all": {
+   "V": 33,
+   "S": 4,
+   "P": 1
+  },
+  "listed | far": {
+   "V": 18,
+   "P": 1,
+   "S": 3
+  },
+  "listed | near": {
+   "V": 15,
+   "S": 1
+  }
+ },
+ "answers outside the list": {
+  "flow, state": {
+   "S": 45,
+   "V": 16,
+   "U": 14,
+   "X": 9,
+   "T": 1,
+   "O": 5,
+   "P": 2,
+   "A": 3
+  },
+  "flow, code": {
+   "S": 45,
+   "V": 18,
+   "X": 8,
+   "U": 8,
+   "T": 4,
+   "O": 5,
+   "P": 2,
+   "A": 4
+  },
+  "linear, state": {
+   "S": 47,
+   "X": 10,
+   "V": 25,
+   "O": 3,
+   "A": 2,
+   "P": 2,
+   "T": 1,
+   "U": 1
+  },
+  "linear, code": {
+   "V": 34,
+   "S": 33,
+   "X": 8,
+   "O": 2,
+   "A": 2,
+   "P": 1,
+   "T": 1,
+   "U": 1
+  },
+  "copy": {
+   "V": 15,
+   "S": 54,
+   "X": 6,
+   "P": 4,
+   "E": 4,
+   "U": 6,
+   "O": 5,
+   "A": 3
+  },
+  "flow, other prompt": {
+   "U": 89,
+   "O": 2,
+   "P": 2,
+   "S": 6,
+   "A": 1
+  }
+ },
+ "difference, 95% interval": {
+  "linear, code - flow, code": {
+   "valid": [
+    0.27,
+    0.17,
+    0.37
+   ],
+   "sibling": [
+    -0.11,
+    -0.21,
+    -0.01
+   ],
+   "associated": [
+    -0.09,
+    -0.16,
+    -0.02
+   ]
+  },
+  "linear, state - flow, state": {
+   "valid": [
+    0.13,
+    0.04,
+    0.22
+   ],
+   "sibling": [
+    0.02,
+    -0.09,
+    0.13
+   ],
+   "associated": [
+    -0.03,
+    -0.1,
+    0.03
+   ]
+  },
+  "flow, code - copy": {
+   "valid": [
+    0.06,
+    -0.03,
+    0.14
+   ],
+   "sibling": [
+    -0.09,
+    -0.2,
+    0.02
+   ],
+   "associated": [
+    -0.01,
+    -0.08,
+    0.07
+   ]
+  },
+  "flow, state - flow, code": {
+   "valid": [
+    -0.03,
+    -0.09,
+    0.03
+   ],
+   "sibling": [
+    0.0,
+    -0.07,
+    0.07
+   ],
+   "associated": [
+    -0.04,
+    -0.08,
+    -0.01
+   ]
+  }
+ },
+ "encoder's member score, valid above": {
+  "sibling": {
+   "share": 0.758,
+   "counts": [
+    46,
+    63
+   ]
+  },
+  "contradiction": {
+   "share": 0.86,
+   "counts": [
+    46,
+    23
+   ]
+  },
+  "associated": {
+   "share": 0.729,
+   "counts": [
+    46,
+    21
+   ]
+  },
+  "unrelated": {
+   "share": 0.859,
+   "counts": [
+    46,
+    6
+   ]
+  },
+  "related but wrong, same category": {
+   "share": 0.632,
+   "pairs": 38
+  }
+ },
+ "accepted by the encoder": {
+  "V": [
+   40,
+   46
+  ],
+  "S": [
+   34,
+   63
+  ],
+  "X": [
+   7,
+   23
+  ],
+  "P": [
+   2,
+   4
+  ],
+  "A": [
+   3,
+   7
+  ],
+  "O": [
+   6,
+   7
+  ],
+  "T": [
+   3,
+   3
+  ],
+  "U": [
+   2,
+   6
+  ]
+ },
+ "training text": {
+  "narrower requests": 4325,
+  "answers of these requests": 16761,
+  "kinds of the category that no list of the request holds": 36358,
+  "kinds of the same domain that the category does not list": 191303,
+  "names": 11839,
+  "names in several categories": 1771
+ }
+}
