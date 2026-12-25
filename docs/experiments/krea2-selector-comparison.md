@@ -1,6 +1,6 @@
 # Protocol: four selectors on stored states, exploratory continuation
 
-**Status: fixed before the first GPU step.** Code: `semantic_expansion/slots/choice.py`, command `compare`. Settings: [`selector-choice.json`](../../experiments/selector-choice.json).
+**Status: done. [Result](../results/krea2-selector-comparison.md).** Fixed before the first GPU step. Code: `semantic_expansion/slots/choice.py`, command `compare`. Settings: [`selector-choice.json`](../../experiments/selector-choice.json).
 
 **This run is a separate, exploratory continuation.** The [rank test](../results/krea2-selector-choice.md) missed its gate, and its rules stopped the comparison. That verdict stays: "not better than the nearest contexts". This run does not repeat or replace it. Its limit is 11 GPU minutes with loading. The program stops at 10.5.
 

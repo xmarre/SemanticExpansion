@@ -47,6 +47,8 @@ A state counts as a kind only if its distance to the nearest kind is at most `ma
 
 ## Selection: categories transfer, kinds do not
 
+*The comparison in this section includes states that were read after the tested prompt. Shares of listed kinds and the reach of absent kinds are therefore upper readings: [review](../architecture/prompt-trace-review.md).*
+
 Nearest kind behind the second pass, 48 categories of each split, 32 seeds.
 
 | Arm | Trained: listed | Near: listed | Far: listed | Near: listed or accepted | Far: listed or accepted |

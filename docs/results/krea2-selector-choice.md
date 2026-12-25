@@ -80,6 +80,8 @@ Part 2 is implemented and tested on synthetic worlds only.
 
 ## Consequence
 
+**Continued separately:** an [exploratory comparison](krea2-selector-comparison.md) of the selectors ran later under its own approval. It does not change the verdict of this page. The text below is the state before it.
+
 The fixed reading for this outcome is: more training categories before any new form. That needs new text and a new review.
 
 **The recommended next step departs from this reading, and it needs a separate approval.** It releases part 2 once on the stored states, in spite of the missed gate:
