@@ -1,6 +1,7 @@
 """Can one network without prompt and category turn an unclear code into one clear kind that it never saw?
 
 ``train``: checks, one training and the evaluation. Stored states only, no encoder, no images.
+``evaluate``: the evaluation again from the saved network, on any device.
 ``draw`` and ``judge``: a reading of the answers without their source. CPU.
 The network sees only a code. The references judge its answers and are no part of it.
 Protocol: ``docs/experiments/krea2-restoration.md``.
@@ -387,7 +388,7 @@ def pick(refs: References, options: Mapping[tuple, Treatment], codes: Sequence[t
 def run(args, settings: choice.Settings) -> int:
     clock = learned_feedback.Clock(args.out / "time.json", args.command, args.minutes, args.reserve)
     device, store = torch.device(args.device), args.out / "restorer.pt"
-    if store.exists():
+    if args.command == "train" and store.exists():
         raise SystemExit("this folder holds an earlier result")
     if device.type == "cuda":
         torch.set_float32_matmul_precision("high")
@@ -401,7 +402,7 @@ def run(args, settings: choice.Settings) -> int:
         result["seconds"][text] = round(clock.elapsed(), 1)
         if device.type == "cuda":
             result["peak allocated gb"] = round(torch.cuda.max_memory_allocated() / 1e9, 2)
-        save("train.json", result)
+        save(f"{args.command}.json", result)
         (args.out / "progress.txt").write_text(f"{clock.elapsed():.0f} s: {text}\n")
         clock.write()
         print(f"{clock.elapsed():.0f} s: {text}", flush=True)
@@ -444,9 +445,10 @@ def run(args, settings: choice.Settings) -> int:
             result["stopped"] = "a check failed"
             log("end")
             return 1
-        kept = fit(args, clock, d, corrupt, args.steps, log, result)
-        torch.save(kept, store)
-        log("trained and saved")
+        if args.command == "train":
+            torch.save(fit(args, clock, d, corrupt, args.steps, log, result), store)
+            log("trained and saved")
+        kept = torch.load(store, weights_only=True, map_location=device)
         # Everything that has a choice is chosen on dev categories.
         dev = [codes["dev"][n][:, :8] for n in (SAVED, STORED, NEUTRAL, *(f"{RANDOM} as {n}" for n in (SAVED, STORED, NEUTRAL)))]
         models = {k: network(args, d, w) for k, w in kept.items()}
@@ -577,7 +579,7 @@ def judge(rows: Sequence[Mapping], label: Mapping[tuple[int, str], str], limit: 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("train", "draw", "judge"))
+    parser.add_argument("command", choices=("train", "evaluate", "draw", "judge"))
     for name, text in (("base", "stored states"), ("widths", "stored codes"), ("flows", "saved velocity flow"), ("clean", "saved clean-code flows"), ("references", "neutral codes")):
         parser.add_argument(f"--{name}", type=Path, help=text)
     parser.add_argument("--earlier", type=Path, default=clean.FOLDER / "answers.json")
@@ -590,7 +592,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     args.hidden = None
     args.out.mkdir(parents=True, exist_ok=True)
-    if args.command == "train":
+    if args.command in ("train", "evaluate"):
         return run(args, choice.load_plan())
     entries = relations.load(relations.ENTRIES)
     known = residual.read(clean.FOLDER) | residual.read(neutral.FOLDER, "blind-kinds.txt", "letters-kinds.txt") | neutral.letters_so_far()

@@ -115,6 +115,8 @@ def test_complete_run(tmp_path, monkeypatch):
     assert result["stopped"] is None and len(set(result["earlier answers of the clean-code flow repeated"])) == 1
     assert set(result["selectors"]) == set(choice.SPLITS) and "passed" in result["synthetic gate"]
     rows = relations.load(args.out / "answers.json")
+    args.command = "evaluate"
+    assert restore.run(args, SMALL) == 0 and json.loads((args.out / "evaluate.json").read_text())["synthetic gate"] == result["synthetic gate"]
     assert {r["treatment"] for r in rows} == set(restore.TREATMENTS) and not {r["category"] for r in rows} & hidden
     label = {(r["category"], restore.teacher.key(r["kind"])): "V" for r in rows}
     found = restore.judge(rows, label, result["clarity"]["limit"])

@@ -11,7 +11,7 @@ The saved selectors give codes [between kinds](../results/krea2-weakened-codes.m
 
 ## The network
 
-16.8 million values plus a small estimate of the level. **Its only input is one code.** No prompt, no category, no list. It learns the way from a corruption to a kind and follows it in 32 steps:
+27.8 million values, with the estimate of the level. **Its only input is one code.** No prompt, no category, no list. It learns the way from a corruption to a kind and follows it in 32 steps:
 
 `state = (1 − a) · corruption + a · kind`, a from 0.1 to 1.
 
