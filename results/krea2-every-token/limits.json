@@ -1,0 +1,79 @@
+{
+ "raters": {
+  "prompts": 30,
+  "answers": 354,
+  "same letter": 0.952,
+  "same on valid or not": 0.972,
+  "same on whether two valid answers look alike": 0.969,
+  "categories": 24,
+  "kinds and validity, first and second rater": {
+   "first token, T 2": [
+    [
+     2.463,
+     0.862
+    ],
+    [
+     2.438,
+     0.919
+    ]
+   ],
+   "every token, T 1.5": [
+    [
+     2.264,
+     0.875
+    ],
+    [
+     2.246,
+     0.93
+    ]
+   ],
+   "every token, T 2": [
+    [
+     2.571,
+     0.844
+    ],
+    [
+     2.525,
+     0.898
+    ]
+   ],
+   "falling, T 2 to 1": [
+    [
+     2.496,
+     0.852
+    ],
+    [
+     2.433,
+     0.906
+    ]
+   ]
+  }
+ },
+ "effective kinds by category": {
+  "at most 1.5": 24,
+  "1.5 to 3": 31,
+  "3 to 5": 22,
+  "over 5": 12
+ },
+ "probability of the strongest answer, median": {
+  "narrow categories": 0.921,
+  "other categories": 0.393,
+  "fixed prompts": 0.688
+ },
+ "separation of open and fixed prompts": {
+  "question": 0.683,
+  "low probability of the strongest answer": 0.536,
+  "strongest answer repeats a word of the prompt, fixed and open": [
+   0.7,
+   0.248
+  ]
+ },
+ "mean of the question about openness": {
+  "development": 6.3,
+  "development, fixed": 4.4,
+  "development, open": 9.19,
+  "unseen": 6.47,
+  "fixed": 2.76,
+  "open": 7.87
+ }
+}

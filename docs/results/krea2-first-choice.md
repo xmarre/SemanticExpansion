@@ -115,7 +115,7 @@ The repetition in other batches did not run. The lead of the first choice over t
 
 ## 10. One recommendation
 
-**One encoder-only run, at most 2 GPU minutes, needs approval: sample at every token and let the encoder check its answers.** On the 89 unseen categories that this run did not reach, on the same development categories, and on 40 new fixed and open prompts.
+**Done, see the [result](krea2-every-token.md): sample at every token and let the encoder check its answers, one encoder-only run of at most 2 GPU minutes.** On the 89 unseen categories that this run did not reach, on the same development categories, and on 40 new fixed and open prompts.
 
 | Arm | |
 |---|---|

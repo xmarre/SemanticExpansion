@@ -1,6 +1,6 @@
 # Protocol: sampling at every token, and a check by the same encoder
 
-**Status: ready, not run. Fixed before the run.** Code: `semantic_expansion/slots/every_token.py`. Plan: `experiments/every-token.json`. One run with the encoder only, at most 120 GPU seconds with loading (the runner stops at 110). No images, no training, no downloads. The 25 reserved categories are not read.
+**Status: done, see the [result](../results/krea2-every-token.md). Fixed before the run.** Code: `semantic_expansion/slots/every_token.py`. Plan: `experiments/every-token.json`. One run with the encoder only, at most 120 GPU seconds with loading (the runner stops at 110). No images, no training, no downloads. The 25 reserved categories are not read.
 
 **Question.** [Sampling the first token](../results/krea2-first-choice.md) widens the choice only a little, because several kinds hide behind one first token. Does sampling behind the first token reach them? Can the frozen encoder itself reject wrong answers, and can it tell whether a prompt is open at all?
 
