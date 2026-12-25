@@ -10,7 +10,7 @@ Evidence classes: **Project** (measured with the real models), **Simulation** (a
 2. **Choice and reconstruction need separate losses, not separate systems.** The choice has many right answers. The state of a chosen kind has nearly one. Forms that learn both with one loss (C and D) end between kinds.
 3. **"Structured" is not what makes A work.** Two levels were not better than six (59% against 68%). The prompt as a second input of the reader brought at most 2 points in A after long training, and 4 in B. What counts is a choice among combinations, and a reader that turns an inexact code into a clear kind.
 4. **This reader works from memory.** No state that a trained part wrote was a clear kind that training had not shown, in any run. A sharp answer of A is a *known* kind in a new category.
-5. **The prompt says more than the forms can write.** A network that only *scores* given kinds also found never-trained kinds in new categories. The first question for the real states is therefore: can such a score rank the listed kinds of unseen categories at all? It costs about 3 min.
+5. **The prompt says more than the forms can write.** A network that only *scores* given kinds also found never-trained kinds in new categories. The first question for the real states is therefore: can such a score rank the listed kinds of unseen categories at all? On real states the answer is narrow: clearly above the prompt of another category, but in far categories not reliably above a copy of the nearest training contexts ([result](../results/krea2-selector-choice.md)).
 
 ## The four forms
 
@@ -139,7 +139,12 @@ No runtime part may get the length from outside.
 
 ## Smallest decisive training
 
-*Proposal, needs authorization. Stored states of 1,222 categories and 16,548 names, no new text, no encoder pass, no images.*
+**State: question 1 ran and missed its gate, so question 2 did not run ([result](../results/krea2-selector-choice.md)).** The far lead over the nearest contexts is +0.062, 95% interval −0.014 to 0.138. The ranking of the four forms is therefore still untested on real states. Two corrections to the text below follow from the run:
+
+- **Judge only with codes that were read after another prompt.** A stored code keeps a trace of its prompt. With this trace, the recall in new categories is about twice as high.
+- **A trained score is not needed.** A closed-form linear map was at least as good in all groups of new categories.
+
+*Plan before the run. Stored states of 1,222 categories and 16,548 names, no new text, no encoder pass, no images.*
 
 **Question 1: does the expectation rank the kinds of an unseen category?** Train the score with the 7,400 stored contexts. For near and far categories, count the listed kinds among the first *n* of all kinds, with *n* the length of the list. Separate values for trained, related and absent kinds. The list is a tool of the evaluation and never of the runtime.
 
