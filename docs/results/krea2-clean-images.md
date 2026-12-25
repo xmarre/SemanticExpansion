@@ -146,6 +146,8 @@ A denoiser does not repair a wrong area, such as pliers for *a screwdriver or wr
 
 ## Recommended next experiment
 
+**Done, [result](krea2-control-images.md):** the full text fails as often as the reader, so the reader is not the main loss.
+
 **16 images that locate the loss.** The same eight kinds, the same prompts and image seed 2111:
 
 - 8 images from the full text with the name, `<prompt>, <name>`, as the encoder read the stored states.

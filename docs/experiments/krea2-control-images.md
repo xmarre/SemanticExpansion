@@ -1,6 +1,6 @@
 # Protocol: where does an exact kind get lost between its name and the image?
 
-**Status: fixed before the first image.** Plan: [`control-images.json`](../../experiments/control-images.json). Code: `semantic_expansion/slots/control_images.py`. One run, 16 Turbo images, at most 4 GPU minutes with loading (the runner stops at 3.7). No training, no new text beyond the eight known names. 25 reserved categories stay unread. The supplied names are an oracle control and no part of a runtime method.
+**Status: done, [result](../results/krea2-control-images.md). Fixed before the first image.** Plan: [`control-images.json`](../../experiments/control-images.json). Code: `semantic_expansion/slots/control_images.py`. One run, 16 Turbo images, at most 4 GPU minutes with loading (the runner stops at 3.7). No training, no new text beyond the eight known names. 25 reserved categories stay unread. The supplied names are an oracle control and no part of a runtime method.
 
 ## Question
 
