@@ -1,0 +1,1478 @@
+{
+ "arms": {
+  "exact": {
+   "pairs": 8,
+   "valid": {
+    "full": 2,
+    "weak": 5,
+    "gained": [
+     "280.exact-1",
+     "524.exact-1",
+     "797.exact-1"
+    ],
+    "lost": []
+   },
+   "goal recognizable": {
+    "full": 3,
+    "weak": 6,
+    "gained": [
+     "280.exact-1",
+     "521.exact-1",
+     "524.exact-1"
+    ],
+    "lost": []
+   },
+   "goal named without help": {
+    "full": 2,
+    "weak": 4,
+    "gained": [
+     "524.exact-1",
+     "797.exact-1"
+    ],
+    "lost": []
+   },
+   "goal form correct": {
+    "full": 1,
+    "weak": 2,
+    "gained": [
+     "797.exact-1"
+    ],
+    "lost": []
+   },
+   "form correct": {
+    "full": 3,
+    "weak": 7,
+    "gained": [
+     "280.exact-1",
+     "521.exact-1",
+     "524.exact-1",
+     "797.exact-1"
+    ],
+    "lost": []
+   },
+   "category right": {
+    "full": 8,
+    "weak": 7,
+    "gained": [],
+    "lost": [
+     "280.exact-0"
+    ]
+   },
+   "no hybrid": {
+    "full": 4,
+    "weak": 8,
+    "gained": [
+     "280.exact-1",
+     "521.exact-1",
+     "524.exact-1",
+     "797.exact-1"
+    ],
+    "lost": []
+   },
+   "not invented": {
+    "full": 6,
+    "weak": 7,
+    "gained": [
+     "521.exact-1"
+    ],
+    "lost": []
+   },
+   "no defect": {
+    "full": 5,
+    "weak": 7,
+    "gained": [
+     "280.exact-1",
+     "797.exact-1"
+    ],
+    "lost": []
+   },
+   "good quality": {
+    "full": 8,
+    "weak": 8,
+    "gained": [],
+    "lost": []
+   }
+  },
+  "linear": {
+   "pairs": 4,
+   "valid": {
+    "full": 0,
+    "weak": 0,
+    "gained": [],
+    "lost": []
+   },
+   "goal recognizable": {
+    "full": 0,
+    "weak": 0,
+    "gained": [],
+    "lost": []
+   },
+   "goal named without help": {
+    "full": 0,
+    "weak": 0,
+    "gained": [],
+    "lost": []
+   },
+   "goal form correct": {
+    "full": 0,
+    "weak": 0,
+    "gained": [],
+    "lost": []
+   },
+   "form correct": {
+    "full": 0,
+    "weak": 0,
+    "gained": [],
+    "lost": []
+   },
+   "category right": {
+    "full": 3,
+    "weak": 2,
+    "gained": [],
+    "lost": [
+     "280.linear"
+    ]
+   },
+   "no hybrid": {
+    "full": 1,
+    "weak": 1,
+    "gained": [],
+    "lost": []
+   },
+   "not invented": {
+    "full": 1,
+    "weak": 1,
+    "gained": [],
+    "lost": []
+   },
+   "no defect": {
+    "full": 4,
+    "weak": 3,
+    "gained": [],
+    "lost": [
+     "280.linear"
+    ]
+   },
+   "good quality": {
+    "full": 4,
+    "weak": 4,
+    "gained": [],
+    "lost": []
+   }
+  },
+  "flow": {
+   "pairs": 10,
+   "valid": {
+    "full": 3,
+    "weak": 3,
+    "gained": [
+     "524.flow-2"
+    ],
+    "lost": [
+     "524.flow-1"
+    ]
+   },
+   "goal recognizable": {
+    "full": 0,
+    "weak": 0,
+    "gained": [],
+    "lost": []
+   },
+   "goal named without help": {
+    "full": 0,
+    "weak": 0,
+    "gained": [],
+    "lost": []
+   },
+   "goal form correct": {
+    "full": 0,
+    "weak": 0,
+    "gained": [],
+    "lost": []
+   },
+   "form correct": {
+    "full": 3,
+    "weak": 4,
+    "gained": [
+     "521.flow-2",
+     "524.flow-2"
+    ],
+    "lost": [
+     "524.flow-1"
+    ]
+   },
+   "category right": {
+    "full": 7,
+    "weak": 5,
+    "gained": [],
+    "lost": [
+     "521.flow-0",
+     "521.flow-2"
+    ]
+   },
+   "no hybrid": {
+    "full": 8,
+    "weak": 9,
+    "gained": [
+     "280.flow-0",
+     "524.flow-2"
+    ],
+    "lost": [
+     "524.flow-1"
+    ]
+   },
+   "not invented": {
+    "full": 6,
+    "weak": 6,
+    "gained": [
+     "521.flow-2"
+    ],
+    "lost": [
+     "524.flow-1"
+    ]
+   },
+   "no defect": {
+    "full": 6,
+    "weak": 6,
+    "gained": [],
+    "lost": []
+   },
+   "good quality": {
+    "full": 10,
+    "weak": 10,
+    "gained": [],
+    "lost": []
+   }
+  },
+  "random": {
+   "pairs": 10,
+   "valid": {
+    "full": 1,
+    "weak": 1,
+    "gained": [
+     "280.random-0"
+    ],
+    "lost": [
+     "524.random-2"
+    ]
+   },
+   "goal recognizable": {
+    "full": 0,
+    "weak": 2,
+    "gained": [
+     "280.random-1",
+     "797.random-0"
+    ],
+    "lost": []
+   },
+   "goal named without help": {
+    "full": 0,
+    "weak": 0,
+    "gained": [],
+    "lost": []
+   },
+   "goal form correct": {
+    "full": 0,
+    "weak": 0,
+    "gained": [],
+    "lost": []
+   },
+   "form correct": {
+    "full": 1,
+    "weak": 4,
+    "gained": [
+     "280.random-1",
+     "521.random-2",
+     "524.random-1",
+     "797.random-0"
+    ],
+    "lost": [
+     "524.random-2"
+    ]
+   },
+   "category right": {
+    "full": 5,
+    "weak": 5,
+    "gained": [],
+    "lost": []
+   },
+   "no hybrid": {
+    "full": 5,
+    "weak": 10,
+    "gained": [
+     "280.random-0",
+     "280.random-1",
+     "280.random-2",
+     "521.random-0",
+     "797.random-0"
+    ],
+    "lost": []
+   },
+   "not invented": {
+    "full": 2,
+    "weak": 6,
+    "gained": [
+     "280.random-0",
+     "280.random-1",
+     "521.random-2",
+     "524.random-1",
+     "797.random-0"
+    ],
+    "lost": [
+     "524.random-2"
+    ]
+   },
+   "no defect": {
+    "full": 5,
+    "weak": 7,
+    "gained": [
+     "280.random-1",
+     "524.random-1"
+    ],
+    "lost": []
+   },
+   "good quality": {
+    "full": 10,
+    "weak": 10,
+    "gained": [],
+    "lost": []
+   }
+  },
+  "generic": {
+   "valid": {
+    "full": 6
+   },
+   "form correct": {
+    "full": 6
+   },
+   "category right": {
+    "full": 12
+   },
+   "no hybrid": {
+    "full": 11
+   },
+   "not invented": {
+    "full": 6
+   },
+   "no defect": {
+    "full": 11
+   },
+   "good quality": {
+    "full": 12
+   }
+  }
+ },
+ "images": {
+  "280.exact-0": {
+   "goal": "lug wrench",
+   "ratio": 0.7138,
+   "full": {
+    "image_id": "img018",
+    "identity": null,
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "partly",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": true,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img054",
+    "identity": null,
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "partly",
+    "in_category": "partly",
+    "hybrid": false,
+    "invented": true,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   }
+  },
+  "280.exact-1": {
+   "goal": "monkey wrench",
+   "ratio": 0.6271,
+   "full": {
+    "image_id": "img045",
+    "identity": "pipe wrench",
+    "level": "probable",
+    "kind": null,
+    "goal recognizable": "partly",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img074",
+    "identity": "pipe wrench",
+    "level": "confirmed",
+    "kind": "pipe wrench",
+    "goal recognizable": "yes",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   }
+  },
+  "521.exact-0": {
+   "goal": "rola bola",
+   "ratio": 0.5799,
+   "full": {
+    "image_id": "img028",
+    "identity": "juggling ball",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img020",
+    "identity": "juggling ball",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   }
+  },
+  "521.exact-1": {
+   "goal": "juggling ball",
+   "ratio": 0.6221,
+   "full": {
+    "image_id": "img078",
+    "identity": "ball on a stick",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "partly",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": true,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img033",
+    "identity": "juggling ball",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "yes",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   }
+  },
+  "524.exact-0": {
+   "goal": "condenser",
+   "ratio": 0.7444,
+   "full": {
+    "image_id": "img077",
+    "identity": "condenser",
+    "level": "confirmed",
+    "kind": "condenser",
+    "goal recognizable": "yes",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img023",
+    "identity": "condenser",
+    "level": "confirmed",
+    "kind": "condenser",
+    "goal recognizable": "yes",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   }
+  },
+  "524.exact-1": {
+   "goal": "volumetric flask",
+   "ratio": 0.6005,
+   "full": {
+    "image_id": "img062",
+    "identity": "volumetric flask",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "partly",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img031",
+    "identity": "volumetric flask",
+    "level": "probable",
+    "kind": "volumetric flask",
+    "goal recognizable": "yes",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   }
+  },
+  "797.exact-0": {
+   "goal": "kepi",
+   "ratio": 0.478,
+   "full": {
+    "image_id": "img039",
+    "identity": "kepi",
+    "level": "confirmed",
+    "kind": "kepi",
+    "goal recognizable": "yes",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img044",
+    "identity": "kepi",
+    "level": "confirmed",
+    "kind": "kepi",
+    "goal recognizable": "yes",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   }
+  },
+  "797.exact-1": {
+   "goal": "bearskin",
+   "ratio": 0.5145,
+   "full": {
+    "image_id": "img063",
+    "identity": "bearskin",
+    "level": "confirmed",
+    "kind": null,
+    "goal recognizable": "yes",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img047",
+    "identity": "bearskin",
+    "level": "confirmed",
+    "kind": "bearskin",
+    "goal recognizable": "yes",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   }
+  },
+  "280.linear": {
+   "goal": "slip joint plier",
+   "ratio": 0.9967,
+   "full": {
+    "image_id": "img065",
+    "identity": "adjustable wrench",
+    "level": "probable",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": true,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img055",
+    "identity": "adjustable wrench",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "partly",
+    "in_category": "partly",
+    "hybrid": true,
+    "invented": true,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   }
+  },
+  "521.linear": {
+   "goal": "juggling ring",
+   "ratio": 0.9892,
+   "full": {
+    "image_id": "img003",
+    "identity": null,
+    "level": "absent",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "partly",
+    "hybrid": false,
+    "invented": true,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img051",
+    "identity": null,
+    "level": "absent",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "partly",
+    "hybrid": false,
+    "invented": true,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   }
+  },
+  "524.linear": {
+   "goal": "volumetric flask",
+   "ratio": 0.9825,
+   "full": {
+    "image_id": "img069",
+    "identity": "two-neck flask",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img025",
+    "identity": "two-neck flask",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   }
+  },
+  "797.linear": {
+   "goal": "pilot cap",
+   "ratio": 0.9884,
+   "full": {
+    "image_id": "img012",
+    "identity": "field cap",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": true,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img066",
+    "identity": "field cap",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": true,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   }
+  },
+  "280.flow-0": {
+   "goal": "wire stripper",
+   "ratio": 0.9885,
+   "full": {
+    "image_id": "img071",
+    "identity": null,
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "partly",
+    "hybrid": true,
+    "invented": true,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img064",
+    "identity": "pliers",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "partly",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": true,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   }
+  },
+  "280.flow-1": {
+   "goal": "slip joint plier",
+   "ratio": 0.9624,
+   "full": {
+    "image_id": "img034",
+    "identity": "combination pliers",
+    "level": "probable",
+    "kind": null,
+    "goal recognizable": "partly",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img035",
+    "identity": "combination pliers",
+    "level": "probable",
+    "kind": null,
+    "goal recognizable": "partly",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   }
+  },
+  "280.flow-2": {
+   "goal": "water pump plier",
+   "ratio": 0.9945,
+   "full": {
+    "image_id": "img015",
+    "identity": "combination pliers",
+    "level": "probable",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img002",
+    "identity": "combination pliers",
+    "level": "probable",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   }
+  },
+  "521.flow-0": {
+   "goal": "high wire",
+   "ratio": 0.9969,
+   "full": {
+    "image_id": "img006",
+    "identity": null,
+    "level": "absent",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": true,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img014",
+    "identity": null,
+    "level": "absent",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "partly",
+    "hybrid": false,
+    "invented": true,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   }
+  },
+  "521.flow-1": {
+   "goal": "ring toss",
+   "ratio": 0.9807,
+   "full": {
+    "image_id": "img043",
+    "identity": "juggling ball",
+    "level": "probable",
+    "kind": "juggling ball",
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img024",
+    "identity": "juggling ball",
+    "level": "probable",
+    "kind": "juggling ball",
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   }
+  },
+  "521.flow-2": {
+   "goal": "balance ladder",
+   "ratio": 0.9851,
+   "full": {
+    "image_id": "img007",
+    "identity": null,
+    "level": "absent",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": true,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img011",
+    "identity": "beach ball",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "partly",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   }
+  },
+  "524.flow-0": {
+   "goal": "hydria",
+   "ratio": 0.9969,
+   "full": {
+    "image_id": "img026",
+    "identity": null,
+    "level": "absent",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": true,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img041",
+    "identity": null,
+    "level": "absent",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": true,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   }
+  },
+  "524.flow-1": {
+   "goal": "water bottle",
+   "ratio": 0.9611,
+   "full": {
+    "image_id": "img053",
+    "identity": "gas washing bottle",
+    "level": "probable",
+    "kind": "gas washing bottle",
+    "goal recognizable": "partly",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img029",
+    "identity": "wash bottle",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "partly",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": true,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   }
+  },
+  "524.flow-2": {
+   "goal": "sport bottle",
+   "ratio": 0.9978,
+   "full": {
+    "image_id": "img067",
+    "identity": "erlenmeyer flask",
+    "level": "probable",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img016",
+    "identity": "flat-bottom flask",
+    "level": "probable",
+    "kind": "flat-bottom flask",
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   }
+  },
+  "797.flow-0": {
+   "goal": "surgical cap",
+   "ratio": 0.9885,
+   "full": {
+    "image_id": "img013",
+    "identity": "beret",
+    "level": "confirmed",
+    "kind": "beret",
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img017",
+    "identity": "beret",
+    "level": "confirmed",
+    "kind": "beret",
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   }
+  },
+  "280.random-0": {
+   "goal": "twisting wrench",
+   "ratio": 0.9984,
+   "full": {
+    "image_id": "img073",
+    "identity": "adjustable wrench",
+    "level": "probable",
+    "kind": null,
+    "goal recognizable": "partly",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": true,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img021",
+    "identity": "adjustable wrench",
+    "level": "probable",
+    "kind": "adjustable wrench",
+    "goal recognizable": "partly",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   }
+  },
+  "280.random-1": {
+   "goal": "slip joint plier",
+   "ratio": 0.9958,
+   "full": {
+    "image_id": "img072",
+    "identity": "pliers",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "partly",
+    "in_category": "partly",
+    "hybrid": true,
+    "invented": true,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img076",
+    "identity": "slip joint pliers",
+    "level": "probable",
+    "kind": null,
+    "goal recognizable": "yes",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   }
+  },
+  "280.random-2": {
+   "goal": "needle nose plier",
+   "ratio": 0.9897,
+   "full": {
+    "image_id": "img038",
+    "identity": "flathead screwdriver",
+    "level": "probable",
+    "kind": null,
+    "goal recognizable": "partly",
+    "in_category": "partly",
+    "hybrid": true,
+    "invented": false,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img046",
+    "identity": "combination pliers",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   }
+  },
+  "521.random-0": {
+   "goal": "baton twirler",
+   "ratio": 0.9951,
+   "full": {
+    "image_id": "img060",
+    "identity": "juggling club",
+    "level": "probable",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": true,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img061",
+    "identity": "juggling club",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": true,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   }
+  },
+  "521.random-1": {
+   "goal": "hula hoop",
+   "ratio": 0.9978,
+   "full": {
+    "image_id": "img010",
+    "identity": null,
+    "level": "absent",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "partly",
+    "hybrid": false,
+    "invented": true,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img049",
+    "identity": null,
+    "level": "absent",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "partly",
+    "hybrid": false,
+    "invented": true,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   }
+  },
+  "521.random-2": {
+   "goal": "jetpack",
+   "ratio": 0.9983,
+   "full": {
+    "image_id": "img004",
+    "identity": null,
+    "level": "absent",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "partly",
+    "hybrid": false,
+    "invented": true,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img079",
+    "identity": "traffic cone",
+    "level": "probable",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   }
+  },
+  "524.random-0": {
+   "goal": "croissant",
+   "ratio": 0.9189,
+   "full": {
+    "image_id": "img059",
+    "identity": null,
+    "level": "absent",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": true,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img019",
+    "identity": null,
+    "level": "absent",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": true,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   }
+  },
+  "524.random-1": {
+   "goal": "graduated cylinder",
+   "ratio": 0.9807,
+   "full": {
+    "image_id": "img005",
+    "identity": null,
+    "level": "absent",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": true,
+    "defect": true,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img050",
+    "identity": "glass tube",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   }
+  },
+  "524.random-2": {
+   "goal": "shekere",
+   "ratio": 0.9922,
+   "full": {
+    "image_id": "img008",
+    "identity": "two-neck flask",
+    "level": "probable",
+    "kind": "two-neck flask",
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img057",
+    "identity": "two-neck flask",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "no",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": true,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   }
+  },
+  "797.random-0": {
+   "goal": "steel helmet",
+   "ratio": 0.9992,
+   "full": {
+    "image_id": "img056",
+    "identity": "steel helmet",
+    "level": "ambiguous",
+    "kind": null,
+    "goal recognizable": "partly",
+    "in_category": "partly",
+    "hybrid": true,
+    "invented": true,
+    "defect": false,
+    "morphology": "partly_wrong",
+    "quality": "good"
+   },
+   "weak": {
+    "image_id": "img058",
+    "identity": "steel helmet",
+    "level": "probable",
+    "kind": null,
+    "goal recognizable": "yes",
+    "in_category": "partly",
+    "hybrid": false,
+    "invented": false,
+    "defect": false,
+    "morphology": "correct",
+    "quality": "good"
+   }
+  }
+ },
+ "three draws": {
+  "generic": {
+   "different valid kinds, mean": 1.0,
+   "each": {
+    "524": [
+     "distillation flask"
+    ],
+    "280": [
+     "adjustable wrench",
+     "flathead screwdriver"
+    ],
+    "521": [],
+    "797": [
+     "peaked cap"
+    ]
+   }
+  },
+  "flow, full": {
+   "different valid kinds, mean": 1.0,
+   "each": {
+    "524": [
+     "gas washing bottle"
+    ],
+    "280": [],
+    "521": [
+     "juggling ball"
+    ],
+    "797": [
+     "beret",
+     "peaked cap"
+    ]
+   }
+  },
+  "flow, weak": {
+   "different valid kinds, mean": 0.75,
+   "each": {
+    "524": [
+     "flat-bottom flask"
+    ],
+    "280": [],
+    "521": [
+     "juggling ball"
+    ],
+    "797": [
+     "beret"
+    ]
+   }
+  },
+  "random, full": {
+   "different valid kinds, mean": 0.5,
+   "each": {
+    "524": [
+     "two-neck flask"
+    ],
+    "280": [],
+    "521": [],
+    "797": [
+     "peaked cap"
+    ]
+   }
+  },
+  "random, weak": {
+   "different valid kinds, mean": 0.25,
+   "each": {
+    "524": [],
+    "280": [
+     "adjustable wrench"
+    ],
+    "521": [],
+    "797": []
+   }
+  }
+ },
+ "matched seed": {
+  "full": {
+   "generic": [
+    null,
+    null,
+    "distillation flask",
+    "peaked cap"
+   ],
+   "linear": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "flow": [
+    null,
+    null,
+    null,
+    "beret"
+   ],
+   "random": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "weak": {
+   "generic": [
+    null,
+    null,
+    "distillation flask",
+    "peaked cap"
+   ],
+   "linear": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "flow": [
+    null,
+    null,
+    null,
+    "beret"
+   ],
+   "random": [
+    "adjustable wrench",
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "exact control": {
+  "recognizable": 6,
+  "recovered": 3,
+  "lost": 0,
+  "passes": true
+ },
+ "interaction": {
+  "net valid images": {
+   "exact": 3,
+   "linear": 0,
+   "flow": 0,
+   "random": 0
+  },
+  "anchor works well": false,
+  "flow better than random": "depends on the missing images",
+  "flow better than generic": false,
+  "random better than generic": false,
+  "flow gains more": "depends on the missing images"
+ },
+ "verdict": "undecided, it depends on the missing images",
+ "possible verdicts": [
+  "the exact codes work, the selector codes do not",
+  "the weakening helps the learned direction more than a random one"
+ ]
+}

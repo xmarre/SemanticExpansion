@@ -132,7 +132,7 @@ Selection and conditioning stay separate and depend on each other.
 
 ## Smallest decisive next experiment
 
-**36 images, not authorized. Do the saved codes show their kinds when the category is weakened?**
+**Done: [result](krea2-weakened-codes.md). 36 images. Do the saved codes show their kinds when the category is weakened?**
 
 - The same four categories, codes and noise as the [earlier selector images](krea2-clean-images.md): 8 exact codes, 4 linear anchors, 12 flow codes, 12 matched random residuals. **Only change: gain 1/256 on the category rows for image rows.** All images with the full category exist.
 - About 4 to 4.5 GPU minutes, limit 6. No training, no download, no new text.

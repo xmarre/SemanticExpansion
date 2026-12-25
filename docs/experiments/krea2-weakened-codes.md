@@ -1,6 +1,6 @@
 # Protocol: do the saved selector codes show their kinds when the category is weakened?
 
-**Status: fixed before the first image.** Code: `semantic_expansion/slots/weakened_images.py`. Plan, codes and prompts: [`clean-images.json`](../../experiments/clean-images.json), unchanged. Exploratory. One run, 36 Turbo images, at most 6 GPU minutes with loading (the runner stops at 5.6). No training, no new text. 25 reserved categories stay unread.
+**Status: done, [result](../results/krea2-weakened-codes.md). Fixed before the first image.** Code: `semantic_expansion/slots/weakened_images.py`. Plan, codes and prompts: [`clean-images.json`](../../experiments/clean-images.json), unchanged. Exploratory. One run, 36 Turbo images, at most 6 GPU minutes with loading (the runner stops at 5.6). No training, no new text. 25 reserved categories stay unread.
 
 ## Question
 
