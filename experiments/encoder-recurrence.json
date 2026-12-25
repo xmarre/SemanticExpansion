@@ -1,0 +1,12 @@
+{
+ "seed": 20251239,
+ "temperatures": [0.25, 1.0, 1.5, 2.5],
+ "rows": 4,
+ "rows_in_a_batch": 396,
+ "reading_batch": 512,
+ "check_answers": 256,
+ "subset_categories": 32,
+ "subset_temperatures": [1.0, 1.5, 2.5],
+ "unscaled_temperature": 1.5,
+ "rule": {"mixing": 4.0, "exact_and_clear": 0.2, "share_of_strongest": 0.5}
+}
