@@ -72,7 +72,7 @@ All 12 codes are unclear by geometry: the ratio of the rebuilt state is 0.89 to 
 
 - **An unclear state is not an automatic visual failure.** Seven of 12 codes give valid kinds in both images. The ratio has almost no spread here, so this run cannot test it as a forecast within this range.
 - **It is no free choice among valid kinds either.** Four of the six repeated codes give the usual kind of the generic prompt. Only two codes give a repeated kind that the generic prompt lacks.
-- The nearest kind in state space is never the drawn kind. For all 12 codes, it is a trained kind outside the category.
+- The nearest kind is never the drawn kind. For all 12 codes, it is a trained kind outside the category, before and after the reader. The two spaces name the same kind for only 5 of 12 codes, so the kind after the reader is not necessarily the one that the flow selected. The kinds named below are those after the reader.
 - *Hypothesis, formed after the key was opened:* the picture combines the category with content of the nearest trained kind. Tractor codes nearest to *hay rake*, *seed drill* and *disc harrow* show tractors with wide tillage implements. The bee code nearest to *wool carder bee* shows yellow and black insects on a paper comb. Codes nearest to *porcelain doll* show doll-like figures. The snake codes (*common krait*, *green mamba*) do not fit well. The match was not judged blind.
 
 ## Limits

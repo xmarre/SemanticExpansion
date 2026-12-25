@@ -18,7 +18,7 @@ import json
 import statistics
 import sys
 from collections import Counter, defaultdict
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 
 import torch
@@ -102,11 +102,12 @@ def jobs_of(plan: Mapping, states: Mapping[str, torch.Tensor]) -> list[dict]:
     return out
 
 
-def run(args, plan: Mapping) -> int:
+def run(args, plan: Mapping, run_id: str = RUN_ID, jobs: Callable[[Mapping, Mapping], list[dict]] = jobs_of, known: Mapping[str, tuple[str, str]] | None = None) -> int:
+    """``known``: the prompt and the name of every placed state that the encoder must give again."""
     from semantic_expansion.baseline import ARMS as MODELS
     from semantic_expansion.baseline import Krea2Sampler
 
-    budget, run_dir = transfer.Budget(args.minutes), args.out / RUN_ID
+    budget, run_dir = transfer.Budget(args.minutes), args.out / run_id
     if run_dir.exists():
         raise FileExistsError(f"{run_dir.name} exists; one run is allowed")
     run_dir.mkdir(parents=True)
@@ -123,9 +124,9 @@ def run(args, plan: Mapping) -> int:
     s = learned_feedback.load_states(args.base / "states.pt")
     sampler = Krea2Sampler(MODELS["turbo-native"], {"turbo": str(args.weights)}, str(args.text_encoder), str(args.tokenizer), str(args.vae), device=args.device)
     log("loaded")
-    write("manifest.json", records.validate("run_manifest", {**sampler.manifest(RUN_ID, plan["evaluation"]["image_seeds"], contract.ROOT), "experiment_id": "krea2-flow-images"}))
+    write("manifest.json", records.validate("run_manifest", {**sampler.manifest(run_id, plan["evaluation"]["image_seeds"], contract.ROOT), "experiment_id": run_id.partition(".")[0]}))
     second = loop.SecondPass(train.Encoder(sampler.text, sampler.transformer.text_fusion), s.mean, s.std)
-    names = {f"{c}.exact-{i}": (a["prompt"], n) for c, a in plan["categories"].items() for i, n in enumerate(a["exact"])}
+    names = known or {f"{c}.exact-{i}": (a["prompt"], n) for c, a in plan["categories"].items() for i, n in enumerate(a["exact"])}
     # The complete path of the positive control: the encoder must give the stored states again.
     spelled = [next(s.names[k] for k, (n, e) in enumerate(zip(s.keys, s.category.tolist())) if n == name and s.entries[e].prompt == p) for p, name in names.values()]
     with torch.no_grad():
@@ -136,7 +137,7 @@ def run(args, plan: Mapping) -> int:
         log("stopped: the encoder does not give the stored states again")
         return 1
     log("states ready")
-    done = rebuilt_wide.draw(sampler, jobs_of(plan, states), run_dir, budget, log, RUN_ID)
+    done = rebuilt_wide.draw(sampler, jobs(plan, states), run_dir, budget, log, run_id)
     if args.device == "cuda":
         write("memory.json", {"peak_allocated_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2)})
     log(f"done: {done} images")
