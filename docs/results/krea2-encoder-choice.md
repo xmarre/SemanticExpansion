@@ -113,18 +113,23 @@ Directions of high variance hold differences between kinds at this layer too. Bu
 
 **Find the place where a known choice takes effect, before any further seeded or learned change. Not authorized.** Encoder only, no images, no training, at most 2 GPU minutes with loading.
 
-The candidate is the *category words themselves* in an early layer. If a changed category row in an early layer makes the encoder treat the category as one kind, then all later layers compute their own coherent states from it. This would also solve the step from an internal choice to conditioning, because the image model reads these same rows. Studies of factual recall in other language models place the identity of a subject at its last token in early and middle layers ([Meng et al. 2022](https://arxiv.org/abs/2202.05262)). Whether this holds for Qwen3-VL and for kinds is not known.
+The candidate is the *category words themselves* in an early layer. If a changed category row in an early layer makes the encoder treat the category as one kind, then all later layers compute their own states from it. Studies of factual recall in other language models place the identity of a subject at its last token in early and middle layers ([Meng et al. 2022](https://arxiv.org/abs/2202.05262)). Whether this holds for Qwen3-VL and for kinds is not known.
 
-1. **Known answers, 16 development categories.** Replace rows of the category by the matching rows of a named kind: last category word, all category words, last request token (known failure), each at about eight layers. Read complete answers to a question about the subject. **First measure that the named request itself gives this answer.** Count only the named kind.
+**A kind in the encoder's answer would not show a kind in the image.** The image model does read these rows, but an earlier image test speaks against a simple transfer. In the [category screen](krea2-category-screen.md), the category rows of a prompt that *names the plant first* replaced the rows of `tropical plants` at all 12 layers, with and without the closing tokens. Alocasia and traveller's palm appeared in 0 of 8 images each. Those category words had read the name and still did not carry it to the image model.
+
+That test does not decide the present question. Its donors were category words *after* a name, not the name's own tokens, and nothing was recomputed after the change. It has two consequences for the plan: the donor must be the row of the **name itself**, and transfer to images is a separate step that needs its own test.
+
+1. **Known answers, 16 development categories.** Replace rows of the category by rows of the *name's own tokens* from the request about that kind: last category word, all category words, last request token (known failure), each at about eight layers. As a comparison, use category words that follow a name, the donor that failed in images. Read complete answers to a question about the subject. **First measure that the named request itself gives this answer.** Count only the named kind.
 2. **Only if one place reaches at least 50%:** the seeded comparison of this test at that place, with random directions matched as here and with temperature draws.
 
 | Outcome | Next |
 |---|---|
-| An early category row carries the kind, and structured directions beat random ones | Read the 12 layers from this pass and draw images |
-| It carries the kind, but structured directions do not beat random ones | The place works and the direction is missing. Then a small learned intervention at this place is justified, with known-kind states as its target |
+| An early category row carries the kind | Nothing is shown for images yet. Smallest next step: the 12 layers of a pass with a *known* kind, drawn as images, before any seeded or learned version |
+| The same, and structured directions beat random ones | After the known kind passes in images, the seeded version follows |
+| It carries the kind, but structured directions do not beat random ones | The direction is missing. A small learned intervention there is justified only if the known kind also passes in images |
 | No place carries it with one or a few rows | A choice needs coordinated rows, and an intervention at one state inside the encoder should be given up |
 
-Main risk: an early change can remove the category together with the prototype. Valid share and named kind must therefore be read together.
+Main risks: the encoder may answer with the kind while the rows still do not carry it to the image model, as in the category screen. And an early change can remove the category together with the prototype. Valid share and named kind must therefore be read together.
 
 ## Kept from earlier tests, no further work here
 
