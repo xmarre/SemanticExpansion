@@ -1,0 +1,25 @@
+{
+ "code": [
+  "6cb7d530b15dc3a90838d717d7e185dafabaed11",
+  false
+ ],
+ "check of the stored codes": {
+  "rows": 16193,
+  "references": 13754,
+  "stored codes that find their own kind": 0.9609,
+  "passed": true
+ },
+ "limit in seconds, from the start of the process": 160.0,
+ "stopped": null,
+ "seconds": {
+  "started": 0.9,
+  "encoder loaded": 4.8,
+  "seeded, 132 unseen categories": 43.7,
+  "fit, 10696 requests": 72.8,
+  "judged, 4731 requests": 95.3,
+  "generic, 1024 requests": 97.9,
+  "seeded, 260 categories in total": 132.5,
+  "end": 132.5
+ },
+ "peak allocated gb": 15.3
+}
