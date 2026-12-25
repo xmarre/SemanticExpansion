@@ -109,7 +109,7 @@ The dev choice took the first look and the weakest intervention. Its criterion r
 
 | Place for the choice | For it | Against it | Rank |
 |---|---|---|---|
-| **Image transformer, early blocks and steps** | It draws unseen kinds when asked. Disturbances of its first steps gave other plants in an [earlier test](https://github.com/xmarre/SemanticExpansion/pull/4), with damage. Words stay untouched, so the category stays | Other pictures are not other kinds. Quality can fall | **1** |
+| **Image transformer, image states before about block 8** | It draws unseen kinds when asked. Words stay untouched, so the category stays | Other pictures are not other kinds. Quality can fall. Pushes in steps 0 and 1 gave few new plants, see below | **1** |
 | Transformer response to extra category rows, along its strongest directions | Extra rows are an entry that [works for names](krea2-rebuilt-states.md). Close to published work on concept directions | Needs gradients through the whole model. The strongest directions can be color or view | 2, if 1 gives only views |
 | Inside the frozen encoder | Has words and kinds | Its first output token is a fragment (8% valid) and whole names reach 37%. Sampling its tokens is prompt expansion | 3 |
 | More flows or denoisers on codes | Fast | This result | 4 |
@@ -117,24 +117,40 @@ The dev choice took the first look and the weakest intervention. Its criterion r
 ### Recommended architecture: a seeded choice inside the image transformer
 
 1. **Constraint:** all text rows stay as they are.
-2. **Prototype:** in early blocks of the first step or steps, weaken only the part of the image states that hardly depends on the diffusion seed.
+2. **Prototype:** in blocks before about block 8, weaken only the part of the image states that hardly depends on the diffusion seed.
 3. **Choice:** the semantic seed adds noise along the directions that the same states already use. The diffusion seed stays free.
-4. From then on, the transformer finishes the kind by itself. A later learned part would set place and strength, not the kind.
+4. Both act through steps 2 to 7 of 8 with one unchanged semantic direction. The transformer finishes the kind. A later learned part would set place and strength, not the kind.
 
 Published parts, both without training: [DAVE](https://www.alphaxiv.org/abs/2606.06813) weakens the shared mean of image states in early steps, and [STRIDE](https://arxiv.org/abs/2605.11494) adds noise along the main directions of early blocks, also in distilled models with few steps. [ELROND](https://arxiv.org/abs/2602.10216) finds directions of variation for one concept from gradients. **All three report mainly image and feature diversity. In the parts read here, none counts valid subordinate kinds.** Read from the pages, not reproduced. None was tested on Krea 2.
+
+#### Why not only the first steps?
+
+The published methods act early. Earlier tests with tropical plants on Krea 2 Turbo speak against that as the only window:
+
+| Test | Steps 0 and 1 | Steps 2 to 7 |
+|---|---|---|
+| [Complete named text](krea2-place.md) | Named plant in 1 of 8. Sets the scene | **7 of 8**, plain scene mostly kept |
+| [Text rows after block 7](krea2-place-late.md) | 2 of 8 | 5 of 8 |
+| [Larger seed differences in text rows](krea2-amplify.md) | New listed plant in 2 of 32, random push 4 of 32. Default plant in 64 of 64 | Not tested |
+
+- **A short window is weak also later:** named text only in steps 2 and 3 gives 2 of 8, only in steps 4 to 7 1 of 8. So the change must probably last.
+- **Name rows act mostly in blocks 8 and 10** (descriptive). A change should be present before them.
+- These tests *supply* a plant or push *text* rows. They do not show where an unguided choice in *image* rows forms, so the early window stays as one arm.
+- Random pushes mostly repeated the same few plants. One other plant that returns for each seed is a new default and no wider choice.
 
 ### Smallest decisive experiment
 
 **Not authorized. Does seeded change inside the transformer give other valid *kinds*, or only other pictures?**
 
 - Three simple categories without *or*: tropical plants, a military hat, a piece of laboratory glassware. One prompt, **one fixed diffusion seed**, four semantic seeds.
-- **Own directions** (steps 2 and 3 above) against **plain noise** that changes the first velocity equally: 24 images. Reference: the generic prompt with four diffusion seeds, existing images where the settings agree, at most 12 new ones.
-- Turbo, 24 to 36 images, at most 6 GPU minutes with loading. No training, no download, no new names. Places and strength are fixed by a rule on the first velocity before any image.
+- Three arms with 12 images each: **own directions in steps 2 to 7**, **plain noise in steps 2 to 7**, **own directions in steps 0 and 1**. All change the velocity equally at their first active step. The total change is reported.
+- Reference: existing images of the generic prompt with other diffusion seeds, compared at equal numbers of images. They have the same settings, else the category is replaced before the run.
+- Turbo, 36 images, at most 6 GPU minutes with loading. No training, no download, no new names. Blocks and strength are fixed by a rule on the velocity before any image.
 - Zero strength must repeat the generic image. Labels are blind and published before the key.
 
 | Outcome | Next |
 |---|---|
-| Own directions: at least one more valid kind than the generic reference and than plain noise, on average and in 2 of 3 categories, at most one valid image fewer | The transformer can choose by itself. Test new categories and prompts with conditions |
+| Own directions, one of the two windows: at least one more valid kind than the generic reference and than plain noise, on average and in 2 of 3 categories, at most one valid image fewer. The kinds must differ between semantic seeds | The transformer can choose by itself. Test new categories and prompts with conditions |
 | Plain noise does as well | Take the simpler mechanism |
 | Other pictures, same kinds | Variation is not selection. Go to rank 2 |
 | Kinds change, but category or form breaks | The prototype carries the constraint too. Test a weaker strength once |
