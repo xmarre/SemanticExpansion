@@ -131,7 +131,7 @@ This page approves no production use. The strongest-token loop selects by vocabu
 
 ## 8. One recommendation
 
-**A small image test of the strongest-token loop, at most 5 GPU minutes, needs approval.** No further work on temperatures, mixtures or students before it. The rows go to Krea 2 directly as the 12 layers. The 512-value code and the reader are not needed for this mechanism.
+**Done, see the [result](krea2-recurrence-images.md): a small image test of the strongest-token loop, at most 5 GPU minutes.** No further work on temperatures, mixtures or students before it. The rows go to Krea 2 directly as the 12 layers. The 512-value code and the reader are not needed for this mechanism.
 
 30 Turbo images: five categories drawn by a fixed rule from the 132, two semantic seeds each, also drawn by rule and *not* chosen for a good answer. One diffusion seed for each category.
 

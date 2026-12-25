@@ -1,0 +1,32 @@
+{
+ "seeds that repeat the unchanged answer": [
+  0.4844,
+  0.4434,
+  0.5265
+ ],
+ "seeds with a valid answer": [
+  0.7723,
+  0.7237,
+  0.8187
+ ],
+ "seeds with a valid answer that is not the unchanged one": [
+  0.3407,
+  0.3028,
+  0.3788
+ ],
+ "different valid answers in 32 seeds": [
+  4.7576,
+  4.3409,
+  5.1896
+ ],
+ "effective number of valid answers": [
+  3.1191,
+  2.8262,
+  3.4363
+ ],
+ "two seeds give two different valid answers": [
+  0.3535,
+  0.3118,
+  0.3937
+ ]
+}

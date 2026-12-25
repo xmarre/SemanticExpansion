@@ -1,6 +1,6 @@
 # Protocol: does the encoder's own seeded choice reach a Turbo image?
 
-**Status: run done, labels open. Fixed before the run.** Code: `semantic_expansion/slots/recurrence_images.py`. Plan: `experiments/recurrence-images.json`. One run, at most 30 Turbo images and five GPU minutes with loading (the runner stops at 4.75). No training, no downloads. The 25 reserved categories are not read.
+**Status: done, see the [result](../results/krea2-recurrence-images.md). Fixed before the run.** Code: `semantic_expansion/slots/recurrence_images.py`. Plan: `experiments/recurrence-images.json`. One run, at most 30 Turbo images and five GPU minutes with loading (the runner stops at 4.75). No training, no downloads. The 25 reserved categories are not read.
 
 **Question.** [In the encoder](../results/krea2-encoder-recurrence.md) the strongest-token loop carries the encoder's seeded choice into the conditioning. Does Krea 2 draw it? Is it as good as the same name in the prompt? Do mixed rows (T = 1.5) act differently in an image?
 
