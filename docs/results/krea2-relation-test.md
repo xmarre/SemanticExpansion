@@ -53,6 +53,8 @@ Valid kinds that came from the same source as the wrong ones: 0.80 [0.64, 0.93],
 
 ## Recommended next experiment
 
+**Done: [result](krea2-teacher-selector.md).** The gate failed, and the teacher's own choices are mostly unrelated kinds. The proposal was:
+
 **One bounded campaign with a gate: the encoder's own output as the teacher.**
 
 1. **CPU, about 1 minute:** for the unseen categories, the mean code of the stored kinds, weighted by the encoder's own output. It is the missing positive control. *Gate:* it ranks valid above related wrong kinds better than the linear map (interval of the difference above 0) and reaches at least 0.65. If it fails, the code space loses the relation, and no training follows.

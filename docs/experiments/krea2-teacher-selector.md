@@ -1,6 +1,6 @@
 # Protocol: the encoder's own output as a teacher for the flow selector
 
-**Status: gate done and [failed](../../results/krea2-teacher-selector/gate.json), so nothing trained. The addition at the end was fixed after the gate and before its own reading. Exploratory.** Code: `semantic_expansion/slots/teacher_selector.py`. Stored states only: no images, no new text, no encoder pass. The gate runs on the CPU. The two trainings follow only after a passed gate, at most 5 GPU minutes together, loading and evaluation included.
+**Status: done, [result](../results/krea2-teacher-selector.md). The gate failed, so nothing trained. The addition at the end was fixed after the gate and before its own reading. Exploratory.** Code: `semantic_expansion/slots/teacher_selector.py`. Stored states only: no images, no new text, no encoder pass. The gate runs on the CPU. The two trainings follow only after a passed gate, at most 5 GPU minutes together, loading and evaluation included.
 
 The frozen encoder's next-token output ranks valid kinds above related wrong ones better than a linear map to the code space does (0.70 against 0.51, [relation test](../results/krea2-relation-test.md)). Two questions follow. Can a code carry this relation? Does a selector choose better kinds if the encoder's output weights its training targets?
 
