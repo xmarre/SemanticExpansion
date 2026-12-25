@@ -2,7 +2,7 @@
 
 **Verdict of the fixed rule: no usable teacher.** With the same 300 candidates and the same width, the corrected likelihood of the whole name chooses a valid kind in 37% of its draws. The limit was 50%. It beats the first token (22%) and the even draw (2%). For the valid share, a gain over draws around the linear map (29%) is not shown: +0.08 [0.00, 0.15], where the interval had to lie above 0.
 
-**The limit was harder than intended.** The candidates were trained kinds only, and few of them fit an unseen category. In 9 of 60 categories the reading found no valid candidate at all, the median is 2. This caps all sources alike. The verdict stays, but it is a statement about this setting. The order of the sources is the better evidence.
+**The attainable maximum is not known.** The candidates were trained kinds only. Only sampled candidates were read, about 26 names for each category with the controls, not all 300. In 9 of 60 categories no sampled candidate was valid. This does not show that these pools hold none. All sources share the same pools, so the order of the sources does not depend on this.
 
 [Protocol](../experiments/krea2-whole-name.md), fixed before any score. 155 s of GPU time with loading, of 5 minutes. No training, no images. 25 unseen categories stay unread.
 
@@ -47,16 +47,26 @@ Valid share of the primary source by tokens: 75% of 16 draws with one token, 36%
 
 ## After the key was opened
 
-- **Valid candidates in the pool of 300 that the reading found:** 0 in 9 categories, 1 to 4 in 30, 5 or more in 21. Candidates that no source drew were not read, so these are lower counts. An even draw is valid in 1.7%, which gives about 5 in 300. Of the listed kinds, only 1.35 for each category stand in the pool and 1.55 are trained at all.
-- A perfect source of width 10 could reach about 0.72 with the found kinds. So 0.5 was possible, but needed near-perfect choices.
+- **What is known about the valid candidates in the pools of 300:**
+
+| | Value | What it says |
+|---|---|---|
+| Listed kinds in the complete pool | 1.35 for each category on average | Known for all 300, but the lists are incomplete |
+| Valid among the sampled candidates | 0 in 9 categories, 1 to 4 in 30, 5 or more in 21, median 2 | **Lower bound** for each pool |
+| Even draw, 5 for each category | 5 of 300 draws valid, 1.7% [0.3, 3.3] | Unbiased for the mean of all pools: about 5 valid in 300, with a range of 1 to 10. No value for a single category |
+| All other candidates | Not read | **Unknown** |
+| Highest valid share at width 10 | At least 0.72 with the kinds that were found | Lower bound of the maximum. The true maximum is not measured |
+
+- So the limit of 0.5 lay below a level that was attainable with the found kinds alone. Missing candidates do not explain the failed verdict by themselves.
 - **Ranking within the read candidates (51 categories), valid above not valid:** whole name corrected 0.83, raw 0.78, linear map 0.72, first token 0.70. Corrected minus linear map: +0.10 [0.05, 0.16]. Exploratory, and the candidates that were read were chosen by the sources themselves.
 - The two readers repeated 106 of 111 earlier judgments on valid or not.
 
 ## Consequences
 
 - **The encoder holds a finer relation than the linear map shows**, once whole names are compared. This supports the view that the information is there and that the readout is the weak part. It does not show where a learned module should read it.
-- **A likelihood teacher is not the next step.** For training prompts, the lists already give targets that were read as valid in 98% (39 of 40). The best teacher here reaches 37% on unseen prompts. Its value on training prompts was not measured.
-- **Trained kinds do not suffice for unseen categories.** A selector that ends at kinds it has trained on cannot be right in many of them, however well it chooses. It must reach codes of kinds that never trained. Each evaluation must therefore judge against all stored kinds and report how many valid ones exist.
+- **A likelihood teacher as the only source of targets is not the next step.** For training prompts, the lists already give targets that were read as valid in 98% (39 of 40). The best teacher here reaches 37% on unseen prompts. Its value on training prompts was not measured.
+- **Whether trained kinds suffice for unseen categories is open.** Valid trained candidates seem to be rare among the 300 nearest (about 5 on average), but the pools were not read completely. An evaluation against all stored kinds avoids the question.
+- **Whole-name likelihood stays a possible helper, not a source of targets.** It finds more different valid kinds than draws around the linear map. It could rank kinds that are already known to be valid, weight the kinds inside a training list, or separate difficult neighbors. None of these uses was tested.
 - **The linear map is the best starting point so far.** Simple draws around it (29%, trained kinds only) are at least comparable to the present flow in the earlier reading (22%, all kinds). Different candidates, so this is no direct comparison.
 
 ## Recommended next experiment
@@ -65,15 +75,15 @@ Valid share of the primary source by tokens: 75% of 16 draws with one token, 36%
 
 - **Two arms, matched:** the present flow, and the flow on the deviation. Same start, steps, prompts, noise and lists. For training prompts, the linear map must come from other categories, else the deviation is too small in training.
 - **Control without training:** draws around the linear map with the same spread.
-- **Reading:** the 25 reserved categories, all stored kinds, valid share *and* different valid kinds.
+- **Reading:** categories that were already used, all stored kinds, valid share *and* different valid kinds. The 25 reserved categories stay unread.
 
 | Outcome | Next |
 |---|---|
 | More valid kinds than the flow *and* than the draws around the map, no fewer different ones | Images with this selector |
 | Better than the flow only | The map does the work. A cheaper selector around it suffices |
-| Not better than the flow | The lists do not teach the way to new kinds. New training text comes first |
+| Not better than the flow | Locate the cause first: representation, optimization, sampling, coverage of the training kinds, geometry or generalization |
 
-GPU time by the measured speed of the earlier arms: about 3.5 minutes, limit 5. Not authorized yet, not implemented.
+GPU time by the measured speed of the earlier arms: about 3.5 minutes, limit 5. [Protocol](../experiments/krea2-residual-selector.md).
 
 ## Limits
 
