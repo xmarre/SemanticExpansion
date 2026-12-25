@@ -1,6 +1,6 @@
 # Protocol: does a seeded change inside the image transformer give more valid kinds?
 
-**Status: fixed before the run, not run.** Plan: [`transformer-variation.json`](../../experiments/transformer-variation.json). Code: `semantic_expansion/slots/variation.py`, `variation_images.py`. One run, 36 Turbo images, at most 6 GPU minutes with loading and calibration (the runner stops at 5.7). No training, no download, no production change. 25 reserved categories stay unread.
+**Status: done, [result](../results/krea2-transformer-variation.md). Fixed before the run.** Plan: [`transformer-variation.json`](../../experiments/transformer-variation.json). Code: `semantic_expansion/slots/variation.py`, `variation_images.py`. One run, 36 Turbo images, at most 6 GPU minutes with loading and calibration (the runner stops at 5.7). No training, no download, no production change. 25 reserved categories stay unread.
 
 ## Question and arms
 

@@ -4,7 +4,7 @@
 
 **Exploratory, at the last training step: this is memory.** Trained kinds are restored from 60° noise: 0 → 40 to 43% clear with the right kind. Unseen kinds go 0 → 0%, and even their *recognition* falls from 93 to 66%.
 
-**Consequence: conditional flows on this code space and later denoising move down the list.** The next candidate makes the choice inside the frozen image transformer.
+**Consequence: conditional flows on this code space and later denoising move down the list.** The next candidate makes the choice inside the frozen image transformer. A [first test of it](krea2-transformer-variation.md) gave no other kinds.
 
 [Protocol](../experiments/krea2-restoration.md), fixed before the run. One training, 20,000 steps, 115 s of GPU time with loading and evaluation (of 300 s). No images, no encoder pass. 25 reserved categories stay unread.
 
@@ -142,7 +142,7 @@ The published methods act early. Earlier tests with tropical plants on Krea 2 Tu
 
 ### Smallest decisive experiment
 
-**Does seeded change inside the transformer give other valid *kinds*, or only other pictures?** The arms, quantities and fixed outcomes are in the [protocol](../experiments/krea2-transformer-variation.md). It compares own directions, own directions with a weakened spatial mean, and random directions with the same weakening, all in steps 2 to 7. The early window is left for a later matched comparison.
+**Does seeded change inside the transformer give other valid *kinds*, or only other pictures?** The arms, quantities and fixed outcomes are in the [protocol](../experiments/krea2-transformer-variation.md). It compares own directions, own directions with a weakened spatial mean, and random directions with the same weakening, all in steps 2 to 7. **Done:** [other details, the same kinds](krea2-transformer-variation.md).
 
 ## Limits
 
