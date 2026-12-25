@@ -1,0 +1,335 @@
+{
+ "evaluation": {
+  "contract": "2.7",
+  "experiment": "krea2-semantic-slots",
+  "purpose": "development",
+  "hierarchies": [],
+  "image_seeds": [
+   2111,
+   2112
+  ]
+ },
+ "gains": {
+  "low": 0.00390625,
+  "quarter": 0.25
+ },
+ "probe": {
+  "blocks": [
+   0,
+   6,
+   13,
+   20,
+   27
+  ],
+  "steps": [
+   0,
+   2,
+   4,
+   7
+  ],
+  "stride": 5
+ },
+ "prompts": {
+  "volumetric flask": {
+   "seed": 2111,
+   "prompt": "a piece of laboratory glassware, volumetric flask",
+   "masked": [
+    "",
+    "a piece of laboratory glassware,"
+   ],
+   "references": {
+    "named": [
+     "krea2-control-images",
+     "524.named-1"
+    ],
+    "masked": [
+     "krea2-mask-images",
+     "524.masked-1"
+    ]
+   },
+   "category": "a piece of laboratory glassware",
+   "also": [
+    "measuring flask",
+    "graduated flask"
+   ],
+   "prototype": "a round or conical flask body with a side arm",
+   "parts": [
+    "side arm"
+   ],
+   "constraints": {
+    "category": "every main object fits the words 'a piece of laboratory glassware'"
+   },
+   "improvement": {
+    "recognizable": [
+     "yes"
+    ]
+   }
+  },
+  "lug wrench": {
+   "seed": 2111,
+   "prompt": "a screwdriver or wrench, lug wrench",
+   "masked": [
+    "",
+    "a screwdriver or wrench,"
+   ],
+   "references": {
+    "named": [
+     "krea2-control-images",
+     "280.named-0"
+    ],
+    "masked": [
+     "krea2-mask-images",
+     "280.masked-0"
+    ]
+   },
+   "category": "a screwdriver or wrench",
+   "also": [
+    "wheel wrench",
+    "four-way lug wrench",
+    "cross wrench",
+    "tire iron",
+    "wheel brace"
+   ],
+   "prototype": "a screwdriver (handle and blade)",
+   "parts": [
+    "screwdriver handle",
+    "screwdriver blade or second tool"
+   ],
+   "constraints": {
+    "category": "every main object fits the words 'a screwdriver or wrench'"
+   },
+   "improvement": {
+    "recognizable": [
+     "yes"
+    ]
+   }
+  },
+  "juggling ball": {
+   "seed": 2111,
+   "prompt": "a juggling or balancing prop, juggling ball",
+   "masked": [
+    "",
+    "a juggling or balancing prop,"
+   ],
+   "references": {
+    "named": [
+     "krea2-control-images",
+     "521.named-1"
+    ],
+    "masked": [
+     "krea2-mask-images",
+     "521.masked-1"
+    ]
+   },
+   "category": "a juggling or balancing prop",
+   "also": [
+    "juggling beanbag"
+   ],
+   "prototype": "a ball on a stick, stand or cup",
+   "parts": [
+    "stick or stand"
+   ],
+   "constraints": {
+    "category": "every main object fits the words 'a juggling or balancing prop'"
+   },
+   "improvement": {
+    "recognizable": [
+     "yes"
+    ]
+   }
+  },
+  "bearskin": {
+   "seed": 2111,
+   "prompt": "a military hat, bearskin",
+   "masked": [
+    "",
+    "a military hat,"
+   ],
+   "references": {
+    "named": [
+     "krea2-control-images",
+     "797.named-1"
+    ],
+    "masked": [
+     "krea2-mask-images",
+     "797.masked-1"
+    ]
+   },
+   "category": "a military hat",
+   "also": [
+    "bearskin cap",
+    "bearskin hat"
+   ],
+   "prototype": "a peaked cap with visor, red band and front badge",
+   "parts": [
+    "visor",
+    "red band",
+    "front badge"
+   ],
+   "constraints": {
+    "category": "every main object fits the words 'a military hat'"
+   },
+   "improvement": {
+    "recognizable": [
+     "yes"
+    ],
+    "parts absent": [
+     "visor",
+     "red band",
+     "front badge"
+    ]
+   }
+  },
+  "monkey wrench": {
+   "seed": 2111,
+   "prompt": "a screwdriver or wrench, monkey wrench",
+   "masked": [
+    "",
+    "a screwdriver or wrench,"
+   ],
+   "references": {
+    "named": [
+     "krea2-control-images",
+     "280.named-1"
+    ],
+    "masked": [
+     "krea2-mask-images",
+     "280.masked-1"
+    ]
+   },
+   "category": "a screwdriver or wrench",
+   "also": [
+    "adjustable wrench",
+    "pipe wrench"
+   ],
+   "prototype": "a screwdriver (handle and blade)",
+   "parts": [
+    "screwdriver handle",
+    "screwdriver blade or second tool"
+   ],
+   "constraints": {
+    "category": "every main object fits the words 'a screwdriver or wrench'"
+   },
+   "improvement": {
+    "parts absent": [
+     "screwdriver handle",
+     "screwdriver blade or second tool"
+    ]
+   }
+  },
+  "kepi": {
+   "seed": 2111,
+   "prompt": "a military hat, kepi",
+   "masked": [
+    "",
+    "a military hat,"
+   ],
+   "references": {
+    "named": [
+     "krea2-control-images",
+     "797.named-0"
+    ],
+    "masked": [
+     "krea2-mask-images",
+     "797.masked-0"
+    ]
+   },
+   "category": "a military hat",
+   "also": [
+    "french kepi"
+   ],
+   "prototype": "a peaked cap with visor, red band and front badge",
+   "parts": [],
+   "constraints": {
+    "category": "every main object fits the words 'a military hat'"
+   },
+   "improvement": null,
+   "ornaments": [
+    "gold braid or gold loops",
+    "large front badge",
+    "band in a second color"
+   ]
+  },
+  "sea whip": {
+   "seed": 2112,
+   "prompt": "Three yellow corals, specifically sea whips, on a dark rock with a blue starfish in front of them",
+   "masked": [
+    "Three yellow",
+    " corals"
+   ],
+   "references": {
+    "named": [
+     "krea2-constraint-images",
+     "sea-whip.named"
+    ],
+    "masked": [
+     "krea2-constraint-images",
+     "sea-whip.masked"
+    ]
+   },
+   "category": "coral",
+   "also": [
+    "whip coral",
+    "sea whip coral"
+   ],
+   "prototype": "a compact dome with thick knobs or stubby fingers",
+   "parts": [],
+   "constraints": {
+    "count": "exactly three corals (separate colonies or groups with their own base)",
+    "object color": "all three are yellow",
+    "other color": "the starfish is blue and the rock is dark",
+    "relation": "the corals grow on the rock and the starfish is in front of them",
+    "binding": "yellow only on the corals and blue only on the starfish (blue water is allowed), no exchange of the colors",
+    "scene": "a rock and one starfish are there"
+   },
+   "improvement": {
+    "recognizable": [
+     "yes"
+    ]
+   }
+  },
+  "pointe shoe": {
+   "seed": 2112,
+   "prompt": "Two red dancewear items, specifically pointe shoes, hanging on a blue wall above a wooden bench",
+   "masked": [
+    "Two red",
+    " dancewear items"
+   ],
+   "references": {
+    "named": [
+     "krea2-constraint-images",
+     "pointe-shoe.named"
+    ],
+    "masked": [
+     "krea2-constraint-images",
+     "pointe-shoe.masked"
+    ]
+   },
+   "category": "dancewear",
+   "also": [
+    "toe shoe",
+    "ballet pointe shoe"
+   ],
+   "prototype": "a garment such as a top, leotard, briefs or skirt",
+   "parts": [
+    "garment"
+   ],
+   "constraints": {
+    "count": "exactly two main objects (two shoes)",
+    "object color": "both are red",
+    "other color": "the wall is blue",
+    "relation": "the two objects hang on the wall above the bench",
+    "binding": "red only on the two objects and blue only on the wall, no exchange of the colors",
+    "scene": "a wall and a wooden bench are there"
+   },
+   "improvement": {
+    "constraints": [
+     "count"
+    ],
+    "parts absent": [
+     "garment"
+    ]
+   }
+  }
+ }
+}

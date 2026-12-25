@@ -144,7 +144,7 @@ def count_forecast(s: learned_feedback.States, inputs: torch.Tensor, plan: Mappi
 
 
 def draw(sampler, jobs: Sequence[Mapping], run_dir: Path, budget, log: Callable[[str], None], run_id: str = RUN_ID) -> int:
-    """One batch for each job. A job holds the prompt, the seed and its arms with their rows and, if given, closing rows. ``hidden``: the start of the prompt whose rows are masked behind the encoder. ``span``: the same for words behind a given start."""
+    """One batch for each job. A job holds the prompt, the seed and its arms with their rows and, if given, closing rows. ``hidden``: the start of the prompt whose rows are masked behind the encoder. ``span``: the same for words behind a given start. ``around``: opens a context for the drawing from the sampler."""
     (run_dir / "images").mkdir(parents=True, exist_ok=True)
     total, done, tail = sum(len(j["arms"]) for j in jobs), 0, sampler.text.prompt_template_encode_num_suffix_tokens
     for job in jobs:
@@ -170,6 +170,8 @@ def draw(sampler, jobs: Sequence[Mapping], run_dir: Path, budget, log: Callable[
                     if any(len(e) not in (0, tail) for e in ends):
                         raise ValueError("a state needs one closing row for each closing token")
                     hooks.enter_context(rebuilt.placed(sampler.transformer, ends, [slice(last - len(e), last) for e in ends]))
+            if job.get("around"):
+                hooks.enter_context(job["around"](sampler))
             latents = krea2.denoise(sampler.transformer, noise, sampler.config.sigmas(), sampler.config, cond)
         finite, images = latents.isfinite().flatten(1).all(1).tolist(), sampler.decoder.decode(latents.nan_to_num(), sampler.config)
         found = []
