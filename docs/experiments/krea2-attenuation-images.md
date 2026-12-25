@@ -1,6 +1,6 @@
 # Protocol: does weakening the category for image rows only do what the full mask does?
 
-**Status: fixed before the first image.** Plan: [`attenuation-images.json`](../../experiments/attenuation-images.json). Code: `semantic_expansion/slots/attenuation.py`, `attenuation_images.py`. One run, 16 Turbo images, at most 4 GPU minutes with loading (the runner stops at 3.7). No training, no new prompts. 25 reserved categories stay unread.
+**Status: done, [result](../results/krea2-attenuation-images.md). Fixed before the first image.** Plan: [`attenuation-images.json`](../../experiments/attenuation-images.json). Code: `semantic_expansion/slots/attenuation.py`, `attenuation_images.py`. One run, 16 Turbo images, at most 4 GPU minutes with loading (the runner stops at 3.7). No training, no new prompts. 25 reserved categories stay unread.
 
 ## Question
 

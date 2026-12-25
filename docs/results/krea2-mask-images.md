@@ -35,7 +35,7 @@ Changes are lengths of the difference against the length of the full-text value.
 | Closing rows behind the refiner | 0.013 to 0.027 | 0.04 to 0.08 |
 | First velocity | 0.28 to 0.76 | 0.38 to 0.93 |
 
-**Where the effect arises:** the refiner hardly changes the remaining rows. The velocity changes strongly. So most of the effect probably comes from the transformer, where image rows no longer read the category rows. This is an inference from sizes. The refiner and the transformer were not masked separately.
+**Where the effect arises:** the refiner hardly changes the remaining rows. The velocity changes strongly. So most of the effect probably comes from the transformer, where image rows no longer read the category rows. This is an inference from sizes. A [later test](krea2-attenuation-images.md) shows that image rows carry only a part of the first change in several prompts. The refiner and the transformer were not masked separately.
 
 ## Result for each kind
 

@@ -1,4 +1,5 @@
 {
+ "note": "computed by the first start; that start stopped on a limit that was corrected before any image, see the protocol",
  "gains": {
   "low": {
    "asked": 0.00390625,
@@ -2929,6 +2930,5 @@
     ]
    }
   }
- },
- "stop": "the weakening is not exact for ['juggling ball', 'sea whip', 'pointe shoe']"
+ }
 }

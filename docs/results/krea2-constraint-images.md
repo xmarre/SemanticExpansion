@@ -130,7 +130,7 @@ The two first directions need each other: a weakened category without a chosen k
 
 ## Smallest decisive next experiment
 
-**16 images, not authorized. Does weakening for image rows alone, as the existing node does it, reproduce the effect of the full mask?**
+**Done: [result](krea2-attenuation-images.md).** The proposal was: **does weakening for image rows alone, as the existing node does it, reproduce the effect of the full mask?**
 
 - **Eight prompts where masking changed something:** volumetric flask, lug wrench, juggling ball, bearskin, monkey wrench and kepi (seed 2111), sea whip and pointe shoe (seed 2112). Same text, noise and closed rows as before. Full-text and full-mask images exist.
 - **Two new images each:** α = 2⁻⁸, the lowest value of the node, and α = 1/4. The bias acts only where image rows read the category rows. It runs in the test code of this repository, checked against dense attention.
