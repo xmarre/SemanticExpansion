@@ -1,0 +1,129 @@
+{
+ "code": [
+  "9c4714ddd73573519e3e5cd4e880a5eefb9ddb01",
+  false
+ ],
+ "read pairs": {
+  "sibling": {
+   "valid kinds": {
+    "categories": 67,
+    "mean and interval": [
+     0.73,
+     0.663,
+     0.798
+    ]
+   },
+   "valid against kinds of other categories": {
+    "categories": 67,
+    "mean and interval": [
+     0.918,
+     0.902,
+     0.933
+    ]
+   },
+   "valid kinds of the same source": {
+    "categories": 20,
+    "mean and interval": [
+     0.775,
+     0.6,
+     0.925
+    ]
+   }
+  },
+  "contradiction": {
+   "valid kinds": {
+    "categories": 10,
+    "mean and interval": [
+     0.603,
+     0.409,
+     0.781
+    ]
+   },
+   "valid against kinds of other categories": {
+    "categories": 10,
+    "mean and interval": [
+     0.91,
+     0.876,
+     0.939
+    ]
+   },
+   "valid kinds of the same source": {
+    "categories": 1,
+    "mean and interval": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "associated": {
+   "valid kinds": {
+    "categories": 21,
+    "mean and interval": [
+     0.7,
+     0.577,
+     0.813
+    ]
+   },
+   "valid against kinds of other categories": {
+    "categories": 21,
+    "mean and interval": [
+     0.908,
+     0.872,
+     0.94
+    ]
+   },
+   "valid kinds of the same source": {
+    "categories": 3,
+    "mean and interval": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "related, all": {
+   "valid kinds": {
+    "categories": 87,
+    "mean and interval": [
+     0.699,
+     0.642,
+     0.755
+    ]
+   },
+   "valid against kinds of other categories": {
+    "categories": 87,
+    "mean and interval": [
+     0.912,
+     0.897,
+     0.927
+    ]
+   },
+   "valid kinds of the same source": {
+    "categories": 22,
+    "mean and interval": [
+     0.795,
+     0.636,
+     0.932
+    ]
+   }
+  }
+ },
+ "all unseen categories, against the four nearest lists": {
+  "near": [
+   0.74,
+   0.709,
+   0.771
+  ],
+  "far": [
+   0.801,
+   0.77,
+   0.83
+  ]
+ },
+ "verdict": "partly",
+ "seconds": {
+  "loading": 7.7,
+  "all": 13.5
+ }
+}
