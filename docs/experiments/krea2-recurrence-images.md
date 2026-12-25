@@ -1,6 +1,6 @@
 # Protocol: does the encoder's own seeded choice reach a Turbo image?
 
-**Status: fixed before the run.** Code: `semantic_expansion/slots/recurrence_images.py`. Plan: `experiments/recurrence-images.json`. One run, at most 30 Turbo images and five GPU minutes with loading (the runner stops at 4.75). No training, no downloads. The 25 reserved categories are not read.
+**Status: run done, labels open. Fixed before the run.** Code: `semantic_expansion/slots/recurrence_images.py`. Plan: `experiments/recurrence-images.json`. One run, at most 30 Turbo images and five GPU minutes with loading (the runner stops at 4.75). No training, no downloads. The 25 reserved categories are not read.
 
 **Question.** [In the encoder](../results/krea2-encoder-recurrence.md) the strongest-token loop carries the encoder's seeded choice into the conditioning. Does Krea 2 draw it? Is it as good as the same name in the prompt? Do mixed rows (T = 1.5) act differently in an image?
 
@@ -32,6 +32,8 @@ All arms run through the complete encoder pass of the image model, with its temp
 | an emblem | Crest; Shield (too general) | C emblem (broken); Shield emblem (too general) |
 | a flat cooking pan | Frying pan; Frying pan | the same |
 | a burial place | Cemetery; Cemetery | the same |
+
+**Change after the run and before the labels.** For the shoe category, the run chose other answers at near ties (*High* 0.19 against *Boot* 0.17 for seed 2): strongest *Heel; High heel*, T = 1.5 *Heel; High heel*. The judgment uses the answers of the run, with the letters of the encoder test (all too general). The names for the second label pass are heel, high heel, boot heel and loafer. So 7 of the 10 strongest answers are valid specific kinds.
 
 **So the draw can show little new coverage.** Two categories repeat one answer, and several answers are what a generic image may show already. This is a property of the present choice, not a reason for another draw.
 

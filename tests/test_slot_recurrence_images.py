@@ -116,6 +116,6 @@ def test_score_counts_a_shared_image_twice_and_keeps_bad_choices():
     paths = {"one conditioning for both semantic seeds": {f"{c}.{a}": c in (196, 446) and a != "mixed" for a in images.ARMS[1:] for c in PLAN["categories"]}}
     got = images.score(first, second, [], key, paths, chosen, PLAN)
     hard = got["arms"]["strongest"]["all requests"]
-    assert (hard["requests"], hard["answer recognizable"], hard["valid answers"], hard["new kinds"]) == (10, 10, 8, 8)
+    assert (hard["requests"], hard["answer recognizable"], hard["valid answers"], hard["new kinds"]) == (10, 10, 7, 8)
     assert got["requests"]["196.2.strongest"]["image counted for both seeds"] and not got["requests"]["196.1.strongest"]["image counted for both seeds"]
     assert got["verdict"] == {"transmission": "the choice arrives as well as the text", "coverage": "wider", "mixed rows": "no difference shown"}

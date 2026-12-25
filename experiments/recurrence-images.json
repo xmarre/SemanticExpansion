@@ -11,7 +11,7 @@
  "equivalent": {"times_the_floor": 2.0},
  "judgment only": {
   "544": {"prompt": "a protective face covering", "choices": {"strongest": ["Surgical face mask", "Face mask"], "mixed": ["Surgical face mask", "Face mask"]}, "letters": {"strongest": "VV", "mixed": "VV"}, "names": ["surgical face mask", "face mask", "N95 mask", "ski mask"]},
-  "794": {"prompt": "a heel or shoe shape", "choices": {"strongest": ["Heel", "Bootie"], "mixed": ["He heel", "Boot heel"]}, "letters": {"strongest": "GV", "mixed": "GG"}, "names": ["heel", "bootie", "boot heel", "loafer"]},
+  "794": {"prompt": "a heel or shoe shape", "choices": {"strongest": ["Heel", "High heel"], "mixed": ["Heel", "High heel"]}, "letters": {"strongest": "GG", "mixed": "GG"}, "names": ["heel", "high heel", "boot heel", "loafer"]},
   "536": {"prompt": "an emblem", "choices": {"strongest": ["Crest", "Shield"], "mixed": ["C emblem", "Shield emblem"]}, "letters": {"strongest": "VG", "mixed": "WG"}, "names": ["crest", "shield", "C emblem", "star badge"]},
   "196": {"prompt": "a flat cooking pan", "choices": {"strongest": ["Frying pan", "Frying pan"], "mixed": ["Frying pan", "Frying pan"]}, "letters": {"strongest": "VV", "mixed": "VV"}, "names": ["frying pan", "griddle", "saute pan"]},
   "446": {"prompt": "a burial place", "choices": {"strongest": ["Cemetery", "Cemetery"], "mixed": ["Cemetery", "Cemetery"]}, "letters": {"strongest": "VV", "mixed": "VV"}, "names": ["cemetery", "mausoleum", "burial mound"]}
