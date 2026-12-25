@@ -1,0 +1,242 @@
+{
+ "gain": {
+  "asked": 0.00390625,
+  "in the precision of the queries": 0.003961034699868069
+ },
+ "states": {
+  "280.exact-0": "ddb960ed7900d7c2",
+  "280.exact-1": "763d9b78c1b29849",
+  "280.flow-0": "eedcba7b15c4a13a",
+  "280.flow-1": "632ce4799c497f37",
+  "280.flow-2": "afadd9295c88947e",
+  "280.linear": "3c99e38f599ab02f",
+  "280.random-0": "f5348fbf120686f0",
+  "280.random-1": "9a465afcd1bc4af2",
+  "280.random-2": "b8c2b13fae96e3a3",
+  "280.stored-0": "a5531ec119f73f70",
+  "280.stored-1": "0a0720a04a705868",
+  "521.exact-0": "73d040802240a1c1",
+  "521.exact-1": "78aa25e315209924",
+  "521.flow-0": "e4b2aca76093df66",
+  "521.flow-1": "cfc1c9e64ec434ee",
+  "521.flow-2": "b6c428a524ad051a",
+  "521.linear": "853e603de4eb31b0",
+  "521.random-0": "2a9864a5a3ebeda6",
+  "521.random-1": "d89759c4639deede",
+  "521.random-2": "f90ae4ce4d0a21e0",
+  "521.stored-0": "f1c9c6e00141b7de",
+  "521.stored-1": "eded6e7fec556950",
+  "524.exact-0": "07c505fabf2f2f51",
+  "524.exact-1": "eaba83ff60e98b21",
+  "524.flow-0": "89547c241b337f5b",
+  "524.flow-1": "51dd86e00300ceaf",
+  "524.flow-2": "c6bd88d371c55013",
+  "524.linear": "7ca4e3ec491b275f",
+  "524.random-0": "95634ede09fdfe16",
+  "524.random-1": "265ffe575ab71d10",
+  "524.random-2": "2994a072b03b6d2c",
+  "524.stored-0": "1e19f77b124a4658",
+  "524.stored-1": "7e5d1042d2ca601b",
+  "797.exact-0": "df3b53458e9c1505",
+  "797.exact-1": "4f7256ce36b8714d",
+  "797.flow-0": "e015872f5041c5db",
+  "797.flow-1": "ccadafddf089c49d",
+  "797.flow-2": "6208d3dc156104ba",
+  "797.linear": "b2a662ac99c92bfd",
+  "797.random-0": "d83c7667def1727e",
+  "797.random-1": "059924f447f1d3d9",
+  "797.random-2": "32a84162e6a638df",
+  "797.stored-0": "b8b61e869c19405c",
+  "797.stored-1": "b149b359c46a9717"
+ },
+ "categories": {
+  "524": {
+   "weakened tokens": [
+    "a",
+    "\u0120piece",
+    "\u0120of",
+    "\u0120laboratory",
+    "\u0120glass",
+    "ware",
+    ","
+   ],
+   "weakened rows": [
+    0,
+    7
+   ],
+   "code rows": [
+    [
+     7,
+     11
+    ],
+    [
+     7,
+     11
+    ],
+    [
+     7,
+     11
+    ],
+    [
+     7,
+     11
+    ],
+    [
+     7,
+     11
+    ]
+   ],
+   "code rows arrive as saved": true,
+   "code rows without a bias": true,
+   "refiner": 0.0,
+   "first velocity against full strength": {
+    "gain 1": 0.0,
+    "524.flow-0": 0.26297,
+    "524.random-0": 0.29348,
+    "524.linear": 0.18009,
+    "524.exact-0": 0.19159,
+    "524.exact-1": 0.1513
+   }
+  },
+  "280": {
+   "weakened tokens": [
+    "a",
+    "\u0120screw",
+    "driver",
+    "\u0120or",
+    "\u0120wrench",
+    ","
+   ],
+   "weakened rows": [
+    0,
+    6
+   ],
+   "code rows": [
+    [
+     6,
+     10
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     6,
+     10
+    ]
+   ],
+   "code rows arrive as saved": true,
+   "code rows without a bias": true,
+   "refiner": 0.0,
+   "first velocity against full strength": {
+    "gain 1": 0.0,
+    "280.flow-0": 0.38397,
+    "280.random-0": 0.63678,
+    "280.linear": 0.66922,
+    "280.exact-0": 0.53098,
+    "280.exact-1": 0.80748
+   }
+  },
+  "521": {
+   "weakened tokens": [
+    "a",
+    "\u0120j",
+    "uggling",
+    "\u0120or",
+    "\u0120balancing",
+    "\u0120prop",
+    ","
+   ],
+   "weakened rows": [
+    0,
+    7
+   ],
+   "code rows": [
+    [
+     7,
+     11
+    ],
+    [
+     7,
+     11
+    ],
+    [
+     7,
+     11
+    ],
+    [
+     7,
+     11
+    ],
+    [
+     7,
+     11
+    ]
+   ],
+   "code rows arrive as saved": true,
+   "code rows without a bias": true,
+   "refiner": 0.0,
+   "first velocity against full strength": {
+    "gain 1": 0.0,
+    "521.flow-0": 0.36501,
+    "521.random-0": 0.23258,
+    "521.linear": 0.19742,
+    "521.exact-0": 0.23686,
+    "521.exact-1": 0.88878
+   }
+  },
+  "797": {
+   "weakened tokens": [
+    "a",
+    "\u0120military",
+    "\u0120hat",
+    ","
+   ],
+   "weakened rows": [
+    0,
+    4
+   ],
+   "code rows": [
+    [
+     4,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "code rows arrive as saved": true,
+   "code rows without a bias": true,
+   "refiner": 0.0,
+   "first velocity against full strength": {
+    "gain 1": 0.0,
+    "797.flow-0": 0.48123,
+    "797.random-0": 0.52389,
+    "797.linear": 0.20459,
+    "797.exact-0": 0.2384,
+    "797.exact-1": 0.58778
+   }
+  }
+ }
+}
