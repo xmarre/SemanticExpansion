@@ -1,0 +1,76 @@
+{
+ "code": [
+  "0c01e59cc336b18ee5799f4d19bcc7960419b409",
+  false
+ ],
+ "limit in seconds, from the start of the process": 165.0,
+ "seconds": {
+  "encoder loaded": 6.4,
+  "defaults": 9.2,
+  "wording chosen": 10.6,
+  "states read": 22.2,
+  "place chosen": 22.5,
+  "checks": 24.7,
+  "complete requests": 42.1,
+  "primary comparison": 57.0,
+  "other places and parts": 77.5,
+  "domains": 78.9,
+  "preferences": 89.0,
+  "states saved": 89.4
+ },
+ "skipped": [],
+ "peak allocated gb": 28.31,
+ "wording": {
+  "mean different texts": [
+   5.917,
+   5.208,
+   9.0
+  ],
+  "chosen": "Think of 16 different specific kinds of it and choose one of them."
+ },
+ "requests": {
+  "example": {
+   "ordinary": "<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\nSubject: a red panda. Which specific kind is it? Answer with the name only.<|im_end|>\n<|im_start|>assistant\n",
+   "diverse": "<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\nSubject: a red panda. Think of 16 different specific kinds of it and choose one of them. Which specific kind is it? Answer with the name only.<|im_end|>\n<|im_start|>assistant\n",
+   "default excluded": "<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\nSubject: a red panda. It is not a red panda. Which specific kind is it? Answer with the name only.<|im_end|>\n<|im_start|>assistant\n",
+   "diverse, default excluded": "<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\nSubject: a red panda. Think of 16 different specific kinds of it and choose one of them. It is not a red panda. Which specific kind is it? Answer with the name only.<|im_end|>\n<|im_start|>assistant\n",
+   "diverse, unrelated default excluded": "<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\nSubject: a red panda. Think of 16 different specific kinds of it and choose one of them. It is not Five-ball Newton's cradle. Which specific kind is it? Answer with the name only.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "mean tokens": {
+   "ordinary": 57.89,
+   "diverse": 73.89,
+   "default excluded": 64.34,
+   "diverse, default excluded": 80.34,
+   "diverse, unrelated default excluded": 80.35
+  },
+  "equal last tokens in all cells": 18,
+  "categories": {
+   "fixed": 20,
+   "open": 20,
+   "unseen": 89,
+   "development": 24,
+   "donor": 212,
+   "related donor": 221
+  }
+ },
+ "place": {
+  "likeness to the real change, development": {
+   "11": 0.2775,
+   "17": 0.5611,
+   "23": 0.6946,
+   "29": 0.6445
+  },
+  "chosen": 23
+ },
+ "checks": {
+  "zero change, largest difference of a log probability": 0.0,
+  "own change against the donor state, relative": {
+   "11": 0.0,
+   "17": 0.0,
+   "23": 0.0,
+   "29": 0.0,
+   "36": 0.0
+  },
+  "own change at the end against the complete request, first token: mean total variation": 0.0
+ }
+}
