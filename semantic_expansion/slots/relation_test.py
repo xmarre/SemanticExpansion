@@ -1,6 +1,8 @@
 """Does the frozen encoder's expectation rank valid kinds above related wrong ones? Stored states only, on the CPU.
 
 ``python -m semantic_expansion.slots.relation_test --base ... --widths ... --out score.json``
+With ``--text-encoder`` and ``--tokenizer``: the same question to the encoder's own output, by the first token of each name.
+Only the token table is read from the encoder, no layer runs.
 Protocol: ``docs/experiments/krea2-relation-test.md``.
 """
 
@@ -8,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
 import statistics
 import time
@@ -18,7 +21,7 @@ from pathlib import Path
 import torch
 
 from semantic_expansion import contract, generate
-from semantic_expansion.slots import choice, relations
+from semantic_expansion.slots import choice, loop, relations
 from semantic_expansion.slots.selection import unit
 
 # Pairs that the linear map itself proposed would favor or harm it, so only the other arms give wrong kinds.
@@ -139,10 +142,64 @@ def test(d: choice.Data, read: Mapping[tuple[int, str], str], sources: Mapping[t
     return out
 
 
+def own_output(state: torch.Tensor, table: torch.Tensor) -> torch.Tensor:
+    """How much more likely each token is after a category than after the average category, as a logarithm."""
+    log = torch.cat([(x.float() @ table.T).log_softmax(-1) for x in state.split(64)])
+    return log - (log.logsumexp(0) - math.log(len(log)))
+
+
+def token_verdict(main: Sequence[float], ceiling: float, same: Sequence[float]) -> str:
+    """``same``: valid and wrong kinds that both came from the flow or the copy, so no list favors the valid ones."""
+    found = verdict(main, ceiling)
+    return "partly" if found == "the expectation holds the relation" and same[1] <= 0.5 else found
+
+
+@torch.no_grad()
+def token_test(d: choice.Data, read: Mapping[tuple[int, str], str], sources: Mapping[tuple[int, str], set[str]], gain: torch.Tensor, first: Mapping[int, int]) -> dict:
+    """``gain`` ``(categories, tokens)`` from :func:`own_output`, ``first``: the first token of every kind."""
+    number, g = {k: i for i, k in enumerate(d.key)}, random.Random(0)
+    given: dict[int, dict[str, set[int]]] = defaultdict(lambda: defaultdict(set))
+    for (c, kind), letter in read.items():
+        if sources[c, kind] & set(SOURCES):
+            given[c][letter].add(number[kind])
+            if letter == "V" and sources[c, kind] & {"flow, state", "flow, code", "copy"}:
+                given[c]["V, same source"].add(number[kind])
+    share = lambda c, good, bad: relations.above([float(gain[c, first[k]]) for k in good], [float(gain[c, first[k]]) for k in bad])["share"]  # noqa: E731
+    out: dict = {}
+    for name, letters in GROUPS.items():
+        values: dict[str, list[float]] = defaultdict(list)
+        for c, own in sorted(given.items()):
+            good, bad = set(d.listed[c]) | own["V"], {k for x in letters for k in own[x]}
+            # The first token decides, so a kind that shares it with a valid one says nothing.
+            bad = {k for k in bad if first[k] not in {first[v] for v in good}}
+            if good and bad:
+                values["valid kinds"].append(share(c, good, bad))
+                far = [k for x in g.sample([x for x in given if x != c], min(OTHERS, len(given) - 1)) for k in d.listed[x] if k not in good]
+                values["valid against kinds of other categories"].append(share(c, good, far))
+                if own["V, same source"]:
+                    values["valid kinds of the same source"].append(share(c, own["V, same source"], bad))
+        out[name] = {n: {"categories": len(v), "mean and interval": interval(v)} for n, v in values.items()}
+    main, same = out["related, all"], out["related, all"].get("valid kinds of the same source", {"mean and interval": [0, 0, 0]})
+    close = {s: interval([share(c, d.listed[c], bad) for c in d.of(s, 0) if (bad := [k for k in close_lists(d, c) if first[k] not in {first[v] for v in d.listed[c]}])]) for s in ("near", "far")}
+    return {"read pairs": out, "all unseen categories, against the four nearest lists": close, "verdict": token_verdict(main["valid kinds"]["mean and interval"], main["valid against kinds of other categories"]["mean and interval"][0], same["mean and interval"])}
+
+
+def token_table(file: Path) -> torch.Tensor:
+    from safetensors import safe_open
+
+    from semantic_expansion.backends import krea2
+
+    with safe_open(krea2.resolve_weight_files(file)[0], "pt") as f:
+        names = [k for k in f.keys() if "embed_tokens." in k]
+        return next(iter(krea2.expand_scaled_fp8({k: f.get_tensor(k) for k in names}, torch.float32).values()))
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for name in ("base", "widths", "out"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    for name in ("text-encoder", "tokenizer"):
+        parser.add_argument(f"--{name}", type=Path)
     args = parser.parse_args(argv)
     began = time.monotonic()
     s, bank, relative, x = choice.stored(args)
@@ -155,7 +212,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     for r in relations.load(folder / "key.json"):
         sources[r["category"], r["kind"]].add(r["arm"])
     loaded = time.monotonic()
-    out = {"code": generate.code_state(contract.ROOT), **test(d, read, sources), "seconds": {"loading": round(loaded - began, 1), "all": round(time.monotonic() - began, 1)}}
+    if args.text_encoder:
+        from transformers import AutoTokenizer
+
+        tokenizer, spelled = AutoTokenizer.from_pretrained(args.tokenizer), {int(n): name for n, name in zip(bank.number.tolist(), s.names)}
+        first = {n: tokenizer(f" {name}").input_ids[0] for n, name in spelled.items()}
+        found = token_test(d, read, sources, own_output(s.place[:, 0, loop.DEPTHS.index("end")], token_table(args.text_encoder)), first)
+    else:
+        found = test(d, read, sources)
+    out = {"code": generate.code_state(contract.ROOT), **found, "seconds": {"loading": round(loaded - began, 1), "all": round(time.monotonic() - began, 1)}}
     args.out.write_text(json.dumps(out, indent=1) + "\n", "utf-8")
     print(json.dumps(out, indent=1))
     return 0

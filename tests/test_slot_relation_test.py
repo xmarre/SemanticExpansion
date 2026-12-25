@@ -33,3 +33,24 @@ def test_the_verdicts_exclude_each_other():
     v = relation_test.verdict
     assert v([0.8, 0.7, 0.9], 0.8).startswith("no test") and v([0.8, 0.7, 0.9], 0.9) == "the expectation holds the relation"
     assert v([0.8, 0.6, 0.9], 0.9) == v([0.7, 0.68, 0.72], 0.9) == "partly" and v([0.6, 0.5, 0.7], 0.9) == "the expectation does not hold the relation"
+
+
+def test_the_own_output_is_read_against_the_average_category():
+    s, bank, relative, codes = world(3.0, 0.2)
+    d = choice.Data(s, bank, relative, codes, torch.device("cpu"))
+    first = {k: k for k in range(d.kinds)}
+    cats = d.of("near", 0) + d.of("far", 0)
+    read, sources = {}, {}
+    for c in cats:
+        wrong = next(k for k in range(c, d.kinds) if k not in d.listed[c])
+        read |= {(c, d.key[wrong]): "S", (c, d.key[d.listed[c][0]]): "V"}
+        sources |= {(c, d.key[wrong]): {"copy"}, (c, d.key[d.listed[c][0]]): {"flow, code"}}
+    logits = torch.zeros(len(s.entries), d.kinds)
+    # One kind is likely everywhere and must not win for that reason.
+    logits[:, 0] = 5
+    assert relation_test.token_test(d, read, sources, relation_test.own_output(logits, torch.eye(d.kinds)), first)["read pairs"]["related, all"]["valid kinds"]["mean and interval"] == [0.5, 0.5, 0.5]
+    for c in cats:
+        logits[c, d.listed[c]] += 2
+    out = relation_test.token_test(d, read, sources, relation_test.own_output(logits, torch.eye(d.kinds)), first)
+    assert out["verdict"] == "the expectation holds the relation" and out["read pairs"]["sibling"]["valid kinds of the same source"]["mean and interval"][0] > 0.9
+    assert relation_test.token_verdict([0.8, 0.7, 0.9], 0.9, [0.6, 0.4, 0.8]) == "partly"

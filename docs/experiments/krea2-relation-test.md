@@ -1,6 +1,6 @@
 # Protocol: does the encoder's expectation rank valid kinds above related wrong ones?
 
-**Status: fixed before the run. Exploratory.** Code: `semantic_expansion/slots/relation_test.py`. Stored states only, CPU only, at most 10 minutes. No training of a network, no images, no new text.
+**Status: part 1 done, verdict "no test". Part 2 below was fixed after part 1 and before its own run. Exploratory.** Code: `semantic_expansion/slots/relation_test.py`. Stored states only, CPU only, at most 10 minutes. No training of a network, no images, no new text.
 
 The flow selector mostly moves to kinds of neighboring training lists ([reading](../architecture/relation-supervision.md), [images](../results/krea2-reader-control.md)). Either the frozen encoder's expectation already lacks the relation between prompt and kind, or it holds the relation and the selector loses it. The two cases need different work.
 
@@ -43,6 +43,18 @@ By the linear map against all related wrong kinds:
 | Else | No clear gain. No training with such negatives |
 
 Siblings, contradictions and associations are reported separately. They have few categories, so they decide nothing alone. All 70 near and 87 far categories are reported against the unlisted kinds of the four nearest training lists. These kinds were not read, and some may be valid.
+
+## Part 2: the encoder's own output
+
+Part 1 gave no test: its positive control reached 0.68 of 0.85 ([values](../../results/krea2-relation-test/score.json)). The stored codes carry a trace of their prompt, so few valid kinds have a usable code (median 3), and 45 of 100 categories fell out. Part 2 asks the same question without codes, reader or fitted map.
+
+- The stored expectation contains the last state of the encoder. With the token table, it gives the probability of each next token after `<prompt>, specifically a`. No layer runs, CPU only, at most 5 minutes.
+- **Value of a kind:** log probability of the first token of its name after this category, minus the log of its mean probability over all categories. A kind that is likely everywhere gains nothing.
+- Same pairs, same three relations, same thresholds. A wrong kind that shares its first token with a valid one is left out.
+- **Positive control:** valid kinds against listed kinds of 20 other categories, at least 0.85.
+- **Same source:** valid kinds that the flow or the copy proposed, as the wrong ones were. Listed names were written by a language model and partly checked against an encoder, which may favor them. "Holds the relation" also needs a lower bound above 0.5 here, else the verdict is "partly".
+
+The first token is only a part of a name (*wool* carder bee). A failure can come from this limit.
 
 ## Limits
 
