@@ -1,6 +1,6 @@
 # Protocol: the encoder's own output as a teacher for the flow selector
 
-**Status: fixed before the gate was computed. Exploratory.** Code: `semantic_expansion/slots/teacher_selector.py`. Stored states only: no images, no new text, no encoder pass. The gate runs on the CPU. The two trainings follow only after a passed gate, at most 5 GPU minutes together, loading and evaluation included.
+**Status: gate done and [failed](../../results/krea2-teacher-selector/gate.json), so nothing trained. The addition at the end was fixed after the gate and before its own reading. Exploratory.** Code: `semantic_expansion/slots/teacher_selector.py`. Stored states only: no images, no new text, no encoder pass. The gate runs on the CPU. The two trainings follow only after a passed gate, at most 5 GPU minutes together, loading and evaluation included.
 
 The frozen encoder's next-token output ranks valid kinds above related wrong ones better than a linear map to the code space does (0.70 against 0.51, [relation test](../results/krea2-relation-test.md)). Two questions follow. Can a code carry this relation? Does a selector choose better kinds if the encoder's output weights its training targets?
 
@@ -88,3 +88,19 @@ If the teacher does not help, these causes must be told apart before another exp
 ## Limits
 
 One training seed. 25 categories can show a difference of about 0.1 or more, not a small one. The nearest stored kind is not what an image shows. The reader behind the selector was tested with exact codes only, not with unclear ones.
+
+## Addition after the gate: are the teacher's own choices valid?
+
+The gate failed at 0.633 of 0.65. The median weight of the teacher on listed kinds is only 12%. The remaining 88% lie on kinds that no one has read for these prompts. If most of them are wrong, a selector that copies the teacher perfectly is still wrong. This limit is independent of the code space, so it is measured without any code. It changes no verdict and starts no training.
+
+- **Drawn:** 3 kinds of the teacher, by its fixed weights, for 60 unseen categories (30 near, 30 far) of the earlier reading of relations and for 40 training categories. Trained kinds only, as in the planned training. Stored states, CPU.
+- **Mixed with them:** for the unseen categories 3 answers of the present flow and the answer of the linear map, both as nearest stored kind of the code, and one listed kind for every category as the control of the reading. The pairs show no arm. One new reading judges all, with the same letters. The letters are published before the key is used.
+- **Primary value:** share of valid kinds in the unseen categories, mean over categories, 95% interval over categories.
+
+| Result | Verdict | Meaning |
+|---|---|---|
+| Teacher minus flow has its interval above 0, and the teacher reaches 0.5 | **A better source than the present selector** | The first token suffices as supervision. The code or the mean is the weak part |
+| Interval above 0, teacher from 1/3 to 0.5 | **Better, but mostly not valid** | Usable only with a better score of the whole name or together with the lists |
+| Else | **Too noisy** | A teacher needs the whole name before any training |
+
+The flow and the linear map choose from all stored kinds, the teacher from trained kinds only. This favors neither side clearly, but the comparison is one of sources, not of methods.

@@ -3,6 +3,7 @@
 ``gate``: can the code space carry what the teacher knows? CPU only. Writes the teacher for the training prompts.
 ``train``: the same flow selector twice, on the listed kinds and on the kinds that the teacher weights. Needs a passed gate.
 ``draw`` and ``score``: a reading of the answers without the arm.
+``choices``, ``draw-choices`` and ``score-choices``: a reading of the kinds that the teacher itself would give.
 The teacher exists in training only. The selector itself never sees a vocabulary.
 Protocol: ``docs/experiments/krea2-teacher-selector.md``.
 """
@@ -402,21 +403,100 @@ def conclude(valid: Sequence[float], own: float, base: float) -> str:
     return "worse" if valid[2] < 0 else "no difference shown"
 
 
-def teach(args) -> int:
+# The teacher's own choices
+
+UNSEEN, SEEN, DRAWS = 30, 40, 3  # categories of each unseen split, training categories, draws of each
+
+
+def places_of(entries: Sequence[Mapping], read: Collection[int], seed: int = 20251227) -> dict[str, list[int]]:
+    """Unseen categories that hold earlier read answers of the flow and the linear map, and training categories."""
+    g = random.Random(seed)
+    out = {s: sorted(g.sample([c for c in sorted(read) if entries[c]["split"] == s], UNSEEN)) for s in ("near", "far")}
+    return out | {"train": sorted(g.sample([c for c, e in enumerate(entries) if e["split"] == "train"], SEEN))}
+
+
+def chosen_kinds(w: torch.Tensor, category: int) -> list[int]:
+    return torch.multinomial(w.double(), DRAWS, replacement=True, generator=torch.Generator().manual_seed(category)).tolist()
+
+
+def pairs_of_choices(chosen: Mapping[str, Sequence[str]], answers: Sequence[Mapping], entries: Sequence[Mapping], seed: int = 20251227) -> tuple[list[dict], list[str]]:
+    """The draws of the teacher among answers of the flow, of the linear map and listed kinds. One order for all, no arm shown."""
+    g, rows = random.Random(seed), []
+    code = {(r["arm"], r["category"], r["seed"]): r["code kind"] for r in answers if r["prompt"] == "own prompt" and r["reading"] == "closed-form rule" and r["arm"] in (LISTED, relations.LINEAR)}
+    for c, kinds in sorted((int(c), k) for c, k in chosen.items()):
+        split = entries[c]["split"]
+        own = [("teacher", k) for k in kinds]
+        if split != "train":
+            own += [("flow", code[LISTED, c, s]) for s in g.sample(range(32), DRAWS)] + [("linear map", code[relations.LINEAR, c, 0])]
+        own.append(("listed", g.choice(entries[c]["names"])))
+        rows += [{"category": c, "split": split, "arm": a, "kind": k} for a, k in own]
+    kinds_of: dict[int, set[str]] = defaultdict(set)
+    for r in rows:
+        kinds_of[r["category"]].add(r["kind"])
+    order, lines = sorted(kinds_of), []
+    g.shuffle(order)
+    for c in order:
+        shown = sorted(kinds_of[c])
+        g.shuffle(shown)
+        lines.append(f"{c} {entries[c]['prompt']}: " + " | ".join(shown))
+    return rows, lines
+
+
+def judge_choices(rows: Sequence[Mapping], label: Mapping[tuple[int, str], str]) -> dict:
+    each: dict = defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        for part in {r["split"], "unseen" if r["split"] != "train" else "train"}:
+            each[r["arm"], part][r["category"]].append(label[r["category"], r["kind"]])
+    share = lambda v, wanted: statistics.fmean(x in wanted for x in v)  # noqa: E731
+    groups = {"valid": "V", "sibling": "S", "contradiction": "X", "associated": relations.ASSOCIATED, "unrelated": "U"}
+    out: dict = {f"{a}, {p}": {"categories": len(by), "pairs": sum(map(len, by.values()))} | {n: relations.interval([share(v, w) for v in by.values()]) for n, w in groups.items()} for (a, p), by in sorted(each.items())}
+    gain = {a: relations.interval([share(v, "V") - share(each[a, "unseen"][c], "V") for c, v in each["teacher", "unseen"].items()]) for a in ("flow", "linear map")}
+    return out | {"valid, teacher minus": gain, "verdict": usable(out["teacher, unseen"]["valid"][0], gain["flow"])}
+
+
+def usable(valid: float, gain: Sequence[float]) -> str:
+    """``gain``: valid share of the teacher minus the flow, with its interval."""
+    if gain[1] <= 0 or valid < 1 / 3:
+        return "the first-token teacher is too noisy as a source of targets"
+    return "the teacher's choices are a better source than the present selector" if valid >= 0.5 else "better than the present selector, but mostly not valid"
+
+
+def sources_of_teacher(args) -> tuple[choice.Data, learned_feedback.Bank, torch.Tensor, torch.Tensor, torch.Tensor]:
+    """The stored data, the token table and the first token of every kind."""
     from transformers import AutoTokenizer
 
-    began = time.monotonic()
     s, bank, relative, x = choice.stored(args)
     d = choice.Data(s, bank, relative, x, torch.device("cpu"))
+    tokenizer = AutoTokenizer.from_pretrained(args.tokenizer)
+    first = {n: tokenizer(f" {name}").input_ids[0] for n, name in zip(bank.number.tolist(), s.names)}
+    tokens, token = torch.tensor([first[k] for k in range(d.kinds)]).unique(return_inverse=True)
+    return d, bank, relation_test.token_table(args.text_encoder), tokens, token
+
+
+def choose(args) -> int:
+    began = time.monotonic()
+    d, bank, table, tokens, token = sources_of_teacher(args)
+    entries = relations.load(relations.ENTRIES)
+    s, places = d.s, places_of(entries, {r["category"] for r in relations.load(relations.FOLDER / "key.json")})
+    values = log_probability(s.place[:, 0, loop.DEPTHS.index("end")], table, tokens)
+    w = weights(lift(values, values[s.of("train")]), token, d.known)
+    spelled = dict(zip(bank.number.tolist(), s.names))
+    out = {"code": generate.code_state(contract.ROOT), "seconds": round(time.monotonic() - began, 1), "chosen": {c: [spelled[k] for k in chosen_kinds(w[c], c)] for own in places.values() for c in own}}
+    (args.out / "choices.json").write_text(json.dumps(out, indent=0, ensure_ascii=False) + "\n", "utf-8")
+    print(json.dumps({k: out[k] for k in ("code", "seconds")}))
+    return 0
+
+
+def teach(args) -> int:
+    began = time.monotonic()
+    d, _, table, tokens, token = sources_of_teacher(args)
+    s = d.s
     folder = relations.FOLDER
     read = relations.join((folder / "blind.txt").read_text("utf-8").splitlines(), (folder / "letters.txt").read_text("utf-8").splitlines())
     sources = defaultdict(set)
     for r in relations.load(folder / "key.json"):
         sources[r["category"], r["kind"]].add(r["arm"])
-    tokenizer = AutoTokenizer.from_pretrained(args.tokenizer)
-    first = {n: tokenizer(f" {name}").input_ids[0] for n, name in zip(bank.number.tolist(), s.names)}
-    tokens, token = torch.tensor([first[k] for k in range(d.kinds)]).unique(return_inverse=True)
-    end, table = loop.DEPTHS.index("end"), relation_test.token_table(args.text_encoder)
+    end = loop.DEPTHS.index("end")
     places = log_probability(s.place[:, 0, end], table, tokens)
     reference = places[s.of("train")]
     cases = judged(d, read, sources)
@@ -440,7 +520,7 @@ def teach(args) -> int:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("gate", "train", "draw", "score"))
+    parser.add_argument("command", choices=("gate", "train", "draw", "score", "choices", "draw-choices", "score-choices"))
     for name in ("base", "widths", "text-encoder", "tokenizer", "teacher", "gate"):
         parser.add_argument(f"--{name}", type=Path)
     parser.add_argument("--out", type=Path, default=FOLDER)
@@ -454,6 +534,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         return teach(args)
     if args.command == "train":
         return train(args, choice.load_plan())
+    if args.command == "choices":
+        return choose(args)
+    if args.command == "draw-choices":
+        rows, lines = pairs_of_choices(relations.load(args.out / "choices.json")["chosen"], relations.load(relations.ANSWERS), relations.load(relations.ENTRIES))
+        (args.out / "blind-choices.txt").write_text("\n".join(lines) + "\n", "utf-8")
+        (args.out / "key-choices.json").write_text(json.dumps(rows, indent=0, ensure_ascii=False) + "\n", "utf-8")
+        return 0
+    if args.command == "score-choices":
+        label = relations.join(*((args.out / f"{n}-choices.txt").read_text("utf-8").splitlines() for n in ("blind", "letters")))
+        found = judge_choices(relations.load(args.out / "key-choices.json"), label)
+        (args.out / "score-choices.json").write_text(json.dumps(found, indent=1) + "\n", "utf-8")
+        print(json.dumps(found, indent=1))
+        return 0
     if args.command == "draw":
         entries = relations.load(relations.ENTRIES)
         read = {r["category"] for r in relations.load(relations.FOLDER / "key.json")} | {json.loads(x)["category"] for x in (FOLDER.parent / "krea2-reader-control" / "relations.jsonl").read_text("utf-8").splitlines()}

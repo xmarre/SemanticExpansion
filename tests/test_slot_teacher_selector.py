@@ -149,3 +149,18 @@ def test_the_read_pairs_are_those_of_the_relation_test():
     read = {(c, d.key[other]): "S", (c, d.key[other + 1]): "U"}
     assert teacher_selector.judged(d, read, {k: {"copy"} for k in read}) == [(c, set(d.listed[c]), {other})]
     assert relation_test.SOURCES[2] == "copy"
+
+
+def test_the_choices_of_the_teacher_are_read_among_others():
+    entries = relations.load(relations.ENTRIES)
+    places = teacher_selector.places_of(entries, {r["category"] for r in relations.load(relations.FOLDER / "key.json")})
+    assert [len(places[s]) for s in ("near", "far", "train")] == [30, 30, 40] and all(entries[c]["split"] == s for s, v in places.items() for c in v)
+    assert set(teacher_selector.chosen_kinds(torch.tensor([0.0, 0.5, 0.5, 0.0]), 3)) <= {1, 2}
+    chosen = {str(c): ["zebu", "zebu", "agate"] for v in places.values() for c in v}
+    rows, lines = teacher_selector.pairs_of_choices(chosen, relations.load(relations.ANSWERS), entries)
+    assert len(rows) == 60 * 8 + 40 * 4 and len(lines) == 100 and not any(x in " ".join(lines) for x in ("teacher", "linear map"))
+    label = {(r["category"], r["kind"]): "V" if r["kind"] in ("zebu", "agate") else "S" for r in rows}
+    found = teacher_selector.judge_choices(rows, label)
+    assert found["teacher, unseen"]["valid"][0] == 1 and found["teacher, unseen"]["pairs"] == 180 and found["verdict"].startswith("the teacher's")
+    u = teacher_selector.usable
+    assert u(0.4, [0.2, 0.1, 0.3]).startswith("better") and u(0.3, [0.2, 0.1, 0.3]) == u(0.6, [0.1, 0.0, 0.3]) == "the first-token teacher is too noisy as a source of targets"
