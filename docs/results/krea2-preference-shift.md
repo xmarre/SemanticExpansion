@@ -105,7 +105,7 @@ The two effects **add up** within the uncertainty. The [earlier comparison](krea
 
 ## 8. One recommendation
 
-**Encoder only, at most 2 GPU minutes, no training, needs approval: do fixed internal rows widen the choice on fresh categories better than a higher temperature?** About 90 categories that no label or choice has touched, without the reserved ones, and new fixed prompts.
+**Done, see [fixed internal rows against heat](krea2-stored-rows.md). Encoder only, at most 2 GPU minutes, no training: do fixed internal rows widen the choice on fresh categories better than a higher temperature?** About 90 categories that no label or choice has touched, without the reserved ones, and new fixed prompts.
 
 | Arm | Question |
 |---|---|

@@ -1,6 +1,6 @@
 # Protocol: do fixed internal rows widen the choice better than more heat?
 
-**Status: ready, not run. Fixed before the run.** Code: `semantic_expansion/slots/stored_rows.py`. Plan: `experiments/stored-rows.json`. One run of the frozen encoder, at most 2 GPU minutes with loading (the runner stops at 110 s). No images, training or downloads. The 25 reserved categories are not read.
+**Status: done, see the [result](../results/krea2-stored-rows.md). Fixed before the run.** Code: `semantic_expansion/slots/stored_rows.py`. Plan: `experiments/stored-rows.json`. One run of the frozen encoder, at most 2 GPU minutes with loading (the runner stops at 110 s). No images, training or downloads. The 25 reserved categories are not read.
 
 **Question.** A sentence that wishes for variety and names no kind [widened the choice](../results/krea2-preference-shift.md). If it stands before the subject, its keys and values are the same for every prompt and can be stored once. Does this do more than a higher temperature?
 
