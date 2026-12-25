@@ -138,6 +138,16 @@
     },
     {
       "first": 2111,
+      "last": 2115,
+      "purpose": "development",
+      "status": "used",
+      "experiments": [
+        "krea2-semantic-slots"
+      ],
+      "note": "Image tests of learned slots, selectors and choices of the text encoder."
+    },
+    {
+      "first": 2116,
       "last": 2119,
       "purpose": "development",
       "status": "reserved",
@@ -163,7 +173,22 @@
       "note": "Final evaluation of one frozen candidate on validation or held-out hierarchies."
     }
   ],
+  "draw_seeds": [
+    {"seed": 20251232, "files": ["experiments/encoder-choice.json"]},
+    {"seed": 20251234, "files": ["experiments/encoder-sites.json"]},
+    {"seed": 20251235, "files": ["experiments/encoder-translation.json"]},
+    {"seed": 20251237, "files": ["experiments/encoder-decisions.json"]},
+    {"seed": 20251238, "files": ["experiments/encoder-competition.json", "results/krea2-encoder-competition/run.json"]},
+    {"seed": 20251239, "files": ["experiments/encoder-recurrence.json"]},
+    {"seed": 20251242, "files": ["experiments/first-choice.json"]},
+    {"seed": 20251243, "files": ["experiments/every-token.json"]},
+    {"seed": 20251244, "files": ["experiments/enumeration.json"]},
+    {"seed": 20251245, "files": ["experiments/enumeration-images.json"]},
+    {"seed": 20251246, "files": ["experiments/preference-shift.json"]},
+    {"seed": 20251247, "files": ["experiments/stored-rows.json"]}
+  ],
   "separate_namespaces": {
+    "draw_seed": "Random draws of an analysis, a training or a language model. New files name such a value draw_seed. The list draw_seeds holds older files that name it seed, with the exact value and file.",
     "semantic_seed": "Draws of added states and random directions. Value 0 is used so far. A draw that shall be independent needs its own value and is recorded beside the image seed.",
     "bootstrap": "Resampling in analysis code. It does not touch image noise."
   }

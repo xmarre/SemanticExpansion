@@ -17,12 +17,14 @@ from collections.abc import Collection, Iterable, Mapping, Sequence
 from functools import lru_cache
 from pathlib import Path
 
-VERSION = "2.7"
+VERSION = "2.8"
 ROOT = Path(__file__).resolve().parents[1]
 DATA = Path(__file__).resolve().parent / "contracts"
 PURPOSES = ("development", "calibration", "confirmatory", "heldout")
 LEVELS = {"confirmed": ("confirmed",), "confirmed_or_probable": ("confirmed", "probable")}
 PLAN_FIELDS = {"contract", "experiment", "purpose", "hierarchies", "image_seeds", "paired_with", "donors", "fit_names", "name_free_texts"}
+# A record with one of these fields describes an image or its prompt.
+IMAGE_FIELDS = {"image_id", "prompt_id", "prompt", "file", "path", "sha256"}
 # Files that must be equal on every branch that plans, labels or analyzes an experiment.
 SHARED = (
     "docs/evaluation-protocol.md", "docs/research-contracts.md", "docs/visual-labeling.md", "concepts/*.json",
@@ -92,8 +94,14 @@ def check_seeds(experiment: str, purpose: str, seeds: Iterable[int], paired_with
 
 
 def used_seeds(root: Path) -> dict[int, set[str]]:
-    """Image seeds in the committed plans and results below ``root``, with the files that name them."""
+    """Image seeds in the committed plans and results below ``root``, with the files that name them.
+
+    A field ``seed`` counts as an image seed. The only exceptions are the exact pairs of value and file in
+    ``draw_seeds`` of the registry. They set random draws, and they do not cover a record that belongs to an image.
+    New files name such a value ``draw_seed``, which this scan does not read.
+    """
     found: dict[int, set[str]] = {}
+    draws = {(d["seed"], f) for d in _read(DATA / "seeds.json")["draw_seeds"] for f in d["files"]}
 
     def add(values: Iterable[int], where: str) -> None:
         for v in values:
@@ -105,9 +113,11 @@ def used_seeds(root: Path) -> dict[int, set[str]]:
             if isinstance(first, int):
                 add(range(first, first + (count if isinstance(count, int) else 1)), where)
             for k, v in node.items():
+                if k == "seed" and (v, where) in draws and not IMAGE_FIELDS & node.keys():
+                    continue
                 walk(v, k, where)
         elif isinstance(node, list):
-            if key.endswith("seeds") and "semantic" not in key and all(type(v) is int for v in node):
+            if key.endswith("seeds") and "semantic" not in key and key != "draw_seeds" and all(type(v) is int for v in node):
                 add(node, where)
             else:
                 for v in node:
