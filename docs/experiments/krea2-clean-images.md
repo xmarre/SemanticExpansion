@@ -64,6 +64,8 @@ Copies are shuffled, reduced and renamed. **The labels are committed before the 
 
 **A specific kind is counted** if the level is confirmed or probable, it is valid, and the image is neither hybrid nor invented. All values are repeated with confirmed labels only. A kind must be finer than the prompt. **Several valid kinds in one image:** the largest or most central one counts, and the others stand in a note.
 
+**Two raters, fixed before the key was opened.** An independent language model labeled every image from the files alone. It had read a description of the experiment, but no code, key or list of exact names. **Its labels decide the verdict** (`blind_labels.jsonl`). The author of the test, also a language model, looked at the images independently, but wrote the second set after reading the first one (`second_labels.jsonl`). The verdict is repeated with it. `also` holds a second name of the same kind, for example *condenser* for *graham condenser*.
+
 A valid image need not show the kind that lies nearest to its code. Both are compared, and every disagreement is listed.
 
 ## Analysis, fixed

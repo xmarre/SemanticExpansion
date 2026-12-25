@@ -166,7 +166,7 @@ def score(labels: Sequence[Mapping], key: Mapping, plan: Mapping, geometry: Mapp
         where = key["images"][label["image_id"]]
         c, _, code = where["prompt_id"].partition(".")
         good = label["level"] in levels and label["valid"] and not label["hybrid"] and not label["invented"]
-        rows.append({**label, "category": c, "arm": code.split("-")[0], "code": code, "seed": where["seed"], "kind": label["identity"] if good else None})
+        rows.append({**label, "category": c, "arm": code.split("-")[0], "code": code, "seed": where["seed"], "kind": label["identity"] if good else None, "names": {s for n in (label["identity"], *label.get("also", ())) if n for s in spellings(n)}})
     part = lambda arm, c=None: sorted((r for r in rows if r["arm"] == arm and c in (None, r["category"])), key=lambda r: (r["category"], r["seed"], r["code"]))  # noqa: E731
     kinds = {a: {c: [r["kind"] for r in part(a, c)] for c in plan["categories"]} for a in (*COMPARED, POINT, EXACT)}
     distinct = lambda x: len(set(x) - {None})  # noqa: E731
@@ -177,7 +177,7 @@ def score(labels: Sequence[Mapping], key: Mapping, plan: Mapping, geometry: Mapp
         out["arms"][a] = {
             "images": len(own), "category right": sum(r["in_category"] == "yes" for r in own), "one valid kind": sum(r["kind"] is not None for r in own),
             "different valid kinds, mean of categories": round(statistics.fmean(distinct(v) for v in kinds[a].values()), 3), "valid kinds that no generic image shows": {c: v for c, v in new.items() if v},
-            "valid kinds outside the training inventory": sum(r["kind"] is not None and not spellings(r["kind"]) & trained for r in own), "valid kinds outside the list": sum(r["kind"] is not None and not r["listed"] for r in own),
+            "valid kinds outside the training inventory": sum(r["kind"] is not None and not r["names"] & trained for r in own), "valid kinds outside the list": sum(r["kind"] is not None and not r["listed"] for r in own),
             "related but wrong": sum(r["related_wrong"] for r in own), "violated constraint": sum(r["violation"] for r in own), "hybrid": sum(r["hybrid"] for r in own), "invented": sum(r["invented"] for r in own),
             "morphology": dict(Counter(r["morphology"] for r in own)), "quality": dict(Counter(r["quality"] for r in own)), "scene beside the generic image": dict(Counter(r["scene"] for r in own if r.get("scene"))),
         }  # fmt: skip
@@ -186,9 +186,9 @@ def score(labels: Sequence[Mapping], key: Mapping, plan: Mapping, geometry: Mapp
     for r in rows:
         if r["arm"] != GENERIC:
             shape = shapes[f"{r['category']}.{r['code']}"]
-            same = r["identity"] is not None and shape["nearest kind"] in spellings(r["identity"])
+            same = shape["nearest kind"] in r["names"]
             out["codes"][f"{r['category']}.{r['code']}"] = {"nearest kind": shape["nearest kind"], "ratio": shape["ratio"], "picture": r["identity"], "counted": r["kind"] is not None, "same kind": same}
-    right = [r for r in part(EXACT) if r["kind"] is not None and spellings(r["kind"]) & spellings(shapes[f"{r['category']}.{r['code']}"]["name"])]
+    right = [r for r in part(EXACT) if r["kind"] is not None and r["names"] & spellings(shapes[f"{r['category']}.{r['code']}"]["name"])]
     out["exact kinds shown"] = [len(right), len(part(EXACT))]
     pairs = {f"{a} - {b}": (a, b) for a, b in ((FLOW, GENERIC), (RANDOM, GENERIC), (FLOW, RANDOM))}
     out["comparisons"] = {n: {"difference of different valid kinds": [distinct(kinds[a][c]) - distinct(kinds[b][c]) for c in plan["categories"]], "difference of valid images": sum(k is not None for v in kinds[a].values() for k in v) - sum(k is not None for v in kinds[b].values() for k in v), "better": better(kinds[a], kinds[b])} for n, (a, b) in pairs.items()}
