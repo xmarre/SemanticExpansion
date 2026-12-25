@@ -104,3 +104,12 @@ def test_the_verdicts_exclude_each_other():
     c = residual.conclude
     assert c([0.1, 0.02, 0.2], 0.1, True).startswith("the learned way") and c([0.1, 0.02, 0.2], 0.1, False).startswith("the point")
     assert c([0.1, 0.02, 0.2], -0.1, True) == "more valid answers, but fewer kinds" and c([0.1, 0.0, 0.2], 1, True) == "no difference shown" and c([-0.1, -0.2, -0.01], 1, True).endswith("worse")
+
+
+def test_exact_codes_are_the_ceiling_of_the_judgment():
+    rows = [{"category": 1, "split": "near", "intended": "Oak", "kind": "oak", "listed": True, "ratio": 0.5}, {"category": 1, "split": "near", "intended": "Elm", "kind": "Rose", "listed": False, "ratio": 0.9}, {"category": 2, "split": "far", "intended": "Fir", "kind": "Fir", "listed": True, "ratio": 0.9}]
+    key = [{"source": s, "category": c, "kind": "Rose"} for s in (residual.FLOW, residual.RESIDUAL, f"{residual.RESIDUAL}, strength 0.5", residual.POINT) for c in (1, 2)]
+    k = residual.teacher.key
+    found = residual.exact(rows, {(1, k("oak")): "V", (1, k("Rose")): "S"}, key, {(1, k("Rose")): "S", (2, k("Fir")): "V", (2, k("Rose")): "U"})
+    assert found["all"]["valid"][0] == 0.75 and found["all"]["clear"] == [1, 1] and found["all"]["not clear"] == [1, 2]
+    assert found["far"][f"exact - {residual.FLOW}"]["valid"][0] == 1 and found["pairs that were read before, same verdict on valid"] == [1, 1]

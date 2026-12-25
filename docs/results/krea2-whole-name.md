@@ -83,7 +83,7 @@ Valid share of the primary source by tokens: 75% of 16 draws with one token, 36%
 | Better than the flow only | The map does the work. A cheaper selector around it suffices |
 | Not better than the flow | Locate the cause first: representation, optimization, sampling, coverage of the training kinds, geometry or generalization |
 
-GPU time by the measured speed of the earlier arms: about 3.5 minutes, limit 5. [Protocol](../experiments/krea2-residual-selector.md).
+GPU time by the measured speed of the earlier arms: about 3.5 minutes, limit 5. [Protocol](../experiments/krea2-residual-selector.md), [result](krea2-residual-selector.md).
 
 ## Limits
 

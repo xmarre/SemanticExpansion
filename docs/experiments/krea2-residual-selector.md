@@ -1,6 +1,6 @@
 # Protocol: a flow that learns the way from the linear map's point to one kind
 
-**Status: fixed before the training. Exploratory, on categories that were used before.** Code: `semantic_expansion/slots/residual.py`. Stored states only: no images, no new text, no encoder pass. At most 5 GPU minutes with loading and evaluation, the runner stops at 4.6.
+**Status: done, [result](../results/krea2-residual-selector.md). Fixed before the training. Exploratory, on categories that were used before.** Code: `semantic_expansion/slots/residual.py`. Stored states only: no images, no new text, no encoder pass. At most 5 GPU minutes with loading and evaluation, the runner stops at 4.6.
 
 The linear map from the encoder's expectation to the code space finds the right region (nearest kind valid in 40 to 51% of unseen categories), but gives one answer. The present flow gives several answers, but only 22 to 24% are valid. Question: does a flow choose better if it starts from the map's point and learns only the deviation?
 

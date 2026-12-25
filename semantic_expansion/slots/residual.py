@@ -414,9 +414,42 @@ def conclude(valid: Sequence[float], different: float, controls: bool) -> str:
     return "the learned way from the point chooses better" if controls else "the point does the work, not the learned way"
 
 
+def exact(rows: Sequence[Mapping], label: Mapping[tuple[int, str], str], key: Sequence[Mapping], known: Mapping[tuple[int, str], str]) -> dict:
+    """Control of the judgment: the nearest clean kind of *exact* codes of listed kinds, read with the same letters.
+
+    ``rows`` hold these codes, ``key`` the answers of the selectors, both with letters in ``label`` and ``known``.
+    """
+    letter = known | label
+    by, answers = defaultdict(list), defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        by[r["category"]].append(r | {"letter": letter[r["category"], teacher.key(r["kind"])]})
+    for r in key:
+        answers[r["source"]][r["category"]].append((letter[r["category"], teacher.key(r["kind"])] == "V", r["kind"]))
+    share = {c: statistics.fmean(r["letter"] == "V" for r in v) for c, v in by.items()}
+    different = {c: float(len({teacher.key(r["kind"]) for r in v if r["letter"] == "V"})) for c, v in by.items()}
+    out: dict = {}
+    for part in ("all", "near", "far"):
+        cats = [c for c in sorted(by) if part in ("all", by[c][0]["split"])]
+        flat = [r for c in cats for r in by[c]]
+        clear = [r for r in flat if r["ratio"] <= 0.75]
+        out[part] = {"valid": relations.interval([share[c] for c in cats]), "different valid kinds": relations.interval([different[c] for c in cats]), "codes": len(flat),
+                     "same kind as the exact one": round(statistics.fmean(teacher.key(r["intended"]) == teacher.key(r["kind"]) for r in flat), 3),
+                     "clear": [sum(r["letter"] == "V" for r in clear), len(clear)], "not clear": [sum(r["letter"] == "V" for r in flat if r["ratio"] > 0.75), len(flat) - len(clear)]}  # fmt: skip
+        for source in (FLOW, RESIDUAL, f"{RESIDUAL}, strength 0.5", POINT):
+            hit = answers[source]
+            out[part][f"exact - {source}"] = {"valid": relations.interval([share[c] - statistics.fmean(v for v, _ in hit[c]) for c in cats]), "different valid kinds": relations.interval([different[c] - len({k for v, k in hit[c] if v}) for c in cats])}
+    seen = [p for p in label if p in known]
+    return out | {"pairs that were read before, same verdict on valid": [sum((label[p] == "V") == (known[p] == "V") for p in seen), len(seen)]}
+
+
+def read(folder: Path, blind: str = "blind.txt", letters: str = "letters.txt") -> dict[tuple[int, str], str]:
+    found = relations.join(*((folder / n).read_text("utf-8").splitlines() for n in (blind, letters)))
+    return {(c, teacher.key(k)): v for (c, k), v in found.items()}
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("train", "draw", "judge"))
+    parser.add_argument("command", choices=("train", "draw", "judge", "exact"))
     for name in ("base", "widths"):
         parser.add_argument(f"--{name}", type=Path)
     parser.add_argument("--out", type=Path, default=FOLDER)
@@ -434,6 +467,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         rows, lines = draw(relations.load(args.out / "answers.json"), sorted(places), entries, reserved(entries))
         (args.out / "blind.txt").write_text("\n".join(lines) + "\n", "utf-8")
         (args.out / "key.json").write_text(json.dumps(rows, indent=0, ensure_ascii=False) + "\n", "utf-8")
+        return 0
+    if args.command == "exact":
+        earlier = relations.FOLDER.parent
+        known = read(relations.FOLDER) | read(earlier / "krea2-teacher-selector", "blind-choices.txt", "letters-choices.txt") | read(whole_name.FOLDER) | read(args.out)
+        found = exact(relations.load(args.out / "exact.json"), read(args.out, "blind-exact.txt", "letters-exact.txt"), relations.load(args.out / "key.json"), known)
+        (args.out / "score-exact.json").write_text(json.dumps(found, indent=1) + "\n", "utf-8")
+        print(json.dumps(found, indent=1))
         return 0
     label = relations.join(*((args.out / n).read_text("utf-8").splitlines() for n in ("blind.txt", "letters.txt")))
     found = judge(relations.load(args.out / "key.json"), label)
