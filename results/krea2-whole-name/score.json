@@ -1,0 +1,966 @@
+{
+ "sources": {
+  "whole name, corrected": {
+   "valid": [
+    0.37,
+    0.287,
+    0.453
+   ],
+   "sibling": [
+    0.387,
+    0.303,
+    0.473
+   ],
+   "contradiction": [
+    0.05,
+    0.017,
+    0.093
+   ],
+   "associated": [
+    0.12,
+    0.067,
+    0.18
+   ],
+   "unrelated": [
+    0.073,
+    0.033,
+    0.123
+   ],
+   "different valid kinds": [
+    1.333,
+    1.033,
+    1.65
+   ],
+   "effective valid kinds": [
+    1.283,
+    0.996,
+    1.58
+   ],
+   "different kinds": [
+    3.817,
+    3.65,
+    4.0
+   ],
+   "share of the most frequent kind": [
+    0.41,
+    0.38,
+    0.44
+   ],
+   "categories without a valid kind": 19
+  },
+  "first token, corrected": {
+   "valid": [
+    0.223,
+    0.16,
+    0.293
+   ],
+   "sibling": [
+    0.39,
+    0.317,
+    0.463
+   ],
+   "contradiction": [
+    0.06,
+    0.02,
+    0.11
+   ],
+   "associated": [
+    0.177,
+    0.12,
+    0.237
+   ],
+   "unrelated": [
+    0.15,
+    0.097,
+    0.21
+   ],
+   "different valid kinds": [
+    0.883,
+    0.65,
+    1.15
+   ],
+   "effective valid kinds": [
+    0.873,
+    0.641,
+    1.128
+   ],
+   "different kinds": [
+    3.75,
+    3.533,
+    3.967
+   ],
+   "share of the most frequent kind": [
+    0.403,
+    0.37,
+    0.44
+   ],
+   "categories without a valid kind": 28
+  },
+  "similarity to the linear map": {
+   "valid": [
+    0.293,
+    0.21,
+    0.38
+   ],
+   "sibling": [
+    0.473,
+    0.373,
+    0.577
+   ],
+   "contradiction": [
+    0.1,
+    0.04,
+    0.17
+   ],
+   "associated": [
+    0.063,
+    0.02,
+    0.11
+   ],
+   "unrelated": [
+    0.07,
+    0.027,
+    0.123
+   ],
+   "different valid kinds": [
+    0.867,
+    0.617,
+    1.133
+   ],
+   "effective valid kinds": [
+    0.829,
+    0.594,
+    1.083
+   ],
+   "different kinds": [
+    3.533,
+    3.283,
+    3.783
+   ],
+   "share of the most frequent kind": [
+    0.477,
+    0.427,
+    0.527
+   ],
+   "categories without a valid kind": 29
+  },
+  "whole name, raw": {
+   "valid": [
+    0.357,
+    0.27,
+    0.45
+   ],
+   "sibling": [
+    0.28,
+    0.207,
+    0.357
+   ],
+   "contradiction": [
+    0.057,
+    0.02,
+    0.103
+   ],
+   "associated": [
+    0.227,
+    0.157,
+    0.3
+   ],
+   "unrelated": [
+    0.08,
+    0.04,
+    0.123
+   ],
+   "different valid kinds": [
+    1.033,
+    0.8,
+    1.283
+   ],
+   "effective valid kinds": [
+    1.001,
+    0.783,
+    1.242
+   ],
+   "different kinds": [
+    3.3,
+    3.033,
+    3.583
+   ],
+   "share of the most frequent kind": [
+    0.497,
+    0.443,
+    0.55
+   ],
+   "categories without a valid kind": 21
+  },
+  "whole name, raw, for each token": {
+   "valid": [
+    0.3,
+    0.217,
+    0.387
+   ],
+   "sibling": [
+    0.377,
+    0.283,
+    0.477
+   ],
+   "contradiction": [
+    0.057,
+    0.017,
+    0.107
+   ],
+   "associated": [
+    0.143,
+    0.083,
+    0.21
+   ],
+   "unrelated": [
+    0.123,
+    0.063,
+    0.187
+   ],
+   "different valid kinds": [
+    0.85,
+    0.6,
+    1.133
+   ],
+   "effective valid kinds": [
+    0.831,
+    0.586,
+    1.109
+   ],
+   "different kinds": [
+    3.4,
+    3.1,
+    3.683
+   ],
+   "share of the most frequent kind": [
+    0.48,
+    0.427,
+    0.537
+   ],
+   "categories without a valid kind": 29
+  },
+  "whole name, corrected, for each token": {
+   "valid": [
+    0.23,
+    0.153,
+    0.317
+   ],
+   "sibling": [
+    0.337,
+    0.25,
+    0.43
+   ],
+   "contradiction": [
+    0.057,
+    0.013,
+    0.11
+   ],
+   "associated": [
+    0.26,
+    0.177,
+    0.35
+   ],
+   "unrelated": [
+    0.117,
+    0.06,
+    0.177
+   ],
+   "different valid kinds": [
+    0.717,
+    0.483,
+    0.983
+   ],
+   "effective valid kinds": [
+    0.691,
+    0.472,
+    0.936
+   ],
+   "different kinds": [
+    3.283,
+    3.033,
+    3.533
+   ],
+   "share of the most frequent kind": [
+    0.533,
+    0.483,
+    0.587
+   ],
+   "categories without a valid kind": 35
+  },
+  "even draw": {
+   "valid": [
+    0.017,
+    0.003,
+    0.033
+   ],
+   "sibling": [
+    0.42,
+    0.34,
+    0.5
+   ],
+   "contradiction": [
+    0.07,
+    0.023,
+    0.13
+   ],
+   "associated": [
+    0.04,
+    0.017,
+    0.067
+   ],
+   "unrelated": [
+    0.453,
+    0.367,
+    0.54
+   ],
+   "different valid kinds": [
+    0.083,
+    0.017,
+    0.167
+   ],
+   "effective valid kinds": [
+    0.083,
+    0.017,
+    0.167
+   ],
+   "different kinds": [
+    5.0,
+    5.0,
+    5.0
+   ],
+   "share of the most frequent kind": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "categories without a valid kind": 55
+  },
+  "whole name, corrected, natural weight": {
+   "valid": [
+    0.13,
+    0.087,
+    0.18
+   ],
+   "sibling": [
+    0.5,
+    0.417,
+    0.583
+   ],
+   "contradiction": [
+    0.07,
+    0.023,
+    0.13
+   ],
+   "associated": [
+    0.137,
+    0.087,
+    0.19
+   ],
+   "unrelated": [
+    0.163,
+    0.11,
+    0.22
+   ],
+   "different valid kinds": [
+    0.65,
+    0.433,
+    0.9
+   ],
+   "effective valid kinds": [
+    0.65,
+    0.433,
+    0.9
+   ],
+   "different kinds": [
+    4.833,
+    4.733,
+    4.933
+   ],
+   "share of the most frequent kind": [
+    0.23,
+    0.213,
+    0.25
+   ],
+   "categories without a valid kind": 35
+  },
+  "nearest to the linear map": {
+   "valid": [
+    0.4,
+    0.283,
+    0.517
+   ],
+   "sibling": [
+    0.4,
+    0.283,
+    0.517
+   ],
+   "contradiction": [
+    0.1,
+    0.033,
+    0.183
+   ],
+   "associated": [
+    0.067,
+    0.017,
+    0.133
+   ],
+   "unrelated": [
+    0.033,
+    0.0,
+    0.083
+   ],
+   "different valid kinds": [
+    0.4,
+    0.283,
+    0.517
+   ],
+   "effective valid kinds": [
+    0.4,
+    0.283,
+    0.517
+   ],
+   "different kinds": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "share of the most frequent kind": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "categories without a valid kind": 36
+  },
+  "listed": {
+   "valid": [
+    0.983,
+    0.95,
+    1.0
+   ],
+   "sibling": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contradiction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "associated": [
+    0.017,
+    0.0,
+    0.05
+   ],
+   "unrelated": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "different valid kinds": [
+    0.983,
+    0.95,
+    1.0
+   ],
+   "effective valid kinds": [
+    0.983,
+    0.95,
+    1.0
+   ],
+   "different kinds": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "share of the most frequent kind": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "categories without a valid kind": 1
+  }
+ },
+ "differences": {
+  "whole name, corrected - first token, corrected": {
+   "valid": [
+    0.147,
+    0.08,
+    0.213
+   ],
+   "different valid kinds": [
+    0.45,
+    0.183,
+    0.717
+   ],
+   "unrelated": [
+    -0.077,
+    -0.143,
+    -0.017
+   ]
+  },
+  "whole name, corrected - similarity to the linear map": {
+   "valid": [
+    0.077,
+    0.0,
+    0.153
+   ],
+   "different valid kinds": [
+    0.467,
+    0.217,
+    0.717
+   ],
+   "unrelated": [
+    0.003,
+    -0.043,
+    0.053
+   ]
+  },
+  "whole name, corrected - whole name, raw": {
+   "valid": [
+    0.013,
+    -0.07,
+    0.097
+   ],
+   "different valid kinds": [
+    0.3,
+    0.033,
+    0.583
+   ],
+   "unrelated": [
+    -0.007,
+    -0.053,
+    0.043
+   ]
+  },
+  "whole name, corrected - whole name, raw, for each token": {
+   "valid": [
+    0.07,
+    -0.013,
+    0.147
+   ],
+   "different valid kinds": [
+    0.483,
+    0.2,
+    0.75
+   ],
+   "unrelated": [
+    -0.05,
+    -0.11,
+    0.013
+   ]
+  },
+  "whole name, corrected - whole name, corrected, for each token": {
+   "valid": [
+    0.14,
+    0.053,
+    0.223
+   ],
+   "different valid kinds": [
+    0.617,
+    0.35,
+    0.917
+   ],
+   "unrelated": [
+    -0.043,
+    -0.097,
+    0.01
+   ]
+  },
+  "whole name, corrected - even draw": {
+   "valid": [
+    0.353,
+    0.27,
+    0.437
+   ],
+   "different valid kinds": [
+    1.25,
+    0.95,
+    1.55
+   ],
+   "unrelated": [
+    -0.38,
+    -0.463,
+    -0.297
+   ]
+  },
+  "whole name, corrected - whole name, corrected, natural weight": {
+   "valid": [
+    0.24,
+    0.17,
+    0.31
+   ],
+   "different valid kinds": [
+    0.683,
+    0.433,
+    0.933
+   ],
+   "unrelated": [
+    -0.09,
+    -0.143,
+    -0.037
+   ]
+  },
+  "whole name, corrected - nearest to the linear map": {
+   "valid": [
+    -0.03,
+    -0.143,
+    0.08
+   ],
+   "different valid kinds": [
+    0.933,
+    0.65,
+    1.217
+   ],
+   "unrelated": [
+    0.04,
+    0.003,
+    0.083
+   ]
+  },
+  "whole name, corrected - listed": {
+   "valid": [
+    -0.613,
+    -0.697,
+    -0.527
+   ],
+   "different valid kinds": [
+    0.35,
+    0.05,
+    0.65
+   ],
+   "unrelated": [
+    0.073,
+    0.033,
+    0.123
+   ]
+  },
+  "similarity to the linear map - even draw": {
+   "valid": [
+    0.277,
+    0.197,
+    0.36
+   ],
+   "different valid kinds": [
+    0.783,
+    0.55,
+    1.033
+   ],
+   "unrelated": [
+    -0.383,
+    -0.463,
+    -0.307
+   ]
+  },
+  "first token, corrected - even draw": {
+   "valid": [
+    0.207,
+    0.143,
+    0.273
+   ],
+   "different valid kinds": [
+    0.8,
+    0.567,
+    1.05
+   ],
+   "unrelated": [
+    -0.303,
+    -0.39,
+    -0.217
+   ]
+  }
+ },
+ "valid by number of tokens, with the number of draws": {
+  "whole name, corrected": {
+   "1": [
+    0.75,
+    16
+   ],
+   "2": [
+    0.362,
+    152
+   ],
+   "3": [
+    0.286,
+    84
+   ],
+   "4+": [
+    0.417,
+    48
+   ]
+  },
+  "first token, corrected": {
+   "1": [
+    0.377,
+    53
+   ],
+   "2": [
+    0.195,
+    164
+   ],
+   "3": [
+    0.159,
+    63
+   ],
+   "4+": [
+    0.25,
+    20
+   ]
+  },
+  "similarity to the linear map": {
+   "1": [
+    0.409,
+    22
+   ],
+   "2": [
+    0.267,
+    135
+   ],
+   "3": [
+    0.293,
+    92
+   ],
+   "4+": [
+    0.314,
+    51
+   ]
+  },
+  "whole name, raw": {
+   "1": [
+    0.347,
+    95
+   ],
+   "2": [
+    0.354,
+    158
+   ],
+   "3": [
+    0.306,
+    36
+   ],
+   "4+": [
+    0.636,
+    11
+   ]
+  },
+  "whole name, raw, for each token": {
+   "1": [
+    0.417,
+    12
+   ],
+   "2": [
+    0.691,
+    55
+   ],
+   "3": [
+    0.202,
+    89
+   ],
+   "4+": [
+    0.201,
+    144
+   ]
+  },
+  "whole name, corrected, for each token": {
+   "1": [
+    0.279,
+    179
+   ],
+   "2": [
+    0.173,
+    104
+   ],
+   "3": [
+    0.067,
+    15
+   ],
+   "4+": [
+    0.0,
+    2
+   ]
+  },
+  "even draw": {
+   "1": [
+    0.042,
+    24
+   ],
+   "2": [
+    0.02,
+    153
+   ],
+   "3": [
+    0.012,
+    86
+   ],
+   "4+": [
+    0.0,
+    37
+   ]
+  },
+  "whole name, corrected, natural weight": {
+   "1": [
+    0.32,
+    25
+   ],
+   "2": [
+    0.135,
+    148
+   ],
+   "3": [
+    0.069,
+    87
+   ],
+   "4+": [
+    0.125,
+    40
+   ]
+  },
+  "nearest to the linear map": {
+   "1": [
+    0.5,
+    4
+   ],
+   "2": [
+    0.435,
+    23
+   ],
+   "3": [
+    0.333,
+    21
+   ],
+   "4+": [
+    0.417,
+    12
+   ]
+  }
+ },
+ "valid by usual likelihood in the pool": {
+  "whole name, corrected": {
+   "common third": [
+    0.589,
+    56
+   ],
+   "middle third": [
+    0.362,
+    80
+   ],
+   "rare third": [
+    0.299,
+    164
+   ]
+  },
+  "first token, corrected": {
+   "common third": [
+    0.278,
+    133
+   ],
+   "middle third": [
+    0.198,
+    101
+   ],
+   "rare third": [
+    0.152,
+    66
+   ]
+  },
+  "similarity to the linear map": {
+   "common third": [
+    0.356,
+    87
+   ],
+   "middle third": [
+    0.294,
+    109
+   ],
+   "rare third": [
+    0.24,
+    104
+   ]
+  },
+  "whole name, raw": {
+   "common third": [
+    0.323,
+    251
+   ],
+   "middle third": [
+    0.553,
+    47
+   ],
+   "rare third": [
+    0.0,
+    2
+   ]
+  },
+  "whole name, raw, for each token": {
+   "common third": [
+    0.314,
+    172
+   ],
+   "middle third": [
+    0.33,
+    91
+   ],
+   "rare third": [
+    0.162,
+    37
+   ]
+  },
+  "whole name, corrected, for each token": {
+   "common third": [
+    0.231,
+    186
+   ],
+   "middle third": [
+    0.262,
+    84
+   ],
+   "rare third": [
+    0.133,
+    30
+   ]
+  },
+  "even draw": {
+   "common third": [
+    0.018,
+    110
+   ],
+   "middle third": [
+    0.01,
+    98
+   ],
+   "rare third": [
+    0.022,
+    92
+   ]
+  },
+  "whole name, corrected, natural weight": {
+   "common third": [
+    0.213,
+    75
+   ],
+   "middle third": [
+    0.095,
+    105
+   ],
+   "rare third": [
+    0.108,
+    120
+   ]
+  },
+  "nearest to the linear map": {
+   "common third": [
+    0.5,
+    18
+   ],
+   "middle third": [
+    0.412,
+    17
+   ],
+   "rare third": [
+    0.32,
+    25
+   ]
+  }
+ },
+ "verdict": "no usable teacher"
+}

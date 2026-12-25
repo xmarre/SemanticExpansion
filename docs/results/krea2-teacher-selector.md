@@ -80,6 +80,8 @@ One blind reading of 100 categories and 598 pairs together with the present flow
 
 ## Recommended next experiment
 
+**Done: [result](krea2-whole-name.md).** The whole name beats the first token but misses the limit. The proposal was:
+
 **One test of the whole name, without training.** The frozen encoder gives the probability of the complete name after the prompt, minus the mean over a fixed set of other prompts. It scores only candidates that already fit the topic: the 300 trained kinds nearest to the linear map's point, in the 60 read categories. A blind reading then judges 3 draws for each category against the first-token score on the *same* candidates and against an even draw from them.
 
 | Outcome | Next |

@@ -1,6 +1,6 @@
 # Protocol: does the encoder's likelihood of the whole name choose valid kinds?
 
-**Status: fixed before any score was computed.** Code: `semantic_expansion/slots/whole_name.py`. One GPU step with the frozen encoder, at most 5 minutes with loading, the runner stops at 4.5. No training, no images, no new text.
+**Status: done, [result](../results/krea2-whole-name.md). Fixed before any score was computed.** Code: `semantic_expansion/slots/whole_name.py`. One GPU step with the frozen encoder, at most 5 minutes with loading, the runner stops at 4.5. No training, no images, no new text.
 
 The encoder's score of the *first token* of a name chose valid kinds in 8% of its draws from 10,067 kinds ([result](../results/krea2-teacher-selector.md)). Two causes are possible: the first token is only a fragment, or a likelihood is no measure of fit. This test removes the fragment and gives all sources the same candidates that already fit the topic.
 
