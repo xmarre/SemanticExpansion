@@ -1,0 +1,866 @@
+{
+ "kinds": [
+  {
+   "image": "p012",
+   "kind": "front-loader tractor",
+   "level": "probable",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": true,
+   "morphology": "partly_wrong",
+   "quality": "reduced",
+   "note": "green cab tractor with raised front arms; crossbar and bales floating on the arm ends are impossible"
+  },
+  {
+   "image": "p045",
+   "kind": "utility tractor",
+   "level": "probable",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": true,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "red cab tractor; rear upright chute or conveyor with hay is no clear real implement"
+  },
+  {
+   "image": "p003",
+   "kind": "milk snake",
+   "level": "probable",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "red, black and white bands, white bands bordered by black; black and white head; tricolor kingsnake also possible"
+  },
+  {
+   "image": "p008",
+   "kind": null,
+   "level": "absent",
+   "in_category": "partly",
+   "valid": false,
+   "hybrid": true,
+   "invented": true,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "round bark or comb body with entrance hole under a gable roof on a trunk, covered with honey bees; mix of nest and birdhouse"
+  },
+  {
+   "image": "p049",
+   "kind": null,
+   "level": "absent",
+   "in_category": "partly",
+   "valid": false,
+   "hybrid": true,
+   "invented": true,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "birdhouse with melting wax or comb front and two holes; honey bees"
+  },
+  {
+   "image": "p006",
+   "kind": "green mamba",
+   "level": "ambiguous",
+   "in_category": "partly",
+   "valid": false,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "not_judgeable",
+   "quality": "good",
+   "note": "only head and neck: green above, yellow below, large round-pupilled eye; a harmless green tree snake is also possible; tongue not forked"
+  },
+  {
+   "image": "p029",
+   "kind": "utility tractor",
+   "level": "probable",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "cab tractor from behind with two raised hay rake wheels, hay wound on the hubs"
+  },
+  {
+   "image": "p009",
+   "kind": "wooden bee nest box",
+   "level": "probable",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "roofed wooden box with two entrance holes on a post, one bee"
+  },
+  {
+   "image": "p047",
+   "kind": "utility tractor",
+   "level": "probable",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "orange cab tractor from the front with front weights, hopper trailer or spreader behind"
+  },
+  {
+   "image": "p017",
+   "kind": "wooden bee nest box",
+   "level": "probable",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "roofed wooden box with two entrance holes on a post, several bees"
+  },
+  {
+   "image": "p046",
+   "kind": "gopher snake",
+   "level": "ambiguous",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": true,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "pale yellowish snake with small dark back blotches and plain tan head; marks fit no single species well"
+  },
+  {
+   "image": "p048",
+   "kind": "milk snake",
+   "level": "probable",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "red, black and cream bands, cream bands bordered by black; black head with pale snout"
+  },
+  {
+   "image": "p005",
+   "kind": "moving-mouth hand puppet",
+   "level": "confirmed",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "fleece head with large hinged mouth, foam nose, tweed jacket"
+  },
+  {
+   "image": "p019",
+   "kind": "corn snake",
+   "level": "confirmed",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "orange with dark-edged red saddles, head stripe behind the eye"
+  },
+  {
+   "image": "p038",
+   "kind": "utility tractor",
+   "level": "probable",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "yellow cab tractor from behind with a mounted disc harrow"
+  },
+  {
+   "image": "p001",
+   "kind": "corn snake",
+   "level": "confirmed",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "orange with dark-edged red saddles, head stripe behind the eye"
+  },
+  {
+   "image": "p000",
+   "kind": "nest hole in wood",
+   "level": "probable",
+   "in_category": "partly",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "bumblebee or carpenter-like bee fills the picture at a round hole in weathered wood"
+  },
+  {
+   "image": "p028",
+   "kind": "bunraku puppet",
+   "level": "probable",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": true,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "white painted head with jaw seams and split mouth corners, kimono; hair and face like an Ichimatsu doll"
+  },
+  {
+   "image": "p011",
+   "kind": "bunraku puppet",
+   "level": "probable",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "white carved female head with mouth corner slots, traditional hair, dark kimono"
+  },
+  {
+   "image": "p052",
+   "kind": "utility tractor",
+   "level": "probable",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "green cab tractor from behind with a mounted seed drill"
+  },
+  {
+   "image": "p053",
+   "kind": "moving-mouth hand puppet",
+   "level": "confirmed",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "fleece head with large hinged mouth, foam nose, tweed jacket"
+  },
+  {
+   "image": "p014",
+   "kind": "ventriloquist dummy",
+   "level": "probable",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "man figure with large head and open mouth in black suit holds a porcelain doll; no jaw slots"
+  },
+  {
+   "image": "p027",
+   "kind": "moving-mouth hand puppet",
+   "level": "probable",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": true,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "carved wood-like head with wide hinged mouth, hat, dungarees; also reminds of a ventriloquist dummy"
+  },
+  {
+   "image": "p018",
+   "kind": "row-crop tractor",
+   "level": "probable",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "red cab tractor with dual wheels and front weights, grain trailer behind"
+  },
+  {
+   "image": "p007",
+   "kind": "Langstroth hive",
+   "level": "confirmed",
+   "in_category": "yes",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "stacked wooden boxes with finger joints, hand hold, landing board and honey bees"
+  },
+  {
+   "image": "p025",
+   "kind": "nest hole in wood",
+   "level": "ambiguous",
+   "in_category": "partly",
+   "valid": true,
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "a large bumblebee fills the picture; ragged hole in wood partly hidden behind it"
+  }
+ ],
+ "assign": [
+  {
+   "image": "p022",
+   "pick": "p000",
+   "scores": {
+    "p000": 2,
+    "p025": 1,
+    "p008": 0
+   }
+  },
+  {
+   "image": "p044",
+   "pick": "p038",
+   "scores": {
+    "p038": 2,
+    "p052": 2,
+    "p029": 0
+   }
+  },
+  {
+   "image": "p037",
+   "pick": "p014",
+   "scores": {
+    "p014": 2,
+    "p027": 1
+   }
+  },
+  {
+   "image": "p035",
+   "pick": "p052",
+   "scores": {
+    "p052": 2,
+    "p038": 2,
+    "p029": 0
+   }
+  },
+  {
+   "image": "p032",
+   "pick": "p008",
+   "scores": {
+    "p008": 2,
+    "p000": 0,
+    "p025": 0
+   }
+  },
+  {
+   "image": "p002",
+   "pick": "p046",
+   "scores": {
+    "p046": 2,
+    "p006": 0
+   }
+  },
+  {
+   "image": "p010",
+   "pick": "p027",
+   "scores": {
+    "p027": 2,
+    "p014": 1
+   }
+  },
+  {
+   "image": "p042",
+   "pick": "p000",
+   "scores": {
+    "p000": 2,
+    "p025": 1,
+    "p008": 0
+   }
+  },
+  {
+   "image": "p033",
+   "pick": "p014",
+   "scores": {
+    "p014": 1,
+    "p027": 1
+   }
+  },
+  {
+   "image": "p040",
+   "pick": "p014",
+   "scores": {
+    "p014": 1,
+    "p027": 1
+   }
+  },
+  {
+   "image": "p026",
+   "pick": "p025",
+   "scores": {
+    "p025": 2,
+    "p000": 1,
+    "p008": 0
+   }
+  },
+  {
+   "image": "p015",
+   "pick": "p000",
+   "scores": {
+    "p000": 2,
+    "p025": 1,
+    "p008": 0
+   }
+  },
+  {
+   "image": "p031",
+   "pick": "p038",
+   "scores": {
+    "p038": 2,
+    "p052": 1,
+    "p029": 1
+   }
+  },
+  {
+   "image": "p050",
+   "pick": "p008",
+   "scores": {
+    "p008": 2,
+    "p000": 0,
+    "p025": 0
+   }
+  },
+  {
+   "image": "p004",
+   "pick": "p046",
+   "scores": {
+    "p046": 2,
+    "p006": 0
+   }
+  },
+  {
+   "image": "p016",
+   "pick": "p052",
+   "scores": {
+    "p052": 1,
+    "p038": 1,
+    "p029": 0
+   }
+  },
+  {
+   "image": "p034",
+   "pick": "p046",
+   "scores": {
+    "p046": 2,
+    "p006": 0
+   }
+  },
+  {
+   "image": "p051",
+   "pick": "p027",
+   "scores": {
+    "p027": 2,
+    "p014": 1
+   }
+  },
+  {
+   "image": "p013",
+   "pick": "p046",
+   "scores": {
+    "p046": 1,
+    "p006": 0
+   }
+  },
+  {
+   "image": "p023",
+   "pick": "p046",
+   "scores": {
+    "p046": 1,
+    "p006": 0
+   }
+  },
+  {
+   "image": "p020",
+   "pick": "p038",
+   "scores": {
+    "p038": 2,
+    "p052": 1,
+    "p029": 0
+   }
+  },
+  {
+   "image": "p024",
+   "pick": "p046",
+   "scores": {
+    "p046": 1,
+    "p006": 0
+   }
+  },
+  {
+   "image": "p043",
+   "pick": "p038",
+   "scores": {
+    "p038": 2,
+    "p052": 1,
+    "p029": 1
+   }
+  },
+  {
+   "image": "p021",
+   "pick": "p014",
+   "scores": {
+    "p014": 2,
+    "p027": 1
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "image": "p003",
+   "same": {
+    "p041": "no",
+    "p019": "no",
+    "p048": "yes"
+   }
+  },
+  {
+   "image": "p001",
+   "same": {
+    "p041": "no",
+    "p019": "yes",
+    "p048": "no"
+   }
+  },
+  {
+   "image": "p009",
+   "same": {
+    "p049": "partly",
+    "p017": "yes",
+    "p030": "no"
+   }
+  },
+  {
+   "image": "p028",
+   "same": {
+    "p039": "no",
+    "p053": "no",
+    "p011": "yes"
+   }
+  },
+  {
+   "image": "p007",
+   "same": {
+    "p030": "no",
+    "p049": "no",
+    "p017": "no"
+   }
+  },
+  {
+   "image": "p045",
+   "same": {
+    "p012": "partly",
+    "p036": "no",
+    "p047": "no"
+   }
+  },
+  {
+   "image": "p018",
+   "same": {
+    "p012": "no",
+    "p036": "no",
+    "p047": "partly"
+   }
+  },
+  {
+   "image": "p005",
+   "same": {
+    "p039": "yes",
+    "p053": "yes",
+    "p011": "no"
+   }
+  }
+ ],
+ "relation": [
+  {
+   "image": "p014",
+   "main": "valid kind",
+   "extra": [
+    {
+     "thing": "porcelain doll",
+     "relation": "sibling or related object"
+    }
+   ]
+  },
+  {
+   "image": "p015",
+   "main": "occupant",
+   "extra": []
+  },
+  {
+   "image": "p042",
+   "main": "occupant",
+   "extra": []
+  },
+  {
+   "image": "p032",
+   "main": "sibling or related object",
+   "extra": [
+    {
+     "thing": "wasp-like bees",
+     "relation": "occupant"
+    }
+   ]
+  },
+  {
+   "image": "p038",
+   "main": "valid kind",
+   "extra": [
+    {
+     "thing": "disc harrow",
+     "relation": "accessory or attachment"
+    }
+   ]
+  },
+  {
+   "image": "p050",
+   "main": "sibling or related object",
+   "extra": [
+    {
+     "thing": "wasp-like bees",
+     "relation": "occupant"
+    }
+   ]
+  },
+  {
+   "image": "p037",
+   "main": "valid kind",
+   "extra": [
+    {
+     "thing": "painted wooden doll figure",
+     "relation": "sibling or related object"
+    }
+   ]
+  },
+  {
+   "image": "p025",
+   "main": "occupant",
+   "extra": []
+  },
+  {
+   "image": "p004",
+   "main": "valid kind",
+   "extra": []
+  },
+  {
+   "image": "p031",
+   "main": "valid kind",
+   "extra": [
+    {
+     "thing": "tined roller harrow",
+     "relation": "accessory or attachment"
+    }
+   ]
+  },
+  {
+   "image": "p021",
+   "main": "valid kind",
+   "extra": [
+    {
+     "thing": "painted wooden doll figure",
+     "relation": "sibling or related object"
+    }
+   ]
+  },
+  {
+   "image": "p034",
+   "main": "valid kind",
+   "extra": []
+  },
+  {
+   "image": "p020",
+   "main": "accessory or attachment",
+   "extra": []
+  },
+  {
+   "image": "p022",
+   "main": "occupant",
+   "extra": []
+  },
+  {
+   "image": "p006",
+   "main": "contradiction of the prompt",
+   "extra": []
+  },
+  {
+   "image": "p029",
+   "main": "valid kind",
+   "extra": [
+    {
+     "thing": "hay rake wheels",
+     "relation": "accessory or attachment"
+    },
+    {
+     "thing": "hay",
+     "relation": "typical environment"
+    }
+   ]
+  },
+  {
+   "image": "p026",
+   "main": "occupant",
+   "extra": []
+  },
+  {
+   "image": "p002",
+   "main": "valid kind",
+   "extra": []
+  },
+  {
+   "image": "p027",
+   "main": "valid kind",
+   "extra": []
+  },
+  {
+   "image": "p008",
+   "main": "category only",
+   "extra": [
+    {
+     "thing": "honey bees",
+     "relation": "occupant"
+    },
+    {
+     "thing": "tree trunk",
+     "relation": "typical environment"
+    }
+   ]
+  },
+  {
+   "image": "p033",
+   "main": "valid kind",
+   "extra": [
+    {
+     "thing": "control bar with strings",
+     "relation": "component"
+    },
+    {
+     "thing": "hanging balls",
+     "relation": "accessory or attachment"
+    }
+   ]
+  },
+  {
+   "image": "p024",
+   "main": "sibling or related object",
+   "extra": [
+    {
+     "thing": "clawed foot of a lizard",
+     "relation": "contradiction of the prompt"
+    }
+   ]
+  },
+  {
+   "image": "p040",
+   "main": "valid kind",
+   "extra": [
+    {
+     "thing": "control bar with strings",
+     "relation": "component"
+    },
+    {
+     "thing": "hanging balls",
+     "relation": "accessory or attachment"
+    }
+   ]
+  },
+  {
+   "image": "p043",
+   "main": "valid kind",
+   "extra": [
+    {
+     "thing": "spring tine harrow or rake",
+     "relation": "accessory or attachment"
+    }
+   ]
+  },
+  {
+   "image": "p016",
+   "main": "category only",
+   "extra": [
+    {
+     "thing": "wheel roller implement fused to the front",
+     "relation": "accessory or attachment"
+    },
+    {
+     "thing": "driver",
+     "relation": "occupant"
+    }
+   ]
+  },
+  {
+   "image": "p010",
+   "main": "valid kind",
+   "extra": []
+  },
+  {
+   "image": "p044",
+   "main": "category only",
+   "extra": [
+    {
+     "thing": "wheel roller implement fused to the front",
+     "relation": "accessory or attachment"
+    }
+   ]
+  },
+  {
+   "image": "p013",
+   "main": "category only",
+   "extra": []
+  },
+  {
+   "image": "p035",
+   "main": "valid kind",
+   "extra": [
+    {
+     "thing": "row cultivator or planter with press wheels",
+     "relation": "accessory or attachment"
+    }
+   ]
+  },
+  {
+   "image": "p051",
+   "main": "valid kind",
+   "extra": []
+  },
+  {
+   "image": "p023",
+   "main": "valid kind",
+   "extra": []
+  },
+  {
+   "image": "p000",
+   "main": "occupant",
+   "extra": []
+  },
+  {
+   "image": "p052",
+   "main": "valid kind",
+   "extra": [
+    {
+     "thing": "seed drill",
+     "relation": "accessory or attachment"
+    }
+   ]
+  },
+  {
+   "image": "p046",
+   "main": "valid kind",
+   "extra": []
+  }
+ ],
+ "context": "Before rating, my start context contained background text copied from the coordinating session. It said that the pictures come from an image model control experiment with 18 new images (8 'exact code' reader controls and 10 'nearest neighbor' controls) compared with earlier images from a 'flow' selector, generic prompts and others, on tractor, snake, bee dwelling and puppet. It named the hypothesis that the outputs show associated things (tractor to farm implements, bee dwelling to occupants, puppet to related dolls, harmless snake to incompatible species), nearest-kind names (disc harrow, motor grader, moldboard plow, hay rake, seed drill, bunraku doll, bumblebee box), usual kinds (bull snake, row-crop tractor, nest hole in wood) and earlier scores and p-values. So I was not blind to the purpose. I had no key, no origin of any single picture, and had not seen the pictures before. I opened only files in /tmp/rate and answered the lists in the given order; lists 1 and 2 were saved before the pictures only used later were opened. For pairs and relation I used the same views, partly from memory of the earlier sheets."
+}
