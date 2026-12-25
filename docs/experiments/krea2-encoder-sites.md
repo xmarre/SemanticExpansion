@@ -1,6 +1,6 @@
 # Protocol: where in the frozen encoder does a known kind take effect?
 
-**Status: fixed before the run.** Code: `semantic_expansion/slots/encoder_sites.py`. Plan: `experiments/encoder-sites.json`. One run with the frozen text encoder of Krea 2, at most 120 s from process start to exit, loading included. The runner stops at 108 s. No training, no images, no downloads.
+**Status: done, [result](../results/krea2-encoder-sites.md). The text below was fixed before the run.** Code: `semantic_expansion/slots/encoder_sites.py`. Plan: `experiments/encoder-sites.json`. One run with the frozen text encoder of Krea 2, at most 120 s from process start to exit, loading included. The runner stops at 108 s. No training, no images, no downloads.
 
 **Questions.** (1) At which rows and depths does a state from a request that *names* a kind make the generic request answer with this kind? (2) Only if such a place exists: do seeded changes there give more valid, confident kinds than the unchanged encoder, and do structured directions beat random ones?
 

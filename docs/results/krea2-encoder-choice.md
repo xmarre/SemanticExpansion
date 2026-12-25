@@ -127,7 +127,7 @@ Directions of high variance hold differences between kinds at this layer too. Bu
 
 ## Recommendation
 
-**Find the place where a known choice takes effect, before any further seeded or learned change. Not authorized.** Encoder only, no images, no training, at most 2 GPU minutes with loading.
+**Done: [result](krea2-encoder-sites.md). Only the rows of the name itself carry the kind, or the last request row directly before the answer.** The plan as proposed: find the place where a known choice takes effect, before any further seeded or learned change. Encoder only, no images, no training, at most 2 GPU minutes with loading.
 
 The candidate is the *category words themselves* in an early layer. If a changed category row in an early layer makes the encoder treat the category as one kind, then all later layers compute their own states from it. Studies of factual recall in other language models place the identity of a subject at its last token in early and middle layers ([Meng et al. 2022](https://arxiv.org/abs/2202.05262)). Whether this holds for Qwen3-VL and for kinds is not known.
 
