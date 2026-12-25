@@ -1,6 +1,6 @@
 # Protocol: does the encoder's expectation identify a kind, and which selector commits to one?
 
-**Status: fixed before the first GPU step.** Plan: [`selector-choice.json`](../../experiments/selector-choice.json). Code: `semantic_expansion/slots/choice.py`. Reasons for this test: [integrated assessment](../architecture/selection-assessment.md).
+**Status: done, stopped after part 1. [Result](../results/krea2-selector-choice.md).** Fixed before the first GPU step. Plan: [`selector-choice.json`](../../experiments/selector-choice.json). Code: `semantic_expansion/slots/choice.py`. Reasons for this test: [integrated assessment](../architecture/selection-assessment.md).
 
 One process on the stored states of the first training. No encoder, no image model, no images, no new text. **Limit: 12 minutes of GPU time in total, loading included.** The program stops at 11.5.
 
