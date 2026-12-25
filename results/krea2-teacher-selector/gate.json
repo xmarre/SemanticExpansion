@@ -1,0 +1,542 @@
+{
+ "code": [
+  "037af95ed6e42215014ea60d860aea7226c7b967",
+  false
+ ],
+ "gate": {
+  "categories": 74,
+  "values": {
+   "teacher": [
+    0.633,
+    0.553,
+    0.709
+   ],
+   "linear map": [
+    0.507,
+    0.419,
+    0.59
+   ],
+   "teacher, trained kinds only": [
+    0.632,
+    0.553,
+    0.708
+   ],
+   "teacher, first tokens not split": [
+    0.637,
+    0.556,
+    0.714
+   ],
+   "teacher, common direction removed": [
+    0.619,
+    0.54,
+    0.695
+   ],
+   "linear map, common direction removed": [
+    0.514,
+    0.428,
+    0.597
+   ],
+   "teacher, judged pair left out": [
+    0.618,
+    0.536,
+    0.699
+   ],
+   "first tokens alone, no code": [
+    0.702,
+    0.622,
+    0.779
+   ]
+  },
+  "differences": {
+   "teacher - linear map": [
+    0.126,
+    0.035,
+    0.223
+   ],
+   "teacher, trained kinds only - linear map": [
+    0.125,
+    0.036,
+    0.219
+   ],
+   "teacher, first tokens not split - linear map": [
+    0.13,
+    0.041,
+    0.226
+   ],
+   "teacher, common direction removed - linear map": [
+    0.113,
+    0.017,
+    0.212
+   ],
+   "linear map, common direction removed - linear map": [
+    0.008,
+    -0.038,
+    0.054
+   ],
+   "teacher, judged pair left out - linear map": [
+    0.112,
+    0.02,
+    0.21
+   ],
+   "first tokens alone, no code - linear map": [
+    0.195,
+    0.099,
+    0.29
+   ]
+  },
+  "verdict": "failed: below the level",
+  "teacher": {
+   "entropy": {
+    "median": 4.2984,
+    "mean": 4.3556
+   },
+   "effective kinds": {
+    "median": 73.5846,
+    "mean": 103.406
+   },
+   "effective first tokens": {
+    "median": 36.5189,
+    "mean": 48.6832
+   },
+   "eligible kinds": {
+    "median": 722.0,
+    "mean": 802.2162
+   },
+   "largest share of a kind": {
+    "median": 0.1047,
+    "mean": 0.1264
+   },
+   "largest share of a first token": {
+    "median": 0.1778,
+    "mean": 0.1916
+   },
+   "share of the ten largest kinds": {
+    "median": 0.4966,
+    "mean": 0.4818
+   },
+   "share on first tokens of several kinds": {
+    "median": 0.5529,
+    "mean": 0.5523
+   },
+   "share on first tokens of ten or more kinds": {
+    "median": 0.039,
+    "mean": 0.074
+   }
+  },
+  "share of the teacher": {
+   "valid kinds": 0.0337,
+   "related wrong kinds": 0.0065,
+   "judged pair, mean over pairs": 0.0159
+  }
+ },
+ "seconds": {
+  "gate": 11.7,
+  "all": 30.5
+ },
+ "identities": {
+  "all kinds": {
+   "kinds": 14001,
+   "first tokens": 4469,
+   "scores for each kind": 0.3192,
+   "share of kinds with a shared first token": 0.8473,
+   "most kinds of one first token": 116,
+   "median kinds of one first token": 2
+  },
+  "trained kinds": {
+   "kinds": 10067,
+   "first tokens": 3747,
+   "scores for each kind": 0.3722,
+   "share of kinds with a shared first token": 0.8062,
+   "most kinds of one first token": 84,
+   "median kinds of one first token": 1
+  }
+ },
+ "training prompts": {
+  "categories": {
+   "contexts": 3072,
+   "split over shared first tokens": {
+    "entropy": {
+     "median": 4.1976,
+     "mean": 4.1892
+    },
+    "effective kinds": {
+     "median": 66.5257,
+     "mean": 92.4148
+    },
+    "effective first tokens": {
+     "median": 33.0492,
+     "mean": 48.6643
+    },
+    "eligible kinds": {
+     "median": 470.0,
+     "mean": 553.2585
+    },
+    "largest share of a kind": {
+     "median": 0.1148,
+     "mean": 0.1343
+    },
+    "largest share of a first token": {
+     "median": 0.1583,
+     "mean": 0.1878
+    },
+    "share of the ten largest kinds": {
+     "median": 0.4956,
+     "mean": 0.5056
+    },
+    "share on first tokens of several kinds": {
+     "median": 0.5255,
+     "mean": 0.538
+    },
+    "share on first tokens of ten or more kinds": {
+     "median": 0.0306,
+     "mean": 0.0608
+    },
+    "share on the kinds of the list": {
+     "median": 0.1158,
+     "mean": 0.1561
+    },
+    "kinds of the list": {
+     "median": 12.0,
+     "mean": 11.5654
+    },
+    "listed kinds that are eligible": {
+     "median": 0.6667,
+     "mean": 0.6491
+    }
+   },
+   "not split": {
+    "entropy": {
+     "median": 4.7261,
+     "mean": 4.6986
+    },
+    "effective kinds": {
+     "median": 112.8593,
+     "mean": 151.9132
+    },
+    "effective first tokens": {
+     "median": 24.8969,
+     "mean": 37.6687
+    },
+    "eligible kinds": {
+     "median": 470.0,
+     "mean": 553.2585
+    },
+    "largest share of a kind": {
+     "median": 0.0531,
+     "mean": 0.0633
+    },
+    "largest share of a first token": {
+     "median": 0.2108,
+     "mean": 0.264
+    },
+    "share of the ten largest kinds": {
+     "median": 0.3386,
+     "mean": 0.3728
+    },
+    "share on first tokens of several kinds": {
+     "median": 0.8365,
+     "mean": 0.8174
+    },
+    "share on first tokens of ten or more kinds": {
+     "median": 0.2024,
+     "mean": 0.2636
+    }
+   }
+  },
+  "narrower requests": {
+   "contexts": 4325,
+   "split over shared first tokens": {
+    "entropy": {
+     "median": 3.7786,
+     "mean": 3.7486
+    },
+    "effective kinds": {
+     "median": 43.7538,
+     "mean": 62.4273
+    },
+    "effective first tokens": {
+     "median": 20.315,
+     "mean": 31.8014
+    },
+    "eligible kinds": {
+     "median": 324.0,
+     "mean": 408.7741
+    },
+    "largest share of a kind": {
+     "median": 0.1464,
+     "mean": 0.1763
+    },
+    "largest share of a first token": {
+     "median": 0.2234,
+     "mean": 0.261
+    },
+    "share of the ten largest kinds": {
+     "median": 0.5805,
+     "mean": 0.5879
+    },
+    "share on first tokens of several kinds": {
+     "median": 0.5412,
+     "mean": 0.547
+    },
+    "share on first tokens of ten or more kinds": {
+     "median": 0.0255,
+     "mean": 0.0656
+    },
+    "share on the kinds of the list": {
+     "median": 0.036,
+     "mean": 0.0973
+    },
+    "kinds of the list": {
+     "median": 3.0,
+     "mean": 3.4053
+    },
+    "listed kinds that are eligible": {
+     "median": 0.75,
+     "mean": 0.7179
+    }
+   },
+   "not split": {
+    "entropy": {
+     "median": 4.2666,
+     "mean": 4.2179
+    },
+    "effective kinds": {
+     "median": 71.2785,
+     "mean": 99.967
+    },
+    "effective first tokens": {
+     "median": 15.2225,
+     "mean": 24.3885
+    },
+    "eligible kinds": {
+     "median": 324.0,
+     "mean": 408.7741
+    },
+    "largest share of a kind": {
+     "median": 0.0744,
+     "mean": 0.0933
+    },
+    "largest share of a first token": {
+     "median": 0.2797,
+     "mean": 0.3295
+    },
+    "share of the ten largest kinds": {
+     "median": 0.4391,
+     "mean": 0.4664
+    },
+    "share on first tokens of several kinds": {
+     "median": 0.8463,
+     "mean": 0.8127
+    },
+    "share on first tokens of ten or more kinds": {
+     "median": 0.1742,
+     "mean": 0.2517
+    }
+   }
+  },
+  "narrower requests: kinds that fit above kinds of the category that do not": {
+   "categories": 1022,
+   "request as the prompt": [
+    0.704,
+    0.696,
+    0.712
+   ],
+   "whole category as the prompt": [
+    0.511,
+    0.505,
+    0.517
+   ],
+   "share of the weight on kinds that fit, request": [
+    0.567,
+    0.554,
+    0.579
+   ],
+   "share of the weight on kinds that fit, whole category": [
+    0.308,
+    0.299,
+    0.317
+   ],
+   "request - whole category": [
+    0.193,
+    0.186,
+    0.201
+   ]
+  },
+  "all contexts together": {
+   "teacher": {
+    "effective kinds": 6801,
+    "kinds with any weight": 10067,
+    "largest share": 0.00129,
+    "largest kinds": [
+     [
+      "dish brush",
+      0.00129
+     ],
+     [
+      "brittle star",
+      0.00107
+     ],
+     [
+      "compsognathu",
+      0.0008
+     ],
+     [
+      "injera",
+      0.00077
+     ],
+     [
+      "forked lightning",
+      0.00077
+     ],
+     [
+      "loggerhead",
+      0.00074
+     ],
+     [
+      "migratory locust",
+      0.00074
+     ],
+     [
+      "jar opener",
+      0.00074
+     ],
+     [
+      "large white",
+      0.00074
+     ],
+     [
+      "bean dip",
+      0.00073
+     ],
+     [
+      "lizardfolk",
+      0.00073
+     ],
+     [
+      "tenderizer",
+      0.00073
+     ],
+     [
+      "sei whale",
+      0.0007
+     ],
+     [
+      "algae scraper",
+      0.00069
+     ],
+     [
+      "scarce swallowtail",
+      0.00068
+     ],
+     [
+      "aureu",
+      0.00068
+     ],
+     [
+      "hairy nosed otter",
+      0.00068
+     ],
+     [
+      "crispy pata",
+      0.00065
+     ],
+     [
+      "saucepan",
+      0.00064
+     ],
+     [
+      "late harvest riesling",
+      0.00062
+     ]
+    ]
+   },
+   "lists": {
+    "effective kinds": 8615,
+    "kinds with any weight": 10067,
+    "largest share": 0.00057,
+    "largest kinds": [
+     [
+      "fennec",
+      0.00057
+     ],
+     [
+      "satay skewer",
+      0.00056
+     ],
+     [
+      "hummu",
+      0.00053
+     ],
+     [
+      "pickled herring",
+      0.00053
+     ],
+     [
+      "jade plant",
+      0.00049
+     ],
+     [
+      "bat eared fox",
+      0.00048
+     ],
+     [
+      "pumice",
+      0.00046
+     ],
+     [
+      "clam chowder",
+      0.00045
+     ],
+     [
+      "amphora",
+      0.00044
+     ],
+     [
+      "peanut",
+      0.00043
+     ],
+     [
+      "king cobra",
+      0.00042
+     ],
+     [
+      "reindeer",
+      0.00042
+     ],
+     [
+      "sable",
+      0.00041
+     ],
+     [
+      "slate",
+      0.0004
+     ],
+     [
+      "kimchi",
+      0.0004
+     ],
+     [
+      "lobster bisque",
+      0.00039
+     ],
+     [
+      "gargoyle",
+      0.00039
+     ],
+     [
+      "mistletoe",
+      0.00039
+     ],
+     [
+      "shepherd pie",
+      0.00039
+     ],
+     [
+      "gaboon viper",
+      0.00039
+     ]
+    ]
+   }
+  }
+ }
+}
