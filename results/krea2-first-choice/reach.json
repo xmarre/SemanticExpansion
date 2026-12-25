@@ -1,0 +1,274 @@
+{
+ "raters": {
+  "prompts": 30,
+  "answers": 469,
+  "same letter": 0.896,
+  "same on valid or not": 0.972,
+  "same on whether two valid answers look alike": 0.981
+ },
+ "both raters on the same categories": {
+  "categories": 22,
+  "push x1": {
+   "first": [
+    2.305,
+    0.801
+   ],
+   "second": [
+    2.43,
+    0.818
+   ]
+  },
+  "push x2": {
+   "first": [
+    2.854,
+    0.673
+   ],
+   "second": [
+    2.976,
+    0.682
+   ]
+  },
+  "push x4": {
+   "first": [
+    1.633,
+    0.54
+   ],
+   "second": [
+    1.687,
+    0.571
+   ]
+  },
+  "push x2, gate": {
+   "first": [
+    2.599,
+    0.804
+   ],
+   "second": [
+    2.705,
+    0.815
+   ]
+  },
+  "lowered 1/2": {
+   "first": [
+    2.577,
+    0.827
+   ],
+   "second": [
+    2.741,
+    0.835
+   ]
+  },
+  "lowered 3/4": {
+   "first": [
+    2.649,
+    0.807
+   ],
+   "second": [
+    2.754,
+    0.807
+   ]
+  },
+  "push x2, lowered 1/2": {
+   "first": [
+    2.525,
+    0.807
+   ],
+   "second": [
+    2.641,
+    0.81
+   ]
+  },
+  "sampled T 1": {
+   "first": [
+    2.005,
+    0.884
+   ],
+   "second": [
+    2.083,
+    0.886
+   ]
+  },
+  "sampled T 1, gate": {
+   "first": [
+    1.829,
+    0.884
+   ],
+   "second": [
+    1.9,
+    0.886
+   ]
+  },
+  "sampled T 1.5, gate": {
+   "first": [
+    2.19,
+    0.864
+   ],
+   "second": [
+    2.218,
+    0.864
+   ]
+  },
+  "sampled T 2, gate": {
+   "first": [
+    2.66,
+    0.864
+   ],
+   "second": [
+    2.692,
+    0.864
+   ]
+  }
+ },
+ "unseen categories, means": {
+  "tokens inside the gate": [
+   8.3721,
+   5.8837,
+   12.0698
+  ],
+  "share of the probability inside the gate with a labeled completion": [
+   0.9624,
+   0.9339,
+   0.9847
+  ],
+  "probability of the strongest token": [
+   0.6448,
+   0.5777,
+   0.7115
+  ],
+  "different valid visual kinds in all arms together": [
+   6.9767,
+   5.7907,
+   8.2791
+  ],
+  "of these, kinds that share a first token with another kind": [
+   0.3855,
+   0.2899,
+   0.4814
+  ],
+  "of these, reached by a gated first token and the unchanged completion": [
+   0.5937,
+   0.5215,
+   0.6643
+  ]
+ },
+ "unseen categories, medians": {
+  "tokens inside the gate": 6.0,
+  "share of the probability inside the gate with a labeled completion": 1.0,
+  "probability of the strongest token": 0.657,
+  "different valid visual kinds in all arms together": 7.0,
+  "of these, kinds that share a first token with another kind": 0.375,
+  "of these, reached by a gated first token and the unchanged completion": 0.571
+ },
+ "exact sampling inside the gate, labeled completions only": {
+  "T 1": {
+   "effective valid visual kinds, no limit of seeds": [
+    2.2795,
+    1.8724,
+    2.755
+   ],
+   "valid": [
+    0.896,
+    0.8211,
+    0.9548
+   ],
+   "expected different valid visual kinds in 16 seeds": [
+    2.5006,
+    2.106,
+    2.9016
+   ],
+   "the same with 16 evenly spread seeds": [
+    2.7837,
+    2.3232,
+    3.2547
+   ]
+  },
+  "T 1.5": {
+   "effective valid visual kinds, no limit of seeds": [
+    2.8213,
+    2.2926,
+    3.4173
+   ],
+   "valid": [
+    0.889,
+    0.82,
+    0.9444
+   ],
+   "expected different valid visual kinds in 16 seeds": [
+    2.9704,
+    2.4994,
+    3.4308
+   ],
+   "the same with 16 evenly spread seeds": [
+    3.3744,
+    2.8105,
+    3.9244
+   ]
+  },
+  "T 2": {
+   "effective valid visual kinds, no limit of seeds": [
+    3.1473,
+    2.5408,
+    3.8077
+   ],
+   "valid": [
+    0.8844,
+    0.8178,
+    0.9384
+   ],
+   "expected different valid visual kinds in 16 seeds": [
+    3.1988,
+    2.6844,
+    3.6969
+   ],
+   "the same with 16 evenly spread seeds": [
+    3.6349,
+    3.0151,
+    4.2512
+   ]
+  },
+  "T 3": {
+   "effective valid visual kinds, no limit of seeds": [
+    3.4611,
+    2.7781,
+    4.1899
+   ],
+   "valid": [
+    0.8789,
+    0.8137,
+    0.9317
+   ],
+   "expected different valid visual kinds in 16 seeds": [
+    3.3799,
+    2.8313,
+    3.9138
+   ],
+   "the same with 16 evenly spread seeds": [
+    3.8209,
+    3.1371,
+    4.5151
+   ]
+  },
+  "all gated tokens alike": {
+   "effective valid visual kinds, no limit of seeds": [
+    3.7832,
+    3.0163,
+    4.6127
+   ],
+   "valid": [
+    0.8661,
+    0.8019,
+    0.921
+   ],
+   "expected different valid visual kinds in 16 seeds": [
+    3.5146,
+    2.9302,
+    4.0799
+   ],
+   "the same with 16 evenly spread seeds": [
+    3.907,
+    3.186,
+    4.6512
+   ]
+  }
+ }
+}

@@ -127,7 +127,7 @@ Values are the length of the difference against the length of the second state. 
 
 ## 6. One recommendation
 
-**Widen the choice inside the encoder, without training and without images: one encoder-only run of at most 2 GPU minutes, needs approval.** The loop for completion stays as it is. Only the first decision changes. Settings are chosen on training categories and judged once on the 132 unseen ones, with 16 semantic seeds.
+**Widen the choice inside the encoder, without training and without images: one encoder-only run of at most 2 GPU minutes. Done, see the [result](krea2-first-choice.md).** The loop for completion stays as it is. Only the first decision changes. Settings are chosen on training categories and judged once on the 132 unseen ones, with 16 semantic seeds.
 
 | Arm | Change |
 |---|---|
