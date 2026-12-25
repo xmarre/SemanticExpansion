@@ -94,7 +94,7 @@ First rater. Strict means: named without help, confirmed or probable, no hybrid.
 
 **Full removal of the category is a diagnosis only.** In a longer prompt it would delete count, color, relation or exclusion if the wrong rows are chosen. The masked kepi already lost its ornament. This needs three parts that do not exist yet: finding the expandable group without a list, keeping protected concepts open, and a strength that is chosen for the prompt.
 
-**For a later ComfyUI integration** (requirements, no code was inspected or changed):
+**For a later ComfyUI integration** (requirements; the existing nodes were inspected [later](krea2-constraint-images.md#what-the-existing-comfyui-nodes-do)):
 
 - The weight must act on attention. Scaling embeddings to zero is a different operation, see the table above.
 - Semantic groups map well to this: one group is expandable, protected groups keep full weight.
@@ -120,7 +120,7 @@ Results should be reported for each type. Choose prompts by a rule that is fixed
 
 ## Smallest decisive next experiment
 
-**16 images, not authorized.** Does the gain hold for new kinds, and do explicit conditions survive if only the category phrase is masked?
+**Done: [result](krea2-constraint-images.md).** The proposal was: does the gain hold for new kinds, and do explicit conditions survive if only the category phrase is masked?
 
 - Eight prompts with one or two explicit conditions, for example `two food containers on a blue wooden table, sardine tin`. Four **simple superordinate** categories of an earlier test (column, coral, dancewear, food container), two names each, chosen by hash. New image seed 2112.
 - **Eight images from the full text, eight with only the category phrase masked.** Count, color and relation stay open.

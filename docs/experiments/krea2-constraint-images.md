@@ -1,6 +1,6 @@
 # Protocol: does a mask on the category words alone keep the explicit conditions?
 
-**Status: fixed before the first image.** Plan with all prompts and criteria: [`constraint-images.json`](../../experiments/constraint-images.json). Code: `semantic_expansion/slots/constraint_images.py`. One run, 16 Turbo images, at most 4 GPU minutes with loading (the runner stops at 3.7). No training. 25 reserved categories stay unread. The supplied names and the hand-marked category are oracle controls and no part of a runtime method.
+**Status: done, [result](../results/krea2-constraint-images.md). Fixed before the first image.** Plan with all prompts and criteria: [`constraint-images.json`](../../experiments/constraint-images.json). Code: `semantic_expansion/slots/constraint_images.py`. One run, 16 Turbo images, at most 4 GPU minutes with loading (the runner stops at 3.7). No training. 25 reserved categories stay unread. The supplied names and the hand-marked category are oracle controls and no part of a runtime method.
 
 ## Question
 
