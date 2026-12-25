@@ -1,0 +1,28 @@
+{
+ "evaluation": {
+  "contract": "2.7",
+  "experiment": "krea2-semantic-slots",
+  "purpose": "development",
+  "hierarchies": [],
+  "image_seeds": [2111]
+ },
+ "categories": {
+  "plants": {"prompt": "tropical plants", "seed": 16, "several": true, "references": {"source": "krea2-gap-check", "prompt_id": "tropical-plants.generic", "seeds": [16, 17, 18, 19]}},
+  "hat": {"prompt": "a military hat", "seed": 2111, "several": false, "references": {"source": "krea2-clean-images", "prompt_id": "797.generic", "seeds": [2111, 2112, 2113]}},
+  "glassware": {"prompt": "a piece of laboratory glassware", "seed": 2111, "several": false, "references": {"source": "krea2-clean-images", "prompt_id": "524.generic", "seeds": [2111, 2112, 2113]}}
+ },
+ "semantic_seeds": [1, 2, 3, 4],
+ "arms": {
+  "a": {"directions": "own", "attenuated": false},
+  "b": {"directions": "own", "attenuated": true},
+  "c": {"directions": "random", "attenuated": true}
+ },
+ "site": {"block": 7, "first_step": 2},
+ "field": {"components": 1024, "exponent": 1.5},
+ "strength": {
+  "velocity": 0.25, "largest_activation": 2.0,
+  "keep": [0.2, 0.5, 0.7, 0.85], "attenuation_velocity": 0.3,
+  "random_range": [0.2, 5.0], "random_match": [0.67, 1.5]
+ },
+ "measured_semantic_seed": 1
+}

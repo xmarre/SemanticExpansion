@@ -87,7 +87,9 @@ At 60°, noise puts a code as far from its nearest kind as the flow does. The sh
 | Its random residual | 1.06 | 0.985 | 1.13 | 0.52 |
 | Linear anchor | 0.93 | 0.979 | 1.21 | 0.64 |
 
-**A noisy code still says which kind it was. A selector output says only which region it is in.** Many kinds are almost equally near. There is no hidden kind to restore, so the missing part must be *chosen*, by something that knows the kinds.
+**By this measure, a noisy code still points to one kind, and a selector output does not.** Many kinds are almost equally near.
+
+**What this does and does not show (corrected).** An earlier version said that no hidden kind remains to restore. The evidence does not carry that. It shows that *this* network failed and that the outputs are *ambiguous in the present distances* between names. A code could still hold an identity that these distances do not read. If it holds none, the missing part has to be chosen by something that knows the kinds.
 
 ## Why only trained kinds?
 
@@ -117,11 +119,11 @@ The dev choice took the first look and the weakest intervention. Its criterion r
 ### Recommended architecture: a seeded choice inside the image transformer
 
 1. **Constraint:** all text rows stay as they are.
-2. **Prototype:** in blocks before about block 8, weaken only the part of the image states that hardly depends on the diffusion seed.
+2. **Prototype:** before about block 8, weaken a common part of the image states. Two different quantities are possible: the *spatial mean* over the positions of one image (DAVE), and the part that is *equal between diffusion seeds*. Neither is shown to be the prototype.
 3. **Choice:** the semantic seed adds noise along the directions that the same states already use. The diffusion seed stays free.
 4. Both act through steps 2 to 7 of 8 with one unchanged semantic direction. The transformer finishes the kind. A later learned part would set place and strength, not the kind.
 
-Published parts, both without training: [DAVE](https://www.alphaxiv.org/abs/2606.06813) weakens the shared mean of image states in early steps, and [STRIDE](https://arxiv.org/abs/2605.11494) adds noise along the main directions of early blocks, also in distilled models with few steps. [ELROND](https://arxiv.org/abs/2602.10216) finds directions of variation for one concept from gradients. **All three report mainly image and feature diversity. In the parts read here, none counts valid subordinate kinds.** Read from the pages, not reproduced. None was tested on Krea 2.
+Published parts, both without training: [DAVE](https://www.alphaxiv.org/abs/2606.06813) weakens the spatial mean of the image states in early steps, and [STRIDE](https://arxiv.org/abs/2605.11494) adds noise along the main directions of early blocks, also in distilled models with few steps. [ELROND](https://arxiv.org/abs/2602.10216) finds directions of variation for one concept from gradients. **All three report mainly image and feature diversity. In the parts read here, none counts valid subordinate kinds.** Read from the pages, not reproduced. None was tested on Krea 2.
 
 #### Why not only the first steps?
 
@@ -135,25 +137,12 @@ The published methods act early. Earlier tests with tropical plants on Krea 2 Tu
 
 - **A short window is weak also later:** named text only in steps 2 and 3 gives 2 of 8, only in steps 4 to 7 1 of 8. So the change must probably last.
 - **Name rows act mostly in blocks 8 and 10** (descriptive). A change should be present before them.
-- These tests *supply* a plant or push *text* rows. They do not show where an unguided choice in *image* rows forms, so the early window stays as one arm.
+- These tests *supply* a plant or push *text* rows. They do not show where an unguided choice in *image* rows forms, so the early window stays an open alternative.
 - Random pushes mostly repeated the same few plants. One other plant that returns for each seed is a new default and no wider choice.
 
 ### Smallest decisive experiment
 
-**Not authorized. Does seeded change inside the transformer give other valid *kinds*, or only other pictures?**
-
-- Three simple categories without *or*: tropical plants, a military hat, a piece of laboratory glassware. One prompt, **one fixed diffusion seed**, four semantic seeds.
-- Three arms with 12 images each: **own directions in steps 2 to 7**, **plain noise in steps 2 to 7**, **own directions in steps 0 and 1**. All change the velocity equally at their first active step. The total change is reported.
-- Reference: existing images of the generic prompt with other diffusion seeds, compared at equal numbers of images. They have the same settings, else the category is replaced before the run.
-- Turbo, 36 images, at most 6 GPU minutes with loading. No training, no download, no new names. Blocks and strength are fixed by a rule on the velocity before any image.
-- Zero strength must repeat the generic image. Labels are blind and published before the key.
-
-| Outcome | Next |
-|---|---|
-| Own directions, one of the two windows: at least one more valid kind than the generic reference and than plain noise, on average and in 2 of 3 categories, at most one valid image fewer. The kinds must differ between semantic seeds | The transformer can choose by itself. Test new categories and prompts with conditions |
-| Plain noise does as well | Take the simpler mechanism |
-| Other pictures, same kinds | Variation is not selection. Go to rank 2 |
-| Kinds change, but category or form breaks | The prototype carries the constraint too. Test a weaker strength once |
+**Does seeded change inside the transformer give other valid *kinds*, or only other pictures?** The arms, quantities and fixed outcomes are in the [protocol](../experiments/krea2-transformer-variation.md). It compares own directions, own directions with a weakened spatial mean, and random directions with the same weakening, all in steps 2 to 7. The early window is left for a later matched comparison.
 
 ## Limits
 
