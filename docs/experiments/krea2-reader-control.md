@@ -1,6 +1,6 @@
 # Protocol: does the reader keep an exact kind, and do the flow pictures look like their nearest trained kinds?
 
-**Status: fixed before the first image.** Plan: [`reader-control.json`](../../experiments/reader-control.json). Code: `semantic_expansion/slots/reader_images.py`. Exploratory. One run, 18 images, at most 5 GPU minutes with loading. No training.
+**Status: done, [result](../results/krea2-reader-control.md). The text below was fixed before the first image.** Plan: [`reader-control.json`](../../experiments/reader-control.json). Code: `semantic_expansion/slots/reader_images.py`. Exploratory. One run, 18 images, at most 5 GPU minutes with loading. No training.
 
 The [images from the flow codes](../results/krea2-flow-images.md) left two explanations open. A wrong kind can come from the selector or from the reader. The pictures may also show the trained kind that lies nearest to the code. That second idea arose after the key of the earlier images was opened. It is **post hoc**, and these images cannot confirm it for new codes.
 

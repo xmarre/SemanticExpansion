@@ -2,6 +2,8 @@
 
 **The semantic code controls the picture. It does not raise the share of valid specific kinds over the generic prompt.** The same code gives the same valid kind under two diffusion seeds more often than shuffled codes do. New valid kinds appear in one of four categories.
 
+**Later control: the [reader keeps exact kinds, and the match with the nearest trained kind is not supported](krea2-reader-control.md). States of wrong kinds also give valid pictures in 5 of 10 cases, so the validity rate below is weak evidence of a right choice.**
+
 **Status: exploratory, one run, 60 images, 6.9 of 12 GPU minutes with loading.** Four unseen categories. Protocol, fixed before the first image: [krea2-flow-images.md](../experiments/krea2-flow-images.md). Data: [`results/krea2-flow-images`](../../results/krea2-flow-images).
 
 ![Generic prompt, three flow codes and the linear map under the same two diffusion seeds](../../results/krea2-flow-images/sheet.jpg)
@@ -73,7 +75,7 @@ All 12 codes are unclear by geometry: the ratio of the rebuilt state is 0.89 to 
 - **An unclear state is not an automatic visual failure.** Seven of 12 codes give valid kinds in both images. The ratio has almost no spread here, so this run cannot test it as a forecast within this range.
 - **It is no free choice among valid kinds either.** Four of the six repeated codes give the usual kind of the generic prompt. Only two codes give a repeated kind that the generic prompt lacks.
 - The nearest kind is never the drawn kind. For all 12 codes, it is a trained kind outside the category, before and after the reader. The two spaces name the same kind for only 5 of 12 codes, so the kind after the reader is not necessarily the one that the flow selected. The kinds named below are those after the reader.
-- *Hypothesis, formed after the key was opened:* the picture combines the category with content of the nearest trained kind. Tractor codes nearest to *hay rake*, *seed drill* and *disc harrow* show tractors with wide tillage implements. The bee code nearest to *wool carder bee* shows yellow and black insects on a paper comb. Codes nearest to *porcelain doll* show doll-like figures. The snake codes (*common krait*, *green mamba*) do not fit well. The match was not judged blind.
+- *Hypothesis, formed after the key was opened:* the picture combines the category with content of the nearest trained kind. Tractor codes nearest to *hay rake*, *seed drill* and *disc harrow* show tractors with wide tillage implements. The bee code nearest to *wool carder bee* shows yellow and black insects on a paper comb. Codes nearest to *porcelain doll* show doll-like figures. The snake codes (*common krait*, *green mamba*) do not fit well. The match was not judged blind. **The later blind assignment did not support it.**
 
 ## Limits
 
@@ -109,14 +111,14 @@ The tested codes come from the selector at step 1,000 of 16,000. The run selecte
 | Identity commitment | 7 of 12 codes give valid kinds in both images although their states are unclear; 2 give mixtures | Contributes, less than the state measures suggested |
 | Semantic selection | All codes are nearest to trained kinds outside the category; 58% valid kinds, no gain over the generic prompt | **Leading explanation** |
 | Generalization beyond training identities | The same finding: outputs stay near trained kinds | **Same error, probable origin** |
-| Representation reconstruction | Reader with exact codes not tested in images | **Open** |
+| Representation reconstruction | Reader with exact codes not tested in images | **Open here.** Later tested: exact kinds pass |
 | Evaluation methodology | Verdicts change with the label level | Limits the size of every claim |
 
 The fixed table of the protocol names "clarity limit too strict, more categories next" for *valid kinds and the code decides*. The first half holds. More categories alone would not separate selector and reader, and the comparison with the generic prompt failed. The next step below therefore differs from the table.
 
 ## Smallest decisive next experiment
 
-**18 images, about 2.5 minutes, limit 5 minutes. Not authorized by this run.** Same four prompts, diffusion seed 2111, no training.
+**Done: [result](krea2-reader-control.md).** The proposal was: 18 images, about 2.5 minutes, limit 5 minutes. Same four prompts, diffusion seed 2111, no training.
 
 1. **Reader control, 8 images:** exact codes of the eight names above, passed through the reader. The exact-state images exist already.
 2. **Neighbor control, 10 images:** exact states of the ten trained kinds that lie nearest to the flow codes, after the same category prompts.
