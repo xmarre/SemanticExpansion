@@ -105,7 +105,7 @@ Share of the squared norm in the first directions of the generic states, step 2:
 
 ## Interpretation
 
-- **Image rows behind one block are not a sufficient lever here.** The kind appears reliably only when the image rows can read a changed *text* in all blocks of steps 2 to 7.
+- **Image rows behind one block are not a sufficient lever here.** In the tests so far, kinds appear most often in the kept scene when the image rows read a changed *text* in steps 2 to 7. An [earlier transplant](krea2-place-late.md) of image rows behind block 14 gave 8 of 8, but its rows came from the path of the named run and moved the whole named picture.
 - **That lever is fixed and simple.** The named text is one constant input in all steps. The transformer itself turns it into differences that change with step and position. A controller that follows the image state is therefore not shown to be necessary. The fixed *image* tensor fails because it cannot do this turn, or because the site is too weak. Arm b fails too, so this run does not separate the two.
 - **Projection on directions shared between categories has no basis for image rows yet.** It was kept for the case that fixed differences transfer. They do not.
 - **A learned controller stays unsupported.** Successful transfer would only have been a diagnosis. How a seed chooses a kind is unresolved.
@@ -114,7 +114,7 @@ Share of the squared norm in the first directions of the generic states, step 2:
 
 **Stop changes of image rows alone. Put the seeded choice into a few additional text rows, which all blocks read, and take its directions from the frozen image transformer.** No name, list or trained network supplies the choice.
 
-Reasons: added rows are the only tested place that sets kinds reliably ([name rows alone](krea2-place-tokens.md) equal all text rows, a stronger copied change of the prompt's own tokens [gives none](krea2-place-strength.md)). Earlier selectors for such rows had to *supply* kinds from their training and failed on unseen categories. The transformer's own response has not been tested as the source.
+Reasons: added rows are the tested place that sets kinds most often without replacing the scene ([name rows alone](krea2-place-tokens.md) reach the 5 of 8 of all text rows behind block 7, a stronger copied change of the prompt's own tokens [gives none](krea2-place-strength.md)). Earlier selectors for such rows had to *supply* kinds from their training and failed on unseen categories. The transformer's own response has not been tested as the source.
 
 **Smallest decisive experiment, not authorized.** Extra rows start as copies of the category rows. For two categories, find the 8 directions of these rows that change the velocity most at step 2, by gradients through the frozen model. The semantic seed draws a mixture and keeps it fixed in steps 2 to 7.
 
