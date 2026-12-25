@@ -1,6 +1,6 @@
 # Protocol: one request for several different kinds
 
-**Status: ready, not run. Fixed before the run.** Code: `semantic_expansion/slots/enumeration.py`. Plan: `experiments/enumeration.json`. One run with the encoder only, at most 120 GPU seconds with loading (the runner stops at 110). No images, no training, no downloads. The 25 reserved categories are not read.
+**Status: done, see the [result](../results/krea2-enumeration.md). Fixed before the run.** Code: `semantic_expansion/slots/enumeration.py`. Plan: `experiments/enumeration.json`. One run with the encoder only, at most 120 GPU seconds with loading (the runner stops at 110). No images, no training, no downloads. The 25 reserved categories are not read.
 
 **Question.** [Independent draws](../results/krea2-every-token.md) of the frozen encoder repeat one sure answer in a quarter of the categories. Does it reach more valid kinds when one request asks for 16 *different* ones? If yes, does the instruction do it, or the sight of its own earlier names?
 

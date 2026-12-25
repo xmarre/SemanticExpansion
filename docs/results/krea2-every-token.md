@@ -136,7 +136,7 @@ One independent model labeled 1,738 answers in random order without arms or chec
 
 ## 9. One recommendation
 
-**Ask the frozen encoder once for several *different* kinds, and let the semantic seed pick one. One encoder-only run, at most 2 GPU minutes, needs approval.** The encoder then sees what it has already named and must leave the default. That is sampling without repetition inside one answer.
+**Done, see the [result](krea2-enumeration.md): ask the frozen encoder once for several *different* kinds, and let the semantic seed pick one. One encoder-only run of at most 2 GPU minutes.** The encoder then sees what it has already named and must leave the default. That is sampling without repetition inside one answer.
 
 | Arm | |
 |---|---|
