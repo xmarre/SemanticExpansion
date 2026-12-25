@@ -92,6 +92,8 @@ The fixed verdict of the earlier test stays: the same code repeats its valid kin
 
 ## Recommended next experiment
 
+**Done: [result](krea2-relation-test.md).** The encoder's own output holds part of the relation, and the linear map to the code space loses it. The proposal was:
+
 **One test on stored states, CPU only, at most 10 minutes. No GPU, images, training or new text.** Design and outcomes: [relation-supervision.md](../architecture/relation-supervision.md#what-to-do-next). Inside each of 100 unseen categories, a closed-form map from the expectation ranks valid kinds against siblings, contradictions and associated things.
 
 | Result | Next |

@@ -97,6 +97,8 @@ A generic prompt has many right answers, and no list is complete. Rules for any 
 
 ## What to do next
 
+**The test below ran in a changed form: [result](../results/krea2-relation-test.md).**
+
 **No new architecture and no training before the control images are read.** If they show that the reader fails, this page changes nothing at that point.
 
 **Smallest test without training, minutes on the CPU, stored states only.** It asks whether the expectation holds the relation at all:

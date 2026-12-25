@@ -1,6 +1,6 @@
 # Protocol: does the encoder's expectation rank valid kinds above related wrong ones?
 
-**Status: part 1 done, verdict "no test". Part 2 below was fixed after part 1 and before its own run. Exploratory.** Code: `semantic_expansion/slots/relation_test.py`. Stored states only, CPU only, at most 10 minutes. No training of a network, no images, no new text.
+**Status: done, [result](../results/krea2-relation-test.md). Each part was fixed before its own run, parts 2 and 3 after the part before them. Exploratory.** Code: `semantic_expansion/slots/relation_test.py`. Stored states only, CPU only, at most 10 minutes. No training of a network, no images, no new text.
 
 The flow selector mostly moves to kinds of neighboring training lists ([reading](../architecture/relation-supervision.md), [images](../results/krea2-reader-control.md)). Either the frozen encoder's expectation already lacks the relation between prompt and kind, or it holds the relation and the selector loses it. The two cases need different work.
 
