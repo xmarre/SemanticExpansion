@@ -68,7 +68,7 @@ So the rows move weight from wrong and general answers to specific ones. Too gen
 
 ## 5. Conditions and fixed identities
 
-- **Conditions:** the rows neither harm nor help. Validity stays at 62%, and 23% break the condition (ordinary 21%). With half exclusion validity is 55%, −6 points [−14, +1]. The gain of +0.60 kinds [+0.05, +1.10] fails the 5-point limit.
+- **Conditions:** no certain effect of the rows, +0.22 kinds [−0.55, +0.81], validity 0 points [−7, +7]. 23% break the condition (ordinary 21%). **Half exclusion alone helps:** +0.50 kinds [+0.13, +0.88] at −4 points of validity [−11, +2]. With the rows added, the gain of +0.60 [+0.05, +1.10] costs 6 points [−14, +1] and fails the 5-point limit.
 - **Fixed identities lose** under every widening: 78% to 66% with the rows, 47% with half exclusion. With the user's mark as operating model, such text is never widened. This is the cost of a wrong mark.
 
 ## 6. Assessment
@@ -76,7 +76,7 @@ So the rows move weight from wrong and general answers to specific ones. Too gen
 1. **Name-free rows are a real change of preference, but not a general replacement for heat.** They repair validity and narrow categories. The variety of broad categories needs sampling.
 2. **The largest single need stays the own default.** Excluding it in half of the seeds adds +0.83 [+0.59, +1.07] kinds to the rows, −2 points of validity. It needs no inventory: the encoder writes its own strongest answer once for each prompt. But it uses a discrete identity inside, so it is not vocabulary-free.
 3. **Training-free reference from now on:** stored wish, T = 2, half of the seeds with the own default excluded. It passes the rules on open categories and needs no list.
-4. **An adapter is not needed yet.** A trained prefix would have to beat this reference, first on conditions, where nothing helps so far.
+4. **An adapter is not needed yet.** A trained prefix would have to beat this reference, first on conditions, where the rows show no certain gain and a fifth of the answers break the condition in every arm.
 5. **Open:** none of these answers was drawn. The [image test](krea2-enumeration-images.md) used a list and single categories, not a marked phrase inside a longer prompt.
 
 ## 7. One recommendation
