@@ -1,0 +1,194 @@
+430 a religious building: 0 mosque
+1045 a battery: 0 lithium ion
+879 an igneous rock: 0 basalt
+688 a rose type: 0 rosa rugosa
+377 an optical phenomenon: 0 eclipse
+365 a metal finish: 0 chrome
+855 a garden furniture item: 0 armchair
+1078 a tank or armored vehicle: 0 leopard 2a7
+162 a noodle type: 0 general noodle
+799 a jeans style: 0 511 jean
+305 a cord: 0 cordura
+968 a martial arts strike: 0 sh rin ry
+583 a part of a theater: 0 clavicle
+1094 a tailor's item: 0 button
+978 a horse coat color: 0 appaloosa | 1 quarter horse
+706 an oil plant: 0 refinery
+626 a deer species: 0 cervu canadensi
+659 a cichlid: 0 cichlid
+983 an olympic winter event: 0 bobsled
+435 a room in a home: 0 home office
+14 a marine mammal: 0 blue whale
+554 a dental instrument: 0 grafting knife | 1 notched trowel | 2 needle nose plier
+742 a belgian or dutch dish: 0 koolsla
+1028 a lifting or moving device: 0 crawler crane
+668 a brush-footed butterfly: 0 morpho menelau
+342 a detector: 0 mri scanner
+1210 a cake decoration: 0 frosted unicorn cake
+1221 a workwear item: 0 work jacket
+629 an armadillo or pangolin: 0 armadillo
+719 a tomato variety: 0 roma
+1132 a napkin or towel fold: 0 square fold | 1 tallboy
+1163 a chinese or korean sweet: 0 ganache
+859 a paintbrush: 0 watercolor brush
+35 a running bird: 0 chickadee | 1 broad winged hawk | 2 rock dove | 3 mourning dove
+584 a type of stage: 0 contemporary dance
+959 a riding toy: 0 dollhouse | 1 surfboard | 2 polo pony
+1002 a leisure trip: 0 seafood
+190 a rum or tequila cocktail: 0 reposado tequila sour | 1 reposado
+138 a middle eastern dish: 0 kebab
+464 a science fiction object: 0 laser cannon
+772 a blue cheese: 0 cream cheese
+336 a display device: 0 monitor
+949 a christmas decoration: 0 ornament | 1 star shaped ornament
+493 a percussion instrument: 0 drum
+228 a lock: 0 cylindrical lock
+883 a green or blue mineral: 0 calcite
+210 a food container: 0 rice bowl
+234 a climbing structure: 0 boulder problem
+847 a comb or hairbrush: 0 metal comb
+246 a dress: 0 gown
+971 a basketball or volleyball skill: 0 float like butterfly sting like bee
+1032 a gear or drive part: 0 gear
+370 an animal hide: 0 gray wolf
+927 a pottery style: 0 korean pottery style
+713 a mangrove or swamp tree: 0 black walnut
+1104 a detective or spy gadget: 0 maltese falcon | 1 echelon
+303 a power source: 0 nvidia geforce rtx 4090
+1040 a microphone: 0 gooseneck | 1 dynamic
+57 a butterfly: 0 vanessa cardui
+914 an optical illusion: 0 autokinetic effect
+358 an egyptian thing: 0 unknown
+1079 a military uniform item: 0 m1902 uniform
+1142 a caterpillar: 0 mandarina
+937 a poster style: 0 poster style vintage | 1 poster style vintage poster
+463 a magic object: 0 ethereal crystal wand
+775 a goat or sheep cheese: 0 goat cheese
+1082 a blacksmith's tool: 0 adjustable wrench | 1 notched trowel
+325 a rocket or missile: 0 r 16
+175 a herbal infusion: 0 lavender
+635 a wading shorebird: 0 yellow headed blackbird
+341 a hospital item: 0 iv drip
+1070 a buoy or sea mark: 0 rover buoy
+905 a raptor or bird-like dinosaur: 0 dromaeosaur
+834 a fork or eating tool: 0 dining fork | 1 metal fork
+1035 an electrical connector: 0 mcx connector
+580 an ink or writing fluid: 0 felt tip pen
+1052 a van or bus type: 0 bus
+1013 a dam or water barrier: 0 dam
+917 a religious symbol: 0 buddha
+1010 a brick or stone pattern: 0 brickwork
+1095 a hairdresser's item: 0 hairbrush
+1213 a children's room furniture item: 0 bed
+32 a wading bird: 0 great blue heron
+1167 a festive main dish: 0 lasagna
+1156 a south african plant: 0 strychno nux vomica
+898 a snow crystal: 0 quartz cluster
+616 a mongoose or civet: 0 african golden mongoose | 1 asian small clawed otter
+1019 a factory machine: 0 cnc mill
+481 a gift: 0 wrapped gift
+1063 a fishing boat: 0 fishing boat
+649 a skink or monitor lizard: 0 green lizard
+1120 a transport worker: 0 worker | 1 commuter train | 2 dump truck | 3 delivery van
+313 a rail vehicle: 0 train
+840 a tea utensil: 0 ladle
+539 a heraldic or ceremonial flag: 0 national flag
+891 an island type: 0 surtsey
+553 a quarried product: 0 brick | 1 cylinder
+29 a parrot: 0 american green parrot | 1 macaw
+854 a garden ornament: 0 statue
+69 a crustacean: 0 crayfish
+570 a fire safety device: 0 gate valve
+998 an historic european dance: 0 morri dance | 1 commedia dellarte | 2 tarantella
+1212 a pest control item: 0 ant bait
+156 a sausage: 0 link sausage
+803 a men's formal accessory: 0 leather belt
+67 an arachnid: 0 black widow
+1041 a music playback device: 0 portable bluetooth speaker
+904 a giant plant-eating dinosaur: 0 triceratop
+1053 a trailer or caravan: 0 motorhome
+696 a water plant: 0 aponogeton
+331 a storage medium: 0 hard drive
+985 a plucked string instrument: 0 cello
+180 a juice or smoothie: 0 blueberry banana smoothie
+1187 a cooking place: 0 restaurant
+282 a shaping hand tool: 0 hammer | 1 chisel
+113 a potato or tomato variety: 0 yellow finn
+627 an insect-eating mammal: 0 rat
+528 a chemical element: 0 benzene | 1 calcium carbonate
+1110 a victorian object: 0 clock | 1 victorian era teapot
+232 a heating appliance: 0 tankless water heater
+143 a southeast asian dish: 0 g i cu n
+226 a vase or planter: 0 terracotta vase
+337 a gaming device: 0 unknown | 1 steam deck
+38 a venomous snake: 0 vipera aspi
+293 a measuring tool: 0 ruler
+593 a bathroom cosmetic: 0 moisturizer
+36 a colorful tropical bird: 0 regent bird
+239 a helmet: 0 kask
+542 a puppet: 0 dragon puppet | 1 puppet animation
+269 a necktie: 0 solid colored silk necktie
+417 a historical warrior: 0 unknown
+50 a coral reef fish: 0 anemonefish
+312 a passenger road vehicle: 0 passenger car
+393 a drawing: 0 watercolor
+1109 a medieval object: 0 candlestick
+793 a sleeve type: 0 not specified
+1198 a crystal or gem formation: 0 stalactite
+596 a perfume note: 0 cardamom | 1 noisette rose | 2 amaretto | 3 cinnamon
+1042 a radio: 0 am fm radio
+1137 a goby or damselfish: 0 gobiodon spp
+651 an aquatic turtle: 0 red footed tortoise
+343 a sword: 0 sword
+93 a flowering tree: 0 unknown
+330 a computer component: 0 cpu
+945 a magic user or healer: 0 monk copyist
+661 a livebearer or labyrinth fish: 0 arowana
+908 a prehistoric mammal: 0 megalodon
+462 a hero of legend: 0 no one
+1006 a dome or vault: 0 vaulted
+581 a book cover finish: 0 enamel paint | 1 picture book
+11 an ape or lemur: 0 apelemur | 1 lemur
+819 a low or special table: 0 sofa table
+123 a sweet pastry: 0 lemon curd tart
+70 a sea snail: 0 loligo vulgari
+53 a fish caught for food: 0 barracuda
+433 a food and drink venue: 0 bar
+77 an animal home: 0 mountain hut
+1008 a ceiling or wall treatment: 0 plasterboard treatment
+534 a heraldic tincture: 0 cashel blue | 1 earl coronet | 2 dapple gray | 3 ducal coronet | 4 flemish bond
+874 a bandage or dressing: 0 gauze dressing
+587 a scenery element: 0 street lamp | 1 stone arch bridge
+1014 a street furniture item: 0 street bench
+467 a table game: 0 poker
+1105 a greek vase shape: 0 aegidiu vase
+278 a striking tool: 0 screwdriver
+100 a grassy plant: 0 pennisetum
+1103 a pirate's item: 0 sailcloth
+361 an ornamental stone: 0 marble
+1112 an ancient building type: 0 megalithic temple
+419 a historical person at court: 0 suleiman magnificent
+140 a chinese dish: 0 soy sauce chicken | 1 char siu bao | 2 pad thai
+276 a sewing tool: 0 scissor
+537 a heraldic component: 0 ducal coronet
+599 a spaniel breed: 0 spanish water dog
+614 an otter or mink: 0 mink
+630 a hawk or buzzard: 0 bald eagle | 1 buteo jamaicensi
+214 a storage cabinet: 0 file cabinet
+902 a satellite or probe type: 0 orbital maneuvering vehicle
+203 a serving dish: 0 serving dish | 1 serving platter
+1118 a film crew member: 0 unknown | 1 samuel l jackson
+1145 a possum or small marsupial: 0 antechinu
+390 a painting style: 0 pen and ink drawing
+622 a rhino or elephant relative: 0 rhino
+345 a pole weapon: 0 staff
+495 a music genre: 0 indie rock
+941 a slavic folk figure: 0 vlach
+851 a key: 0 automobile
+209 a box: 0 unknown
+645 a constrictor snake: 0 micruru tener
+551 a cave animal: 0 virginia opossum | 1 nine banded armadillo | 2 raccoon | 3 etruscan shrew | 4 hairy nosed otter | 5 alpine marmot | 6 eurasian otter
+436 a special room: 0 concert hall | 1 confession room
+1059 a train type: 0 amtrak
+916 a warning symbol: 0 warning flammable
+75 a worm: 0 caenorhabditi elegan
