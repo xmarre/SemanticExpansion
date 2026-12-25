@@ -136,7 +136,7 @@ These values assume that five categories, chosen because their kinds can be judg
 
 1. **Reconstruction is not shown to be the main obstacle.** The wider images do not justify more work on the constructor first. By weight, 80% of the unseen names lie below the candidate limit, where 5 of 6 names worked.
 2. **The present selector's codes lie where the rule fails.** Their median ratio is 0.98. A choice that lands between two kinds gives a common sibling or a mixture, whatever the constructor.
-3. **The next open question is the choice** from the original prompt and a seed.
+3. **The next open question is the choice** from the original prompt and a seed: [integrated assessment and proposed experiment](../architecture/selection-assessment.md).
 4. **An image test of a selector needs an exact arm.** Without it, a kind that the image model does not show counts against the selector.
 
 ## Run and limits

@@ -1,0 +1,100 @@
+# Integrated assessment after the wide image test: the choice comes next
+
+**Conclusion: the next experiment tests whether a generic prompt and a seed can select a kind. It does not improve the constructor.** The images do not show reconstruction as the main obstacle, and the present selector fails before the constructor is reached.
+
+*The recommended experiment is a proposal. It is not authorized, not implemented and not started.*
+
+Sources: [wide image test](../results/krea2-rebuilt-states-wide.md), [forms of a selector](selector-forms.md), [objectives for rebuilt states](reconstruction-objective.md), [first training on real states](../results/krea2-learned-feedback-training.md), [constructor widths](../results/krea2-constructor-widths.md). Evidence classes: **Project** (measured with the real models), **Simulation** (artificial world), **Hypothesis**.
+
+## Where kinds are lost
+
+| Stage | Evidence | State |
+|---|---|---|
+| 1. The encoder expects suitable kinds after a generic prompt | **Project:** listed kinds are nearest in 27% (near) and 19% (far) of the answers in new categories, against 2 to 3% with another prompt | Some signal. Its limit is not known |
+| 2. The selector commits to one kind | **Project:** median ratio 0.98, so its codes lie between two kinds. In new contexts it predicts little beyond the first of 24 levels | **Fails** |
+| 3. The code becomes a state of the kind | **Project:** 6 of 11 images where the exact state works, 5 of 6 below the ratio 0.75. No formal verdict | Works for clear codes of known names. Needs the true token count so far |
+| 4. Krea 2 draws the exact state | **Project:** 11 of 20 confirmed, 15 with probable labels | A ceiling that no selector can pass |
+
+Stage 2 fails for almost every answer. Stage 3 fails for about half of the usable names in a sample with many hard names, and for about 30% after weighting. **Work on stage 3 cannot repair stage 2.** The state of stage 1 decides whether stage 2 can be repaired at all.
+
+## What changed
+
+| Earlier assumption | Now |
+|---|---|
+| The constructor may have failed because the test removed its closing rows or doubled a token | Refuted. 0 of 6 with its closing rows, 4 of 4 for doubled exact rows |
+| A second encoder pass repairs an inexact state | Not supported for this constructor. Its states look good in every stored measure and fail in every image |
+| A better distance on stored states would have seen this fault | Not for the measures tested. Plain distance, ratio and covariance forms do not separate constructor and rule for clover and robin |
+| Selection needs the structured form | Not supported. **Simulation:** two levels are not better than six. A choice among combinations and a reader that sharpens the code count |
+| Selection and reconstruction need two systems | They need two losses. **Simulation:** forms with one loss for both end between kinds |
+| A row count must be known | A fixed count with a doubled token is harmless for exact states of two plants. Open for rebuilt states |
+
+## A conflict that the next experiment must make visible
+
+**A trained reader gives clear kinds from memory. The closed-form rule gives new kinds, but only from a precise code.** In the simulation no form that writes states produced a clear kind that never trained. The images show the opposite side: the rule draws unseen kinds from their own exact code.
+
+A selector with a trained reader could therefore pass a test in new categories with a vocabulary that is stored in its weights. This is not a list at runtime, but it is also not access to everything that Krea 2 knows. **Every result must separate trained kinds, never-trained kinds and the two ways of reading.**
+
+## Ranking
+
+| Rank | Form of the selector | Reason |
+|---|---|---|
+| 1 | **A. Few combined choices, then a reader** | Most valid answers in the simulation (60 to 68%). Trains on stored states. The row count can be one more choice |
+| 2 | **B. Flow over a compact code** | Finds the right place almost as often and commits less (18%). Can give modes that no level describes |
+| 3 | D. Small random bottleneck and decoder | 11%. Weak guarantee for several kinds |
+| 4 | C. Flow over complete states | 0.4%. Detail dominates the loss |
+
+The numbers are from an artificial world. They order the arms and forecast nothing for the real encoder.
+
+| Rank | Next step | Assessment |
+|---|---|---|
+| 1 | **Rank test, then A against B on stored states** | Addresses stages 1 and 2. Can stop the route within minutes |
+| 2 | Images from a generic prompt and several seeds, with an exact arm | The real goal. Senseless before a selector gives clear codes |
+| 3 | Contrast with common siblings for the direct rule | Cheap, on stored states. Addresses the known fault of the rule. Useful after step 1 |
+| 4 | Objective from Krea 2 (velocity or inner responses at equal latents) | Reference for a later learned constructor. First check it on the states that already have images |
+
+## Recommended experiment
+
+**Question: does the frozen encoder's expectation identify the kinds of a category that never trained, and can a small selector turn it into one clear kind?**
+
+One process on stored states. No images, no new text, no encoder pass, no downloads.
+
+| Part | Content | Estimate |
+|---|---|---:|
+| 0. Check | Exact codes, written and read again, must pass the limit for trained and dev names. Failure ends the run | with loading, 2 min |
+| **1. Rank test** | A small network scores expectation and code. For near and far categories: how many listed kinds are among the first *n* of all kinds, *n* = length of the list? | 1 min |
+| 2. Forms | A with 2 × 128, A with 6 × 64, B. Same 512 values, contexts and reader. The present selector stands beside them | 3 to 6 min |
+
+**About 8 minutes of GPU time, proposed limit 12.** The estimate rests on the present selector: 6,295 steps in 61 s. The list of kinds is a tool of the evaluation and never a part of the runtime.
+
+**Controls of part 1:** the expectation of another category, a closed-form linear map, and the kinds of the nearest trained contexts. The last one shows whether a result is only a copy of a similar trained category.
+
+**Rules, proposed for the protocol**
+
+| Value | Success |
+|---|---|
+| Rank test | In near *and* far categories better than the other category's expectation and than the nearest contexts. Paired by category, 95% interval above zero. Never-trained kinds are judged separately |
+| Clear and listed answer: nearest kind is in the list, ratio at most 0.75 | In near *and* far at least 25% of the draws and at least twice the control with another category's expectation |
+| Several kinds | At least two effective listed kinds in the median category |
+| Order | Trained contexts first. An arm that is unclear there has failed by its form or training, and says nothing about transfer |
+
+The limits must first be tried on perfect answers and on mixtures of two kinds, as in the constructor test. The number of steps is chosen on dev categories only.
+
+| Result | Then |
+|---|---|
+| Rank test fails against the other category's expectation | **The route stops.** This expectation holds no usable choice. Part 2 does not run |
+| Rank test is not better than the nearest contexts | Memory of the training text. More categories come before any new form. Part 2 does not run |
+| It succeeds for trained kinds only | Part 2 runs. The selector can use known kinds in new categories, no new ones. This limit is reported as a result |
+| It succeeds, no form gives clear answers | Writing is the limit. The score would then be tried as a guide of the writer |
+| It succeeds, and a form gives clear answers | Next proposal: images from generic prompts with several seeds, and the exact state as ceiling |
+
+**What it cannot show:** whether Krea 2 draws the chosen kinds, how well intent is kept in an image, and stability over training seeds. Lists are incomplete, so valid kinds outside a list count as wrong. Compare with the controls, not with 100%.
+
+**Why not only part 1?** It costs about 3 of the 8 minutes with loading. If it succeeds, the forms still have to run on the same loaded states. The fixed stop after part 1 gives the same protection.
+
+## Requirements for a runtime selector
+
+- Input: the original prompt, an independent semantic seed and an optional strength. Nothing else.
+- The number of rows is fixed or chosen by the selector. The true token count may appear only as a marked upper reference.
+- No list, no sampling of words, no identifier of a concept, no reference image.
+- Strength cannot be the length of a row, because `txt_in` normalizes it.
+- States behind the fusion projector have no input in ComfyUI and need a small patch of the model object.
