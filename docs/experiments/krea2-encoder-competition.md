@@ -1,6 +1,6 @@
 # Protocol: a small trained translator with a learned competition
 
-**Status: fixed before the run.** Code: `semantic_expansion/slots/encoder_competition.py`. Plan: `experiments/encoder-competition.json`. One training run on saved states, at most 300 s from process start to exit, loading included. The runner stops at 275 s. No encoder pass, no images, no downloads, no new data. The 25 reserved categories are neither read nor used.
+**Status: done, see the [result](../results/krea2-encoder-competition.md). The text below is as fixed before the run.** Code: `semantic_expansion/slots/encoder_competition.py`. Plan: `experiments/encoder-competition.json`. One training run on saved states, at most 300 s from process start to exit, loading included. The runner stops at 275 s. No encoder pass, no images, no downloads, no new data. The 25 reserved categories are neither read nor used.
 
 **Question.** [Linear maps do not follow the encoder's own choice](../results/krea2-encoder-decisions.md), although the change of the state points the right way. Is a competition missing, or only a better objective?
 
