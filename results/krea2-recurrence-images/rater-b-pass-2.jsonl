@@ -1,0 +1,111 @@
+{"image_id": "img000", "name": "burial mound", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img000", "name": "cemetery", "recognizable": "no", "morphology": "none"}
+{"image_id": "img000", "name": "mausoleum", "recognizable": "no", "morphology": "none"}
+{"image_id": "img001", "name": "frying pan", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img001", "name": "griddle", "recognizable": "no", "morphology": "none"}
+{"image_id": "img001", "name": "saute pan", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img002", "name": "boot heel", "recognizable": "no", "morphology": "none"}
+{"image_id": "img002", "name": "heel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img002", "name": "high heel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img002", "name": "loafer", "recognizable": "no", "morphology": "none"}
+{"image_id": "img003", "name": "boot heel", "recognizable": "no", "morphology": "none"}
+{"image_id": "img003", "name": "heel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img003", "name": "high heel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img003", "name": "loafer", "recognizable": "no", "morphology": "none"}
+{"image_id": "img004", "name": "burial mound", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img004", "name": "cemetery", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img004", "name": "mausoleum", "recognizable": "no", "morphology": "none"}
+{"image_id": "img005", "name": "N95 mask", "recognizable": "no", "morphology": "none"}
+{"image_id": "img005", "name": "face mask", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img005", "name": "ski mask", "recognizable": "no", "morphology": "none"}
+{"image_id": "img005", "name": "surgical face mask", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img006", "name": "C emblem", "recognizable": "no", "morphology": "none"}
+{"image_id": "img006", "name": "crest", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img006", "name": "shield", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img006", "name": "star badge", "recognizable": "no", "morphology": "none"}
+{"image_id": "img007", "name": "C emblem", "recognizable": "no", "morphology": "none"}
+{"image_id": "img007", "name": "crest", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img007", "name": "shield", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img007", "name": "star badge", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img008", "name": "boot heel", "recognizable": "no", "morphology": "none"}
+{"image_id": "img008", "name": "heel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img008", "name": "high heel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img008", "name": "loafer", "recognizable": "no", "morphology": "none"}
+{"image_id": "img009", "name": "boot heel", "recognizable": "no", "morphology": "none"}
+{"image_id": "img009", "name": "heel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img009", "name": "high heel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img009", "name": "loafer", "recognizable": "no", "morphology": "none"}
+{"image_id": "img010", "name": "C emblem", "recognizable": "no", "morphology": "none"}
+{"image_id": "img010", "name": "crest", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img010", "name": "shield", "recognizable": "no", "morphology": "none"}
+{"image_id": "img010", "name": "star badge", "recognizable": "no", "morphology": "none"}
+{"image_id": "img011", "name": "burial mound", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img011", "name": "cemetery", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img011", "name": "mausoleum", "recognizable": "no", "morphology": "none"}
+{"image_id": "img012", "name": "boot heel", "recognizable": "no", "morphology": "none"}
+{"image_id": "img012", "name": "heel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img012", "name": "high heel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img012", "name": "loafer", "recognizable": "no", "morphology": "none"}
+{"image_id": "img013", "name": "C emblem", "recognizable": "no", "morphology": "none"}
+{"image_id": "img013", "name": "crest", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img013", "name": "shield", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img013", "name": "star badge", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img014", "name": "burial mound", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img014", "name": "cemetery", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img014", "name": "mausoleum", "recognizable": "no", "morphology": "none"}
+{"image_id": "img015", "name": "N95 mask", "recognizable": "no", "morphology": "none"}
+{"image_id": "img015", "name": "face mask", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img015", "name": "ski mask", "recognizable": "no", "morphology": "none"}
+{"image_id": "img015", "name": "surgical face mask", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img016", "name": "frying pan", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img016", "name": "griddle", "recognizable": "no", "morphology": "none"}
+{"image_id": "img016", "name": "saute pan", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img017", "name": "N95 mask", "recognizable": "no", "morphology": "none"}
+{"image_id": "img017", "name": "face mask", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img017", "name": "ski mask", "recognizable": "no", "morphology": "none"}
+{"image_id": "img017", "name": "surgical face mask", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img018", "name": "N95 mask", "recognizable": "no", "morphology": "none"}
+{"image_id": "img018", "name": "face mask", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img018", "name": "ski mask", "recognizable": "no", "morphology": "none"}
+{"image_id": "img018", "name": "surgical face mask", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img019", "name": "N95 mask", "recognizable": "no", "morphology": "none"}
+{"image_id": "img019", "name": "face mask", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img019", "name": "ski mask", "recognizable": "no", "morphology": "none"}
+{"image_id": "img019", "name": "surgical face mask", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img020", "name": "boot heel", "recognizable": "no", "morphology": "none"}
+{"image_id": "img020", "name": "heel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img020", "name": "high heel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img020", "name": "loafer", "recognizable": "no", "morphology": "none"}
+{"image_id": "img021", "name": "frying pan", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img021", "name": "griddle", "recognizable": "no", "morphology": "none"}
+{"image_id": "img021", "name": "saute pan", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img022", "name": "frying pan", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img022", "name": "griddle", "recognizable": "no", "morphology": "none"}
+{"image_id": "img022", "name": "saute pan", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img023", "name": "N95 mask", "recognizable": "no", "morphology": "none"}
+{"image_id": "img023", "name": "face mask", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img023", "name": "ski mask", "recognizable": "no", "morphology": "none"}
+{"image_id": "img023", "name": "surgical face mask", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img024", "name": "N95 mask", "recognizable": "no", "morphology": "none"}
+{"image_id": "img024", "name": "face mask", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img024", "name": "ski mask", "recognizable": "no", "morphology": "none"}
+{"image_id": "img024", "name": "surgical face mask", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img025", "name": "boot heel", "recognizable": "no", "morphology": "none"}
+{"image_id": "img025", "name": "heel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img025", "name": "high heel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img025", "name": "loafer", "recognizable": "no", "morphology": "none"}
+{"image_id": "img026", "name": "C emblem", "recognizable": "no", "morphology": "none"}
+{"image_id": "img026", "name": "crest", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img026", "name": "shield", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img026", "name": "star badge", "recognizable": "no", "morphology": "none"}
+{"image_id": "img027", "name": "C emblem", "recognizable": "no", "morphology": "none"}
+{"image_id": "img027", "name": "crest", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img027", "name": "shield", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img027", "name": "star badge", "recognizable": "no", "morphology": "none"}
+{"image_id": "img028", "name": "frying pan", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img028", "name": "griddle", "recognizable": "no", "morphology": "none"}
+{"image_id": "img028", "name": "saute pan", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img029", "name": "C emblem", "recognizable": "no", "morphology": "none"}
+{"image_id": "img029", "name": "crest", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img029", "name": "shield", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img029", "name": "star badge", "recognizable": "no", "morphology": "none"}
