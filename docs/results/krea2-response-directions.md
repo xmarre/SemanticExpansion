@@ -113,7 +113,7 @@ Median share of the squared length, row by row, in spaces of 24 dimensions. No a
 
 What the encoder is known to do ([result](krea2-encoder-knowledge.md)): it holds many kinds and prefers few. Before a name, its state is a *distribution* over kinds, visible only in its last layers. Sampling a word would make the choice, but that is prompt expansion. **Unknown is whether a seeded change *before* these layers moves the distribution to other valid kinds, or only makes it flat or wrong.**
 
-**Smallest decisive test, not authorized. Encoder only: no images, no training, at most 2 GPU minutes with loading.**
+**Done: [result](krea2-encoder-choice.md). Seeds give other confident valid kinds, but random directions do so equally well.** The plan as proposed, encoder only, no images, no training, at most 2 GPU minutes with loading:
 
 - 24 categories that earlier tests used, none of the 25 reserved ones. The state at the place where a name would start, 32 semantic seeds.
 - Seeded change in one middle layer, along directions of high natural variance between category prompts. These hold far more of the differences between kinds than response directions do.

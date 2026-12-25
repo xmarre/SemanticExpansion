@@ -1,6 +1,6 @@
 # Protocol: can a seed make the frozen encoder choose another valid kind?
 
-**Status: fixed before the run.** Code: `semantic_expansion/slots/encoder_choice.py`. Plan: `experiments/encoder-choice.json`. One run with the frozen text encoder of Krea 2, at most 120 s from process start to exit, loading included. The runner stops at 108 s. No training, no images, no downloads.
+**Status: done, [result](../results/krea2-encoder-choice.md). The text below was fixed before the run.** Code: `semantic_expansion/slots/encoder_choice.py`. Plan: `experiments/encoder-choice.json`. One run with the frozen text encoder of Krea 2, at most 120 s from process start to exit, loading included. The runner stops at 108 s. No training, no images, no downloads.
 
 **Question.** Do different semantic seeds, applied as a change of one state in a middle layer, give different, valid and *confident* answers? Or do they only make the original distribution flatter?
 
