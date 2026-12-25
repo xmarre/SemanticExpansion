@@ -1,0 +1,1377 @@
+{
+ "what": "Selected values of the one GPU campaign, rounded to four digits. The full campaign file and the traces stay on the test machine.",
+ "source_revision": "72c52c995415766f78bc1b1abcb0e3d9ab6fd806",
+ "campaign_minutes": 25.11,
+ "frozen_weights_unchanged": true,
+ "environment": {
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "compute_capability": "12.0",
+  "driver": "621.40",
+  "system": "WSL2",
+  "python": "3.12.13",
+  "torch": "2.16.0+cu132",
+  "cuda": "13.2",
+  "cudnn": "9.28.1.4",
+  "cublas": "13.4.3.11",
+  "transformers": "5.27.1",
+  "diffusers": "0.43.0",
+  "triton": "3.9.0",
+  "numpy": "2.5.5",
+  "scipy": null,
+  "float32_matmul_precision": "highest",
+  "tf32_matmul": false,
+  "attention_backends_enabled": [
+   "flash",
+   "efficient",
+   "math",
+   "cudnn"
+  ],
+  "cpu_threads": 16
+ },
+ "settings": {
+  "arm": "encoder-adapter",
+  "start_step": 2000,
+  "categories": 8,
+  "seeds": 32,
+  "slots": 4,
+  "rank": 16,
+  "timed_steps": 15,
+  "warmup_steps": 3,
+  "passes": 2,
+  "updates": 20,
+  "power_window_seconds": 12.0,
+  "check_batches": [
+   11,
+   12,
+   13
+  ]
+ },
+ "machine": {
+  "tiny_kernel_seconds": 7.929e-06,
+  "bfloat16_product_flops_per_second": 421000000000000.0,
+  "memory_copy_bytes_per_second": 1386000000000.0
+ },
+ "reference_with_reversed_seeds": {
+  "error_against_float32_fixed_assignments": {
+   "loss": 9.027e-05,
+   "cost": 0.01799,
+   "gradient_inputs": 0.03062,
+   "gradient_adapter_up": 0.03205,
+   "gradient_adapter_down": 0.03081,
+   "update": 0.01038
+  },
+  "movement_against_reference_after_20_updates": {
+   "relative_distance": 0.334,
+   "cosine": 0.9444
+  },
+  "mean_loss_20_updates": 0.1689
+ },
+ "stage_seconds_by_seeds": {
+  "reference": {
+   "32": [
+    0.7793,
+    0.01455,
+    1.225
+   ],
+   "64": [
+    0.7694,
+    0.04523,
+    1.189
+   ],
+   "128": [
+    0.7518,
+    0.1541,
+    1.228
+   ]
+  },
+  "static-8": {
+   "32": [
+    0.1339,
+    0.01338,
+    0.1493
+   ],
+   "64": [
+    0.212,
+    0.04632,
+    0.2587
+   ],
+   "128": [
+    1.497,
+    0.1584,
+    1.746
+   ]
+  },
+  "order": [
+   "forward",
+   "assignment",
+   "backward"
+  ]
+ },
+ "attention_calls_in_the_profiled_step": {
+  "reference": {
+   "efficient": 288,
+   "flash": 32
+  },
+  "static-8": {
+   "efficient": 35,
+   "flash": 2
+  },
+  "static-8-cudnn": {
+   "cudnn": 37
+  },
+  "static-8-efficient": {
+   "efficient": 37
+  },
+  "static-8-math": {
+   "math": 37
+  },
+  "compiled-8": {
+   "efficient": 35,
+   "flash": 2
+  }
+ },
+ "kernels_of_compiled-8-graphs": [
+  [
+   "memory-efficient attention, backward",
+   35,
+   0.01541
+  ],
+  [
+   "memory-efficient attention, forward",
+   35,
+   0.01348
+  ],
+  [
+   "nvjet_sm120 matrix products, 7 groups among the 12 longest by the profile",
+   380,
+   0.06502
+  ],
+  [
+   "cutlass sgemm without tensor cores, float32 adapter",
+   456,
+   0.00963
+  ]
+ ],
+ "same_configuration_measured_twice": {
+  "together-4 and combined": [
+   0.4866,
+   0.5512
+  ],
+  "together-8 and together-8-python-solver": [
+   0.2778,
+   0.284
+  ]
+ },
+ "variants": {
+  "reference": {
+   "gate_failures": [],
+   "seconds_per_step": 1.556,
+   "passes": [
+    1.565,
+    1.546
+   ],
+   "stage_seconds": {
+    "forward": 0.6219,
+    "assignment": 0.0125,
+    "backward": 0.9149
+   },
+   "preparation_seconds": 0.4056,
+   "joules_per_step": 250.8,
+   "board_watts": {
+    "mean": 160.8,
+    "peak_sampled": 166.5
+   },
+   "reported_gpu_utilization_percent": 26.77,
+   "peak_memory_gb": {
+    "allocated": 16.13,
+    "reserved": 17.1
+   },
+   "profile_of_one_step": {
+    "window_seconds": 2.397,
+    "operations": 421963,
+    "launches": 81219,
+    "graph_launches": 0,
+    "kernels": 81219,
+    "launch_call_seconds": 0.5275,
+    "kernel_seconds": 0.2983,
+    "gpu_busy_seconds": 0.3009,
+    "gpu_idle_share": 0.8745,
+    "cpu_operation_seconds": 1.963,
+    "waits": 44,
+    "wait_seconds": 0.001047,
+    "median_kernel_seconds": 1.661e-06,
+    "kernels_below_10_us": 0.9516
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 8.966e-05,
+    "cost": 0.01799,
+    "gradient_inputs": 0.03307,
+    "gradient_adapter_up": 0.03188,
+    "gradient_adapter_down": 0.03096,
+    "update": 0.01043
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9999,
+    "gradient_adapter_up": 0.9995,
+    "gradient_adapter_down": 0.9996
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9876,
+    "extra_cost": 4.79e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.0,
+    "cosine": 1.0
+   },
+   "mean_loss_20_updates": 0.1661,
+   "tera_operations_per_step": 16.74
+  },
+  "together-8": {
+   "gate_failures": [
+    "gradient_inputs",
+    "gradient_adapter_down"
+   ],
+   "seconds_per_step": 0.2778,
+   "passes": [
+    0.2773,
+    0.2782
+   ],
+   "stage_seconds": {
+    "forward": 0.1026,
+    "assignment": 0.01204,
+    "backward": 0.1207
+   },
+   "preparation_seconds": 1.609,
+   "joules_per_step": 90.32,
+   "board_watts": {
+    "mean": 345.5,
+    "peak_sampled": 367.7
+   },
+   "reported_gpu_utilization_percent": 64.14,
+   "peak_memory_gb": {
+    "allocated": 32.2,
+    "reserved": 39.46
+   },
+   "profile_of_one_step": {
+    "window_seconds": 0.3145,
+    "operations": 57485,
+    "launches": 9763,
+    "graph_launches": 0,
+    "kernels": 9763,
+    "launch_call_seconds": 0.0596,
+    "kernel_seconds": 0.1549,
+    "gpu_busy_seconds": 0.1565,
+    "gpu_idle_share": 0.5023,
+    "cpu_operation_seconds": 0.2492,
+    "waits": 12,
+    "wait_seconds": 0.01078,
+    "median_kernel_seconds": 3.607e-06,
+    "kernels_below_10_us": 0.8041
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 0.0001711,
+    "cost": 0.01951,
+    "gradient_inputs": 0.05771,
+    "gradient_adapter_up": 0.03494,
+    "gradient_adapter_down": 0.03872,
+    "update": 0.01204
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9998,
+    "gradient_adapter_up": 0.9994,
+    "gradient_adapter_down": 0.9994
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9876,
+    "extra_cost": 4.309e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.1358,
+    "cosine": 0.991
+   },
+   "mean_loss_20_updates": 0.1682,
+   "tera_operations_per_step": 17.42
+  },
+  "static-8": {
+   "gate_failures": [],
+   "seconds_per_step": 0.2862,
+   "passes": [
+    0.2813,
+    0.291
+   ],
+   "stage_seconds": {
+    "forward": 0.1128,
+    "assignment": 0.01138,
+    "backward": 0.1413
+   },
+   "preparation_seconds": 0.4779,
+   "joules_per_step": 112.0,
+   "board_watts": {
+    "mean": 389.0,
+    "peak_sampled": 400.2
+   },
+   "reported_gpu_utilization_percent": 70.43,
+   "peak_memory_gb": {
+    "allocated": 32.77,
+    "reserved": 35.79
+   },
+   "profile_of_one_step": {
+    "window_seconds": 0.3323,
+    "operations": 57482,
+    "launches": 9730,
+    "graph_launches": 0,
+    "kernels": 9730,
+    "launch_call_seconds": 0.06743,
+    "kernel_seconds": 0.1922,
+    "gpu_busy_seconds": 0.1942,
+    "gpu_idle_share": 0.4157,
+    "cpu_operation_seconds": 0.2667,
+    "waits": 12,
+    "wait_seconds": 0.02186,
+    "median_kernel_seconds": 3.841e-06,
+    "kernels_below_10_us": 0.7601
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 0.0001051,
+    "cost": 0.02051,
+    "gradient_inputs": 0.03947,
+    "gradient_adapter_up": 0.03772,
+    "gradient_adapter_down": 0.02923,
+    "update": 0.01251
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9997,
+    "gradient_adapter_up": 0.9994,
+    "gradient_adapter_down": 0.9997
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9793,
+    "extra_cost": 4.79e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.1372,
+    "cosine": 0.9907
+   },
+   "mean_loss_20_updates": 0.1678,
+   "tera_operations_per_step": 23.23
+  },
+  "compiled-8": {
+   "gate_failures": [],
+   "seconds_per_step": 0.1991,
+   "passes": [
+    0.1998,
+    0.1983
+   ],
+   "stage_seconds": {
+    "forward": 0.09067,
+    "assignment": 0.01203,
+    "backward": 0.09862
+   },
+   "preparation_seconds": 10.94,
+   "joules_per_step": 85.44,
+   "board_watts": {
+    "mean": 420.2,
+    "peak_sampled": 424.3
+   },
+   "reported_gpu_utilization_percent": 81.14,
+   "peak_memory_gb": {
+    "allocated": 30.01,
+    "reserved": 32.49
+   },
+   "profile_of_one_step": {
+    "window_seconds": 0.2116,
+    "operations": 12899,
+    "launches": 4081,
+    "graph_launches": 0,
+    "kernels": 4081,
+    "launch_call_seconds": 0.0383,
+    "kernel_seconds": 0.161,
+    "gpu_busy_seconds": 0.1611,
+    "gpu_idle_share": 0.2387,
+    "cpu_operation_seconds": 0.185,
+    "waits": 12,
+    "wait_seconds": 0.05713,
+    "median_kernel_seconds": 6.372e-06,
+    "kernels_below_10_us": 0.5837
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 0.0001028,
+    "cost": 0.01392,
+    "gradient_inputs": 0.0383,
+    "gradient_adapter_up": 0.02931,
+    "gradient_adapter_down": 0.02271,
+    "update": 0.01066
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9994,
+    "gradient_adapter_up": 0.9996,
+    "gradient_adapter_down": 0.9997
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9793,
+    "extra_cost": 4.716e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.1301,
+    "cosine": 0.9916
+   },
+   "mean_loss_20_updates": 0.1653
+  },
+  "compiled-8-graphs": {
+   "gate_failures": [],
+   "seconds_per_step": 0.1948,
+   "passes": [
+    0.1954,
+    0.1943
+   ],
+   "stage_seconds": {
+    "forward": 0.08934,
+    "assignment": 0.0117,
+    "backward": 0.08946
+   },
+   "preparation_seconds": 6.927,
+   "joules_per_step": 81.2,
+   "board_watts": {
+    "mean": 419.7,
+    "peak_sampled": 422.9
+   },
+   "reported_gpu_utilization_percent": 83.76,
+   "peak_memory_gb": {
+    "allocated": 13.87,
+    "reserved": 32.33
+   },
+   "profile_of_one_step": {
+    "window_seconds": 0.1914,
+    "operations": 9003,
+    "launches": 176,
+    "graph_launches": 72,
+    "kernels": 4095,
+    "launch_call_seconds": 0.002497,
+    "kernel_seconds": 0.1557,
+    "gpu_busy_seconds": 0.1558,
+    "gpu_idle_share": 0.1865,
+    "cpu_operation_seconds": 0.1688,
+    "waits": 12,
+    "wait_seconds": 0.1214,
+    "median_kernel_seconds": 6.584e-06,
+    "kernels_below_10_us": 0.5888
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 0.0001028,
+    "cost": 0.01392,
+    "gradient_inputs": 0.0383,
+    "gradient_adapter_up": 0.02931,
+    "gradient_adapter_down": 0.02271,
+    "update": 0.01066
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9994,
+    "gradient_adapter_up": 0.9996,
+    "gradient_adapter_down": 0.9997
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9793,
+    "extra_cost": 4.716e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.1301,
+    "cosine": 0.9916
+   },
+   "mean_loss_20_updates": 0.1653
+  },
+  "static-8-cudnn": {
+   "gate_failures": [],
+   "seconds_per_step": 0.2842,
+   "passes": [
+    0.2837,
+    0.2848
+   ],
+   "stage_seconds": {
+    "forward": 0.1184,
+    "assignment": 0.01189,
+    "backward": 0.1463
+   },
+   "preparation_seconds": 2.353,
+   "joules_per_step": 107.5,
+   "board_watts": {
+    "mean": 377.4,
+    "peak_sampled": 390.5
+   },
+   "reported_gpu_utilization_percent": 65.86,
+   "peak_memory_gb": {
+    "allocated": 32.4,
+    "reserved": 34.74
+   },
+   "profile_of_one_step": {
+    "window_seconds": 0.3156,
+    "operations": 56238,
+    "launches": 9730,
+    "graph_launches": 0,
+    "kernels": 9730,
+    "launch_call_seconds": 0.06161,
+    "kernel_seconds": 0.1751,
+    "gpu_busy_seconds": 0.1775,
+    "gpu_idle_share": 0.4376,
+    "cpu_operation_seconds": 0.2453,
+    "waits": 12,
+    "wait_seconds": 0.01689,
+    "median_kernel_seconds": 3.912e-06,
+    "kernels_below_10_us": 0.7536
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 0.0001936,
+    "cost": 0.02232,
+    "gradient_inputs": 0.02664,
+    "gradient_adapter_up": 0.03506,
+    "gradient_adapter_down": 0.02423,
+    "update": 0.01291
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9998,
+    "gradient_adapter_up": 0.9994,
+    "gradient_adapter_down": 0.9997
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9876,
+    "extra_cost": 4.716e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.2957,
+    "cosine": 0.9558
+   },
+   "mean_loss_20_updates": 0.1654,
+   "tera_operations_per_step": 23.23
+  },
+  "static-8-efficient": {
+   "gate_failures": [],
+   "seconds_per_step": 0.2918,
+   "passes": [
+    0.2947,
+    0.289
+   ],
+   "stage_seconds": {
+    "forward": 0.1443,
+    "assignment": 0.01185,
+    "backward": 0.149
+   },
+   "preparation_seconds": 0.1634,
+   "joules_per_step": 113.9,
+   "board_watts": {
+    "mean": 380.6,
+    "peak_sampled": 393.1
+   },
+   "reported_gpu_utilization_percent": 66.57,
+   "peak_memory_gb": {
+    "allocated": 33.43,
+    "reserved": 36.46
+   },
+   "profile_of_one_step": {
+    "window_seconds": 0.3652,
+    "operations": 57480,
+    "launches": 9726,
+    "graph_launches": 0,
+    "kernels": 9726,
+    "launch_call_seconds": 0.07285,
+    "kernel_seconds": 0.1854,
+    "gpu_busy_seconds": 0.1873,
+    "gpu_idle_share": 0.487,
+    "cpu_operation_seconds": 0.286,
+    "waits": 12,
+    "wait_seconds": 0.01823,
+    "median_kernel_seconds": 3.788e-06,
+    "kernels_below_10_us": 0.7619
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 0.0001062,
+    "cost": 0.02052,
+    "gradient_inputs": 0.03938,
+    "gradient_adapter_up": 0.03759,
+    "gradient_adapter_down": 0.02922,
+    "update": 0.01256
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9997,
+    "gradient_adapter_up": 0.9994,
+    "gradient_adapter_down": 0.9997
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9793,
+    "extra_cost": 4.79e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.301,
+    "cosine": 0.9558
+   },
+   "mean_loss_20_updates": 0.1665,
+   "tera_operations_per_step": 23.23
+  },
+  "static-8-math": {
+   "gate_failures": [],
+   "seconds_per_step": 0.3389,
+   "passes": [
+    0.3424,
+    0.3354
+   ],
+   "stage_seconds": {
+    "forward": 0.1448,
+    "assignment": 0.01148,
+    "backward": 0.1701
+   },
+   "preparation_seconds": 0.51,
+   "joules_per_step": 137.3,
+   "board_watts": {
+    "mean": 417.2,
+    "peak_sampled": 423.4
+   },
+   "reported_gpu_utilization_percent": 82.38,
+   "peak_memory_gb": {
+    "allocated": 40.38,
+    "reserved": 42.55
+   },
+   "profile_of_one_step": {
+    "window_seconds": 0.3465,
+    "operations": 61873,
+    "launches": 10700,
+    "graph_launches": 0,
+    "kernels": 10700,
+    "launch_call_seconds": 0.06726,
+    "kernel_seconds": 0.2517,
+    "gpu_busy_seconds": 0.2536,
+    "gpu_idle_share": 0.2681,
+    "cpu_operation_seconds": 0.2748,
+    "waits": 12,
+    "wait_seconds": 0.02033,
+    "median_kernel_seconds": 4.533e-06,
+    "kernels_below_10_us": 0.7308
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 0.0001195,
+    "cost": 0.02144,
+    "gradient_inputs": 0.03396,
+    "gradient_adapter_up": 0.03373,
+    "gradient_adapter_down": 0.03358,
+    "update": 0.0107
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9998,
+    "gradient_adapter_up": 0.9995,
+    "gradient_adapter_down": 0.9996
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9793,
+    "extra_cost": 4.716e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.3033,
+    "cosine": 0.9551
+   },
+   "mean_loss_20_updates": 0.166,
+   "tera_operations_per_step": 23.21
+  },
+  "together-8-fused-optimizer": {
+   "gate_failures": [
+    "gradient_inputs",
+    "gradient_adapter_down"
+   ],
+   "seconds_per_step": 0.268,
+   "passes": [
+    0.2643,
+    0.2716
+   ],
+   "stage_seconds": {
+    "forward": 0.1109,
+    "assignment": 0.01181,
+    "backward": 0.1285
+   },
+   "preparation_seconds": 0.2292,
+   "joules_per_step": 96.37,
+   "board_watts": {
+    "mean": 343.8,
+    "peak_sampled": 369.1
+   },
+   "reported_gpu_utilization_percent": 59.76,
+   "peak_memory_gb": {
+    "allocated": 32.2,
+    "reserved": 39.33
+   },
+   "profile_of_one_step": {
+    "window_seconds": 0.3452,
+    "operations": 54485,
+    "launches": 9748,
+    "graph_launches": 0,
+    "kernels": 9748,
+    "launch_call_seconds": 0.06781,
+    "kernel_seconds": 0.1514,
+    "gpu_busy_seconds": 0.153,
+    "gpu_idle_share": 0.5567,
+    "cpu_operation_seconds": 0.2711,
+    "waits": 12,
+    "wait_seconds": 0.01086,
+    "median_kernel_seconds": 3.573e-06,
+    "kernels_below_10_us": 0.8063
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 0.0001711,
+    "cost": 0.01951,
+    "gradient_inputs": 0.05771,
+    "gradient_adapter_up": 0.03494,
+    "gradient_adapter_down": 0.03872,
+    "update": 0.01204
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9998,
+    "gradient_adapter_up": 0.9994,
+    "gradient_adapter_down": 0.9994
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9876,
+    "extra_cost": 4.309e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.321,
+    "cosine": 0.9489
+   },
+   "mean_loss_20_updates": 0.1638
+  },
+  "together-8-python-solver": {
+   "gate_failures": [
+    "gradient_inputs",
+    "gradient_adapter_down"
+   ],
+   "seconds_per_step": 0.284,
+   "passes": [
+    0.2848,
+    0.2832
+   ],
+   "stage_seconds": {
+    "forward": 0.1088,
+    "assignment": 0.01109,
+    "backward": 0.1622
+   },
+   "preparation_seconds": 0.1209,
+   "joules_per_step": 97.92,
+   "board_watts": {
+    "mean": 345.3,
+    "peak_sampled": 379.0
+   },
+   "reported_gpu_utilization_percent": 60.95,
+   "peak_memory_gb": {
+    "allocated": 32.2,
+    "reserved": 39.46
+   },
+   "profile_of_one_step": {
+    "window_seconds": 0.3231,
+    "operations": 57485,
+    "launches": 9763,
+    "graph_launches": 0,
+    "kernels": 9763,
+    "launch_call_seconds": 0.06365,
+    "kernel_seconds": 0.1537,
+    "gpu_busy_seconds": 0.1554,
+    "gpu_idle_share": 0.5191,
+    "cpu_operation_seconds": 0.2524,
+    "waits": 12,
+    "wait_seconds": 0.01056,
+    "median_kernel_seconds": 3.569e-06,
+    "kernels_below_10_us": 0.8042
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 0.0001711,
+    "cost": 0.01951,
+    "gradient_inputs": 0.05771,
+    "gradient_adapter_up": 0.03494,
+    "gradient_adapter_down": 0.03872,
+    "update": 0.01204
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9998,
+    "gradient_adapter_up": 0.9994,
+    "gradient_adapter_down": 0.9994
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9876,
+    "extra_cost": 4.309e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.1358,
+    "cosine": 0.991
+   },
+   "mean_loss_20_updates": 0.1682
+  },
+  "together-8-half-adapter": {
+   "gate_failures": [
+    "gradient_inputs",
+    "gradient_adapter_down"
+   ],
+   "seconds_per_step": 0.2734,
+   "passes": [
+    0.2739,
+    0.2729
+   ],
+   "stage_seconds": {
+    "forward": 0.1109,
+    "assignment": 0.01161,
+    "backward": 0.1374
+   },
+   "preparation_seconds": 0.2324,
+   "joules_per_step": 90.78,
+   "board_watts": {
+    "mean": 337.8,
+    "peak_sampled": 354.9
+   },
+   "reported_gpu_utilization_percent": 63.57,
+   "peak_memory_gb": {
+    "allocated": 29.5,
+    "reserved": 36.89
+   },
+   "profile_of_one_step": {
+    "window_seconds": 0.3392,
+    "operations": 58963,
+    "launches": 9345,
+    "graph_launches": 0,
+    "kernels": 9345,
+    "launch_call_seconds": 0.06599,
+    "kernel_seconds": 0.1449,
+    "gpu_busy_seconds": 0.1464,
+    "gpu_idle_share": 0.5683,
+    "cpu_operation_seconds": 0.2635,
+    "waits": 12,
+    "wait_seconds": 0.01075,
+    "median_kernel_seconds": 2.784e-06,
+    "kernels_below_10_us": 0.8652
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 5.483e-05,
+    "cost": 0.01747,
+    "gradient_inputs": 0.05048,
+    "gradient_adapter_up": 0.03794,
+    "gradient_adapter_down": 0.04226,
+    "update": 0.01118
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9998,
+    "gradient_adapter_up": 0.9993,
+    "gradient_adapter_down": 0.9993
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9876,
+    "extra_cost": 4.79e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.3303,
+    "cosine": 0.9446
+   },
+   "mean_loss_20_updates": 0.1662
+  },
+  "together-8-recompute": {
+   "gate_failures": [
+    "gradient_inputs",
+    "gradient_adapter_down"
+   ],
+   "seconds_per_step": 0.2931,
+   "passes": [
+    0.3018,
+    0.2845
+   ],
+   "stage_seconds": {
+    "forward": 0.1097,
+    "assignment": 0.01164,
+    "backward": 0.1547
+   },
+   "preparation_seconds": 0.05923,
+   "joules_per_step": 103.5,
+   "board_watts": {
+    "mean": 361.4,
+    "peak_sampled": 385.4
+   },
+   "reported_gpu_utilization_percent": 59.67,
+   "peak_memory_gb": {
+    "allocated": 32.26,
+    "reserved": 39.56
+   },
+   "profile_of_one_step": {
+    "window_seconds": 0.3504,
+    "operations": 58005,
+    "launches": 9865,
+    "graph_launches": 0,
+    "kernels": 9865,
+    "launch_call_seconds": 0.06836,
+    "kernel_seconds": 0.167,
+    "gpu_busy_seconds": 0.1686,
+    "gpu_idle_share": 0.5188,
+    "cpu_operation_seconds": 0.2743,
+    "waits": 12,
+    "wait_seconds": 0.01078,
+    "median_kernel_seconds": 3.592e-06,
+    "kernels_below_10_us": 0.7986
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 0.0001711,
+    "cost": 0.01951,
+    "gradient_inputs": 0.05771,
+    "gradient_adapter_up": 0.03494,
+    "gradient_adapter_down": 0.03872,
+    "update": 0.01204
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9998,
+    "gradient_adapter_up": 0.9994,
+    "gradient_adapter_down": 0.9994
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9876,
+    "extra_cost": 4.309e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.1358,
+    "cosine": 0.991
+   },
+   "mean_loss_20_updates": 0.1682,
+   "tera_operations_per_step": 20.59
+  },
+  "together-4": {
+   "gate_failures": [],
+   "seconds_per_step": 0.4866,
+   "passes": [
+    0.49,
+    0.4832
+   ],
+   "stage_seconds": {
+    "forward": 0.1984,
+    "assignment": 0.01364,
+    "backward": 0.2745
+   },
+   "preparation_seconds": 0.1682,
+   "joules_per_step": 111.8,
+   "board_watts": {
+    "mean": 227.9,
+    "peak_sampled": 241.6
+   },
+   "reported_gpu_utilization_percent": 35.1,
+   "peak_memory_gb": {
+    "allocated": 23.13,
+    "reserved": 25.29
+   },
+   "profile_of_one_step": {
+    "window_seconds": 0.6087,
+    "operations": 108946,
+    "launches": 20091,
+    "graph_launches": 0,
+    "kernels": 20091,
+    "launch_call_seconds": 0.1257,
+    "kernel_seconds": 0.1505,
+    "gpu_busy_seconds": 0.1524,
+    "gpu_idle_share": 0.7496,
+    "cpu_operation_seconds": 0.4838,
+    "waits": 20,
+    "wait_seconds": 0.006365,
+    "median_kernel_seconds": 2.25e-06,
+    "kernels_below_10_us": 0.8934
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 0.0001597,
+    "cost": 0.01498,
+    "gradient_inputs": 0.02557,
+    "gradient_adapter_up": 0.03354,
+    "gradient_adapter_down": 0.03139,
+    "update": 0.01187
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9999,
+    "gradient_adapter_up": 0.9995,
+    "gradient_adapter_down": 0.9995
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9876,
+    "extra_cost": 4.309e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.1174,
+    "cosine": 0.9931
+   },
+   "mean_loss_20_updates": 0.1661,
+   "tera_operations_per_step": 14.51
+  },
+  "together-2": {
+   "gate_failures": [],
+   "seconds_per_step": 0.9911,
+   "passes": [
+    0.9985,
+    0.9838
+   ],
+   "stage_seconds": {
+    "forward": 0.3987,
+    "assignment": 0.01655,
+    "backward": 0.5614
+   },
+   "preparation_seconds": 0.2416,
+   "joules_per_step": 176.1,
+   "board_watts": {
+    "mean": 172.5,
+    "peak_sampled": 180.7
+   },
+   "reported_gpu_utilization_percent": 26.52,
+   "peak_memory_gb": {
+    "allocated": 18.57,
+    "reserved": 19.42
+   },
+   "profile_of_one_step": {
+    "window_seconds": 1.463,
+    "operations": 211872,
+    "launches": 39734,
+    "graph_launches": 0,
+    "kernels": 39734,
+    "launch_call_seconds": 0.3238,
+    "kernel_seconds": 0.1865,
+    "gpu_busy_seconds": 0.1893,
+    "gpu_idle_share": 0.8706,
+    "cpu_operation_seconds": 1.189,
+    "waits": 36,
+    "wait_seconds": 0.007706,
+    "median_kernel_seconds": 1.87e-06,
+    "kernels_below_10_us": 0.9366
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 0.0001415,
+    "cost": 0.01294,
+    "gradient_inputs": 0.03469,
+    "gradient_adapter_up": 0.03015,
+    "gradient_adapter_down": 0.02797,
+    "update": 0.01147
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9999,
+    "gradient_adapter_up": 0.9996,
+    "gradient_adapter_down": 0.9997
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9876,
+    "extra_cost": 4.716e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.3421,
+    "cosine": 0.9441
+   },
+   "mean_loss_20_updates": 0.1663,
+   "tera_operations_per_step": 14.51
+  },
+  "together-1": {
+   "gate_failures": [],
+   "seconds_per_step": 1.876,
+   "passes": [
+    1.854,
+    1.899
+   ],
+   "stage_seconds": {
+    "forward": 0.8043,
+    "assignment": 0.0241,
+    "backward": 1.13
+   },
+   "preparation_seconds": 0.3282,
+   "joules_per_step": 299.7,
+   "board_watts": {
+    "mean": 151.8,
+    "peak_sampled": 156.0
+   },
+   "reported_gpu_utilization_percent": 20.62,
+   "peak_memory_gb": {
+    "allocated": 16.16,
+    "reserved": 16.93
+   },
+   "profile_of_one_step": {
+    "window_seconds": 2.468,
+    "operations": 414774,
+    "launches": 79136,
+    "graph_launches": 0,
+    "kernels": 79136,
+    "launch_call_seconds": 0.5261,
+    "kernel_seconds": 0.2785,
+    "gpu_busy_seconds": 0.2812,
+    "gpu_idle_share": 0.8861,
+    "cpu_operation_seconds": 2.001,
+    "waits": 68,
+    "wait_seconds": 0.005052,
+    "median_kernel_seconds": 1.645e-06,
+    "kernels_below_10_us": 0.9528
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 9.538e-05,
+    "cost": 0.01799,
+    "gradient_inputs": 0.03304,
+    "gradient_adapter_up": 0.03188,
+    "gradient_adapter_down": 0.03096,
+    "update": 0.01048
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9999,
+    "gradient_adapter_up": 0.9995,
+    "gradient_adapter_down": 0.9995
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9876,
+    "extra_cost": 4.79e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.3085,
+    "cosine": 0.9544
+   },
+   "mean_loss_20_updates": 0.1669,
+   "tera_operations_per_step": 14.06
+  },
+  "compiled-8-whole": {
+   "gate_failures": [
+    "gradient_inputs"
+   ],
+   "seconds_per_step": 0.1977,
+   "passes": [
+    0.1979,
+    0.1975
+   ],
+   "stage_seconds": {
+    "forward": 0.09427,
+    "assignment": 0.01227,
+    "backward": 0.09267
+   },
+   "preparation_seconds": 63.23,
+   "joules_per_step": 84.26,
+   "board_watts": {
+    "mean": 419.7,
+    "peak_sampled": 423.7
+   },
+   "reported_gpu_utilization_percent": 79.76,
+   "peak_memory_gb": {
+    "allocated": 29.98,
+    "reserved": 32.41
+   },
+   "profile_of_one_step": {
+    "window_seconds": 0.1999,
+    "operations": 12212,
+    "launches": 3961,
+    "graph_launches": 0,
+    "kernels": 3961,
+    "launch_call_seconds": 0.04259,
+    "kernel_seconds": 0.1516,
+    "gpu_busy_seconds": 0.1516,
+    "gpu_idle_share": 0.2414,
+    "cpu_operation_seconds": 0.1779,
+    "waits": 12,
+    "wait_seconds": 0.06749,
+    "median_kernel_seconds": 7.015e-06,
+    "kernels_below_10_us": 0.5738
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 7.394e-05,
+    "cost": 0.01392,
+    "gradient_inputs": 0.04239,
+    "gradient_adapter_up": 0.02785,
+    "gradient_adapter_down": 0.0225,
+    "update": 0.01077
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9992,
+    "gradient_adapter_up": 0.9996,
+    "gradient_adapter_down": 0.9997
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9793,
+    "extra_cost": 4.716e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.1864,
+    "cosine": 0.9829
+   },
+   "mean_loss_20_updates": 0.1674
+  },
+  "compiled-8-autotune": {
+   "gate_failures": [],
+   "seconds_per_step": 0.1946,
+   "passes": [
+    0.1946,
+    0.1946
+   ],
+   "stage_seconds": {
+    "forward": 0.0892,
+    "assignment": 0.01198,
+    "backward": 0.08869
+   },
+   "preparation_seconds": 129.1,
+   "joules_per_step": 82.4,
+   "board_watts": {
+    "mean": 420.2,
+    "peak_sampled": 423.1
+   },
+   "reported_gpu_utilization_percent": 83.0,
+   "peak_memory_gb": {
+    "allocated": 13.87,
+    "reserved": 31.38
+   },
+   "profile_of_one_step": {
+    "window_seconds": 0.1925,
+    "operations": 9003,
+    "launches": 176,
+    "graph_launches": 72,
+    "kernels": 3739,
+    "launch_call_seconds": 0.00413,
+    "kernel_seconds": 0.1523,
+    "gpu_busy_seconds": 0.1524,
+    "gpu_idle_share": 0.2087,
+    "cpu_operation_seconds": 0.1674,
+    "waits": 12,
+    "wait_seconds": 0.1146,
+    "median_kernel_seconds": 7.74e-06,
+    "kernels_below_10_us": 0.5496
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 0.0001137,
+    "cost": 0.01377,
+    "gradient_inputs": 0.02792,
+    "gradient_adapter_up": 0.03405,
+    "gradient_adapter_down": 0.02624,
+    "update": 0.01025
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9997,
+    "gradient_adapter_up": 0.9995,
+    "gradient_adapter_down": 0.9997
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9833,
+    "extra_cost": 1.842e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.2099,
+    "cosine": 0.978
+   },
+   "mean_loss_20_updates": 0.1666
+  },
+  "combined": {
+   "gate_failures": [],
+   "seconds_per_step": 0.5512,
+   "passes": [
+    0.5648,
+    0.5376
+   ],
+   "stage_seconds": {
+    "forward": 0.2258,
+    "assignment": 0.01425,
+    "backward": 0.2923
+   },
+   "preparation_seconds": 0.0,
+   "joules_per_step": 117.1,
+   "board_watts": {
+    "mean": 216.1,
+    "peak_sampled": 228.0
+   },
+   "reported_gpu_utilization_percent": 35.14,
+   "peak_memory_gb": {
+    "allocated": 23.13,
+    "reserved": 25.29
+   },
+   "profile_of_one_step": {
+    "window_seconds": 0.6901,
+    "operations": 108946,
+    "launches": 20091,
+    "graph_launches": 0,
+    "kernels": 20091,
+    "launch_call_seconds": 0.1452,
+    "kernel_seconds": 0.1504,
+    "gpu_busy_seconds": 0.1517,
+    "gpu_idle_share": 0.7802,
+    "cpu_operation_seconds": 0.5371,
+    "waits": 20,
+    "wait_seconds": 0.007307,
+    "median_kernel_seconds": 2.244e-06,
+    "kernels_below_10_us": 0.894
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 0.0001597,
+    "cost": 0.01498,
+    "gradient_inputs": 0.02557,
+    "gradient_adapter_up": 0.03354,
+    "gradient_adapter_down": 0.03139,
+    "update": 0.01187
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9999,
+    "gradient_adapter_up": 0.9995,
+    "gradient_adapter_down": 0.9995
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9876,
+    "extra_cost": 4.309e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.1174,
+    "cosine": 0.9931
+   },
+   "mean_loss_20_updates": 0.1661
+  },
+  "combined-half-adapter": {
+   "gate_failures": [],
+   "seconds_per_step": 0.5387,
+   "passes": [
+    0.5396,
+    0.5378
+   ],
+   "stage_seconds": {
+    "forward": 0.2106,
+    "assignment": 0.01443,
+    "backward": 0.2799
+   },
+   "preparation_seconds": 0.2129,
+   "joules_per_step": 113.3,
+   "board_watts": {
+    "mean": 208.7,
+    "peak_sampled": 215.1
+   },
+   "reported_gpu_utilization_percent": 34.27,
+   "peak_memory_gb": {
+    "allocated": 21.82,
+    "reserved": 24.05
+   },
+   "profile_of_one_step": {
+    "window_seconds": 0.6579,
+    "operations": 111902,
+    "launches": 19360,
+    "graph_launches": 0,
+    "kernels": 19360,
+    "launch_call_seconds": 0.1373,
+    "kernel_seconds": 0.1398,
+    "gpu_busy_seconds": 0.1412,
+    "gpu_idle_share": 0.7855,
+    "cpu_operation_seconds": 0.5233,
+    "waits": 20,
+    "wait_seconds": 0.005958,
+    "median_kernel_seconds": 1.993e-06,
+    "kernels_below_10_us": 0.9116
+   },
+   "error_against_float32_fixed_assignments": {
+    "loss": 0.0001612,
+    "cost": 0.01689,
+    "gradient_inputs": 0.03938,
+    "gradient_adapter_up": 0.03684,
+    "gradient_adapter_down": 0.03198,
+    "update": 0.01133
+   },
+   "cosine_against_float32_fixed_assignments": {
+    "gradient_inputs": 0.9999,
+    "gradient_adapter_up": 0.9994,
+    "gradient_adapter_down": 0.9995
+   },
+   "free_assignments": {
+    "equal_to_float32": 0.9917,
+    "extra_cost": 2.861e-05
+   },
+   "movement_against_reference_after_20_updates": {
+    "relative_distance": 0.1444,
+    "cosine": 0.9895
+   },
+   "mean_loss_20_updates": 0.1655
+  },
+  "static-8-flash": {
+   "error": "unsupported configuration",
+   "text": "No available kernel. Aborting execution.",
+   "reason_given_by_pytorch": "Flash Attention does not support non-null attn_mask."
+  }
+ }
+}

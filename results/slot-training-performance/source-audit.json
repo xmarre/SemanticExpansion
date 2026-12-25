@@ -1,0 +1,39 @@
+{
+ "note": "Counted on a CPU with tiny random models of the same layer structure (36 encoder layers, rank 16, 8 categories, 32 seeds, bfloat16). Views are left out. One operation is about one GPU kernel in eager execution. These are no GPU measurements.",
+ "operations_per_batch": {
+  "reference": 72584,
+  "together-1": 71204,
+  "together-2": 35702,
+  "together-4": 17671,
+  "together-8": 8727,
+  "together-8-recompute": 8829,
+  "static-8": 8726,
+  "together-8-half-adapter": 8762
+ },
+ "solver_milliseconds": {
+  "30x3": {
+   "python": 1.84,
+   "scipy": 0.015
+  },
+  "30x5": {
+   "python": 1.454,
+   "scipy": 0.02
+  },
+  "32x8": {
+   "python": 1.408,
+   "scipy": 0.023
+  },
+  "24x12": {
+   "python": 0.804,
+   "scipy": 0.017
+  },
+  "32x16": {
+   "python": 1.298,
+   "scipy": 0.026
+  },
+  "19x19": {
+   "python": 0.55,
+   "scipy": 0.012
+  }
+ }
+}
