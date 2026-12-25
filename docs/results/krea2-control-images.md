@@ -106,6 +106,8 @@ The assumption that **appending** a specific state is enough is now doubtful for
 
 ## Smallest decisive next experiment
 
+**Done, [result](krea2-mask-images.md):** with the category rows masked, 5 of 8 kinds are recognizable against 2, and most generic parts disappear.
+
 **16 images, not authorized.** Same eight kinds, seed 2111 and settings, about 2.5 GPU minutes, limit 4. No training, no download.
 
 - **Eight images from the bare name**, `a <name>`, without the category phrase. They show whether Krea 2 draws the kind here at all.

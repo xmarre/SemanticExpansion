@@ -1,6 +1,6 @@
 # Protocol: do the separate category words mix generic parts into a specific kind?
 
-**Status: fixed before the first image.** Plan: [`mask-images.json`](../../experiments/mask-images.json). Code: `semantic_expansion/slots/mask_images.py`. One run, 16 Turbo images, at most 4 GPU minutes with loading (the runner stops at 3.7). No training. 25 reserved categories stay unread. The supplied names are an oracle control and no part of a runtime method. Complete removal of the category is a diagnosis only.
+**Status: done, [result](../results/krea2-mask-images.md). Fixed before the first image.** Plan: [`mask-images.json`](../../experiments/mask-images.json). Code: `semantic_expansion/slots/mask_images.py`. One run, 16 Turbo images, at most 4 GPU minutes with loading (the runner stops at 3.7). No training. 25 reserved categories stay unread. The supplied names are an oracle control and no part of a runtime method. Complete removal of the category is a diagnosis only.
 
 ## Question
 
