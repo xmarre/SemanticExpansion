@@ -72,6 +72,22 @@ No arm differs clearly from temperature 1.5 (category directions +0.3 kinds [−
 
 What remains different from temperature: one seed gives one stable preference. This is useful for a semantic seed, but random directions give it too.
 
+## Which categories change
+
+Exploratory, from the saved scores, means of the three arms, rank correlations over 24 categories with 95% intervals ([values](../../results/krea2-encoder-choice/susceptibility.json)):
+
+| | Margin first to second | Entropy | Plausible valid alternatives (at least 3%) |
+|---|---|---|---|
+| Any other highest answer | −0.82 [−0.92, −0.67] | 0.82 [0.63, 0.93] | 0.39 [−0.03, 0.71] |
+| Valid other highest answer | −0.37 [−0.74, 0.06] | 0.31 [−0.09, 0.69] | **0.67 [0.46, 0.83]** |
+| Committed valid other answer | −0.12 [−0.50, 0.24] | −0.02 [−0.38, 0.36] | **0.50 [0.17, 0.73]** |
+
+**Uncertainty predicts that something changes, not that the change is valid.** Useful changes need valid alternatives that the encoder already holds with some probability.
+
+**Categories need very different strengths** for the same divergence of 0.25 bits: 0.16 to 0.99 of the state length for category directions, 0.42 to 1.5 for random ones. High entropy needs less (correlation −0.58 to −0.73). So entropy can serve as a rough control signal for the *strength*. The divergence itself can be measured at runtime for one extra pass and is more direct. Neither tells whether the result is valid. Only one strength was scored, so the effect of strength on validity within a category is open. Seeds with another highest answer had a mean divergence of 0.48 bits, the others 0.14.
+
+By type, disjunctions change as often as the rest (0.41) but rarely with a committed valid answer (0.04 against 0.12 to 0.16).
+
 ## The control with known answers
 
 The state came from the same request with the hint `The member is <kind>.` and replaced the state of the plain request.

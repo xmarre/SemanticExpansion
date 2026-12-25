@@ -119,15 +119,16 @@ class Site:
         return answers
 
     @torch.no_grad()
-    def score(self, logits, cache, items: Sequence[Sequence[int]], heats: Sequence[float] = (1.0,), batch: int = 1024) -> torch.Tensor:
-        """Log probability of every complete answer with its end, ``(states, items, heats)``."""
+    def score(self, logits, cache, items: Sequence[Sequence[int]], heats: Sequence[float] = (1.0,), batch: int = 1024, pairs: torch.Tensor | None = None) -> torch.Tensor:
+        """Log probability of every complete answer with its end, ``(states, items, heats)``. Only of ``pairs`` (state, item) if given."""
         states, longest = len(logits), max(map(len, items))
         heat = torch.tensor(heats, device=self.device)
         ids = torch.tensor([[*i, *[0] * (longest - len(i))] for i in items], device=self.device)
         count = torch.tensor([len(i) for i in items], device=self.device)
         first = torch.stack([(logits / h).log_softmax(-1)[:, ids[:, 0]] for h in heat], -1)
         out = torch.zeros(states, len(items), len(heats), device=self.device)
-        pairs = torch.cartesian_prod(torch.arange(states, device=self.device), torch.arange(len(items), device=self.device))
+        if pairs is None:
+            pairs = torch.cartesian_prod(torch.arange(states, device=self.device), torch.arange(len(items), device=self.device))
         # Short answers go together, so a long one does not lengthen all rows.
         pairs = pairs[count[pairs[:, 1]].argsort(stable=True)]
         for part in pairs.split(batch):

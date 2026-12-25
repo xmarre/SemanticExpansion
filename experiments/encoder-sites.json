@@ -1,0 +1,18 @@
+{
+ "categories": [1, 101, 149, 353, 446, 465, 656, 772, 776, 777, 1051, 1120, 511, 516, 539, 542, 544, 545, 547, 548, 552, 570, 575, 580],
+ "seed": 20251234,
+ "wording_categories": 16,
+ "generic_listed": 0.25,
+ "kinds": 4,
+ "points": [0, 2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35],
+ "answer_tokens": 12,
+ "rule": {"carries": 0.5, "gain": 0.25, "valid": 0.8, "divergence_ratio": 1.25},
+ "rank": 32,
+ "direction_categories": 300,
+ "seeds": 24,
+ "draws": 4,
+ "compare_draws": 64,
+ "factors": [0.05, 0.1, 0.2, 0.3, 0.45, 0.65, 0.9, 1.3],
+ "divergence": 0.25,
+ "committed": 0.5
+}
