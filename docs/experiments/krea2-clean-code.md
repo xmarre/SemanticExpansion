@@ -66,6 +66,10 @@ Controls: random residuals at the angle of each arm, the linear map's point, exa
 
 For an arm that reaches the gate, the same half of the exact codes is asked on near and far categories.
 
+## Added after the result: do the flows know unseen kinds?
+
+Exploratory, on the CPU, with the saved flows. States are made from *real* codes of listed kinds as in the training (`x_t = (1 − t) noise + t target`, t = 0.25, 0.5, 0.75) and then finished by each flow. Here the choice is already in the state. If a flow finishes trained kinds but not unseen ones, it has learned single kinds and no general way to a kind. Comparison: the state itself, and the best forecast under one normal cloud, which knows common directions of change and no kind.
+
 ## Limits
 
 One seed. The parameterization and the weight of the times change together. The categories were used before. Nothing here says what an image shows.

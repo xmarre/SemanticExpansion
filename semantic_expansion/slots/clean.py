@@ -2,6 +2,7 @@
 
 ``train``: two matched flows, with stored and with neutral codes as targets, then the evaluation. Stored states only.
 ``evaluate``: the evaluation again from the saved flows, on any device.
+``probe``: noisy states of real kinds, finished by the saved flows. No encoder and no training, on any device.
 ``draw`` and ``judge``: a reading of the answers without their source. CPU.
 The analytical reference knows the targets of a training prompt. It is a diagnostic and no selector.
 Protocol: ``docs/experiments/krea2-clean-code.md``.
@@ -342,6 +343,47 @@ def conclude(stored: float, neutral_: float, oracle: float, needed: float) -> st
     return "no learned flow decides, and the analytical reference does not either"
 
 
+# Do the learned flows know a kind that they never saw, once the state already points to it?
+
+
+def gaussian(targets: torch.Tensor) -> Callable[[torch.Tensor, float], torch.Tensor]:
+    """The best forecast if the standardized targets were one normal cloud. It knows directions of common change and no kind."""
+    value, vector = torch.linalg.eigh((targets.T @ targets).double() / len(targets))
+    value, vector = value.clamp_min(0).float(), vector.float()
+    return lambda y, t: ((y @ vector) * (t * value / (t**2 * value + (1 - t) ** 2))) @ vector.T
+
+
+@torch.no_grad()
+def probe(arms: Arms, refs: References, groups: Mapping[str, Sequence[int]], models: Mapping[str, choice.Flow], open_rows: torch.Tensor, times: Sequence[float] = (0.25, 0.5, 0.75), seeds: int = 16) -> dict:
+    """States made from real listed kinds, as in the training, then finished by each flow. No answer of a selector takes part."""
+    d, out = arms.d, defaultdict(lambda: defaultdict(dict))
+    listed = open_rows[d.is_listed[d.category[open_rows], d.number[open_rows]]]
+    parts = arms.settings.flow_parts
+    for name, model in models.items():
+        simple = gaussian((arms.ways_of[name] - model.mean) / model.std)
+        for split, chosen in groups.items():
+            g = torch.Generator(d.device).manual_seed(4)
+            mine = [listed[d.category[listed] == c] for c in chosen]
+            pick = torch.stack([r[torch.randint(len(r), (seeds,), generator=g, device=d.device)] for r in mine])
+            at = torch.tensor(chosen, device=d.device)
+            anchor = arms.place_anchor[at]
+            goal = (arms.targets[name][pick] - anchor[:, None] - model.mean) / model.std
+            predict, own, known = learned(model, d.place[at]), d.number[pick].flatten(), d.known[d.number[pick]].flatten()
+            for t in times:
+                y = (1 - t) * torch.randn(goal.shape, generator=g, device=d.device) + t * goal
+                x = y
+                for j in range(round(t * parts), parts):
+                    x = x + (predict(x, j / parts) - x) / (1 - j / parts) / parts
+                row = {}
+                for who, v in (("state itself", y / t), ("one normal cloud", simple(y, t)), ("learned forecast", predict(y, t)), ("learned flow to the end", x)):
+                    code = to_code(v, model, anchor).flatten(0, 1)
+                    answer = refs.answers(code)
+                    right, clear = answer["kind"] == own, answer["ratio"] <= CLEAR
+                    row[who] = {"same kind": share(right), "same kind and clear": share(right & clear), "median ratio": round(float(answer["ratio"].median()), 4), "error": round(float((v - goal).square().mean()), 4), "same kind and clear, trained kinds": share((right & clear)[known]), "same kind and clear, never trained kinds": share((right & clear)[~known])}
+                out[name][split][str(t)] = row
+    return out
+
+
 # Run
 
 
@@ -388,6 +430,11 @@ def run(args, settings: choice.Settings) -> int:
             log("flows trained and saved")
         flows = torch.load(store, weights_only=True, map_location=device)
         result["best step"] = flows["step"]
+        if args.command == "probe":
+            models = {SAVED: trial.model(SAVED, saved["last"][residual.RESIDUAL])} | {n: trial.model(n, flows["last"][n]) for n in (STORED, NEUTRAL)}
+            result["states of real kinds"] = probe(trial, refs, groups, models, old.open.nonzero()[:, 0])
+            log("end")
+            return 0
         evaluate(args, trial, refs, old, groups, flows, saved, result, log, lambda s: clock.need(s) if args.command == "train" else None)
     except learned_feedback.OutOfTime:
         result["stopped"] = "the time limit"
@@ -487,7 +534,7 @@ def judge(rows: Sequence[Mapping], label: Mapping[tuple[int, str], str]) -> dict
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("train", "evaluate", "draw", "judge"))
+    parser.add_argument("command", choices=("train", "evaluate", "probe", "draw", "judge"))
     for name in ("base", "widths", "flows", "references"):
         parser.add_argument(f"--{name}", type=Path)
     parser.add_argument("--earlier", type=Path, default=neutral.FOLDER / "answers.json")
@@ -498,7 +545,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     args.hidden = None
     args.out.mkdir(parents=True, exist_ok=True)
-    if args.command in ("train", "evaluate"):
+    if args.command in ("train", "evaluate", "probe"):
         return run(args, choice.load_plan())
     entries = relations.load(relations.ENTRIES)
     known = residual.read(neutral.FOLDER, "blind-kinds.txt", "letters-kinds.txt") | neutral.letters_so_far()

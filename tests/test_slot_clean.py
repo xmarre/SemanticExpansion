@@ -84,6 +84,10 @@ def test_complete_run(tmp_path, monkeypatch):
     assert best["32 steps" if SMALL.flow_parts == 32 else f"{SMALL.flow_parts} steps"]["listed"] > 0.95 and set(result["approximation"]) == {clean.SAVED, clean.STORED, clean.NEUTRAL}
     args.command = "evaluate"
     assert clean.run(args, SMALL) == 0 and json.loads((args.out / "evaluate.json").read_text())["gate"] == result["gate"]
+    args.command = "probe"
+    assert clean.run(args, SMALL) == 0
+    found = json.loads((args.out / "probe.json").read_text())["states of real kinds"][clean.STORED]
+    assert found["near"]["0.75"]["state itself"]["same kind"] > found["near"]["0.25"]["state itself"]["same kind"] and set(found) == set(choice.SPLITS)
     answers = json.loads((args.out / "answers.json").read_text())
     entries = [{"prompt": e.prompt, "split": e.split, "names": e.names} for e in s.entries]
     places = set(d.of("near", 0) + d.of("far", 0)) - hidden
@@ -98,3 +102,11 @@ def test_verdicts_exclude_each_other():
     c = clean.conclude
     assert len({c(0.4, 0, 1, 0.37), c(0.1, 0.4, 1, 0.37), c(0.1, 0.1, 1, 0.37), c(0.1, 0.1, 0.1, 0.37)}) == 4
     assert len(residual.reserved(relations.load(relations.ENTRIES))) == 25
+
+
+def test_the_normal_cloud_is_the_linear_forecast():
+    x = torch.randn(20000, 3, generator=torch.Generator().manual_seed(0)) * torch.tensor([2.0, 1.0, 0.1])
+    y = 0.5 * torch.randn_like(x) + 0.5 * x
+    made = clean.gaussian(x)(y, 0.5)
+    fitted = torch.linalg.lstsq(y, x).solution
+    assert float((made - y @ fitted).square().mean()) < 1e-3
