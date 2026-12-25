@@ -143,7 +143,7 @@ def count_forecast(s: learned_feedback.States, inputs: torch.Tensor, plan: Mappi
 # Images
 
 
-def draw(sampler, jobs: Sequence[Mapping], run_dir: Path, budget, log: Callable[[str], None]) -> int:
+def draw(sampler, jobs: Sequence[Mapping], run_dir: Path, budget, log: Callable[[str], None], run_id: str = RUN_ID) -> int:
     """One batch for each job. A job holds the prompt, the seed and its arms with their rows and, if given, closing rows."""
     (run_dir / "images").mkdir(parents=True, exist_ok=True)
     total, done, tail = sum(len(j["arms"]) for j in jobs), 0, sampler.text.prompt_template_encode_num_suffix_tokens
@@ -170,7 +170,7 @@ def draw(sampler, jobs: Sequence[Mapping], run_dir: Path, budget, log: Callable[
         finite, images = latents.isfinite().flatten(1).all(1).tolist(), sampler.decoder.decode(latents.nan_to_num(), sampler.config)
         found = []
         for i, (key, image, ok) in enumerate(zip(names, images, finite)):
-            row = {"schema_version": "1.0", "image_id": f"{RUN_ID}.{key}.s{seed}", "run_id": RUN_ID, "prompt_id": key, "seed": seed, "status": "ok" if ok else "failed", "failure": None if ok else "non-finite output",
+            row = {"schema_version": "1.0", "image_id": f"{run_id}.{key}.s{seed}", "run_id": run_id, "prompt_id": key, "seed": seed, "status": "ok" if ok else "failed", "failure": None if ok else "non-finite output",
                    "path": None, "sha256": None, "batch_id": f"batch.{names[0]}.s{seed}", "batch_size": len(names), "batch_index": i, "wall_time_s": round(time.monotonic() - began, 4)}  # fmt: skip
             if ok:
                 path = Path("images") / f"{key}.s{seed}.png"
