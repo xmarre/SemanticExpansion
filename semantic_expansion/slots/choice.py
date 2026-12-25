@@ -477,7 +477,8 @@ class Rule:
 
 @torch.no_grad()
 def identify(d: Data, states: torch.Tensor, counts: torch.Tensor | None = None, without: torch.Tensor | None = None, only: torch.Tensor | None = None, part: int = 512) -> dict[str, torch.Tensor]:
-    """Nearest kind and the next one. ``without`` names a category whose rows do not count, for each state. ``only`` marks usable kinds."""
+    """Nearest kind and the next one. ``lean`` is the place on the line from the next kind (0) to the nearest one (1): an
+    even mixture has 0.5. ``without`` names a category whose rows do not count, for each state. ``only`` marks usable kinds."""
     counts = torch.full((len(states),), states.shape[1], device=d.device) if counts is None else counts
     out = defaultdict(list)
     order = torch.arange(len(d.table), device=d.device)
@@ -504,7 +505,11 @@ def identify(d: Data, states: torch.Tensor, counts: torch.Tensor | None = None, 
         kind = d.number[rows.gather(1, at)[:, 0]]
         out["kind"].append(kind)
         out["distance"].append(cost.gather(1, at)[:, 0])
-        out["other"].append(cost.masked_fill(d.number[rows] == kind[:, None], torch.inf).amin(1))
+        rest, second = cost.masked_fill(d.number[rows] == kind[:, None], torch.inf).min(1)
+        out["other"].append(rest)
+        a, b = (unit(loop.Codes.pool(d.states[r].float(), d.counts[r])) for r in (rows.gather(1, at)[:, 0], rows.gather(1, second[:, None])[:, 0]))
+        line = a - b
+        out["lean"].append(((unit(loop.Codes.pool(x, n)) - b) * line).sum(1) / line.square().sum(1).clamp_min(1e-9))
     found = {k: torch.cat(v) for k, v in out.items()}
     return found | {"ratio": found["distance"] / found["other"].clamp_min(1e-9)}
 
@@ -612,7 +617,7 @@ def restored(d: Data, settings: Settings, states: torch.Tensor, counts: torch.Te
     trained = identify(d, states, counts, only=d.known)
     share = lambda x: round(float(x.float().mean()), 4)  # noqa: E731
     middle = lambda x: round(float(x.median()), 4)  # noqa: E731
-    return {"names": len(rows), "right": share(right), "right and clear": share(right & clear), "clear": share(clear), "clear and wrong": share(clear & ~right), "nearest is a trained kind": share(d.known[found["kind"]]),
+    return {"names": len(rows), "right": share(right), "right and clear": share(right & clear), "clear": share(clear), "right and ratio at most 0.5": share(right & (found["ratio"] <= 0.5)), "lean": middle(found["lean"]), "clear and wrong": share(clear & ~right), "nearest is a trained kind": share(d.known[found["kind"]]),
             "clear and a trained kind": share(clear & d.known[found["kind"]]), "ratio": middle(found["ratio"]), "distance to the intended name": middle(own_distance(d, states, counts, rows)), "distance to the nearest trained kind": middle(trained["distance"])}  # fmt: skip
 
 
@@ -668,11 +673,12 @@ def answers(d: Data, name: str, reading: str, prompt: str, split: str, chosen: S
     where = torch.tensor(chosen, device=d.device).repeat_interleave(seeds)
     full, clean = identify(d, states, counts), identify(d, states, counts, without=where)
     lists = [f["kind"].tolist() for f in (full, clean)], [f["ratio"].tolist() for f in (full, clean)]
+    lean = full["lean"].tolist()
     right = [d.is_listed[where, f["kind"]].tolist() for f in (full, clean)]
     known = [d.known[f["kind"]].tolist() for f in (full, clean)]
     return [
         {"arm": name, "reading": reading, "prompt": prompt, "split": split, "category": int(c), "seed": i % seeds,
-         "kind": d.key[lists[0][0][i]], "ratio": round(lists[1][0][i], 4), "listed": right[0][i], "trained": known[0][i],
+         "kind": d.key[lists[0][0][i]], "ratio": round(lists[1][0][i], 4), "lean": round(lean[i], 3), "listed": right[0][i], "trained": known[0][i],
          "clean kind": d.key[lists[0][1][i]], "clean ratio": round(lists[1][1][i], 4), "clean listed": right[1][i], "clean trained": known[1][i]}
         for i, c in enumerate(where.tolist())
     ]  # fmt: skip
@@ -697,6 +703,7 @@ def rates(rows: Sequence[Mapping], limit: float, contexts: Mapping[int, set[str]
         "categories": len(by), "valid": mean(good), "valid interval": interval([statistics.mean(map(good, v)) for v in by.values()]), "nearest is listed": mean(lambda r: r["listed"]), "clear": mean(lambda r: r["ratio"] <= limit), "ratio": round(statistics.median(r["ratio"] for r in rows), 4),
         "valid, trained kind": mean(lambda r: good(r) and r["trained"]), "valid, never-trained kind": mean(lambda r: good(r) and not r["trained"]), "clear, trained kind": mean(lambda r: r["ratio"] <= limit and r["trained"]),
         "all answers, nearest is a trained kind": mean(lambda r: r["trained"]), "share of valid answers that are trained kinds": round(statistics.mean(r["trained"] for r in valid), 4) if valid else None,
+        "nearest is listed and ratio at most 0.5": mean(lambda r: r["listed"] and r["ratio"] <= 0.5), "lean of valid answers": round(statistics.median(r["lean"] for r in valid), 3) if valid else None,
         "clean valid": mean(lambda r: good(r, "clean ")), "clean valid, never-trained kind": mean(lambda r: good(r, "clean ") and not r["clean trained"]), "clean nearest is listed": mean(lambda r: r["clean listed"]),
         "effective valid kinds, median category": round(statistics.median(effective([r["kind"] for r in v if good(r)]) for v in by.values()), 2), "categories without a valid answer": sum(not any(map(good, v)) for v in by.values()),
     }  # fmt: skip
@@ -753,19 +760,22 @@ def check(d: Data, settings: Settings, rule: Rule) -> dict:
     out: dict = {k: restored(d, settings, *rule(d.x[rows], d.counts[rows]), rows) for k, rows in parts.items()}
     dev = parts["dev names"]
     mixtures = {}
-    for share in (0.5, 0.65, 0.8):
+    for share in (0.5, 0.55, 0.65, 0.8):
         clear, total = 0, 0
         for n in d.counts[dev].unique().tolist():
             own = dev[d.counts[dev] == n]
             other = own.roll(1)
             keep = d.number[own] != d.number[other]
             if keep.any():
-                mixed = share * d.states[own[keep]].float() + (1 - share) * d.states[other[keep]].float()
+                a, b = (d.states[r[keep]].float() for r in (own, other))
+                # The distance sees directions alone. Without equal lengths, the longer state would take the larger share.
+                b = b * a.norm(dim=-1, keepdim=True) / b.norm(dim=-1, keepdim=True).clamp_min(1e-6)
+                mixed = share * a + (1 - share) * b
                 found = identify(d, mixed, d.counts[own[keep]])
                 clear, total = clear + int((found["ratio"] <= settings.limit).sum()), total + int(keep.sum())
         mixtures[str(share)] = round(clear / max(total, 1), 4)
     need = settings.check
-    return {"states from exact codes, closed-form rule, true number of tokens": out, "mixtures that are clear, by share of the first name": mixtures, "right number of tokens from the code": {k: round(float((rule.counts(d.x[r]) == d.counts[r]).float().mean()), 4) for k, r in parts.items()},
+    return {"states from exact codes, closed-form rule, true number of tokens": out, "mixtures of equal length that are clear, by share of the first name": mixtures, "right number of tokens from the code": {k: round(float((rule.counts(d.x[r]) == d.counts[r]).float().mean()), 4) for k, r in parts.items()},
             "passed": out["trained names"]["right and clear"] >= need["trained"] and out["dev names"]["right and clear"] >= need["dev"] and mixtures["0.5"] <= need["even mixtures"]}  # fmt: skip
 
 

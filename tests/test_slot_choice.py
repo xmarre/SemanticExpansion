@@ -88,6 +88,7 @@ def test_nearest_kinds_skip_the_rows_of_a_prompt():
     rows = (d.category == d.of("near", 0)[0]).nonzero()[:, 0]
     found = choice.identify(d, d.states[rows], d.counts[rows])
     assert (found["kind"] == d.number[rows]).all() and float(found["ratio"].max()) < 0.01
+    assert torch.allclose(found["lean"], torch.ones(len(rows)), atol=1e-3)
     clean = choice.identify(d, d.states[rows], d.counts[rows], without=d.category[rows])
     assert (clean["distance"] > found["distance"]).all()
     # A slow and simple search gives the same answer.

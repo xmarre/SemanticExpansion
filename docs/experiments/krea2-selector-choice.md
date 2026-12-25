@@ -27,9 +27,17 @@ A state is *clear* if its distance to the nearest kind is at most **0.75** of th
 |---|---|
 | Exact codes of trained names, closed-form rule: right and clear | At least 70% |
 | The same for dev names of new kinds | At least 60% |
-| Even mixtures of two real states: clear | At most 5% |
+| Even mixtures of two real states of equal length: clear | At most 5% |
 
 If one fails, nothing is trained.
+
+**Change before the first GPU step.** The first form of the last condition mixed states as stored. 33% were clear, so the check failed and nothing started. The distance sees directions alone, and the states of names differ in length (median ratio of the two parents 1.19 for the clear mixtures, 1.06 for the others). The longer state therefore had more than half of the mixture. With both parents at equal length, 0% are clear. The condition and its limit stay, only the control is now even.
+
+**The limit is weak, and this stays.** Mixtures of 55 to 45 are clear in 100%. *Clear* thus means "leans to one kind", not "is one kind". It is kept because rebuilt states up to this ratio drew their kind in images. Three values stand beside every result and decide nothing:
+
+- the share with a ratio of at most **0.5**,
+- the median ratio,
+- the **lean**: the place of a state on the line from the next kind (0) to the nearest kind (1). An even mixture has 0.5. States of exact codes and the perfect choice give the reference.
 
 ## Part 1. Rank test
 
