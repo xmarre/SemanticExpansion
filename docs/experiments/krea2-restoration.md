@@ -1,6 +1,6 @@
 # Can one network restore a clear kind that it never saw?
 
-**Status: fixed before the run.** Code: `semantic_expansion/slots/restore.py`. One training, at most 5 GPU minutes with loading and evaluation (the runner stops at 4.6). Stored codes only: no images, no downloads, no encoder pass. 25 reserved categories stay unread.
+**Status: done, [result](../results/krea2-restoration.md). Fixed before the run.** Code: `semantic_expansion/slots/restore.py`. One training, at most 5 GPU minutes with loading and evaluation (the runner stops at 4.6). Stored codes only: no images, no downloads, no encoder pass. 25 reserved categories stay unread.
 
 The saved selectors give codes [between kinds](../results/krea2-weakened-codes.md). This test asks whether the missing step, from an unclear code to one kind, can be learned without knowing prompt or category.
 

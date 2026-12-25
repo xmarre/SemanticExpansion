@@ -1,0 +1,7437 @@
+{
+ "values": {
+  "all": {
+   "clean code, stored targets": {
+    "untouched": {
+     "valid": [
+      0.607,
+      0.523,
+      0.687
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.983,
+      1.683,
+      2.283
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.457,
+      0.4,
+      0.513
+     ],
+     "kind in the training of the network": [
+      0.363,
+      0.283,
+      0.443
+     ],
+     "valid, not in the training of the network": [
+      0.5,
+      0.41,
+      0.59
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.25,
+      0.18,
+      0.323
+     ],
+     "contradiction": [
+      0.06,
+      0.02,
+      0.11
+     ],
+     "associated": [
+      0.047,
+      0.013,
+      0.087
+     ],
+     "unrelated": [
+      0.037,
+      0.013,
+      0.063
+     ]
+    },
+    "restored": {
+     "valid": [
+      0.51,
+      0.42,
+      0.597
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.617,
+      1.317,
+      1.917
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.49,
+      0.437,
+      0.543
+     ],
+     "kind in the training of the network": [
+      0.497,
+      0.413,
+      0.58
+     ],
+     "valid, not in the training of the network": [
+      0.4,
+      0.31,
+      0.487
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.35,
+      0.267,
+      0.43
+     ],
+     "contradiction": [
+      0.077,
+      0.033,
+      0.133
+     ],
+     "associated": [
+      0.04,
+      0.003,
+      0.087
+     ],
+     "unrelated": [
+      0.023,
+      0.007,
+      0.043
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.353,
+      0.267,
+      0.443
+     ],
+     "clear": [
+      0.01,
+      0.0,
+      0.023
+     ],
+     "valid and clear": [
+      0.003,
+      0.0,
+      0.01
+     ],
+     "different valid kinds": [
+      1.0,
+      0.75,
+      1.267
+     ],
+     "different valid and clear kinds": [
+      0.017,
+      0.0,
+      0.05
+     ],
+     "share of the most frequent kind": [
+      0.55,
+      0.49,
+      0.61
+     ],
+     "kind in the training of the network": [
+      0.75,
+      0.673,
+      0.82
+     ],
+     "valid, not in the training of the network": [
+      0.19,
+      0.123,
+      0.263
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.46,
+      0.363,
+      0.557
+     ],
+     "contradiction": [
+      0.09,
+      0.03,
+      0.163
+     ],
+     "associated": [
+      0.067,
+      0.023,
+      0.12
+     ],
+     "unrelated": [
+      0.03,
+      0.007,
+      0.06
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      0.57,
+      0.487,
+      0.65
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.783,
+      1.517,
+      2.05
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.48,
+      0.43,
+      0.533
+     ],
+     "kind in the training of the network": [
+      0.41,
+      0.33,
+      0.49
+     ],
+     "valid, not in the training of the network": [
+      0.47,
+      0.38,
+      0.557
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.28,
+      0.21,
+      0.35
+     ],
+     "contradiction": [
+      0.06,
+      0.023,
+      0.107
+     ],
+     "associated": [
+      0.037,
+      0.013,
+      0.067
+     ],
+     "unrelated": [
+      0.053,
+      0.023,
+      0.087
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.19,
+      0.117,
+      0.277
+     ],
+     "clear": [
+      0.787,
+      0.713,
+      0.857
+     ],
+     "valid and clear": [
+      0.13,
+      0.073,
+      0.2
+     ],
+     "different valid kinds": [
+      0.55,
+      0.333,
+      0.8
+     ],
+     "different valid and clear kinds": [
+      0.433,
+      0.25,
+      0.65
+     ],
+     "share of the most frequent kind": [
+      0.487,
+      0.43,
+      0.543
+     ],
+     "kind in the training of the network": [
+      0.993,
+      0.983,
+      1.0
+     ],
+     "valid, not in the training of the network": [
+      0.003,
+      0.0,
+      0.01
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.62,
+      0.52,
+      0.72
+     ],
+     "contradiction": [
+      0.08,
+      0.027,
+      0.147
+     ],
+     "associated": [
+      0.067,
+      0.017,
+      0.127
+     ],
+     "unrelated": [
+      0.043,
+      0.017,
+      0.077
+     ]
+    }
+   },
+   "random residual of the same angle as clean code, stored targets": {
+    "untouched": {
+     "valid": [
+      0.583,
+      0.51,
+      0.65
+     ],
+     "clear": [
+      0.003,
+      0.0,
+      0.01
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.983,
+      1.733,
+      2.217
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.41,
+      0.357,
+      0.467
+     ],
+     "kind in the training of the network": [
+      0.403,
+      0.323,
+      0.483
+     ],
+     "valid, not in the training of the network": [
+      0.5,
+      0.427,
+      0.577
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.163,
+      0.11,
+      0.223
+     ],
+     "contradiction": [
+      0.04,
+      0.007,
+      0.083
+     ],
+     "associated": [
+      0.03,
+      0.01,
+      0.057
+     ],
+     "unrelated": [
+      0.183,
+      0.137,
+      0.233
+     ]
+    },
+    "restored": {
+     "valid": [
+      0.473,
+      0.393,
+      0.553
+     ],
+     "clear": [
+      0.007,
+      0.0,
+      0.017
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.5,
+      1.233,
+      1.767
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.44,
+      0.383,
+      0.5
+     ],
+     "kind in the training of the network": [
+      0.513,
+      0.427,
+      0.603
+     ],
+     "valid, not in the training of the network": [
+      0.393,
+      0.31,
+      0.477
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.267,
+      0.193,
+      0.34
+     ],
+     "contradiction": [
+      0.063,
+      0.02,
+      0.117
+     ],
+     "associated": [
+      0.037,
+      0.003,
+      0.08
+     ],
+     "unrelated": [
+      0.16,
+      0.107,
+      0.22
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.207,
+      0.15,
+      0.267
+     ],
+     "clear": [
+      0.197,
+      0.153,
+      0.243
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.783,
+      0.583,
+      1.0
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.34,
+      0.293,
+      0.39
+     ],
+     "kind in the training of the network": [
+      0.81,
+      0.75,
+      0.867
+     ],
+     "valid, not in the training of the network": [
+      0.123,
+      0.077,
+      0.177
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.24,
+      0.18,
+      0.307
+     ],
+     "contradiction": [
+      0.067,
+      0.02,
+      0.13
+     ],
+     "associated": [
+      0.023,
+      0.0,
+      0.057
+     ],
+     "unrelated": [
+      0.463,
+      0.387,
+      0.537
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      0.6,
+      0.52,
+      0.673
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.9,
+      1.633,
+      2.167
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.453,
+      0.397,
+      0.51
+     ],
+     "kind in the training of the network": [
+      0.4,
+      0.317,
+      0.487
+     ],
+     "valid, not in the training of the network": [
+      0.507,
+      0.423,
+      0.587
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.237,
+      0.173,
+      0.307
+     ],
+     "contradiction": [
+      0.053,
+      0.017,
+      0.1
+     ],
+     "associated": [
+      0.03,
+      0.01,
+      0.057
+     ],
+     "unrelated": [
+      0.08,
+      0.047,
+      0.117
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.153,
+      0.093,
+      0.217
+     ],
+     "clear": [
+      0.74,
+      0.677,
+      0.8
+     ],
+     "valid and clear": [
+      0.097,
+      0.053,
+      0.147
+     ],
+     "different valid kinds": [
+      0.517,
+      0.333,
+      0.717
+     ],
+     "different valid and clear kinds": [
+      0.333,
+      0.183,
+      0.5
+     ],
+     "share of the most frequent kind": [
+      0.38,
+      0.333,
+      0.43
+     ],
+     "kind in the training of the network": [
+      0.987,
+      0.967,
+      1.0
+     ],
+     "valid, not in the training of the network": [
+      0.007,
+      0.0,
+      0.02
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.44,
+      0.357,
+      0.53
+     ],
+     "contradiction": [
+      0.077,
+      0.023,
+      0.143
+     ],
+     "associated": [
+      0.04,
+      0.003,
+      0.087
+     ],
+     "unrelated": [
+      0.29,
+      0.223,
+      0.357
+     ]
+    }
+   },
+   "linear map alone": {
+    "untouched": {
+     "valid": [
+      0.85,
+      0.767,
+      0.933
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.85,
+      0.767,
+      0.933
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "kind in the training of the network": [
+      0.233,
+      0.133,
+      0.333
+     ],
+     "valid, not in the training of the network": [
+      0.75,
+      0.633,
+      0.85
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.1,
+      0.033,
+      0.183
+     ],
+     "contradiction": [
+      0.033,
+      0.0,
+      0.083
+     ],
+     "associated": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unrelated": [
+      0.017,
+      0.0,
+      0.05
+     ]
+    },
+    "restored": {
+     "valid": [
+      0.683,
+      0.567,
+      0.8
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.683,
+      0.567,
+      0.8
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "kind in the training of the network": [
+      0.35,
+      0.233,
+      0.467
+     ],
+     "valid, not in the training of the network": [
+      0.583,
+      0.45,
+      0.7
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.2,
+      0.1,
+      0.3
+     ],
+     "contradiction": [
+      0.067,
+      0.017,
+      0.133
+     ],
+     "associated": [
+      0.033,
+      0.0,
+      0.083
+     ],
+     "unrelated": [
+      0.017,
+      0.0,
+      0.05
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.417,
+      0.3,
+      0.55
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.417,
+      0.3,
+      0.55
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "kind in the training of the network": [
+      0.683,
+      0.567,
+      0.8
+     ],
+     "valid, not in the training of the network": [
+      0.3,
+      0.183,
+      0.417
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.383,
+      0.267,
+      0.517
+     ],
+     "contradiction": [
+      0.1,
+      0.033,
+      0.183
+     ],
+     "associated": [
+      0.067,
+      0.017,
+      0.133
+     ],
+     "unrelated": [
+      0.033,
+      0.0,
+      0.083
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      0.8,
+      0.7,
+      0.9
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.8,
+      0.7,
+      0.9
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "kind in the training of the network": [
+      0.25,
+      0.15,
+      0.367
+     ],
+     "valid, not in the training of the network": [
+      0.7,
+      0.583,
+      0.817
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.117,
+      0.05,
+      0.2
+     ],
+     "contradiction": [
+      0.067,
+      0.017,
+      0.133
+     ],
+     "associated": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unrelated": [
+      0.017,
+      0.0,
+      0.05
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.25,
+      0.15,
+      0.367
+     ],
+     "clear": [
+      0.7,
+      0.583,
+      0.817
+     ],
+     "valid and clear": [
+      0.15,
+      0.067,
+      0.233
+     ],
+     "different valid kinds": [
+      0.25,
+      0.15,
+      0.367
+     ],
+     "different valid and clear kinds": [
+      0.15,
+      0.067,
+      0.233
+     ],
+     "share of the most frequent kind": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "kind in the training of the network": [
+      0.983,
+      0.95,
+      1.0
+     ],
+     "valid, not in the training of the network": [
+      0.017,
+      0.0,
+      0.05
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.533,
+      0.417,
+      0.667
+     ],
+     "contradiction": [
+      0.1,
+      0.033,
+      0.183
+     ],
+     "associated": [
+      0.067,
+      0.017,
+      0.133
+     ],
+     "unrelated": [
+      0.05,
+      0.0,
+      0.117
+     ]
+    }
+   },
+   "velocity, stored targets": {
+    "untouched": {
+     "valid": [
+      0.54,
+      0.45,
+      0.627
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.6,
+      1.317,
+      1.867
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.49,
+      0.437,
+      0.547
+     ],
+     "kind in the training of the network": [
+      0.423,
+      0.337,
+      0.51
+     ],
+     "valid, not in the training of the network": [
+      0.453,
+      0.363,
+      0.543
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.313,
+      0.233,
+      0.4
+     ],
+     "contradiction": [
+      0.047,
+      0.013,
+      0.09
+     ],
+     "associated": [
+      0.057,
+      0.023,
+      0.093
+     ],
+     "unrelated": [
+      0.043,
+      0.013,
+      0.08
+     ]
+    },
+    "restored": {
+     "valid": [
+      0.43,
+      0.343,
+      0.52
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.4,
+      1.117,
+      1.7
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.483,
+      0.43,
+      0.54
+     ],
+     "kind in the training of the network": [
+      0.563,
+      0.48,
+      0.647
+     ],
+     "valid, not in the training of the network": [
+      0.333,
+      0.25,
+      0.42
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.42,
+      0.333,
+      0.51
+     ],
+     "contradiction": [
+      0.057,
+      0.017,
+      0.11
+     ],
+     "associated": [
+      0.06,
+      0.017,
+      0.11
+     ],
+     "unrelated": [
+      0.033,
+      0.007,
+      0.07
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.287,
+      0.207,
+      0.37
+     ],
+     "clear": [
+      0.017,
+      0.003,
+      0.037
+     ],
+     "valid and clear": [
+      0.003,
+      0.0,
+      0.01
+     ],
+     "different valid kinds": [
+      0.917,
+      0.667,
+      1.183
+     ],
+     "different valid and clear kinds": [
+      0.017,
+      0.0,
+      0.05
+     ],
+     "share of the most frequent kind": [
+      0.527,
+      0.46,
+      0.597
+     ],
+     "kind in the training of the network": [
+      0.823,
+      0.757,
+      0.887
+     ],
+     "valid, not in the training of the network": [
+      0.137,
+      0.08,
+      0.197
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.52,
+      0.42,
+      0.617
+     ],
+     "contradiction": [
+      0.07,
+      0.02,
+      0.133
+     ],
+     "associated": [
+      0.077,
+      0.027,
+      0.137
+     ],
+     "unrelated": [
+      0.047,
+      0.023,
+      0.073
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      0.533,
+      0.443,
+      0.623
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.5,
+      1.233,
+      1.767
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.5,
+      0.443,
+      0.56
+     ],
+     "kind in the training of the network": [
+      0.427,
+      0.343,
+      0.513
+     ],
+     "valid, not in the training of the network": [
+      0.447,
+      0.357,
+      0.537
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.32,
+      0.237,
+      0.403
+     ],
+     "contradiction": [
+      0.05,
+      0.013,
+      0.097
+     ],
+     "associated": [
+      0.053,
+      0.023,
+      0.09
+     ],
+     "unrelated": [
+      0.043,
+      0.013,
+      0.083
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.15,
+      0.083,
+      0.227
+     ],
+     "clear": [
+      0.777,
+      0.707,
+      0.843
+     ],
+     "valid and clear": [
+      0.1,
+      0.05,
+      0.163
+     ],
+     "different valid kinds": [
+      0.45,
+      0.267,
+      0.667
+     ],
+     "different valid and clear kinds": [
+      0.317,
+      0.167,
+      0.5
+     ],
+     "share of the most frequent kind": [
+      0.513,
+      0.457,
+      0.57
+     ],
+     "kind in the training of the network": [
+      0.997,
+      0.99,
+      1.0
+     ],
+     "valid, not in the training of the network": [
+      0.003,
+      0.0,
+      0.01
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.603,
+      0.5,
+      0.707
+     ],
+     "contradiction": [
+      0.1,
+      0.033,
+      0.177
+     ],
+     "associated": [
+      0.08,
+      0.03,
+      0.14
+     ],
+     "unrelated": [
+      0.067,
+      0.03,
+      0.11
+     ]
+    }
+   }
+  },
+  "near": {
+   "clean code, stored targets": {
+    "untouched": {
+     "valid": [
+      0.6,
+      0.5,
+      0.7
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      2.067,
+      1.7,
+      2.433
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.42,
+      0.353,
+      0.493
+     ],
+     "kind in the training of the network": [
+      0.48,
+      0.373,
+      0.587
+     ],
+     "valid, not in the training of the network": [
+      0.42,
+      0.307,
+      0.533
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.247,
+      0.16,
+      0.333
+     ],
+     "contradiction": [
+      0.087,
+      0.02,
+      0.167
+     ],
+     "associated": [
+      0.033,
+      0.0,
+      0.08
+     ],
+     "unrelated": [
+      0.033,
+      0.007,
+      0.067
+     ]
+    },
+    "restored": {
+     "valid": [
+      0.507,
+      0.393,
+      0.627
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.633,
+      1.267,
+      2.033
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.487,
+      0.413,
+      0.56
+     ],
+     "kind in the training of the network": [
+      0.593,
+      0.493,
+      0.7
+     ],
+     "valid, not in the training of the network": [
+      0.34,
+      0.227,
+      0.453
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.333,
+      0.227,
+      0.447
+     ],
+     "contradiction": [
+      0.12,
+      0.04,
+      0.213
+     ],
+     "associated": [
+      0.033,
+      0.0,
+      0.093
+     ],
+     "unrelated": [
+      0.007,
+      0.0,
+      0.02
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.36,
+      0.233,
+      0.5
+     ],
+     "clear": [
+      0.013,
+      0.0,
+      0.033
+     ],
+     "valid and clear": [
+      0.007,
+      0.0,
+      0.02
+     ],
+     "different valid kinds": [
+      0.967,
+      0.633,
+      1.333
+     ],
+     "different valid and clear kinds": [
+      0.033,
+      0.0,
+      0.1
+     ],
+     "share of the most frequent kind": [
+      0.587,
+      0.5,
+      0.673
+     ],
+     "kind in the training of the network": [
+      0.8,
+      0.707,
+      0.893
+     ],
+     "valid, not in the training of the network": [
+      0.173,
+      0.087,
+      0.273
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.42,
+      0.28,
+      0.56
+     ],
+     "contradiction": [
+      0.153,
+      0.047,
+      0.28
+     ],
+     "associated": [
+      0.053,
+      0.007,
+      0.12
+     ],
+     "unrelated": [
+      0.013,
+      0.0,
+      0.033
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      0.573,
+      0.48,
+      0.673
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.833,
+      1.533,
+      2.133
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.44,
+      0.373,
+      0.513
+     ],
+     "kind in the training of the network": [
+      0.513,
+      0.407,
+      0.62
+     ],
+     "valid, not in the training of the network": [
+      0.407,
+      0.293,
+      0.52
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.273,
+      0.187,
+      0.367
+     ],
+     "contradiction": [
+      0.087,
+      0.027,
+      0.16
+     ],
+     "associated": [
+      0.027,
+      0.0,
+      0.06
+     ],
+     "unrelated": [
+      0.04,
+      0.007,
+      0.087
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.22,
+      0.113,
+      0.347
+     ],
+     "clear": [
+      0.787,
+      0.687,
+      0.873
+     ],
+     "valid and clear": [
+      0.18,
+      0.087,
+      0.287
+     ],
+     "different valid kinds": [
+      0.733,
+      0.4,
+      1.133
+     ],
+     "different valid and clear kinds": [
+      0.633,
+      0.333,
+      1.0
+     ],
+     "share of the most frequent kind": [
+      0.453,
+      0.387,
+      0.527
+     ],
+     "kind in the training of the network": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "valid, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.593,
+      0.447,
+      0.727
+     ],
+     "contradiction": [
+      0.16,
+      0.06,
+      0.273
+     ],
+     "associated": [
+      0.013,
+      0.0,
+      0.04
+     ],
+     "unrelated": [
+      0.013,
+      0.0,
+      0.033
+     ]
+    }
+   },
+   "random residual of the same angle as clean code, stored targets": {
+    "untouched": {
+     "valid": [
+      0.56,
+      0.46,
+      0.66
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.867,
+      1.567,
+      2.2
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.42,
+      0.34,
+      0.5
+     ],
+     "kind in the training of the network": [
+      0.5,
+      0.387,
+      0.613
+     ],
+     "valid, not in the training of the network": [
+      0.447,
+      0.333,
+      0.56
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.18,
+      0.1,
+      0.273
+     ],
+     "contradiction": [
+      0.06,
+      0.0,
+      0.14
+     ],
+     "associated": [
+      0.02,
+      0.0,
+      0.06
+     ],
+     "unrelated": [
+      0.18,
+      0.107,
+      0.26
+     ]
+    },
+    "restored": {
+     "valid": [
+      0.487,
+      0.387,
+      0.593
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.567,
+      1.267,
+      1.867
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.433,
+      0.367,
+      0.513
+     ],
+     "kind in the training of the network": [
+      0.58,
+      0.467,
+      0.693
+     ],
+     "valid, not in the training of the network": [
+      0.373,
+      0.267,
+      0.487
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.273,
+      0.167,
+      0.393
+     ],
+     "contradiction": [
+      0.093,
+      0.027,
+      0.187
+     ],
+     "associated": [
+      0.027,
+      0.0,
+      0.08
+     ],
+     "unrelated": [
+      0.12,
+      0.06,
+      0.187
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.22,
+      0.147,
+      0.307
+     ],
+     "clear": [
+      0.193,
+      0.133,
+      0.26
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.833,
+      0.567,
+      1.133
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.36,
+      0.293,
+      0.44
+     ],
+     "kind in the training of the network": [
+      0.827,
+      0.753,
+      0.893
+     ],
+     "valid, not in the training of the network": [
+      0.127,
+      0.067,
+      0.207
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.233,
+      0.14,
+      0.333
+     ],
+     "contradiction": [
+      0.1,
+      0.013,
+      0.207
+     ],
+     "associated": [
+      0.013,
+      0.0,
+      0.04
+     ],
+     "unrelated": [
+      0.433,
+      0.327,
+      0.54
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      0.593,
+      0.473,
+      0.707
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.7,
+      1.367,
+      2.033
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.507,
+      0.427,
+      0.587
+     ],
+     "kind in the training of the network": [
+      0.5,
+      0.38,
+      0.627
+     ],
+     "valid, not in the training of the network": [
+      0.453,
+      0.327,
+      0.58
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.26,
+      0.167,
+      0.367
+     ],
+     "contradiction": [
+      0.08,
+      0.02,
+      0.16
+     ],
+     "associated": [
+      0.02,
+      0.0,
+      0.06
+     ],
+     "unrelated": [
+      0.047,
+      0.013,
+      0.093
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.147,
+      0.067,
+      0.233
+     ],
+     "clear": [
+      0.747,
+      0.653,
+      0.833
+     ],
+     "valid and clear": [
+      0.107,
+      0.047,
+      0.18
+     ],
+     "different valid kinds": [
+      0.567,
+      0.267,
+      0.9
+     ],
+     "different valid and clear kinds": [
+      0.433,
+      0.2,
+      0.7
+     ],
+     "share of the most frequent kind": [
+      0.367,
+      0.307,
+      0.433
+     ],
+     "kind in the training of the network": [
+      0.993,
+      0.98,
+      1.0
+     ],
+     "valid, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.467,
+      0.333,
+      0.593
+     ],
+     "contradiction": [
+      0.14,
+      0.04,
+      0.26
+     ],
+     "associated": [
+      0.027,
+      0.0,
+      0.073
+     ],
+     "unrelated": [
+      0.22,
+      0.147,
+      0.3
+     ]
+    }
+   },
+   "linear map alone": {
+    "untouched": {
+     "valid": [
+      0.833,
+      0.7,
+      0.967
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.833,
+      0.7,
+      0.967
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "kind in the training of the network": [
+      0.333,
+      0.167,
+      0.5
+     ],
+     "valid, not in the training of the network": [
+      0.667,
+      0.5,
+      0.833
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.067,
+      0.0,
+      0.167
+     ],
+     "contradiction": [
+      0.067,
+      0.0,
+      0.167
+     ],
+     "associated": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unrelated": [
+      0.033,
+      0.0,
+      0.1
+     ]
+    },
+    "restored": {
+     "valid": [
+      0.733,
+      0.567,
+      0.9
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.733,
+      0.567,
+      0.9
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "kind in the training of the network": [
+      0.433,
+      0.267,
+      0.6
+     ],
+     "valid, not in the training of the network": [
+      0.567,
+      0.4,
+      0.733
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.167,
+      0.033,
+      0.3
+     ],
+     "contradiction": [
+      0.067,
+      0.0,
+      0.167
+     ],
+     "associated": [
+      0.033,
+      0.0,
+      0.1
+     ],
+     "unrelated": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.433,
+      0.267,
+      0.633
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.433,
+      0.267,
+      0.633
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "kind in the training of the network": [
+      0.733,
+      0.567,
+      0.867
+     ],
+     "valid, not in the training of the network": [
+      0.267,
+      0.133,
+      0.433
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.333,
+      0.167,
+      0.5
+     ],
+     "contradiction": [
+      0.167,
+      0.033,
+      0.3
+     ],
+     "associated": [
+      0.067,
+      0.0,
+      0.167
+     ],
+     "unrelated": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      0.767,
+      0.6,
+      0.9
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.767,
+      0.6,
+      0.9
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "kind in the training of the network": [
+      0.367,
+      0.2,
+      0.533
+     ],
+     "valid, not in the training of the network": [
+      0.6,
+      0.433,
+      0.767
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.1,
+      0.0,
+      0.233
+     ],
+     "contradiction": [
+      0.1,
+      0.0,
+      0.2
+     ],
+     "associated": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unrelated": [
+      0.033,
+      0.0,
+      0.1
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.233,
+      0.1,
+      0.4
+     ],
+     "clear": [
+      0.7,
+      0.533,
+      0.867
+     ],
+     "valid and clear": [
+      0.167,
+      0.033,
+      0.3
+     ],
+     "different valid kinds": [
+      0.233,
+      0.1,
+      0.4
+     ],
+     "different valid and clear kinds": [
+      0.167,
+      0.033,
+      0.3
+     ],
+     "share of the most frequent kind": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "kind in the training of the network": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "valid, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.533,
+      0.367,
+      0.7
+     ],
+     "contradiction": [
+      0.2,
+      0.067,
+      0.333
+     ],
+     "associated": [
+      0.033,
+      0.0,
+      0.1
+     ],
+     "unrelated": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "velocity, stored targets": {
+    "untouched": {
+     "valid": [
+      0.493,
+      0.373,
+      0.613
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.667,
+      1.267,
+      2.1
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.433,
+      0.367,
+      0.507
+     ],
+     "kind in the training of the network": [
+      0.567,
+      0.447,
+      0.68
+     ],
+     "valid, not in the training of the network": [
+      0.347,
+      0.227,
+      0.467
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.333,
+      0.22,
+      0.46
+     ],
+     "contradiction": [
+      0.073,
+      0.013,
+      0.153
+     ],
+     "associated": [
+      0.047,
+      0.007,
+      0.1
+     ],
+     "unrelated": [
+      0.053,
+      0.013,
+      0.113
+     ]
+    },
+    "restored": {
+     "valid": [
+      0.413,
+      0.287,
+      0.54
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.333,
+      0.933,
+      1.767
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.487,
+      0.413,
+      0.567
+     ],
+     "kind in the training of the network": [
+      0.673,
+      0.56,
+      0.773
+     ],
+     "valid, not in the training of the network": [
+      0.26,
+      0.153,
+      0.373
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.433,
+      0.307,
+      0.56
+     ],
+     "contradiction": [
+      0.093,
+      0.02,
+      0.187
+     ],
+     "associated": [
+      0.04,
+      0.0,
+      0.1
+     ],
+     "unrelated": [
+      0.02,
+      0.0,
+      0.06
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.313,
+      0.193,
+      0.447
+     ],
+     "clear": [
+      0.013,
+      0.0,
+      0.033
+     ],
+     "valid and clear": [
+      0.007,
+      0.0,
+      0.02
+     ],
+     "different valid kinds": [
+      0.867,
+      0.533,
+      1.2
+     ],
+     "different valid and clear kinds": [
+      0.033,
+      0.0,
+      0.1
+     ],
+     "share of the most frequent kind": [
+      0.54,
+      0.44,
+      0.64
+     ],
+     "kind in the training of the network": [
+      0.86,
+      0.773,
+      0.94
+     ],
+     "valid, not in the training of the network": [
+      0.107,
+      0.033,
+      0.187
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.487,
+      0.347,
+      0.627
+     ],
+     "contradiction": [
+      0.127,
+      0.033,
+      0.24
+     ],
+     "associated": [
+      0.047,
+      0.007,
+      0.113
+     ],
+     "unrelated": [
+      0.027,
+      0.007,
+      0.053
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      0.48,
+      0.353,
+      0.607
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.533,
+      1.133,
+      2.0
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.467,
+      0.387,
+      0.547
+     ],
+     "kind in the training of the network": [
+      0.573,
+      0.447,
+      0.693
+     ],
+     "valid, not in the training of the network": [
+      0.34,
+      0.22,
+      0.467
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.353,
+      0.233,
+      0.487
+     ],
+     "contradiction": [
+      0.08,
+      0.013,
+      0.16
+     ],
+     "associated": [
+      0.04,
+      0.007,
+      0.087
+     ],
+     "unrelated": [
+      0.047,
+      0.007,
+      0.107
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.18,
+      0.08,
+      0.3
+     ],
+     "clear": [
+      0.787,
+      0.7,
+      0.867
+     ],
+     "valid and clear": [
+      0.14,
+      0.06,
+      0.24
+     ],
+     "different valid kinds": [
+      0.567,
+      0.267,
+      0.9
+     ],
+     "different valid and clear kinds": [
+      0.433,
+      0.2,
+      0.7
+     ],
+     "share of the most frequent kind": [
+      0.487,
+      0.413,
+      0.553
+     ],
+     "kind in the training of the network": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "valid, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.6,
+      0.447,
+      0.74
+     ],
+     "contradiction": [
+      0.18,
+      0.06,
+      0.313
+     ],
+     "associated": [
+      0.02,
+      0.0,
+      0.06
+     ],
+     "unrelated": [
+      0.02,
+      0.0,
+      0.047
+     ]
+    }
+   }
+  },
+  "far": {
+   "clean code, stored targets": {
+    "untouched": {
+     "valid": [
+      0.613,
+      0.48,
+      0.74
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.9,
+      1.433,
+      2.367
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.493,
+      0.413,
+      0.58
+     ],
+     "kind in the training of the network": [
+      0.247,
+      0.147,
+      0.353
+     ],
+     "valid, not in the training of the network": [
+      0.58,
+      0.453,
+      0.707
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.253,
+      0.147,
+      0.373
+     ],
+     "contradiction": [
+      0.033,
+      0.0,
+      0.08
+     ],
+     "associated": [
+      0.06,
+      0.007,
+      0.127
+     ],
+     "unrelated": [
+      0.04,
+      0.007,
+      0.087
+     ]
+    },
+    "restored": {
+     "valid": [
+      0.513,
+      0.373,
+      0.653
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.6,
+      1.133,
+      2.067
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.493,
+      0.413,
+      0.573
+     ],
+     "kind in the training of the network": [
+      0.4,
+      0.28,
+      0.52
+     ],
+     "valid, not in the training of the network": [
+      0.46,
+      0.327,
+      0.593
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.367,
+      0.247,
+      0.487
+     ],
+     "contradiction": [
+      0.033,
+      0.0,
+      0.08
+     ],
+     "associated": [
+      0.047,
+      0.0,
+      0.127
+     ],
+     "unrelated": [
+      0.04,
+      0.007,
+      0.08
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.347,
+      0.227,
+      0.473
+     ],
+     "clear": [
+      0.007,
+      0.0,
+      0.02
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.033,
+      0.667,
+      1.433
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.513,
+      0.433,
+      0.593
+     ],
+     "kind in the training of the network": [
+      0.7,
+      0.587,
+      0.807
+     ],
+     "valid, not in the training of the network": [
+      0.207,
+      0.113,
+      0.313
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.5,
+      0.373,
+      0.627
+     ],
+     "contradiction": [
+      0.027,
+      0.0,
+      0.073
+     ],
+     "associated": [
+      0.08,
+      0.02,
+      0.16
+     ],
+     "unrelated": [
+      0.047,
+      0.007,
+      0.1
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      0.567,
+      0.433,
+      0.693
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.733,
+      1.333,
+      2.2
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.52,
+      0.447,
+      0.587
+     ],
+     "kind in the training of the network": [
+      0.307,
+      0.193,
+      0.427
+     ],
+     "valid, not in the training of the network": [
+      0.533,
+      0.4,
+      0.667
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.287,
+      0.18,
+      0.407
+     ],
+     "contradiction": [
+      0.033,
+      0.0,
+      0.08
+     ],
+     "associated": [
+      0.047,
+      0.007,
+      0.1
+     ],
+     "unrelated": [
+      0.067,
+      0.027,
+      0.113
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.16,
+      0.053,
+      0.293
+     ],
+     "clear": [
+      0.787,
+      0.667,
+      0.887
+     ],
+     "valid and clear": [
+      0.08,
+      0.007,
+      0.173
+     ],
+     "different valid kinds": [
+      0.367,
+      0.133,
+      0.667
+     ],
+     "different valid and clear kinds": [
+      0.233,
+      0.033,
+      0.5
+     ],
+     "share of the most frequent kind": [
+      0.52,
+      0.433,
+      0.607
+     ],
+     "kind in the training of the network": [
+      0.987,
+      0.967,
+      1.0
+     ],
+     "valid, not in the training of the network": [
+      0.007,
+      0.0,
+      0.02
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.647,
+      0.5,
+      0.787
+     ],
+     "contradiction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "associated": [
+      0.12,
+      0.033,
+      0.227
+     ],
+     "unrelated": [
+      0.073,
+      0.02,
+      0.14
+     ]
+    }
+   },
+   "random residual of the same angle as clean code, stored targets": {
+    "untouched": {
+     "valid": [
+      0.607,
+      0.507,
+      0.693
+     ],
+     "clear": [
+      0.007,
+      0.0,
+      0.02
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      2.1,
+      1.733,
+      2.467
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.4,
+      0.327,
+      0.473
+     ],
+     "kind in the training of the network": [
+      0.307,
+      0.207,
+      0.413
+     ],
+     "valid, not in the training of the network": [
+      0.553,
+      0.447,
+      0.647
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.147,
+      0.073,
+      0.233
+     ],
+     "contradiction": [
+      0.02,
+      0.0,
+      0.053
+     ],
+     "associated": [
+      0.04,
+      0.013,
+      0.067
+     ],
+     "unrelated": [
+      0.187,
+      0.127,
+      0.247
+     ]
+    },
+    "restored": {
+     "valid": [
+      0.46,
+      0.333,
+      0.58
+     ],
+     "clear": [
+      0.013,
+      0.0,
+      0.033
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.433,
+      1.033,
+      1.867
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.447,
+      0.36,
+      0.533
+     ],
+     "kind in the training of the network": [
+      0.447,
+      0.32,
+      0.58
+     ],
+     "valid, not in the training of the network": [
+      0.413,
+      0.287,
+      0.54
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.26,
+      0.167,
+      0.36
+     ],
+     "contradiction": [
+      0.033,
+      0.0,
+      0.087
+     ],
+     "associated": [
+      0.047,
+      0.0,
+      0.12
+     ],
+     "unrelated": [
+      0.2,
+      0.113,
+      0.293
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.193,
+      0.113,
+      0.28
+     ],
+     "clear": [
+      0.2,
+      0.14,
+      0.26
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.733,
+      0.433,
+      1.067
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.32,
+      0.26,
+      0.393
+     ],
+     "kind in the training of the network": [
+      0.793,
+      0.693,
+      0.88
+     ],
+     "valid, not in the training of the network": [
+      0.12,
+      0.053,
+      0.2
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.247,
+      0.16,
+      0.347
+     ],
+     "contradiction": [
+      0.033,
+      0.0,
+      0.093
+     ],
+     "associated": [
+      0.033,
+      0.0,
+      0.093
+     ],
+     "unrelated": [
+      0.493,
+      0.387,
+      0.593
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      0.607,
+      0.507,
+      0.7
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      2.1,
+      1.733,
+      2.5
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.4,
+      0.327,
+      0.48
+     ],
+     "kind in the training of the network": [
+      0.3,
+      0.2,
+      0.413
+     ],
+     "valid, not in the training of the network": [
+      0.56,
+      0.46,
+      0.66
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.213,
+      0.133,
+      0.307
+     ],
+     "contradiction": [
+      0.027,
+      0.0,
+      0.067
+     ],
+     "associated": [
+      0.04,
+      0.013,
+      0.067
+     ],
+     "unrelated": [
+      0.113,
+      0.06,
+      0.167
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.16,
+      0.073,
+      0.267
+     ],
+     "clear": [
+      0.733,
+      0.647,
+      0.82
+     ],
+     "valid and clear": [
+      0.087,
+      0.027,
+      0.16
+     ],
+     "different valid kinds": [
+      0.467,
+      0.233,
+      0.767
+     ],
+     "different valid and clear kinds": [
+      0.233,
+      0.067,
+      0.433
+     ],
+     "share of the most frequent kind": [
+      0.393,
+      0.327,
+      0.467
+     ],
+     "kind in the training of the network": [
+      0.98,
+      0.947,
+      1.0
+     ],
+     "valid, not in the training of the network": [
+      0.013,
+      0.0,
+      0.04
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.413,
+      0.293,
+      0.533
+     ],
+     "contradiction": [
+      0.013,
+      0.0,
+      0.04
+     ],
+     "associated": [
+      0.053,
+      0.0,
+      0.14
+     ],
+     "unrelated": [
+      0.36,
+      0.26,
+      0.467
+     ]
+    }
+   },
+   "linear map alone": {
+    "untouched": {
+     "valid": [
+      0.867,
+      0.733,
+      0.967
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.867,
+      0.733,
+      0.967
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "kind in the training of the network": [
+      0.133,
+      0.033,
+      0.267
+     ],
+     "valid, not in the training of the network": [
+      0.833,
+      0.7,
+      0.967
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.133,
+      0.033,
+      0.267
+     ],
+     "contradiction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "associated": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unrelated": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "restored": {
+     "valid": [
+      0.633,
+      0.467,
+      0.8
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.633,
+      0.467,
+      0.8
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "kind in the training of the network": [
+      0.267,
+      0.133,
+      0.433
+     ],
+     "valid, not in the training of the network": [
+      0.6,
+      0.4,
+      0.767
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.233,
+      0.1,
+      0.4
+     ],
+     "contradiction": [
+      0.067,
+      0.0,
+      0.167
+     ],
+     "associated": [
+      0.033,
+      0.0,
+      0.1
+     ],
+     "unrelated": [
+      0.033,
+      0.0,
+      0.1
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.4,
+      0.233,
+      0.567
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.4,
+      0.233,
+      0.567
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "kind in the training of the network": [
+      0.633,
+      0.467,
+      0.8
+     ],
+     "valid, not in the training of the network": [
+      0.333,
+      0.167,
+      0.5
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.433,
+      0.267,
+      0.633
+     ],
+     "contradiction": [
+      0.033,
+      0.0,
+      0.1
+     ],
+     "associated": [
+      0.067,
+      0.0,
+      0.167
+     ],
+     "unrelated": [
+      0.067,
+      0.0,
+      0.167
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      0.833,
+      0.7,
+      0.967
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.833,
+      0.7,
+      0.967
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "kind in the training of the network": [
+      0.133,
+      0.033,
+      0.267
+     ],
+     "valid, not in the training of the network": [
+      0.8,
+      0.633,
+      0.933
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.133,
+      0.033,
+      0.267
+     ],
+     "contradiction": [
+      0.033,
+      0.0,
+      0.1
+     ],
+     "associated": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unrelated": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.267,
+      0.133,
+      0.433
+     ],
+     "clear": [
+      0.7,
+      0.533,
+      0.867
+     ],
+     "valid and clear": [
+      0.133,
+      0.033,
+      0.267
+     ],
+     "different valid kinds": [
+      0.267,
+      0.133,
+      0.433
+     ],
+     "different valid and clear kinds": [
+      0.133,
+      0.033,
+      0.267
+     ],
+     "share of the most frequent kind": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "kind in the training of the network": [
+      0.967,
+      0.9,
+      1.0
+     ],
+     "valid, not in the training of the network": [
+      0.033,
+      0.0,
+      0.1
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.533,
+      0.367,
+      0.7
+     ],
+     "contradiction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "associated": [
+      0.1,
+      0.0,
+      0.2
+     ],
+     "unrelated": [
+      0.1,
+      0.0,
+      0.233
+     ]
+    }
+   },
+   "velocity, stored targets": {
+    "untouched": {
+     "valid": [
+      0.587,
+      0.467,
+      0.707
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.533,
+      1.2,
+      1.9
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.547,
+      0.467,
+      0.627
+     ],
+     "kind in the training of the network": [
+      0.28,
+      0.18,
+      0.387
+     ],
+     "valid, not in the training of the network": [
+      0.56,
+      0.433,
+      0.68
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.293,
+      0.18,
+      0.413
+     ],
+     "contradiction": [
+      0.02,
+      0.0,
+      0.053
+     ],
+     "associated": [
+      0.067,
+      0.027,
+      0.113
+     ],
+     "unrelated": [
+      0.033,
+      0.0,
+      0.08
+     ]
+    },
+    "restored": {
+     "valid": [
+      0.447,
+      0.313,
+      0.58
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.467,
+      1.067,
+      1.9
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.48,
+      0.4,
+      0.56
+     ],
+     "kind in the training of the network": [
+      0.453,
+      0.34,
+      0.573
+     ],
+     "valid, not in the training of the network": [
+      0.407,
+      0.28,
+      0.533
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.407,
+      0.287,
+      0.533
+     ],
+     "contradiction": [
+      0.02,
+      0.0,
+      0.053
+     ],
+     "associated": [
+      0.08,
+      0.013,
+      0.167
+     ],
+     "unrelated": [
+      0.047,
+      0.013,
+      0.1
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.26,
+      0.153,
+      0.367
+     ],
+     "clear": [
+      0.02,
+      0.0,
+      0.053
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.967,
+      0.6,
+      1.367
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.513,
+      0.42,
+      0.607
+     ],
+     "kind in the training of the network": [
+      0.787,
+      0.687,
+      0.873
+     ],
+     "valid, not in the training of the network": [
+      0.167,
+      0.093,
+      0.253
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.553,
+      0.42,
+      0.687
+     ],
+     "contradiction": [
+      0.013,
+      0.0,
+      0.04
+     ],
+     "associated": [
+      0.107,
+      0.027,
+      0.213
+     ],
+     "unrelated": [
+      0.067,
+      0.027,
+      0.12
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      0.587,
+      0.46,
+      0.707
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      1.467,
+      1.167,
+      1.8
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.533,
+      0.453,
+      0.62
+     ],
+     "kind in the training of the network": [
+      0.28,
+      0.193,
+      0.373
+     ],
+     "valid, not in the training of the network": [
+      0.553,
+      0.433,
+      0.667
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.287,
+      0.18,
+      0.4
+     ],
+     "contradiction": [
+      0.02,
+      0.0,
+      0.053
+     ],
+     "associated": [
+      0.067,
+      0.02,
+      0.12
+     ],
+     "unrelated": [
+      0.04,
+      0.0,
+      0.093
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.12,
+      0.04,
+      0.227
+     ],
+     "clear": [
+      0.767,
+      0.66,
+      0.867
+     ],
+     "valid and clear": [
+      0.06,
+      0.007,
+      0.14
+     ],
+     "different valid kinds": [
+      0.333,
+      0.133,
+      0.6
+     ],
+     "different valid and clear kinds": [
+      0.2,
+      0.033,
+      0.467
+     ],
+     "share of the most frequent kind": [
+      0.54,
+      0.46,
+      0.627
+     ],
+     "kind in the training of the network": [
+      0.993,
+      0.98,
+      1.0
+     ],
+     "valid, not in the training of the network": [
+      0.007,
+      0.0,
+      0.02
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.607,
+      0.467,
+      0.747
+     ],
+     "contradiction": [
+      0.02,
+      0.0,
+      0.06
+     ],
+     "associated": [
+      0.14,
+      0.047,
+      0.247
+     ],
+     "unrelated": [
+      0.113,
+      0.04,
+      0.2
+     ]
+    }
+   }
+  }
+ },
+ "restored minus": {
+  "all": {
+   "clean code, stored targets": {
+    "untouched": {
+     "valid": [
+      -0.097,
+      -0.147,
+      -0.047
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.367,
+      -0.6,
+      -0.15
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.033,
+      -0.02,
+      0.087
+     ],
+     "kind in the training of the network": [
+      0.133,
+      0.08,
+      0.187
+     ],
+     "valid, not in the training of the network": [
+      -0.1,
+      -0.153,
+      -0.05
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.1,
+      0.053,
+      0.15
+     ],
+     "contradiction": [
+      0.017,
+      -0.0,
+      0.037
+     ],
+     "associated": [
+      -0.007,
+      -0.03,
+      0.017
+     ],
+     "unrelated": [
+      -0.013,
+      -0.04,
+      0.013
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.157,
+      0.087,
+      0.227
+     ],
+     "clear": [
+      -0.01,
+      -0.02,
+      0.0
+     ],
+     "valid and clear": [
+      -0.003,
+      -0.01,
+      0.0
+     ],
+     "different valid kinds": [
+      0.617,
+      0.35,
+      0.883
+     ],
+     "different valid and clear kinds": [
+      -0.017,
+      -0.05,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      -0.06,
+      -0.127,
+      0.01
+     ],
+     "kind in the training of the network": [
+      -0.253,
+      -0.323,
+      -0.183
+     ],
+     "valid, not in the training of the network": [
+      0.21,
+      0.137,
+      0.29
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.11,
+      -0.187,
+      -0.04
+     ],
+     "contradiction": [
+      -0.013,
+      -0.05,
+      0.023
+     ],
+     "associated": [
+      -0.027,
+      -0.057,
+      0.0
+     ],
+     "unrelated": [
+      -0.007,
+      -0.037,
+      0.02
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      -0.06,
+      -0.113,
+      -0.003
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.167,
+      -0.383,
+      0.05
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.01,
+      -0.043,
+      0.063
+     ],
+     "kind in the training of the network": [
+      0.087,
+      0.03,
+      0.143
+     ],
+     "valid, not in the training of the network": [
+      -0.07,
+      -0.12,
+      -0.017
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.07,
+      0.02,
+      0.12
+     ],
+     "contradiction": [
+      0.017,
+      0.0,
+      0.033
+     ],
+     "associated": [
+      0.003,
+      -0.033,
+      0.04
+     ],
+     "unrelated": [
+      -0.03,
+      -0.06,
+      0.0
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.32,
+      0.22,
+      0.42
+     ],
+     "clear": [
+      -0.787,
+      -0.853,
+      -0.713
+     ],
+     "valid and clear": [
+      -0.13,
+      -0.197,
+      -0.073
+     ],
+     "different valid kinds": [
+      1.067,
+      0.8,
+      1.35
+     ],
+     "different valid and clear kinds": [
+      -0.433,
+      -0.65,
+      -0.25
+     ],
+     "share of the most frequent kind": [
+      0.003,
+      -0.067,
+      0.077
+     ],
+     "kind in the training of the network": [
+      -0.497,
+      -0.58,
+      -0.413
+     ],
+     "valid, not in the training of the network": [
+      0.397,
+      0.31,
+      0.483
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.27,
+      -0.373,
+      -0.17
+     ],
+     "contradiction": [
+      -0.003,
+      -0.033,
+      0.033
+     ],
+     "associated": [
+      -0.027,
+      -0.087,
+      0.027
+     ],
+     "unrelated": [
+      -0.02,
+      -0.053,
+      0.01
+     ]
+    }
+   },
+   "random residual of the same angle as clean code, stored targets": {
+    "untouched": {
+     "valid": [
+      -0.11,
+      -0.167,
+      -0.053
+     ],
+     "clear": [
+      0.003,
+      0.0,
+      0.01
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.483,
+      -0.733,
+      -0.25
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.03,
+      -0.017,
+      0.073
+     ],
+     "kind in the training of the network": [
+      0.11,
+      0.053,
+      0.167
+     ],
+     "valid, not in the training of the network": [
+      -0.107,
+      -0.163,
+      -0.053
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.103,
+      0.047,
+      0.16
+     ],
+     "contradiction": [
+      0.023,
+      0.003,
+      0.05
+     ],
+     "associated": [
+      0.007,
+      -0.017,
+      0.04
+     ],
+     "unrelated": [
+      -0.023,
+      -0.063,
+      0.023
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.267,
+      0.197,
+      0.337
+     ],
+     "clear": [
+      -0.19,
+      -0.233,
+      -0.147
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.717,
+      0.45,
+      0.983
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.1,
+      0.04,
+      0.16
+     ],
+     "kind in the training of the network": [
+      -0.297,
+      -0.37,
+      -0.22
+     ],
+     "valid, not in the training of the network": [
+      0.27,
+      0.197,
+      0.34
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.027,
+      -0.037,
+      0.09
+     ],
+     "contradiction": [
+      -0.003,
+      -0.037,
+      0.03
+     ],
+     "associated": [
+      0.013,
+      0.0,
+      0.03
+     ],
+     "unrelated": [
+      -0.303,
+      -0.363,
+      -0.243
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      -0.127,
+      -0.183,
+      -0.073
+     ],
+     "clear": [
+      0.007,
+      0.0,
+      0.017
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.4,
+      -0.667,
+      -0.167
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      -0.013,
+      -0.067,
+      0.043
+     ],
+     "kind in the training of the network": [
+      0.113,
+      0.053,
+      0.177
+     ],
+     "valid, not in the training of the network": [
+      -0.113,
+      -0.167,
+      -0.057
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.03,
+      -0.03,
+      0.087
+     ],
+     "contradiction": [
+      0.01,
+      -0.007,
+      0.03
+     ],
+     "associated": [
+      0.007,
+      -0.02,
+      0.04
+     ],
+     "unrelated": [
+      0.08,
+      0.037,
+      0.13
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.32,
+      0.237,
+      0.403
+     ],
+     "clear": [
+      -0.733,
+      -0.793,
+      -0.67
+     ],
+     "valid and clear": [
+      -0.097,
+      -0.147,
+      -0.053
+     ],
+     "different valid kinds": [
+      0.983,
+      0.7,
+      1.267
+     ],
+     "different valid and clear kinds": [
+      -0.333,
+      -0.5,
+      -0.183
+     ],
+     "share of the most frequent kind": [
+      0.06,
+      -0.007,
+      0.13
+     ],
+     "kind in the training of the network": [
+      -0.473,
+      -0.557,
+      -0.387
+     ],
+     "valid, not in the training of the network": [
+      0.387,
+      0.303,
+      0.47
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.173,
+      -0.253,
+      -0.103
+     ],
+     "contradiction": [
+      -0.013,
+      -0.057,
+      0.027
+     ],
+     "associated": [
+      -0.003,
+      -0.04,
+      0.033
+     ],
+     "unrelated": [
+      -0.13,
+      -0.193,
+      -0.07
+     ]
+    }
+   },
+   "linear map alone": {
+    "untouched": {
+     "valid": [
+      -0.167,
+      -0.267,
+      -0.067
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.167,
+      -0.267,
+      -0.067
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kind in the training of the network": [
+      0.117,
+      0.033,
+      0.217
+     ],
+     "valid, not in the training of the network": [
+      -0.167,
+      -0.267,
+      -0.067
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.1,
+      0.017,
+      0.183
+     ],
+     "contradiction": [
+      0.033,
+      0.0,
+      0.083
+     ],
+     "associated": [
+      0.033,
+      0.0,
+      0.083
+     ],
+     "unrelated": [
+      0.0,
+      -0.05,
+      0.05
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.267,
+      0.15,
+      0.4
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.267,
+      0.15,
+      0.4
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kind in the training of the network": [
+      -0.333,
+      -0.467,
+      -0.2
+     ],
+     "valid, not in the training of the network": [
+      0.283,
+      0.167,
+      0.417
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.183,
+      -0.3,
+      -0.067
+     ],
+     "contradiction": [
+      -0.033,
+      -0.1,
+      0.033
+     ],
+     "associated": [
+      -0.033,
+      -0.083,
+      0.0
+     ],
+     "unrelated": [
+      -0.017,
+      -0.05,
+      0.0
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      -0.117,
+      -0.233,
+      0.0
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.117,
+      -0.233,
+      0.0
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kind in the training of the network": [
+      0.1,
+      0.0,
+      0.217
+     ],
+     "valid, not in the training of the network": [
+      -0.117,
+      -0.233,
+      0.0
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.083,
+      -0.017,
+      0.183
+     ],
+     "contradiction": [
+      0.0,
+      -0.05,
+      0.05
+     ],
+     "associated": [
+      0.033,
+      0.0,
+      0.083
+     ],
+     "unrelated": [
+      0.0,
+      -0.05,
+      0.05
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.433,
+      0.3,
+      0.55
+     ],
+     "clear": [
+      -0.7,
+      -0.817,
+      -0.583
+     ],
+     "valid and clear": [
+      -0.15,
+      -0.233,
+      -0.067
+     ],
+     "different valid kinds": [
+      0.433,
+      0.3,
+      0.55
+     ],
+     "different valid and clear kinds": [
+      -0.15,
+      -0.233,
+      -0.067
+     ],
+     "share of the most frequent kind": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kind in the training of the network": [
+      -0.633,
+      -0.75,
+      -0.5
+     ],
+     "valid, not in the training of the network": [
+      0.567,
+      0.433,
+      0.683
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.333,
+      -0.483,
+      -0.183
+     ],
+     "contradiction": [
+      -0.033,
+      -0.117,
+      0.05
+     ],
+     "associated": [
+      -0.033,
+      -0.1,
+      0.033
+     ],
+     "unrelated": [
+      -0.033,
+      -0.1,
+      0.033
+     ]
+    }
+   },
+   "velocity, stored targets": {
+    "untouched": {
+     "valid": [
+      -0.11,
+      -0.16,
+      -0.063
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.2,
+      -0.417,
+      0.017
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      -0.007,
+      -0.057,
+      0.043
+     ],
+     "kind in the training of the network": [
+      0.14,
+      0.087,
+      0.197
+     ],
+     "valid, not in the training of the network": [
+      -0.12,
+      -0.17,
+      -0.07
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.107,
+      0.053,
+      0.16
+     ],
+     "contradiction": [
+      0.01,
+      0.0,
+      0.023
+     ],
+     "associated": [
+      0.003,
+      -0.027,
+      0.04
+     ],
+     "unrelated": [
+      -0.01,
+      -0.037,
+      0.017
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.143,
+      0.08,
+      0.207
+     ],
+     "clear": [
+      -0.017,
+      -0.037,
+      -0.003
+     ],
+     "valid and clear": [
+      -0.003,
+      -0.01,
+      0.0
+     ],
+     "different valid kinds": [
+      0.483,
+      0.25,
+      0.717
+     ],
+     "different valid and clear kinds": [
+      -0.017,
+      -0.05,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      -0.043,
+      -0.11,
+      0.017
+     ],
+     "kind in the training of the network": [
+      -0.26,
+      -0.32,
+      -0.203
+     ],
+     "valid, not in the training of the network": [
+      0.197,
+      0.143,
+      0.247
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.1,
+      -0.16,
+      -0.04
+     ],
+     "contradiction": [
+      -0.013,
+      -0.05,
+      0.023
+     ],
+     "associated": [
+      -0.017,
+      -0.047,
+      0.013
+     ],
+     "unrelated": [
+      -0.013,
+      -0.053,
+      0.027
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      -0.103,
+      -0.157,
+      -0.053
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.1,
+      -0.317,
+      0.117
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      -0.017,
+      -0.07,
+      0.033
+     ],
+     "kind in the training of the network": [
+      0.137,
+      0.077,
+      0.2
+     ],
+     "valid, not in the training of the network": [
+      -0.113,
+      -0.167,
+      -0.063
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.1,
+      0.057,
+      0.147
+     ],
+     "contradiction": [
+      0.007,
+      -0.007,
+      0.02
+     ],
+     "associated": [
+      0.007,
+      -0.027,
+      0.05
+     ],
+     "unrelated": [
+      -0.01,
+      -0.033,
+      0.01
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.28,
+      0.19,
+      0.37
+     ],
+     "clear": [
+      -0.777,
+      -0.843,
+      -0.707
+     ],
+     "valid and clear": [
+      -0.1,
+      -0.163,
+      -0.05
+     ],
+     "different valid kinds": [
+      0.95,
+      0.667,
+      1.25
+     ],
+     "different valid and clear kinds": [
+      -0.317,
+      -0.5,
+      -0.167
+     ],
+     "share of the most frequent kind": [
+      -0.03,
+      -0.097,
+      0.033
+     ],
+     "kind in the training of the network": [
+      -0.433,
+      -0.517,
+      -0.35
+     ],
+     "valid, not in the training of the network": [
+      0.33,
+      0.247,
+      0.413
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.183,
+      -0.273,
+      -0.097
+     ],
+     "contradiction": [
+      -0.043,
+      -0.09,
+      -0.007
+     ],
+     "associated": [
+      -0.02,
+      -0.077,
+      0.033
+     ],
+     "unrelated": [
+      -0.033,
+      -0.083,
+      0.013
+     ]
+    }
+   }
+  },
+  "near": {
+   "clean code, stored targets": {
+    "untouched": {
+     "valid": [
+      -0.093,
+      -0.147,
+      -0.04
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.433,
+      -0.7,
+      -0.2
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.067,
+      -0.0,
+      0.133
+     ],
+     "kind in the training of the network": [
+      0.113,
+      0.04,
+      0.187
+     ],
+     "valid, not in the training of the network": [
+      -0.08,
+      -0.14,
+      -0.02
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.087,
+      0.027,
+      0.147
+     ],
+     "contradiction": [
+      0.033,
+      0.007,
+      0.073
+     ],
+     "associated": [
+      0.0,
+      -0.02,
+      0.02
+     ],
+     "unrelated": [
+      -0.027,
+      -0.06,
+      0.0
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.147,
+      0.067,
+      0.233
+     ],
+     "clear": [
+      -0.013,
+      -0.033,
+      0.0
+     ],
+     "valid and clear": [
+      -0.007,
+      -0.02,
+      0.0
+     ],
+     "different valid kinds": [
+      0.667,
+      0.233,
+      1.067
+     ],
+     "different valid and clear kinds": [
+      -0.033,
+      -0.1,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      -0.1,
+      -0.193,
+      -0.0
+     ],
+     "kind in the training of the network": [
+      -0.207,
+      -0.287,
+      -0.127
+     ],
+     "valid, not in the training of the network": [
+      0.167,
+      0.093,
+      0.24
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.087,
+      -0.173,
+      0.007
+     ],
+     "contradiction": [
+      -0.033,
+      -0.1,
+      0.027
+     ],
+     "associated": [
+      -0.02,
+      -0.06,
+      0.013
+     ],
+     "unrelated": [
+      -0.007,
+      -0.02,
+      0.0
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      -0.067,
+      -0.12,
+      -0.013
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.2,
+      -0.533,
+      0.1
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.047,
+      -0.027,
+      0.12
+     ],
+     "kind in the training of the network": [
+      0.08,
+      0.007,
+      0.147
+     ],
+     "valid, not in the training of the network": [
+      -0.067,
+      -0.12,
+      -0.013
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.06,
+      0.0,
+      0.133
+     ],
+     "contradiction": [
+      0.033,
+      0.007,
+      0.06
+     ],
+     "associated": [
+      0.007,
+      -0.02,
+      0.04
+     ],
+     "unrelated": [
+      -0.033,
+      -0.08,
+      0.0
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.287,
+      0.16,
+      0.413
+     ],
+     "clear": [
+      -0.787,
+      -0.873,
+      -0.687
+     ],
+     "valid and clear": [
+      -0.18,
+      -0.287,
+      -0.087
+     ],
+     "different valid kinds": [
+      0.9,
+      0.5,
+      1.3
+     ],
+     "different valid and clear kinds": [
+      -0.633,
+      -1.0,
+      -0.333
+     ],
+     "share of the most frequent kind": [
+      0.033,
+      -0.06,
+      0.127
+     ],
+     "kind in the training of the network": [
+      -0.407,
+      -0.507,
+      -0.3
+     ],
+     "valid, not in the training of the network": [
+      0.34,
+      0.227,
+      0.453
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.26,
+      -0.38,
+      -0.14
+     ],
+     "contradiction": [
+      -0.04,
+      -0.093,
+      0.007
+     ],
+     "associated": [
+      0.02,
+      -0.027,
+      0.087
+     ],
+     "unrelated": [
+      -0.007,
+      -0.027,
+      0.013
+     ]
+    }
+   },
+   "random residual of the same angle as clean code, stored targets": {
+    "untouched": {
+     "valid": [
+      -0.073,
+      -0.14,
+      -0.007
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.3,
+      -0.567,
+      -0.1
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.013,
+      -0.04,
+      0.073
+     ],
+     "kind in the training of the network": [
+      0.08,
+      0.02,
+      0.147
+     ],
+     "valid, not in the training of the network": [
+      -0.073,
+      -0.14,
+      -0.013
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.093,
+      0.02,
+      0.167
+     ],
+     "contradiction": [
+      0.033,
+      0.0,
+      0.073
+     ],
+     "associated": [
+      0.007,
+      0.0,
+      0.02
+     ],
+     "unrelated": [
+      -0.06,
+      -0.107,
+      -0.007
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.267,
+      0.147,
+      0.38
+     ],
+     "clear": [
+      -0.193,
+      -0.26,
+      -0.127
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.733,
+      0.333,
+      1.1
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.073,
+      -0.02,
+      0.173
+     ],
+     "kind in the training of the network": [
+      -0.247,
+      -0.353,
+      -0.133
+     ],
+     "valid, not in the training of the network": [
+      0.247,
+      0.133,
+      0.353
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.04,
+      -0.067,
+      0.153
+     ],
+     "contradiction": [
+      -0.007,
+      -0.073,
+      0.053
+     ],
+     "associated": [
+      0.013,
+      0.0,
+      0.04
+     ],
+     "unrelated": [
+      -0.313,
+      -0.407,
+      -0.22
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      -0.107,
+      -0.167,
+      -0.047
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.133,
+      -0.4,
+      0.1
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      -0.073,
+      -0.14,
+      -0.007
+     ],
+     "kind in the training of the network": [
+      0.08,
+      0.013,
+      0.147
+     ],
+     "valid, not in the training of the network": [
+      -0.08,
+      -0.147,
+      -0.02
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.013,
+      -0.06,
+      0.08
+     ],
+     "contradiction": [
+      0.013,
+      -0.02,
+      0.053
+     ],
+     "associated": [
+      0.007,
+      0.0,
+      0.02
+     ],
+     "unrelated": [
+      0.073,
+      0.013,
+      0.14
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.34,
+      0.233,
+      0.447
+     ],
+     "clear": [
+      -0.747,
+      -0.833,
+      -0.653
+     ],
+     "valid and clear": [
+      -0.107,
+      -0.18,
+      -0.047
+     ],
+     "different valid kinds": [
+      1.0,
+      0.633,
+      1.333
+     ],
+     "different valid and clear kinds": [
+      -0.433,
+      -0.7,
+      -0.2
+     ],
+     "share of the most frequent kind": [
+      0.067,
+      -0.02,
+      0.16
+     ],
+     "kind in the training of the network": [
+      -0.413,
+      -0.527,
+      -0.307
+     ],
+     "valid, not in the training of the network": [
+      0.373,
+      0.267,
+      0.487
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.193,
+      -0.3,
+      -0.093
+     ],
+     "contradiction": [
+      -0.047,
+      -0.12,
+      0.013
+     ],
+     "associated": [
+      0.0,
+      -0.06,
+      0.06
+     ],
+     "unrelated": [
+      -0.1,
+      -0.173,
+      -0.027
+     ]
+    }
+   },
+   "linear map alone": {
+    "untouched": {
+     "valid": [
+      -0.1,
+      -0.2,
+      0.0
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.1,
+      -0.2,
+      0.0
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kind in the training of the network": [
+      0.1,
+      0.0,
+      0.2
+     ],
+     "valid, not in the training of the network": [
+      -0.1,
+      -0.2,
+      0.0
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.1,
+      0.0,
+      0.2
+     ],
+     "contradiction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "associated": [
+      0.033,
+      0.0,
+      0.1
+     ],
+     "unrelated": [
+      -0.033,
+      -0.1,
+      0.0
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.3,
+      0.1,
+      0.467
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.3,
+      0.1,
+      0.467
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kind in the training of the network": [
+      -0.3,
+      -0.467,
+      -0.1
+     ],
+     "valid, not in the training of the network": [
+      0.3,
+      0.1,
+      0.467
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.167,
+      -0.333,
+      0.033
+     ],
+     "contradiction": [
+      -0.1,
+      -0.2,
+      0.0
+     ],
+     "associated": [
+      -0.033,
+      -0.1,
+      0.0
+     ],
+     "unrelated": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      -0.033,
+      -0.167,
+      0.1
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.033,
+      -0.167,
+      0.1
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kind in the training of the network": [
+      0.067,
+      -0.067,
+      0.2
+     ],
+     "valid, not in the training of the network": [
+      -0.033,
+      -0.167,
+      0.1
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.067,
+      -0.1,
+      0.233
+     ],
+     "contradiction": [
+      -0.033,
+      -0.1,
+      0.0
+     ],
+     "associated": [
+      0.033,
+      0.0,
+      0.1
+     ],
+     "unrelated": [
+      -0.033,
+      -0.1,
+      0.0
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.5,
+      0.333,
+      0.667
+     ],
+     "clear": [
+      -0.7,
+      -0.867,
+      -0.533
+     ],
+     "valid and clear": [
+      -0.167,
+      -0.3,
+      -0.033
+     ],
+     "different valid kinds": [
+      0.5,
+      0.333,
+      0.667
+     ],
+     "different valid and clear kinds": [
+      -0.167,
+      -0.3,
+      -0.033
+     ],
+     "share of the most frequent kind": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kind in the training of the network": [
+      -0.567,
+      -0.733,
+      -0.4
+     ],
+     "valid, not in the training of the network": [
+      0.567,
+      0.4,
+      0.733
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.367,
+      -0.567,
+      -0.167
+     ],
+     "contradiction": [
+      -0.133,
+      -0.267,
+      -0.033
+     ],
+     "associated": [
+      0.0,
+      -0.1,
+      0.1
+     ],
+     "unrelated": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "velocity, stored targets": {
+    "untouched": {
+     "valid": [
+      -0.08,
+      -0.133,
+      -0.033
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.333,
+      -0.6,
+      -0.067
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.053,
+      0.007,
+      0.1
+     ],
+     "kind in the training of the network": [
+      0.107,
+      0.033,
+      0.18
+     ],
+     "valid, not in the training of the network": [
+      -0.087,
+      -0.147,
+      -0.027
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.1,
+      0.047,
+      0.16
+     ],
+     "contradiction": [
+      0.02,
+      0.0,
+      0.047
+     ],
+     "associated": [
+      -0.007,
+      -0.027,
+      0.013
+     ],
+     "unrelated": [
+      -0.033,
+      -0.06,
+      -0.007
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.1,
+      0.007,
+      0.193
+     ],
+     "clear": [
+      -0.013,
+      -0.033,
+      0.0
+     ],
+     "valid and clear": [
+      -0.007,
+      -0.02,
+      0.0
+     ],
+     "different valid kinds": [
+      0.467,
+      0.133,
+      0.767
+     ],
+     "different valid and clear kinds": [
+      -0.033,
+      -0.1,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      -0.053,
+      -0.14,
+      0.027
+     ],
+     "kind in the training of the network": [
+      -0.187,
+      -0.273,
+      -0.1
+     ],
+     "valid, not in the training of the network": [
+      0.153,
+      0.08,
+      0.227
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.053,
+      -0.133,
+      0.02
+     ],
+     "contradiction": [
+      -0.033,
+      -0.107,
+      0.033
+     ],
+     "associated": [
+      -0.007,
+      -0.027,
+      0.013
+     ],
+     "unrelated": [
+      -0.007,
+      -0.04,
+      0.027
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      -0.067,
+      -0.12,
+      -0.02
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.2,
+      -0.467,
+      0.033
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.02,
+      -0.047,
+      0.087
+     ],
+     "kind in the training of the network": [
+      0.1,
+      0.02,
+      0.187
+     ],
+     "valid, not in the training of the network": [
+      -0.08,
+      -0.14,
+      -0.02
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.08,
+      0.027,
+      0.133
+     ],
+     "contradiction": [
+      0.013,
+      -0.013,
+      0.04
+     ],
+     "associated": [
+      0.0,
+      -0.02,
+      0.02
+     ],
+     "unrelated": [
+      -0.027,
+      -0.053,
+      -0.007
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.233,
+      0.12,
+      0.353
+     ],
+     "clear": [
+      -0.787,
+      -0.867,
+      -0.7
+     ],
+     "valid and clear": [
+      -0.14,
+      -0.24,
+      -0.06
+     ],
+     "different valid kinds": [
+      0.767,
+      0.4,
+      1.167
+     ],
+     "different valid and clear kinds": [
+      -0.433,
+      -0.7,
+      -0.2
+     ],
+     "share of the most frequent kind": [
+      -0.0,
+      -0.073,
+      0.073
+     ],
+     "kind in the training of the network": [
+      -0.327,
+      -0.44,
+      -0.227
+     ],
+     "valid, not in the training of the network": [
+      0.26,
+      0.153,
+      0.373
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.167,
+      -0.287,
+      -0.053
+     ],
+     "contradiction": [
+      -0.087,
+      -0.18,
+      -0.013
+     ],
+     "associated": [
+      0.02,
+      -0.047,
+      0.093
+     ],
+     "unrelated": [
+      -0.0,
+      -0.027,
+      0.033
+     ]
+    }
+   }
+  },
+  "far": {
+   "clean code, stored targets": {
+    "untouched": {
+     "valid": [
+      -0.1,
+      -0.193,
+      -0.02
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.3,
+      -0.7,
+      0.033
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      -0.0,
+      -0.073,
+      0.073
+     ],
+     "kind in the training of the network": [
+      0.153,
+      0.073,
+      0.233
+     ],
+     "valid, not in the training of the network": [
+      -0.12,
+      -0.207,
+      -0.04
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.113,
+      0.04,
+      0.2
+     ],
+     "contradiction": [
+      0.0,
+      -0.02,
+      0.02
+     ],
+     "associated": [
+      -0.013,
+      -0.053,
+      0.027
+     ],
+     "unrelated": [
+      0.0,
+      -0.04,
+      0.04
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.167,
+      0.053,
+      0.28
+     ],
+     "clear": [
+      -0.007,
+      -0.02,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.567,
+      0.233,
+      0.933
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      -0.02,
+      -0.113,
+      0.08
+     ],
+     "kind in the training of the network": [
+      -0.3,
+      -0.413,
+      -0.187
+     ],
+     "valid, not in the training of the network": [
+      0.253,
+      0.12,
+      0.387
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.133,
+      -0.253,
+      -0.013
+     ],
+     "contradiction": [
+      0.007,
+      -0.033,
+      0.047
+     ],
+     "associated": [
+      -0.033,
+      -0.087,
+      0.007
+     ],
+     "unrelated": [
+      -0.007,
+      -0.067,
+      0.047
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      -0.053,
+      -0.147,
+      0.04
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.133,
+      -0.433,
+      0.167
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      -0.027,
+      -0.1,
+      0.047
+     ],
+     "kind in the training of the network": [
+      0.093,
+      0.007,
+      0.18
+     ],
+     "valid, not in the training of the network": [
+      -0.073,
+      -0.16,
+      0.02
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.08,
+      0.0,
+      0.153
+     ],
+     "contradiction": [
+      0.0,
+      -0.02,
+      0.02
+     ],
+     "associated": [
+      0.0,
+      -0.067,
+      0.073
+     ],
+     "unrelated": [
+      -0.027,
+      -0.073,
+      0.013
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.353,
+      0.193,
+      0.507
+     ],
+     "clear": [
+      -0.787,
+      -0.887,
+      -0.667
+     ],
+     "valid and clear": [
+      -0.08,
+      -0.173,
+      -0.007
+     ],
+     "different valid kinds": [
+      1.233,
+      0.9,
+      1.6
+     ],
+     "different valid and clear kinds": [
+      -0.233,
+      -0.5,
+      -0.033
+     ],
+     "share of the most frequent kind": [
+      -0.027,
+      -0.127,
+      0.08
+     ],
+     "kind in the training of the network": [
+      -0.587,
+      -0.707,
+      -0.467
+     ],
+     "valid, not in the training of the network": [
+      0.453,
+      0.32,
+      0.587
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.28,
+      -0.433,
+      -0.113
+     ],
+     "contradiction": [
+      0.033,
+      0.0,
+      0.08
+     ],
+     "associated": [
+      -0.073,
+      -0.173,
+      0.007
+     ],
+     "unrelated": [
+      -0.033,
+      -0.1,
+      0.02
+     ]
+    }
+   },
+   "random residual of the same angle as clean code, stored targets": {
+    "untouched": {
+     "valid": [
+      -0.147,
+      -0.24,
+      -0.06
+     ],
+     "clear": [
+      0.007,
+      0.0,
+      0.02
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.667,
+      -1.067,
+      -0.3
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.047,
+      -0.02,
+      0.113
+     ],
+     "kind in the training of the network": [
+      0.14,
+      0.053,
+      0.24
+     ],
+     "valid, not in the training of the network": [
+      -0.14,
+      -0.227,
+      -0.06
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.113,
+      0.027,
+      0.207
+     ],
+     "contradiction": [
+      0.013,
+      0.0,
+      0.04
+     ],
+     "associated": [
+      0.007,
+      -0.04,
+      0.073
+     ],
+     "unrelated": [
+      0.013,
+      -0.053,
+      0.087
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.267,
+      0.193,
+      0.34
+     ],
+     "clear": [
+      -0.187,
+      -0.24,
+      -0.133
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.7,
+      0.333,
+      1.067
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.127,
+      0.053,
+      0.2
+     ],
+     "kind in the training of the network": [
+      -0.347,
+      -0.447,
+      -0.247
+     ],
+     "valid, not in the training of the network": [
+      0.293,
+      0.207,
+      0.38
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.013,
+      -0.047,
+      0.073
+     ],
+     "contradiction": [
+      -0.0,
+      -0.02,
+      0.02
+     ],
+     "associated": [
+      0.013,
+      0.0,
+      0.033
+     ],
+     "unrelated": [
+      -0.293,
+      -0.367,
+      -0.213
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      -0.147,
+      -0.247,
+      -0.06
+     ],
+     "clear": [
+      0.013,
+      0.0,
+      0.033
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.667,
+      -1.067,
+      -0.3
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.047,
+      -0.04,
+      0.133
+     ],
+     "kind in the training of the network": [
+      0.147,
+      0.053,
+      0.247
+     ],
+     "valid, not in the training of the network": [
+      -0.147,
+      -0.24,
+      -0.06
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.047,
+      -0.04,
+      0.147
+     ],
+     "contradiction": [
+      0.007,
+      0.0,
+      0.02
+     ],
+     "associated": [
+      0.007,
+      -0.04,
+      0.073
+     ],
+     "unrelated": [
+      0.087,
+      0.02,
+      0.16
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.3,
+      0.18,
+      0.427
+     ],
+     "clear": [
+      -0.72,
+      -0.807,
+      -0.633
+     ],
+     "valid and clear": [
+      -0.087,
+      -0.16,
+      -0.027
+     ],
+     "different valid kinds": [
+      0.967,
+      0.533,
+      1.4
+     ],
+     "different valid and clear kinds": [
+      -0.233,
+      -0.433,
+      -0.067
+     ],
+     "share of the most frequent kind": [
+      0.053,
+      -0.04,
+      0.153
+     ],
+     "kind in the training of the network": [
+      -0.533,
+      -0.66,
+      -0.407
+     ],
+     "valid, not in the training of the network": [
+      0.4,
+      0.28,
+      0.527
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.153,
+      -0.253,
+      -0.053
+     ],
+     "contradiction": [
+      0.02,
+      0.0,
+      0.06
+     ],
+     "associated": [
+      -0.007,
+      -0.06,
+      0.027
+     ],
+     "unrelated": [
+      -0.16,
+      -0.26,
+      -0.067
+     ]
+    }
+   },
+   "linear map alone": {
+    "untouched": {
+     "valid": [
+      -0.233,
+      -0.4,
+      -0.067
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.233,
+      -0.4,
+      -0.067
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kind in the training of the network": [
+      0.133,
+      0.0,
+      0.3
+     ],
+     "valid, not in the training of the network": [
+      -0.233,
+      -0.4,
+      -0.067
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.1,
+      -0.033,
+      0.233
+     ],
+     "contradiction": [
+      0.067,
+      0.0,
+      0.167
+     ],
+     "associated": [
+      0.033,
+      0.0,
+      0.1
+     ],
+     "unrelated": [
+      0.033,
+      0.0,
+      0.1
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.233,
+      0.1,
+      0.4
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.233,
+      0.1,
+      0.4
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kind in the training of the network": [
+      -0.367,
+      -0.533,
+      -0.2
+     ],
+     "valid, not in the training of the network": [
+      0.267,
+      0.1,
+      0.433
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.2,
+      -0.367,
+      -0.067
+     ],
+     "contradiction": [
+      0.033,
+      0.0,
+      0.1
+     ],
+     "associated": [
+      -0.033,
+      -0.1,
+      0.0
+     ],
+     "unrelated": [
+      -0.033,
+      -0.1,
+      0.0
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      -0.2,
+      -0.367,
+      -0.033
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.2,
+      -0.367,
+      -0.033
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kind in the training of the network": [
+      0.133,
+      -0.033,
+      0.3
+     ],
+     "valid, not in the training of the network": [
+      -0.2,
+      -0.367,
+      -0.033
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.1,
+      -0.033,
+      0.233
+     ],
+     "contradiction": [
+      0.033,
+      0.0,
+      0.1
+     ],
+     "associated": [
+      0.033,
+      0.0,
+      0.1
+     ],
+     "unrelated": [
+      0.033,
+      0.0,
+      0.1
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.367,
+      0.2,
+      0.533
+     ],
+     "clear": [
+      -0.7,
+      -0.867,
+      -0.533
+     ],
+     "valid and clear": [
+      -0.133,
+      -0.267,
+      -0.033
+     ],
+     "different valid kinds": [
+      0.367,
+      0.2,
+      0.533
+     ],
+     "different valid and clear kinds": [
+      -0.133,
+      -0.267,
+      -0.033
+     ],
+     "share of the most frequent kind": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kind in the training of the network": [
+      -0.7,
+      -0.867,
+      -0.533
+     ],
+     "valid, not in the training of the network": [
+      0.567,
+      0.4,
+      0.733
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.3,
+      -0.5,
+      -0.1
+     ],
+     "contradiction": [
+      0.067,
+      0.0,
+      0.167
+     ],
+     "associated": [
+      -0.067,
+      -0.167,
+      0.0
+     ],
+     "unrelated": [
+      -0.067,
+      -0.2,
+      0.067
+     ]
+    }
+   },
+   "velocity, stored targets": {
+    "untouched": {
+     "valid": [
+      -0.14,
+      -0.22,
+      -0.06
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      -0.067,
+      -0.4,
+      0.267
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      -0.067,
+      -0.147,
+      0.013
+     ],
+     "kind in the training of the network": [
+      0.173,
+      0.087,
+      0.26
+     ],
+     "valid, not in the training of the network": [
+      -0.153,
+      -0.233,
+      -0.073
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.113,
+      0.027,
+      0.207
+     ],
+     "contradiction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "associated": [
+      0.013,
+      -0.047,
+      0.08
+     ],
+     "unrelated": [
+      0.013,
+      -0.027,
+      0.053
+     ]
+    },
+    "restored, last step": {
+     "valid": [
+      0.187,
+      0.107,
+      0.267
+     ],
+     "clear": [
+      -0.02,
+      -0.053,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.5,
+      0.167,
+      0.8
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      -0.033,
+      -0.127,
+      0.06
+     ],
+     "kind in the training of the network": [
+      -0.333,
+      -0.407,
+      -0.26
+     ],
+     "valid, not in the training of the network": [
+      0.24,
+      0.173,
+      0.307
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.147,
+      -0.233,
+      -0.06
+     ],
+     "contradiction": [
+      0.007,
+      0.0,
+      0.02
+     ],
+     "associated": [
+      -0.027,
+      -0.08,
+      0.027
+     ],
+     "unrelated": [
+      -0.02,
+      -0.087,
+      0.053
+     ]
+    },
+    "linear forecast": {
+     "valid": [
+      -0.14,
+      -0.227,
+      -0.053
+     ],
+     "clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "valid and clear": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "different valid kinds": [
+      0.0,
+      -0.367,
+      0.367
+     ],
+     "different valid and clear kinds": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share of the most frequent kind": [
+      -0.053,
+      -0.133,
+      0.02
+     ],
+     "kind in the training of the network": [
+      0.173,
+      0.08,
+      0.267
+     ],
+     "valid, not in the training of the network": [
+      -0.147,
+      -0.227,
+      -0.067
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      0.12,
+      0.047,
+      0.193
+     ],
+     "contradiction": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "associated": [
+      0.013,
+      -0.053,
+      0.093
+     ],
+     "unrelated": [
+      0.007,
+      -0.033,
+      0.04
+     ]
+    },
+    "nearest training identity": {
+     "valid": [
+      0.327,
+      0.187,
+      0.46
+     ],
+     "clear": [
+      -0.767,
+      -0.867,
+      -0.66
+     ],
+     "valid and clear": [
+      -0.06,
+      -0.14,
+      -0.007
+     ],
+     "different valid kinds": [
+      1.133,
+      0.767,
+      1.567
+     ],
+     "different valid and clear kinds": [
+      -0.2,
+      -0.467,
+      -0.033
+     ],
+     "share of the most frequent kind": [
+      -0.06,
+      -0.167,
+      0.047
+     ],
+     "kind in the training of the network": [
+      -0.54,
+      -0.653,
+      -0.42
+     ],
+     "valid, not in the training of the network": [
+      0.4,
+      0.28,
+      0.52
+     ],
+     "valid and clear, not in the training of the network": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sibling": [
+      -0.2,
+      -0.327,
+      -0.067
+     ],
+     "contradiction": [
+      0.0,
+      -0.02,
+      0.02
+     ],
+     "associated": [
+      -0.06,
+      -0.153,
+      0.02
+     ],
+     "unrelated": [
+      -0.067,
+      -0.16,
+      0.02
+     ]
+    }
+   }
+  }
+ },
+ "actual outputs": {
+  "clean code, stored targets": {
+   "clear and valid, at least 0.20 more than untouched": false,
+   "clear and valid, at least 0.10 more than linear and retrieval": false,
+   "valid, at most 0.05 lost": false,
+   "different valid kinds, at most 0.2 lost": false,
+   "unrelated, at most 0.05 more": true,
+   "contradictions, at most 0.05 more": true,
+   "passed": false
+  },
+  "random residual of the same angle as clean code, stored targets": {
+   "clear and valid, at least 0.20 more than untouched": false,
+   "clear and valid, at least 0.10 more than linear and retrieval": false,
+   "valid, at most 0.05 lost": false,
+   "different valid kinds, at most 0.2 lost": false,
+   "unrelated, at most 0.05 more": true,
+   "contradictions, at most 0.05 more": true,
+   "passed": false
+  }
+ },
+ "verdict": "nothing is restored",
+ "values at 0.75": {
+  "clean code, stored targets": {
+   "untouched": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "restored": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "restored, last step": [
+    0.003,
+    0.0,
+    0.01
+   ],
+   "linear forecast": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "nearest training identity": [
+    0.13,
+    0.073,
+    0.2
+   ]
+  },
+  "random residual of the same angle as clean code, stored targets": {
+   "untouched": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "restored": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "restored, last step": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "linear forecast": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "nearest training identity": [
+    0.097,
+    0.053,
+    0.147
+   ]
+  },
+  "linear map alone": {
+   "untouched": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "restored": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "restored, last step": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "linear forecast": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "nearest training identity": [
+    0.15,
+    0.067,
+    0.233
+   ]
+  },
+  "velocity, stored targets": {
+   "untouched": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "restored": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "restored, last step": [
+    0.003,
+    0.0,
+    0.01
+   ],
+   "linear forecast": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "nearest training identity": [
+    0.1,
+    0.05,
+    0.163
+   ]
+  }
+ },
+ "pairs that were read before, same verdict on valid": [
+  112,
+  114
+ ]
+}

@@ -120,7 +120,7 @@ For it: the same operation helps the clear codes, and leaves the valid count of 
 
 ## Recommendation
 
-**Stop drawing the present selector codes, and stop training conditional flows of this form. Test once, without images, whether the missing step can be learned at all.** Not authorized.
+**Stop drawing the present selector codes, and stop training conditional flows of this form. Test once, without images, whether the missing step can be learned at all.** Done: [result](krea2-restoration.md). It cannot, in this form.
 
 - **Question:** can one small network, *without* the prompt or the category as input, restore a clear kind from an unclear code, for kinds and categories it never saw?
 - **Setup:** the stored neutral references, split by category. Input is a real code with noise, at levels up to the real distance of the anchor from its nearest kind. Comparison: the untouched input, linear shrinkage, and the nearest *training* kind, which shows memory. Then the same network on anchor + noise in the used unseen categories.
