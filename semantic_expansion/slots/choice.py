@@ -934,12 +934,12 @@ def complete_path(d: Data, settings: Settings, names: Sequence[str], rule: Rule,
     return out
 
 
-def fit_arms(d: Data, settings: Settings, names: Sequence[str], left: Callable[[], float], need: Callable[[], None], log: Callable[[str], None], record: Callable[[dict], None]) -> tuple[dict[str, Arm], dict]:
+def fit_arms(d: Data, settings: Settings, names: Sequence[str], left: Callable[[], float], need: Callable[[], None], log: Callable[[str], None], record: Callable[[dict], None], make: Callable[..., Arm] = Arm) -> tuple[dict[str, Arm], dict]:
     """All arms get the same number of steps. Their measured speed and the time that is left set it once, before the training."""
     sync = torch.cuda.synchronize if d.device.type == "cuda" else lambda: None
     each = {}
     for name in names:
-        trial = Arm(name, d, settings, settings.steps)
+        trial = make(name, d, settings, settings.steps)
         for _ in range(20):
             trial.step()
         sync()
@@ -959,7 +959,7 @@ def fit_arms(d: Data, settings: Settings, names: Sequence[str], left: Callable[[
         began = time.monotonic()
         if d.device.type == "cuda":
             torch.cuda.reset_peak_memory_stats()
-        arm = arms[name] = Arm(name, d, settings, steps)
+        arm = arms[name] = make(name, d, settings, steps)
         looks = {k for k in LOOKS + (EARLY if set(names) & set(EXTRA) else ()) if k < steps} | {steps}
         for step in range(1, steps + 1):
             arm.step()
