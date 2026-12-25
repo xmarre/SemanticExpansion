@@ -1,0 +1,5106 @@
+[
+{
+"split": "near",
+"category": 1,
+"prompt": "a hunting dog",
+"seed": 31,
+"arm": "flow, state",
+"kind": "border collie"
+},
+{
+"split": "near",
+"category": 1,
+"prompt": "a hunting dog",
+"seed": 31,
+"arm": "flow, code",
+"kind": "bearded collie"
+},
+{
+"split": "near",
+"category": 1,
+"prompt": "a hunting dog",
+"seed": 31,
+"arm": "linear, state",
+"kind": "border collie"
+},
+{
+"split": "near",
+"category": 1,
+"prompt": "a hunting dog",
+"seed": 31,
+"arm": "linear, code",
+"kind": "basset hound"
+},
+{
+"split": "near",
+"category": 1,
+"prompt": "a hunting dog",
+"seed": 31,
+"arm": "copy",
+"kind": "beagle"
+},
+{
+"split": "near",
+"category": 1,
+"prompt": "a hunting dog",
+"seed": 31,
+"arm": "flow, other prompt",
+"kind": "debri hut"
+},
+{
+"split": "near",
+"category": 14,
+"prompt": "a marine mammal",
+"seed": 5,
+"arm": "flow, state",
+"kind": "orca"
+},
+{
+"split": "near",
+"category": 14,
+"prompt": "a marine mammal",
+"seed": 5,
+"arm": "flow, code",
+"kind": "orca"
+},
+{
+"split": "near",
+"category": 14,
+"prompt": "a marine mammal",
+"seed": 5,
+"arm": "linear, state",
+"kind": "great white shark"
+},
+{
+"split": "near",
+"category": 14,
+"prompt": "a marine mammal",
+"seed": 5,
+"arm": "linear, code",
+"kind": "false killer whale"
+},
+{
+"split": "near",
+"category": 14,
+"prompt": "a marine mammal",
+"seed": 5,
+"arm": "copy",
+"kind": "orca"
+},
+{
+"split": "near",
+"category": 14,
+"prompt": "a marine mammal",
+"seed": 5,
+"arm": "flow, other prompt",
+"kind": "zellige"
+},
+{
+"split": "near",
+"category": 35,
+"prompt": "a running bird",
+"seed": 21,
+"arm": "flow, state",
+"kind": "golden birdwing"
+},
+{
+"split": "near",
+"category": 35,
+"prompt": "a running bird",
+"seed": 21,
+"arm": "flow, code",
+"kind": "red junglefowl"
+},
+{
+"split": "near",
+"category": 35,
+"prompt": "a running bird",
+"seed": 21,
+"arm": "linear, state",
+"kind": "northern mockingbird"
+},
+{
+"split": "near",
+"category": 35,
+"prompt": "a running bird",
+"seed": 21,
+"arm": "linear, code",
+"kind": "peregrine falcon"
+},
+{
+"split": "near",
+"category": 35,
+"prompt": "a running bird",
+"seed": 21,
+"arm": "copy",
+"kind": "golden pheasant"
+},
+{
+"split": "near",
+"category": 35,
+"prompt": "a running bird",
+"seed": 21,
+"arm": "flow, other prompt",
+"kind": "frost flower"
+},
+{
+"split": "near",
+"category": 39,
+"prompt": "a harmless snake",
+"seed": 10,
+"arm": "flow, state",
+"kind": "monocled cobra"
+},
+{
+"split": "near",
+"category": 39,
+"prompt": "a harmless snake",
+"seed": 10,
+"arm": "flow, code",
+"kind": "monocled cobra"
+},
+{
+"split": "near",
+"category": 39,
+"prompt": "a harmless snake",
+"seed": 10,
+"arm": "linear, state",
+"kind": "green mamba"
+},
+{
+"split": "near",
+"category": 39,
+"prompt": "a harmless snake",
+"seed": 10,
+"arm": "linear, code",
+"kind": "king cobra"
+},
+{
+"split": "near",
+"category": 39,
+"prompt": "a harmless snake",
+"seed": 10,
+"arm": "copy",
+"kind": "asp viper"
+},
+{
+"split": "near",
+"category": 39,
+"prompt": "a harmless snake",
+"seed": 10,
+"arm": "flow, other prompt",
+"kind": "zaatar"
+},
+{
+"split": "near",
+"category": 39,
+"prompt": "a harmless snake",
+"seed": 10,
+"arm": "listed",
+"kind": "corn snake"
+},
+{
+"split": "near",
+"category": 78,
+"prompt": "a shelter for farm animals",
+"seed": 3,
+"arm": "flow, state",
+"kind": "beach hut"
+},
+{
+"split": "near",
+"category": 78,
+"prompt": "a shelter for farm animals",
+"seed": 3,
+"arm": "flow, code",
+"kind": "beach hut"
+},
+{
+"split": "near",
+"category": 78,
+"prompt": "a shelter for farm animals",
+"seed": 3,
+"arm": "linear, state",
+"kind": "chicken coop"
+},
+{
+"split": "near",
+"category": 78,
+"prompt": "a shelter for farm animals",
+"seed": 3,
+"arm": "linear, code",
+"kind": "chicken coop"
+},
+{
+"split": "near",
+"category": 78,
+"prompt": "a shelter for farm animals",
+"seed": 3,
+"arm": "copy",
+"kind": "livestock trailer"
+},
+{
+"split": "near",
+"category": 78,
+"prompt": "a shelter for farm animals",
+"seed": 3,
+"arm": "flow, other prompt",
+"kind": "german shepherd"
+},
+{
+"split": "near",
+"category": 101,
+"prompt": "a moss or lichen",
+"seed": 3,
+"arm": "flow, state",
+"kind": "mildew"
+},
+{
+"split": "near",
+"category": 101,
+"prompt": "a moss or lichen",
+"seed": 3,
+"arm": "flow, code",
+"kind": "mildew"
+},
+{
+"split": "near",
+"category": 101,
+"prompt": "a moss or lichen",
+"seed": 3,
+"arm": "linear, state",
+"kind": "bladderwrack"
+},
+{
+"split": "near",
+"category": 101,
+"prompt": "a moss or lichen",
+"seed": 3,
+"arm": "linear, code",
+"kind": "mildew"
+},
+{
+"split": "near",
+"category": 101,
+"prompt": "a moss or lichen",
+"seed": 3,
+"arm": "copy",
+"kind": "black mold"
+},
+{
+"split": "near",
+"category": 101,
+"prompt": "a moss or lichen",
+"seed": 3,
+"arm": "flow, other prompt",
+"kind": "copper wire"
+},
+{
+"split": "near",
+"category": 112,
+"prompt": "a legume",
+"seed": 1,
+"arm": "flow, state",
+"kind": "lentil"
+},
+{
+"split": "near",
+"category": 112,
+"prompt": "a legume",
+"seed": 1,
+"arm": "flow, code",
+"kind": "lentil"
+},
+{
+"split": "near",
+"category": 112,
+"prompt": "a legume",
+"seed": 1,
+"arm": "linear, state",
+"kind": "chickpea"
+},
+{
+"split": "near",
+"category": 112,
+"prompt": "a legume",
+"seed": 1,
+"arm": "linear, code",
+"kind": "chickpea"
+},
+{
+"split": "near",
+"category": 112,
+"prompt": "a legume",
+"seed": 1,
+"arm": "copy",
+"kind": "peanut"
+},
+{
+"split": "near",
+"category": 112,
+"prompt": "a legume",
+"seed": 1,
+"arm": "flow, other prompt",
+"kind": "nordmann fir"
+},
+{
+"split": "near",
+"category": 122,
+"prompt": "a flatbread",
+"seed": 26,
+"arm": "flow, state",
+"kind": "shawarma"
+},
+{
+"split": "near",
+"category": 122,
+"prompt": "a flatbread",
+"seed": 26,
+"arm": "flow, code",
+"kind": "shawarma"
+},
+{
+"split": "near",
+"category": 122,
+"prompt": "a flatbread",
+"seed": 26,
+"arm": "linear, state",
+"kind": "chelo kebab"
+},
+{
+"split": "near",
+"category": 122,
+"prompt": "a flatbread",
+"seed": 26,
+"arm": "linear, code",
+"kind": "naan"
+},
+{
+"split": "near",
+"category": 122,
+"prompt": "a flatbread",
+"seed": 26,
+"arm": "copy",
+"kind": "pita"
+},
+{
+"split": "near",
+"category": 122,
+"prompt": "a flatbread",
+"seed": 26,
+"arm": "flow, other prompt",
+"kind": "kraken"
+},
+{
+"split": "near",
+"category": 135,
+"prompt": "a french dish",
+"seed": 2,
+"arm": "flow, state",
+"kind": "stamppot"
+},
+{
+"split": "near",
+"category": 135,
+"prompt": "a french dish",
+"seed": 2,
+"arm": "flow, code",
+"kind": "dauphinoise"
+},
+{
+"split": "near",
+"category": 135,
+"prompt": "a french dish",
+"seed": 2,
+"arm": "linear, state",
+"kind": "moussaka"
+},
+{
+"split": "near",
+"category": 135,
+"prompt": "a french dish",
+"seed": 2,
+"arm": "linear, code",
+"kind": "chicken paprikash"
+},
+{
+"split": "near",
+"category": 135,
+"prompt": "a french dish",
+"seed": 2,
+"arm": "copy",
+"kind": "andouillette"
+},
+{
+"split": "near",
+"category": 135,
+"prompt": "a french dish",
+"seed": 2,
+"arm": "flow, other prompt",
+"kind": "barber scissor"
+},
+{
+"split": "near",
+"category": 149,
+"prompt": "a german or austrian dish",
+"seed": 11,
+"arm": "flow, state",
+"kind": "lutefisk"
+},
+{
+"split": "near",
+"category": 149,
+"prompt": "a german or austrian dish",
+"seed": 11,
+"arm": "flow, code",
+"kind": "gratin dauphinoi"
+},
+{
+"split": "near",
+"category": 149,
+"prompt": "a german or austrian dish",
+"seed": 11,
+"arm": "linear, state",
+"kind": "kroket"
+},
+{
+"split": "near",
+"category": 149,
+"prompt": "a german or austrian dish",
+"seed": 11,
+"arm": "linear, code",
+"kind": "chicken paprikash"
+},
+{
+"split": "near",
+"category": 149,
+"prompt": "a german or austrian dish",
+"seed": 11,
+"arm": "copy",
+"kind": "raclette"
+},
+{
+"split": "near",
+"category": 149,
+"prompt": "a german or austrian dish",
+"seed": 11,
+"arm": "flow, other prompt",
+"kind": "bow tie"
+},
+{
+"split": "near",
+"category": 187,
+"prompt": "a whisky or brandy",
+"seed": 25,
+"arm": "flow, state",
+"kind": "amaretto"
+},
+{
+"split": "near",
+"category": 187,
+"prompt": "a whisky or brandy",
+"seed": 25,
+"arm": "flow, code",
+"kind": "triple sec"
+},
+{
+"split": "near",
+"category": 187,
+"prompt": "a whisky or brandy",
+"seed": 25,
+"arm": "linear, state",
+"kind": "marsala"
+},
+{
+"split": "near",
+"category": 187,
+"prompt": "a whisky or brandy",
+"seed": 25,
+"arm": "linear, code",
+"kind": "amaretto"
+},
+{
+"split": "near",
+"category": 187,
+"prompt": "a whisky or brandy",
+"seed": 25,
+"arm": "copy",
+"kind": "jagermeister"
+},
+{
+"split": "near",
+"category": 187,
+"prompt": "a whisky or brandy",
+"seed": 25,
+"arm": "flow, other prompt",
+"kind": "pipe cutter"
+},
+{
+"split": "near",
+"category": 196,
+"prompt": "a flat cooking pan",
+"seed": 2,
+"arm": "flow, state",
+"kind": "fondue pot"
+},
+{
+"split": "near",
+"category": 196,
+"prompt": "a flat cooking pan",
+"seed": 2,
+"arm": "flow, code",
+"kind": "fondue pot"
+},
+{
+"split": "near",
+"category": 196,
+"prompt": "a flat cooking pan",
+"seed": 2,
+"arm": "linear, state",
+"kind": "loaf pan"
+},
+{
+"split": "near",
+"category": 196,
+"prompt": "a flat cooking pan",
+"seed": 2,
+"arm": "linear, code",
+"kind": "springform pan"
+},
+{
+"split": "near",
+"category": 196,
+"prompt": "a flat cooking pan",
+"seed": 2,
+"arm": "copy",
+"kind": "casserole"
+},
+{
+"split": "near",
+"category": 196,
+"prompt": "a flat cooking pan",
+"seed": 2,
+"arm": "flow, other prompt",
+"kind": "sea holly"
+},
+{
+"split": "near",
+"category": 210,
+"prompt": "a food container",
+"seed": 11,
+"arm": "flow, state",
+"kind": "salad bowl"
+},
+{
+"split": "near",
+"category": 210,
+"prompt": "a food container",
+"seed": 11,
+"arm": "flow, code",
+"kind": "salad bowl"
+},
+{
+"split": "near",
+"category": 210,
+"prompt": "a food container",
+"seed": 11,
+"arm": "linear, state",
+"kind": "lunch box"
+},
+{
+"split": "near",
+"category": 210,
+"prompt": "a food container",
+"seed": 11,
+"arm": "linear, code",
+"kind": "lunch box"
+},
+{
+"split": "near",
+"category": 210,
+"prompt": "a food container",
+"seed": 11,
+"arm": "copy",
+"kind": "bento box"
+},
+{
+"split": "near",
+"category": 210,
+"prompt": "a food container",
+"seed": 11,
+"arm": "flow, other prompt",
+"kind": "storm cellar"
+},
+{
+"split": "near",
+"category": 261,
+"prompt": "a belt or strap",
+"seed": 12,
+"arm": "flow, state",
+"kind": "steel cable"
+},
+{
+"split": "near",
+"category": 261,
+"prompt": "a belt or strap",
+"seed": 12,
+"arm": "flow, code",
+"kind": "bungee cord"
+},
+{
+"split": "near",
+"category": 261,
+"prompt": "a belt or strap",
+"seed": 12,
+"arm": "linear, state",
+"kind": "sling bag"
+},
+{
+"split": "near",
+"category": 261,
+"prompt": "a belt or strap",
+"seed": 12,
+"arm": "linear, code",
+"kind": "bungee cord"
+},
+{
+"split": "near",
+"category": 261,
+"prompt": "a belt or strap",
+"seed": 12,
+"arm": "copy",
+"kind": "climbing rope"
+},
+{
+"split": "near",
+"category": 261,
+"prompt": "a belt or strap",
+"seed": 12,
+"arm": "flow, other prompt",
+"kind": "glazed ham"
+},
+{
+"split": "near",
+"category": 261,
+"prompt": "a belt or strap",
+"seed": 12,
+"arm": "listed",
+"kind": "seat belt"
+},
+{
+"split": "near",
+"category": 262,
+"prompt": "a necklace",
+"seed": 15,
+"arm": "flow, state",
+"kind": "snake chain"
+},
+{
+"split": "near",
+"category": 262,
+"prompt": "a necklace",
+"seed": 15,
+"arm": "flow, code",
+"kind": "snake chain"
+},
+{
+"split": "near",
+"category": 262,
+"prompt": "a necklace",
+"seed": 15,
+"arm": "linear, state",
+"kind": "link bracelet"
+},
+{
+"split": "near",
+"category": 262,
+"prompt": "a necklace",
+"seed": 15,
+"arm": "linear, code",
+"kind": "link bracelet"
+},
+{
+"split": "near",
+"category": 262,
+"prompt": "a necklace",
+"seed": 15,
+"arm": "copy",
+"kind": "friendship bracelet"
+},
+{
+"split": "near",
+"category": 262,
+"prompt": "a necklace",
+"seed": 15,
+"arm": "flow, other prompt",
+"kind": "tracery"
+},
+{
+"split": "near",
+"category": 266,
+"prompt": "a brooch or pin",
+"seed": 23,
+"arm": "flow, state",
+"kind": "spinel"
+},
+{
+"split": "near",
+"category": 266,
+"prompt": "a brooch or pin",
+"seed": 23,
+"arm": "flow, code",
+"kind": "spinel"
+},
+{
+"split": "near",
+"category": 266,
+"prompt": "a brooch or pin",
+"seed": 23,
+"arm": "linear, state",
+"kind": "link bracelet"
+},
+{
+"split": "near",
+"category": 266,
+"prompt": "a brooch or pin",
+"seed": 23,
+"arm": "linear, code",
+"kind": "lapel pin"
+},
+{
+"split": "near",
+"category": 266,
+"prompt": "a brooch or pin",
+"seed": 23,
+"arm": "copy",
+"kind": "drop earring"
+},
+{
+"split": "near",
+"category": 266,
+"prompt": "a brooch or pin",
+"seed": 23,
+"arm": "flow, other prompt",
+"kind": "smoke detector"
+},
+{
+"split": "near",
+"category": 280,
+"prompt": "a screwdriver or wrench",
+"seed": 7,
+"arm": "flow, state",
+"kind": "locking plier"
+},
+{
+"split": "near",
+"category": 280,
+"prompt": "a screwdriver or wrench",
+"seed": 7,
+"arm": "flow, code",
+"kind": "slip joint plier"
+},
+{
+"split": "near",
+"category": 280,
+"prompt": "a screwdriver or wrench",
+"seed": 7,
+"arm": "linear, state",
+"kind": "locking plier"
+},
+{
+"split": "near",
+"category": 280,
+"prompt": "a screwdriver or wrench",
+"seed": 7,
+"arm": "linear, code",
+"kind": "twisting wrench"
+},
+{
+"split": "near",
+"category": 280,
+"prompt": "a screwdriver or wrench",
+"seed": 7,
+"arm": "copy",
+"kind": "pipe wrench"
+},
+{
+"split": "near",
+"category": 280,
+"prompt": "a screwdriver or wrench",
+"seed": 7,
+"arm": "flow, other prompt",
+"kind": "crap"
+},
+{
+"split": "near",
+"category": 280,
+"prompt": "a screwdriver or wrench",
+"seed": 7,
+"arm": "listed",
+"kind": "impact driver"
+},
+{
+"split": "near",
+"category": 299,
+"prompt": "a metal fastener",
+"seed": 21,
+"arm": "flow, state",
+"kind": "button head"
+},
+{
+"split": "near",
+"category": 299,
+"prompt": "a metal fastener",
+"seed": 21,
+"arm": "flow, code",
+"kind": "button head"
+},
+{
+"split": "near",
+"category": 299,
+"prompt": "a metal fastener",
+"seed": 21,
+"arm": "linear, state",
+"kind": "button head"
+},
+{
+"split": "near",
+"category": 299,
+"prompt": "a metal fastener",
+"seed": 21,
+"arm": "linear, code",
+"kind": "hex head"
+},
+{
+"split": "near",
+"category": 299,
+"prompt": "a metal fastener",
+"seed": 21,
+"arm": "copy",
+"kind": "lag bolt head"
+},
+{
+"split": "near",
+"category": 299,
+"prompt": "a metal fastener",
+"seed": 21,
+"arm": "flow, other prompt",
+"kind": "mute grab"
+},
+{
+"split": "near",
+"category": 299,
+"prompt": "a metal fastener",
+"seed": 21,
+"arm": "listed",
+"kind": "carriage bolt"
+},
+{
+"split": "near",
+"category": 370,
+"prompt": "an animal hide",
+"seed": 23,
+"arm": "flow, state",
+"kind": "bonobo"
+},
+{
+"split": "near",
+"category": 370,
+"prompt": "an animal hide",
+"seed": 23,
+"arm": "flow, code",
+"kind": "bonobo"
+},
+{
+"split": "near",
+"category": 370,
+"prompt": "an animal hide",
+"seed": 23,
+"arm": "linear, state",
+"kind": "bear skin rug"
+},
+{
+"split": "near",
+"category": 370,
+"prompt": "an animal hide",
+"seed": 23,
+"arm": "linear, code",
+"kind": "goatskin"
+},
+{
+"split": "near",
+"category": 370,
+"prompt": "an animal hide",
+"seed": 23,
+"arm": "copy",
+"kind": "oracle bone"
+},
+{
+"split": "near",
+"category": 370,
+"prompt": "an animal hide",
+"seed": 23,
+"arm": "flow, other prompt",
+"kind": "dome tent"
+},
+{
+"split": "near",
+"category": 370,
+"prompt": "an animal hide",
+"seed": 23,
+"arm": "listed",
+"kind": "calfskin"
+},
+{
+"split": "near",
+"category": 372,
+"prompt": "a polymer",
+"seed": 10,
+"arm": "flow, state",
+"kind": "georgette"
+},
+{
+"split": "near",
+"category": 372,
+"prompt": "a polymer",
+"seed": 10,
+"arm": "flow, code",
+"kind": "georgette"
+},
+{
+"split": "near",
+"category": 372,
+"prompt": "a polymer",
+"seed": 10,
+"arm": "linear, state",
+"kind": "nylon"
+},
+{
+"split": "near",
+"category": 372,
+"prompt": "a polymer",
+"seed": 10,
+"arm": "linear, code",
+"kind": "nitinol"
+},
+{
+"split": "near",
+"category": 372,
+"prompt": "a polymer",
+"seed": 10,
+"arm": "copy",
+"kind": "stainless steel"
+},
+{
+"split": "near",
+"category": 372,
+"prompt": "a polymer",
+"seed": 10,
+"arm": "flow, other prompt",
+"kind": "murex"
+},
+{
+"split": "near",
+"category": 446,
+"prompt": "a burial place",
+"seed": 11,
+"arm": "flow, state",
+"kind": "pyramid"
+},
+{
+"split": "near",
+"category": 446,
+"prompt": "a burial place",
+"seed": 11,
+"arm": "flow, code",
+"kind": "dolmen"
+},
+{
+"split": "near",
+"category": 446,
+"prompt": "a burial place",
+"seed": 11,
+"arm": "linear, state",
+"kind": "crypt"
+},
+{
+"split": "near",
+"category": 446,
+"prompt": "a burial place",
+"seed": 11,
+"arm": "linear, code",
+"kind": "mausoleum"
+},
+{
+"split": "near",
+"category": 446,
+"prompt": "a burial place",
+"seed": 11,
+"arm": "copy",
+"kind": "pyramid"
+},
+{
+"split": "near",
+"category": 446,
+"prompt": "a burial place",
+"seed": 11,
+"arm": "flow, other prompt",
+"kind": "black grouper"
+},
+{
+"split": "near",
+"category": 446,
+"prompt": "a burial place",
+"seed": 11,
+"arm": "listed",
+"kind": "crypt"
+},
+{
+"split": "near",
+"category": 459,
+"prompt": "an egyptian god",
+"seed": 27,
+"arm": "flow, state",
+"kind": "herme"
+},
+{
+"split": "near",
+"category": 459,
+"prompt": "an egyptian god",
+"seed": 27,
+"arm": "flow, code",
+"kind": "athena"
+},
+{
+"split": "near",
+"category": 459,
+"prompt": "an egyptian god",
+"seed": 27,
+"arm": "linear, state",
+"kind": "jupiter"
+},
+{
+"split": "near",
+"category": 459,
+"prompt": "an egyptian god",
+"seed": 27,
+"arm": "linear, code",
+"kind": "aphrodite"
+},
+{
+"split": "near",
+"category": 459,
+"prompt": "an egyptian god",
+"seed": 27,
+"arm": "copy",
+"kind": "obelisk"
+},
+{
+"split": "near",
+"category": 459,
+"prompt": "an egyptian god",
+"seed": 27,
+"arm": "flow, other prompt",
+"kind": "camp stove"
+},
+{
+"split": "near",
+"category": 459,
+"prompt": "an egyptian god",
+"seed": 27,
+"arm": "listed",
+"kind": "set"
+},
+{
+"split": "near",
+"category": 460,
+"prompt": "a norse mythology figure",
+"seed": 0,
+"arm": "flow, state",
+"kind": "herme"
+},
+{
+"split": "near",
+"category": 460,
+"prompt": "a norse mythology figure",
+"seed": 0,
+"arm": "flow, code",
+"kind": "theseu"
+},
+{
+"split": "near",
+"category": 460,
+"prompt": "a norse mythology figure",
+"seed": 0,
+"arm": "linear, state",
+"kind": "neptune"
+},
+{
+"split": "near",
+"category": 460,
+"prompt": "a norse mythology figure",
+"seed": 0,
+"arm": "linear, code",
+"kind": "artemi"
+},
+{
+"split": "near",
+"category": 460,
+"prompt": "a norse mythology figure",
+"seed": 0,
+"arm": "copy",
+"kind": "penannular brooch"
+},
+{
+"split": "near",
+"category": 460,
+"prompt": "a norse mythology figure",
+"seed": 0,
+"arm": "flow, other prompt",
+"kind": "pastrami"
+},
+{
+"split": "near",
+"category": 460,
+"prompt": "a norse mythology figure",
+"seed": 0,
+"arm": "listed",
+"kind": "tyr"
+},
+{
+"split": "near",
+"category": 656,
+"prompt": "a tuna or mackerel",
+"seed": 0,
+"arm": "flow, state",
+"kind": "hagfish"
+},
+{
+"split": "near",
+"category": 656,
+"prompt": "a tuna or mackerel",
+"seed": 0,
+"arm": "flow, code",
+"kind": "opah"
+},
+{
+"split": "near",
+"category": 656,
+"prompt": "a tuna or mackerel",
+"seed": 0,
+"arm": "linear, state",
+"kind": "red snapper"
+},
+{
+"split": "near",
+"category": 656,
+"prompt": "a tuna or mackerel",
+"seed": 0,
+"arm": "linear, code",
+"kind": "atlantic mackerel"
+},
+{
+"split": "near",
+"category": 656,
+"prompt": "a tuna or mackerel",
+"seed": 0,
+"arm": "copy",
+"kind": "atlantic herring"
+},
+{
+"split": "near",
+"category": 656,
+"prompt": "a tuna or mackerel",
+"seed": 0,
+"arm": "flow, other prompt",
+"kind": "feather star"
+},
+{
+"split": "near",
+"category": 656,
+"prompt": "a tuna or mackerel",
+"seed": 0,
+"arm": "listed",
+"kind": "bigeye tuna"
+},
+{
+"split": "near",
+"category": 679,
+"prompt": "a coral species",
+"seed": 11,
+"arm": "flow, state",
+"kind": "ocean sunfish"
+},
+{
+"split": "near",
+"category": 679,
+"prompt": "a coral species",
+"seed": 11,
+"arm": "flow, code",
+"kind": "monkfish"
+},
+{
+"split": "near",
+"category": 679,
+"prompt": "a coral species",
+"seed": 11,
+"arm": "linear, state",
+"kind": "feather star"
+},
+{
+"split": "near",
+"category": 679,
+"prompt": "a coral species",
+"seed": 11,
+"arm": "linear, code",
+"kind": "flame angelfish"
+},
+{
+"split": "near",
+"category": 679,
+"prompt": "a coral species",
+"seed": 11,
+"arm": "copy",
+"kind": "banded butterflyfish"
+},
+{
+"split": "near",
+"category": 679,
+"prompt": "a coral species",
+"seed": 11,
+"arm": "flow, other prompt",
+"kind": "atlantic cod"
+},
+{
+"split": "near",
+"category": 679,
+"prompt": "a coral species",
+"seed": 11,
+"arm": "listed",
+"kind": "brain coral"
+},
+{
+"split": "near",
+"category": 682,
+"prompt": "a pine species",
+"seed": 18,
+"arm": "flow, state",
+"kind": "silver fir"
+},
+{
+"split": "near",
+"category": 682,
+"prompt": "a pine species",
+"seed": 18,
+"arm": "flow, code",
+"kind": "nordmann fir"
+},
+{
+"split": "near",
+"category": 682,
+"prompt": "a pine species",
+"seed": 18,
+"arm": "linear, state",
+"kind": "nordmann fir"
+},
+{
+"split": "near",
+"category": 682,
+"prompt": "a pine species",
+"seed": 18,
+"arm": "linear, code",
+"kind": "nordmann fir"
+},
+{
+"split": "near",
+"category": 682,
+"prompt": "a pine species",
+"seed": 18,
+"arm": "copy",
+"kind": "silver fir"
+},
+{
+"split": "near",
+"category": 682,
+"prompt": "a pine species",
+"seed": 18,
+"arm": "flow, other prompt",
+"kind": "pistachio"
+},
+{
+"split": "near",
+"category": 721,
+"prompt": "a lettuce or salad leaf",
+"seed": 13,
+"arm": "flow, state",
+"kind": "broccoli"
+},
+{
+"split": "near",
+"category": 721,
+"prompt": "a lettuce or salad leaf",
+"seed": 13,
+"arm": "flow, code",
+"kind": "tatsoi"
+},
+{
+"split": "near",
+"category": 721,
+"prompt": "a lettuce or salad leaf",
+"seed": 13,
+"arm": "linear, state",
+"kind": "napa cabbage"
+},
+{
+"split": "near",
+"category": 721,
+"prompt": "a lettuce or salad leaf",
+"seed": 13,
+"arm": "linear, code",
+"kind": "arugula"
+},
+{
+"split": "near",
+"category": 721,
+"prompt": "a lettuce or salad leaf",
+"seed": 13,
+"arm": "copy",
+"kind": "caprese salad"
+},
+{
+"split": "near",
+"category": 721,
+"prompt": "a lettuce or salad leaf",
+"seed": 13,
+"arm": "flow, other prompt",
+"kind": "fell pony"
+},
+{
+"split": "near",
+"category": 721,
+"prompt": "a lettuce or salad leaf",
+"seed": 13,
+"arm": "listed",
+"kind": "iceberg"
+},
+{
+"split": "near",
+"category": 725,
+"prompt": "a chili pepper",
+"seed": 16,
+"arm": "flow, state",
+"kind": "harissa"
+},
+{
+"split": "near",
+"category": 725,
+"prompt": "a chili pepper",
+"seed": 16,
+"arm": "flow, code",
+"kind": "sweet bavarian mustard"
+},
+{
+"split": "near",
+"category": 725,
+"prompt": "a chili pepper",
+"seed": 16,
+"arm": "linear, state",
+"kind": "cherokee purple"
+},
+{
+"split": "near",
+"category": 725,
+"prompt": "a chili pepper",
+"seed": 16,
+"arm": "linear, code",
+"kind": "currant tomato"
+},
+{
+"split": "near",
+"category": 725,
+"prompt": "a chili pepper",
+"seed": 16,
+"arm": "copy",
+"kind": "brandywine"
+},
+{
+"split": "near",
+"category": 725,
+"prompt": "a chili pepper",
+"seed": 16,
+"arm": "flow, other prompt",
+"kind": "bushmaster"
+},
+{
+"split": "near",
+"category": 725,
+"prompt": "a chili pepper",
+"seed": 16,
+"arm": "listed",
+"kind": "poblano"
+},
+{
+"split": "near",
+"category": 772,
+"prompt": "a blue cheese",
+"seed": 26,
+"arm": "flow, state",
+"kind": "brie"
+},
+{
+"split": "near",
+"category": 772,
+"prompt": "a blue cheese",
+"seed": 26,
+"arm": "flow, code",
+"kind": "taleggio"
+},
+{
+"split": "near",
+"category": 772,
+"prompt": "a blue cheese",
+"seed": 26,
+"arm": "linear, state",
+"kind": "beaufort"
+},
+{
+"split": "near",
+"category": 772,
+"prompt": "a blue cheese",
+"seed": 26,
+"arm": "linear, code",
+"kind": "roquefort"
+},
+{
+"split": "near",
+"category": 772,
+"prompt": "a blue cheese",
+"seed": 26,
+"arm": "copy",
+"kind": "beaufort"
+},
+{
+"split": "near",
+"category": 772,
+"prompt": "a blue cheese",
+"seed": 26,
+"arm": "flow, other prompt",
+"kind": "peaked cap"
+},
+{
+"split": "near",
+"category": 776,
+"prompt": "a ham",
+"seed": 4,
+"arm": "flow, state",
+"kind": "smoked turkey"
+},
+{
+"split": "near",
+"category": 776,
+"prompt": "a ham",
+"seed": 4,
+"arm": "flow, code",
+"kind": "smoked turkey"
+},
+{
+"split": "near",
+"category": 776,
+"prompt": "a ham",
+"seed": 4,
+"arm": "linear, state",
+"kind": "salami"
+},
+{
+"split": "near",
+"category": 776,
+"prompt": "a ham",
+"seed": 4,
+"arm": "linear, code",
+"kind": "black forest ham"
+},
+{
+"split": "near",
+"category": 776,
+"prompt": "a ham",
+"seed": 4,
+"arm": "copy",
+"kind": "black pudding"
+},
+{
+"split": "near",
+"category": 776,
+"prompt": "a ham",
+"seed": 4,
+"arm": "flow, other prompt",
+"kind": "climbing rope"
+},
+{
+"split": "near",
+"category": 782,
+"prompt": "a vinegar or acid seasoning",
+"seed": 5,
+"arm": "flow, state",
+"kind": "sambal"
+},
+{
+"split": "near",
+"category": 782,
+"prompt": "a vinegar or acid seasoning",
+"seed": 5,
+"arm": "flow, code",
+"kind": "gochujang"
+},
+{
+"split": "near",
+"category": 782,
+"prompt": "a vinegar or acid seasoning",
+"seed": 5,
+"arm": "linear, state",
+"kind": "soy sauce"
+},
+{
+"split": "near",
+"category": 782,
+"prompt": "a vinegar or acid seasoning",
+"seed": 5,
+"arm": "linear, code",
+"kind": "dijon mustard"
+},
+{
+"split": "near",
+"category": 782,
+"prompt": "a vinegar or acid seasoning",
+"seed": 5,
+"arm": "copy",
+"kind": "english mustard"
+},
+{
+"split": "near",
+"category": 782,
+"prompt": "a vinegar or acid seasoning",
+"seed": 5,
+"arm": "flow, other prompt",
+"kind": "galbi"
+},
+{
+"split": "near",
+"category": 797,
+"prompt": "a military hat",
+"seed": 19,
+"arm": "flow, state",
+"kind": "beret"
+},
+{
+"split": "near",
+"category": 797,
+"prompt": "a military hat",
+"seed": 19,
+"arm": "flow, code",
+"kind": "beret"
+},
+{
+"split": "near",
+"category": 797,
+"prompt": "a military hat",
+"seed": 19,
+"arm": "linear, state",
+"kind": "combat helmet"
+},
+{
+"split": "near",
+"category": 797,
+"prompt": "a military hat",
+"seed": 19,
+"arm": "linear, code",
+"kind": "peaked cap"
+},
+{
+"split": "near",
+"category": 797,
+"prompt": "a military hat",
+"seed": 19,
+"arm": "copy",
+"kind": "tactical vest"
+},
+{
+"split": "near",
+"category": 797,
+"prompt": "a military hat",
+"seed": 19,
+"arm": "flow, other prompt",
+"kind": "beaufort"
+},
+{
+"split": "near",
+"category": 803,
+"prompt": "a men's formal accessory",
+"seed": 5,
+"arm": "flow, state",
+"kind": "ascot"
+},
+{
+"split": "near",
+"category": 803,
+"prompt": "a men's formal accessory",
+"seed": 5,
+"arm": "flow, code",
+"kind": "regimental tie"
+},
+{
+"split": "near",
+"category": 803,
+"prompt": "a men's formal accessory",
+"seed": 5,
+"arm": "linear, state",
+"kind": "bow tie"
+},
+{
+"split": "near",
+"category": 803,
+"prompt": "a men's formal accessory",
+"seed": 5,
+"arm": "linear, code",
+"kind": "bolo tie"
+},
+{
+"split": "near",
+"category": 803,
+"prompt": "a men's formal accessory",
+"seed": 5,
+"arm": "copy",
+"kind": "bow tie"
+},
+{
+"split": "near",
+"category": 803,
+"prompt": "a men's formal accessory",
+"seed": 5,
+"arm": "flow, other prompt",
+"kind": "sernik"
+},
+{
+"split": "near",
+"category": 824,
+"prompt": "a light bulb",
+"seed": 10,
+"arm": "flow, state",
+"kind": "pendant light"
+},
+{
+"split": "near",
+"category": 824,
+"prompt": "a light bulb",
+"seed": 10,
+"arm": "flow, code",
+"kind": "pendant light"
+},
+{
+"split": "near",
+"category": 824,
+"prompt": "a light bulb",
+"seed": 10,
+"arm": "linear, state",
+"kind": "pendant light"
+},
+{
+"split": "near",
+"category": 824,
+"prompt": "a light bulb",
+"seed": 10,
+"arm": "linear, code",
+"kind": "pendant light"
+},
+{
+"split": "near",
+"category": 824,
+"prompt": "a light bulb",
+"seed": 10,
+"arm": "copy",
+"kind": "pendant light"
+},
+{
+"split": "near",
+"category": 824,
+"prompt": "a light bulb",
+"seed": 10,
+"arm": "flow, other prompt",
+"kind": "coracle"
+},
+{
+"split": "near",
+"category": 932,
+"prompt": "a photography prop or support",
+"seed": 5,
+"arm": "flow, state",
+"kind": "armature wire"
+},
+{
+"split": "near",
+"category": 932,
+"prompt": "a photography prop or support",
+"seed": 5,
+"arm": "flow, code",
+"kind": "armature wire"
+},
+{
+"split": "near",
+"category": 932,
+"prompt": "a photography prop or support",
+"seed": 5,
+"arm": "linear, state",
+"kind": "tripod"
+},
+{
+"split": "near",
+"category": 932,
+"prompt": "a photography prop or support",
+"seed": 5,
+"arm": "linear, code",
+"kind": "microphone stand"
+},
+{
+"split": "near",
+"category": 932,
+"prompt": "a photography prop or support",
+"seed": 5,
+"arm": "copy",
+"kind": "drill chuck"
+},
+{
+"split": "near",
+"category": 932,
+"prompt": "a photography prop or support",
+"seed": 5,
+"arm": "flow, other prompt",
+"kind": "argali"
+},
+{
+"split": "near",
+"category": 948,
+"prompt": "a halloween item",
+"seed": 0,
+"arm": "flow, state",
+"kind": "wire stripper"
+},
+{
+"split": "near",
+"category": 948,
+"prompt": "a halloween item",
+"seed": 0,
+"arm": "flow, code",
+"kind": "pass parcel"
+},
+{
+"split": "near",
+"category": 948,
+"prompt": "a halloween item",
+"seed": 0,
+"arm": "linear, state",
+"kind": "party hat"
+},
+{
+"split": "near",
+"category": 948,
+"prompt": "a halloween item",
+"seed": 0,
+"arm": "linear, code",
+"kind": "skeleton costume"
+},
+{
+"split": "near",
+"category": 948,
+"prompt": "a halloween item",
+"seed": 0,
+"arm": "copy",
+"kind": "pirate costume"
+},
+{
+"split": "near",
+"category": 948,
+"prompt": "a halloween item",
+"seed": 0,
+"arm": "flow, other prompt",
+"kind": "berimbau"
+},
+{
+"split": "near",
+"category": 948,
+"prompt": "a halloween item",
+"seed": 0,
+"arm": "listed",
+"kind": "jack o lantern"
+},
+{
+"split": "near",
+"category": 998,
+"prompt": "an historic european dance",
+"seed": 1,
+"arm": "flow, state",
+"kind": "polka"
+},
+{
+"split": "near",
+"category": 998,
+"prompt": "an historic european dance",
+"seed": 1,
+"arm": "flow, code",
+"kind": "waltz"
+},
+{
+"split": "near",
+"category": 998,
+"prompt": "an historic european dance",
+"seed": 1,
+"arm": "linear, state",
+"kind": "gigue"
+},
+{
+"split": "near",
+"category": 998,
+"prompt": "an historic european dance",
+"seed": 1,
+"arm": "linear, code",
+"kind": "gigue"
+},
+{
+"split": "near",
+"category": 998,
+"prompt": "an historic european dance",
+"seed": 1,
+"arm": "copy",
+"kind": "gigue"
+},
+{
+"split": "near",
+"category": 998,
+"prompt": "an historic european dance",
+"seed": 1,
+"arm": "flow, other prompt",
+"kind": "police badge"
+},
+{
+"split": "near",
+"category": 1005,
+"prompt": "a column or pillar",
+"seed": 15,
+"arm": "flow, state",
+"kind": "tracery"
+},
+{
+"split": "near",
+"category": 1005,
+"prompt": "a column or pillar",
+"seed": 15,
+"arm": "flow, code",
+"kind": "tracery"
+},
+{
+"split": "near",
+"category": 1005,
+"prompt": "a column or pillar",
+"seed": 15,
+"arm": "linear, state",
+"kind": "minaret"
+},
+{
+"split": "near",
+"category": 1005,
+"prompt": "a column or pillar",
+"seed": 15,
+"arm": "linear, code",
+"kind": "pendentive dome"
+},
+{
+"split": "near",
+"category": 1005,
+"prompt": "a column or pillar",
+"seed": 15,
+"arm": "copy",
+"kind": "neoclassical"
+},
+{
+"split": "near",
+"category": 1005,
+"prompt": "a column or pillar",
+"seed": 15,
+"arm": "flow, other prompt",
+"kind": "snake chain"
+},
+{
+"split": "near",
+"category": 1051,
+"prompt": "a wheel or rim",
+"seed": 25,
+"arm": "flow, state",
+"kind": "laundry basket"
+},
+{
+"split": "near",
+"category": 1051,
+"prompt": "a wheel or rim",
+"seed": 25,
+"arm": "flow, code",
+"kind": "golf umbrella"
+},
+{
+"split": "near",
+"category": 1051,
+"prompt": "a wheel or rim",
+"seed": 25,
+"arm": "linear, state",
+"kind": "car battery"
+},
+{
+"split": "near",
+"category": 1051,
+"prompt": "a wheel or rim",
+"seed": 25,
+"arm": "linear, code",
+"kind": "chain sprocket"
+},
+{
+"split": "near",
+"category": 1051,
+"prompt": "a wheel or rim",
+"seed": 25,
+"arm": "copy",
+"kind": "hubcap"
+},
+{
+"split": "near",
+"category": 1051,
+"prompt": "a wheel or rim",
+"seed": 25,
+"arm": "flow, other prompt",
+"kind": "neptune"
+},
+{
+"split": "near",
+"category": 1057,
+"prompt": "a car repair tool",
+"seed": 21,
+"arm": "flow, state",
+"kind": "strap cutter"
+},
+{
+"split": "near",
+"category": 1057,
+"prompt": "a car repair tool",
+"seed": 21,
+"arm": "flow, code",
+"kind": "cable ripper"
+},
+{
+"split": "near",
+"category": 1057,
+"prompt": "a car repair tool",
+"seed": 21,
+"arm": "linear, state",
+"kind": "wire stripper"
+},
+{
+"split": "near",
+"category": 1057,
+"prompt": "a car repair tool",
+"seed": 21,
+"arm": "linear, code",
+"kind": "crimping plier"
+},
+{
+"split": "near",
+"category": 1057,
+"prompt": "a car repair tool",
+"seed": 21,
+"arm": "copy",
+"kind": "pipe threader"
+},
+{
+"split": "near",
+"category": 1057,
+"prompt": "a car repair tool",
+"seed": 21,
+"arm": "flow, other prompt",
+"kind": "amaretto"
+},
+{
+"split": "near",
+"category": 1058,
+"prompt": "a tractor or field vehicle",
+"seed": 24,
+"arm": "flow, state",
+"kind": "disc harrow"
+},
+{
+"split": "near",
+"category": 1058,
+"prompt": "a tractor or field vehicle",
+"seed": 24,
+"arm": "flow, code",
+"kind": "disc harrow"
+},
+{
+"split": "near",
+"category": 1058,
+"prompt": "a tractor or field vehicle",
+"seed": 24,
+"arm": "linear, state",
+"kind": "dump truck"
+},
+{
+"split": "near",
+"category": 1058,
+"prompt": "a tractor or field vehicle",
+"seed": 24,
+"arm": "linear, code",
+"kind": "forage harvester"
+},
+{
+"split": "near",
+"category": 1058,
+"prompt": "a tractor or field vehicle",
+"seed": 24,
+"arm": "copy",
+"kind": "disc harrow"
+},
+{
+"split": "near",
+"category": 1058,
+"prompt": "a tractor or field vehicle",
+"seed": 24,
+"arm": "flow, other prompt",
+"kind": "wash bottle"
+},
+{
+"split": "near",
+"category": 1058,
+"prompt": "a tractor or field vehicle",
+"seed": 24,
+"arm": "listed",
+"kind": "vineyard tractor"
+},
+{
+"split": "near",
+"category": 1064,
+"prompt": "a leisure or motor boat",
+"seed": 2,
+"arm": "flow, state",
+"kind": "crab boat"
+},
+{
+"split": "near",
+"category": 1064,
+"prompt": "a leisure or motor boat",
+"seed": 2,
+"arm": "flow, code",
+"kind": "center console boat"
+},
+{
+"split": "near",
+"category": 1064,
+"prompt": "a leisure or motor boat",
+"seed": 2,
+"arm": "linear, state",
+"kind": "racing yacht"
+},
+{
+"split": "near",
+"category": 1064,
+"prompt": "a leisure or motor boat",
+"seed": 2,
+"arm": "linear, code",
+"kind": "center console boat"
+},
+{
+"split": "near",
+"category": 1064,
+"prompt": "a leisure or motor boat",
+"seed": 2,
+"arm": "copy",
+"kind": "crab boat"
+},
+{
+"split": "near",
+"category": 1064,
+"prompt": "a leisure or motor boat",
+"seed": 2,
+"arm": "flow, other prompt",
+"kind": "pendant light"
+},
+{
+"split": "near",
+"category": 1082,
+"prompt": "a blacksmith's tool",
+"seed": 10,
+"arm": "flow, state",
+"kind": "cold chisel"
+},
+{
+"split": "near",
+"category": 1082,
+"prompt": "a blacksmith's tool",
+"seed": 10,
+"arm": "flow, code",
+"kind": "board shear"
+},
+{
+"split": "near",
+"category": 1082,
+"prompt": "a blacksmith's tool",
+"seed": 10,
+"arm": "linear, state",
+"kind": "wire cutter"
+},
+{
+"split": "near",
+"category": 1082,
+"prompt": "a blacksmith's tool",
+"seed": 10,
+"arm": "linear, code",
+"kind": "backing hammer"
+},
+{
+"split": "near",
+"category": 1082,
+"prompt": "a blacksmith's tool",
+"seed": 10,
+"arm": "copy",
+"kind": "mason square"
+},
+{
+"split": "near",
+"category": 1082,
+"prompt": "a blacksmith's tool",
+"seed": 10,
+"arm": "flow, other prompt",
+"kind": "kirigami"
+},
+{
+"split": "near",
+"category": 1120,
+"prompt": "a transport worker",
+"seed": 16,
+"arm": "flow, state",
+"kind": "gardener"
+},
+{
+"split": "near",
+"category": 1120,
+"prompt": "a transport worker",
+"seed": 16,
+"arm": "flow, code",
+"kind": "gardener"
+},
+{
+"split": "near",
+"category": 1120,
+"prompt": "a transport worker",
+"seed": 16,
+"arm": "linear, state",
+"kind": "electrician"
+},
+{
+"split": "near",
+"category": 1120,
+"prompt": "a transport worker",
+"seed": 16,
+"arm": "linear, code",
+"kind": "excavator driver"
+},
+{
+"split": "near",
+"category": 1120,
+"prompt": "a transport worker",
+"seed": 16,
+"arm": "copy",
+"kind": "fruit picker"
+},
+{
+"split": "near",
+"category": 1120,
+"prompt": "a transport worker",
+"seed": 16,
+"arm": "flow, other prompt",
+"kind": "boer"
+},
+{
+"split": "near",
+"category": 1133,
+"prompt": "an origami model",
+"seed": 5,
+"arm": "flow, state",
+"kind": "kirigami"
+},
+{
+"split": "near",
+"category": 1133,
+"prompt": "an origami model",
+"seed": 5,
+"arm": "flow, code",
+"kind": "kirigami"
+},
+{
+"split": "near",
+"category": 1133,
+"prompt": "an origami model",
+"seed": 5,
+"arm": "linear, state",
+"kind": "kirigami"
+},
+{
+"split": "near",
+"category": 1133,
+"prompt": "an origami model",
+"seed": 5,
+"arm": "linear, code",
+"kind": "kirigami"
+},
+{
+"split": "near",
+"category": 1133,
+"prompt": "an origami model",
+"seed": 5,
+"arm": "copy",
+"kind": "scrapbook page"
+},
+{
+"split": "near",
+"category": 1133,
+"prompt": "an origami model",
+"seed": 5,
+"arm": "flow, other prompt",
+"kind": "needle file"
+},
+{
+"split": "near",
+"category": 1133,
+"prompt": "an origami model",
+"seed": 5,
+"arm": "listed",
+"kind": "butterfly"
+},
+{
+"split": "near",
+"category": 1135,
+"prompt": "a grouper or snapper",
+"seed": 24,
+"arm": "flow, state",
+"kind": "chum salmon"
+},
+{
+"split": "near",
+"category": 1135,
+"prompt": "a grouper or snapper",
+"seed": 24,
+"arm": "flow, code",
+"kind": "redfin pickerel"
+},
+{
+"split": "near",
+"category": 1135,
+"prompt": "a grouper or snapper",
+"seed": 24,
+"arm": "linear, state",
+"kind": "yellow perch"
+},
+{
+"split": "near",
+"category": 1135,
+"prompt": "a grouper or snapper",
+"seed": 24,
+"arm": "linear, code",
+"kind": "yellowfin tuna"
+},
+{
+"split": "near",
+"category": 1135,
+"prompt": "a grouper or snapper",
+"seed": 24,
+"arm": "copy",
+"kind": "european perch"
+},
+{
+"split": "near",
+"category": 1135,
+"prompt": "a grouper or snapper",
+"seed": 24,
+"arm": "flow, other prompt",
+"kind": "step pyramid"
+},
+{
+"split": "near",
+"category": 1147,
+"prompt": "a sheep breed type",
+"seed": 15,
+"arm": "flow, state",
+"kind": "saanen"
+},
+{
+"split": "near",
+"category": 1147,
+"prompt": "a sheep breed type",
+"seed": 15,
+"arm": "flow, code",
+"kind": "saanen"
+},
+{
+"split": "near",
+"category": 1147,
+"prompt": "a sheep breed type",
+"seed": 15,
+"arm": "linear, state",
+"kind": "alpine goat"
+},
+{
+"split": "near",
+"category": 1147,
+"prompt": "a sheep breed type",
+"seed": 15,
+"arm": "linear, code",
+"kind": "saanen"
+},
+{
+"split": "near",
+"category": 1147,
+"prompt": "a sheep breed type",
+"seed": 15,
+"arm": "copy",
+"kind": "nigerian dwarf"
+},
+{
+"split": "near",
+"category": 1147,
+"prompt": "a sheep breed type",
+"seed": 15,
+"arm": "flow, other prompt",
+"kind": "electrician"
+},
+{
+"split": "near",
+"category": 1149,
+"prompt": "a prairie or meadow wildflower",
+"seed": 15,
+"arm": "flow, state",
+"kind": "trillium"
+},
+{
+"split": "near",
+"category": 1149,
+"prompt": "a prairie or meadow wildflower",
+"seed": 15,
+"arm": "flow, code",
+"kind": "bloodroot"
+},
+{
+"split": "near",
+"category": 1149,
+"prompt": "a prairie or meadow wildflower",
+"seed": 15,
+"arm": "linear, state",
+"kind": "coneflower"
+},
+{
+"split": "near",
+"category": 1149,
+"prompt": "a prairie or meadow wildflower",
+"seed": 15,
+"arm": "linear, code",
+"kind": "black eyed susan"
+},
+{
+"split": "near",
+"category": 1149,
+"prompt": "a prairie or meadow wildflower",
+"seed": 15,
+"arm": "copy",
+"kind": "dog violet"
+},
+{
+"split": "near",
+"category": 1149,
+"prompt": "a prairie or meadow wildflower",
+"seed": 15,
+"arm": "flow, other prompt",
+"kind": "wok"
+},
+{
+"split": "near",
+"category": 1149,
+"prompt": "a prairie or meadow wildflower",
+"seed": 15,
+"arm": "listed",
+"kind": "red clover"
+},
+{
+"split": "near",
+"category": 1175,
+"prompt": "a jump or flip",
+"seed": 19,
+"arm": "flow, state",
+"kind": "fadeaway"
+},
+{
+"split": "near",
+"category": 1175,
+"prompt": "a jump or flip",
+"seed": 19,
+"arm": "flow, code",
+"kind": "fadeaway"
+},
+{
+"split": "near",
+"category": 1175,
+"prompt": "a jump or flip",
+"seed": 19,
+"arm": "linear, state",
+"kind": "back flip"
+},
+{
+"split": "near",
+"category": 1175,
+"prompt": "a jump or flip",
+"seed": 19,
+"arm": "linear, code",
+"kind": "back flip"
+},
+{
+"split": "near",
+"category": 1175,
+"prompt": "a jump or flip",
+"seed": 19,
+"arm": "copy",
+"kind": "spinach artichoke dip"
+},
+{
+"split": "near",
+"category": 1175,
+"prompt": "a jump or flip",
+"seed": 19,
+"arm": "flow, other prompt",
+"kind": "button head"
+},
+{
+"split": "near",
+"category": 1180,
+"prompt": "an animal shelter or enclosure",
+"seed": 0,
+"arm": "flow, state",
+"kind": "hay rack"
+},
+{
+"split": "near",
+"category": 1180,
+"prompt": "an animal shelter or enclosure",
+"seed": 0,
+"arm": "flow, code",
+"kind": "hay rack"
+},
+{
+"split": "near",
+"category": 1180,
+"prompt": "an animal shelter or enclosure",
+"seed": 0,
+"arm": "linear, state",
+"kind": "goat shed"
+},
+{
+"split": "near",
+"category": 1180,
+"prompt": "an animal shelter or enclosure",
+"seed": 0,
+"arm": "linear, code",
+"kind": "kennel"
+},
+{
+"split": "near",
+"category": 1180,
+"prompt": "an animal shelter or enclosure",
+"seed": 0,
+"arm": "copy",
+"kind": "zoo"
+},
+{
+"split": "near",
+"category": 1180,
+"prompt": "an animal shelter or enclosure",
+"seed": 0,
+"arm": "flow, other prompt",
+"kind": "lunch box"
+},
+{
+"split": "far",
+"category": 511,
+"prompt": "a ballroom dance",
+"seed": 19,
+"arm": "flow, state",
+"kind": "minuet"
+},
+{
+"split": "far",
+"category": 511,
+"prompt": "a ballroom dance",
+"seed": 19,
+"arm": "flow, code",
+"kind": "galop"
+},
+{
+"split": "far",
+"category": 511,
+"prompt": "a ballroom dance",
+"seed": 19,
+"arm": "linear, state",
+"kind": "salsa"
+},
+{
+"split": "far",
+"category": 511,
+"prompt": "a ballroom dance",
+"seed": 19,
+"arm": "linear, code",
+"kind": "waltz"
+},
+{
+"split": "far",
+"category": 511,
+"prompt": "a ballroom dance",
+"seed": 19,
+"arm": "copy",
+"kind": "boogie woogie"
+},
+{
+"split": "far",
+"category": 511,
+"prompt": "a ballroom dance",
+"seed": 19,
+"arm": "flow, other prompt",
+"kind": "martlet"
+},
+{
+"split": "far",
+"category": 511,
+"prompt": "a ballroom dance",
+"seed": 19,
+"arm": "listed",
+"kind": "samba"
+},
+{
+"split": "far",
+"category": 512,
+"prompt": "a folk dance",
+"seed": 22,
+"arm": "flow, state",
+"kind": "latin jazz"
+},
+{
+"split": "far",
+"category": 512,
+"prompt": "a folk dance",
+"seed": 22,
+"arm": "flow, code",
+"kind": "bossa nova"
+},
+{
+"split": "far",
+"category": 512,
+"prompt": "a folk dance",
+"seed": 22,
+"arm": "linear, state",
+"kind": "gavotte"
+},
+{
+"split": "far",
+"category": 512,
+"prompt": "a folk dance",
+"seed": 22,
+"arm": "linear, code",
+"kind": "paso doble"
+},
+{
+"split": "far",
+"category": 512,
+"prompt": "a folk dance",
+"seed": 22,
+"arm": "copy",
+"kind": "waltz"
+},
+{
+"split": "far",
+"category": 512,
+"prompt": "a folk dance",
+"seed": 22,
+"arm": "flow, other prompt",
+"kind": "sport bottle"
+},
+{
+"split": "far",
+"category": 512,
+"prompt": "a folk dance",
+"seed": 22,
+"arm": "listed",
+"kind": "sirtaki"
+},
+{
+"split": "far",
+"category": 514,
+"prompt": "a modern social dance",
+"seed": 8,
+"arm": "flow, state",
+"kind": "salsa"
+},
+{
+"split": "far",
+"category": 514,
+"prompt": "a modern social dance",
+"seed": 8,
+"arm": "flow, code",
+"kind": "salsa"
+},
+{
+"split": "far",
+"category": 514,
+"prompt": "a modern social dance",
+"seed": 8,
+"arm": "linear, state",
+"kind": "jazz dance"
+},
+{
+"split": "far",
+"category": 514,
+"prompt": "a modern social dance",
+"seed": 8,
+"arm": "linear, code",
+"kind": "rumba"
+},
+{
+"split": "far",
+"category": 514,
+"prompt": "a modern social dance",
+"seed": 8,
+"arm": "copy",
+"kind": "bossa nova"
+},
+{
+"split": "far",
+"category": 514,
+"prompt": "a modern social dance",
+"seed": 8,
+"arm": "flow, other prompt",
+"kind": "red mason bee"
+},
+{
+"split": "far",
+"category": 514,
+"prompt": "a modern social dance",
+"seed": 8,
+"arm": "listed",
+"kind": "locking"
+},
+{
+"split": "far",
+"category": 517,
+"prompt": "a hip hop dance move",
+"seed": 2,
+"arm": "flow, state",
+"kind": "knee strike"
+},
+{
+"split": "far",
+"category": 517,
+"prompt": "a hip hop dance move",
+"seed": 2,
+"arm": "flow, code",
+"kind": "pike dive"
+},
+{
+"split": "far",
+"category": 517,
+"prompt": "a hip hop dance move",
+"seed": 2,
+"arm": "linear, state",
+"kind": "back flip"
+},
+{
+"split": "far",
+"category": 517,
+"prompt": "a hip hop dance move",
+"seed": 2,
+"arm": "linear, code",
+"kind": "back flip"
+},
+{
+"split": "far",
+"category": 517,
+"prompt": "a hip hop dance move",
+"seed": 2,
+"arm": "copy",
+"kind": "crossover dribble"
+},
+{
+"split": "far",
+"category": 517,
+"prompt": "a hip hop dance move",
+"seed": 2,
+"arm": "flow, other prompt",
+"kind": "drag makeup"
+},
+{
+"split": "far",
+"category": 520,
+"prompt": "a circus performer",
+"seed": 16,
+"arm": "flow, state",
+"kind": "organist"
+},
+{
+"split": "far",
+"category": 520,
+"prompt": "a circus performer",
+"seed": 16,
+"arm": "flow, code",
+"kind": "harpist"
+},
+{
+"split": "far",
+"category": 520,
+"prompt": "a circus performer",
+"seed": 16,
+"arm": "linear, state",
+"kind": "stunt performer"
+},
+{
+"split": "far",
+"category": 520,
+"prompt": "a circus performer",
+"seed": 16,
+"arm": "linear, code",
+"kind": "baton twirler"
+},
+{
+"split": "far",
+"category": 520,
+"prompt": "a circus performer",
+"seed": 16,
+"arm": "copy",
+"kind": "zoo"
+},
+{
+"split": "far",
+"category": 520,
+"prompt": "a circus performer",
+"seed": 16,
+"arm": "flow, other prompt",
+"kind": "pogo stick"
+},
+{
+"split": "far",
+"category": 521,
+"prompt": "a juggling or balancing prop",
+"seed": 25,
+"arm": "flow, state",
+"kind": "maypole"
+},
+{
+"split": "far",
+"category": 521,
+"prompt": "a juggling or balancing prop",
+"seed": 25,
+"arm": "flow, code",
+"kind": "boot jack"
+},
+{
+"split": "far",
+"category": 521,
+"prompt": "a juggling or balancing prop",
+"seed": 25,
+"arm": "linear, state",
+"kind": "balance ladder"
+},
+{
+"split": "far",
+"category": 521,
+"prompt": "a juggling or balancing prop",
+"seed": 25,
+"arm": "linear, code",
+"kind": "aerial hoop"
+},
+{
+"split": "far",
+"category": 521,
+"prompt": "a juggling or balancing prop",
+"seed": 25,
+"arm": "copy",
+"kind": "gyroscope"
+},
+{
+"split": "far",
+"category": 521,
+"prompt": "a juggling or balancing prop",
+"seed": 25,
+"arm": "flow, other prompt",
+"kind": "copperplate"
+},
+{
+"split": "far",
+"category": 522,
+"prompt": "an aerial or acrobatic apparatus",
+"seed": 16,
+"arm": "flow, state",
+"kind": "balance beam"
+},
+{
+"split": "far",
+"category": 522,
+"prompt": "an aerial or acrobatic apparatus",
+"seed": 16,
+"arm": "flow, code",
+"kind": "high bar"
+},
+{
+"split": "far",
+"category": 522,
+"prompt": "an aerial or acrobatic apparatus",
+"seed": 16,
+"arm": "linear, state",
+"kind": "parallel bar"
+},
+{
+"split": "far",
+"category": 522,
+"prompt": "an aerial or acrobatic apparatus",
+"seed": 16,
+"arm": "linear, code",
+"kind": "high bar"
+},
+{
+"split": "far",
+"category": 522,
+"prompt": "an aerial or acrobatic apparatus",
+"seed": 16,
+"arm": "copy",
+"kind": "parallel bar"
+},
+{
+"split": "far",
+"category": 522,
+"prompt": "an aerial or acrobatic apparatus",
+"seed": 16,
+"arm": "flow, other prompt",
+"kind": "bandstand"
+},
+{
+"split": "far",
+"category": 523,
+"prompt": "a comic performer",
+"seed": 23,
+"arm": "flow, state",
+"kind": "guitarist"
+},
+{
+"split": "far",
+"category": 523,
+"prompt": "a comic performer",
+"seed": 23,
+"arm": "flow, code",
+"kind": "pianist"
+},
+{
+"split": "far",
+"category": 523,
+"prompt": "a comic performer",
+"seed": 23,
+"arm": "linear, state",
+"kind": "violinist"
+},
+{
+"split": "far",
+"category": 523,
+"prompt": "a comic performer",
+"seed": 23,
+"arm": "linear, code",
+"kind": "stand up comedian"
+},
+{
+"split": "far",
+"category": 523,
+"prompt": "a comic performer",
+"seed": 23,
+"arm": "copy",
+"kind": "accordionist"
+},
+{
+"split": "far",
+"category": 523,
+"prompt": "a comic performer",
+"seed": 23,
+"arm": "flow, other prompt",
+"kind": "henbane"
+},
+{
+"split": "far",
+"category": 523,
+"prompt": "a comic performer",
+"seed": 23,
+"arm": "listed",
+"kind": "mime"
+},
+{
+"split": "far",
+"category": 524,
+"prompt": "a piece of laboratory glassware",
+"seed": 1,
+"arm": "flow, state",
+"kind": "beer bottle"
+},
+{
+"split": "far",
+"category": 524,
+"prompt": "a piece of laboratory glassware",
+"seed": 1,
+"arm": "flow, code",
+"kind": "beer bottle"
+},
+{
+"split": "far",
+"category": 524,
+"prompt": "a piece of laboratory glassware",
+"seed": 1,
+"arm": "linear, state",
+"kind": "beer bottle"
+},
+{
+"split": "far",
+"category": 524,
+"prompt": "a piece of laboratory glassware",
+"seed": 1,
+"arm": "linear, code",
+"kind": "spray bottle"
+},
+{
+"split": "far",
+"category": 524,
+"prompt": "a piece of laboratory glassware",
+"seed": 1,
+"arm": "copy",
+"kind": "perfume bottle"
+},
+{
+"split": "far",
+"category": 524,
+"prompt": "a piece of laboratory glassware",
+"seed": 1,
+"arm": "flow, other prompt",
+"kind": "royal banner"
+},
+{
+"split": "far",
+"category": 525,
+"prompt": "a piece of lab equipment",
+"seed": 19,
+"arm": "flow, state",
+"kind": "barometer"
+},
+{
+"split": "far",
+"category": 525,
+"prompt": "a piece of lab equipment",
+"seed": 19,
+"arm": "flow, code",
+"kind": "barometer"
+},
+{
+"split": "far",
+"category": 525,
+"prompt": "a piece of lab equipment",
+"seed": 19,
+"arm": "linear, state",
+"kind": "spectrometer"
+},
+{
+"split": "far",
+"category": 525,
+"prompt": "a piece of lab equipment",
+"seed": 19,
+"arm": "linear, code",
+"kind": "spectrometer"
+},
+{
+"split": "far",
+"category": 525,
+"prompt": "a piece of lab equipment",
+"seed": 19,
+"arm": "copy",
+"kind": "barometer"
+},
+{
+"split": "far",
+"category": 525,
+"prompt": "a piece of lab equipment",
+"seed": 19,
+"arm": "flow, other prompt",
+"kind": "acne"
+},
+{
+"split": "far",
+"category": 526,
+"prompt": "a lab tool",
+"seed": 3,
+"arm": "flow, state",
+"kind": "teaspoon"
+},
+{
+"split": "far",
+"category": 526,
+"prompt": "a lab tool",
+"seed": 3,
+"arm": "flow, code",
+"kind": "thermometer"
+},
+{
+"split": "far",
+"category": 526,
+"prompt": "a lab tool",
+"seed": 3,
+"arm": "linear, state",
+"kind": "spectrometer"
+},
+{
+"split": "far",
+"category": 526,
+"prompt": "a lab tool",
+"seed": 3,
+"arm": "linear, code",
+"kind": "measuring cup"
+},
+{
+"split": "far",
+"category": 526,
+"prompt": "a lab tool",
+"seed": 3,
+"arm": "copy",
+"kind": "analytical balance"
+},
+{
+"split": "far",
+"category": 526,
+"prompt": "a lab tool",
+"seed": 3,
+"arm": "flow, other prompt",
+"kind": "surgical mask"
+},
+{
+"split": "far",
+"category": 526,
+"prompt": "a lab tool",
+"seed": 3,
+"arm": "listed",
+"kind": "crucible"
+},
+{
+"split": "far",
+"category": 528,
+"prompt": "a chemical element",
+"seed": 14,
+"arm": "flow, state",
+"kind": "epidote"
+},
+{
+"split": "far",
+"category": 528,
+"prompt": "a chemical element",
+"seed": 14,
+"arm": "flow, code",
+"kind": "epidote"
+},
+{
+"split": "far",
+"category": 528,
+"prompt": "a chemical element",
+"seed": 14,
+"arm": "linear, state",
+"kind": "mercury"
+},
+{
+"split": "far",
+"category": 528,
+"prompt": "a chemical element",
+"seed": 14,
+"arm": "linear, code",
+"kind": "argon"
+},
+{
+"split": "far",
+"category": 528,
+"prompt": "a chemical element",
+"seed": 14,
+"arm": "copy",
+"kind": "amazonite"
+},
+{
+"split": "far",
+"category": 528,
+"prompt": "a chemical element",
+"seed": 14,
+"arm": "flow, other prompt",
+"kind": "trumpeter"
+},
+{
+"split": "far",
+"category": 529,
+"prompt": "a chemical compound or substance",
+"seed": 16,
+"arm": "flow, state",
+"kind": "humita"
+},
+{
+"split": "far",
+"category": 529,
+"prompt": "a chemical compound or substance",
+"seed": 16,
+"arm": "flow, code",
+"kind": "azurite"
+},
+{
+"split": "far",
+"category": 529,
+"prompt": "a chemical compound or substance",
+"seed": 16,
+"arm": "linear, state",
+"kind": "iodine"
+},
+{
+"split": "far",
+"category": 529,
+"prompt": "a chemical compound or substance",
+"seed": 16,
+"arm": "linear, code",
+"kind": "iodine"
+},
+{
+"split": "far",
+"category": 529,
+"prompt": "a chemical compound or substance",
+"seed": 16,
+"arm": "copy",
+"kind": "date syrup"
+},
+{
+"split": "far",
+"category": 529,
+"prompt": "a chemical compound or substance",
+"seed": 16,
+"arm": "flow, other prompt",
+"kind": "camp stove"
+},
+{
+"split": "far",
+"category": 529,
+"prompt": "a chemical compound or substance",
+"seed": 16,
+"arm": "listed",
+"kind": "sodium chloride"
+},
+{
+"split": "far",
+"category": 531,
+"prompt": "a chemistry demonstration",
+"seed": 13,
+"arm": "flow, state",
+"kind": "stereoscope"
+},
+{
+"split": "far",
+"category": 531,
+"prompt": "a chemistry demonstration",
+"seed": 13,
+"arm": "flow, code",
+"kind": "crooke tube"
+},
+{
+"split": "far",
+"category": 531,
+"prompt": "a chemistry demonstration",
+"seed": 13,
+"arm": "linear, state",
+"kind": "flame test"
+},
+{
+"split": "far",
+"category": 531,
+"prompt": "a chemistry demonstration",
+"seed": 13,
+"arm": "linear, code",
+"kind": "calorimetry"
+},
+{
+"split": "far",
+"category": 531,
+"prompt": "a chemistry demonstration",
+"seed": 13,
+"arm": "copy",
+"kind": "lemon battery"
+},
+{
+"split": "far",
+"category": 531,
+"prompt": "a chemistry demonstration",
+"seed": 13,
+"arm": "flow, other prompt",
+"kind": "mountain laurel"
+},
+{
+"split": "far",
+"category": 532,
+"prompt": "a heraldic animal",
+"seed": 10,
+"arm": "flow, state",
+"kind": "kraken"
+},
+{
+"split": "far",
+"category": 532,
+"prompt": "a heraldic animal",
+"seed": 10,
+"arm": "flow, code",
+"kind": "qilin"
+},
+{
+"split": "far",
+"category": 532,
+"prompt": "a heraldic animal",
+"seed": 10,
+"arm": "linear, state",
+"kind": "griffin"
+},
+{
+"split": "far",
+"category": 532,
+"prompt": "a heraldic animal",
+"seed": 10,
+"arm": "linear, code",
+"kind": "griffin"
+},
+{
+"split": "far",
+"category": 532,
+"prompt": "a heraldic animal",
+"seed": 10,
+"arm": "copy",
+"kind": "capricorn"
+},
+{
+"split": "far",
+"category": 532,
+"prompt": "a heraldic animal",
+"seed": 10,
+"arm": "flow, other prompt",
+"kind": "gyroscope"
+},
+{
+"split": "far",
+"category": 534,
+"prompt": "a heraldic tincture",
+"seed": 25,
+"arm": "flow, state",
+"kind": "red cross flag"
+},
+{
+"split": "far",
+"category": 534,
+"prompt": "a heraldic tincture",
+"seed": 25,
+"arm": "flow, code",
+"kind": "red cross flag"
+},
+{
+"split": "far",
+"category": 534,
+"prompt": "a heraldic tincture",
+"seed": 25,
+"arm": "linear, state",
+"kind": "chevron"
+},
+{
+"split": "far",
+"category": 534,
+"prompt": "a heraldic tincture",
+"seed": 25,
+"arm": "linear, code",
+"kind": "griffin segreant"
+},
+{
+"split": "far",
+"category": 534,
+"prompt": "a heraldic tincture",
+"seed": 25,
+"arm": "copy",
+"kind": "zulu shield"
+},
+{
+"split": "far",
+"category": 534,
+"prompt": "a heraldic tincture",
+"seed": 25,
+"arm": "flow, other prompt",
+"kind": "straight razor"
+},
+{
+"split": "far",
+"category": 536,
+"prompt": "an emblem",
+"seed": 7,
+"arm": "flow, state",
+"kind": "morion"
+},
+{
+"split": "far",
+"category": 536,
+"prompt": "an emblem",
+"seed": 7,
+"arm": "flow, code",
+"kind": "cartouche"
+},
+{
+"split": "far",
+"category": 536,
+"prompt": "an emblem",
+"seed": 7,
+"arm": "linear, state",
+"kind": "gold medal"
+},
+{
+"split": "far",
+"category": 536,
+"prompt": "an emblem",
+"seed": 7,
+"arm": "linear, code",
+"kind": "silver star"
+},
+{
+"split": "far",
+"category": 536,
+"prompt": "an emblem",
+"seed": 7,
+"arm": "copy",
+"kind": "pirate flag"
+},
+{
+"split": "far",
+"category": 536,
+"prompt": "an emblem",
+"seed": 7,
+"arm": "flow, other prompt",
+"kind": "mudstone"
+},
+{
+"split": "far",
+"category": 537,
+"prompt": "a heraldic component",
+"seed": 21,
+"arm": "flow, state",
+"kind": "royal standard"
+},
+{
+"split": "far",
+"category": 537,
+"prompt": "a heraldic component",
+"seed": 21,
+"arm": "flow, code",
+"kind": "greek key"
+},
+{
+"split": "far",
+"category": 537,
+"prompt": "a heraldic component",
+"seed": 21,
+"arm": "linear, state",
+"kind": "chevron"
+},
+{
+"split": "far",
+"category": 537,
+"prompt": "a heraldic component",
+"seed": 21,
+"arm": "linear, code",
+"kind": "lion rampant"
+},
+{
+"split": "far",
+"category": 537,
+"prompt": "a heraldic component",
+"seed": 21,
+"arm": "copy",
+"kind": "round shield"
+},
+{
+"split": "far",
+"category": 537,
+"prompt": "a heraldic component",
+"seed": 21,
+"arm": "flow, other prompt",
+"kind": "basket weave"
+},
+{
+"split": "far",
+"category": 540,
+"prompt": "a crown shape",
+"seed": 3,
+"arm": "flow, state",
+"kind": "crown"
+},
+{
+"split": "far",
+"category": 540,
+"prompt": "a crown shape",
+"seed": 3,
+"arm": "flow, code",
+"kind": "imperial crown"
+},
+{
+"split": "far",
+"category": 540,
+"prompt": "a crown shape",
+"seed": 3,
+"arm": "linear, state",
+"kind": "crown"
+},
+{
+"split": "far",
+"category": 540,
+"prompt": "a crown shape",
+"seed": 3,
+"arm": "linear, code",
+"kind": "imperial crown"
+},
+{
+"split": "far",
+"category": 540,
+"prompt": "a crown shape",
+"seed": 3,
+"arm": "copy",
+"kind": "ceremonial mace"
+},
+{
+"split": "far",
+"category": 540,
+"prompt": "a crown shape",
+"seed": 3,
+"arm": "flow, other prompt",
+"kind": "wheel loader"
+},
+{
+"split": "far",
+"category": 540,
+"prompt": "a crown shape",
+"seed": 3,
+"arm": "listed",
+"kind": "papal tiara"
+},
+{
+"split": "far",
+"category": 542,
+"prompt": "a puppet",
+"seed": 4,
+"arm": "flow, state",
+"kind": "porcelain doll"
+},
+{
+"split": "far",
+"category": 542,
+"prompt": "a puppet",
+"seed": 4,
+"arm": "flow, code",
+"kind": "porcelain doll"
+},
+{
+"split": "far",
+"category": 542,
+"prompt": "a puppet",
+"seed": 4,
+"arm": "linear, state",
+"kind": "rag doll"
+},
+{
+"split": "far",
+"category": 542,
+"prompt": "a puppet",
+"seed": 4,
+"arm": "linear, code",
+"kind": "rag doll"
+},
+{
+"split": "far",
+"category": 542,
+"prompt": "a puppet",
+"seed": 4,
+"arm": "copy",
+"kind": "kokeshi"
+},
+{
+"split": "far",
+"category": 542,
+"prompt": "a puppet",
+"seed": 4,
+"arm": "flow, other prompt",
+"kind": "lavender"
+},
+{
+"split": "far",
+"category": 542,
+"prompt": "a puppet",
+"seed": 4,
+"arm": "listed",
+"kind": "shadow puppet"
+},
+{
+"split": "far",
+"category": 544,
+"prompt": "a protective face covering",
+"seed": 17,
+"arm": "flow, state",
+"kind": "wooden spoon"
+},
+{
+"split": "far",
+"category": 544,
+"prompt": "a protective face covering",
+"seed": 17,
+"arm": "flow, code",
+"kind": "elastic bandage"
+},
+{
+"split": "far",
+"category": 544,
+"prompt": "a protective face covering",
+"seed": 17,
+"arm": "linear, state",
+"kind": "surgical cap"
+},
+{
+"split": "far",
+"category": 544,
+"prompt": "a protective face covering",
+"seed": 17,
+"arm": "linear, code",
+"kind": "surgical mask"
+},
+{
+"split": "far",
+"category": 544,
+"prompt": "a protective face covering",
+"seed": 17,
+"arm": "copy",
+"kind": "ushanka"
+},
+{
+"split": "far",
+"category": 544,
+"prompt": "a protective face covering",
+"seed": 17,
+"arm": "flow, other prompt",
+"kind": "wrap dress"
+},
+{
+"split": "far",
+"category": 545,
+"prompt": "a traditional mask",
+"seed": 22,
+"arm": "flow, state",
+"kind": "tiger eye"
+},
+{
+"split": "far",
+"category": 545,
+"prompt": "a traditional mask",
+"seed": 22,
+"arm": "flow, code",
+"kind": "rosin"
+},
+{
+"split": "far",
+"category": 545,
+"prompt": "a traditional mask",
+"seed": 22,
+"arm": "linear, state",
+"kind": "kufi"
+},
+{
+"split": "far",
+"category": 545,
+"prompt": "a traditional mask",
+"seed": 22,
+"arm": "linear, code",
+"kind": "african tribal mask"
+},
+{
+"split": "far",
+"category": 545,
+"prompt": "a traditional mask",
+"seed": 22,
+"arm": "copy",
+"kind": "feather headdress"
+},
+{
+"split": "far",
+"category": 545,
+"prompt": "a traditional mask",
+"seed": 22,
+"arm": "flow, other prompt",
+"kind": "rosin"
+},
+{
+"split": "far",
+"category": 546,
+"prompt": "a piece of mining equipment",
+"seed": 12,
+"arm": "flow, state",
+"kind": "bulldozer"
+},
+{
+"split": "far",
+"category": 546,
+"prompt": "a piece of mining equipment",
+"seed": 12,
+"arm": "flow, code",
+"kind": "bulldozer"
+},
+{
+"split": "far",
+"category": 546,
+"prompt": "a piece of mining equipment",
+"seed": 12,
+"arm": "linear, state",
+"kind": "excavator"
+},
+{
+"split": "far",
+"category": 546,
+"prompt": "a piece of mining equipment",
+"seed": 12,
+"arm": "linear, code",
+"kind": "excavator"
+},
+{
+"split": "far",
+"category": 546,
+"prompt": "a piece of mining equipment",
+"seed": 12,
+"arm": "copy",
+"kind": "excavator"
+},
+{
+"split": "far",
+"category": 546,
+"prompt": "a piece of mining equipment",
+"seed": 12,
+"arm": "flow, other prompt",
+"kind": "ice axe"
+},
+{
+"split": "far",
+"category": 547,
+"prompt": "a kind of mine",
+"seed": 2,
+"arm": "flow, state",
+"kind": "battle scene"
+},
+{
+"split": "far",
+"category": 547,
+"prompt": "a kind of mine",
+"seed": 2,
+"arm": "flow, code",
+"kind": "battle scene"
+},
+{
+"split": "far",
+"category": 547,
+"prompt": "a kind of mine",
+"seed": 2,
+"arm": "linear, state",
+"kind": "biomass plant"
+},
+{
+"split": "far",
+"category": 547,
+"prompt": "a kind of mine",
+"seed": 2,
+"arm": "linear, code",
+"kind": "geothermal plant"
+},
+{
+"split": "far",
+"category": 547,
+"prompt": "a kind of mine",
+"seed": 2,
+"arm": "copy",
+"kind": "sesame"
+},
+{
+"split": "far",
+"category": 547,
+"prompt": "a kind of mine",
+"seed": 2,
+"arm": "flow, other prompt",
+"kind": "violinist"
+},
+{
+"split": "far",
+"category": 547,
+"prompt": "a kind of mine",
+"seed": 2,
+"arm": "listed",
+"kind": "silver mine"
+},
+{
+"split": "far",
+"category": 548,
+"prompt": "a cave formation",
+"seed": 20,
+"arm": "flow, state",
+"kind": "frost flower"
+},
+{
+"split": "far",
+"category": 548,
+"prompt": "a cave formation",
+"seed": 20,
+"arm": "flow, code",
+"kind": "salt crystal"
+},
+{
+"split": "far",
+"category": 548,
+"prompt": "a cave formation",
+"seed": 20,
+"arm": "linear, state",
+"kind": "limestone cave"
+},
+{
+"split": "far",
+"category": 548,
+"prompt": "a cave formation",
+"seed": 20,
+"arm": "linear, code",
+"kind": "limestone cave"
+},
+{
+"split": "far",
+"category": 548,
+"prompt": "a cave formation",
+"seed": 20,
+"arm": "copy",
+"kind": "selenite blade"
+},
+{
+"split": "far",
+"category": 548,
+"prompt": "a cave formation",
+"seed": 20,
+"arm": "flow, other prompt",
+"kind": "smoke detector"
+},
+{
+"split": "far",
+"category": 551,
+"prompt": "a cave animal",
+"seed": 18,
+"arm": "flow, state",
+"kind": "sugar glider"
+},
+{
+"split": "far",
+"category": 551,
+"prompt": "a cave animal",
+"seed": 18,
+"arm": "flow, code",
+"kind": "pink fairy armadillo"
+},
+{
+"split": "far",
+"category": 551,
+"prompt": "a cave animal",
+"seed": 18,
+"arm": "linear, state",
+"kind": "porcupine"
+},
+{
+"split": "far",
+"category": 551,
+"prompt": "a cave animal",
+"seed": 18,
+"arm": "linear, code",
+"kind": "aardvark"
+},
+{
+"split": "far",
+"category": 551,
+"prompt": "a cave animal",
+"seed": 18,
+"arm": "copy",
+"kind": "star nosed mole"
+},
+{
+"split": "far",
+"category": 551,
+"prompt": "a cave animal",
+"seed": 18,
+"arm": "flow, other prompt",
+"kind": "bachata"
+},
+{
+"split": "far",
+"category": 552,
+"prompt": "a type of cave",
+"seed": 26,
+"arm": "flow, state",
+"kind": "floodplain"
+},
+{
+"split": "far",
+"category": 552,
+"prompt": "a type of cave",
+"seed": 26,
+"arm": "flow, code",
+"kind": "floodplain"
+},
+{
+"split": "far",
+"category": 552,
+"prompt": "a type of cave",
+"seed": 26,
+"arm": "linear, state",
+"kind": "cave column"
+},
+{
+"split": "far",
+"category": 552,
+"prompt": "a type of cave",
+"seed": 26,
+"arm": "linear, code",
+"kind": "cave column"
+},
+{
+"split": "far",
+"category": 552,
+"prompt": "a type of cave",
+"seed": 26,
+"arm": "copy",
+"kind": "inselberg"
+},
+{
+"split": "far",
+"category": 552,
+"prompt": "a type of cave",
+"seed": 26,
+"arm": "flow, other prompt",
+"kind": "infusion pump"
+},
+{
+"split": "far",
+"category": 552,
+"prompt": "a type of cave",
+"seed": 26,
+"arm": "listed",
+"kind": "sinkhole"
+},
+{
+"split": "far",
+"category": 558,
+"prompt": "an internal organ",
+"seed": 4,
+"arm": "flow, state",
+"kind": "hippocampu"
+},
+{
+"split": "far",
+"category": 558,
+"prompt": "an internal organ",
+"seed": 4,
+"arm": "flow, code",
+"kind": "hippocampu"
+},
+{
+"split": "far",
+"category": 558,
+"prompt": "an internal organ",
+"seed": 4,
+"arm": "linear, state",
+"kind": "hippocampu"
+},
+{
+"split": "far",
+"category": 558,
+"prompt": "an internal organ",
+"seed": 4,
+"arm": "linear, code",
+"kind": "cerebellum"
+},
+{
+"split": "far",
+"category": 558,
+"prompt": "an internal organ",
+"seed": 4,
+"arm": "copy",
+"kind": "thalamu"
+},
+{
+"split": "far",
+"category": 558,
+"prompt": "an internal organ",
+"seed": 4,
+"arm": "flow, other prompt",
+"kind": "salt crystal"
+},
+{
+"split": "far",
+"category": 559,
+"prompt": "a tooth problem",
+"seed": 25,
+"arm": "flow, state",
+"kind": "torn ligament"
+},
+{
+"split": "far",
+"category": 559,
+"prompt": "a tooth problem",
+"seed": 25,
+"arm": "flow, code",
+"kind": "tonsillectomy"
+},
+{
+"split": "far",
+"category": 559,
+"prompt": "a tooth problem",
+"seed": 25,
+"arm": "linear, state",
+"kind": "bruise"
+},
+{
+"split": "far",
+"category": 559,
+"prompt": "a tooth problem",
+"seed": 25,
+"arm": "linear, code",
+"kind": "torn ligament"
+},
+{
+"split": "far",
+"category": 559,
+"prompt": "a tooth problem",
+"seed": 25,
+"arm": "copy",
+"kind": "dislocated shoulder"
+},
+{
+"split": "far",
+"category": 559,
+"prompt": "a tooth problem",
+"seed": 25,
+"arm": "flow, other prompt",
+"kind": "big band"
+},
+{
+"split": "far",
+"category": 561,
+"prompt": "a medical specialty or doctor",
+"seed": 27,
+"arm": "flow, state",
+"kind": "artilleryman"
+},
+{
+"split": "far",
+"category": 561,
+"prompt": "a medical specialty or doctor",
+"seed": 27,
+"arm": "flow, code",
+"kind": "astronomer"
+},
+{
+"split": "far",
+"category": 561,
+"prompt": "a medical specialty or doctor",
+"seed": 27,
+"arm": "linear, state",
+"kind": "welder"
+},
+{
+"split": "far",
+"category": 561,
+"prompt": "a medical specialty or doctor",
+"seed": 27,
+"arm": "linear, code",
+"kind": "botanist"
+},
+{
+"split": "far",
+"category": 561,
+"prompt": "a medical specialty or doctor",
+"seed": 27,
+"arm": "copy",
+"kind": "actor"
+},
+{
+"split": "far",
+"category": 561,
+"prompt": "a medical specialty or doctor",
+"seed": 27,
+"arm": "flow, other prompt",
+"kind": "guidon"
+},
+{
+"split": "far",
+"category": 562,
+"prompt": "a beekeeping item",
+"seed": 15,
+"arm": "flow, state",
+"kind": "beekeeper"
+},
+{
+"split": "far",
+"category": 562,
+"prompt": "a beekeeping item",
+"seed": 15,
+"arm": "flow, code",
+"kind": "red mason bee"
+},
+{
+"split": "far",
+"category": 562,
+"prompt": "a beekeeping item",
+"seed": 15,
+"arm": "linear, state",
+"kind": "beekeeper"
+},
+{
+"split": "far",
+"category": 562,
+"prompt": "a beekeeping item",
+"seed": 15,
+"arm": "linear, code",
+"kind": "top bar hive"
+},
+{
+"split": "far",
+"category": 562,
+"prompt": "a beekeeping item",
+"seed": 15,
+"arm": "copy",
+"kind": "rusty patched bumblebee"
+},
+{
+"split": "far",
+"category": 562,
+"prompt": "a beekeeping item",
+"seed": 15,
+"arm": "flow, other prompt",
+"kind": "protractor"
+},
+{
+"split": "far",
+"category": 563,
+"prompt": "a honey",
+"seed": 2,
+"arm": "flow, state",
+"kind": "common carder bee"
+},
+{
+"split": "far",
+"category": 563,
+"prompt": "a honey",
+"seed": 2,
+"arm": "flow, code",
+"kind": "wool carder bee"
+},
+{
+"split": "far",
+"category": 563,
+"prompt": "a honey",
+"seed": 2,
+"arm": "linear, state",
+"kind": "maple syrup"
+},
+{
+"split": "far",
+"category": 563,
+"prompt": "a honey",
+"seed": 2,
+"arm": "linear, code",
+"kind": "honey"
+},
+{
+"split": "far",
+"category": 563,
+"prompt": "a honey",
+"seed": 2,
+"arm": "copy",
+"kind": "western honey bee"
+},
+{
+"split": "far",
+"category": 563,
+"prompt": "a honey",
+"seed": 2,
+"arm": "flow, other prompt",
+"kind": "chamber orchestra"
+},
+{
+"split": "far",
+"category": 564,
+"prompt": "a bee product",
+"seed": 27,
+"arm": "flow, state",
+"kind": "eastern honey bee"
+},
+{
+"split": "far",
+"category": 564,
+"prompt": "a bee product",
+"seed": 27,
+"arm": "flow, code",
+"kind": "common carder bee"
+},
+{
+"split": "far",
+"category": 564,
+"prompt": "a bee product",
+"seed": 27,
+"arm": "linear, state",
+"kind": "honey"
+},
+{
+"split": "far",
+"category": 564,
+"prompt": "a bee product",
+"seed": 27,
+"arm": "linear, code",
+"kind": "manuka honey"
+},
+{
+"split": "far",
+"category": 564,
+"prompt": "a bee product",
+"seed": 27,
+"arm": "copy",
+"kind": "rusty patched bumblebee"
+},
+{
+"split": "far",
+"category": 564,
+"prompt": "a bee product",
+"seed": 27,
+"arm": "flow, other prompt",
+"kind": "parallel bar"
+},
+{
+"split": "far",
+"category": 565,
+"prompt": "a bee dwelling",
+"seed": 10,
+"arm": "flow, state",
+"kind": "wool carder bee"
+},
+{
+"split": "far",
+"category": 565,
+"prompt": "a bee dwelling",
+"seed": 10,
+"arm": "flow, code",
+"kind": "red mason bee"
+},
+{
+"split": "far",
+"category": 565,
+"prompt": "a bee dwelling",
+"seed": 10,
+"arm": "linear, state",
+"kind": "paper wasp"
+},
+{
+"split": "far",
+"category": 565,
+"prompt": "a bee dwelling",
+"seed": 10,
+"arm": "linear, code",
+"kind": "wool carder bee"
+},
+{
+"split": "far",
+"category": 565,
+"prompt": "a bee dwelling",
+"seed": 10,
+"arm": "copy",
+"kind": "orchid bee"
+},
+{
+"split": "far",
+"category": 565,
+"prompt": "a bee dwelling",
+"seed": 10,
+"arm": "flow, other prompt",
+"kind": "murex"
+},
+{
+"split": "far",
+"category": 565,
+"prompt": "a bee dwelling",
+"seed": 10,
+"arm": "listed",
+"kind": "log hive"
+},
+{
+"split": "far",
+"category": 569,
+"prompt": "a piece of firefighting equipment",
+"seed": 0,
+"arm": "flow, state",
+"kind": "wire stripper"
+},
+{
+"split": "far",
+"category": 569,
+"prompt": "a piece of firefighting equipment",
+"seed": 0,
+"arm": "flow, code",
+"kind": "brake bleeder"
+},
+{
+"split": "far",
+"category": 569,
+"prompt": "a piece of firefighting equipment",
+"seed": 0,
+"arm": "linear, state",
+"kind": "fire hose"
+},
+{
+"split": "far",
+"category": 569,
+"prompt": "a piece of firefighting equipment",
+"seed": 0,
+"arm": "linear, code",
+"kind": "fire hose"
+},
+{
+"split": "far",
+"category": 569,
+"prompt": "a piece of firefighting equipment",
+"seed": 0,
+"arm": "copy",
+"kind": "rescue helicopter"
+},
+{
+"split": "far",
+"category": 569,
+"prompt": "a piece of firefighting equipment",
+"seed": 0,
+"arm": "flow, other prompt",
+"kind": "windsock"
+},
+{
+"split": "far",
+"category": 569,
+"prompt": "a piece of firefighting equipment",
+"seed": 0,
+"arm": "listed",
+"kind": "halligan bar"
+},
+{
+"split": "far",
+"category": 572,
+"prompt": "a fire extinguisher or agent",
+"seed": 2,
+"arm": "flow, state",
+"kind": "wedge salad"
+},
+{
+"split": "far",
+"category": 572,
+"prompt": "a fire extinguisher or agent",
+"seed": 2,
+"arm": "flow, code",
+"kind": "taper candle"
+},
+{
+"split": "far",
+"category": 572,
+"prompt": "a fire extinguisher or agent",
+"seed": 2,
+"arm": "linear, state",
+"kind": "fire hose"
+},
+{
+"split": "far",
+"category": 572,
+"prompt": "a fire extinguisher or agent",
+"seed": 2,
+"arm": "linear, code",
+"kind": "foam extinguisher"
+},
+{
+"split": "far",
+"category": 572,
+"prompt": "a fire extinguisher or agent",
+"seed": 2,
+"arm": "copy",
+"kind": "carbon monoxide alarm"
+},
+{
+"split": "far",
+"category": 572,
+"prompt": "a fire extinguisher or agent",
+"seed": 2,
+"arm": "flow, other prompt",
+"kind": "cream lipstick"
+},
+{
+"split": "far",
+"category": 573,
+"prompt": "a bookbinding style",
+"seed": 28,
+"arm": "flow, state",
+"kind": "cluster setting"
+},
+{
+"split": "far",
+"category": 573,
+"prompt": "a bookbinding style",
+"seed": 28,
+"arm": "flow, code",
+"kind": "foil stamping"
+},
+{
+"split": "far",
+"category": 573,
+"prompt": "a bookbinding style",
+"seed": 28,
+"arm": "linear, state",
+"kind": "lap joint"
+},
+{
+"split": "far",
+"category": 573,
+"prompt": "a bookbinding style",
+"seed": 28,
+"arm": "linear, code",
+"kind": "blind stamping"
+},
+{
+"split": "far",
+"category": 573,
+"prompt": "a bookbinding style",
+"seed": 28,
+"arm": "copy",
+"kind": "picture book"
+},
+{
+"split": "far",
+"category": 573,
+"prompt": "a bookbinding style",
+"seed": 28,
+"arm": "flow, other prompt",
+"kind": "wool carder bee"
+},
+{
+"split": "far",
+"category": 573,
+"prompt": "a bookbinding style",
+"seed": 28,
+"arm": "listed",
+"kind": "saddle stitch"
+},
+{
+"split": "far",
+"category": 574,
+"prompt": "a kind of book",
+"seed": 13,
+"arm": "flow, state",
+"kind": "detective novel"
+},
+{
+"split": "far",
+"category": 574,
+"prompt": "a kind of book",
+"seed": 13,
+"arm": "flow, code",
+"kind": "fairy tale collection"
+},
+{
+"split": "far",
+"category": 574,
+"prompt": "a kind of book",
+"seed": 13,
+"arm": "linear, state",
+"kind": "notebook"
+},
+{
+"split": "far",
+"category": 574,
+"prompt": "a kind of book",
+"seed": 13,
+"arm": "linear, code",
+"kind": "self help book"
+},
+{
+"split": "far",
+"category": 574,
+"prompt": "a kind of book",
+"seed": 13,
+"arm": "copy",
+"kind": "travel guide"
+},
+{
+"split": "far",
+"category": 574,
+"prompt": "a kind of book",
+"seed": 13,
+"arm": "flow, other prompt",
+"kind": "copperplate"
+},
+{
+"split": "far",
+"category": 576,
+"prompt": "a writing system",
+"seed": 13,
+"arm": "flow, state",
+"kind": "copperplate"
+},
+{
+"split": "far",
+"category": 576,
+"prompt": "a writing system",
+"seed": 13,
+"arm": "flow, code",
+"kind": "carolingian minuscule"
+},
+{
+"split": "far",
+"category": 576,
+"prompt": "a writing system",
+"seed": 13,
+"arm": "linear, state",
+"kind": "courier"
+},
+{
+"split": "far",
+"category": 576,
+"prompt": "a writing system",
+"seed": 13,
+"arm": "linear, code",
+"kind": "insular script"
+},
+{
+"split": "far",
+"category": 576,
+"prompt": "a writing system",
+"seed": 13,
+"arm": "copy",
+"kind": "cuneiform tablet"
+},
+{
+"split": "far",
+"category": 576,
+"prompt": "a writing system",
+"seed": 13,
+"arm": "flow, other prompt",
+"kind": "pruning shear"
+},
+{
+"split": "far",
+"category": 577,
+"prompt": "a part of a book",
+"seed": 15,
+"arm": "flow, state",
+"kind": "picture book"
+},
+{
+"split": "far",
+"category": 577,
+"prompt": "a part of a book",
+"seed": 15,
+"arm": "flow, code",
+"kind": "picture book"
+},
+{
+"split": "far",
+"category": 577,
+"prompt": "a part of a book",
+"seed": 15,
+"arm": "linear, state",
+"kind": "notebook"
+},
+{
+"split": "far",
+"category": 577,
+"prompt": "a part of a book",
+"seed": 15,
+"arm": "linear, code",
+"kind": "magazine cover"
+},
+{
+"split": "far",
+"category": 577,
+"prompt": "a part of a book",
+"seed": 15,
+"arm": "copy",
+"kind": "apse"
+},
+{
+"split": "far",
+"category": 577,
+"prompt": "a part of a book",
+"seed": 15,
+"arm": "flow, other prompt",
+"kind": "cyanotype"
+},
+{
+"split": "far",
+"category": 577,
+"prompt": "a part of a book",
+"seed": 15,
+"arm": "listed",
+"kind": "headband"
+},
+{
+"split": "far",
+"category": 579,
+"prompt": "a historical handwriting style",
+"seed": 30,
+"arm": "flow, state",
+"kind": "blackletter"
+},
+{
+"split": "far",
+"category": 579,
+"prompt": "a historical handwriting style",
+"seed": 30,
+"arm": "flow, code",
+"kind": "carolingian minuscule"
+},
+{
+"split": "far",
+"category": 579,
+"prompt": "a historical handwriting style",
+"seed": 30,
+"arm": "linear, state",
+"kind": "copperplate script"
+},
+{
+"split": "far",
+"category": 579,
+"prompt": "a historical handwriting style",
+"seed": 30,
+"arm": "linear, code",
+"kind": "copperplate script"
+},
+{
+"split": "far",
+"category": 579,
+"prompt": "a historical handwriting style",
+"seed": 30,
+"arm": "copy",
+"kind": "bubble letter"
+},
+{
+"split": "far",
+"category": 579,
+"prompt": "a historical handwriting style",
+"seed": 30,
+"arm": "flow, other prompt",
+"kind": "welding apron"
+},
+{
+"split": "far",
+"category": 579,
+"prompt": "a historical handwriting style",
+"seed": 30,
+"arm": "listed",
+"kind": "bastarda"
+},
+{
+"split": "far",
+"category": 580,
+"prompt": "an ink or writing fluid",
+"seed": 19,
+"arm": "flow, state",
+"kind": "gel pen"
+},
+{
+"split": "far",
+"category": 580,
+"prompt": "an ink or writing fluid",
+"seed": 19,
+"arm": "flow, code",
+"kind": "gel pen"
+},
+{
+"split": "far",
+"category": 580,
+"prompt": "an ink or writing fluid",
+"seed": 19,
+"arm": "linear, state",
+"kind": "gel pen"
+},
+{
+"split": "far",
+"category": 580,
+"prompt": "an ink or writing fluid",
+"seed": 19,
+"arm": "linear, code",
+"kind": "gel pen"
+},
+{
+"split": "far",
+"category": 580,
+"prompt": "an ink or writing fluid",
+"seed": 19,
+"arm": "copy",
+"kind": "ballpoint pen"
+},
+{
+"split": "far",
+"category": 580,
+"prompt": "an ink or writing fluid",
+"seed": 19,
+"arm": "flow, other prompt",
+"kind": "fire engine"
+},
+{
+"split": "far",
+"category": 580,
+"prompt": "an ink or writing fluid",
+"seed": 19,
+"arm": "listed",
+"kind": "stamp pad ink"
+},
+{
+"split": "far",
+"category": 581,
+"prompt": "a book cover finish",
+"seed": 27,
+"arm": "flow, state",
+"kind": "guidon"
+},
+{
+"split": "far",
+"category": 581,
+"prompt": "a book cover finish",
+"seed": 27,
+"arm": "flow, code",
+"kind": "sepia"
+},
+{
+"split": "far",
+"category": 581,
+"prompt": "a book cover finish",
+"seed": 27,
+"arm": "linear, state",
+"kind": "cardstock"
+},
+{
+"split": "far",
+"category": 581,
+"prompt": "a book cover finish",
+"seed": 27,
+"arm": "linear, code",
+"kind": "quarter leather binding"
+},
+{
+"split": "far",
+"category": 581,
+"prompt": "a book cover finish",
+"seed": 27,
+"arm": "copy",
+"kind": "galvanizing"
+},
+{
+"split": "far",
+"category": 581,
+"prompt": "a book cover finish",
+"seed": 27,
+"arm": "flow, other prompt",
+"kind": "common carder bee"
+},
+{
+"split": "far",
+"category": 581,
+"prompt": "a book cover finish",
+"seed": 27,
+"arm": "listed",
+"kind": "cloth"
+},
+{
+"split": "far",
+"category": 583,
+"prompt": "a part of a theater",
+"seed": 16,
+"arm": "flow, state",
+"kind": "bandstand"
+},
+{
+"split": "far",
+"category": 583,
+"prompt": "a part of a theater",
+"seed": 16,
+"arm": "flow, code",
+"kind": "street theater"
+},
+{
+"split": "far",
+"category": 583,
+"prompt": "a part of a theater",
+"seed": 16,
+"arm": "linear, state",
+"kind": "concert hall"
+},
+{
+"split": "far",
+"category": 583,
+"prompt": "a part of a theater",
+"seed": 16,
+"arm": "linear, code",
+"kind": "pulpit"
+},
+{
+"split": "far",
+"category": 583,
+"prompt": "a part of a theater",
+"seed": 16,
+"arm": "copy",
+"kind": "flying buttress"
+},
+{
+"split": "far",
+"category": 583,
+"prompt": "a part of a theater",
+"seed": 16,
+"arm": "flow, other prompt",
+"kind": "rag doll"
+},
+{
+"split": "far",
+"category": 583,
+"prompt": "a part of a theater",
+"seed": 16,
+"arm": "listed",
+"kind": "ticket booth"
+},
+{
+"split": "far",
+"category": 584,
+"prompt": "a type of stage",
+"seed": 31,
+"arm": "flow, state",
+"kind": "grease pencil"
+},
+{
+"split": "far",
+"category": 584,
+"prompt": "a type of stage",
+"seed": 31,
+"arm": "flow, code",
+"kind": "powder snow"
+},
+{
+"split": "far",
+"category": 584,
+"prompt": "a type of stage",
+"seed": 31,
+"arm": "linear, state",
+"kind": "stage curtain"
+},
+{
+"split": "far",
+"category": 584,
+"prompt": "a type of stage",
+"seed": 31,
+"arm": "linear, code",
+"kind": "revolving stage"
+},
+{
+"split": "far",
+"category": 584,
+"prompt": "a type of stage",
+"seed": 31,
+"arm": "copy",
+"kind": "multiplex"
+},
+{
+"split": "far",
+"category": 584,
+"prompt": "a type of stage",
+"seed": 31,
+"arm": "flow, other prompt",
+"kind": "double crown"
+},
+{
+"split": "far",
+"category": 584,
+"prompt": "a type of stage",
+"seed": 31,
+"arm": "listed",
+"kind": "floating stage"
+},
+{
+"split": "far",
+"category": 585,
+"prompt": "a theater genre",
+"seed": 29,
+"arm": "flow, state",
+"kind": "opera"
+},
+{
+"split": "far",
+"category": 585,
+"prompt": "a theater genre",
+"seed": 29,
+"arm": "flow, code",
+"kind": "opera"
+},
+{
+"split": "far",
+"category": 585,
+"prompt": "a theater genre",
+"seed": 29,
+"arm": "linear, state",
+"kind": "opera"
+},
+{
+"split": "far",
+"category": 585,
+"prompt": "a theater genre",
+"seed": 29,
+"arm": "linear, code",
+"kind": "opera"
+},
+{
+"split": "far",
+"category": 585,
+"prompt": "a theater genre",
+"seed": 29,
+"arm": "copy",
+"kind": "war film"
+},
+{
+"split": "far",
+"category": 585,
+"prompt": "a theater genre",
+"seed": 29,
+"arm": "flow, other prompt",
+"kind": "gel pen"
+},
+{
+"split": "far",
+"category": 590,
+"prompt": "a makeup tool",
+"seed": 31,
+"arm": "flow, state",
+"kind": "glue brush"
+},
+{
+"split": "far",
+"category": 590,
+"prompt": "a makeup tool",
+"seed": 31,
+"arm": "flow, code",
+"kind": "glue brush"
+},
+{
+"split": "far",
+"category": 590,
+"prompt": "a makeup tool",
+"seed": 31,
+"arm": "linear, state",
+"kind": "paint brush"
+},
+{
+"split": "far",
+"category": 590,
+"prompt": "a makeup tool",
+"seed": 31,
+"arm": "linear, code",
+"kind": "tint brush"
+},
+{
+"split": "far",
+"category": 590,
+"prompt": "a makeup tool",
+"seed": 31,
+"arm": "copy",
+"kind": "safety razor"
+},
+{
+"split": "far",
+"category": 590,
+"prompt": "a makeup tool",
+"seed": 31,
+"arm": "flow, other prompt",
+"kind": "wrapping paper"
+},
+{
+"split": "far",
+"category": 590,
+"prompt": "a makeup tool",
+"seed": 31,
+"arm": "listed",
+"kind": "makeup palette"
+},
+{
+"split": "far",
+"category": 591,
+"prompt": "a makeup look",
+"seed": 5,
+"arm": "flow, state",
+"kind": "kohl"
+},
+{
+"split": "far",
+"category": 591,
+"prompt": "a makeup look",
+"seed": 5,
+"arm": "flow, code",
+"kind": "kohl"
+},
+{
+"split": "far",
+"category": 591,
+"prompt": "a makeup look",
+"seed": 5,
+"arm": "linear, state",
+"kind": "lipstick"
+},
+{
+"split": "far",
+"category": 591,
+"prompt": "a makeup look",
+"seed": 5,
+"arm": "linear, code",
+"kind": "lipstick"
+},
+{
+"split": "far",
+"category": 591,
+"prompt": "a makeup look",
+"seed": 5,
+"arm": "copy",
+"kind": "fake mustache"
+},
+{
+"split": "far",
+"category": 591,
+"prompt": "a makeup look",
+"seed": 5,
+"arm": "flow, other prompt",
+"kind": "sashiko"
+},
+{
+"split": "far",
+"category": 591,
+"prompt": "a makeup look",
+"seed": 5,
+"arm": "listed",
+"kind": "bridal makeup"
+},
+{
+"split": "far",
+"category": 592,
+"prompt": "a nail style",
+"seed": 8,
+"arm": "flow, state",
+"kind": "straight leg jean"
+},
+{
+"split": "far",
+"category": 592,
+"prompt": "a nail style",
+"seed": 8,
+"arm": "flow, code",
+"kind": "checkerboard tile"
+},
+{
+"split": "far",
+"category": 592,
+"prompt": "a nail style",
+"seed": 8,
+"arm": "linear, state",
+"kind": "flush setting"
+},
+{
+"split": "far",
+"category": 592,
+"prompt": "a nail style",
+"seed": 8,
+"arm": "linear, code",
+"kind": "handlebar mustache"
+},
+{
+"split": "far",
+"category": 592,
+"prompt": "a nail style",
+"seed": 8,
+"arm": "copy",
+"kind": "full beard"
+},
+{
+"split": "far",
+"category": 592,
+"prompt": "a nail style",
+"seed": 8,
+"arm": "flow, other prompt",
+"kind": "square dance"
+},
+{
+"split": "far",
+"category": 592,
+"prompt": "a nail style",
+"seed": 8,
+"arm": "listed",
+"kind": "french manicure"
+},
+{
+"split": "far",
+"category": 597,
+"prompt": "a lipstick or lip product",
+"seed": 31,
+"arm": "flow, state",
+"kind": "grease pencil"
+},
+{
+"split": "far",
+"category": 597,
+"prompt": "a lipstick or lip product",
+"seed": 31,
+"arm": "flow, code",
+"kind": "laundry bar"
+},
+{
+"split": "far",
+"category": 597,
+"prompt": "a lipstick or lip product",
+"seed": 31,
+"arm": "linear, state",
+"kind": "lipstick"
+},
+{
+"split": "far",
+"category": 597,
+"prompt": "a lipstick or lip product",
+"seed": 31,
+"arm": "linear, code",
+"kind": "lipstick"
+},
+{
+"split": "far",
+"category": 597,
+"prompt": "a lipstick or lip product",
+"seed": 31,
+"arm": "copy",
+"kind": "aleppo soap"
+},
+{
+"split": "far",
+"category": 597,
+"prompt": "a lipstick or lip product",
+"seed": 31,
+"arm": "flow, other prompt",
+"kind": "bush dog"
+}
+]
