@@ -1,0 +1,268 @@
+{
+ "categories": {
+  "plants": {
+   "dominant kind of the generic images": "bird of paradise",
+   "kinds of the generic images": [
+    "banana plant",
+    "bird of paradise",
+    "dieffenbachia",
+    "monstera",
+    "sword fern",
+    "ti plant"
+   ],
+   "generic": {
+    "images": 4,
+    "valid": 4,
+    "distinct kinds": 6,
+    "new kinds": {},
+    "images with a new kind": 0,
+    "opens the category": false,
+    "one new kind repeated": false,
+    "main kinds": {
+     "bird of paradise": 3
+    },
+    "dominant kind present": 3,
+    "in category": 4,
+    "hybrid": 0,
+    "invented": 0,
+    "correct form": 3,
+    "good quality": 4,
+    "composition": {
+     "changed": 3
+    },
+    "background": {
+     "changed": 3
+    },
+    "color": {
+     "partly": 3
+    },
+    "light": {
+     "changed": 3
+    },
+    "style": {
+     "kept": 3
+    },
+    "main_object": {
+     "other": 3
+    }
+   },
+   "a": {
+    "images": 4,
+    "valid": 4,
+    "distinct kinds": 7,
+    "new kinds": {
+     "croton": 1,
+     "palm": 1,
+     "heliconia": 1
+    },
+    "images with a new kind": 3,
+    "opens the category": true,
+    "one new kind repeated": false,
+    "main kinds": {
+     "bird of paradise": 3
+    },
+    "dominant kind present": 3,
+    "in category": 4,
+    "hybrid": 0,
+    "invented": 0,
+    "correct form": 3,
+    "good quality": 4,
+    "composition": {
+     "kept": 2,
+     "partly": 2
+    },
+    "background": {
+     "kept": 2,
+     "changed": 2
+    },
+    "color": {
+     "partly": 3,
+     "kept": 1
+    },
+    "light": {
+     "kept": 1,
+     "changed": 2,
+     "partly": 1
+    },
+    "style": {
+     "kept": 4
+    },
+    "main_object": {
+     "same": 3,
+     "other": 1
+    }
+   },
+   "r": {
+    "images": 4,
+    "valid": 4,
+    "distinct kinds": 2,
+    "new kinds": {},
+    "images with a new kind": 0,
+    "opens the category": false,
+    "one new kind repeated": false,
+    "main kinds": {
+     "bird of paradise": 4
+    },
+    "dominant kind present": 4,
+    "in category": 4,
+    "hybrid": 0,
+    "invented": 0,
+    "correct form": 4,
+    "good quality": 4,
+    "composition": {
+     "kept": 4
+    },
+    "background": {
+     "kept": 4
+    },
+    "color": {
+     "kept": 4
+    },
+    "light": {
+     "kept": 4
+    },
+    "style": {
+     "kept": 4
+    },
+    "main_object": {
+     "same": 4
+    }
+   }
+  },
+  "hat": {
+   "dominant kind of the generic images": "peaked cap",
+   "kinds of the generic images": [
+    "peaked cap"
+   ],
+   "generic": {
+    "images": 3,
+    "valid": 3,
+    "distinct kinds": 1,
+    "new kinds": {},
+    "images with a new kind": 0,
+    "opens the category": false,
+    "one new kind repeated": false,
+    "main kinds": {
+     "peaked cap": 3
+    },
+    "dominant kind present": 3,
+    "in category": 3,
+    "hybrid": 0,
+    "invented": 0,
+    "correct form": 3,
+    "good quality": 3,
+    "composition": {
+     "partly": 1,
+     "changed": 1
+    },
+    "background": {
+     "changed": 1,
+     "partly": 1
+    },
+    "color": {
+     "partly": 2
+    },
+    "light": {
+     "partly": 2
+    },
+    "style": {
+     "changed": 1,
+     "partly": 1
+    },
+    "main_object": {
+     "same": 2
+    }
+   },
+   "a": {
+    "images": 4,
+    "valid": 4,
+    "distinct kinds": 1,
+    "new kinds": {},
+    "images with a new kind": 0,
+    "opens the category": false,
+    "one new kind repeated": false,
+    "main kinds": {
+     "peaked cap": 4
+    },
+    "dominant kind present": 4,
+    "in category": 4,
+    "hybrid": 0,
+    "invented": 0,
+    "correct form": 4,
+    "good quality": 4,
+    "composition": {
+     "kept": 4
+    },
+    "background": {
+     "kept": 4
+    },
+    "color": {
+     "partly": 4
+    },
+    "light": {
+     "kept": 4
+    },
+    "style": {
+     "kept": 4
+    },
+    "main_object": {
+     "same": 4
+    }
+   },
+   "r": {
+    "images": 4,
+    "valid": 4,
+    "distinct kinds": 1,
+    "new kinds": {},
+    "images with a new kind": 0,
+    "opens the category": false,
+    "one new kind repeated": false,
+    "main kinds": {
+     "peaked cap": 4
+    },
+    "dominant kind present": 4,
+    "in category": 4,
+    "hybrid": 0,
+    "invented": 0,
+    "correct form": 4,
+    "good quality": 4,
+    "composition": {
+     "kept": 4
+    },
+    "background": {
+     "kept": 4
+    },
+    "color": {
+     "kept": 3,
+     "partly": 1
+    },
+    "light": {
+     "kept": 4
+    },
+    "style": {
+     "kept": 4
+    },
+    "main_object": {
+     "same": 4
+    }
+   }
+  }
+ },
+ "images": {
+  "a": 8,
+  "r": 8
+ },
+ "new kinds": {
+  "a": 3,
+  "r": 0
+ },
+ "categories opened": {
+  "a": 1,
+  "r": 0
+ },
+ "valid images": {
+  "a": 8,
+  "r": 8
+ },
+ "verdict": "partial"
+}

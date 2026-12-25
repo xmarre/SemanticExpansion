@@ -1,6 +1,6 @@
 # Protocol: do extra text rows along the image transformer's response give other kinds?
 
-**Status: fixed before the run, not run.** Plan: [`response-directions.json`](../../experiments/response-directions.json). Code: `semantic_expansion/slots/response.py`, `response_images.py`. One run, 16 Turbo images, at most 6 GPU minutes with loading and gradients (the runner stops at 5.3). No training, no download, no production change. 25 reserved categories stay unread.
+**Status: done, [result](../results/krea2-response-directions.md). The text below was fixed before the run. The strength of the two arms was not matched as described, see the result.** Plan: [`response-directions.json`](../../experiments/response-directions.json). Code: `semantic_expansion/slots/response.py`, `response_images.py`. One run, 16 Turbo images, at most 6 GPU minutes with loading and gradients (the runner stops at 5.3). No training, no download, no production change. 25 reserved categories stay unread.
 
 ## Question
 

@@ -116,7 +116,7 @@ Share of the squared norm in the first directions of the generic states, step 2:
 
 Reasons: added rows are the tested place that sets kinds most often without replacing the scene ([name rows alone](krea2-place-tokens.md) reach the 5 of 8 of all text rows behind block 7, a stronger copied change of the prompt's own tokens [gives none](krea2-place-strength.md)). Earlier selectors for such rows had to *supply* kinds from their training and failed on unseen categories. The transformer's own response has not been tested as the source.
 
-**Smallest decisive experiment, not authorized.** Extra rows start as copies of the category rows. For two categories, find the 8 directions of these rows that change the velocity most at step 2, by gradients through the frozen model. The semantic seed draws a mixture and keeps it fixed in steps 2 to 7.
+**Done: [result](krea2-response-directions.md). The scene and small plants change, the main kind does not.** The plan as proposed: extra rows start as copies of the category rows. For two categories, find the 8 directions of these rows that change the velocity most at step 2, by gradients through the frozen model. The semantic seed draws a mixture and keeps it fixed in steps 2 to 7.
 
 | Part | Decides |
 |---|---|
