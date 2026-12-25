@@ -65,7 +65,7 @@ Independent labels, second set in brackets. *Gained* and *lost* count pairs.
 | Not invented | 6 → 7 (6 → 7) | 2 → 0 (1 → 1) | 6 → 6 (6 → 6) | 2 → 4 (2 → 6) |
 | No structural defect | 5 → 5 (5 → 7) | 0 → 1 (4 → 3) | 3 → 3 (6 → 6) | 1 → 5 (5 → 7) |
 
-For anchor, flow and random residual, the *asked kind* is the nearest neutral reference of the code. **The rendered identity and this reference agree in no anchor or flow image and in 2 of 10 random ones** (slip joint pliers, steel helmet). Neither is valid in its category. The reference is therefore a poor forecast of the picture for codes between kinds.
+For anchor, flow and random residual, the *asked kind* is the nearest neutral reference of the code. **With the weakened category, the rendered identity and this reference clearly agree in no anchor or flow image and in 2 of 10 random ones** (slip joint pliers, steel helmet). Neither counts as a valid image. The reference is therefore a poor forecast of the picture for codes between kinds.
 
 **Does weakening help the learned direction more than a random one? Not shown.** The net gain of valid images is 0 against 2 (second set 0 against 0). Random codes lose more hybrids, because they had more of them. In the second set, the missing images could still turn the fixed rule in favor of the flow, although its gain in the ten finished pairs is 0.
 
