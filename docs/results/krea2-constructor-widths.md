@@ -181,7 +181,7 @@ The routes are described in [conditioning-routes.md](../architecture/conditionin
 
 B leads by a small margin and only on geometry. The image test below can reverse the order.
 
-**Done since: [images from rebuilt states](krea2-rebuilt-states.md).** The rule for B draws unseen plants in 4 of 6 images from 512 values, the constructor of A in 0 of 6. That page holds the current ranking and the next step.
+**Done since: [images from rebuilt states](krea2-rebuilt-states.md).** The rule for B draws unseen plants in 4 of 6 images from 512 values, the constructor of A in 0 of 6. A [wider test](krea2-rebuilt-states-wide.md) with 20 names in five categories followed.
 
 ### Ranking of the next steps
 

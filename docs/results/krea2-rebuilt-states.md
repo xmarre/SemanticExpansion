@@ -4,6 +4,8 @@
 
 By the [fixed rules](../experiments/krea2-rebuilt-states.md), the constructor "does not draw" the plants, and the 512-value rule is **undecided**. The rules therefore rank route B neither above nor below route A.
 
+**The recommended follow-up is done: [20 names in five categories](krea2-rebuilt-states-wide.md).** The constructor also fails with its own closing rows (0 of 6), and doubled exact rows do no harm (4 of 4). The rule succeeds for 6 of 11 names that the exact state shows, 5 of 6 below the candidate limit.
+
 Exploratory: one category, three plants that can be judged, two seeds, 42 images. The kind was given in every arm. Choosing a kind from a generic prompt and diversity were **not** tested. Data: [`results/krea2-rebuilt-states/`](../../results/krea2-rebuilt-states/).
 
 ## Images
@@ -102,7 +104,7 @@ The fixed rules give no ranking. This is a judgment from all evidence:
 
 ## Recommended next experiment
 
-*Proposal. Not authorized and not started.*
+*Done. [Result](krea2-rebuilt-states-wide.md). The plan was:*
 
 **Question:** for which share of unseen names does Krea 2 draw the right kind from 512 values, and does the ratio forecast it?
 

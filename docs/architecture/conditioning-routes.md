@@ -1,6 +1,6 @@
 # Three routes from a chosen kind to Krea 2
 
-**The recommended test is done: [images from rebuilt states](../results/krea2-rebuilt-states.md).** Exact states 6 of 6, closed-form states from 512 values 4 of 6 (undecided by the fixed rules), trained constructor of route A 0 of 6, equal random error 6 of 6. That page holds the current ranking. The analysis below was written before the images.
+**The recommended test is done: [images from rebuilt states](../results/krea2-rebuilt-states.md).** Exact states 6 of 6, closed-form states from 512 values 4 of 6 (undecided by the fixed rules), trained constructor of route A 0 of 6, equal random error 6 of 6. That page holds the current ranking, and a [wider test](../results/krea2-rebuilt-states-wide.md) supports it: the constructor of route A also fails with its own closing rows. The analysis below was written before the images.
 
 Design analysis. Nothing here was run on a model. It compares three ways to turn an internally chosen kind into an effect on the image, with three papers as evidence. The runtime input is fixed: the generic prompt, a semantic seed and an optional strength. A concept name, description, reference image or fit for each concept at inference does not meet the objective. Names in training are permitted.
 
