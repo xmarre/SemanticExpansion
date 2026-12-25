@@ -1,6 +1,6 @@
 # Protocol: does the learned direction add valid kinds in images?
 
-**Status: fixed before the first image.** Plan: [`clean-images.json`](../../experiments/clean-images.json). Code: `semantic_expansion/slots/clean_images.py`. Exploratory. One run, 48 Turbo images, at most 8 GPU minutes with loading (the runner stops at 7.5). No training, no new text. 25 reserved categories stay unread.
+**Status: done, [result](../results/krea2-clean-images.md). Fixed before the first image.** Plan: [`clean-images.json`](../../experiments/clean-images.json). Code: `semantic_expansion/slots/clean_images.py`. Exploratory. One run, 48 Turbo images, at most 8 GPU minutes with loading (the runner stops at 7.5). No training, no new text. 25 reserved categories stay unread.
 
 ## Question
 

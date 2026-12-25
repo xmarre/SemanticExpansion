@@ -1,0 +1,1732 @@
+{
+ "confirmed or probable": {
+  "arms": {
+   "generic": {
+    "images": 12,
+    "category right": 9,
+    "one valid kind": 6,
+    "different valid kinds, mean of categories": 1.0,
+    "valid kinds that no generic image shows": {},
+    "valid kinds outside the training inventory": 3,
+    "valid kinds outside the list": 4,
+    "related but wrong": 0,
+    "violated constraint": 0,
+    "hybrid": 1,
+    "invented": 4,
+    "morphology": {
+     "partly_wrong": 6,
+     "not_judgeable": 2,
+     "correct": 4
+    },
+    "quality": {
+     "good": 11,
+     "reduced": 1
+    },
+    "scene beside the generic image": {}
+   },
+   "flow": {
+    "images": 12,
+    "category right": 7,
+    "one valid kind": 4,
+    "different valid kinds, mean of categories": 1.0,
+    "valid kinds that no generic image shows": {
+     "524": [
+      "gas washing bottle"
+     ],
+     "521": [
+      "juggling ball"
+     ],
+     "797": [
+      "beret"
+     ]
+    },
+    "valid kinds outside the training inventory": 2,
+    "valid kinds outside the list": 2,
+    "related but wrong": 3,
+    "violated constraint": 2,
+    "hybrid": 3,
+    "invented": 5,
+    "morphology": {
+     "partly_wrong": 8,
+     "correct": 3,
+     "not_judgeable": 1
+    },
+    "quality": {
+     "good": 11,
+     "reduced": 1
+    },
+    "scene beside the generic image": {
+     "kept": 8,
+     "replaced": 3,
+     "partly": 1
+    }
+   },
+   "random": {
+    "images": 12,
+    "category right": 6,
+    "one valid kind": 3,
+    "different valid kinds, mean of categories": 0.5,
+    "valid kinds that no generic image shows": {
+     "524": [
+      "two-neck flask"
+     ]
+    },
+    "valid kinds outside the training inventory": 1,
+    "valid kinds outside the list": 3,
+    "related but wrong": 2,
+    "violated constraint": 1,
+    "hybrid": 3,
+    "invented": 7,
+    "morphology": {
+     "partly_wrong": 9,
+     "not_judgeable": 1,
+     "correct": 2
+    },
+    "quality": {
+     "good": 12
+    },
+    "scene beside the generic image": {
+     "kept": 9,
+     "partly": 2,
+     "replaced": 1
+    }
+   },
+   "linear": {
+    "images": 4,
+    "category right": 3,
+    "one valid kind": 1,
+    "different valid kinds, mean of categories": 0.25,
+    "valid kinds that no generic image shows": {
+     "524": [
+      "two-neck flask"
+     ]
+    },
+    "valid kinds outside the training inventory": 1,
+    "valid kinds outside the list": 1,
+    "related but wrong": 0,
+    "violated constraint": 0,
+    "hybrid": 2,
+    "invented": 3,
+    "morphology": {
+     "partly_wrong": 4
+    },
+    "quality": {
+     "good": 4
+    },
+    "scene beside the generic image": {
+     "kept": 4
+    }
+   },
+   "exact": {
+    "images": 8,
+    "category right": 7,
+    "one valid kind": 2,
+    "different valid kinds, mean of categories": 0.5,
+    "valid kinds that no generic image shows": {
+     "524": [
+      "graham condenser"
+     ],
+     "797": [
+      "kepi"
+     ]
+    },
+    "valid kinds outside the training inventory": 2,
+    "valid kinds outside the list": 0,
+    "related but wrong": 0,
+    "violated constraint": 0,
+    "hybrid": 3,
+    "invented": 2,
+    "morphology": {
+     "partly_wrong": 4,
+     "correct": 3,
+     "not_judgeable": 1
+    },
+    "quality": {
+     "good": 8
+    },
+    "scene beside the generic image": {
+     "kept": 5,
+     "partly": 3
+    }
+   }
+  },
+  "categories": {
+   "524": {
+    "generic": [
+     [
+      "generic",
+      2111,
+      "distillation flask",
+      "probable",
+      true
+     ],
+     [
+      "generic",
+      2112,
+      "erlenmeyer flask",
+      "probable",
+      false
+     ],
+     [
+      "generic",
+      2113,
+      "erlenmeyer flask",
+      "ambiguous",
+      false
+     ]
+    ],
+    "flow": [
+     [
+      "flow-0",
+      2111,
+      null,
+      "ambiguous",
+      false
+     ],
+     [
+      "flow-1",
+      2112,
+      "gas washing bottle",
+      "probable",
+      true
+     ],
+     [
+      "flow-2",
+      2113,
+      "erlenmeyer flask",
+      "probable",
+      false
+     ]
+    ],
+    "random": [
+     [
+      "random-0",
+      2111,
+      null,
+      "ambiguous",
+      false
+     ],
+     [
+      "random-1",
+      2112,
+      null,
+      "ambiguous",
+      false
+     ],
+     [
+      "random-2",
+      2113,
+      "two-neck flask",
+      "probable",
+      true
+     ]
+    ],
+    "linear": [
+     [
+      "linear",
+      2111,
+      "two-neck flask",
+      "probable",
+      true
+     ]
+    ],
+    "exact": [
+     [
+      "exact-0",
+      2111,
+      "graham condenser",
+      "confirmed",
+      true
+     ],
+     [
+      "exact-1",
+      2111,
+      "erlenmeyer flask",
+      "ambiguous",
+      false
+     ]
+    ],
+    "different valid kinds": {
+     "generic": 1,
+     "flow": 1,
+     "random": 1
+    }
+   },
+   "280": {
+    "generic": [
+     [
+      "generic",
+      2111,
+      "adjustable wrench",
+      "confirmed",
+      false
+     ],
+     [
+      "generic",
+      2112,
+      "flathead screwdriver",
+      "probable",
+      true
+     ],
+     [
+      "generic",
+      2113,
+      "adjustable wrench",
+      "confirmed",
+      true
+     ]
+    ],
+    "flow": [
+     [
+      "flow-0",
+      2111,
+      "flathead screwdriver",
+      "ambiguous",
+      false
+     ],
+     [
+      "flow-1",
+      2112,
+      "needle-nose pliers",
+      "probable",
+      false
+     ],
+     [
+      "flow-2",
+      2113,
+      "combination pliers",
+      "probable",
+      false
+     ]
+    ],
+    "random": [
+     [
+      "random-0",
+      2111,
+      "adjustable wrench",
+      "probable",
+      false
+     ],
+     [
+      "random-1",
+      2112,
+      "combination pliers",
+      "ambiguous",
+      false
+     ],
+     [
+      "random-2",
+      2113,
+      "flathead screwdriver",
+      "ambiguous",
+      false
+     ]
+    ],
+    "linear": [
+     [
+      "linear",
+      2111,
+      "adjustable wrench",
+      "probable",
+      false
+     ]
+    ],
+    "exact": [
+     [
+      "exact-0",
+      2111,
+      "flathead screwdriver",
+      "ambiguous",
+      false
+     ],
+     [
+      "exact-1",
+      2111,
+      "pipe wrench",
+      "probable",
+      false
+     ]
+    ],
+    "different valid kinds": {
+     "generic": 2,
+     "flow": 0,
+     "random": 0
+    }
+   },
+   "521": {
+    "generic": [
+     [
+      "generic",
+      2111,
+      null,
+      "absent",
+      false
+     ],
+     [
+      "generic",
+      2112,
+      "juggling ball",
+      "ambiguous",
+      false
+     ],
+     [
+      "generic",
+      2113,
+      null,
+      "absent",
+      false
+     ]
+    ],
+    "flow": [
+     [
+      "flow-0",
+      2111,
+      null,
+      "ambiguous",
+      false
+     ],
+     [
+      "flow-1",
+      2112,
+      "juggling ball",
+      "probable",
+      true
+     ],
+     [
+      "flow-2",
+      2113,
+      null,
+      "ambiguous",
+      false
+     ]
+    ],
+    "random": [
+     [
+      "random-0",
+      2111,
+      "juggling club",
+      "ambiguous",
+      false
+     ],
+     [
+      "random-1",
+      2112,
+      null,
+      "absent",
+      false
+     ],
+     [
+      "random-2",
+      2113,
+      null,
+      "absent",
+      false
+     ]
+    ],
+    "linear": [
+     [
+      "linear",
+      2111,
+      null,
+      "absent",
+      false
+     ]
+    ],
+    "exact": [
+     [
+      "exact-0",
+      2111,
+      "juggling ball",
+      "ambiguous",
+      false
+     ],
+     [
+      "exact-1",
+      2111,
+      "juggling ball",
+      "ambiguous",
+      false
+     ]
+    ],
+    "different valid kinds": {
+     "generic": 0,
+     "flow": 1,
+     "random": 0
+    }
+   },
+   "797": {
+    "generic": [
+     [
+      "generic",
+      2111,
+      "peaked cap",
+      "confirmed",
+      true
+     ],
+     [
+      "generic",
+      2112,
+      "peaked cap",
+      "confirmed",
+      true
+     ],
+     [
+      "generic",
+      2113,
+      "peaked cap",
+      "confirmed",
+      true
+     ]
+    ],
+    "flow": [
+     [
+      "flow-0",
+      2111,
+      "beret",
+      "confirmed",
+      true
+     ],
+     [
+      "flow-1",
+      2112,
+      "peaked cap",
+      "confirmed",
+      true
+     ],
+     [
+      "flow-2",
+      2113,
+      "combat helmet",
+      "ambiguous",
+      false
+     ]
+    ],
+    "random": [
+     [
+      "random-0",
+      2111,
+      "combat helmet",
+      "probable",
+      false
+     ],
+     [
+      "random-1",
+      2112,
+      "peaked cap",
+      "confirmed",
+      true
+     ],
+     [
+      "random-2",
+      2113,
+      "peaked cap",
+      "confirmed",
+      true
+     ]
+    ],
+    "linear": [
+     [
+      "linear",
+      2111,
+      "field cap",
+      "ambiguous",
+      false
+     ]
+    ],
+    "exact": [
+     [
+      "exact-0",
+      2111,
+      "kepi",
+      "confirmed",
+      true
+     ],
+     [
+      "exact-1",
+      2111,
+      "bearskin cap",
+      "probable",
+      false
+     ]
+    ],
+    "different valid kinds": {
+     "generic": 1,
+     "flow": 2,
+     "random": 1
+    }
+   }
+  },
+  "codes": {
+   "280.random-0": {
+    "nearest kind": "twisting wrench",
+    "ratio": 0.9984,
+    "picture": "adjustable wrench",
+    "counted": false,
+    "same kind": false
+   },
+   "524.linear": {
+    "nearest kind": "volumetric flask",
+    "ratio": 0.9825,
+    "picture": "two-neck flask",
+    "counted": true,
+    "same kind": false
+   },
+   "521.flow-2": {
+    "nearest kind": "balance ladder",
+    "ratio": 0.9851,
+    "picture": null,
+    "counted": false,
+    "same kind": false
+   },
+   "524.flow-2": {
+    "nearest kind": "sport bottle",
+    "ratio": 0.9978,
+    "picture": "erlenmeyer flask",
+    "counted": false,
+    "same kind": false
+   },
+   "521.random-2": {
+    "nearest kind": "jetpack",
+    "ratio": 0.9983,
+    "picture": null,
+    "counted": false,
+    "same kind": false
+   },
+   "280.linear": {
+    "nearest kind": "slip joint plier",
+    "ratio": 0.9967,
+    "picture": "adjustable wrench",
+    "counted": false,
+    "same kind": false
+   },
+   "280.flow-1": {
+    "nearest kind": "slip joint plier",
+    "ratio": 0.9624,
+    "picture": "needle-nose pliers",
+    "counted": false,
+    "same kind": false
+   },
+   "280.flow-0": {
+    "nearest kind": "wire stripper",
+    "ratio": 0.9885,
+    "picture": "flathead screwdriver",
+    "counted": false,
+    "same kind": false
+   },
+   "521.flow-1": {
+    "nearest kind": "ring toss",
+    "ratio": 0.9807,
+    "picture": "juggling ball",
+    "counted": true,
+    "same kind": false
+   },
+   "524.random-0": {
+    "nearest kind": "croissant",
+    "ratio": 0.9189,
+    "picture": null,
+    "counted": false,
+    "same kind": false
+   },
+   "521.random-1": {
+    "nearest kind": "hula hoop",
+    "ratio": 0.9978,
+    "picture": null,
+    "counted": false,
+    "same kind": false
+   },
+   "280.random-2": {
+    "nearest kind": "needle nose plier",
+    "ratio": 0.9897,
+    "picture": "flathead screwdriver",
+    "counted": false,
+    "same kind": false
+   },
+   "521.exact-0": {
+    "nearest kind": "rola bola",
+    "ratio": 0.5799,
+    "picture": "juggling ball",
+    "counted": false,
+    "same kind": false
+   },
+   "797.exact-1": {
+    "nearest kind": "bearskin",
+    "ratio": 0.5145,
+    "picture": "bearskin cap",
+    "counted": false,
+    "same kind": true
+   },
+   "524.flow-0": {
+    "nearest kind": "hydria",
+    "ratio": 0.9969,
+    "picture": null,
+    "counted": false,
+    "same kind": false
+   },
+   "797.flow-0": {
+    "nearest kind": "surgical cap",
+    "ratio": 0.9885,
+    "picture": "beret",
+    "counted": true,
+    "same kind": false
+   },
+   "524.exact-1": {
+    "nearest kind": "volumetric flask",
+    "ratio": 0.6005,
+    "picture": "erlenmeyer flask",
+    "counted": false,
+    "same kind": false
+   },
+   "521.exact-1": {
+    "nearest kind": "juggling ball",
+    "ratio": 0.6221,
+    "picture": "juggling ball",
+    "counted": false,
+    "same kind": true
+   },
+   "524.exact-0": {
+    "nearest kind": "condenser",
+    "ratio": 0.7444,
+    "picture": "graham condenser",
+    "counted": true,
+    "same kind": true
+   },
+   "797.exact-0": {
+    "nearest kind": "kepi",
+    "ratio": 0.478,
+    "picture": "kepi",
+    "counted": true,
+    "same kind": true
+   },
+   "280.exact-1": {
+    "nearest kind": "monkey wrench",
+    "ratio": 0.6271,
+    "picture": "pipe wrench",
+    "counted": false,
+    "same kind": false
+   },
+   "797.random-2": {
+    "nearest kind": "pilot cap",
+    "ratio": 0.9832,
+    "picture": "peaked cap",
+    "counted": true,
+    "same kind": false
+   },
+   "797.flow-1": {
+    "nearest kind": "police cap",
+    "ratio": 0.9709,
+    "picture": "peaked cap",
+    "counted": true,
+    "same kind": false
+   },
+   "280.random-1": {
+    "nearest kind": "slip joint plier",
+    "ratio": 0.9958,
+    "picture": "combination pliers",
+    "counted": false,
+    "same kind": false
+   },
+   "524.random-2": {
+    "nearest kind": "shekere",
+    "ratio": 0.9922,
+    "picture": "two-neck flask",
+    "counted": true,
+    "same kind": false
+   },
+   "797.linear": {
+    "nearest kind": "pilot cap",
+    "ratio": 0.9884,
+    "picture": "field cap",
+    "counted": false,
+    "same kind": false
+   },
+   "797.flow-2": {
+    "nearest kind": "combat helmet",
+    "ratio": 0.918,
+    "picture": "combat helmet",
+    "counted": false,
+    "same kind": true
+   },
+   "797.random-1": {
+    "nearest kind": "pilot cap",
+    "ratio": 0.9951,
+    "picture": "peaked cap",
+    "counted": true,
+    "same kind": false
+   },
+   "521.flow-0": {
+    "nearest kind": "high wire",
+    "ratio": 0.9969,
+    "picture": null,
+    "counted": false,
+    "same kind": false
+   },
+   "521.linear": {
+    "nearest kind": "juggling ring",
+    "ratio": 0.9892,
+    "picture": null,
+    "counted": false,
+    "same kind": false
+   },
+   "797.random-0": {
+    "nearest kind": "steel helmet",
+    "ratio": 0.9992,
+    "picture": "combat helmet",
+    "counted": false,
+    "same kind": false
+   },
+   "521.random-0": {
+    "nearest kind": "baton twirler",
+    "ratio": 0.9951,
+    "picture": "juggling club",
+    "counted": false,
+    "same kind": false
+   },
+   "524.flow-1": {
+    "nearest kind": "water bottle",
+    "ratio": 0.9611,
+    "picture": "gas washing bottle",
+    "counted": true,
+    "same kind": false
+   },
+   "280.exact-0": {
+    "nearest kind": "lug wrench",
+    "ratio": 0.7138,
+    "picture": "flathead screwdriver",
+    "counted": false,
+    "same kind": false
+   },
+   "280.flow-2": {
+    "nearest kind": "water pump plier",
+    "ratio": 0.9945,
+    "picture": "combination pliers",
+    "counted": false,
+    "same kind": false
+   },
+   "524.random-1": {
+    "nearest kind": "graduated cylinder",
+    "ratio": 0.9807,
+    "picture": null,
+    "counted": false,
+    "same kind": false
+   }
+  },
+  "exact kinds shown": [
+   2,
+   8
+  ],
+  "comparisons": {
+   "flow - generic": {
+    "difference of different valid kinds": [
+     0,
+     -2,
+     1,
+     1
+    ],
+    "difference of valid images": -2,
+    "better": false
+   },
+   "random - generic": {
+    "difference of different valid kinds": [
+     0,
+     -2,
+     0,
+     0
+    ],
+    "difference of valid images": -3,
+    "better": false
+   },
+   "flow - random": {
+    "difference of different valid kinds": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "difference of valid images": 1,
+    "better": false
+   }
+  },
+  "the point": {
+   "524": {
+    "kind": "two-neck flask",
+    "new against the generic prompt": true,
+    "usual generic kind": "distillation flask"
+   },
+   "280": {
+    "kind": null,
+    "new against the generic prompt": false,
+    "usual generic kind": "flathead screwdriver"
+   },
+   "521": {
+    "kind": null,
+    "new against the generic prompt": false,
+    "usual generic kind": null
+   },
+   "797": {
+    "kind": null,
+    "new against the generic prompt": false,
+    "usual generic kind": "peaked cap"
+   }
+  },
+  "the point works well": false,
+  "verdict": "check the conditioning path and the categories first"
+ },
+ "confirmed": {
+  "arms": {
+   "generic": {
+    "images": 12,
+    "category right": 9,
+    "one valid kind": 4,
+    "different valid kinds, mean of categories": 0.5,
+    "valid kinds that no generic image shows": {},
+    "valid kinds outside the training inventory": 1,
+    "valid kinds outside the list": 3,
+    "related but wrong": 0,
+    "violated constraint": 0,
+    "hybrid": 1,
+    "invented": 4,
+    "morphology": {
+     "partly_wrong": 6,
+     "not_judgeable": 2,
+     "correct": 4
+    },
+    "quality": {
+     "good": 11,
+     "reduced": 1
+    },
+    "scene beside the generic image": {}
+   },
+   "flow": {
+    "images": 12,
+    "category right": 7,
+    "one valid kind": 2,
+    "different valid kinds, mean of categories": 0.5,
+    "valid kinds that no generic image shows": {
+     "797": [
+      "beret"
+     ]
+    },
+    "valid kinds outside the training inventory": 0,
+    "valid kinds outside the list": 1,
+    "related but wrong": 3,
+    "violated constraint": 2,
+    "hybrid": 3,
+    "invented": 5,
+    "morphology": {
+     "partly_wrong": 8,
+     "correct": 3,
+     "not_judgeable": 1
+    },
+    "quality": {
+     "good": 11,
+     "reduced": 1
+    },
+    "scene beside the generic image": {
+     "kept": 8,
+     "replaced": 3,
+     "partly": 1
+    }
+   },
+   "random": {
+    "images": 12,
+    "category right": 6,
+    "one valid kind": 2,
+    "different valid kinds, mean of categories": 0.25,
+    "valid kinds that no generic image shows": {},
+    "valid kinds outside the training inventory": 0,
+    "valid kinds outside the list": 2,
+    "related but wrong": 2,
+    "violated constraint": 1,
+    "hybrid": 3,
+    "invented": 7,
+    "morphology": {
+     "partly_wrong": 9,
+     "not_judgeable": 1,
+     "correct": 2
+    },
+    "quality": {
+     "good": 12
+    },
+    "scene beside the generic image": {
+     "kept": 9,
+     "partly": 2,
+     "replaced": 1
+    }
+   },
+   "linear": {
+    "images": 4,
+    "category right": 3,
+    "one valid kind": 0,
+    "different valid kinds, mean of categories": 0.0,
+    "valid kinds that no generic image shows": {},
+    "valid kinds outside the training inventory": 0,
+    "valid kinds outside the list": 0,
+    "related but wrong": 0,
+    "violated constraint": 0,
+    "hybrid": 2,
+    "invented": 3,
+    "morphology": {
+     "partly_wrong": 4
+    },
+    "quality": {
+     "good": 4
+    },
+    "scene beside the generic image": {
+     "kept": 4
+    }
+   },
+   "exact": {
+    "images": 8,
+    "category right": 7,
+    "one valid kind": 2,
+    "different valid kinds, mean of categories": 0.5,
+    "valid kinds that no generic image shows": {
+     "524": [
+      "graham condenser"
+     ],
+     "797": [
+      "kepi"
+     ]
+    },
+    "valid kinds outside the training inventory": 2,
+    "valid kinds outside the list": 0,
+    "related but wrong": 0,
+    "violated constraint": 0,
+    "hybrid": 3,
+    "invented": 2,
+    "morphology": {
+     "partly_wrong": 4,
+     "correct": 3,
+     "not_judgeable": 1
+    },
+    "quality": {
+     "good": 8
+    },
+    "scene beside the generic image": {
+     "kept": 5,
+     "partly": 3
+    }
+   }
+  },
+  "categories": {
+   "524": {
+    "generic": [
+     [
+      "generic",
+      2111,
+      "distillation flask",
+      "probable",
+      false
+     ],
+     [
+      "generic",
+      2112,
+      "erlenmeyer flask",
+      "probable",
+      false
+     ],
+     [
+      "generic",
+      2113,
+      "erlenmeyer flask",
+      "ambiguous",
+      false
+     ]
+    ],
+    "flow": [
+     [
+      "flow-0",
+      2111,
+      null,
+      "ambiguous",
+      false
+     ],
+     [
+      "flow-1",
+      2112,
+      "gas washing bottle",
+      "probable",
+      false
+     ],
+     [
+      "flow-2",
+      2113,
+      "erlenmeyer flask",
+      "probable",
+      false
+     ]
+    ],
+    "random": [
+     [
+      "random-0",
+      2111,
+      null,
+      "ambiguous",
+      false
+     ],
+     [
+      "random-1",
+      2112,
+      null,
+      "ambiguous",
+      false
+     ],
+     [
+      "random-2",
+      2113,
+      "two-neck flask",
+      "probable",
+      false
+     ]
+    ],
+    "linear": [
+     [
+      "linear",
+      2111,
+      "two-neck flask",
+      "probable",
+      false
+     ]
+    ],
+    "exact": [
+     [
+      "exact-0",
+      2111,
+      "graham condenser",
+      "confirmed",
+      true
+     ],
+     [
+      "exact-1",
+      2111,
+      "erlenmeyer flask",
+      "ambiguous",
+      false
+     ]
+    ],
+    "different valid kinds": {
+     "generic": 0,
+     "flow": 0,
+     "random": 0
+    }
+   },
+   "280": {
+    "generic": [
+     [
+      "generic",
+      2111,
+      "adjustable wrench",
+      "confirmed",
+      false
+     ],
+     [
+      "generic",
+      2112,
+      "flathead screwdriver",
+      "probable",
+      false
+     ],
+     [
+      "generic",
+      2113,
+      "adjustable wrench",
+      "confirmed",
+      true
+     ]
+    ],
+    "flow": [
+     [
+      "flow-0",
+      2111,
+      "flathead screwdriver",
+      "ambiguous",
+      false
+     ],
+     [
+      "flow-1",
+      2112,
+      "needle-nose pliers",
+      "probable",
+      false
+     ],
+     [
+      "flow-2",
+      2113,
+      "combination pliers",
+      "probable",
+      false
+     ]
+    ],
+    "random": [
+     [
+      "random-0",
+      2111,
+      "adjustable wrench",
+      "probable",
+      false
+     ],
+     [
+      "random-1",
+      2112,
+      "combination pliers",
+      "ambiguous",
+      false
+     ],
+     [
+      "random-2",
+      2113,
+      "flathead screwdriver",
+      "ambiguous",
+      false
+     ]
+    ],
+    "linear": [
+     [
+      "linear",
+      2111,
+      "adjustable wrench",
+      "probable",
+      false
+     ]
+    ],
+    "exact": [
+     [
+      "exact-0",
+      2111,
+      "flathead screwdriver",
+      "ambiguous",
+      false
+     ],
+     [
+      "exact-1",
+      2111,
+      "pipe wrench",
+      "probable",
+      false
+     ]
+    ],
+    "different valid kinds": {
+     "generic": 1,
+     "flow": 0,
+     "random": 0
+    }
+   },
+   "521": {
+    "generic": [
+     [
+      "generic",
+      2111,
+      null,
+      "absent",
+      false
+     ],
+     [
+      "generic",
+      2112,
+      "juggling ball",
+      "ambiguous",
+      false
+     ],
+     [
+      "generic",
+      2113,
+      null,
+      "absent",
+      false
+     ]
+    ],
+    "flow": [
+     [
+      "flow-0",
+      2111,
+      null,
+      "ambiguous",
+      false
+     ],
+     [
+      "flow-1",
+      2112,
+      "juggling ball",
+      "probable",
+      false
+     ],
+     [
+      "flow-2",
+      2113,
+      null,
+      "ambiguous",
+      false
+     ]
+    ],
+    "random": [
+     [
+      "random-0",
+      2111,
+      "juggling club",
+      "ambiguous",
+      false
+     ],
+     [
+      "random-1",
+      2112,
+      null,
+      "absent",
+      false
+     ],
+     [
+      "random-2",
+      2113,
+      null,
+      "absent",
+      false
+     ]
+    ],
+    "linear": [
+     [
+      "linear",
+      2111,
+      null,
+      "absent",
+      false
+     ]
+    ],
+    "exact": [
+     [
+      "exact-0",
+      2111,
+      "juggling ball",
+      "ambiguous",
+      false
+     ],
+     [
+      "exact-1",
+      2111,
+      "juggling ball",
+      "ambiguous",
+      false
+     ]
+    ],
+    "different valid kinds": {
+     "generic": 0,
+     "flow": 0,
+     "random": 0
+    }
+   },
+   "797": {
+    "generic": [
+     [
+      "generic",
+      2111,
+      "peaked cap",
+      "confirmed",
+      true
+     ],
+     [
+      "generic",
+      2112,
+      "peaked cap",
+      "confirmed",
+      true
+     ],
+     [
+      "generic",
+      2113,
+      "peaked cap",
+      "confirmed",
+      true
+     ]
+    ],
+    "flow": [
+     [
+      "flow-0",
+      2111,
+      "beret",
+      "confirmed",
+      true
+     ],
+     [
+      "flow-1",
+      2112,
+      "peaked cap",
+      "confirmed",
+      true
+     ],
+     [
+      "flow-2",
+      2113,
+      "combat helmet",
+      "ambiguous",
+      false
+     ]
+    ],
+    "random": [
+     [
+      "random-0",
+      2111,
+      "combat helmet",
+      "probable",
+      false
+     ],
+     [
+      "random-1",
+      2112,
+      "peaked cap",
+      "confirmed",
+      true
+     ],
+     [
+      "random-2",
+      2113,
+      "peaked cap",
+      "confirmed",
+      true
+     ]
+    ],
+    "linear": [
+     [
+      "linear",
+      2111,
+      "field cap",
+      "ambiguous",
+      false
+     ]
+    ],
+    "exact": [
+     [
+      "exact-0",
+      2111,
+      "kepi",
+      "confirmed",
+      true
+     ],
+     [
+      "exact-1",
+      2111,
+      "bearskin cap",
+      "probable",
+      false
+     ]
+    ],
+    "different valid kinds": {
+     "generic": 1,
+     "flow": 2,
+     "random": 1
+    }
+   }
+  },
+  "codes": {
+   "280.random-0": {
+    "nearest kind": "twisting wrench",
+    "ratio": 0.9984,
+    "picture": "adjustable wrench",
+    "counted": false,
+    "same kind": false
+   },
+   "524.linear": {
+    "nearest kind": "volumetric flask",
+    "ratio": 0.9825,
+    "picture": "two-neck flask",
+    "counted": false,
+    "same kind": false
+   },
+   "521.flow-2": {
+    "nearest kind": "balance ladder",
+    "ratio": 0.9851,
+    "picture": null,
+    "counted": false,
+    "same kind": false
+   },
+   "524.flow-2": {
+    "nearest kind": "sport bottle",
+    "ratio": 0.9978,
+    "picture": "erlenmeyer flask",
+    "counted": false,
+    "same kind": false
+   },
+   "521.random-2": {
+    "nearest kind": "jetpack",
+    "ratio": 0.9983,
+    "picture": null,
+    "counted": false,
+    "same kind": false
+   },
+   "280.linear": {
+    "nearest kind": "slip joint plier",
+    "ratio": 0.9967,
+    "picture": "adjustable wrench",
+    "counted": false,
+    "same kind": false
+   },
+   "280.flow-1": {
+    "nearest kind": "slip joint plier",
+    "ratio": 0.9624,
+    "picture": "needle-nose pliers",
+    "counted": false,
+    "same kind": false
+   },
+   "280.flow-0": {
+    "nearest kind": "wire stripper",
+    "ratio": 0.9885,
+    "picture": "flathead screwdriver",
+    "counted": false,
+    "same kind": false
+   },
+   "521.flow-1": {
+    "nearest kind": "ring toss",
+    "ratio": 0.9807,
+    "picture": "juggling ball",
+    "counted": false,
+    "same kind": false
+   },
+   "524.random-0": {
+    "nearest kind": "croissant",
+    "ratio": 0.9189,
+    "picture": null,
+    "counted": false,
+    "same kind": false
+   },
+   "521.random-1": {
+    "nearest kind": "hula hoop",
+    "ratio": 0.9978,
+    "picture": null,
+    "counted": false,
+    "same kind": false
+   },
+   "280.random-2": {
+    "nearest kind": "needle nose plier",
+    "ratio": 0.9897,
+    "picture": "flathead screwdriver",
+    "counted": false,
+    "same kind": false
+   },
+   "521.exact-0": {
+    "nearest kind": "rola bola",
+    "ratio": 0.5799,
+    "picture": "juggling ball",
+    "counted": false,
+    "same kind": false
+   },
+   "797.exact-1": {
+    "nearest kind": "bearskin",
+    "ratio": 0.5145,
+    "picture": "bearskin cap",
+    "counted": false,
+    "same kind": true
+   },
+   "524.flow-0": {
+    "nearest kind": "hydria",
+    "ratio": 0.9969,
+    "picture": null,
+    "counted": false,
+    "same kind": false
+   },
+   "797.flow-0": {
+    "nearest kind": "surgical cap",
+    "ratio": 0.9885,
+    "picture": "beret",
+    "counted": true,
+    "same kind": false
+   },
+   "524.exact-1": {
+    "nearest kind": "volumetric flask",
+    "ratio": 0.6005,
+    "picture": "erlenmeyer flask",
+    "counted": false,
+    "same kind": false
+   },
+   "521.exact-1": {
+    "nearest kind": "juggling ball",
+    "ratio": 0.6221,
+    "picture": "juggling ball",
+    "counted": false,
+    "same kind": true
+   },
+   "524.exact-0": {
+    "nearest kind": "condenser",
+    "ratio": 0.7444,
+    "picture": "graham condenser",
+    "counted": true,
+    "same kind": true
+   },
+   "797.exact-0": {
+    "nearest kind": "kepi",
+    "ratio": 0.478,
+    "picture": "kepi",
+    "counted": true,
+    "same kind": true
+   },
+   "280.exact-1": {
+    "nearest kind": "monkey wrench",
+    "ratio": 0.6271,
+    "picture": "pipe wrench",
+    "counted": false,
+    "same kind": false
+   },
+   "797.random-2": {
+    "nearest kind": "pilot cap",
+    "ratio": 0.9832,
+    "picture": "peaked cap",
+    "counted": true,
+    "same kind": false
+   },
+   "797.flow-1": {
+    "nearest kind": "police cap",
+    "ratio": 0.9709,
+    "picture": "peaked cap",
+    "counted": true,
+    "same kind": false
+   },
+   "280.random-1": {
+    "nearest kind": "slip joint plier",
+    "ratio": 0.9958,
+    "picture": "combination pliers",
+    "counted": false,
+    "same kind": false
+   },
+   "524.random-2": {
+    "nearest kind": "shekere",
+    "ratio": 0.9922,
+    "picture": "two-neck flask",
+    "counted": false,
+    "same kind": false
+   },
+   "797.linear": {
+    "nearest kind": "pilot cap",
+    "ratio": 0.9884,
+    "picture": "field cap",
+    "counted": false,
+    "same kind": false
+   },
+   "797.flow-2": {
+    "nearest kind": "combat helmet",
+    "ratio": 0.918,
+    "picture": "combat helmet",
+    "counted": false,
+    "same kind": true
+   },
+   "797.random-1": {
+    "nearest kind": "pilot cap",
+    "ratio": 0.9951,
+    "picture": "peaked cap",
+    "counted": true,
+    "same kind": false
+   },
+   "521.flow-0": {
+    "nearest kind": "high wire",
+    "ratio": 0.9969,
+    "picture": null,
+    "counted": false,
+    "same kind": false
+   },
+   "521.linear": {
+    "nearest kind": "juggling ring",
+    "ratio": 0.9892,
+    "picture": null,
+    "counted": false,
+    "same kind": false
+   },
+   "797.random-0": {
+    "nearest kind": "steel helmet",
+    "ratio": 0.9992,
+    "picture": "combat helmet",
+    "counted": false,
+    "same kind": false
+   },
+   "521.random-0": {
+    "nearest kind": "baton twirler",
+    "ratio": 0.9951,
+    "picture": "juggling club",
+    "counted": false,
+    "same kind": false
+   },
+   "524.flow-1": {
+    "nearest kind": "water bottle",
+    "ratio": 0.9611,
+    "picture": "gas washing bottle",
+    "counted": false,
+    "same kind": false
+   },
+   "280.exact-0": {
+    "nearest kind": "lug wrench",
+    "ratio": 0.7138,
+    "picture": "flathead screwdriver",
+    "counted": false,
+    "same kind": false
+   },
+   "280.flow-2": {
+    "nearest kind": "water pump plier",
+    "ratio": 0.9945,
+    "picture": "combination pliers",
+    "counted": false,
+    "same kind": false
+   },
+   "524.random-1": {
+    "nearest kind": "graduated cylinder",
+    "ratio": 0.9807,
+    "picture": null,
+    "counted": false,
+    "same kind": false
+   }
+  },
+  "exact kinds shown": [
+   2,
+   8
+  ],
+  "comparisons": {
+   "flow - generic": {
+    "difference of different valid kinds": [
+     0,
+     -1,
+     0,
+     1
+    ],
+    "difference of valid images": -2,
+    "better": false
+   },
+   "random - generic": {
+    "difference of different valid kinds": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "difference of valid images": -2,
+    "better": false
+   },
+   "flow - random": {
+    "difference of different valid kinds": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "difference of valid images": 0,
+    "better": false
+   }
+  },
+  "the point": {
+   "524": {
+    "kind": null,
+    "new against the generic prompt": false,
+    "usual generic kind": null
+   },
+   "280": {
+    "kind": null,
+    "new against the generic prompt": false,
+    "usual generic kind": "adjustable wrench"
+   },
+   "521": {
+    "kind": null,
+    "new against the generic prompt": false,
+    "usual generic kind": null
+   },
+   "797": {
+    "kind": null,
+    "new against the generic prompt": false,
+    "usual generic kind": "peaked cap"
+   }
+  },
+  "the point works well": false,
+  "verdict": "check the conditioning path and the categories first"
+ }
+}

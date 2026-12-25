@@ -135,6 +135,8 @@ More steps or a larger network would probably raise the training value. By the e
 
 ## Recommended next experiment
 
+**Done with added controls: [images from the clean-code flow](krea2-clean-images.md).**
+
 **Let the image model decide.** Krea 2 knows the kinds, and its sampling could itself settle on one kind from a code between kinds. The project has [one earlier image test](krea2-flow-images.md) of this. It used the flow without the map, whose nearest kind is valid in only 26% of the answers. There, 7 of 12 unclear codes gave a valid kind under both diffusion seeds, but the total was not better than the generic prompt (14 of 24 against 13 of 20). The present selector points to a valid area in 61%. It was never drawn.
 
 - **48 Turbo images:** 4 unseen, used categories that were never drawn before, chosen by a fixed rule before any picture. 4 pictures each from the generic prompt, the clean-code flow with stored targets, and exact codes. The same diffusion seeds for all sources.
