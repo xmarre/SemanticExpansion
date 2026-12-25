@@ -1,0 +1,4106 @@
+{
+ "code": [
+  "437472fca8bbfabfae57cd5ef4e930dd753d153e",
+  false
+ ],
+ "step": "train",
+ "limit in minutes": 4.5,
+ "stopped": null,
+ "seconds": {
+  "loaded": 9.1,
+  "checked": 9.6,
+  "speed measured": 10.9,
+  "flows trained and saved": 97.9,
+  "flows judged": 102.5,
+  "analytical reference compared": 105.2,
+  "end": 105.2
+ },
+ "reserved categories, not used": [
+  157,
+  454,
+  518,
+  519,
+  527,
+  530,
+  533,
+  535,
+  538,
+  541,
+  543,
+  549,
+  550,
+  556,
+  560,
+  566,
+  568,
+  571,
+  578,
+  582,
+  586,
+  589,
+  850,
+  1074,
+  1114
+ ],
+ "categories": {
+  "train": 48,
+  "dev": 41,
+  "near": 65,
+  "far": 67
+ },
+ "training": {
+  "contexts": 7397,
+  "pairs of context and target": 50257
+ },
+ "peak allocated gb": 4.58,
+ "checks": {
+  "clean code, stored targets": {
+   "largest error after the way there and back": 5.960464477539063e-08,
+   "largest relative error of the relation between both losses": 2.7979314154435997e-07,
+   "mean and spread of the standardized targets": [
+    -0.001,
+    0.972
+   ],
+   "largest distance of an analytical endpoint to a target, per value": 0.0
+  },
+  "clean code, neutral targets": {
+   "largest error after the way there and back": 7.450580596923828e-08,
+   "largest relative error of the relation between both losses": 2.591904149085167e-07,
+   "mean and spread of the standardized targets": [
+    -0.001,
+    0.972
+   ],
+   "largest distance of an analytical endpoint to a target, per value": 0.0
+  },
+  "passed": true,
+  "standardization of the saved flow repeated": true
+ },
+ "speed": {
+  "steps of both flows each second": 189.1,
+  "steps": 16000
+ },
+ "looks": [
+  {
+   "step": 250,
+   "loss": {
+    "clean code, stored targets": 0.7454,
+    "clean code, neutral targets": 0.7388
+   },
+   "clean code, stored targets, train": {
+    "listed": 0.5332,
+    "listed and clear": 0.0,
+    "median ratio": 0.9848,
+    "different listed kinds": 4.0208,
+    "original judgment": {
+     "listed": 0.2949,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.7031,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    }
+   },
+   "clean code, stored targets, dev": {
+    "listed": 0.3689,
+    "listed and clear": 0.0,
+    "median ratio": 0.9853,
+    "different listed kinds": 2.6098,
+    "original judgment": {
+     "listed": 0.0823,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.5488,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    }
+   },
+   "clean code, neutral targets, train": {
+    "listed": 0.5775,
+    "listed and clear": 0.0,
+    "median ratio": 0.9856,
+    "different listed kinds": 4.5833,
+    "original judgment": {
+     "listed": 0.3268,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.5482,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    }
+   },
+   "clean code, neutral targets, dev": {
+    "listed": 0.3537,
+    "listed and clear": 0.0,
+    "median ratio": 0.985,
+    "different listed kinds": 3.122,
+    "original judgment": {
+     "listed": 0.0938,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.4802,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    }
+   }
+  },
+  {
+   "step": 500,
+   "loss": {
+    "clean code, stored targets": 0.4925,
+    "clean code, neutral targets": 0.4754
+   },
+   "clean code, stored targets, train": {
+    "listed": 0.6927,
+    "listed and clear": 0.0,
+    "median ratio": 0.9763,
+    "different listed kinds": 4.0625,
+    "original judgment": {
+     "listed": 0.3457,
+     "listed and clear": 0.0,
+     "clear": 0.0026
+    },
+    "judged by all stored codes": {
+     "listed": 0.8691,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    }
+   },
+   "clean code, stored targets, dev": {
+    "listed": 0.3636,
+    "listed and clear": 0.0,
+    "median ratio": 0.9858,
+    "different listed kinds": 3.4146,
+    "original judgment": {
+     "listed": 0.0884,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.5069,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    }
+   },
+   "clean code, neutral targets, train": {
+    "listed": 0.7181,
+    "listed and clear": 0.0,
+    "median ratio": 0.9776,
+    "different listed kinds": 4.5,
+    "original judgment": {
+     "listed": 0.3685,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.6849,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    }
+   },
+   "clean code, neutral targets, dev": {
+    "listed": 0.3163,
+    "listed and clear": 0.0,
+    "median ratio": 0.9863,
+    "different listed kinds": 3.3415,
+    "original judgment": {
+     "listed": 0.0785,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.4238,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    }
+   }
+  },
+  {
+   "step": 1000,
+   "loss": {
+    "clean code, stored targets": 0.4122,
+    "clean code, neutral targets": 0.3968
+   },
+   "clean code, stored targets, train": {
+    "listed": 0.8216,
+    "listed and clear": 0.0,
+    "median ratio": 0.9744,
+    "different listed kinds": 4.3333,
+    "original judgment": {
+     "listed": 0.4701,
+     "listed and clear": 0.0,
+     "clear": 0.0117
+    },
+    "judged by all stored codes": {
+     "listed": 0.946,
+     "clear": 0.0007,
+     "listed and clear": 0.0007
+    }
+   },
+   "clean code, stored targets, dev": {
+    "listed": 0.372,
+    "listed and clear": 0.0,
+    "median ratio": 0.9859,
+    "different listed kinds": 3.0732,
+    "original judgment": {
+     "listed": 0.0983,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.5038,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    }
+   },
+   "clean code, neutral targets, train": {
+    "listed": 0.8763,
+    "listed and clear": 0.0007,
+    "median ratio": 0.9698,
+    "different listed kinds": 5.3542,
+    "original judgment": {
+     "listed": 0.4284,
+     "listed and clear": 0.0007,
+     "clear": 0.0007
+    },
+    "judged by all stored codes": {
+     "listed": 0.8379,
+     "clear": 0.0007,
+     "listed and clear": 0.0007
+    }
+   },
+   "clean code, neutral targets, dev": {
+    "listed": 0.3422,
+    "listed and clear": 0.0,
+    "median ratio": 0.9861,
+    "different listed kinds": 3.1463,
+    "original judgment": {
+     "listed": 0.0892,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.4352,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    }
+   }
+  },
+  {
+   "step": 2000,
+   "loss": {
+    "clean code, stored targets": 0.3602,
+    "clean code, neutral targets": 0.347
+   },
+   "clean code, stored targets, train": {
+    "listed": 0.8405,
+    "listed and clear": 0.0143,
+    "median ratio": 0.9662,
+    "different listed kinds": 4.6042,
+    "original judgment": {
+     "listed": 0.4661,
+     "listed and clear": 0.0117,
+     "clear": 0.0117
+    },
+    "judged by all stored codes": {
+     "listed": 0.9655,
+     "clear": 0.0163,
+     "listed and clear": 0.0163
+    }
+   },
+   "clean code, stored targets, dev": {
+    "listed": 0.3902,
+    "listed and clear": 0.0,
+    "median ratio": 0.9842,
+    "different listed kinds": 2.5366,
+    "original judgment": {
+     "listed": 0.1136,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.5061,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    }
+   },
+   "clean code, neutral targets, train": {
+    "listed": 0.9043,
+    "listed and clear": 0.015,
+    "median ratio": 0.9666,
+    "different listed kinds": 6.2292,
+    "original judgment": {
+     "listed": 0.4837,
+     "listed and clear": 0.0072,
+     "clear": 0.0072
+    },
+    "judged by all stored codes": {
+     "listed": 0.8652,
+     "clear": 0.0078,
+     "listed and clear": 0.0078
+    }
+   },
+   "clean code, neutral targets, dev": {
+    "listed": 0.3704,
+    "listed and clear": 0.0,
+    "median ratio": 0.9842,
+    "different listed kinds": 3.2683,
+    "original judgment": {
+     "listed": 0.093,
+     "listed and clear": 0.0,
+     "clear": 0.0008
+    },
+    "judged by all stored codes": {
+     "listed": 0.4741,
+     "clear": 0.0008,
+     "listed and clear": 0.0
+    }
+   }
+  },
+  {
+   "step": 4000,
+   "loss": {
+    "clean code, stored targets": 0.3183,
+    "clean code, neutral targets": 0.3066
+   },
+   "clean code, stored targets, train": {
+    "listed": 0.8464,
+    "listed and clear": 0.0182,
+    "median ratio": 0.9666,
+    "different listed kinds": 5.5,
+    "original judgment": {
+     "listed": 0.4805,
+     "listed and clear": 0.0208,
+     "clear": 0.0221
+    },
+    "judged by all stored codes": {
+     "listed": 0.9772,
+     "clear": 0.028,
+     "listed and clear": 0.028
+    }
+   },
+   "clean code, stored targets, dev": {
+    "listed": 0.407,
+    "listed and clear": 0.0,
+    "median ratio": 0.9827,
+    "different listed kinds": 2.439,
+    "original judgment": {
+     "listed": 0.1037,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.5145,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    }
+   },
+   "clean code, neutral targets, train": {
+    "listed": 0.9082,
+    "listed and clear": 0.0443,
+    "median ratio": 0.9596,
+    "different listed kinds": 7.1875,
+    "original judgment": {
+     "listed": 0.485,
+     "listed and clear": 0.0163,
+     "clear": 0.0169
+    },
+    "judged by all stored codes": {
+     "listed": 0.8867,
+     "clear": 0.0286,
+     "listed and clear": 0.0286
+    }
+   },
+   "clean code, neutral targets, dev": {
+    "listed": 0.3963,
+    "listed and clear": 0.0,
+    "median ratio": 0.9829,
+    "different listed kinds": 2.9756,
+    "original judgment": {
+     "listed": 0.0968,
+     "listed and clear": 0.0,
+     "clear": 0.0038
+    },
+    "judged by all stored codes": {
+     "listed": 0.5152,
+     "clear": 0.0038,
+     "listed and clear": 0.0
+    }
+   }
+  },
+  {
+   "step": 8000,
+   "loss": {
+    "clean code, stored targets": 0.2803,
+    "clean code, neutral targets": 0.2693
+   },
+   "clean code, stored targets, train": {
+    "listed": 0.8919,
+    "listed and clear": 0.043,
+    "median ratio": 0.9502,
+    "different listed kinds": 6.2708,
+    "original judgment": {
+     "listed": 0.4922,
+     "listed and clear": 0.0443,
+     "clear": 0.0449
+    },
+    "judged by all stored codes": {
+     "listed": 0.9844,
+     "clear": 0.0918,
+     "listed and clear": 0.0918
+    }
+   },
+   "clean code, stored targets, dev": {
+    "listed": 0.4123,
+    "listed and clear": 0.0,
+    "median ratio": 0.982,
+    "different listed kinds": 2.439,
+    "original judgment": {
+     "listed": 0.1052,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.5236,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    }
+   },
+   "clean code, neutral targets, train": {
+    "listed": 0.9316,
+    "listed and clear": 0.1029,
+    "median ratio": 0.9284,
+    "different listed kinds": 7.9792,
+    "original judgment": {
+     "listed": 0.4941,
+     "listed and clear": 0.0339,
+     "clear": 0.0358
+    },
+    "judged by all stored codes": {
+     "listed": 0.9049,
+     "clear": 0.0592,
+     "listed and clear": 0.0592
+    }
+   },
+   "clean code, neutral targets, dev": {
+    "listed": 0.3948,
+    "listed and clear": 0.0,
+    "median ratio": 0.9816,
+    "different listed kinds": 3.0732,
+    "original judgment": {
+     "listed": 0.0968,
+     "listed and clear": 0.0,
+     "clear": 0.0023
+    },
+    "judged by all stored codes": {
+     "listed": 0.513,
+     "clear": 0.0023,
+     "listed and clear": 0.0
+    }
+   }
+  },
+  {
+   "step": 12000,
+   "loss": {
+    "clean code, stored targets": 0.2526,
+    "clean code, neutral targets": 0.2418
+   },
+   "clean code, stored targets, train": {
+    "listed": 0.8958,
+    "listed and clear": 0.0618,
+    "median ratio": 0.9419,
+    "different listed kinds": 6.6667,
+    "original judgment": {
+     "listed": 0.4987,
+     "listed and clear": 0.0566,
+     "clear": 0.0586
+    },
+    "judged by all stored codes": {
+     "listed": 0.9889,
+     "clear": 0.1139,
+     "listed and clear": 0.1139
+    }
+   },
+   "clean code, stored targets, dev": {
+    "listed": 0.4253,
+    "listed and clear": 0.0,
+    "median ratio": 0.9812,
+    "different listed kinds": 2.3415,
+    "original judgment": {
+     "listed": 0.1143,
+     "listed and clear": 0.0,
+     "clear": 0.0038
+    },
+    "judged by all stored codes": {
+     "listed": 0.5145,
+     "clear": 0.003,
+     "listed and clear": 0.0
+    }
+   },
+   "clean code, neutral targets, train": {
+    "listed": 0.9421,
+    "listed and clear": 0.127,
+    "median ratio": 0.9137,
+    "different listed kinds": 8.4167,
+    "original judgment": {
+     "listed": 0.4902,
+     "listed and clear": 0.0417,
+     "clear": 0.0449
+    },
+    "judged by all stored codes": {
+     "listed": 0.9102,
+     "clear": 0.0755,
+     "listed and clear": 0.0755
+    }
+   },
+   "clean code, neutral targets, dev": {
+    "listed": 0.3902,
+    "listed and clear": 0.0,
+    "median ratio": 0.981,
+    "different listed kinds": 2.9512,
+    "original judgment": {
+     "listed": 0.0915,
+     "listed and clear": 0.0,
+     "clear": 0.0046
+    },
+    "judged by all stored codes": {
+     "listed": 0.5145,
+     "clear": 0.0046,
+     "listed and clear": 0.0
+    }
+   }
+  },
+  {
+   "step": 16000,
+   "loss": {
+    "clean code, stored targets": 0.2391,
+    "clean code, neutral targets": 0.2285
+   },
+   "clean code, stored targets, train": {
+    "listed": 0.8932,
+    "listed and clear": 0.0736,
+    "median ratio": 0.9412,
+    "different listed kinds": 6.8958,
+    "original judgment": {
+     "listed": 0.4922,
+     "listed and clear": 0.0625,
+     "clear": 0.0645
+    },
+    "judged by all stored codes": {
+     "listed": 0.9876,
+     "clear": 0.1289,
+     "listed and clear": 0.1289
+    }
+   },
+   "clean code, stored targets, dev": {
+    "listed": 0.4261,
+    "listed and clear": 0.0,
+    "median ratio": 0.9807,
+    "different listed kinds": 2.2927,
+    "original judgment": {
+     "listed": 0.1128,
+     "listed and clear": 0.0008,
+     "clear": 0.0038
+    },
+    "judged by all stored codes": {
+     "listed": 0.5084,
+     "clear": 0.003,
+     "listed and clear": 0.0
+    }
+   },
+   "clean code, neutral targets, train": {
+    "listed": 0.9395,
+    "listed and clear": 0.1367,
+    "median ratio": 0.9096,
+    "different listed kinds": 8.4583,
+    "original judgment": {
+     "listed": 0.4863,
+     "listed and clear": 0.0443,
+     "clear": 0.0475
+    },
+    "judged by all stored codes": {
+     "listed": 0.9206,
+     "clear": 0.0833,
+     "listed and clear": 0.0833
+    }
+   },
+   "clean code, neutral targets, dev": {
+    "listed": 0.3941,
+    "listed and clear": 0.0,
+    "median ratio": 0.9815,
+    "different listed kinds": 2.8537,
+    "original judgment": {
+     "listed": 0.0869,
+     "listed and clear": 0.0,
+     "clear": 0.0046
+    },
+    "judged by all stored codes": {
+     "listed": 0.5084,
+     "clear": 0.0046,
+     "listed and clear": 0.0
+    }
+   }
+  }
+ ],
+ "best step by the original judgment": {
+  "clean code, stored targets": 12000,
+  "clean code, neutral targets": 4000
+ },
+ "best step": {
+  "clean code, stored targets": 16000,
+  "clean code, neutral targets": 4000,
+  "last": 16000
+ },
+ "arms": {
+  "velocity, stored targets": {
+   "train": {
+    "listed": 0.8568,
+    "listed and clear": 0.0046,
+    "clear": 0.0046,
+    "median ratio": 0.9706,
+    "distance": 0.9545,
+    "different listed kinds": 6.2917,
+    "different kinds": 7.9792,
+    "share of the most frequent kind": 0.3932,
+    "trained": 0.9655,
+    "angle to the nearest trained kind": 57.1226,
+    "answers": 32.0,
+    "listed and never trained": 0.0202,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0053,
+    "original judgment": {
+     "listed": 0.4798,
+     "listed and clear": 0.0052,
+     "clear": 0.0059
+    },
+    "judged by all stored codes": {
+     "listed": 0.9759,
+     "clear": 0.0111,
+     "listed and clear": 0.0111
+    },
+    "mean angle between two answers": 59.35
+   },
+   "dev": {
+    "listed": 0.4078,
+    "listed and clear": 0.0,
+    "clear": 0.0008,
+    "median ratio": 0.9809,
+    "distance": 1.0392,
+    "different listed kinds": 2.3171,
+    "different kinds": 9.3171,
+    "share of the most frequent kind": 0.4482,
+    "trained": 0.6296,
+    "angle to the nearest trained kind": 63.6034,
+    "answers": 32.0,
+    "listed and never trained": 0.314,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.1098,
+     "listed and clear": 0.0,
+     "clear": 0.0008
+    },
+    "judged by all stored codes": {
+     "listed": 0.4924,
+     "clear": 0.0015,
+     "listed and clear": 0.0008
+    },
+    "mean angle between two answers": 54.32
+   },
+   "near": {
+    "listed": 0.4062,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9832,
+    "distance": 1.0424,
+    "different listed kinds": 2.6154,
+    "different kinds": 8.8308,
+    "share of the most frequent kind": 0.4183,
+    "trained": 0.5716,
+    "angle to the nearest trained kind": 63.9534,
+    "answers": 32.0,
+    "listed and never trained": 0.3486,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.125,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.4856,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 53.66
+   },
+   "far": {
+    "listed": 0.4426,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9837,
+    "distance": 1.0713,
+    "different listed kinds": 2.597,
+    "different kinds": 8.0896,
+    "share of the most frequent kind": 0.4655,
+    "trained": 0.4277,
+    "angle to the nearest trained kind": 66.639,
+    "answers": 32.0,
+    "listed and never trained": 0.4058,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.0854,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.6152,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 52.38
+   }
+  },
+  "clean code, stored targets": {
+   "train": {
+    "listed": 0.8932,
+    "listed and clear": 0.0736,
+    "clear": 0.0736,
+    "median ratio": 0.9412,
+    "distance": 0.8799,
+    "different listed kinds": 6.8958,
+    "different kinds": 8.0,
+    "share of the most frequent kind": 0.3691,
+    "trained": 0.9766,
+    "angle to the nearest trained kind": 52.3813,
+    "answers": 32.0,
+    "listed and never trained": 0.0104,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0824,
+    "original judgment": {
+     "listed": 0.4922,
+     "listed and clear": 0.0625,
+     "clear": 0.0645
+    },
+    "judged by all stored codes": {
+     "listed": 0.9876,
+     "clear": 0.1289,
+     "listed and clear": 0.1289
+    },
+    "mean angle between two answers": 53.46
+   },
+   "dev": {
+    "listed": 0.4261,
+    "listed and clear": 0.0,
+    "clear": 0.0015,
+    "median ratio": 0.9807,
+    "distance": 1.0362,
+    "different listed kinds": 2.2927,
+    "different kinds": 9.0488,
+    "share of the most frequent kind": 0.4543,
+    "trained": 0.6128,
+    "angle to the nearest trained kind": 63.3949,
+    "answers": 32.0,
+    "listed and never trained": 0.3354,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.1128,
+     "listed and clear": 0.0008,
+     "clear": 0.0038
+    },
+    "judged by all stored codes": {
+     "listed": 0.5084,
+     "clear": 0.003,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 55.38
+   },
+   "near": {
+    "listed": 0.4514,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9844,
+    "distance": 1.0442,
+    "different listed kinds": 2.8615,
+    "different kinds": 9.1538,
+    "share of the most frequent kind": 0.4192,
+    "trained": 0.513,
+    "angle to the nearest trained kind": 64.2116,
+    "answers": 32.0,
+    "listed and never trained": 0.3995,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.1221,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.5428,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 56.38
+   },
+   "far": {
+    "listed": 0.4426,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9847,
+    "distance": 1.066,
+    "different listed kinds": 2.6567,
+    "different kinds": 8.0896,
+    "share of the most frequent kind": 0.4734,
+    "trained": 0.423,
+    "angle to the nearest trained kind": 66.3647,
+    "answers": 32.0,
+    "listed and never trained": 0.3927,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.0835,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.6376,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 54.24
+   }
+  },
+  "clean code, neutral targets": {
+   "train": {
+    "listed": 0.9082,
+    "listed and clear": 0.0443,
+    "clear": 0.0443,
+    "median ratio": 0.9596,
+    "distance": 0.8888,
+    "different listed kinds": 7.1875,
+    "different kinds": 8.875,
+    "share of the most frequent kind": 0.3457,
+    "trained": 0.974,
+    "angle to the nearest trained kind": 52.9873,
+    "answers": 32.0,
+    "listed and never trained": 0.0065,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0487,
+    "original judgment": {
+     "listed": 0.485,
+     "listed and clear": 0.0163,
+     "clear": 0.0169
+    },
+    "judged by all stored codes": {
+     "listed": 0.8867,
+     "clear": 0.0286,
+     "listed and clear": 0.0286
+    },
+    "mean angle between two answers": 56.95
+   },
+   "dev": {
+    "listed": 0.3963,
+    "listed and clear": 0.0,
+    "clear": 0.0053,
+    "median ratio": 0.9829,
+    "distance": 1.006,
+    "different listed kinds": 2.9756,
+    "different kinds": 10.2683,
+    "share of the most frequent kind": 0.4002,
+    "trained": 0.6395,
+    "angle to the nearest trained kind": 61.3457,
+    "answers": 32.0,
+    "listed and never trained": 0.3064,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.0968,
+     "listed and clear": 0.0,
+     "clear": 0.0038
+    },
+    "judged by all stored codes": {
+     "listed": 0.5152,
+     "clear": 0.0038,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 57.94
+   },
+   "near": {
+    "listed": 0.4442,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9851,
+    "distance": 1.0185,
+    "different listed kinds": 3.3231,
+    "different kinds": 10.6154,
+    "share of the most frequent kind": 0.3856,
+    "trained": 0.5529,
+    "angle to the nearest trained kind": 62.3522,
+    "answers": 32.0,
+    "listed and never trained": 0.3639,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.1226,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.5389,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 58.87
+   },
+   "far": {
+    "listed": 0.4268,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9866,
+    "distance": 1.0491,
+    "different listed kinds": 3.2985,
+    "different kinds": 10.9701,
+    "share of the most frequent kind": 0.375,
+    "trained": 0.4398,
+    "angle to the nearest trained kind": 64.9568,
+    "answers": 32.0,
+    "listed and never trained": 0.3862,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.0849,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.625,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 57.14
+   }
+  },
+  "velocity, stored targets, last": {
+   "train": {
+    "listed": 0.8574,
+    "listed and clear": 0.0046,
+    "clear": 0.0046,
+    "median ratio": 0.9696,
+    "distance": 0.9501,
+    "different listed kinds": 6.4792,
+    "different kinds": 8.1875,
+    "share of the most frequent kind": 0.3802,
+    "trained": 0.9674,
+    "angle to the nearest trained kind": 56.8366,
+    "answers": 32.0,
+    "listed and never trained": 0.0189,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0053,
+    "original judgment": {
+     "listed": 0.4772,
+     "listed and clear": 0.0059,
+     "clear": 0.0065
+    },
+    "judged by all stored codes": {
+     "listed": 0.9766,
+     "clear": 0.0137,
+     "listed and clear": 0.0137
+    },
+    "mean angle between two answers": 59.19
+   },
+   "dev": {
+    "listed": 0.4078,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9804,
+    "distance": 1.0355,
+    "different listed kinds": 2.2683,
+    "different kinds": 9.0244,
+    "share of the most frequent kind": 0.4558,
+    "trained": 0.6258,
+    "angle to the nearest trained kind": 63.3608,
+    "answers": 32.0,
+    "listed and never trained": 0.3171,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.109,
+     "listed and clear": 0.0,
+     "clear": 0.0008
+    },
+    "judged by all stored codes": {
+     "listed": 0.4848,
+     "clear": 0.0015,
+     "listed and clear": 0.0008
+    },
+    "mean angle between two answers": 53.32
+   },
+   "near": {
+    "listed": 0.4087,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9824,
+    "distance": 1.0375,
+    "different listed kinds": 2.5385,
+    "different kinds": 8.6769,
+    "share of the most frequent kind": 0.4332,
+    "trained": 0.574,
+    "angle to the nearest trained kind": 63.6695,
+    "answers": 32.0,
+    "listed and never trained": 0.3529,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.1221,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.4837,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 52.47
+   },
+   "far": {
+    "listed": 0.445,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9836,
+    "distance": 1.0677,
+    "different listed kinds": 2.6418,
+    "different kinds": 8.0448,
+    "share of the most frequent kind": 0.4692,
+    "trained": 0.4254,
+    "angle to the nearest trained kind": 66.4301,
+    "answers": 32.0,
+    "listed and never trained": 0.4086,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.0872,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.6161,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 51.07
+   }
+  },
+  "clean code, stored targets, last": {
+   "train": {
+    "listed": 0.8932,
+    "listed and clear": 0.0736,
+    "clear": 0.0736,
+    "median ratio": 0.9412,
+    "distance": 0.8799,
+    "different listed kinds": 6.8958,
+    "different kinds": 8.0,
+    "share of the most frequent kind": 0.3691,
+    "trained": 0.9766,
+    "angle to the nearest trained kind": 52.3813,
+    "answers": 32.0,
+    "listed and never trained": 0.0104,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0824,
+    "original judgment": {
+     "listed": 0.4922,
+     "listed and clear": 0.0625,
+     "clear": 0.0645
+    },
+    "judged by all stored codes": {
+     "listed": 0.9876,
+     "clear": 0.1289,
+     "listed and clear": 0.1289
+    },
+    "mean angle between two answers": 53.46
+   },
+   "dev": {
+    "listed": 0.4261,
+    "listed and clear": 0.0,
+    "clear": 0.0015,
+    "median ratio": 0.9807,
+    "distance": 1.0362,
+    "different listed kinds": 2.2927,
+    "different kinds": 9.0488,
+    "share of the most frequent kind": 0.4543,
+    "trained": 0.6128,
+    "angle to the nearest trained kind": 63.3949,
+    "answers": 32.0,
+    "listed and never trained": 0.3354,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.1128,
+     "listed and clear": 0.0008,
+     "clear": 0.0038
+    },
+    "judged by all stored codes": {
+     "listed": 0.5084,
+     "clear": 0.003,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 55.38
+   },
+   "near": {
+    "listed": 0.4514,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9844,
+    "distance": 1.0442,
+    "different listed kinds": 2.8615,
+    "different kinds": 9.1538,
+    "share of the most frequent kind": 0.4192,
+    "trained": 0.513,
+    "angle to the nearest trained kind": 64.2116,
+    "answers": 32.0,
+    "listed and never trained": 0.3995,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.1221,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.5428,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 56.38
+   },
+   "far": {
+    "listed": 0.4426,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9847,
+    "distance": 1.066,
+    "different listed kinds": 2.6567,
+    "different kinds": 8.0896,
+    "share of the most frequent kind": 0.4734,
+    "trained": 0.423,
+    "angle to the nearest trained kind": 66.3647,
+    "answers": 32.0,
+    "listed and never trained": 0.3927,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.0835,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.6376,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 54.24
+   }
+  },
+  "clean code, neutral targets, last": {
+   "train": {
+    "listed": 0.9395,
+    "listed and clear": 0.1367,
+    "clear": 0.1367,
+    "median ratio": 0.9096,
+    "distance": 0.7885,
+    "different listed kinds": 8.4583,
+    "different kinds": 9.5208,
+    "share of the most frequent kind": 0.2891,
+    "trained": 0.9837,
+    "angle to the nearest trained kind": 46.6675,
+    "answers": 32.0,
+    "listed and never trained": 0.0059,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.1455,
+    "original judgment": {
+     "listed": 0.4863,
+     "listed and clear": 0.0443,
+     "clear": 0.0475
+    },
+    "judged by all stored codes": {
+     "listed": 0.9206,
+     "clear": 0.0833,
+     "listed and clear": 0.0833
+    },
+    "mean angle between two answers": 56.04
+   },
+   "dev": {
+    "listed": 0.3941,
+    "listed and clear": 0.0,
+    "clear": 0.0046,
+    "median ratio": 0.9815,
+    "distance": 0.9992,
+    "different listed kinds": 2.8537,
+    "different kinds": 10.5366,
+    "share of the most frequent kind": 0.3819,
+    "trained": 0.6364,
+    "angle to the nearest trained kind": 60.8789,
+    "answers": 32.0,
+    "listed and never trained": 0.3178,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.0869,
+     "listed and clear": 0.0,
+     "clear": 0.0046
+    },
+    "judged by all stored codes": {
+     "listed": 0.5084,
+     "clear": 0.0046,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 56.59
+   },
+   "near": {
+    "listed": 0.4125,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9842,
+    "distance": 1.0163,
+    "different listed kinds": 3.0615,
+    "different kinds": 10.6154,
+    "share of the most frequent kind": 0.3803,
+    "trained": 0.5889,
+    "angle to the nearest trained kind": 62.0758,
+    "answers": 32.0,
+    "listed and never trained": 0.3365,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.1149,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.5173,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 57.57
+   },
+   "far": {
+    "listed": 0.4347,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9847,
+    "distance": 1.0393,
+    "different listed kinds": 2.8955,
+    "different kinds": 9.5373,
+    "share of the most frequent kind": 0.4053,
+    "trained": 0.4338,
+    "angle to the nearest trained kind": 64.3849,
+    "answers": 32.0,
+    "listed and never trained": 0.3871,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.0872,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.6171,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 54.64
+   }
+  },
+  "random residual of the same angle as velocity, stored targets": {
+   "train": {
+    "listed": 0.1986,
+    "listed and clear": 0.0007,
+    "clear": 0.0026,
+    "median ratio": 0.9656,
+    "distance": 1.0785,
+    "different listed kinds": 2.4583,
+    "different kinds": 23.9167,
+    "share of the most frequent kind": 0.1621,
+    "trained": 0.9219,
+    "angle to the nearest trained kind": 65.4078,
+    "answers": 32.0,
+    "listed and never trained": 0.0293,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0033,
+    "original judgment": {
+     "listed": 0.1211,
+     "listed and clear": 0.0,
+     "clear": 0.0078
+    },
+    "judged by all stored codes": {
+     "listed": 0.2474,
+     "clear": 0.0098,
+     "listed and clear": 0.002
+    },
+    "mean angle between two answers": 73.03
+   },
+   "dev": {
+    "listed": 0.2973,
+    "listed and clear": 0.0,
+    "clear": 0.0008,
+    "median ratio": 0.9825,
+    "distance": 1.0525,
+    "different listed kinds": 2.7073,
+    "different kinds": 16.1463,
+    "share of the most frequent kind": 0.3216,
+    "trained": 0.6684,
+    "angle to the nearest trained kind": 64.1587,
+    "answers": 32.0,
+    "listed and never trained": 0.2607,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.0671,
+     "listed and clear": 0.0,
+     "clear": 0.0038
+    },
+    "judged by all stored codes": {
+     "listed": 0.3963,
+     "clear": 0.0038,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 64.02
+   },
+   "near": {
+    "listed": 0.3923,
+    "listed and clear": 0.0,
+    "clear": 0.001,
+    "median ratio": 0.9841,
+    "distance": 1.0545,
+    "different listed kinds": 3.1077,
+    "different kinds": 14.5077,
+    "share of the most frequent kind": 0.3534,
+    "trained": 0.5707,
+    "angle to the nearest trained kind": 64.6647,
+    "answers": 32.0,
+    "listed and never trained": 0.3505,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.1091,
+     "listed and clear": 0.0,
+     "clear": 0.0043
+    },
+    "judged by all stored codes": {
+     "listed": 0.5178,
+     "clear": 0.0024,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 63.19
+   },
+   "far": {
+    "listed": 0.3848,
+    "listed and clear": 0.0,
+    "clear": 0.0009,
+    "median ratio": 0.9809,
+    "distance": 1.0682,
+    "different listed kinds": 2.5075,
+    "different kinds": 14.0746,
+    "share of the most frequent kind": 0.3787,
+    "trained": 0.5005,
+    "angle to the nearest trained kind": 66.2131,
+    "answers": 32.0,
+    "listed and never trained": 0.3517,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.0518,
+     "listed and clear": 0.0,
+     "clear": 0.0019
+    },
+    "judged by all stored codes": {
+     "listed": 0.5522,
+     "clear": 0.0014,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 60.9
+   }
+  },
+  "random residual of the same angle as clean code, stored targets": {
+   "train": {
+    "listed": 0.2122,
+    "listed and clear": 0.0013,
+    "clear": 0.0033,
+    "median ratio": 0.9651,
+    "distance": 1.0759,
+    "different listed kinds": 2.4167,
+    "different kinds": 23.3333,
+    "share of the most frequent kind": 0.1719,
+    "trained": 0.9271,
+    "angle to the nearest trained kind": 65.2346,
+    "answers": 32.0,
+    "listed and never trained": 0.0273,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0061,
+    "original judgment": {
+     "listed": 0.1289,
+     "listed and clear": 0.0007,
+     "clear": 0.0085
+    },
+    "judged by all stored codes": {
+     "listed": 0.276,
+     "clear": 0.0091,
+     "listed and clear": 0.002
+    },
+    "mean angle between two answers": 72.44
+   },
+   "dev": {
+    "listed": 0.3224,
+    "listed and clear": 0.0,
+    "clear": 0.0008,
+    "median ratio": 0.9834,
+    "distance": 1.0488,
+    "different listed kinds": 2.561,
+    "different kinds": 14.4146,
+    "share of the most frequent kind": 0.3559,
+    "trained": 0.6448,
+    "angle to the nearest trained kind": 63.9819,
+    "answers": 32.0,
+    "listed and never trained": 0.2881,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.0595,
+     "listed and clear": 0.0,
+     "clear": 0.0023
+    },
+    "judged by all stored codes": {
+     "listed": 0.4352,
+     "clear": 0.0015,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 62.22
+   },
+   "near": {
+    "listed": 0.425,
+    "listed and clear": 0.0,
+    "clear": 0.001,
+    "median ratio": 0.9854,
+    "distance": 1.0506,
+    "different listed kinds": 3.2923,
+    "different kinds": 13.3385,
+    "share of the most frequent kind": 0.3683,
+    "trained": 0.5346,
+    "angle to the nearest trained kind": 64.4635,
+    "answers": 32.0,
+    "listed and never trained": 0.3841,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.1111,
+     "listed and clear": 0.0,
+     "clear": 0.0038
+    },
+    "judged by all stored codes": {
+     "listed": 0.5466,
+     "clear": 0.0029,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 61.78
+   },
+   "far": {
+    "listed": 0.4072,
+    "listed and clear": 0.0,
+    "clear": 0.0009,
+    "median ratio": 0.982,
+    "distance": 1.0616,
+    "different listed kinds": 2.4478,
+    "different kinds": 12.5373,
+    "share of the most frequent kind": 0.4118,
+    "trained": 0.4664,
+    "angle to the nearest trained kind": 65.9754,
+    "answers": 32.0,
+    "listed and never trained": 0.3755,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.0644,
+     "listed and clear": 0.0,
+     "clear": 0.0014
+    },
+    "judged by all stored codes": {
+     "listed": 0.6007,
+     "clear": 0.0009,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 58.89
+   }
+  },
+  "random residual of the same angle as clean code, neutral targets": {
+   "train": {
+    "listed": 0.0775,
+    "listed and clear": 0.002,
+    "clear": 0.0286,
+    "median ratio": 0.9082,
+    "distance": 1.0019,
+    "different listed kinds": 1.25,
+    "different kinds": 29.7292,
+    "share of the most frequent kind": 0.0794,
+    "trained": 0.9655,
+    "angle to the nearest trained kind": 60.2266,
+    "answers": 32.0,
+    "listed and never trained": 0.0098,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0252,
+    "original judgment": {
+     "listed": 0.1061,
+     "listed and clear": 0.0007,
+     "clear": 0.0013
+    },
+    "judged by all stored codes": {
+     "listed": 0.2487,
+     "clear": 0.002,
+     "listed and clear": 0.0013
+    },
+    "mean angle between two answers": 76.94
+   },
+   "dev": {
+    "listed": 0.2279,
+    "listed and clear": 0.0,
+    "clear": 0.0015,
+    "median ratio": 0.9727,
+    "distance": 1.0148,
+    "different listed kinds": 2.439,
+    "different kinds": 21.1951,
+    "share of the most frequent kind": 0.2287,
+    "trained": 0.7393,
+    "angle to the nearest trained kind": 61.4978,
+    "answers": 32.0,
+    "listed and never trained": 0.1989,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.0724,
+     "listed and clear": 0.0,
+     "clear": 0.0015
+    },
+    "judged by all stored codes": {
+     "listed": 0.4497,
+     "clear": 0.0015,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 63.84
+   },
+   "near": {
+    "listed": 0.312,
+    "listed and clear": 0.0,
+    "clear": 0.0038,
+    "median ratio": 0.9744,
+    "distance": 1.0182,
+    "different listed kinds": 2.7231,
+    "different kinds": 19.7846,
+    "share of the most frequent kind": 0.2572,
+    "trained": 0.676,
+    "angle to the nearest trained kind": 61.9757,
+    "answers": 32.0,
+    "listed and never trained": 0.2808,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.112,
+     "listed and clear": 0.0,
+     "clear": 0.0005
+    },
+    "judged by all stored codes": {
+     "listed": 0.5423,
+     "clear": 0.0005,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 63.8
+   },
+   "far": {
+    "listed": 0.2924,
+    "listed and clear": 0.0,
+    "clear": 0.0023,
+    "median ratio": 0.9736,
+    "distance": 1.032,
+    "different listed kinds": 2.5522,
+    "different kinds": 19.3284,
+    "share of the most frequent kind": 0.2826,
+    "trained": 0.6208,
+    "angle to the nearest trained kind": 63.3164,
+    "answers": 32.0,
+    "listed and never trained": 0.2654,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.0592,
+     "listed and clear": 0.0,
+     "clear": 0.0009
+    },
+    "judged by all stored codes": {
+     "listed": 0.5872,
+     "clear": 0.0009,
+     "listed and clear": 0.0
+    },
+    "mean angle between two answers": 61.3
+   }
+  },
+  "linear map alone": {
+   "train": {
+    "listed": 0.5417,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9779,
+    "distance": 0.9066,
+    "different listed kinds": 0.5417,
+    "different kinds": 1.0,
+    "share of the most frequent kind": 1.0,
+    "trained": 0.8333,
+    "angle to the nearest trained kind": 54.1075,
+    "answers": 1.0,
+    "listed and never trained": 0.0833,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.3125,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.6667,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    }
+   },
+   "dev": {
+    "listed": 0.4634,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9717,
+    "distance": 0.8798,
+    "different listed kinds": 0.4634,
+    "different kinds": 1.0,
+    "share of the most frequent kind": 1.0,
+    "trained": 0.6098,
+    "angle to the nearest trained kind": 53.7236,
+    "answers": 1.0,
+    "listed and never trained": 0.3902,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.0976,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.5854,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    }
+   },
+   "near": {
+    "listed": 0.6154,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9715,
+    "distance": 0.8787,
+    "different listed kinds": 0.6154,
+    "different kinds": 1.0,
+    "share of the most frequent kind": 1.0,
+    "trained": 0.4,
+    "angle to the nearest trained kind": 54.3451,
+    "answers": 1.0,
+    "listed and never trained": 0.5385,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.1846,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.7692,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    }
+   },
+   "far": {
+    "listed": 0.597,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9721,
+    "distance": 0.9288,
+    "different listed kinds": 0.597,
+    "different kinds": 1.0,
+    "share of the most frequent kind": 1.0,
+    "trained": 0.3433,
+    "angle to the nearest trained kind": 58.8519,
+    "answers": 1.0,
+    "listed and never trained": 0.5224,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.0,
+    "original judgment": {
+     "listed": 0.1343,
+     "listed and clear": 0.0,
+     "clear": 0.0
+    },
+    "judged by all stored codes": {
+     "listed": 0.791,
+     "clear": 0.0,
+     "listed and clear": 0.0
+    }
+   }
+  },
+  "exact codes": {
+   "train": {
+    "listed": 0.9694,
+    "listed and clear": 0.7392,
+    "clear": 0.7392,
+    "median ratio": 0.5991,
+    "distance": 0.528,
+    "different listed kinds": 12.6667,
+    "different kinds": 13.0833,
+    "share of the most frequent kind": 0.0988,
+    "trained": 0.8464,
+    "angle to the nearest trained kind": 34.187,
+    "answers": 13.4375
+   },
+   "dev": {
+    "listed": 0.9818,
+    "listed and clear": 0.8133,
+    "clear": 0.8158,
+    "median ratio": 0.5751,
+    "distance": 0.5214,
+    "different listed kinds": 13.2683,
+    "different kinds": 13.5122,
+    "share of the most frequent kind": 0.0863,
+    "trained": 0.1817,
+    "angle to the nearest trained kind": 53.2983,
+    "answers": 13.7561
+   },
+   "near": {
+    "listed": 0.983,
+    "listed and clear": 0.741,
+    "clear": 0.7425,
+    "median ratio": 0.6126,
+    "distance": 0.5563,
+    "different listed kinds": 12.7846,
+    "different kinds": 13.0154,
+    "share of the most frequent kind": 0.0992,
+    "trained": 0.1522,
+    "angle to the nearest trained kind": 54.6437,
+    "answers": 13.3385
+   },
+   "far": {
+    "listed": 0.9808,
+    "listed and clear": 0.7119,
+    "clear": 0.7119,
+    "median ratio": 0.6361,
+    "distance": 0.5808,
+    "different listed kinds": 12.7463,
+    "different kinds": 12.9851,
+    "share of the most frequent kind": 0.1154,
+    "trained": 0.1017,
+    "angle to the nearest trained kind": 58.2964,
+    "answers": 13.6866
+   }
+  }
+ },
+ "through time": {
+  "velocity, stored targets": {
+   "train": {
+    "positions": {
+     "0": {
+      "state": {
+       "listed": 0.4531,
+       "clear": 0.0,
+       "median ratio": 0.9891,
+       "median distance to the nearest kind": 1.0637
+      },
+      "forecast of the end": {
+       "listed": 0.8457,
+       "clear": 0.0,
+       "median ratio": 0.9749,
+       "median distance to the nearest kind": 0.8544
+      },
+      "velocity, root mean square per value": 1.1015,
+      "angle between the forecasts of two seeds": 33.7,
+      "angle from the forecast to the final answer": 33.47
+     },
+     "0.25": {
+      "state": {
+       "listed": 0.5951,
+       "clear": 0.0,
+       "median ratio": 0.9871,
+       "median distance to the nearest kind": 1.0223
+      },
+      "forecast of the end": {
+       "listed": 0.8646,
+       "clear": 0.0013,
+       "median ratio": 0.9742,
+       "median distance to the nearest kind": 0.8723
+      },
+      "velocity, root mean square per value": 1.0207,
+      "angle between the forecasts of two seeds": 42.28,
+      "angle from the forecast to the final answer": 21.5
+     },
+     "0.5": {
+      "state": {
+       "listed": 0.7298,
+       "clear": 0.0,
+       "median ratio": 0.9829,
+       "median distance to the nearest kind": 0.9749
+      },
+      "forecast of the end": {
+       "listed": 0.8574,
+       "clear": 0.0046,
+       "median ratio": 0.9729,
+       "median distance to the nearest kind": 0.9068
+      },
+      "velocity, root mean square per value": 0.9304,
+      "angle between the forecasts of two seeds": 51.13,
+      "angle from the forecast to the final answer": 11.34
+     },
+     "0.75": {
+      "state": {
+       "listed": 0.8158,
+       "clear": 0.0007,
+       "median ratio": 0.9781,
+       "median distance to the nearest kind": 0.941
+      },
+      "forecast of the end": {
+       "listed": 0.86,
+       "clear": 0.0046,
+       "median ratio": 0.9744,
+       "median distance to the nearest kind": 0.9383
+      },
+      "velocity, root mean square per value": 0.8286,
+      "angle between the forecasts of two seeds": 56.78,
+      "angle from the forecast to the final answer": 3.66
+     },
+     "0.875": {
+      "state": {
+       "listed": 0.8431,
+       "clear": 0.002,
+       "median ratio": 0.9766,
+       "median distance to the nearest kind": 0.944
+      },
+      "forecast of the end": {
+       "listed": 0.8587,
+       "clear": 0.0046,
+       "median ratio": 0.9759,
+       "median distance to the nearest kind": 0.9544
+      },
+      "velocity, root mean square per value": 0.837,
+      "angle between the forecasts of two seeds": 58.77,
+      "angle from the forecast to the final answer": 0.85
+     },
+     "0.96875": {
+      "state": {
+       "listed": 0.8535,
+       "clear": 0.0039,
+       "median ratio": 0.9761,
+       "median distance to the nearest kind": 0.9556
+      },
+      "forecast of the end": {
+       "listed": 0.8568,
+       "clear": 0.0046,
+       "median ratio": 0.9761,
+       "median distance to the nearest kind": 0.9595
+      },
+      "velocity, root mean square per value": 0.9117,
+      "angle between the forecasts of two seeds": 59.35,
+      "angle from the forecast to the final answer": 0.01
+     }
+    },
+    "end": {
+     "listed": 0.8568,
+     "clear": 0.0046,
+     "median ratio": 0.9761,
+     "median distance to the nearest kind": 0.9595,
+     "angle to the point": 57.71
+    },
+    "changes of the nearest kind of the forecast": 0.681,
+    "mean time of the last change": 0.185,
+    "clear at some step": 0.0059,
+    "clear at some step, but not at the end": 0.0013
+   },
+   "dev": {
+    "positions": {
+     "0": {
+      "state": {
+       "listed": 0.4428,
+       "clear": 0.0,
+       "median ratio": 0.9874,
+       "median distance to the nearest kind": 1.049
+      },
+      "forecast of the end": {
+       "listed": 0.5122,
+       "clear": 0.0,
+       "median ratio": 0.9739,
+       "median distance to the nearest kind": 0.9392
+      },
+      "velocity, root mean square per value": 1.0713,
+      "angle between the forecasts of two seeds": 22.21,
+      "angle from the forecast to the final answer": 38.91
+     },
+     "0.25": {
+      "state": {
+       "listed": 0.471,
+       "clear": 0.0,
+       "median ratio": 0.984,
+       "median distance to the nearest kind": 1.0155
+      },
+      "forecast of the end": {
+       "listed": 0.4855,
+       "clear": 0.0,
+       "median ratio": 0.9793,
+       "median distance to the nearest kind": 0.975
+      },
+      "velocity, root mean square per value": 0.9281,
+      "angle between the forecasts of two seeds": 32.38,
+      "angle from the forecast to the final answer": 24.08
+     },
+     "0.5": {
+      "state": {
+       "listed": 0.4886,
+       "clear": 0.0,
+       "median ratio": 0.9822,
+       "median distance to the nearest kind": 0.9976
+      },
+      "forecast of the end": {
+       "listed": 0.4383,
+       "clear": 0.0008,
+       "median ratio": 0.9821,
+       "median distance to the nearest kind": 1.0159
+      },
+      "velocity, root mean square per value": 0.822,
+      "angle between the forecasts of two seeds": 45.21,
+      "angle from the forecast to the final answer": 11.91
+     },
+     "0.75": {
+      "state": {
+       "listed": 0.4596,
+       "clear": 0.0,
+       "median ratio": 0.9824,
+       "median distance to the nearest kind": 1.0101
+      },
+      "forecast of the end": {
+       "listed": 0.4116,
+       "clear": 0.0008,
+       "median ratio": 0.9836,
+       "median distance to the nearest kind": 1.0426
+      },
+      "velocity, root mean square per value": 0.7479,
+      "angle between the forecasts of two seeds": 51.7,
+      "angle from the forecast to the final answer": 3.41
+     },
+     "0.875": {
+      "state": {
+       "listed": 0.4375,
+       "clear": 0.0,
+       "median ratio": 0.9826,
+       "median distance to the nearest kind": 1.0284
+      },
+      "forecast of the end": {
+       "listed": 0.4085,
+       "clear": 0.0008,
+       "median ratio": 0.9837,
+       "median distance to the nearest kind": 1.0509
+      },
+      "velocity, root mean square per value": 0.8144,
+      "angle between the forecasts of two seeds": 53.86,
+      "angle from the forecast to the final answer": 0.59
+     },
+     "0.96875": {
+      "state": {
+       "listed": 0.4162,
+       "clear": 0.0008,
+       "median ratio": 0.9835,
+       "median distance to the nearest kind": 1.0467
+      },
+      "forecast of the end": {
+       "listed": 0.4078,
+       "clear": 0.0008,
+       "median ratio": 0.984,
+       "median distance to the nearest kind": 1.0525
+      },
+      "velocity, root mean square per value": 0.9209,
+      "angle between the forecasts of two seeds": 54.32,
+      "angle from the forecast to the final answer": 0.01
+     }
+    },
+    "end": {
+     "listed": 0.4078,
+     "clear": 0.0008,
+     "median ratio": 0.984,
+     "median distance to the nearest kind": 1.0525,
+     "angle to the point": 48.69
+    },
+    "changes of the nearest kind of the forecast": 0.818,
+    "mean time of the last change": 0.227,
+    "clear at some step": 0.0008,
+    "clear at some step, but not at the end": 0.0
+   },
+   "near": {
+    "positions": {
+     "0": {
+      "state": {
+       "listed": 0.5245,
+       "clear": 0.0,
+       "median ratio": 0.9882,
+       "median distance to the nearest kind": 1.0471
+      },
+      "forecast of the end": {
+       "listed": 0.5332,
+       "clear": 0.0,
+       "median ratio": 0.9835,
+       "median distance to the nearest kind": 0.9344
+      },
+      "velocity, root mean square per value": 1.0803,
+      "angle between the forecasts of two seeds": 22.26,
+      "angle from the forecast to the final answer": 39.11
+     },
+     "0.25": {
+      "state": {
+       "listed": 0.5341,
+       "clear": 0.0,
+       "median ratio": 0.9862,
+       "median distance to the nearest kind": 1.0092
+      },
+      "forecast of the end": {
+       "listed": 0.4721,
+       "clear": 0.0,
+       "median ratio": 0.9846,
+       "median distance to the nearest kind": 0.9708
+      },
+      "velocity, root mean square per value": 0.9367,
+      "angle between the forecasts of two seeds": 31.95,
+      "angle from the forecast to the final answer": 24.22
+     },
+     "0.5": {
+      "state": {
+       "listed": 0.5144,
+       "clear": 0.0,
+       "median ratio": 0.9852,
+       "median distance to the nearest kind": 0.9893
+      },
+      "forecast of the end": {
+       "listed": 0.4226,
+       "clear": 0.0,
+       "median ratio": 0.9846,
+       "median distance to the nearest kind": 1.0115
+      },
+      "velocity, root mean square per value": 0.8296,
+      "angle between the forecasts of two seeds": 44.45,
+      "angle from the forecast to the final answer": 12.17
+     },
+     "0.75": {
+      "state": {
+       "listed": 0.463,
+       "clear": 0.0,
+       "median ratio": 0.9849,
+       "median distance to the nearest kind": 1.0012
+      },
+      "forecast of the end": {
+       "listed": 0.4125,
+       "clear": 0.0,
+       "median ratio": 0.9853,
+       "median distance to the nearest kind": 1.0354
+      },
+      "velocity, root mean square per value": 0.7354,
+      "angle between the forecasts of two seeds": 50.85,
+      "angle from the forecast to the final answer": 3.52
+     },
+     "0.875": {
+      "state": {
+       "listed": 0.4361,
+       "clear": 0.0,
+       "median ratio": 0.9854,
+       "median distance to the nearest kind": 1.0206
+      },
+      "forecast of the end": {
+       "listed": 0.4082,
+       "clear": 0.0,
+       "median ratio": 0.9857,
+       "median distance to the nearest kind": 1.0451
+      },
+      "velocity, root mean square per value": 0.8077,
+      "angle between the forecasts of two seeds": 53.18,
+      "angle from the forecast to the final answer": 0.59
+     },
+     "0.96875": {
+      "state": {
+       "listed": 0.4159,
+       "clear": 0.0,
+       "median ratio": 0.9857,
+       "median distance to the nearest kind": 1.0408
+      },
+      "forecast of the end": {
+       "listed": 0.4062,
+       "clear": 0.0,
+       "median ratio": 0.9859,
+       "median distance to the nearest kind": 1.0473
+      },
+      "velocity, root mean square per value": 0.9153,
+      "angle between the forecasts of two seeds": 53.66,
+      "angle from the forecast to the final answer": 0.01
+     }
+    },
+    "end": {
+     "listed": 0.4062,
+     "clear": 0.0,
+     "median ratio": 0.9859,
+     "median distance to the nearest kind": 1.0473,
+     "angle to the point": 47.94
+    },
+    "changes of the nearest kind of the forecast": 0.925,
+    "mean time of the last change": 0.237,
+    "clear at some step": 0.0,
+    "clear at some step, but not at the end": 0.0
+   },
+   "far": {
+    "positions": {
+     "0": {
+      "state": {
+       "listed": 0.5,
+       "clear": 0.0,
+       "median ratio": 0.9885,
+       "median distance to the nearest kind": 1.0781
+      },
+      "forecast of the end": {
+       "listed": 0.5513,
+       "clear": 0.0,
+       "median ratio": 0.9805,
+       "median distance to the nearest kind": 0.9747
+      },
+      "velocity, root mean square per value": 1.0969,
+      "angle between the forecasts of two seeds": 20.72,
+      "angle from the forecast to the final answer": 40.24
+     },
+     "0.25": {
+      "state": {
+       "listed": 0.5224,
+       "clear": 0.0,
+       "median ratio": 0.987,
+       "median distance to the nearest kind": 1.0426
+      },
+      "forecast of the end": {
+       "listed": 0.5117,
+       "clear": 0.0,
+       "median ratio": 0.9835,
+       "median distance to the nearest kind": 1.0073
+      },
+      "velocity, root mean square per value": 0.9264,
+      "angle between the forecasts of two seeds": 29.03,
+      "angle from the forecast to the final answer": 25.25
+     },
+     "0.5": {
+      "state": {
+       "listed": 0.5201,
+       "clear": 0.0,
+       "median ratio": 0.9855,
+       "median distance to the nearest kind": 1.0258
+      },
+      "forecast of the end": {
+       "listed": 0.4706,
+       "clear": 0.0,
+       "median ratio": 0.9845,
+       "median distance to the nearest kind": 1.0463
+      },
+      "velocity, root mean square per value": 0.7736,
+      "angle between the forecasts of two seeds": 42.65,
+      "angle from the forecast to the final answer": 11.87
+     },
+     "0.75": {
+      "state": {
+       "listed": 0.4991,
+       "clear": 0.0,
+       "median ratio": 0.985,
+       "median distance to the nearest kind": 1.0378
+      },
+      "forecast of the end": {
+       "listed": 0.4468,
+       "clear": 0.0,
+       "median ratio": 0.9861,
+       "median distance to the nearest kind": 1.0695
+      },
+      "velocity, root mean square per value": 0.7167,
+      "angle between the forecasts of two seeds": 49.56,
+      "angle from the forecast to the final answer": 3.18
+     },
+     "0.875": {
+      "state": {
+       "listed": 0.479,
+       "clear": 0.0,
+       "median ratio": 0.9858,
+       "median distance to the nearest kind": 1.0566
+      },
+      "forecast of the end": {
+       "listed": 0.4422,
+       "clear": 0.0,
+       "median ratio": 0.9866,
+       "median distance to the nearest kind": 1.0774
+      },
+      "velocity, root mean square per value": 0.8342,
+      "angle between the forecasts of two seeds": 51.92,
+      "angle from the forecast to the final answer": 0.51
+     },
+     "0.96875": {
+      "state": {
+       "listed": 0.452,
+       "clear": 0.0,
+       "median ratio": 0.9863,
+       "median distance to the nearest kind": 1.073
+      },
+      "forecast of the end": {
+       "listed": 0.4426,
+       "clear": 0.0,
+       "median ratio": 0.9865,
+       "median distance to the nearest kind": 1.0789
+      },
+      "velocity, root mean square per value": 0.9473,
+      "angle between the forecasts of two seeds": 52.38,
+      "angle from the forecast to the final answer": 0.01
+     }
+    },
+    "end": {
+     "listed": 0.4426,
+     "clear": 0.0,
+     "median ratio": 0.9865,
+     "median distance to the nearest kind": 1.0789,
+     "angle to the point": 45.95
+    },
+    "changes of the nearest kind of the forecast": 0.835,
+    "mean time of the last change": 0.23,
+    "clear at some step": 0.0,
+    "clear at some step, but not at the end": 0.0
+   }
+  },
+  "clean code, stored targets": {
+   "train": {
+    "positions": {
+     "0": {
+      "state": {
+       "listed": 0.4531,
+       "clear": 0.0,
+       "median ratio": 0.9891,
+       "median distance to the nearest kind": 1.0637
+      },
+      "forecast of the end": {
+       "listed": 0.8424,
+       "clear": 0.015,
+       "median ratio": 0.9697,
+       "median distance to the nearest kind": 0.804
+      },
+      "velocity, root mean square per value": 1.0688,
+      "angle between the forecasts of two seeds": 20.8,
+      "angle from the forecast to the final answer": 36.48
+     },
+     "0.25": {
+      "state": {
+       "listed": 0.5951,
+       "clear": 0.0,
+       "median ratio": 0.9871,
+       "median distance to the nearest kind": 1.0185
+      },
+      "forecast of the end": {
+       "listed": 0.8776,
+       "clear": 0.0443,
+       "median ratio": 0.9616,
+       "median distance to the nearest kind": 0.8151
+      },
+      "velocity, root mean square per value": 1.0964,
+      "angle between the forecasts of two seeds": 35.88,
+      "angle from the forecast to the final answer": 28.45
+     },
+     "0.5": {
+      "state": {
+       "listed": 0.7578,
+       "clear": 0.0,
+       "median ratio": 0.9807,
+       "median distance to the nearest kind": 0.9566
+      },
+      "forecast of the end": {
+       "listed": 0.8854,
+       "clear": 0.0716,
+       "median ratio": 0.9593,
+       "median distance to the nearest kind": 0.8307
+      },
+      "velocity, root mean square per value": 1.0981,
+      "angle between the forecasts of two seeds": 45.18,
+      "angle from the forecast to the final answer": 22.43
+     },
+     "0.75": {
+      "state": {
+       "listed": 0.8483,
+       "clear": 0.0202,
+       "median ratio": 0.9702,
+       "median distance to the nearest kind": 0.8909
+      },
+      "forecast of the end": {
+       "listed": 0.8906,
+       "clear": 0.0684,
+       "median ratio": 0.9643,
+       "median distance to the nearest kind": 0.8758
+      },
+      "velocity, root mean square per value": 1.1031,
+      "angle between the forecasts of two seeds": 52.05,
+      "angle from the forecast to the final answer": 13.49
+     },
+     "0.875": {
+      "state": {
+       "listed": 0.8698,
+       "clear": 0.0449,
+       "median ratio": 0.9657,
+       "median distance to the nearest kind": 0.8796
+      },
+      "forecast of the end": {
+       "listed": 0.8867,
+       "clear": 0.0658,
+       "median ratio": 0.9654,
+       "median distance to the nearest kind": 0.8891
+      },
+      "velocity, root mean square per value": 1.5286,
+      "angle between the forecasts of two seeds": 53.02,
+      "angle from the forecast to the final answer": 7.87
+     },
+     "0.96875": {
+      "state": {
+       "listed": 0.8828,
+       "clear": 0.0645,
+       "median ratio": 0.9656,
+       "median distance to the nearest kind": 0.8874
+      },
+      "forecast of the end": {
+       "listed": 0.8932,
+       "clear": 0.0736,
+       "median ratio": 0.9655,
+       "median distance to the nearest kind": 0.8992
+      },
+      "velocity, root mean square per value": 4.4861,
+      "angle between the forecasts of two seeds": 53.46,
+      "angle from the forecast to the final answer": 0.01
+     }
+    },
+    "end": {
+     "listed": 0.8932,
+     "clear": 0.0736,
+     "median ratio": 0.9655,
+     "median distance to the nearest kind": 0.8992,
+     "angle to the point": 57.09
+    },
+    "changes of the nearest kind of the forecast": 0.986,
+    "mean time of the last change": 0.283,
+    "clear at some step": 0.1016,
+    "clear at some step, but not at the end": 0.028
+   },
+   "dev": {
+    "positions": {
+     "0": {
+      "state": {
+       "listed": 0.4428,
+       "clear": 0.0,
+       "median ratio": 0.9874,
+       "median distance to the nearest kind": 1.049
+      },
+      "forecast of the end": {
+       "listed": 0.5457,
+       "clear": 0.0,
+       "median ratio": 0.975,
+       "median distance to the nearest kind": 0.9218
+      },
+      "velocity, root mean square per value": 0.9616,
+      "angle between the forecasts of two seeds": 14.96,
+      "angle from the forecast to the final answer": 38.11
+     },
+     "0.25": {
+      "state": {
+       "listed": 0.4779,
+       "clear": 0.0,
+       "median ratio": 0.9841,
+       "median distance to the nearest kind": 1.0199
+      },
+      "forecast of the end": {
+       "listed": 0.4649,
+       "clear": 0.0008,
+       "median ratio": 0.9774,
+       "median distance to the nearest kind": 0.9795
+      },
+      "velocity, root mean square per value": 0.8756,
+      "angle between the forecasts of two seeds": 33.27,
+      "angle from the forecast to the final answer": 29.54
+     },
+     "0.5": {
+      "state": {
+       "listed": 0.4832,
+       "clear": 0.0,
+       "median ratio": 0.9828,
+       "median distance to the nearest kind": 1.006
+      },
+      "forecast of the end": {
+       "listed": 0.4566,
+       "clear": 0.003,
+       "median ratio": 0.9793,
+       "median distance to the nearest kind": 1.0097
+      },
+      "velocity, root mean square per value": 0.7093,
+      "angle between the forecasts of two seeds": 45.28,
+      "angle from the forecast to the final answer": 20.36
+     },
+     "0.75": {
+      "state": {
+       "listed": 0.4703,
+       "clear": 0.0,
+       "median ratio": 0.982,
+       "median distance to the nearest kind": 1.0095
+      },
+      "forecast of the end": {
+       "listed": 0.4558,
+       "clear": 0.0015,
+       "median ratio": 0.9827,
+       "median distance to the nearest kind": 1.0265
+      },
+      "velocity, root mean square per value": 0.8346,
+      "angle between the forecasts of two seeds": 51.13,
+      "angle from the forecast to the final answer": 12.28
+     },
+     "0.875": {
+      "state": {
+       "listed": 0.4611,
+       "clear": 0.0008,
+       "median ratio": 0.9826,
+       "median distance to the nearest kind": 1.0185
+      },
+      "forecast of the end": {
+       "listed": 0.4398,
+       "clear": 0.0015,
+       "median ratio": 0.9837,
+       "median distance to the nearest kind": 1.0369
+      },
+      "velocity, root mean square per value": 1.5496,
+      "angle between the forecasts of two seeds": 53.23,
+      "angle from the forecast to the final answer": 7.15
+     },
+     "0.96875": {
+      "state": {
+       "listed": 0.4428,
+       "clear": 0.0015,
+       "median ratio": 0.9838,
+       "median distance to the nearest kind": 1.0354
+      },
+      "forecast of the end": {
+       "listed": 0.4261,
+       "clear": 0.0015,
+       "median ratio": 0.9843,
+       "median distance to the nearest kind": 1.0501
+      },
+      "velocity, root mean square per value": 5.3411,
+      "angle between the forecasts of two seeds": 55.38,
+      "angle from the forecast to the final answer": 0.01
+     }
+    },
+    "end": {
+     "listed": 0.4261,
+     "clear": 0.0015,
+     "median ratio": 0.9843,
+     "median distance to the nearest kind": 1.0501,
+     "angle to the point": 47.07
+    },
+    "changes of the nearest kind of the forecast": 1.063,
+    "mean time of the last change": 0.33,
+    "clear at some step": 0.0038,
+    "clear at some step, but not at the end": 0.0023
+   },
+   "near": {
+    "positions": {
+     "0": {
+      "state": {
+       "listed": 0.5245,
+       "clear": 0.0,
+       "median ratio": 0.9882,
+       "median distance to the nearest kind": 1.0471
+      },
+      "forecast of the end": {
+       "listed": 0.5813,
+       "clear": 0.0,
+       "median ratio": 0.98,
+       "median distance to the nearest kind": 0.9122
+      },
+      "velocity, root mean square per value": 0.9508,
+      "angle between the forecasts of two seeds": 15.03,
+      "angle from the forecast to the final answer": 38.58
+     },
+     "0.25": {
+      "state": {
+       "listed": 0.5466,
+       "clear": 0.0,
+       "median ratio": 0.9866,
+       "median distance to the nearest kind": 1.0153
+      },
+      "forecast of the end": {
+       "listed": 0.5111,
+       "clear": 0.0,
+       "median ratio": 0.9825,
+       "median distance to the nearest kind": 0.9796
+      },
+      "velocity, root mean square per value": 0.85,
+      "angle between the forecasts of two seeds": 33.28,
+      "angle from the forecast to the final answer": 29.9
+     },
+     "0.5": {
+      "state": {
+       "listed": 0.5409,
+       "clear": 0.0,
+       "median ratio": 0.9849,
+       "median distance to the nearest kind": 0.9996
+      },
+      "forecast of the end": {
+       "listed": 0.4904,
+       "clear": 0.0,
+       "median ratio": 0.9838,
+       "median distance to the nearest kind": 1.0148
+      },
+      "velocity, root mean square per value": 0.6483,
+      "angle between the forecasts of two seeds": 45.81,
+      "angle from the forecast to the final answer": 20.22
+     },
+     "0.75": {
+      "state": {
+       "listed": 0.5202,
+       "clear": 0.0,
+       "median ratio": 0.9851,
+       "median distance to the nearest kind": 1.0062
+      },
+      "forecast of the end": {
+       "listed": 0.4899,
+       "clear": 0.0,
+       "median ratio": 0.9854,
+       "median distance to the nearest kind": 1.0279
+      },
+      "velocity, root mean square per value": 0.7984,
+      "angle between the forecasts of two seeds": 51.72,
+      "angle from the forecast to the final answer": 12.31
+     },
+     "0.875": {
+      "state": {
+       "listed": 0.5043,
+       "clear": 0.0,
+       "median ratio": 0.9852,
+       "median distance to the nearest kind": 1.0186
+      },
+      "forecast of the end": {
+       "listed": 0.474,
+       "clear": 0.0,
+       "median ratio": 0.986,
+       "median distance to the nearest kind": 1.0379
+      },
+      "velocity, root mean square per value": 1.5305,
+      "angle between the forecasts of two seeds": 53.96,
+      "angle from the forecast to the final answer": 7.18
+     },
+     "0.96875": {
+      "state": {
+       "listed": 0.476,
+       "clear": 0.0,
+       "median ratio": 0.9858,
+       "median distance to the nearest kind": 1.0356
+      },
+      "forecast of the end": {
+       "listed": 0.4514,
+       "clear": 0.0,
+       "median ratio": 0.9869,
+       "median distance to the nearest kind": 1.0502
+      },
+      "velocity, root mean square per value": 5.3686,
+      "angle between the forecasts of two seeds": 56.38,
+      "angle from the forecast to the final answer": 0.01
+     }
+    },
+    "end": {
+     "listed": 0.4514,
+     "clear": 0.0,
+     "median ratio": 0.9869,
+     "median distance to the nearest kind": 1.0502,
+     "angle to the point": 46.67
+    },
+    "changes of the nearest kind of the forecast": 1.267,
+    "mean time of the last change": 0.361,
+    "clear at some step": 0.0,
+    "clear at some step, but not at the end": 0.0
+   },
+   "far": {
+    "positions": {
+     "0": {
+      "state": {
+       "listed": 0.5,
+       "clear": 0.0,
+       "median ratio": 0.9885,
+       "median distance to the nearest kind": 1.0781
+      },
+      "forecast of the end": {
+       "listed": 0.5205,
+       "clear": 0.0,
+       "median ratio": 0.9805,
+       "median distance to the nearest kind": 0.9745
+      },
+      "velocity, root mean square per value": 0.9465,
+      "angle between the forecasts of two seeds": 14.55,
+      "angle from the forecast to the final answer": 37.54
+     },
+     "0.25": {
+      "state": {
+       "listed": 0.5061,
+       "clear": 0.0,
+       "median ratio": 0.9873,
+       "median distance to the nearest kind": 1.0515
+      },
+      "forecast of the end": {
+       "listed": 0.4958,
+       "clear": 0.0,
+       "median ratio": 0.984,
+       "median distance to the nearest kind": 1.0267
+      },
+      "velocity, root mean square per value": 0.802,
+      "angle between the forecasts of two seeds": 31.14,
+      "angle from the forecast to the final answer": 28.59
+     },
+     "0.5": {
+      "state": {
+       "listed": 0.4967,
+       "clear": 0.0,
+       "median ratio": 0.9861,
+       "median distance to the nearest kind": 1.0389
+      },
+      "forecast of the end": {
+       "listed": 0.4664,
+       "clear": 0.0,
+       "median ratio": 0.9853,
+       "median distance to the nearest kind": 1.0378
+      },
+      "velocity, root mean square per value": 0.5829,
+      "angle between the forecasts of two seeds": 42.51,
+      "angle from the forecast to the final answer": 19.23
+     },
+     "0.75": {
+      "state": {
+       "listed": 0.4837,
+       "clear": 0.0,
+       "median ratio": 0.9858,
+       "median distance to the nearest kind": 1.0369
+      },
+      "forecast of the end": {
+       "listed": 0.4683,
+       "clear": 0.0,
+       "median ratio": 0.9856,
+       "median distance to the nearest kind": 1.0473
+      },
+      "velocity, root mean square per value": 0.7485,
+      "angle between the forecasts of two seeds": 49.06,
+      "angle from the forecast to the final answer": 11.92
+     },
+     "0.875": {
+      "state": {
+       "listed": 0.479,
+       "clear": 0.0,
+       "median ratio": 0.9857,
+       "median distance to the nearest kind": 1.0434
+      },
+      "forecast of the end": {
+       "listed": 0.4571,
+       "clear": 0.0,
+       "median ratio": 0.9862,
+       "median distance to the nearest kind": 1.0581
+      },
+      "velocity, root mean square per value": 1.4734,
+      "angle between the forecasts of two seeds": 51.73,
+      "angle from the forecast to the final answer": 6.94
+     },
+     "0.96875": {
+      "state": {
+       "listed": 0.458,
+       "clear": 0.0,
+       "median ratio": 0.9862,
+       "median distance to the nearest kind": 1.0573
+      },
+      "forecast of the end": {
+       "listed": 0.4426,
+       "clear": 0.0,
+       "median ratio": 0.987,
+       "median distance to the nearest kind": 1.0704
+      },
+      "velocity, root mean square per value": 5.1708,
+      "angle between the forecasts of two seeds": 54.24,
+      "angle from the forecast to the final answer": 0.01
+     }
+    },
+    "end": {
+     "listed": 0.4426,
+     "clear": 0.0,
+     "median ratio": 0.987,
+     "median distance to the nearest kind": 1.0704,
+     "angle to the point": 44.17
+    },
+    "changes of the nearest kind of the forecast": 1.005,
+    "mean time of the last change": 0.323,
+    "clear at some step": 0.0,
+    "clear at some step, but not at the end": 0.0
+   }
+  },
+  "clean code, neutral targets": {
+   "train": {
+    "positions": {
+     "0": {
+      "state": {
+       "listed": 0.4583,
+       "clear": 0.0,
+       "median ratio": 0.9891,
+       "median distance to the nearest kind": 1.0492
+      },
+      "forecast of the end": {
+       "listed": 0.9108,
+       "clear": 0.0013,
+       "median ratio": 0.9731,
+       "median distance to the nearest kind": 0.7586
+      },
+      "velocity, root mean square per value": 1.0555,
+      "angle between the forecasts of two seeds": 22.8,
+      "angle from the forecast to the final answer": 38.81
+     },
+     "0.25": {
+      "state": {
+       "listed": 0.5977,
+       "clear": 0.0,
+       "median ratio": 0.987,
+       "median distance to the nearest kind": 1.0028
+      },
+      "forecast of the end": {
+       "listed": 0.9199,
+       "clear": 0.0072,
+       "median ratio": 0.968,
+       "median distance to the nearest kind": 0.771
+      },
+      "velocity, root mean square per value": 1.052,
+      "angle between the forecasts of two seeds": 33.31,
+      "angle from the forecast to the final answer": 32.4
+     },
+     "0.5": {
+      "state": {
+       "listed": 0.7572,
+       "clear": 0.0,
+       "median ratio": 0.9841,
+       "median distance to the nearest kind": 0.9469
+      },
+      "forecast of the end": {
+       "listed": 0.9264,
+       "clear": 0.0306,
+       "median ratio": 0.9635,
+       "median distance to the nearest kind": 0.8213
+      },
+      "velocity, root mean square per value": 1.0059,
+      "angle between the forecasts of two seeds": 46.18,
+      "angle from the forecast to the final answer": 24.82
+     },
+     "0.75": {
+      "state": {
+       "listed": 0.8854,
+       "clear": 0.0052,
+       "median ratio": 0.9775,
+       "median distance to the nearest kind": 0.8926
+      },
+      "forecast of the end": {
+       "listed": 0.918,
+       "clear": 0.0345,
+       "median ratio": 0.9711,
+       "median distance to the nearest kind": 0.8896
+      },
+      "velocity, root mean square per value": 1.0668,
+      "angle between the forecasts of two seeds": 55.62,
+      "angle from the forecast to the final answer": 15.7
+     },
+     "0.875": {
+      "state": {
+       "listed": 0.9036,
+       "clear": 0.0215,
+       "median ratio": 0.9744,
+       "median distance to the nearest kind": 0.8884
+      },
+      "forecast of the end": {
+       "listed": 0.9121,
+       "clear": 0.0371,
+       "median ratio": 0.9728,
+       "median distance to the nearest kind": 0.9012
+      },
+      "velocity, root mean square per value": 1.6317,
+      "angle between the forecasts of two seeds": 56.63,
+      "angle from the forecast to the final answer": 9.35
+     },
+     "0.96875": {
+      "state": {
+       "listed": 0.9121,
+       "clear": 0.0371,
+       "median ratio": 0.9727,
+       "median distance to the nearest kind": 0.8975
+      },
+      "forecast of the end": {
+       "listed": 0.9082,
+       "clear": 0.0443,
+       "median ratio": 0.9728,
+       "median distance to the nearest kind": 0.9129
+      },
+      "velocity, root mean square per value": 5.0028,
+      "angle between the forecasts of two seeds": 56.95,
+      "angle from the forecast to the final answer": 0.01
+     }
+    },
+    "end": {
+     "listed": 0.9082,
+     "clear": 0.0443,
+     "median ratio": 0.9728,
+     "median distance to the nearest kind": 0.9129,
+     "angle to the point": 64.92
+    },
+    "changes of the nearest kind of the forecast": 1.154,
+    "mean time of the last change": 0.374,
+    "clear at some step": 0.0488,
+    "clear at some step, but not at the end": 0.0046
+   },
+   "dev": {
+    "positions": {
+     "0": {
+      "state": {
+       "listed": 0.4337,
+       "clear": 0.0,
+       "median ratio": 0.9873,
+       "median distance to the nearest kind": 1.04
+      },
+      "forecast of the end": {
+       "listed": 0.5038,
+       "clear": 0.0,
+       "median ratio": 0.971,
+       "median distance to the nearest kind": 0.8763
+      },
+      "velocity, root mean square per value": 0.9547,
+      "angle between the forecasts of two seeds": 16.62,
+      "angle from the forecast to the final answer": 38.74
+     },
+     "0.25": {
+      "state": {
+       "listed": 0.4642,
+       "clear": 0.0,
+       "median ratio": 0.9854,
+       "median distance to the nearest kind": 1.006
+      },
+      "forecast of the end": {
+       "listed": 0.4489,
+       "clear": 0.0,
+       "median ratio": 0.9776,
+       "median distance to the nearest kind": 0.9317
+      },
+      "velocity, root mean square per value": 0.85,
+      "angle between the forecasts of two seeds": 34.05,
+      "angle from the forecast to the final answer": 30.12
+     },
+     "0.5": {
+      "state": {
+       "listed": 0.4703,
+       "clear": 0.0,
+       "median ratio": 0.9838,
+       "median distance to the nearest kind": 0.9861
+      },
+      "forecast of the end": {
+       "listed": 0.4268,
+       "clear": 0.0023,
+       "median ratio": 0.9832,
+       "median distance to the nearest kind": 0.9843
+      },
+      "velocity, root mean square per value": 0.6366,
+      "angle between the forecasts of two seeds": 48.16,
+      "angle from the forecast to the final answer": 20.25
+     },
+     "0.75": {
+      "state": {
+       "listed": 0.4543,
+       "clear": 0.0008,
+       "median ratio": 0.9846,
+       "median distance to the nearest kind": 0.9889
+      },
+      "forecast of the end": {
+       "listed": 0.4207,
+       "clear": 0.003,
+       "median ratio": 0.9851,
+       "median distance to the nearest kind": 1.0046
+      },
+      "velocity, root mean square per value": 0.8183,
+      "angle between the forecasts of two seeds": 53.9,
+      "angle from the forecast to the final answer": 12.61
+     },
+     "0.875": {
+      "state": {
+       "listed": 0.4345,
+       "clear": 0.003,
+       "median ratio": 0.9849,
+       "median distance to the nearest kind": 0.9956
+      },
+      "forecast of the end": {
+       "listed": 0.4177,
+       "clear": 0.0038,
+       "median ratio": 0.9852,
+       "median distance to the nearest kind": 1.0108
+      },
+      "velocity, root mean square per value": 1.497,
+      "angle between the forecasts of two seeds": 55.53,
+      "angle from the forecast to the final answer": 7.41
+     },
+     "0.96875": {
+      "state": {
+       "listed": 0.4215,
+       "clear": 0.0038,
+       "median ratio": 0.9852,
+       "median distance to the nearest kind": 1.0096
+      },
+      "forecast of the end": {
+       "listed": 0.3963,
+       "clear": 0.0053,
+       "median ratio": 0.9848,
+       "median distance to the nearest kind": 1.0222
+      },
+      "velocity, root mean square per value": 5.236,
+      "angle between the forecasts of two seeds": 57.94,
+      "angle from the forecast to the final answer": 0.01
+     }
+    },
+    "end": {
+     "listed": 0.3963,
+     "clear": 0.0053,
+     "median ratio": 0.9848,
+     "median distance to the nearest kind": 1.0222,
+     "angle to the point": 49.94
+    },
+    "changes of the nearest kind of the forecast": 1.242,
+    "mean time of the last change": 0.377,
+    "clear at some step": 0.0053,
+    "clear at some step, but not at the end": 0.0
+   },
+   "near": {
+    "positions": {
+     "0": {
+      "state": {
+       "listed": 0.5231,
+       "clear": 0.0,
+       "median ratio": 0.9885,
+       "median distance to the nearest kind": 1.0363
+      },
+      "forecast of the end": {
+       "listed": 0.551,
+       "clear": 0.0,
+       "median ratio": 0.9761,
+       "median distance to the nearest kind": 0.8673
+      },
+      "velocity, root mean square per value": 0.9442,
+      "angle between the forecasts of two seeds": 16.98,
+      "angle from the forecast to the final answer": 39.19
+     },
+     "0.25": {
+      "state": {
+       "listed": 0.5409,
+       "clear": 0.0,
+       "median ratio": 0.987,
+       "median distance to the nearest kind": 0.9998
+      },
+      "forecast of the end": {
+       "listed": 0.4673,
+       "clear": 0.0,
+       "median ratio": 0.9809,
+       "median distance to the nearest kind": 0.9325
+      },
+      "velocity, root mean square per value": 0.8307,
+      "angle between the forecasts of two seeds": 35.56,
+      "angle from the forecast to the final answer": 30.12
+     },
+     "0.5": {
+      "state": {
+       "listed": 0.5389,
+       "clear": 0.0,
+       "median ratio": 0.9861,
+       "median distance to the nearest kind": 0.98
+      },
+      "forecast of the end": {
+       "listed": 0.4707,
+       "clear": 0.0,
+       "median ratio": 0.9845,
+       "median distance to the nearest kind": 0.9816
+      },
+      "velocity, root mean square per value": 0.6045,
+      "angle between the forecasts of two seeds": 49.42,
+      "angle from the forecast to the final answer": 20.07
+     },
+     "0.75": {
+      "state": {
+       "listed": 0.5067,
+       "clear": 0.0,
+       "median ratio": 0.9857,
+       "median distance to the nearest kind": 0.9806
+      },
+      "forecast of the end": {
+       "listed": 0.474,
+       "clear": 0.0,
+       "median ratio": 0.986,
+       "median distance to the nearest kind": 0.9999
+      },
+      "velocity, root mean square per value": 0.8155,
+      "angle between the forecasts of two seeds": 54.75,
+      "angle from the forecast to the final answer": 12.58
+     },
+     "0.875": {
+      "state": {
+       "listed": 0.4856,
+       "clear": 0.0,
+       "median ratio": 0.9859,
+       "median distance to the nearest kind": 0.9909
+      },
+      "forecast of the end": {
+       "listed": 0.4625,
+       "clear": 0.0,
+       "median ratio": 0.9861,
+       "median distance to the nearest kind": 1.0095
+      },
+      "velocity, root mean square per value": 1.5023,
+      "angle between the forecasts of two seeds": 56.42,
+      "angle from the forecast to the final answer": 7.38
+     },
+     "0.96875": {
+      "state": {
+       "listed": 0.4625,
+       "clear": 0.0,
+       "median ratio": 0.9863,
+       "median distance to the nearest kind": 1.0078
+      },
+      "forecast of the end": {
+       "listed": 0.4442,
+       "clear": 0.0,
+       "median ratio": 0.9867,
+       "median distance to the nearest kind": 1.025
+      },
+      "velocity, root mean square per value": 5.2455,
+      "angle between the forecasts of two seeds": 58.87,
+      "angle from the forecast to the final answer": 0.01
+     }
+    },
+    "end": {
+     "listed": 0.4442,
+     "clear": 0.0,
+     "median ratio": 0.9867,
+     "median distance to the nearest kind": 1.025,
+     "angle to the point": 49.94
+    },
+    "changes of the nearest kind of the forecast": 1.297,
+    "mean time of the last change": 0.376,
+    "clear at some step": 0.0,
+    "clear at some step, but not at the end": 0.0
+   },
+   "far": {
+    "positions": {
+     "0": {
+      "state": {
+       "listed": 0.4893,
+       "clear": 0.0,
+       "median ratio": 0.9886,
+       "median distance to the nearest kind": 1.0648
+      },
+      "forecast of the end": {
+       "listed": 0.5606,
+       "clear": 0.0,
+       "median ratio": 0.9825,
+       "median distance to the nearest kind": 0.9308
+      },
+      "velocity, root mean square per value": 0.9443,
+      "angle between the forecasts of two seeds": 15.69,
+      "angle from the forecast to the final answer": 38.76
+     },
+     "0.25": {
+      "state": {
+       "listed": 0.5056,
+       "clear": 0.0,
+       "median ratio": 0.9878,
+       "median distance to the nearest kind": 1.0348
+      },
+      "forecast of the end": {
+       "listed": 0.4925,
+       "clear": 0.0,
+       "median ratio": 0.9857,
+       "median distance to the nearest kind": 0.9985
+      },
+      "velocity, root mean square per value": 0.7927,
+      "angle between the forecasts of two seeds": 35.24,
+      "angle from the forecast to the final answer": 28.58
+     },
+     "0.5": {
+      "state": {
+       "listed": 0.5117,
+       "clear": 0.0,
+       "median ratio": 0.9871,
+       "median distance to the nearest kind": 1.0184
+      },
+      "forecast of the end": {
+       "listed": 0.479,
+       "clear": 0.0,
+       "median ratio": 0.9868,
+       "median distance to the nearest kind": 1.0174
+      },
+      "velocity, root mean square per value": 0.5663,
+      "angle between the forecasts of two seeds": 47.34,
+      "angle from the forecast to the final answer": 19.0
+     },
+     "0.75": {
+      "state": {
+       "listed": 0.4939,
+       "clear": 0.0,
+       "median ratio": 0.9869,
+       "median distance to the nearest kind": 1.0189
+      },
+      "forecast of the end": {
+       "listed": 0.4646,
+       "clear": 0.0,
+       "median ratio": 0.9877,
+       "median distance to the nearest kind": 1.0342
+      },
+      "velocity, root mean square per value": 0.7973,
+      "angle between the forecasts of two seeds": 52.91,
+      "angle from the forecast to the final answer": 12.02
+     },
+     "0.875": {
+      "state": {
+       "listed": 0.4795,
+       "clear": 0.0,
+       "median ratio": 0.9871,
+       "median distance to the nearest kind": 1.0271
+      },
+      "forecast of the end": {
+       "listed": 0.4454,
+       "clear": 0.0,
+       "median ratio": 0.9881,
+       "median distance to the nearest kind": 1.0417
+      },
+      "velocity, root mean square per value": 1.466,
+      "angle between the forecasts of two seeds": 54.69,
+      "angle from the forecast to the final answer": 7.08
+     },
+     "0.96875": {
+      "state": {
+       "listed": 0.4473,
+       "clear": 0.0,
+       "median ratio": 0.988,
+       "median distance to the nearest kind": 1.041
+      },
+      "forecast of the end": {
+       "listed": 0.4268,
+       "clear": 0.0,
+       "median ratio": 0.9883,
+       "median distance to the nearest kind": 1.0562
+      },
+      "velocity, root mean square per value": 5.1016,
+      "angle between the forecasts of two seeds": 57.14,
+      "angle from the forecast to the final answer": 0.01
+     }
+    },
+    "end": {
+     "listed": 0.4268,
+     "clear": 0.0,
+     "median ratio": 0.9883,
+     "median distance to the nearest kind": 1.0562,
+     "angle to the point": 47.54
+    },
+    "changes of the nearest kind of the forecast": 1.259,
+    "mean time of the last change": 0.377,
+    "clear at some step": 0.0,
+    "clear at some step, but not at the end": 0.0
+   }
+  }
+ },
+ "earlier answers of the saved flow repeated": [
+  660,
+  660
+ ],
+ "analytical reference": {
+  "clean code, stored targets": {
+   "targets of a prompt, mean": 11.52,
+   "32 steps": {
+    "positions": {
+     "0": {
+      "state": {
+       "listed": 0.4531,
+       "clear": 0.0,
+       "median ratio": 0.9891,
+       "median distance to the nearest kind": 1.0637
+      },
+      "forecast of the end": {
+       "listed": 0.8958,
+       "clear": 0.0208,
+       "median ratio": 0.96,
+       "median distance to the nearest kind": 0.7697
+      },
+      "velocity, root mean square per value": 1.1888,
+      "angle between the forecasts of two seeds": 0.4,
+      "effective number of targets that are still possible": 11.521,
+      "angle from the forecast to the final answer": 47.29
+     },
+     "0.25": {
+      "state": {
+       "listed": 0.6764,
+       "clear": 0.0,
+       "median ratio": 0.9831,
+       "median distance to the nearest kind": 1.004
+      },
+      "forecast of the end": {
+       "listed": 0.9707,
+       "clear": 0.7285,
+       "median ratio": 0.6039,
+       "median distance to the nearest kind": 0.4944
+      },
+      "velocity, root mean square per value": 1.4384,
+      "angle between the forecasts of two seeds": 59.75,
+      "effective number of targets that are still possible": 1.038,
+      "angle from the forecast to the final answer": 0.4
+     },
+     "0.5": {
+      "state": {
+       "listed": 0.9095,
+       "clear": 0.0208,
+       "median ratio": 0.8957,
+       "median distance to the nearest kind": 0.8339
+      },
+      "forecast of the end": {
+       "listed": 0.9707,
+       "clear": 0.7363,
+       "median ratio": 0.6027,
+       "median distance to the nearest kind": 0.4934
+      },
+      "velocity, root mean square per value": 1.4417,
+      "angle between the forecasts of two seeds": 59.9,
+      "effective number of targets that are still possible": 1.0,
+      "angle from the forecast to the final answer": 0.0
+     },
+     "0.75": {
+      "state": {
+       "listed": 0.957,
+       "clear": 0.5586,
+       "median ratio": 0.7216,
+       "median distance to the nearest kind": 0.5981
+      },
+      "forecast of the end": {
+       "listed": 0.9707,
+       "clear": 0.7363,
+       "median ratio": 0.6027,
+       "median distance to the nearest kind": 0.4934
+      },
+      "velocity, root mean square per value": 1.4417,
+      "angle between the forecasts of two seeds": 59.9,
+      "effective number of targets that are still possible": 1.0,
+      "angle from the forecast to the final answer": 0.0
+     },
+     "0.875": {
+      "state": {
+       "listed": 0.9655,
+       "clear": 0.7012,
+       "median ratio": 0.6408,
+       "median distance to the nearest kind": 0.5229
+      },
+      "forecast of the end": {
+       "listed": 0.9707,
+       "clear": 0.7363,
+       "median ratio": 0.6027,
+       "median distance to the nearest kind": 0.4934
+      },
+      "velocity, root mean square per value": 1.4417,
+      "angle between the forecasts of two seeds": 59.9,
+      "effective number of targets that are still possible": 1.0,
+      "angle from the forecast to the final answer": 0.0
+     },
+     "0.96875": {
+      "state": {
+       "listed": 0.9707,
+       "clear": 0.7311,
+       "median ratio": 0.6077,
+       "median distance to the nearest kind": 0.498
+      },
+      "forecast of the end": {
+       "listed": 0.9707,
+       "clear": 0.7363,
+       "median ratio": 0.6027,
+       "median distance to the nearest kind": 0.4934
+      },
+      "velocity, root mean square per value": 1.4417,
+      "angle between the forecasts of two seeds": 59.9,
+      "effective number of targets that are still possible": 1.0,
+      "angle from the forecast to the final answer": 0.0
+     }
+    },
+    "end": {
+     "listed": 0.9707,
+     "clear": 0.7363,
+     "median ratio": 0.6027,
+     "median distance to the nearest kind": 0.4934,
+     "angle to the point": 59.78
+    },
+    "changes of the nearest kind of the forecast": 1.271,
+    "mean time of the last change": 0.075,
+    "clear at some step": 0.7578,
+    "clear at some step, but not at the end": 0.0215,
+    "listed": 0.9707,
+    "listed and clear": 0.7363,
+    "clear": 0.7363,
+    "median ratio": 0.5995,
+    "distance": 0.5292,
+    "different listed kinds": 10.0625,
+    "different kinds": 10.4167,
+    "share of the most frequent kind": 0.1895,
+    "trained": 0.9909,
+    "angle to the nearest trained kind": 30.8806,
+    "answers": 32.0,
+    "listed and never trained": 0.002,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.7586,
+    "original judgment": {
+     "listed": 0.4128,
+     "listed and clear": 0.3014,
+     "clear": 0.3535
+    },
+    "judged by all stored codes": {
+     "listed": 1.0,
+     "clear": 1.0,
+     "listed and clear": 1.0
+    },
+    "mean angle between two answers": 59.9
+   },
+   "256 steps": {
+    "positions": {
+     "0": {
+      "state": {
+       "listed": 0.4531,
+       "clear": 0.0,
+       "median ratio": 0.9891,
+       "median distance to the nearest kind": 1.0637
+      },
+      "forecast of the end": {
+       "listed": 0.8958,
+       "clear": 0.0208,
+       "median ratio": 0.96,
+       "median distance to the nearest kind": 0.7697
+      },
+      "velocity, root mean square per value": 1.1888,
+      "angle between the forecasts of two seeds": 0.4,
+      "effective number of targets that are still possible": 11.521,
+      "angle from the forecast to the final answer": 47.63
+     },
+     "0.25": {
+      "state": {
+       "listed": 0.6901,
+       "clear": 0.0,
+       "median ratio": 0.9823,
+       "median distance to the nearest kind": 1.0032
+      },
+      "forecast of the end": {
+       "listed": 0.9707,
+       "clear": 0.735,
+       "median ratio": 0.5996,
+       "median distance to the nearest kind": 0.4934
+      },
+      "velocity, root mean square per value": 1.4304,
+      "angle between the forecasts of two seeds": 60.24,
+      "effective number of targets that are still possible": 1.018,
+      "angle from the forecast to the final answer": 0.15
+     },
+     "0.5": {
+      "state": {
+       "listed": 0.9056,
+       "clear": 0.026,
+       "median ratio": 0.8907,
+       "median distance to the nearest kind": 0.8294
+      },
+      "forecast of the end": {
+       "listed": 0.9707,
+       "clear": 0.7402,
+       "median ratio": 0.5984,
+       "median distance to the nearest kind": 0.4934
+      },
+      "velocity, root mean square per value": 1.4313,
+      "angle between the forecasts of two seeds": 60.29,
+      "effective number of targets that are still possible": 1.0,
+      "angle from the forecast to the final answer": 0.0
+     },
+     "0.75": {
+      "state": {
+       "listed": 0.9564,
+       "clear": 0.5671,
+       "median ratio": 0.716,
+       "median distance to the nearest kind": 0.5961
+      },
+      "forecast of the end": {
+       "listed": 0.9707,
+       "clear": 0.7402,
+       "median ratio": 0.5984,
+       "median distance to the nearest kind": 0.4934
+      },
+      "velocity, root mean square per value": 1.4313,
+      "angle between the forecasts of two seeds": 60.29,
+      "effective number of targets that are still possible": 1.0,
+      "angle from the forecast to the final answer": 0.0
+     },
+     "0.875": {
+      "state": {
+       "listed": 0.9648,
+       "clear": 0.707,
+       "median ratio": 0.6383,
+       "median distance to the nearest kind": 0.5199
+      },
+      "forecast of the end": {
+       "listed": 0.9707,
+       "clear": 0.7402,
+       "median ratio": 0.5984,
+       "median distance to the nearest kind": 0.4934
+      },
+      "velocity, root mean square per value": 1.4313,
+      "angle between the forecasts of two seeds": 60.29,
+      "effective number of targets that are still possible": 1.0,
+      "angle from the forecast to the final answer": 0.0
+     },
+     "0.96875": {
+      "state": {
+       "listed": 0.9707,
+       "clear": 0.7363,
+       "median ratio": 0.6012,
+       "median distance to the nearest kind": 0.4968
+      },
+      "forecast of the end": {
+       "listed": 0.9707,
+       "clear": 0.7402,
+       "median ratio": 0.5984,
+       "median distance to the nearest kind": 0.4934
+      },
+      "velocity, root mean square per value": 1.4313,
+      "angle between the forecasts of two seeds": 60.29,
+      "effective number of targets that are still possible": 1.0,
+      "angle from the forecast to the final answer": 0.0
+     }
+    },
+    "end": {
+     "listed": 0.9707,
+     "clear": 0.7402,
+     "median ratio": 0.5984,
+     "median distance to the nearest kind": 0.4934,
+     "angle to the point": 60.02
+    },
+    "changes of the nearest kind of the forecast": 1.428,
+    "mean time of the last change": 0.059,
+    "clear at some step": 0.7611,
+    "clear at some step, but not at the end": 0.0208,
+    "listed": 0.9707,
+    "listed and clear": 0.7402,
+    "clear": 0.7402,
+    "median ratio": 0.5945,
+    "distance": 0.5287,
+    "different listed kinds": 10.0833,
+    "different kinds": 10.4375,
+    "share of the most frequent kind": 0.1882,
+    "trained": 0.9902,
+    "angle to the nearest trained kind": 30.8521,
+    "answers": 32.0,
+    "listed and never trained": 0.002,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 0.7626,
+    "original judgment": {
+     "listed": 0.4082,
+     "listed and clear": 0.3001,
+     "clear": 0.3516
+    },
+    "judged by all stored codes": {
+     "listed": 1.0,
+     "clear": 1.0,
+     "listed and clear": 1.0
+    },
+    "mean angle between two answers": 60.29
+   },
+   "mean angle between both resolutions": 1.916,
+   "same kind with both resolutions": 0.9727,
+   "with velocity, stored targets": {
+    "analytical until 0.25, then learned": {
+     "listed": 0.9082,
+     "listed and clear": 0.0326,
+     "median ratio": 0.934,
+     "different listed kinds": 8.3958
+    },
+    "learned until 0.25, then analytical": {
+     "listed": 0.9674,
+     "listed and clear": 0.7103,
+     "median ratio": 0.6333,
+     "different listed kinds": 9.3542
+    },
+    "analytical until 0.5, then learned": {
+     "listed": 0.959,
+     "listed and clear": 0.362,
+     "median ratio": 0.7937,
+     "different listed kinds": 9.7292
+    },
+    "learned until 0.5, then analytical": {
+     "listed": 0.9655,
+     "listed and clear": 0.7005,
+     "median ratio": 0.6518,
+     "different listed kinds": 7.9167
+    },
+    "analytical until 0.75, then learned": {
+     "listed": 0.9668,
+     "listed and clear": 0.6445,
+     "median ratio": 0.6641,
+     "different listed kinds": 10.0
+    },
+    "learned until 0.75, then analytical": {
+     "listed": 0.9681,
+     "listed and clear": 0.6992,
+     "median ratio": 0.6587,
+     "different listed kinds": 7.5208
+    },
+    "learned alone, finer integration": {
+     "listed": 0.8542,
+     "listed and clear": 0.0046,
+     "median ratio": 0.9708,
+     "different listed kinds": 6.3125
+    }
+   },
+   "with clean code, stored targets": {
+    "analytical until 0.25, then learned": {
+     "listed": 0.9219,
+     "listed and clear": 0.1055,
+     "median ratio": 0.9152,
+     "different listed kinds": 8.25
+    },
+    "learned until 0.25, then analytical": {
+     "listed": 0.9655,
+     "listed and clear": 0.7135,
+     "median ratio": 0.6256,
+     "different listed kinds": 9.2917
+    },
+    "analytical until 0.5, then learned": {
+     "listed": 0.9583,
+     "listed and clear": 0.2708,
+     "median ratio": 0.8218,
+     "different listed kinds": 9.3958
+    },
+    "learned until 0.5, then analytical": {
+     "listed": 0.9674,
+     "listed and clear": 0.7038,
+     "median ratio": 0.6308,
+     "different listed kinds": 7.9583
+    },
+    "analytical until 0.75, then learned": {
+     "listed": 0.9655,
+     "listed and clear": 0.5312,
+     "median ratio": 0.7359,
+     "different listed kinds": 9.75
+    },
+    "learned until 0.75, then analytical": {
+     "listed": 0.9655,
+     "listed and clear": 0.7077,
+     "median ratio": 0.6424,
+     "different listed kinds": 7.4167
+    },
+    "learned alone, finer integration": {
+     "listed": 0.9036,
+     "listed and clear": 0.0788,
+     "median ratio": 0.9386,
+     "different listed kinds": 7.1458
+    }
+   }
+  },
+  "clean code, neutral targets": {
+   "targets of a prompt, mean": 11.52,
+   "32 steps": {
+    "positions": {
+     "0": {
+      "state": {
+       "listed": 0.4583,
+       "clear": 0.0,
+       "median ratio": 0.9891,
+       "median distance to the nearest kind": 1.0492
+      },
+      "forecast of the end": {
+       "listed": 0.9375,
+       "clear": 0.0,
+       "median ratio": 0.9633,
+       "median distance to the nearest kind": 0.6967
+      },
+      "velocity, root mean square per value": 1.1926,
+      "angle between the forecasts of two seeds": 0.26,
+      "effective number of targets that are still possible": 11.521,
+      "angle from the forecast to the final answer": 49.72
+     },
+     "0.25": {
+      "state": {
+       "listed": 0.7422,
+       "clear": 0.0,
+       "median ratio": 0.9808,
+       "median distance to the nearest kind": 0.9826
+      },
+      "forecast of the end": {
+       "listed": 1.0,
+       "clear": 0.9961,
+       "median ratio": 0.0054,
+       "median distance to the nearest kind": 0.0042
+      },
+      "velocity, root mean square per value": 1.4339,
+      "angle between the forecasts of two seeds": 62.41,
+      "effective number of targets that are still possible": 1.041,
+      "angle from the forecast to the final answer": 0.46
+     },
+     "0.5": {
+      "state": {
+       "listed": 1.0,
+       "clear": 0.1237,
+       "median ratio": 0.8228,
+       "median distance to the nearest kind": 0.7463
+      },
+      "forecast of the end": {
+       "listed": 1.0,
+       "clear": 1.0,
+       "median ratio": 0.0036,
+       "median distance to the nearest kind": 0.0027
+      },
+      "velocity, root mean square per value": 1.4375,
+      "angle between the forecasts of two seeds": 62.58,
+      "effective number of targets that are still possible": 1.0,
+      "angle from the forecast to the final answer": 0.0
+     },
+     "0.75": {
+      "state": {
+       "listed": 1.0,
+       "clear": 0.9811,
+       "median ratio": 0.4619,
+       "median distance to the nearest kind": 0.3812
+      },
+      "forecast of the end": {
+       "listed": 1.0,
+       "clear": 1.0,
+       "median ratio": 0.0036,
+       "median distance to the nearest kind": 0.0027
+      },
+      "velocity, root mean square per value": 1.4375,
+      "angle between the forecasts of two seeds": 62.58,
+      "effective number of targets that are still possible": 1.0,
+      "angle from the forecast to the final answer": 0.0
+     },
+     "0.875": {
+      "state": {
+       "listed": 1.0,
+       "clear": 1.0,
+       "median ratio": 0.2276,
+       "median distance to the nearest kind": 0.1845
+      },
+      "forecast of the end": {
+       "listed": 1.0,
+       "clear": 1.0,
+       "median ratio": 0.0036,
+       "median distance to the nearest kind": 0.0027
+      },
+      "velocity, root mean square per value": 1.4375,
+      "angle between the forecasts of two seeds": 62.58,
+      "effective number of targets that are still possible": 1.0,
+      "angle from the forecast to the final answer": 0.0
+     },
+     "0.96875": {
+      "state": {
+       "listed": 1.0,
+       "clear": 1.0,
+       "median ratio": 0.0542,
+       "median distance to the nearest kind": 0.0444
+      },
+      "forecast of the end": {
+       "listed": 1.0,
+       "clear": 1.0,
+       "median ratio": 0.0036,
+       "median distance to the nearest kind": 0.0027
+      },
+      "velocity, root mean square per value": 1.4375,
+      "angle between the forecasts of two seeds": 62.58,
+      "effective number of targets that are still possible": 1.0,
+      "angle from the forecast to the final answer": 0.0
+     }
+    },
+    "end": {
+     "listed": 1.0,
+     "clear": 1.0,
+     "median ratio": 0.0036,
+     "median distance to the nearest kind": 0.0027,
+     "angle to the point": 65.57
+    },
+    "changes of the nearest kind of the forecast": 1.19,
+    "mean time of the last change": 0.054,
+    "clear at some step": 1.0,
+    "clear at some step, but not at the end": 0.0,
+    "listed": 1.0,
+    "listed and clear": 1.0,
+    "clear": 1.0,
+    "median ratio": 0.0038,
+    "distance": 0.0042,
+    "different listed kinds": 10.9583,
+    "different kinds": 10.9583,
+    "share of the most frequent kind": 0.1875,
+    "trained": 1.0,
+    "angle to the nearest trained kind": 0.2391,
+    "answers": 32.0,
+    "listed and never trained": 0.0,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 1.0,
+    "original judgment": {
+     "listed": 0.403,
+     "listed and clear": 0.2878,
+     "clear": 0.3359
+    },
+    "judged by all stored codes": {
+     "listed": 0.9798,
+     "clear": 0.8197,
+     "listed and clear": 0.8171
+    },
+    "mean angle between two answers": 62.58
+   },
+   "256 steps": {
+    "positions": {
+     "0": {
+      "state": {
+       "listed": 0.4583,
+       "clear": 0.0,
+       "median ratio": 0.9891,
+       "median distance to the nearest kind": 1.0492
+      },
+      "forecast of the end": {
+       "listed": 0.9375,
+       "clear": 0.0,
+       "median ratio": 0.9633,
+       "median distance to the nearest kind": 0.6967
+      },
+      "velocity, root mean square per value": 1.1926,
+      "angle between the forecasts of two seeds": 0.26,
+      "effective number of targets that are still possible": 11.521,
+      "angle from the forecast to the final answer": 50.01
+     },
+     "0.25": {
+      "state": {
+       "listed": 0.7591,
+       "clear": 0.0,
+       "median ratio": 0.9795,
+       "median distance to the nearest kind": 0.9798
+      },
+      "forecast of the end": {
+       "listed": 1.0,
+       "clear": 0.9974,
+       "median ratio": 0.0043,
+       "median distance to the nearest kind": 0.0036
+      },
+      "velocity, root mean square per value": 1.4262,
+      "angle between the forecasts of two seeds": 62.95,
+      "effective number of targets that are still possible": 1.02,
+      "angle from the forecast to the final answer": 0.18
+     },
+     "0.5": {
+      "state": {
+       "listed": 1.0,
+       "clear": 0.1458,
+       "median ratio": 0.8151,
+       "median distance to the nearest kind": 0.7412
+      },
+      "forecast of the end": {
+       "listed": 1.0,
+       "clear": 1.0,
+       "median ratio": 0.0031,
+       "median distance to the nearest kind": 0.0023
+      },
+      "velocity, root mean square per value": 1.4272,
+      "angle between the forecasts of two seeds": 63.0,
+      "effective number of targets that are still possible": 1.0,
+      "angle from the forecast to the final answer": 0.0
+     },
+     "0.75": {
+      "state": {
+       "listed": 1.0,
+       "clear": 0.9818,
+       "median ratio": 0.4574,
+       "median distance to the nearest kind": 0.379
+      },
+      "forecast of the end": {
+       "listed": 1.0,
+       "clear": 1.0,
+       "median ratio": 0.0031,
+       "median distance to the nearest kind": 0.0023
+      },
+      "velocity, root mean square per value": 1.4272,
+      "angle between the forecasts of two seeds": 63.0,
+      "effective number of targets that are still possible": 1.0,
+      "angle from the forecast to the final answer": 0.0
+     },
+     "0.875": {
+      "state": {
+       "listed": 1.0,
+       "clear": 1.0,
+       "median ratio": 0.2258,
+       "median distance to the nearest kind": 0.1835
+      },
+      "forecast of the end": {
+       "listed": 1.0,
+       "clear": 1.0,
+       "median ratio": 0.0031,
+       "median distance to the nearest kind": 0.0023
+      },
+      "velocity, root mean square per value": 1.4272,
+      "angle between the forecasts of two seeds": 63.0,
+      "effective number of targets that are still possible": 1.0,
+      "angle from the forecast to the final answer": 0.0
+     },
+     "0.96875": {
+      "state": {
+       "listed": 1.0,
+       "clear": 1.0,
+       "median ratio": 0.0539,
+       "median distance to the nearest kind": 0.0442
+      },
+      "forecast of the end": {
+       "listed": 1.0,
+       "clear": 1.0,
+       "median ratio": 0.0031,
+       "median distance to the nearest kind": 0.0023
+      },
+      "velocity, root mean square per value": 1.4272,
+      "angle between the forecasts of two seeds": 63.0,
+      "effective number of targets that are still possible": 1.0,
+      "angle from the forecast to the final answer": 0.0
+     }
+    },
+    "end": {
+     "listed": 1.0,
+     "clear": 1.0,
+     "median ratio": 0.0031,
+     "median distance to the nearest kind": 0.0023,
+     "angle to the point": 65.78
+    },
+    "changes of the nearest kind of the forecast": 1.391,
+    "mean time of the last change": 0.041,
+    "clear at some step": 1.0,
+    "clear at some step, but not at the end": 0.0,
+    "listed": 1.0,
+    "listed and clear": 1.0,
+    "clear": 1.0,
+    "median ratio": 0.0037,
+    "distance": 0.0041,
+    "different listed kinds": 10.9375,
+    "different kinds": 10.9375,
+    "share of the most frequent kind": 0.1836,
+    "trained": 1.0,
+    "angle to the nearest trained kind": 0.2344,
+    "answers": 32.0,
+    "listed and never trained": 0.0,
+    "listed, never trained and clear": 0.0,
+    "clear among answers that name a listed kind": 1.0,
+    "original judgment": {
+     "listed": 0.4017,
+     "listed and clear": 0.2852,
+     "clear": 0.334
+    },
+    "judged by all stored codes": {
+     "listed": 0.9798,
+     "clear": 0.8158,
+     "listed and clear": 0.8132
+    },
+    "mean angle between two answers": 63.0
+   },
+   "mean angle between both resolutions": 1.705,
+   "same kind with both resolutions": 0.9746,
+   "analytical until 0.25, then learned": {
+    "listed": 0.9701,
+    "listed and clear": 0.082,
+    "median ratio": 0.9184,
+    "different listed kinds": 9.8958
+   },
+   "learned until 0.25, then analytical": {
+    "listed": 1.0,
+    "listed and clear": 1.0,
+    "median ratio": 0.0045,
+    "different listed kinds": 9.7292
+   },
+   "analytical until 0.5, then learned": {
+    "listed": 1.0,
+    "listed and clear": 0.4967,
+    "median ratio": 0.7477,
+    "different listed kinds": 10.8958
+   },
+   "learned until 0.5, then analytical": {
+    "listed": 1.0,
+    "listed and clear": 1.0,
+    "median ratio": 0.0047,
+    "different listed kinds": 7.7292
+   },
+   "analytical until 0.75, then learned": {
+    "listed": 1.0,
+    "listed and clear": 0.9303,
+    "median ratio": 0.5665,
+    "different listed kinds": 10.9583
+   },
+   "learned until 0.75, then analytical": {
+    "listed": 1.0,
+    "listed and clear": 1.0,
+    "median ratio": 0.005,
+    "different listed kinds": 6.7083
+   },
+   "learned alone, finer integration": {
+    "listed": 0.8926,
+    "listed and clear": 0.0592,
+    "median ratio": 0.9546,
+    "different listed kinds": 7.3958
+   }
+  }
+ },
+ "approximation": {
+  "velocity, stored targets": {
+   "0.05": {
+    "error of the best forecast": 0.5309,
+    "error of the learned forecast": 0.7138,
+    "learned against best": 0.178,
+    "same error as a velocity": 0.2,
+    "variance of the best forecast": 0.4873
+   },
+   "0.25": {
+    "error of the best forecast": 0.0008,
+    "error of the learned forecast": 0.52,
+    "learned against best": 0.5189,
+    "same error as a velocity": 0.92,
+    "variance of the best forecast": 1.0227
+   },
+   "0.5": {
+    "error of the best forecast": 0.0,
+    "error of the learned forecast": 0.2588,
+    "learned against best": 0.2588,
+    "same error as a velocity": 1.04,
+    "variance of the best forecast": 1.0238
+   },
+   "0.75": {
+    "error of the best forecast": 0.0,
+    "error of the learned forecast": 0.0775,
+    "learned against best": 0.0775,
+    "same error as a velocity": 1.24,
+    "variance of the best forecast": 1.0238
+   },
+   "0.9": {
+    "error of the best forecast": 0.0,
+    "error of the learned forecast": 0.012,
+    "learned against best": 0.012,
+    "same error as a velocity": 1.2,
+    "variance of the best forecast": 1.0238
+   },
+   "0.97": {
+    "error of the best forecast": 0.0,
+    "error of the learned forecast": 0.001,
+    "learned against best": 0.001,
+    "same error as a velocity": 1.11,
+    "variance of the best forecast": 1.0238
+   }
+  },
+  "clean code, stored targets": {
+   "0.05": {
+    "error of the best forecast": 0.5309,
+    "error of the learned forecast": 0.6496,
+    "learned against best": 0.1137,
+    "same error as a velocity": 0.13,
+    "variance of the best forecast": 0.4873
+   },
+   "0.25": {
+    "error of the best forecast": 0.0008,
+    "error of the learned forecast": 0.4493,
+    "learned against best": 0.4482,
+    "same error as a velocity": 0.8,
+    "variance of the best forecast": 1.0227
+   },
+   "0.5": {
+    "error of the best forecast": 0.0,
+    "error of the learned forecast": 0.257,
+    "learned against best": 0.257,
+    "same error as a velocity": 1.03,
+    "variance of the best forecast": 1.0238
+   },
+   "0.75": {
+    "error of the best forecast": 0.0,
+    "error of the learned forecast": 0.1013,
+    "learned against best": 0.1013,
+    "same error as a velocity": 1.62,
+    "variance of the best forecast": 1.0238
+   },
+   "0.9": {
+    "error of the best forecast": 0.0,
+    "error of the learned forecast": 0.047,
+    "learned against best": 0.047,
+    "same error as a velocity": 4.7,
+    "variance of the best forecast": 1.0238
+   },
+   "0.97": {
+    "error of the best forecast": 0.0,
+    "error of the learned forecast": 0.0414,
+    "learned against best": 0.0414,
+    "same error as a velocity": 46.0,
+    "variance of the best forecast": 1.0238
+   }
+  },
+  "clean code, neutral targets": {
+   "0.05": {
+    "error of the best forecast": 0.5291,
+    "error of the learned forecast": 0.6577,
+    "learned against best": 0.1223,
+    "same error as a velocity": 0.14,
+    "variance of the best forecast": 0.4925
+   },
+   "0.25": {
+    "error of the best forecast": 0.0009,
+    "error of the learned forecast": 0.5115,
+    "learned against best": 0.5104,
+    "same error as a velocity": 0.91,
+    "variance of the best forecast": 1.0224
+   },
+   "0.5": {
+    "error of the best forecast": 0.0,
+    "error of the learned forecast": 0.2968,
+    "learned against best": 0.2968,
+    "same error as a velocity": 1.19,
+    "variance of the best forecast": 1.0235
+   },
+   "0.75": {
+    "error of the best forecast": 0.0,
+    "error of the learned forecast": 0.1059,
+    "learned against best": 0.1059,
+    "same error as a velocity": 1.69,
+    "variance of the best forecast": 1.0235
+   },
+   "0.9": {
+    "error of the best forecast": 0.0,
+    "error of the learned forecast": 0.0535,
+    "learned against best": 0.0535,
+    "same error as a velocity": 5.35,
+    "variance of the best forecast": 1.0235
+   },
+   "0.97": {
+    "error of the best forecast": 0.0,
+    "error of the learned forecast": 0.0493,
+    "learned against best": 0.0493,
+    "same error as a velocity": 54.78,
+    "variance of the best forecast": 1.0235
+   }
+  }
+ },
+ "gate": {
+  "exact codes": 0.7392,
+  "needed": 0.3696,
+  "velocity, stored targets": 0.0046,
+  "clean code, stored targets": 0.0736,
+  "clean code, neutral targets": 0.0443,
+  "analytical reference": 0.7363
+ },
+ "verdict": "no learned flow decides, although the targets and the integration allow it"
+}
