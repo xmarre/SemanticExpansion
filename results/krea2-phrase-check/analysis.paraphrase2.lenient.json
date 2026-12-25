@@ -1,0 +1,59 @@
+{
+  "near_zero_rule": {
+    "images": 24,
+    "images_with_a_drawn_concept": 8,
+    "upper_95": 0.521,
+    "shown": [
+      "landforms.badlands",
+      "landforms.butte"
+    ],
+    "category_reading": {
+      "member": 24
+    },
+    "broad_members": 24,
+    "reading": "recognized",
+    "broad_reading": "recognized",
+    "verdict": "outside the scope of this rule"
+  },
+  "category_rule": {
+    "concepts": 16,
+    "drawn_by_name": [
+      "landforms.natural-arch",
+      "landforms.butte",
+      "landforms.badlands",
+      "landforms.columnar-basalt",
+      "landforms.stratovolcano",
+      "landforms.crater-lake",
+      "landforms.sea-cave",
+      "landforms.waterfall",
+      "landforms.canyon",
+      "landforms.glacier",
+      "landforms.stalactites",
+      "landforms.lava-tube",
+      "landforms.sand-dunes"
+    ],
+    "not_drawn_by_name": {},
+    "generic_images": 24,
+    "generic_clear": {
+      "landforms.butte": 8,
+      "landforms.badlands": 2
+    },
+    "generic_possible_only": {
+      "landforms.butte": 13,
+      "landforms.columnar-basalt": 6,
+      "landforms.badlands": 2
+    },
+    "generic_labels_of_drawn_concepts": 10,
+    "shown_by_default": [
+      "landforms.butte",
+      "landforms.badlands"
+    ],
+    "never_shown_upper_95": 0.117,
+    "even_reference": {
+      "mean": 7.2,
+      "lower_2.5_percent": 5.0,
+      "share_at_or_below_observed": 0.0
+    },
+    "decision": "gap supported"
+  }
+}

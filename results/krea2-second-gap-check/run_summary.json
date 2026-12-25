@@ -1,0 +1,20 @@
+{
+  "run_id": "krea2-baseline.second-gap-check.turbo-native",
+  "images": 80,
+  "by_condition": {
+    "generic/bare": {
+      "ok": 24,
+      "failed": 0
+    },
+    "explicit/in-category": {
+      "ok": 32,
+      "failed": 0
+    },
+    "generic_paraphrase/bare": {
+      "ok": 24,
+      "failed": 0
+    }
+  },
+  "median_seconds_per_image": 6.063,
+  "total_generation_seconds": 485.5
+}
