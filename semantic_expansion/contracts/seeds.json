@@ -128,6 +128,16 @@
     },
     {
       "first": 2110,
+      "last": 2110,
+      "purpose": "development",
+      "status": "used",
+      "experiments": [
+        "krea2-semantic-slots"
+      ],
+      "note": "Wider image test with rebuilt states, 45 images. It repeats 2108 and 2109 for 10 paired controls."
+    },
+    {
+      "first": 2111,
       "last": 2119,
       "purpose": "development",
       "status": "reserved",

@@ -150,8 +150,8 @@ A control can be weak and damaging at once. One label such as `weak` that replac
 | 2048 to 2099 | Confirmatory | Reserved for later tests |
 | 2100 to 2103 | Calibration | Reserved for Stage 0 setup and strength |
 | 2104 to 2107 | Development | Used by the encoder-layer test of semantic slots |
-| 2108 to 2109 | Development | Used by the image test with rebuilt states |
-| 2110 to 2119 | Development | Reserved for semantic slots |
+| 2108 to 2110 | Development | Used by the image tests with rebuilt states |
+| 2111 to 2119 | Development | Reserved for semantic slots |
 | 2120 to 2199 | Development | Reserved for later runs |
 | 3000 to 3127 | Held-out | Reserved for one frozen candidate |
 
