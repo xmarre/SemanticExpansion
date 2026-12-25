@@ -8,6 +8,8 @@ No model was run and nothing was trained. The analysis uses committed answers, t
 
 541 pairs of a category and a kind were read without the arm: 100 unseen categories (50 near, 50 far), one draw of the flow for each. The "kind" is the nearest stored kind that was not read after the tested prompt. It is **not** what an image would show.
 
+**Later finding:** this judgment is unfair to answers outside the training kinds. With [neutral references](../results/krea2-neutral-references.md), the nearest kind of the linear map is valid in 85% instead of 40% of another 60 categories. The present flow stays at 26%.
+
 | Relation of the nearest kind, of 100 | Flow, before the reader | Flow, after the reader | Linear map, before | Linear map, after | Copy of a near training list | Flow, other prompt |
 |---|---:|---:|---:|---:|---:|---:|
 | **Valid subordinate kind** | 24 | 21 | **51** | 34 | 18 | 0 |

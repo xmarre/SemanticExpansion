@@ -1,0 +1,4715 @@
+{
+ "sources": {
+  "all": {
+   "present flow": {
+    "valid": [
+     0.263,
+     0.183,
+     0.35
+    ],
+    "sibling": [
+     0.42,
+     0.327,
+     0.517
+    ],
+    "contradiction": [
+     0.05,
+     0.01,
+     0.103
+    ],
+    "associated": [
+     0.087,
+     0.033,
+     0.153
+    ],
+    "unrelated": [
+     0.18,
+     0.107,
+     0.26
+    ],
+    "different valid kinds": [
+     0.983,
+     0.683,
+     1.3
+    ],
+    "different kinds": [
+     4.117,
+     3.883,
+     4.333
+    ],
+    "share of the most frequent kind": [
+     0.37,
+     0.327,
+     0.417
+    ],
+    "trained": [
+     0.84,
+     0.793,
+     0.883
+    ],
+    "valid and never trained": [
+     0.057,
+     0.03,
+     0.083
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.293,
+     0.227,
+     0.363
+    ],
+    "before: valid": [
+     0.273,
+     0.183,
+     0.367
+    ],
+    "before: unrelated": [
+     0.15,
+     0.087,
+     0.223
+    ],
+    "before: different valid kinds": [
+     0.95,
+     0.65,
+     1.283
+    ],
+    "before: kind stored after several categories": [
+     0.343,
+     0.27,
+     0.42
+    ],
+    "same kind as before": [
+     0.477,
+     0.41,
+     0.54
+    ]
+   },
+   "residual flow": {
+    "valid": [
+     0.54,
+     0.45,
+     0.627
+    ],
+    "sibling": [
+     0.313,
+     0.233,
+     0.4
+    ],
+    "contradiction": [
+     0.047,
+     0.013,
+     0.09
+    ],
+    "associated": [
+     0.057,
+     0.023,
+     0.093
+    ],
+    "unrelated": [
+     0.043,
+     0.013,
+     0.08
+    ],
+    "different valid kinds": [
+     1.6,
+     1.317,
+     1.867
+    ],
+    "different kinds": [
+     3.4,
+     3.117,
+     3.683
+    ],
+    "share of the most frequent kind": [
+     0.49,
+     0.437,
+     0.547
+    ],
+    "trained": [
+     0.527,
+     0.433,
+     0.62
+    ],
+    "valid and never trained": [
+     0.38,
+     0.29,
+     0.47
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.187,
+     0.13,
+     0.25
+    ],
+    "before: valid": [
+     0.313,
+     0.223,
+     0.407
+    ],
+    "before: unrelated": [
+     0.06,
+     0.027,
+     0.1
+    ],
+    "before: different valid kinds": [
+     0.95,
+     0.667,
+     1.267
+    ],
+    "before: kind stored after several categories": [
+     0.31,
+     0.23,
+     0.397
+    ],
+    "same kind as before": [
+     0.3,
+     0.233,
+     0.37
+    ]
+   },
+   "present flow, last": {
+    "valid": [
+     0.263,
+     0.183,
+     0.35
+    ],
+    "sibling": [
+     0.42,
+     0.327,
+     0.517
+    ],
+    "contradiction": [
+     0.05,
+     0.01,
+     0.103
+    ],
+    "associated": [
+     0.087,
+     0.033,
+     0.153
+    ],
+    "unrelated": [
+     0.18,
+     0.107,
+     0.26
+    ],
+    "different valid kinds": [
+     0.983,
+     0.683,
+     1.3
+    ],
+    "different kinds": [
+     4.117,
+     3.883,
+     4.333
+    ],
+    "share of the most frequent kind": [
+     0.37,
+     0.327,
+     0.417
+    ],
+    "trained": [
+     0.84,
+     0.793,
+     0.883
+    ],
+    "valid and never trained": [
+     0.057,
+     0.03,
+     0.083
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.293,
+     0.227,
+     0.363
+    ],
+    "before: valid": [
+     0.273,
+     0.183,
+     0.367
+    ],
+    "before: unrelated": [
+     0.15,
+     0.087,
+     0.223
+    ],
+    "before: different valid kinds": [
+     0.95,
+     0.65,
+     1.283
+    ],
+    "before: kind stored after several categories": [
+     0.343,
+     0.27,
+     0.42
+    ],
+    "same kind as before": [
+     0.477,
+     0.41,
+     0.54
+    ]
+   },
+   "residual flow, last": {
+    "valid": [
+     0.557,
+     0.467,
+     0.647
+    ],
+    "sibling": [
+     0.297,
+     0.217,
+     0.383
+    ],
+    "contradiction": [
+     0.047,
+     0.013,
+     0.09
+    ],
+    "associated": [
+     0.06,
+     0.027,
+     0.097
+    ],
+    "unrelated": [
+     0.04,
+     0.013,
+     0.073
+    ],
+    "different valid kinds": [
+     1.6,
+     1.333,
+     1.867
+    ],
+    "different kinds": [
+     3.35,
+     3.067,
+     3.617
+    ],
+    "share of the most frequent kind": [
+     0.493,
+     0.44,
+     0.547
+    ],
+    "trained": [
+     0.517,
+     0.42,
+     0.613
+    ],
+    "valid and never trained": [
+     0.393,
+     0.3,
+     0.49
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.19,
+     0.133,
+     0.253
+    ],
+    "before: valid": [
+     0.313,
+     0.223,
+     0.41
+    ],
+    "before: unrelated": [
+     0.06,
+     0.023,
+     0.103
+    ],
+    "before: different valid kinds": [
+     0.883,
+     0.617,
+     1.183
+    ],
+    "before: kind stored after several categories": [
+     0.313,
+     0.233,
+     0.4
+    ],
+    "same kind as before": [
+     0.293,
+     0.223,
+     0.37
+    ]
+   },
+   "present flow, strength 0.5": {
+    "valid": [
+     0.577,
+     0.477,
+     0.673
+    ],
+    "sibling": [
+     0.307,
+     0.223,
+     0.4
+    ],
+    "contradiction": [
+     0.063,
+     0.017,
+     0.127
+    ],
+    "associated": [
+     0.033,
+     0.003,
+     0.077
+    ],
+    "unrelated": [
+     0.02,
+     0.0,
+     0.053
+    ],
+    "different valid kinds": [
+     1.5,
+     1.217,
+     1.8
+    ],
+    "different kinds": [
+     2.783,
+     2.517,
+     3.05
+    ],
+    "share of the most frequent kind": [
+     0.593,
+     0.54,
+     0.647
+    ],
+    "trained": [
+     0.563,
+     0.467,
+     0.653
+    ],
+    "valid and never trained": [
+     0.373,
+     0.287,
+     0.467
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.197,
+     0.133,
+     0.267
+    ],
+    "before: valid": [
+     0.35,
+     0.247,
+     0.46
+    ],
+    "before: unrelated": [
+     0.033,
+     0.003,
+     0.073
+    ],
+    "before: different valid kinds": [
+     0.883,
+     0.617,
+     1.183
+    ],
+    "before: kind stored after several categories": [
+     0.327,
+     0.243,
+     0.417
+    ],
+    "same kind as before": [
+     0.33,
+     0.25,
+     0.407
+    ]
+   },
+   "present flow, strength 1.5": {
+    "valid": [
+     0.2,
+     0.127,
+     0.28
+    ],
+    "sibling": [
+     0.367,
+     0.277,
+     0.467
+    ],
+    "contradiction": [
+     0.047,
+     0.013,
+     0.097
+    ],
+    "associated": [
+     0.057,
+     0.02,
+     0.103
+    ],
+    "unrelated": [
+     0.33,
+     0.237,
+     0.43
+    ],
+    "different valid kinds": [
+     0.75,
+     0.483,
+     1.033
+    ],
+    "different kinds": [
+     4.433,
+     4.217,
+     4.617
+    ],
+    "share of the most frequent kind": [
+     0.313,
+     0.277,
+     0.357
+    ],
+    "trained": [
+     0.857,
+     0.817,
+     0.897
+    ],
+    "valid and never trained": [
+     0.02,
+     0.007,
+     0.037
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.317,
+     0.25,
+     0.393
+    ],
+    "before: valid": [
+     0.187,
+     0.11,
+     0.277
+    ],
+    "before: unrelated": [
+     0.167,
+     0.107,
+     0.233
+    ],
+    "before: different valid kinds": [
+     0.667,
+     0.4,
+     0.983
+    ],
+    "before: kind stored after several categories": [
+     0.407,
+     0.333,
+     0.487
+    ],
+    "same kind as before": [
+     0.543,
+     0.49,
+     0.597
+    ]
+   },
+   "residual flow, strength 0.5": {
+    "valid": [
+     0.707,
+     0.61,
+     0.797
+    ],
+    "sibling": [
+     0.2,
+     0.12,
+     0.287
+    ],
+    "contradiction": [
+     0.043,
+     0.01,
+     0.09
+    ],
+    "associated": [
+     0.03,
+     0.003,
+     0.067
+    ],
+    "unrelated": [
+     0.02,
+     0.0,
+     0.057
+    ],
+    "different valid kinds": [
+     1.3,
+     1.083,
+     1.517
+    ],
+    "different kinds": [
+     2.017,
+     1.8,
+     2.267
+    ],
+    "share of the most frequent kind": [
+     0.767,
+     0.717,
+     0.813
+    ],
+    "trained": [
+     0.413,
+     0.303,
+     0.523
+    ],
+    "valid and never trained": [
+     0.53,
+     0.42,
+     0.637
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.18,
+     0.103,
+     0.263
+    ],
+    "before: valid": [
+     0.413,
+     0.31,
+     0.523
+    ],
+    "before: unrelated": [
+     0.02,
+     0.003,
+     0.043
+    ],
+    "before: different valid kinds": [
+     0.85,
+     0.633,
+     1.1
+    ],
+    "before: kind stored after several categories": [
+     0.297,
+     0.203,
+     0.397
+    ],
+    "same kind as before": [
+     0.253,
+     0.177,
+     0.337
+    ]
+   },
+   "residual flow, strength 1.5": {
+    "valid": [
+     0.367,
+     0.29,
+     0.447
+    ],
+    "sibling": [
+     0.343,
+     0.267,
+     0.423
+    ],
+    "contradiction": [
+     0.043,
+     0.01,
+     0.09
+    ],
+    "associated": [
+     0.073,
+     0.037,
+     0.113
+    ],
+    "unrelated": [
+     0.173,
+     0.12,
+     0.233
+    ],
+    "different valid kinds": [
+     1.35,
+     1.067,
+     1.65
+    ],
+    "different kinds": [
+     4.217,
+     3.983,
+     4.417
+    ],
+    "share of the most frequent kind": [
+     0.34,
+     0.307,
+     0.377
+    ],
+    "trained": [
+     0.627,
+     0.557,
+     0.697
+    ],
+    "valid and never trained": [
+     0.227,
+     0.167,
+     0.29
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.207,
+     0.153,
+     0.267
+    ],
+    "before: valid": [
+     0.223,
+     0.143,
+     0.307
+    ],
+    "before: unrelated": [
+     0.07,
+     0.04,
+     0.103
+    ],
+    "before: different valid kinds": [
+     0.85,
+     0.567,
+     1.167
+    ],
+    "before: kind stored after several categories": [
+     0.3,
+     0.227,
+     0.377
+    ],
+    "same kind as before": [
+     0.333,
+     0.273,
+     0.39
+    ]
+   },
+   "random residual of the same angle": {
+    "valid": [
+     0.53,
+     0.45,
+     0.61
+    ],
+    "sibling": [
+     0.173,
+     0.12,
+     0.23
+    ],
+    "contradiction": [
+     0.037,
+     0.007,
+     0.08
+    ],
+    "associated": [
+     0.03,
+     0.01,
+     0.057
+    ],
+    "unrelated": [
+     0.23,
+     0.167,
+     0.293
+    ],
+    "different valid kinds": [
+     1.733,
+     1.483,
+     2.0
+    ],
+    "different kinds": [
+     3.933,
+     3.617,
+     4.217
+    ],
+    "share of the most frequent kind": [
+     0.4,
+     0.347,
+     0.46
+    ],
+    "trained": [
+     0.563,
+     0.48,
+     0.65
+    ],
+    "valid and never trained": [
+     0.39,
+     0.307,
+     0.473
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.003,
+     0.0,
+     0.01
+    ],
+    "kind stored after several categories": [
+     0.173,
+     0.123,
+     0.23
+    ],
+    "before: valid": [
+     0.243,
+     0.17,
+     0.327
+    ],
+    "before: unrelated": [
+     0.293,
+     0.23,
+     0.357
+    ],
+    "before: different valid kinds": [
+     0.917,
+     0.633,
+     1.233
+    ],
+    "before: kind stored after several categories": [
+     0.287,
+     0.217,
+     0.367
+    ],
+    "same kind as before": [
+     0.353,
+     0.293,
+     0.413
+    ]
+   },
+   "similarity to the linear map, width 10": {
+    "valid": [
+     0.667,
+     0.587,
+     0.743
+    ],
+    "sibling": [
+     0.23,
+     0.163,
+     0.297
+    ],
+    "contradiction": [
+     0.05,
+     0.013,
+     0.097
+    ],
+    "associated": [
+     0.03,
+     0.007,
+     0.06
+    ],
+    "unrelated": [
+     0.023,
+     0.007,
+     0.043
+    ],
+    "different valid kinds": [
+     2.083,
+     1.8,
+     2.383
+    ],
+    "different kinds": [
+     3.4,
+     3.15,
+     3.65
+    ],
+    "share of the most frequent kind": [
+     0.47,
+     0.427,
+     0.517
+    ],
+    "trained": [
+     0.43,
+     0.343,
+     0.517
+    ],
+    "valid and never trained": [
+     0.513,
+     0.43,
+     0.6
+    ],
+    "valid and clear": [
+     0.667,
+     0.587,
+     0.743
+    ],
+    "clear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "kind stored after several categories": [
+     0.137,
+     0.087,
+     0.19
+    ],
+    "before: valid": [
+     0.283,
+     0.203,
+     0.367
+    ],
+    "before: unrelated": [
+     0.033,
+     0.01,
+     0.06
+    ],
+    "before: different valid kinds": [
+     0.9,
+     0.65,
+     1.167
+    ],
+    "before: kind stored after several categories": [
+     0.23,
+     0.16,
+     0.31
+    ],
+    "same kind as before": [
+     0.173,
+     0.113,
+     0.233
+    ]
+   },
+   "linear map alone": {
+    "valid": [
+     0.85,
+     0.767,
+     0.933
+    ],
+    "sibling": [
+     0.1,
+     0.033,
+     0.183
+    ],
+    "contradiction": [
+     0.033,
+     0.0,
+     0.083
+    ],
+    "associated": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unrelated": [
+     0.017,
+     0.0,
+     0.05
+    ],
+    "different valid kinds": [
+     0.85,
+     0.767,
+     0.933
+    ],
+    "different kinds": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "share of the most frequent kind": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     0.317,
+     0.2,
+     0.433
+    ],
+    "valid and never trained": [
+     0.667,
+     0.55,
+     0.783
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.15,
+     0.067,
+     0.25
+    ],
+    "before: valid": [
+     0.4,
+     0.283,
+     0.517
+    ],
+    "before: unrelated": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "before: different valid kinds": [
+     0.4,
+     0.283,
+     0.517
+    ],
+    "before: kind stored after several categories": [
+     0.3,
+     0.183,
+     0.417
+    ],
+    "same kind as before": [
+     0.2,
+     0.1,
+     0.3
+    ]
+   },
+   "exact codes": {
+    "valid": [
+     0.97,
+     0.95,
+     0.987
+    ],
+    "sibling": [
+     0.017,
+     0.003,
+     0.03
+    ],
+    "contradiction": [
+     0.003,
+     0.0,
+     0.01
+    ],
+    "associated": [
+     0.01,
+     0.0,
+     0.023
+    ],
+    "unrelated": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     4.083,
+     3.883,
+     4.283
+    ],
+    "different kinds": [
+     4.233,
+     4.05,
+     4.417
+    ],
+    "share of the most frequent kind": [
+     0.333,
+     0.303,
+     0.363
+    ],
+    "trained": [
+     0.113,
+     0.073,
+     0.157
+    ],
+    "valid and never trained": [
+     0.87,
+     0.83,
+     0.91
+    ],
+    "valid and clear": [
+     0.763,
+     0.71,
+     0.813
+    ],
+    "clear": [
+     0.787,
+     0.737,
+     0.837
+    ],
+    "kind stored after several categories": [
+     0.167,
+     0.117,
+     0.217
+    ],
+    "before: valid": [
+     0.45,
+     0.363,
+     0.537
+    ],
+    "before: unrelated": [
+     0.077,
+     0.04,
+     0.117
+    ],
+    "before: different valid kinds": [
+     1.717,
+     1.383,
+     2.083
+    ],
+    "before: kind stored after several categories": [
+     0.333,
+     0.26,
+     0.41
+    ],
+    "same kind as before": [
+     0.183,
+     0.133,
+     0.24
+    ]
+   }
+  },
+  "near": {
+   "present flow": {
+    "valid": [
+     0.347,
+     0.22,
+     0.48
+    ],
+    "sibling": [
+     0.447,
+     0.32,
+     0.58
+    ],
+    "contradiction": [
+     0.067,
+     0.0,
+     0.153
+    ],
+    "associated": [
+     0.06,
+     0.0,
+     0.147
+    ],
+    "unrelated": [
+     0.08,
+     0.013,
+     0.167
+    ],
+    "different valid kinds": [
+     1.133,
+     0.7,
+     1.6
+    ],
+    "different kinds": [
+     3.967,
+     3.633,
+     4.267
+    ],
+    "share of the most frequent kind": [
+     0.4,
+     0.34,
+     0.46
+    ],
+    "trained": [
+     0.88,
+     0.82,
+     0.933
+    ],
+    "valid and never trained": [
+     0.047,
+     0.013,
+     0.093
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.353,
+     0.247,
+     0.46
+    ],
+    "before: valid": [
+     0.36,
+     0.227,
+     0.5
+    ],
+    "before: unrelated": [
+     0.047,
+     0.0,
+     0.113
+    ],
+    "before: different valid kinds": [
+     1.2,
+     0.767,
+     1.667
+    ],
+    "before: kind stored after several categories": [
+     0.427,
+     0.313,
+     0.54
+    ],
+    "same kind as before": [
+     0.587,
+     0.513,
+     0.66
+    ]
+   },
+   "residual flow": {
+    "valid": [
+     0.493,
+     0.373,
+     0.613
+    ],
+    "sibling": [
+     0.333,
+     0.22,
+     0.46
+    ],
+    "contradiction": [
+     0.073,
+     0.013,
+     0.153
+    ],
+    "associated": [
+     0.047,
+     0.007,
+     0.1
+    ],
+    "unrelated": [
+     0.053,
+     0.013,
+     0.113
+    ],
+    "different valid kinds": [
+     1.667,
+     1.267,
+     2.1
+    ],
+    "different kinds": [
+     3.667,
+     3.267,
+     4.033
+    ],
+    "share of the most frequent kind": [
+     0.433,
+     0.367,
+     0.507
+    ],
+    "trained": [
+     0.713,
+     0.607,
+     0.813
+    ],
+    "valid and never trained": [
+     0.24,
+     0.14,
+     0.347
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.213,
+     0.127,
+     0.307
+    ],
+    "before: valid": [
+     0.347,
+     0.22,
+     0.48
+    ],
+    "before: unrelated": [
+     0.02,
+     0.0,
+     0.047
+    ],
+    "before: different valid kinds": [
+     1.067,
+     0.667,
+     1.5
+    ],
+    "before: kind stored after several categories": [
+     0.38,
+     0.26,
+     0.5
+    ],
+    "same kind as before": [
+     0.367,
+     0.273,
+     0.453
+    ]
+   },
+   "present flow, last": {
+    "valid": [
+     0.347,
+     0.22,
+     0.48
+    ],
+    "sibling": [
+     0.447,
+     0.32,
+     0.58
+    ],
+    "contradiction": [
+     0.067,
+     0.0,
+     0.153
+    ],
+    "associated": [
+     0.06,
+     0.0,
+     0.147
+    ],
+    "unrelated": [
+     0.08,
+     0.013,
+     0.167
+    ],
+    "different valid kinds": [
+     1.133,
+     0.7,
+     1.6
+    ],
+    "different kinds": [
+     3.967,
+     3.633,
+     4.267
+    ],
+    "share of the most frequent kind": [
+     0.4,
+     0.34,
+     0.46
+    ],
+    "trained": [
+     0.88,
+     0.82,
+     0.933
+    ],
+    "valid and never trained": [
+     0.047,
+     0.013,
+     0.093
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.353,
+     0.247,
+     0.46
+    ],
+    "before: valid": [
+     0.36,
+     0.227,
+     0.5
+    ],
+    "before: unrelated": [
+     0.047,
+     0.0,
+     0.113
+    ],
+    "before: different valid kinds": [
+     1.2,
+     0.767,
+     1.667
+    ],
+    "before: kind stored after several categories": [
+     0.427,
+     0.313,
+     0.54
+    ],
+    "same kind as before": [
+     0.587,
+     0.513,
+     0.66
+    ]
+   },
+   "residual flow, last": {
+    "valid": [
+     0.493,
+     0.373,
+     0.613
+    ],
+    "sibling": [
+     0.327,
+     0.213,
+     0.453
+    ],
+    "contradiction": [
+     0.073,
+     0.013,
+     0.153
+    ],
+    "associated": [
+     0.053,
+     0.013,
+     0.107
+    ],
+    "unrelated": [
+     0.053,
+     0.013,
+     0.113
+    ],
+    "different valid kinds": [
+     1.6,
+     1.2,
+     2.0
+    ],
+    "different kinds": [
+     3.667,
+     3.267,
+     4.067
+    ],
+    "share of the most frequent kind": [
+     0.433,
+     0.367,
+     0.507
+    ],
+    "trained": [
+     0.72,
+     0.613,
+     0.82
+    ],
+    "valid and never trained": [
+     0.233,
+     0.14,
+     0.34
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.22,
+     0.133,
+     0.313
+    ],
+    "before: valid": [
+     0.347,
+     0.22,
+     0.48
+    ],
+    "before: unrelated": [
+     0.02,
+     0.0,
+     0.047
+    ],
+    "before: different valid kinds": [
+     1.033,
+     0.667,
+     1.467
+    ],
+    "before: kind stored after several categories": [
+     0.38,
+     0.26,
+     0.507
+    ],
+    "same kind as before": [
+     0.36,
+     0.267,
+     0.447
+    ]
+   },
+   "present flow, strength 0.5": {
+    "valid": [
+     0.527,
+     0.387,
+     0.66
+    ],
+    "sibling": [
+     0.327,
+     0.2,
+     0.46
+    ],
+    "contradiction": [
+     0.087,
+     0.007,
+     0.173
+    ],
+    "associated": [
+     0.027,
+     0.0,
+     0.073
+    ],
+    "unrelated": [
+     0.033,
+     0.0,
+     0.093
+    ],
+    "different valid kinds": [
+     1.333,
+     0.967,
+     1.733
+    ],
+    "different kinds": [
+     2.833,
+     2.433,
+     3.233
+    ],
+    "share of the most frequent kind": [
+     0.587,
+     0.507,
+     0.667
+    ],
+    "trained": [
+     0.7,
+     0.593,
+     0.8
+    ],
+    "valid and never trained": [
+     0.26,
+     0.16,
+     0.367
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.24,
+     0.147,
+     0.34
+    ],
+    "before: valid": [
+     0.413,
+     0.26,
+     0.567
+    ],
+    "before: unrelated": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "before: different valid kinds": [
+     0.967,
+     0.6,
+     1.367
+    ],
+    "before: kind stored after several categories": [
+     0.38,
+     0.253,
+     0.513
+    ],
+    "same kind as before": [
+     0.413,
+     0.307,
+     0.52
+    ]
+   },
+   "present flow, strength 1.5": {
+    "valid": [
+     0.3,
+     0.18,
+     0.427
+    ],
+    "sibling": [
+     0.433,
+     0.3,
+     0.567
+    ],
+    "contradiction": [
+     0.08,
+     0.013,
+     0.167
+    ],
+    "associated": [
+     0.06,
+     0.007,
+     0.14
+    ],
+    "unrelated": [
+     0.127,
+     0.04,
+     0.24
+    ],
+    "different valid kinds": [
+     1.033,
+     0.633,
+     1.467
+    ],
+    "different kinds": [
+     4.2,
+     3.833,
+     4.533
+    ],
+    "share of the most frequent kind": [
+     0.36,
+     0.293,
+     0.433
+    ],
+    "trained": [
+     0.893,
+     0.847,
+     0.94
+    ],
+    "valid and never trained": [
+     0.013,
+     0.0,
+     0.033
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.38,
+     0.273,
+     0.493
+    ],
+    "before: valid": [
+     0.28,
+     0.16,
+     0.413
+    ],
+    "before: unrelated": [
+     0.053,
+     0.007,
+     0.12
+    ],
+    "before: different valid kinds": [
+     0.933,
+     0.567,
+     1.333
+    ],
+    "before: kind stored after several categories": [
+     0.433,
+     0.32,
+     0.547
+    ],
+    "same kind as before": [
+     0.607,
+     0.547,
+     0.673
+    ]
+   },
+   "residual flow, strength 0.5": {
+    "valid": [
+     0.66,
+     0.52,
+     0.8
+    ],
+    "sibling": [
+     0.22,
+     0.113,
+     0.347
+    ],
+    "contradiction": [
+     0.073,
+     0.007,
+     0.153
+    ],
+    "associated": [
+     0.013,
+     0.0,
+     0.04
+    ],
+    "unrelated": [
+     0.033,
+     0.0,
+     0.1
+    ],
+    "different valid kinds": [
+     1.2,
+     0.9,
+     1.5
+    ],
+    "different kinds": [
+     2.033,
+     1.767,
+     2.333
+    ],
+    "share of the most frequent kind": [
+     0.773,
+     0.707,
+     0.833
+    ],
+    "trained": [
+     0.547,
+     0.393,
+     0.693
+    ],
+    "valid and never trained": [
+     0.42,
+     0.273,
+     0.567
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.18,
+     0.08,
+     0.3
+    ],
+    "before: valid": [
+     0.433,
+     0.287,
+     0.58
+    ],
+    "before: unrelated": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "before: different valid kinds": [
+     0.933,
+     0.633,
+     1.233
+    ],
+    "before: kind stored after several categories": [
+     0.407,
+     0.267,
+     0.553
+    ],
+    "same kind as before": [
+     0.273,
+     0.173,
+     0.38
+    ]
+   },
+   "residual flow, strength 1.5": {
+    "valid": [
+     0.373,
+     0.267,
+     0.487
+    ],
+    "sibling": [
+     0.347,
+     0.24,
+     0.46
+    ],
+    "contradiction": [
+     0.067,
+     0.0,
+     0.153
+    ],
+    "associated": [
+     0.08,
+     0.02,
+     0.153
+    ],
+    "unrelated": [
+     0.133,
+     0.067,
+     0.213
+    ],
+    "different valid kinds": [
+     1.4,
+     1.0,
+     1.833
+    ],
+    "different kinds": [
+     4.2,
+     3.833,
+     4.533
+    ],
+    "share of the most frequent kind": [
+     0.34,
+     0.287,
+     0.4
+    ],
+    "trained": [
+     0.74,
+     0.653,
+     0.82
+    ],
+    "valid and never trained": [
+     0.16,
+     0.1,
+     0.227
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.26,
+     0.167,
+     0.353
+    ],
+    "before: valid": [
+     0.26,
+     0.153,
+     0.38
+    ],
+    "before: unrelated": [
+     0.047,
+     0.013,
+     0.087
+    ],
+    "before: different valid kinds": [
+     1.0,
+     0.6,
+     1.467
+    ],
+    "before: kind stored after several categories": [
+     0.367,
+     0.26,
+     0.467
+    ],
+    "same kind as before": [
+     0.427,
+     0.347,
+     0.5
+    ]
+   },
+   "random residual of the same angle": {
+    "valid": [
+     0.493,
+     0.38,
+     0.607
+    ],
+    "sibling": [
+     0.2,
+     0.127,
+     0.287
+    ],
+    "contradiction": [
+     0.06,
+     0.0,
+     0.14
+    ],
+    "associated": [
+     0.02,
+     0.0,
+     0.06
+    ],
+    "unrelated": [
+     0.227,
+     0.14,
+     0.32
+    ],
+    "different valid kinds": [
+     1.6,
+     1.233,
+     1.967
+    ],
+    "different kinds": [
+     3.9,
+     3.467,
+     4.333
+    ],
+    "share of the most frequent kind": [
+     0.413,
+     0.333,
+     0.5
+    ],
+    "trained": [
+     0.64,
+     0.52,
+     0.76
+    ],
+    "valid and never trained": [
+     0.327,
+     0.213,
+     0.453
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.167,
+     0.107,
+     0.233
+    ],
+    "before: valid": [
+     0.273,
+     0.167,
+     0.393
+    ],
+    "before: unrelated": [
+     0.247,
+     0.16,
+     0.347
+    ],
+    "before: different valid kinds": [
+     1.0,
+     0.6,
+     1.433
+    ],
+    "before: kind stored after several categories": [
+     0.32,
+     0.207,
+     0.447
+    ],
+    "same kind as before": [
+     0.347,
+     0.26,
+     0.44
+    ]
+   },
+   "similarity to the linear map, width 10": {
+    "valid": [
+     0.607,
+     0.493,
+     0.727
+    ],
+    "sibling": [
+     0.253,
+     0.16,
+     0.353
+    ],
+    "contradiction": [
+     0.087,
+     0.02,
+     0.167
+    ],
+    "associated": [
+     0.027,
+     0.0,
+     0.073
+    ],
+    "unrelated": [
+     0.027,
+     0.0,
+     0.06
+    ],
+    "different valid kinds": [
+     1.933,
+     1.533,
+     2.367
+    ],
+    "different kinds": [
+     3.467,
+     3.1,
+     3.8
+    ],
+    "share of the most frequent kind": [
+     0.447,
+     0.387,
+     0.513
+    ],
+    "trained": [
+     0.56,
+     0.447,
+     0.667
+    ],
+    "valid and never trained": [
+     0.413,
+     0.307,
+     0.527
+    ],
+    "valid and clear": [
+     0.607,
+     0.493,
+     0.727
+    ],
+    "clear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "kind stored after several categories": [
+     0.133,
+     0.073,
+     0.2
+    ],
+    "before: valid": [
+     0.3,
+     0.193,
+     0.407
+    ],
+    "before: unrelated": [
+     0.027,
+     0.0,
+     0.067
+    ],
+    "before: different valid kinds": [
+     0.933,
+     0.6,
+     1.267
+    ],
+    "before: kind stored after several categories": [
+     0.327,
+     0.207,
+     0.447
+    ],
+    "same kind as before": [
+     0.18,
+     0.107,
+     0.26
+    ]
+   },
+   "linear map alone": {
+    "valid": [
+     0.833,
+     0.7,
+     0.967
+    ],
+    "sibling": [
+     0.067,
+     0.0,
+     0.167
+    ],
+    "contradiction": [
+     0.067,
+     0.0,
+     0.167
+    ],
+    "associated": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unrelated": [
+     0.033,
+     0.0,
+     0.1
+    ],
+    "different valid kinds": [
+     0.833,
+     0.7,
+     0.967
+    ],
+    "different kinds": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "share of the most frequent kind": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     0.367,
+     0.2,
+     0.533
+    ],
+    "valid and never trained": [
+     0.633,
+     0.467,
+     0.8
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.1,
+     0.0,
+     0.233
+    ],
+    "before: valid": [
+     0.467,
+     0.3,
+     0.633
+    ],
+    "before: unrelated": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "before: different valid kinds": [
+     0.467,
+     0.3,
+     0.633
+    ],
+    "before: kind stored after several categories": [
+     0.433,
+     0.267,
+     0.6
+    ],
+    "same kind as before": [
+     0.2,
+     0.067,
+     0.333
+    ]
+   },
+   "exact codes": {
+    "valid": [
+     0.96,
+     0.927,
+     0.987
+    ],
+    "sibling": [
+     0.027,
+     0.007,
+     0.053
+    ],
+    "contradiction": [
+     0.007,
+     0.0,
+     0.02
+    ],
+    "associated": [
+     0.007,
+     0.0,
+     0.02
+    ],
+    "unrelated": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     4.067,
+     3.8,
+     4.333
+    ],
+    "different kinds": [
+     4.267,
+     4.0,
+     4.533
+    ],
+    "share of the most frequent kind": [
+     0.333,
+     0.287,
+     0.38
+    ],
+    "trained": [
+     0.14,
+     0.08,
+     0.207
+    ],
+    "valid and never trained": [
+     0.847,
+     0.787,
+     0.907
+    ],
+    "valid and clear": [
+     0.76,
+     0.68,
+     0.833
+    ],
+    "clear": [
+     0.787,
+     0.7,
+     0.867
+    ],
+    "kind stored after several categories": [
+     0.207,
+     0.133,
+     0.287
+    ],
+    "before: valid": [
+     0.467,
+     0.34,
+     0.593
+    ],
+    "before: unrelated": [
+     0.08,
+     0.033,
+     0.14
+    ],
+    "before: different valid kinds": [
+     1.833,
+     1.367,
+     2.333
+    ],
+    "before: kind stored after several categories": [
+     0.433,
+     0.347,
+     0.52
+    ],
+    "same kind as before": [
+     0.207,
+     0.133,
+     0.287
+    ]
+   }
+  },
+  "far": {
+   "present flow": {
+    "valid": [
+     0.18,
+     0.093,
+     0.287
+    ],
+    "sibling": [
+     0.393,
+     0.267,
+     0.527
+    ],
+    "contradiction": [
+     0.033,
+     0.0,
+     0.087
+    ],
+    "associated": [
+     0.113,
+     0.033,
+     0.22
+    ],
+    "unrelated": [
+     0.28,
+     0.16,
+     0.413
+    ],
+    "different valid kinds": [
+     0.833,
+     0.433,
+     1.333
+    ],
+    "different kinds": [
+     4.267,
+     3.933,
+     4.567
+    ],
+    "share of the most frequent kind": [
+     0.34,
+     0.28,
+     0.407
+    ],
+    "trained": [
+     0.8,
+     0.733,
+     0.867
+    ],
+    "valid and never trained": [
+     0.067,
+     0.033,
+     0.107
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.233,
+     0.16,
+     0.32
+    ],
+    "before: valid": [
+     0.187,
+     0.08,
+     0.313
+    ],
+    "before: unrelated": [
+     0.253,
+     0.147,
+     0.373
+    ],
+    "before: different valid kinds": [
+     0.7,
+     0.3,
+     1.167
+    ],
+    "before: kind stored after several categories": [
+     0.26,
+     0.187,
+     0.353
+    ],
+    "same kind as before": [
+     0.367,
+     0.273,
+     0.467
+    ]
+   },
+   "residual flow": {
+    "valid": [
+     0.587,
+     0.467,
+     0.707
+    ],
+    "sibling": [
+     0.293,
+     0.18,
+     0.413
+    ],
+    "contradiction": [
+     0.02,
+     0.0,
+     0.053
+    ],
+    "associated": [
+     0.067,
+     0.027,
+     0.113
+    ],
+    "unrelated": [
+     0.033,
+     0.0,
+     0.08
+    ],
+    "different valid kinds": [
+     1.533,
+     1.2,
+     1.9
+    ],
+    "different kinds": [
+     3.133,
+     2.733,
+     3.533
+    ],
+    "share of the most frequent kind": [
+     0.547,
+     0.467,
+     0.627
+    ],
+    "trained": [
+     0.34,
+     0.22,
+     0.467
+    ],
+    "valid and never trained": [
+     0.52,
+     0.393,
+     0.647
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.16,
+     0.093,
+     0.24
+    ],
+    "before: valid": [
+     0.28,
+     0.153,
+     0.42
+    ],
+    "before: unrelated": [
+     0.1,
+     0.04,
+     0.18
+    ],
+    "before: different valid kinds": [
+     0.833,
+     0.433,
+     1.3
+    ],
+    "before: kind stored after several categories": [
+     0.24,
+     0.147,
+     0.347
+    ],
+    "same kind as before": [
+     0.233,
+     0.14,
+     0.327
+    ]
+   },
+   "present flow, last": {
+    "valid": [
+     0.18,
+     0.093,
+     0.287
+    ],
+    "sibling": [
+     0.393,
+     0.267,
+     0.527
+    ],
+    "contradiction": [
+     0.033,
+     0.0,
+     0.087
+    ],
+    "associated": [
+     0.113,
+     0.033,
+     0.22
+    ],
+    "unrelated": [
+     0.28,
+     0.16,
+     0.413
+    ],
+    "different valid kinds": [
+     0.833,
+     0.433,
+     1.333
+    ],
+    "different kinds": [
+     4.267,
+     3.933,
+     4.567
+    ],
+    "share of the most frequent kind": [
+     0.34,
+     0.28,
+     0.407
+    ],
+    "trained": [
+     0.8,
+     0.733,
+     0.867
+    ],
+    "valid and never trained": [
+     0.067,
+     0.033,
+     0.107
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.233,
+     0.16,
+     0.32
+    ],
+    "before: valid": [
+     0.187,
+     0.08,
+     0.313
+    ],
+    "before: unrelated": [
+     0.253,
+     0.147,
+     0.373
+    ],
+    "before: different valid kinds": [
+     0.7,
+     0.3,
+     1.167
+    ],
+    "before: kind stored after several categories": [
+     0.26,
+     0.187,
+     0.353
+    ],
+    "same kind as before": [
+     0.367,
+     0.273,
+     0.467
+    ]
+   },
+   "residual flow, last": {
+    "valid": [
+     0.62,
+     0.493,
+     0.74
+    ],
+    "sibling": [
+     0.267,
+     0.16,
+     0.38
+    ],
+    "contradiction": [
+     0.02,
+     0.0,
+     0.053
+    ],
+    "associated": [
+     0.067,
+     0.027,
+     0.113
+    ],
+    "unrelated": [
+     0.027,
+     0.0,
+     0.06
+    ],
+    "different valid kinds": [
+     1.6,
+     1.267,
+     1.933
+    ],
+    "different kinds": [
+     3.033,
+     2.667,
+     3.367
+    ],
+    "share of the most frequent kind": [
+     0.553,
+     0.48,
+     0.627
+    ],
+    "trained": [
+     0.313,
+     0.193,
+     0.44
+    ],
+    "valid and never trained": [
+     0.553,
+     0.42,
+     0.687
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.16,
+     0.087,
+     0.24
+    ],
+    "before: valid": [
+     0.28,
+     0.153,
+     0.427
+    ],
+    "before: unrelated": [
+     0.1,
+     0.033,
+     0.18
+    ],
+    "before: different valid kinds": [
+     0.733,
+     0.367,
+     1.167
+    ],
+    "before: kind stored after several categories": [
+     0.247,
+     0.147,
+     0.353
+    ],
+    "same kind as before": [
+     0.227,
+     0.127,
+     0.333
+    ]
+   },
+   "present flow, strength 0.5": {
+    "valid": [
+     0.627,
+     0.48,
+     0.76
+    ],
+    "sibling": [
+     0.287,
+     0.173,
+     0.42
+    ],
+    "contradiction": [
+     0.04,
+     0.0,
+     0.113
+    ],
+    "associated": [
+     0.04,
+     0.0,
+     0.113
+    ],
+    "unrelated": [
+     0.007,
+     0.0,
+     0.02
+    ],
+    "different valid kinds": [
+     1.667,
+     1.233,
+     2.1
+    ],
+    "different kinds": [
+     2.733,
+     2.367,
+     3.067
+    ],
+    "share of the most frequent kind": [
+     0.6,
+     0.533,
+     0.673
+    ],
+    "trained": [
+     0.427,
+     0.287,
+     0.58
+    ],
+    "valid and never trained": [
+     0.487,
+     0.34,
+     0.627
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.153,
+     0.073,
+     0.247
+    ],
+    "before: valid": [
+     0.287,
+     0.153,
+     0.447
+    ],
+    "before: unrelated": [
+     0.067,
+     0.007,
+     0.147
+    ],
+    "before: different valid kinds": [
+     0.8,
+     0.4,
+     1.233
+    ],
+    "before: kind stored after several categories": [
+     0.273,
+     0.173,
+     0.393
+    ],
+    "same kind as before": [
+     0.247,
+     0.147,
+     0.36
+    ]
+   },
+   "present flow, strength 1.5": {
+    "valid": [
+     0.1,
+     0.033,
+     0.187
+    ],
+    "sibling": [
+     0.3,
+     0.18,
+     0.433
+    ],
+    "contradiction": [
+     0.013,
+     0.0,
+     0.033
+    ],
+    "associated": [
+     0.053,
+     0.007,
+     0.113
+    ],
+    "unrelated": [
+     0.533,
+     0.393,
+     0.667
+    ],
+    "different valid kinds": [
+     0.467,
+     0.167,
+     0.867
+    ],
+    "different kinds": [
+     4.667,
+     4.467,
+     4.833
+    ],
+    "share of the most frequent kind": [
+     0.267,
+     0.233,
+     0.307
+    ],
+    "trained": [
+     0.82,
+     0.76,
+     0.88
+    ],
+    "valid and never trained": [
+     0.027,
+     0.007,
+     0.053
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.253,
+     0.18,
+     0.333
+    ],
+    "before: valid": [
+     0.093,
+     0.007,
+     0.2
+    ],
+    "before: unrelated": [
+     0.28,
+     0.187,
+     0.38
+    ],
+    "before: different valid kinds": [
+     0.4,
+     0.033,
+     0.867
+    ],
+    "before: kind stored after several categories": [
+     0.38,
+     0.287,
+     0.473
+    ],
+    "same kind as before": [
+     0.48,
+     0.4,
+     0.56
+    ]
+   },
+   "residual flow, strength 0.5": {
+    "valid": [
+     0.753,
+     0.627,
+     0.867
+    ],
+    "sibling": [
+     0.18,
+     0.073,
+     0.3
+    ],
+    "contradiction": [
+     0.013,
+     0.0,
+     0.033
+    ],
+    "associated": [
+     0.047,
+     0.0,
+     0.107
+    ],
+    "unrelated": [
+     0.007,
+     0.0,
+     0.02
+    ],
+    "different valid kinds": [
+     1.4,
+     1.1,
+     1.733
+    ],
+    "different kinds": [
+     2.0,
+     1.667,
+     2.4
+    ],
+    "share of the most frequent kind": [
+     0.76,
+     0.68,
+     0.833
+    ],
+    "trained": [
+     0.28,
+     0.147,
+     0.433
+    ],
+    "valid and never trained": [
+     0.64,
+     0.487,
+     0.78
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.18,
+     0.073,
+     0.307
+    ],
+    "before: valid": [
+     0.393,
+     0.24,
+     0.553
+    ],
+    "before: unrelated": [
+     0.04,
+     0.007,
+     0.08
+    ],
+    "before: different valid kinds": [
+     0.767,
+     0.433,
+     1.133
+    ],
+    "before: kind stored after several categories": [
+     0.187,
+     0.087,
+     0.3
+    ],
+    "same kind as before": [
+     0.233,
+     0.113,
+     0.367
+    ]
+   },
+   "residual flow, strength 1.5": {
+    "valid": [
+     0.36,
+     0.253,
+     0.467
+    ],
+    "sibling": [
+     0.34,
+     0.233,
+     0.453
+    ],
+    "contradiction": [
+     0.02,
+     0.0,
+     0.04
+    ],
+    "associated": [
+     0.067,
+     0.033,
+     0.107
+    ],
+    "unrelated": [
+     0.213,
+     0.14,
+     0.3
+    ],
+    "different valid kinds": [
+     1.3,
+     0.933,
+     1.667
+    ],
+    "different kinds": [
+     4.233,
+     3.933,
+     4.5
+    ],
+    "share of the most frequent kind": [
+     0.34,
+     0.293,
+     0.393
+    ],
+    "trained": [
+     0.513,
+     0.42,
+     0.607
+    ],
+    "valid and never trained": [
+     0.293,
+     0.2,
+     0.393
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.153,
+     0.093,
+     0.22
+    ],
+    "before: valid": [
+     0.187,
+     0.087,
+     0.3
+    ],
+    "before: unrelated": [
+     0.093,
+     0.047,
+     0.147
+    ],
+    "before: different valid kinds": [
+     0.7,
+     0.333,
+     1.1
+    ],
+    "before: kind stored after several categories": [
+     0.233,
+     0.147,
+     0.333
+    ],
+    "same kind as before": [
+     0.24,
+     0.167,
+     0.313
+    ]
+   },
+   "random residual of the same angle": {
+    "valid": [
+     0.567,
+     0.46,
+     0.673
+    ],
+    "sibling": [
+     0.147,
+     0.08,
+     0.233
+    ],
+    "contradiction": [
+     0.013,
+     0.0,
+     0.033
+    ],
+    "associated": [
+     0.04,
+     0.013,
+     0.067
+    ],
+    "unrelated": [
+     0.233,
+     0.147,
+     0.32
+    ],
+    "different valid kinds": [
+     1.867,
+     1.5,
+     2.233
+    ],
+    "different kinds": [
+     3.967,
+     3.533,
+     4.367
+    ],
+    "share of the most frequent kind": [
+     0.387,
+     0.313,
+     0.467
+    ],
+    "trained": [
+     0.487,
+     0.367,
+     0.607
+    ],
+    "valid and never trained": [
+     0.453,
+     0.347,
+     0.567
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.007,
+     0.0,
+     0.02
+    ],
+    "kind stored after several categories": [
+     0.18,
+     0.107,
+     0.267
+    ],
+    "before: valid": [
+     0.213,
+     0.113,
+     0.32
+    ],
+    "before: unrelated": [
+     0.34,
+     0.26,
+     0.42
+    ],
+    "before: different valid kinds": [
+     0.833,
+     0.433,
+     1.267
+    ],
+    "before: kind stored after several categories": [
+     0.253,
+     0.173,
+     0.347
+    ],
+    "same kind as before": [
+     0.36,
+     0.28,
+     0.44
+    ]
+   },
+   "similarity to the linear map, width 10": {
+    "valid": [
+     0.727,
+     0.62,
+     0.827
+    ],
+    "sibling": [
+     0.207,
+     0.12,
+     0.307
+    ],
+    "contradiction": [
+     0.013,
+     0.0,
+     0.04
+    ],
+    "associated": [
+     0.033,
+     0.007,
+     0.067
+    ],
+    "unrelated": [
+     0.02,
+     0.0,
+     0.04
+    ],
+    "different valid kinds": [
+     2.233,
+     1.833,
+     2.633
+    ],
+    "different kinds": [
+     3.333,
+     3.0,
+     3.667
+    ],
+    "share of the most frequent kind": [
+     0.493,
+     0.433,
+     0.56
+    ],
+    "trained": [
+     0.3,
+     0.187,
+     0.42
+    ],
+    "valid and never trained": [
+     0.613,
+     0.493,
+     0.727
+    ],
+    "valid and clear": [
+     0.727,
+     0.62,
+     0.827
+    ],
+    "clear": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "kind stored after several categories": [
+     0.14,
+     0.067,
+     0.227
+    ],
+    "before: valid": [
+     0.267,
+     0.147,
+     0.407
+    ],
+    "before: unrelated": [
+     0.04,
+     0.007,
+     0.087
+    ],
+    "before: different valid kinds": [
+     0.867,
+     0.467,
+     1.3
+    ],
+    "before: kind stored after several categories": [
+     0.133,
+     0.067,
+     0.207
+    ],
+    "same kind as before": [
+     0.167,
+     0.087,
+     0.26
+    ]
+   },
+   "linear map alone": {
+    "valid": [
+     0.867,
+     0.733,
+     0.967
+    ],
+    "sibling": [
+     0.133,
+     0.033,
+     0.267
+    ],
+    "contradiction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "associated": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unrelated": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.867,
+     0.733,
+     0.967
+    ],
+    "different kinds": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "share of the most frequent kind": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     0.267,
+     0.1,
+     0.433
+    ],
+    "valid and never trained": [
+     0.7,
+     0.533,
+     0.867
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind stored after several categories": [
+     0.2,
+     0.067,
+     0.367
+    ],
+    "before: valid": [
+     0.333,
+     0.167,
+     0.5
+    ],
+    "before: unrelated": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "before: different valid kinds": [
+     0.333,
+     0.167,
+     0.5
+    ],
+    "before: kind stored after several categories": [
+     0.167,
+     0.033,
+     0.3
+    ],
+    "same kind as before": [
+     0.2,
+     0.067,
+     0.367
+    ]
+   },
+   "exact codes": {
+    "valid": [
+     0.98,
+     0.953,
+     1.0
+    ],
+    "sibling": [
+     0.007,
+     0.0,
+     0.02
+    ],
+    "contradiction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "associated": [
+     0.013,
+     0.0,
+     0.033
+    ],
+    "unrelated": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     4.1,
+     3.833,
+     4.367
+    ],
+    "different kinds": [
+     4.2,
+     3.933,
+     4.433
+    ],
+    "share of the most frequent kind": [
+     0.333,
+     0.293,
+     0.373
+    ],
+    "trained": [
+     0.087,
+     0.04,
+     0.147
+    ],
+    "valid and never trained": [
+     0.893,
+     0.833,
+     0.947
+    ],
+    "valid and clear": [
+     0.767,
+     0.693,
+     0.833
+    ],
+    "clear": [
+     0.787,
+     0.72,
+     0.847
+    ],
+    "kind stored after several categories": [
+     0.127,
+     0.067,
+     0.193
+    ],
+    "before: valid": [
+     0.433,
+     0.307,
+     0.553
+    ],
+    "before: unrelated": [
+     0.073,
+     0.027,
+     0.127
+    ],
+    "before: different valid kinds": [
+     1.6,
+     1.133,
+     2.067
+    ],
+    "before: kind stored after several categories": [
+     0.233,
+     0.14,
+     0.347
+    ],
+    "same kind as before": [
+     0.16,
+     0.087,
+     0.24
+    ]
+   }
+  }
+ },
+ "differences": {
+  "all": {
+   "residual flow - present flow": {
+    "valid": [
+     0.277,
+     0.17,
+     0.38
+    ],
+    "before: valid": [
+     0.04,
+     -0.05,
+     0.13
+    ],
+    "different valid kinds": [
+     0.617,
+     0.283,
+     0.967
+    ],
+    "before: different valid kinds": [
+     0.0,
+     -0.3,
+     0.3
+    ],
+    "unrelated": [
+     -0.137,
+     -0.217,
+     -0.063
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "residual flow - random residual of the same angle": {
+    "valid": [
+     0.01,
+     -0.06,
+     0.08
+    ],
+    "before: valid": [
+     0.07,
+     0.007,
+     0.137
+    ],
+    "different valid kinds": [
+     -0.133,
+     -0.433,
+     0.167
+    ],
+    "before: different valid kinds": [
+     0.033,
+     -0.233,
+     0.317
+    ],
+    "unrelated": [
+     -0.187,
+     -0.25,
+     -0.127
+    ],
+    "clear": [
+     -0.003,
+     -0.01,
+     0.0
+    ]
+   },
+   "residual flow - similarity to the linear map, width 10": {
+    "valid": [
+     -0.127,
+     -0.2,
+     -0.057
+    ],
+    "before: valid": [
+     0.03,
+     -0.037,
+     0.097
+    ],
+    "different valid kinds": [
+     -0.483,
+     -0.833,
+     -0.15
+    ],
+    "before: different valid kinds": [
+     0.05,
+     -0.2,
+     0.317
+    ],
+    "unrelated": [
+     0.02,
+     -0.007,
+     0.05
+    ],
+    "clear": [
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   },
+   "present flow - similarity to the linear map, width 10": {
+    "valid": [
+     -0.403,
+     -0.493,
+     -0.313
+    ],
+    "before: valid": [
+     -0.01,
+     -0.08,
+     0.057
+    ],
+    "different valid kinds": [
+     -1.1,
+     -1.45,
+     -0.75
+    ],
+    "before: different valid kinds": [
+     0.05,
+     -0.2,
+     0.317
+    ],
+    "unrelated": [
+     0.157,
+     0.09,
+     0.233
+    ],
+    "clear": [
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   },
+   "residual flow - linear map alone": {
+    "valid": [
+     -0.31,
+     -0.41,
+     -0.21
+    ],
+    "before: valid": [
+     -0.087,
+     -0.19,
+     0.013
+    ],
+    "different valid kinds": [
+     0.75,
+     0.483,
+     1.033
+    ],
+    "before: different valid kinds": [
+     0.55,
+     0.3,
+     0.833
+    ],
+    "unrelated": [
+     0.027,
+     0.003,
+     0.057
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "residual flow, strength 0.5 - similarity to the linear map, width 10": {
+    "valid": [
+     0.04,
+     -0.033,
+     0.113
+    ],
+    "before: valid": [
+     0.13,
+     0.067,
+     0.203
+    ],
+    "different valid kinds": [
+     -0.783,
+     -1.05,
+     -0.517
+    ],
+    "before: different valid kinds": [
+     -0.05,
+     -0.233,
+     0.133
+    ],
+    "unrelated": [
+     -0.003,
+     -0.023,
+     0.023
+    ],
+    "clear": [
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   },
+   "residual flow, strength 0.5 - residual flow": {
+    "valid": [
+     0.167,
+     0.097,
+     0.237
+    ],
+    "before: valid": [
+     0.1,
+     0.04,
+     0.163
+    ],
+    "different valid kinds": [
+     -0.3,
+     -0.567,
+     -0.017
+    ],
+    "before: different valid kinds": [
+     -0.1,
+     -0.317,
+     0.1
+    ],
+    "unrelated": [
+     -0.023,
+     -0.05,
+     -0.003
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "exact codes - residual flow": {
+    "valid": [
+     0.43,
+     0.34,
+     0.523
+    ],
+    "before: valid": [
+     0.137,
+     0.037,
+     0.24
+    ],
+    "different valid kinds": [
+     2.483,
+     2.15,
+     2.833
+    ],
+    "before: different valid kinds": [
+     0.767,
+     0.4,
+     1.133
+    ],
+    "unrelated": [
+     -0.043,
+     -0.08,
+     -0.013
+    ],
+    "clear": [
+     0.787,
+     0.737,
+     0.837
+    ]
+   },
+   "exact codes - present flow": {
+    "valid": [
+     0.707,
+     0.62,
+     0.787
+    ],
+    "before: valid": [
+     0.177,
+     0.067,
+     0.287
+    ],
+    "different valid kinds": [
+     3.1,
+     2.75,
+     3.45
+    ],
+    "before: different valid kinds": [
+     0.767,
+     0.383,
+     1.15
+    ],
+    "unrelated": [
+     -0.18,
+     -0.26,
+     -0.107
+    ],
+    "clear": [
+     0.787,
+     0.737,
+     0.837
+    ]
+   },
+   "exact codes - similarity to the linear map, width 10": {
+    "valid": [
+     0.303,
+     0.227,
+     0.38
+    ],
+    "before: valid": [
+     0.167,
+     0.07,
+     0.263
+    ],
+    "different valid kinds": [
+     2.0,
+     1.667,
+     2.317
+    ],
+    "before: different valid kinds": [
+     0.817,
+     0.483,
+     1.167
+    ],
+    "unrelated": [
+     -0.023,
+     -0.043,
+     -0.007
+    ],
+    "clear": [
+     -0.213,
+     -0.263,
+     -0.163
+    ]
+   },
+   "exact codes - linear map alone": {
+    "valid": [
+     0.12,
+     0.04,
+     0.207
+    ],
+    "before: valid": [
+     0.05,
+     -0.06,
+     0.157
+    ],
+    "different valid kinds": [
+     3.233,
+     3.033,
+     3.45
+    ],
+    "before: different valid kinds": [
+     1.317,
+     1.033,
+     1.65
+    ],
+    "unrelated": [
+     -0.017,
+     -0.05,
+     0.0
+    ],
+    "clear": [
+     0.787,
+     0.737,
+     0.837
+    ]
+   }
+  },
+  "near": {
+   "residual flow - present flow": {
+    "valid": [
+     0.147,
+     0.013,
+     0.287
+    ],
+    "before: valid": [
+     -0.013,
+     -0.14,
+     0.107
+    ],
+    "different valid kinds": [
+     0.533,
+     0.1,
+     0.967
+    ],
+    "before: different valid kinds": [
+     -0.133,
+     -0.633,
+     0.333
+    ],
+    "unrelated": [
+     -0.027,
+     -0.093,
+     0.02
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "residual flow - random residual of the same angle": {
+    "valid": [
+     -0.0,
+     -0.107,
+     0.107
+    ],
+    "before: valid": [
+     0.073,
+     -0.033,
+     0.187
+    ],
+    "different valid kinds": [
+     0.067,
+     -0.333,
+     0.5
+    ],
+    "before: different valid kinds": [
+     0.067,
+     -0.333,
+     0.533
+    ],
+    "unrelated": [
+     -0.173,
+     -0.26,
+     -0.087
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "residual flow - similarity to the linear map, width 10": {
+    "valid": [
+     -0.113,
+     -0.227,
+     0.0
+    ],
+    "before: valid": [
+     0.047,
+     -0.04,
+     0.127
+    ],
+    "different valid kinds": [
+     -0.267,
+     -0.733,
+     0.233
+    ],
+    "before: different valid kinds": [
+     0.133,
+     -0.2,
+     0.467
+    ],
+    "unrelated": [
+     0.027,
+     -0.013,
+     0.067
+    ],
+    "clear": [
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   },
+   "present flow - similarity to the linear map, width 10": {
+    "valid": [
+     -0.26,
+     -0.373,
+     -0.147
+    ],
+    "before: valid": [
+     0.06,
+     -0.033,
+     0.16
+    ],
+    "different valid kinds": [
+     -0.8,
+     -1.233,
+     -0.367
+    ],
+    "before: different valid kinds": [
+     0.267,
+     -0.067,
+     0.633
+    ],
+    "unrelated": [
+     0.053,
+     -0.007,
+     0.127
+    ],
+    "clear": [
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   },
+   "residual flow - linear map alone": {
+    "valid": [
+     -0.34,
+     -0.487,
+     -0.18
+    ],
+    "before: valid": [
+     -0.12,
+     -0.267,
+     0.033
+    ],
+    "different valid kinds": [
+     0.833,
+     0.467,
+     1.267
+    ],
+    "before: different valid kinds": [
+     0.6,
+     0.233,
+     1.033
+    ],
+    "unrelated": [
+     0.02,
+     -0.007,
+     0.047
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "residual flow, strength 0.5 - similarity to the linear map, width 10": {
+    "valid": [
+     0.053,
+     -0.047,
+     0.16
+    ],
+    "before: valid": [
+     0.133,
+     0.033,
+     0.233
+    ],
+    "different valid kinds": [
+     -0.733,
+     -1.033,
+     -0.4
+    ],
+    "before: different valid kinds": [
+     0.0,
+     -0.267,
+     0.267
+    ],
+    "unrelated": [
+     0.007,
+     -0.027,
+     0.053
+    ],
+    "clear": [
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   },
+   "residual flow, strength 0.5 - residual flow": {
+    "valid": [
+     0.167,
+     0.053,
+     0.273
+    ],
+    "before: valid": [
+     0.087,
+     0.0,
+     0.173
+    ],
+    "different valid kinds": [
+     -0.467,
+     -0.867,
+     -0.133
+    ],
+    "before: different valid kinds": [
+     -0.133,
+     -0.467,
+     0.133
+    ],
+    "unrelated": [
+     -0.02,
+     -0.047,
+     0.007
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "exact codes - residual flow": {
+    "valid": [
+     0.467,
+     0.333,
+     0.593
+    ],
+    "before: valid": [
+     0.12,
+     -0.013,
+     0.26
+    ],
+    "different valid kinds": [
+     2.4,
+     1.9,
+     2.9
+    ],
+    "before: different valid kinds": [
+     0.767,
+     0.233,
+     1.3
+    ],
+    "unrelated": [
+     -0.053,
+     -0.113,
+     -0.013
+    ],
+    "clear": [
+     0.787,
+     0.7,
+     0.867
+    ]
+   },
+   "exact codes - present flow": {
+    "valid": [
+     0.613,
+     0.473,
+     0.747
+    ],
+    "before: valid": [
+     0.107,
+     -0.04,
+     0.26
+    ],
+    "different valid kinds": [
+     2.933,
+     2.467,
+     3.367
+    ],
+    "before: different valid kinds": [
+     0.633,
+     0.133,
+     1.1
+    ],
+    "unrelated": [
+     -0.08,
+     -0.167,
+     -0.013
+    ],
+    "clear": [
+     0.787,
+     0.7,
+     0.867
+    ]
+   },
+   "exact codes - similarity to the linear map, width 10": {
+    "valid": [
+     0.353,
+     0.233,
+     0.467
+    ],
+    "before: valid": [
+     0.167,
+     0.04,
+     0.293
+    ],
+    "different valid kinds": [
+     2.133,
+     1.667,
+     2.6
+    ],
+    "before: different valid kinds": [
+     0.9,
+     0.467,
+     1.367
+    ],
+    "unrelated": [
+     -0.027,
+     -0.06,
+     0.0
+    ],
+    "clear": [
+     -0.213,
+     -0.3,
+     -0.133
+    ]
+   },
+   "exact codes - linear map alone": {
+    "valid": [
+     0.127,
+     0.013,
+     0.26
+    ],
+    "before: valid": [
+     0.0,
+     -0.147,
+     0.153
+    ],
+    "different valid kinds": [
+     3.233,
+     2.967,
+     3.5
+    ],
+    "before: different valid kinds": [
+     1.367,
+     0.933,
+     1.833
+    ],
+    "unrelated": [
+     -0.033,
+     -0.1,
+     0.0
+    ],
+    "clear": [
+     0.787,
+     0.7,
+     0.867
+    ]
+   }
+  },
+  "far": {
+   "residual flow - present flow": {
+    "valid": [
+     0.407,
+     0.247,
+     0.553
+    ],
+    "before: valid": [
+     0.093,
+     -0.04,
+     0.227
+    ],
+    "different valid kinds": [
+     0.7,
+     0.167,
+     1.233
+    ],
+    "before: different valid kinds": [
+     0.133,
+     -0.233,
+     0.467
+    ],
+    "unrelated": [
+     -0.247,
+     -0.387,
+     -0.12
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "residual flow - random residual of the same angle": {
+    "valid": [
+     0.02,
+     -0.073,
+     0.113
+    ],
+    "before: valid": [
+     0.067,
+     -0.0,
+     0.147
+    ],
+    "different valid kinds": [
+     -0.333,
+     -0.733,
+     0.067
+    ],
+    "before: different valid kinds": [
+     0.0,
+     -0.333,
+     0.367
+    ],
+    "unrelated": [
+     -0.2,
+     -0.293,
+     -0.12
+    ],
+    "clear": [
+     -0.007,
+     -0.02,
+     0.0
+    ]
+   },
+   "residual flow - similarity to the linear map, width 10": {
+    "valid": [
+     -0.14,
+     -0.227,
+     -0.06
+    ],
+    "before: valid": [
+     0.013,
+     -0.093,
+     0.113
+    ],
+    "different valid kinds": [
+     -0.7,
+     -1.167,
+     -0.233
+    ],
+    "before: different valid kinds": [
+     -0.033,
+     -0.433,
+     0.333
+    ],
+    "unrelated": [
+     0.013,
+     -0.027,
+     0.067
+    ],
+    "clear": [
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   },
+   "present flow - similarity to the linear map, width 10": {
+    "valid": [
+     -0.547,
+     -0.667,
+     -0.42
+    ],
+    "before: valid": [
+     -0.08,
+     -0.167,
+     -0.013
+    ],
+    "different valid kinds": [
+     -1.4,
+     -1.9,
+     -0.833
+    ],
+    "before: different valid kinds": [
+     -0.167,
+     -0.533,
+     0.2
+    ],
+    "unrelated": [
+     0.26,
+     0.14,
+     0.387
+    ],
+    "clear": [
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   },
+   "residual flow - linear map alone": {
+    "valid": [
+     -0.28,
+     -0.42,
+     -0.153
+    ],
+    "before: valid": [
+     -0.053,
+     -0.187,
+     0.073
+    ],
+    "different valid kinds": [
+     0.667,
+     0.3,
+     1.033
+    ],
+    "before: different valid kinds": [
+     0.5,
+     0.2,
+     0.867
+    ],
+    "unrelated": [
+     0.033,
+     0.0,
+     0.08
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "residual flow, strength 0.5 - similarity to the linear map, width 10": {
+    "valid": [
+     0.027,
+     -0.073,
+     0.127
+    ],
+    "before: valid": [
+     0.127,
+     0.033,
+     0.227
+    ],
+    "different valid kinds": [
+     -0.833,
+     -1.233,
+     -0.4
+    ],
+    "before: different valid kinds": [
+     -0.1,
+     -0.367,
+     0.167
+    ],
+    "unrelated": [
+     -0.013,
+     -0.033,
+     0.0
+    ],
+    "clear": [
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   },
+   "residual flow, strength 0.5 - residual flow": {
+    "valid": [
+     0.167,
+     0.08,
+     0.26
+    ],
+    "before: valid": [
+     0.113,
+     0.033,
+     0.207
+    ],
+    "different valid kinds": [
+     -0.133,
+     -0.533,
+     0.3
+    ],
+    "before: different valid kinds": [
+     -0.067,
+     -0.333,
+     0.233
+    ],
+    "unrelated": [
+     -0.027,
+     -0.073,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "exact codes - residual flow": {
+    "valid": [
+     0.393,
+     0.267,
+     0.52
+    ],
+    "before: valid": [
+     0.153,
+     0.013,
+     0.293
+    ],
+    "different valid kinds": [
+     2.567,
+     2.133,
+     3.0
+    ],
+    "before: different valid kinds": [
+     0.767,
+     0.267,
+     1.3
+    ],
+    "unrelated": [
+     -0.033,
+     -0.08,
+     0.0
+    ],
+    "clear": [
+     0.787,
+     0.72,
+     0.847
+    ]
+   },
+   "exact codes - present flow": {
+    "valid": [
+     0.8,
+     0.7,
+     0.887
+    ],
+    "before: valid": [
+     0.247,
+     0.093,
+     0.393
+    ],
+    "different valid kinds": [
+     3.267,
+     2.667,
+     3.767
+    ],
+    "before: different valid kinds": [
+     0.9,
+     0.3,
+     1.467
+    ],
+    "unrelated": [
+     -0.28,
+     -0.413,
+     -0.16
+    ],
+    "clear": [
+     0.787,
+     0.72,
+     0.847
+    ]
+   },
+   "exact codes - similarity to the linear map, width 10": {
+    "valid": [
+     0.253,
+     0.153,
+     0.367
+    ],
+    "before: valid": [
+     0.167,
+     0.027,
+     0.313
+    ],
+    "different valid kinds": [
+     1.867,
+     1.4,
+     2.333
+    ],
+    "before: different valid kinds": [
+     0.733,
+     0.233,
+     1.233
+    ],
+    "unrelated": [
+     -0.02,
+     -0.04,
+     0.0
+    ],
+    "clear": [
+     -0.213,
+     -0.28,
+     -0.153
+    ]
+   },
+   "exact codes - linear map alone": {
+    "valid": [
+     0.113,
+     0.007,
+     0.247
+    ],
+    "before: valid": [
+     0.1,
+     -0.04,
+     0.253
+    ],
+    "different valid kinds": [
+     3.233,
+     2.9,
+     3.533
+    ],
+    "before: different valid kinds": [
+     1.267,
+     0.867,
+     1.7
+    ],
+    "unrelated": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.787,
+     0.72,
+     0.847
+    ]
+   }
+  }
+ },
+ "ranking": {
+  "all": {
+   "before: valid": [
+    "exact codes",
+    "residual flow, strength 0.5",
+    "linear map alone",
+    "present flow, strength 0.5",
+    "residual flow",
+    "residual flow, last",
+    "similarity to the linear map, width 10",
+    "present flow",
+    "present flow, last",
+    "random residual of the same angle",
+    "residual flow, strength 1.5",
+    "present flow, strength 1.5"
+   ],
+   "valid": [
+    "exact codes",
+    "linear map alone",
+    "residual flow, strength 0.5",
+    "similarity to the linear map, width 10",
+    "present flow, strength 0.5",
+    "residual flow, last",
+    "residual flow",
+    "random residual of the same angle",
+    "residual flow, strength 1.5",
+    "present flow",
+    "present flow, last",
+    "present flow, strength 1.5"
+   ],
+   "before: different valid kinds": [
+    "exact codes",
+    "present flow",
+    "residual flow",
+    "present flow, last",
+    "random residual of the same angle",
+    "similarity to the linear map, width 10",
+    "residual flow, last",
+    "present flow, strength 0.5",
+    "residual flow, strength 0.5",
+    "residual flow, strength 1.5",
+    "present flow, strength 1.5",
+    "linear map alone"
+   ],
+   "different valid kinds": [
+    "exact codes",
+    "similarity to the linear map, width 10",
+    "random residual of the same angle",
+    "residual flow",
+    "residual flow, last",
+    "present flow, strength 0.5",
+    "residual flow, strength 1.5",
+    "residual flow, strength 0.5",
+    "present flow",
+    "present flow, last",
+    "linear map alone",
+    "present flow, strength 1.5"
+   ]
+  },
+  "near": {
+   "before: valid": [
+    "linear map alone",
+    "exact codes",
+    "residual flow, strength 0.5",
+    "present flow, strength 0.5",
+    "present flow",
+    "present flow, last",
+    "residual flow",
+    "residual flow, last",
+    "similarity to the linear map, width 10",
+    "present flow, strength 1.5",
+    "random residual of the same angle",
+    "residual flow, strength 1.5"
+   ],
+   "valid": [
+    "exact codes",
+    "linear map alone",
+    "residual flow, strength 0.5",
+    "similarity to the linear map, width 10",
+    "present flow, strength 0.5",
+    "residual flow",
+    "residual flow, last",
+    "random residual of the same angle",
+    "residual flow, strength 1.5",
+    "present flow",
+    "present flow, last",
+    "present flow, strength 1.5"
+   ],
+   "before: different valid kinds": [
+    "exact codes",
+    "present flow",
+    "present flow, last",
+    "residual flow",
+    "residual flow, last",
+    "residual flow, strength 1.5",
+    "random residual of the same angle",
+    "present flow, strength 0.5",
+    "present flow, strength 1.5",
+    "residual flow, strength 0.5",
+    "similarity to the linear map, width 10",
+    "linear map alone"
+   ],
+   "different valid kinds": [
+    "exact codes",
+    "similarity to the linear map, width 10",
+    "residual flow",
+    "residual flow, last",
+    "random residual of the same angle",
+    "residual flow, strength 1.5",
+    "present flow, strength 0.5",
+    "residual flow, strength 0.5",
+    "present flow",
+    "present flow, last",
+    "present flow, strength 1.5",
+    "linear map alone"
+   ]
+  },
+  "far": {
+   "before: valid": [
+    "exact codes",
+    "residual flow, strength 0.5",
+    "linear map alone",
+    "present flow, strength 0.5",
+    "residual flow",
+    "residual flow, last",
+    "similarity to the linear map, width 10",
+    "random residual of the same angle",
+    "present flow",
+    "present flow, last",
+    "residual flow, strength 1.5",
+    "present flow, strength 1.5"
+   ],
+   "valid": [
+    "exact codes",
+    "linear map alone",
+    "residual flow, strength 0.5",
+    "similarity to the linear map, width 10",
+    "present flow, strength 0.5",
+    "residual flow, last",
+    "residual flow",
+    "random residual of the same angle",
+    "residual flow, strength 1.5",
+    "present flow",
+    "present flow, last",
+    "present flow, strength 1.5"
+   ],
+   "before: different valid kinds": [
+    "exact codes",
+    "similarity to the linear map, width 10",
+    "residual flow",
+    "random residual of the same angle",
+    "present flow, strength 0.5",
+    "residual flow, strength 0.5",
+    "residual flow, last",
+    "present flow",
+    "present flow, last",
+    "residual flow, strength 1.5",
+    "present flow, strength 1.5",
+    "linear map alone"
+   ],
+   "different valid kinds": [
+    "exact codes",
+    "similarity to the linear map, width 10",
+    "random residual of the same angle",
+    "present flow, strength 0.5",
+    "residual flow, last",
+    "residual flow",
+    "residual flow, strength 0.5",
+    "residual flow, strength 1.5",
+    "linear map alone",
+    "present flow",
+    "present flow, last",
+    "present flow, strength 1.5"
+   ]
+  }
+ },
+ "change of the valid share, after minus before": {
+  "exact codes": [
+   0.52,
+   0.43,
+   0.607
+  ],
+  "present flow": [
+   -0.01,
+   -0.057,
+   0.037
+  ],
+  "residual flow": [
+   0.227,
+   0.133,
+   0.32
+  ],
+  "present flow, last": [
+   -0.01,
+   -0.057,
+   0.037
+  ],
+  "residual flow, last": [
+   0.243,
+   0.147,
+   0.337
+  ],
+  "present flow, strength 0.5": [
+   0.227,
+   0.123,
+   0.327
+  ],
+  "present flow, strength 1.5": [
+   0.013,
+   -0.023,
+   0.047
+  ],
+  "residual flow, strength 0.5": [
+   0.293,
+   0.177,
+   0.4
+  ],
+  "residual flow, strength 1.5": [
+   0.143,
+   0.067,
+   0.217
+  ],
+  "random residual of the same angle": [
+   0.287,
+   0.193,
+   0.38
+  ],
+  "linear map alone": [
+   0.45,
+   0.317,
+   0.583
+  ],
+  "similarity to the linear map, width 10": [
+   0.383,
+   0.287,
+   0.483
+  ]
+ },
+ "exact codes": {
+  "all": {
+   "codes": 300,
+   "same kind": 0.9567,
+   "other valid kind": 0.04,
+   "sibling": 0.0033,
+   "clear": 0.7867
+  },
+  "near": {
+   "codes": 150,
+   "same kind": 0.9533,
+   "other valid kind": 0.04,
+   "sibling": 0.0067,
+   "clear": 0.7867
+  },
+  "far": {
+   "codes": 150,
+   "same kind": 0.96,
+   "other valid kind": 0.04,
+   "clear": 0.7867
+  },
+  "trained kinds": {
+   "codes": 33,
+   "same kind": 0.9394,
+   "other valid kind": 0.0606,
+   "clear": 0.6667
+  },
+  "kinds that never trained": {
+   "codes": 267,
+   "same kind": 0.9588,
+   "other valid kind": 0.0375,
+   "sibling": 0.0037,
+   "clear": 0.8015
+  },
+  "names with several senses": {
+   "codes": 20,
+   "same kind": 0.8,
+   "other valid kind": 0.15,
+   "sibling": 0.05,
+   "clear": 0.55
+  },
+  "names with one sense": {
+   "codes": 280,
+   "same kind": 0.9679,
+   "other valid kind": 0.0321,
+   "clear": 0.8036
+  },
+  "1 tokens": {
+   "codes": 28,
+   "same kind": 0.8571,
+   "other valid kind": 0.1071,
+   "sibling": 0.0357,
+   "clear": 0.6071
+  },
+  "2 tokens": {
+   "codes": 137,
+   "same kind": 0.9562,
+   "other valid kind": 0.0438,
+   "clear": 0.7591
+  },
+  "3 tokens": {
+   "codes": 91,
+   "same kind": 0.967,
+   "other valid kind": 0.033,
+   "clear": 0.8791
+  },
+  "4 tokens": {
+   "codes": 29,
+   "same kind": 1.0,
+   "clear": 0.7931
+  },
+  "5 or more tokens": {
+   "codes": 15,
+   "same kind": 1.0,
+   "clear": 0.8
+  }
+ },
+ "own category is the nearest one for the neutral code": {
+  "names with several senses": 0.15,
+  "names with one sense": 0.5857
+ },
+ "same kind, interval over categories": [
+  0.957,
+  0.93,
+  0.98
+ ],
+ "verdict": "the references pass, and the flows lie between kinds",
+ "pairs that were read before, same verdict on valid": [
+  234,
+  240
+ ]
+}

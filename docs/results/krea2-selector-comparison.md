@@ -8,6 +8,8 @@ Protocol: [krea2-selector-comparison.md](../experiments/krea2-selector-compariso
 
 ## Result
 
+**Later finding:** clean values can name a kind only if it was also stored after another category (15% of all kinds). They are too low, above all for the linear map. [Neutral references](krea2-neutral-references.md) repair this. The values here were not computed again.
+
 *Clean:* no row counts that was read after the tested prompt. *Clean valid:* the nearest kind is listed, and the ratio (distance to the nearest kind, divided by the distance to the next) is at most 0.75. 70 near and 87 far categories, 32 seeds.
 
 | Arm | Clean valid, near / far (learned reader) | Closed-form rule | Own category ranked first, near / far | Nearest kind listed, clean, near / far |

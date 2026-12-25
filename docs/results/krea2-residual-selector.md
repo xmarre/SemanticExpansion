@@ -2,7 +2,9 @@
 
 **Verdict of the fixed rule: no difference shown.** A flow that learns the way from the linear map's point to one kind gives 31% valid answers on 60 unseen categories. The present flow gives 27%. Difference: +0.04 [−0.05, 0.13]. Both give 0.95 different valid kinds in 5 answers.
 
-**The strongest limit was found after the key was opened.** *Exact* codes of listed, right kinds reach only 45% [36, 54] under the same judgment. The judgment names the nearest stored code that was not read after the tested prompt. For most kinds, no such code of the same kind exists, so a neighbor is named. The valid shares below must be compared with 45%, not with 100%.
+**The strongest limit was found after the key was opened.** *Exact* codes of listed, right kinds reach only 45% [36, 54] under the same judgment. The judgment names the nearest stored code that was not read after the tested prompt. For most kinds, no such code of the same kind exists, so a neighbor is named. The valid shares below must be read beside this value.
+
+**A repaired judgment exists: [neutral references](krea2-neutral-references.md).** It gives every kind a reference, and exact codes reach 97%. There, the residual flow has 54% valid answers against 26%, but is not better than random residuals. The verdict and the values below stay as the result of the earlier rule. The 45% are the observed value of a positive control, no mathematical ceiling and no value to divide by. The advice below to train on neutral codes has lost support.
 
 [Protocol](../experiments/krea2-residual-selector.md), fixed before the training. 147 s of GPU time with loading and evaluation, of 5 minutes. No images, no new text, no encoder pass. 25 reserved categories stay unread.
 

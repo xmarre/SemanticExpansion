@@ -1,6 +1,6 @@
 # Protocol: one neutral code for every kind as the reference of all judgments
 
-**Status: fixed before the run.** Code: `semantic_expansion/slots/neutral.py`. No training, no images, no new names. One GPU run with loading, encoding and evaluation, at most 5 minutes, the runner stops at 4.6.
+**Status: done, [result](../results/krea2-neutral-references.md). Fixed before the run.** Code: `semantic_expansion/slots/neutral.py`. No training, no images, no new names. One GPU run with loading, encoding and evaluation, at most 5 minutes, the runner stops at 4.6.
 
 The codes of selectors were judged by the nearest stored code that was not read after the tested prompt. 85% of the stored kinds were read after one category only. For this category they have no such code, so a neighbor is named. In the [exact-code control](../results/krea2-residual-selector.md), 300 codes of right kinds gave two different values:
 
