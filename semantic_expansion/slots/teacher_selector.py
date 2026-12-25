@@ -24,7 +24,7 @@ from pathlib import Path
 import torch
 
 from semantic_expansion import contract, generate
-from semantic_expansion.slots import choice, learned_feedback, loop, relation_test, relations
+from semantic_expansion.slots import choice, learned_feedback, loop, relation_test, relations, teacher
 from semantic_expansion.slots.selection import unit
 
 LISTED, TAUGHT = "B flow", "B flow, teacher"
@@ -421,7 +421,12 @@ def chosen_kinds(w: torch.Tensor, category: int) -> list[int]:
 
 def pairs_of_choices(chosen: Mapping[str, Sequence[str]], answers: Sequence[Mapping], entries: Sequence[Mapping], seed: int = 20251227) -> tuple[list[dict], list[str]]:
     """The draws of the teacher among answers of the flow, of the linear map and listed kinds. One order for all, no arm shown."""
-    g, rows = random.Random(seed), []
+    g, rows, spelled = random.Random(seed), [], {}
+    # One spelling for each kind. The stored answers hold short forms, which would show the arm.
+    for e in entries:
+        for n in e["names"]:
+            spelled.setdefault(teacher.key(n), n)
+    written = lambda arm, kind: spelled[kind if arm in ("flow", "linear map") else teacher.key(kind)]  # noqa: E731
     code = {(r["arm"], r["category"], r["seed"]): r["code kind"] for r in answers if r["prompt"] == "own prompt" and r["reading"] == "closed-form rule" and r["arm"] in (LISTED, relations.LINEAR)}
     for c, kinds in sorted((int(c), k) for c, k in chosen.items()):
         split = entries[c]["split"]
@@ -429,7 +434,7 @@ def pairs_of_choices(chosen: Mapping[str, Sequence[str]], answers: Sequence[Mapp
         if split != "train":
             own += [("flow", code[LISTED, c, s]) for s in g.sample(range(32), DRAWS)] + [("linear map", code[relations.LINEAR, c, 0])]
         own.append(("listed", g.choice(entries[c]["names"])))
-        rows += [{"category": c, "split": split, "arm": a, "kind": k} for a, k in own]
+        rows += [{"category": c, "split": split, "arm": a, "kind": written(a, k)} for a, k in own]
     kinds_of: dict[int, set[str]] = defaultdict(set)
     for r in rows:
         kinds_of[r["category"]].add(r["kind"])

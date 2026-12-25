@@ -2,12 +2,13 @@
 
 import gzip
 import json
+from collections import defaultdict
 from dataclasses import replace
 
 import pytest
 import torch
 
-from semantic_expansion.slots import choice, learned_feedback, relation_test, relations, teacher_selector
+from semantic_expansion.slots import choice, learned_feedback, relation_test, relations, teacher, teacher_selector
 from tests.test_slot_choice import SMALL, world
 
 
@@ -159,6 +160,10 @@ def test_the_choices_of_the_teacher_are_read_among_others():
     chosen = {str(c): ["zebu", "zebu", "agate"] for v in places.values() for c in v}
     rows, lines = teacher_selector.pairs_of_choices(chosen, relations.load(relations.ANSWERS), entries)
     assert len(rows) == 60 * 8 + 40 * 4 and len(lines) == 100 and not any(x in " ".join(lines) for x in ("teacher", "linear map"))
+    spelled = defaultdict(set)
+    for r in rows:
+        spelled[teacher.key(r["kind"])].add(r["kind"])
+    assert all(len(v) == 1 for v in spelled.values())
     label = {(r["category"], r["kind"]): "V" if r["kind"] in ("zebu", "agate") else "S" for r in rows}
     found = teacher_selector.judge_choices(rows, label)
     assert found["teacher, unseen"]["valid"][0] == 1 and found["teacher, unseen"]["pairs"] == 180 and found["verdict"].startswith("the teacher's")
