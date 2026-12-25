@@ -126,14 +126,20 @@ def pack(run_dir: Path, earlier_dir: Path, target: Path, plan: Mapping, size: in
     rows += [(earlier_dir / r["path"], r["sha256"], wanted[r["prompt_id"]]) for r in records.load("image", EARLIER / "images.jsonl") if r["path"] and r["seed"] == seed and r["prompt_id"] in wanted]
     if len(rows) != 2 * len(pairs(plan)) + len(wanted):
         raise ValueError(f"{len(rows)} images are not all images of the three paths")
-    return blind(rows, run_dir, target, plan, size)
+    return blind(rows, run_dir, target, seed, prompts_of(rows, plan), size, {a["prompt"]: f"{c}.{clean_images.GENERIC}" for c, a in plan["categories"].items()})
 
 
-def blind(rows: list[tuple[Path, str, str]], run_dir: Path, target: Path, plan: Mapping, size: int = 768) -> str:
-    """Write shuffled and renamed copies of ``rows`` (file, hash, prompt id). The key stays in ``run_dir``. Returns its hash."""
+def prompts_of(rows: Sequence[tuple[Path, str, str]], plan: Mapping) -> dict[str, str]:
+    """The category prompt of every image."""
+    return {k: plan["categories"][k.split(".")[0]]["prompt"] for _, _, k in rows}
+
+
+def blind(rows: list[tuple[Path, str, str]], run_dir: Path, target: Path, seed: int, prompts: Mapping[str, str], size: int = 768, references: Mapping[str, str] | None = None) -> str:
+    """Write shuffled and renamed copies of ``rows`` (file, hash, prompt id). The key stays in ``run_dir``. Returns its hash.
+
+    ``prompts``: what the raters may read for each prompt id. ``references``: a prompt id for each prompt, for the last pass."""
     from PIL import Image
 
-    seed = plan["evaluation"]["image_seeds"][0]
     if (run_dir / "key.json").exists():
         raise FileExistsError("the images already have a key")
     if wrong := [k for f, sha, k in rows if hashlib.sha256(f.read_bytes()).hexdigest() != sha]:
@@ -142,7 +148,7 @@ def blind(rows: list[tuple[Path, str, str]], run_dir: Path, target: Path, plan: 
     names = {k: f"img{i:03d}" for i, (_, _, k) in enumerate(rows)}
     text = json.dumps({"salt": secrets.token_hex(16), "images": {n: {"prompt_id": k, "seed": seed} for k, n in names.items()}}, indent=1)
     digest = hashlib.sha256(text.encode()).hexdigest()
-    prompt = {n: plan["categories"][k.split(".")[0]]["prompt"] for k, n in names.items()}
+    prompt = {n: prompts[k] for k, n in names.items()}
     with zipfile.ZipFile(target, "x", zipfile.ZIP_STORED) as archive:
         for f, _, k in rows:
             with Image.open(f) as image:
@@ -151,8 +157,9 @@ def blind(rows: list[tuple[Path, str, str]], run_dir: Path, target: Path, plan: 
             archive.writestr(f"{names[k]}.png", buffer.getvalue())
         archive.writestr("key.sha256", digest + "\n")
         archive.writestr("categories.json", json.dumps(dict(sorted(prompt.items())), indent=1))
-        # Only for the last pass. It names the generic image of each category.
-        archive.writestr("open-last/references.json", json.dumps({plan["categories"][c]["prompt"]: names[f"{c}.{clean_images.GENERIC}"] for c in plan["categories"]}, indent=1))
+        if references:
+            # Only for the last pass. It names the generic image of each category.
+            archive.writestr("open-last/references.json", json.dumps({p: names[k] for p, k in references.items()}, indent=1))
     (run_dir / "key.json").write_text(text)
     return digest
 

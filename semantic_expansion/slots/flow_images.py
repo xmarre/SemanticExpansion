@@ -103,7 +103,7 @@ def jobs_of(plan: Mapping, states: Mapping[str, torch.Tensor]) -> list[dict]:
 
 
 def run(args, plan: Mapping, run_id: str = RUN_ID, jobs: Callable[[Mapping, Mapping], list[dict]] = jobs_of, known: Mapping[str, tuple[str, str]] | None = None, before: Callable | None = None) -> int:
-    """``known``: the prompt and the name of every placed state that the encoder must give again. ``before`` measures the conditioning before the images."""
+    """``known``: the prompt and the name of every placed state that the encoder must give again. An empty one needs no stored states. ``before`` measures the conditioning before the images."""
     from semantic_expansion.baseline import ARMS as MODELS
     from semantic_expansion.baseline import Krea2Sampler
 
@@ -120,20 +120,13 @@ def run(args, plan: Mapping, run_id: str = RUN_ID, jobs: Callable[[Mapping, Mapp
         timing[text] = round(budget.elapsed(), 1)
         write("timing.json", timing)
 
-    states = torch.load(args.states, weights_only=True, map_location="cpu")
-    s = learned_feedback.load_states(args.base / "states.pt")
+    placed = known is None or bool(known)
+    states = torch.load(args.states, weights_only=True, map_location="cpu") if placed else {}
+    s = learned_feedback.load_states(args.base / "states.pt") if placed else None
     sampler = Krea2Sampler(MODELS["turbo-native"], {"turbo": str(args.weights)}, str(args.text_encoder), str(args.tokenizer), str(args.vae), device=args.device)
     log("loaded")
     write("manifest.json", records.validate("run_manifest", {**sampler.manifest(run_id, plan["evaluation"]["image_seeds"], contract.ROOT), "experiment_id": run_id.partition(".")[0]}))
-    second = loop.SecondPass(train.Encoder(sampler.text, sampler.transformer.text_fusion), s.mean, s.std)
-    names = known or {f"{c}.exact-{i}": (a["prompt"], n) for c, a in plan["categories"].items() for i, n in enumerate(a["exact"])}
-    # The complete path of the positive control: the encoder must give the stored states again.
-    spelled = [next(s.names[k] for k, (n, e) in enumerate(zip(s.keys, s.category.tolist())) if n == name and s.entries[e].prompt == p) for p, name in names.values()]
-    with torch.no_grad():
-        read, counts, _ = second.names([f"{p}," for p, _ in names.values()], spelled)
-    checks = {k: round(float(((x[:n] * second.std + second.mean).float().cpu() - states[k]).norm() / states[k].norm()), 5) for k, x, n in zip(names, read, counts.tolist())}
-    write("read-again.json", checks)
-    if max(checks.values()) > 0.05:
+    if placed and not stored_states_return(sampler, s, states, plan, known, write):
         log("stopped: the encoder does not give the stored states again")
         return 1
     log("states ready")
@@ -149,6 +142,19 @@ def run(args, plan: Mapping, run_id: str = RUN_ID, jobs: Callable[[Mapping, Mapp
         write("memory.json", {"peak_allocated_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2)})
     log(f"done: {done} images")
     return 0
+
+
+def stored_states_return(sampler, s, states: Mapping[str, torch.Tensor], plan: Mapping, known: Mapping[str, tuple[str, str]] | None, write: Callable) -> bool:
+    """The encoder reads the names again and must give the stored states within 5%."""
+    second = loop.SecondPass(train.Encoder(sampler.text, sampler.transformer.text_fusion), s.mean, s.std)
+    names = known or {f"{c}.exact-{i}": (a["prompt"], n) for c, a in plan["categories"].items() for i, n in enumerate(a["exact"])}
+    # The complete path of the positive control: the encoder must give the stored states again.
+    spelled = [next(s.names[k] for k, (n, e) in enumerate(zip(s.keys, s.category.tolist())) if n == name and s.entries[e].prompt == p) for p, name in names.values()]
+    with torch.no_grad():
+        read, counts, _ = second.names([f"{p}," for p, _ in names.values()], spelled)
+    checks = {k: round(float(((x[:n] * second.std + second.mean).float().cpu() - states[k]).norm() / states[k].norm()), 5) for k, x, n in zip(names, read, counts.tolist())}
+    write("read-again.json", checks)
+    return max(checks.values()) <= 0.05
 
 
 # Result

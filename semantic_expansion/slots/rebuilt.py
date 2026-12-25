@@ -96,6 +96,25 @@ def conditions(text, prompt: str, states: Sequence[torch.Tensor]) -> tuple[krea2
     return krea2.TextConditioning(embeds, mask), rows
 
 
+def span(text, prompt: str, before: str, words: str) -> slice:
+    """The rows of ``words`` behind ``before`` in ``prompt``, found in the tokens of the whole prompt."""
+    start = len(text.tokenizer(text.PREFIX).input_ids)
+    ids = lambda t: list(text.tokenizer(text.PREFIX + t).input_ids)[start:]  # noqa: E731
+    whole, first, last = ids(prompt), ids(before), ids(before + words)
+    if not prompt.startswith(before + words) or not len(first) < len(last) <= len(whole) or whole[: len(first)] != first or whole[: len(last)] != last:
+        raise ValueError(f"{words!r} has no tokens of its own in {prompt!r}")
+    return slice(len(first), len(last))
+
+
+def without(cond: krea2.TextConditioning, rows: slice) -> krea2.TextConditioning:
+    """``cond`` with ``rows`` closed in the mask. All numbers of the rows stay."""
+    if not cond.mask[:, rows].all():
+        raise ValueError("only open rows can be closed")
+    mask = cond.mask.clone()
+    mask[:, rows] = False
+    return krea2.TextConditioning(cond.embeds, mask)
+
+
 def hidden(text, cond: krea2.TextConditioning, leading: str) -> tuple[krea2.TextConditioning, int]:
     """``cond`` with the rows of ``leading`` closed in the mask. All numbers of the rows stay. Also gives their count."""
     count = len(text.tokenizer(text.PREFIX + leading).input_ids) - len(text.tokenizer(text.PREFIX).input_ids)

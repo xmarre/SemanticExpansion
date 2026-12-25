@@ -175,7 +175,7 @@ def pack(run_dir: Path, earlier: Mapping[str, Path], target: Path, plan: Mapping
         rows += [(earlier[source] / r["path"], r["sha256"], r["prompt_id"]) for r in records.load("image", EARLIER[source] / "images.jsonl") if r["path"] and r["seed"] == seed and r["prompt_id"] in ids]
     if len(rows) != 3 * len(pairs(plan)) + len(plan["categories"]):
         raise ValueError(f"{len(rows)} images are not all images of the comparison")
-    return control_images.blind(rows, run_dir, target, plan, size)
+    return control_images.blind(rows, run_dir, target, seed, control_images.prompts_of(rows, plan), size, {a["prompt"]: f"{c}.generic" for c, a in plan["categories"].items()})
 
 
 if __name__ == "__main__":
