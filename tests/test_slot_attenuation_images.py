@@ -157,3 +157,10 @@ def test_the_fixed_verdicts(masked, low, quarter, kept, verdicts, tradeoff):
     out = result({"named": 0, "masked": masked, "low": low, "quarter": quarter}, {"named": 3, "masked": 0, "low": 0, "quarter": kept})
     assert tuple(out["verdict"].values()) == verdicts and out["partial strength improves the tradeoff"] is tradeoff
     assert len(out["improvements"]["low"]) == low
+
+
+def test_stored_checks_are_judged_again():
+    found = json.loads((images.RESULTS / "krea2-attenuation-images" / "paths.json").read_text())
+    assert set(found["prompts"]) == set(PLAN["prompts"]) and "stop" not in images.judged(found)
+    found["prompts"]["kepi"]["untouched"]["low"]["refiner"] = 0.1
+    assert "kepi" in images.judged(found)["stop"]

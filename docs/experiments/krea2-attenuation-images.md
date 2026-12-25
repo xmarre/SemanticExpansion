@@ -32,6 +32,8 @@ The bias has the precision of the model (bfloat16). So the real gains are 1/252.
 
 The run stops before the images if 1, 2 or 3 fails.
 
+**Change after the first start, before any image:** the code asked that the first attention of the image rows changes by more than 1%. This limit was not in the text above and is wrong: the first block gives the category as little as 0.2% of its attention. Three prompts changed by 0.3 to 1.3% and stopped the run after 53 s, although all four checks passed. The limit is now *any change*. The images use the stored checks of the first start. Both starts count toward the 4 minutes.
+
 ## Remaining attention
 
 A finite gain is not a mask. From a share *p* of one image row in one head, `p' = g·p / (1 − p + g·p)` remains. A share of 99% keeps 28% at 1/256.

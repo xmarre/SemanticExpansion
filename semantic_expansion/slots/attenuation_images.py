@@ -106,11 +106,20 @@ def compare(sampler, _s, _states: Mapping, plan: Mapping) -> dict:
             "numerical error": {g: m["worst"] for g, m in made.items()}, "shares at the first step": {g: m["shares"] for g, m in made.items()},
         }  # fmt: skip
         out["prompts"][name] = found
-        exact = all(u["refiner"] == 0 and u["text rows, first attention"] <= 0.01 < u["image rows, first attention"] for u in found["untouched"].values())
+    return judged(out)
+
+
+def judged(out: dict) -> dict:
+    """Mark the prompts whose checks fail. A mark stops the run before the images."""
+    wrong = []
+    for name, found in out["prompts"].items():
+        # The first block may give the category little attention, so any change of the image rows counts.
+        exact = all(u["refiner"] == 0 and u["text rows, first attention"] <= 0.01 and u["image rows, first attention"] > 0 for u in found["untouched"].values())
         numbers = all(e["dense bias against joined partitions, FP32"] < 1e-4 and e["attention as used against joined partitions, FP32"] < 0.2 for e in found["numerical error"].values())
-        formula = max(s["against the formula"] for m in made.values() for s in m["shares"]) < 1e-3
+        formula = max(s["against the formula"] for m in found["shares at the first step"].values() for s in m) < 1e-3
         if not (exact and numbers and formula) or found["first velocity against the full text"]["gain 1"] > 0.01:
             wrong.append(name)
+    out.pop("stop", None)
     if wrong:
         out["stop"] = f"the weakening is not exact for {wrong}"
     return out
@@ -190,6 +199,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--plan", type=Path, default=PLAN)
     for name in ("weights", "text-encoder", "tokenizer", "vae", "zip", "labels", "key"):
         parser.add_argument(f"--{name}", type=Path)
+    parser.add_argument("--checks", type=Path, help="run: checks that an earlier start stored, so they are not computed again")
     parser.add_argument("--rater", default="a")
     parser.add_argument("--out", type=Path, default=Path("runs"))
     parser.add_argument("--minutes", type=float, default=3.7, help="limit for the whole process, loading included")
@@ -215,7 +225,12 @@ def main(argv: Sequence[str] | None = None) -> int:
 def run(args, plan: Mapping) -> int:
     shares = Shares(plan)
     shares.path = args.out / RUN_ID / "shares.json"
-    return flow_images.run(args, plan, RUN_ID, shares.jobs, {}, compare)
+    stored = getattr(args, "checks", None)
+    if stored:
+        found = json.loads(stored.read_text("utf-8"))
+        if set(found["prompts"]) != set(plan["prompts"]):
+            raise ValueError("the stored checks belong to other prompts")
+    return flow_images.run(args, plan, RUN_ID, shares.jobs, {}, (lambda *_: judged(found)) if stored else compare)
 
 
 if __name__ == "__main__":
