@@ -1,6 +1,6 @@
 # Protocol: continuous feedback through the encoder's own embedding matrix
 
-**Status: fixed before the run.** Code: `semantic_expansion/slots/encoder_recurrence.py`. Plan: `experiments/encoder-recurrence.json`. One run with the frozen text encoder, at most 120 s from process start to exit, loading included. The runner stops at 110 s. No training, no images, no downloads. The 25 reserved categories are neither read nor used.
+**Status: done, see the [result](../results/krea2-encoder-recurrence.md). The protocol was fixed before the run.** Code: `semantic_expansion/slots/encoder_recurrence.py`. Plan: `experiments/encoder-recurrence.json`. One run with the frozen text encoder, at most 120 s from process start to exit, loading included. The runner stops at 110 s. No training, no images, no downloads. The 25 reserved categories are neither read nor used.
 
 **Question.** [Learned translators](../results/krea2-encoder-competition.md) do not carry the encoder's seeded choice to new kinds. Can the encoder complete its choice alone, if it reads a weighted mean of its own token embeddings? And does such a mean do more than its strongest token?
 

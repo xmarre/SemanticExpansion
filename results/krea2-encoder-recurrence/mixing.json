@@ -1,0 +1,1608 @@
+{
+ "T = 1": {
+  "all seeds": {
+   "exact code of the answer": {
+    "nearest kind valid": [
+     0.7796,
+     0.7327,
+     0.8236
+    ],
+    "valid and clear": [
+     0.3438,
+     0.285,
+     0.4015
+    ],
+    "exact": [
+     0.8327,
+     0.7764,
+     0.8842
+    ],
+    "exact and clear": [
+     0.5734,
+     0.501,
+     0.6459
+    ],
+    "seeds": 4224
+   },
+   "strongest token, own stop": {
+    "nearest kind valid": [
+     0.7633,
+     0.7169,
+     0.8087
+    ],
+    "valid and clear": [
+     0.2599,
+     0.2074,
+     0.3101
+    ],
+    "exact": [
+     0.7988,
+     0.7402,
+     0.853
+    ],
+    "exact and clear": [
+     0.44,
+     0.372,
+     0.5135
+    ],
+    "seeds": 4224
+   },
+   "T = 1, only its strongest tokens, own stop": {
+    "nearest kind valid": [
+     0.7062,
+     0.6596,
+     0.7519
+    ],
+    "valid and clear": [
+     0.2287,
+     0.1806,
+     0.277
+    ],
+    "exact": [
+     0.6853,
+     0.6265,
+     0.7417
+    ],
+    "exact and clear": [
+     0.3602,
+     0.2962,
+     0.426
+    ],
+    "seeds": 4224
+   },
+   "T = 1, own stop": {
+    "nearest kind valid": [
+     0.7206,
+     0.6752,
+     0.7652
+    ],
+    "valid and clear": [
+     0.2192,
+     0.1731,
+     0.2644
+    ],
+    "exact": [
+     0.6806,
+     0.6231,
+     0.7349
+    ],
+    "exact and clear": [
+     0.3357,
+     0.2746,
+     0.3993
+    ],
+    "seeds": 4224
+   }
+  },
+  "first row mixes under 4": {
+   "exact code of the answer": {
+    "nearest kind valid": [
+     0.8093,
+     0.7532,
+     0.8599
+    ],
+    "valid and clear": [
+     0.378,
+     0.3078,
+     0.4454
+    ],
+    "exact": [
+     0.8517,
+     0.7914,
+     0.9083
+    ],
+    "exact and clear": [
+     0.6328,
+     0.5497,
+     0.7111
+    ],
+    "seeds": 2195
+   },
+   "strongest token, own stop": {
+    "nearest kind valid": [
+     0.7874,
+     0.7263,
+     0.8429
+    ],
+    "valid and clear": [
+     0.2679,
+     0.2083,
+     0.3294
+    ],
+    "exact": [
+     0.8173,
+     0.7541,
+     0.8769
+    ],
+    "exact and clear": [
+     0.4435,
+     0.3612,
+     0.5288
+    ],
+    "seeds": 2195
+   },
+   "T = 1, only its strongest tokens, own stop": {
+    "nearest kind valid": [
+     0.7753,
+     0.7149,
+     0.8306
+    ],
+    "valid and clear": [
+     0.2545,
+     0.1969,
+     0.314
+    ],
+    "exact": [
+     0.7866,
+     0.7219,
+     0.8474
+    ],
+    "exact and clear": [
+     0.4202,
+     0.3409,
+     0.5018
+    ],
+    "seeds": 2195
+   },
+   "T = 1, own stop": {
+    "nearest kind valid": [
+     0.7859,
+     0.7276,
+     0.8389
+    ],
+    "valid and clear": [
+     0.2522,
+     0.1952,
+     0.3095
+    ],
+    "exact": [
+     0.7991,
+     0.7367,
+     0.8575
+    ],
+    "exact and clear": [
+     0.4115,
+     0.333,
+     0.4919
+    ],
+    "seeds": 2195
+   }
+  },
+  "strongest tokens equal the written answer": {
+   "exact code of the answer": {
+    "nearest kind valid": [
+     0.7927,
+     0.745,
+     0.8371
+    ],
+    "valid and clear": [
+     0.3615,
+     0.299,
+     0.4225
+    ],
+    "exact": [
+     0.8389,
+     0.7806,
+     0.8932
+    ],
+    "exact and clear": [
+     0.5929,
+     0.5168,
+     0.6641
+    ],
+    "seeds": 3312
+   },
+   "strongest token, own stop": {
+    "nearest kind valid": [
+     0.7838,
+     0.7359,
+     0.831
+    ],
+    "valid and clear": [
+     0.272,
+     0.2161,
+     0.3272
+    ],
+    "exact": [
+     0.8218,
+     0.7633,
+     0.8735
+    ],
+    "exact and clear": [
+     0.4465,
+     0.3716,
+     0.5212
+    ],
+    "seeds": 3312
+   },
+   "T = 1, only its strongest tokens, own stop": {
+    "nearest kind valid": [
+     0.7841,
+     0.7362,
+     0.8312
+    ],
+    "valid and clear": [
+     0.272,
+     0.2163,
+     0.327
+    ],
+    "exact": [
+     0.8218,
+     0.7633,
+     0.8735
+    ],
+    "exact and clear": [
+     0.4458,
+     0.3705,
+     0.5208
+    ],
+    "seeds": 3312
+   },
+   "T = 1, own stop": {
+    "nearest kind valid": [
+     0.7822,
+     0.7367,
+     0.8269
+    ],
+    "valid and clear": [
+     0.2515,
+     0.1979,
+     0.3018
+    ],
+    "exact": [
+     0.8233,
+     0.767,
+     0.874
+    ],
+    "exact and clear": [
+     0.4108,
+     0.3382,
+     0.4826
+    ],
+    "seeds": 3312
+   }
+  },
+  "changed confident, first row mixes under 4": {
+   "exact code of the answer": {
+    "nearest kind valid": [
+     0.721,
+     0.6436,
+     0.7967
+    ],
+    "valid and clear": [
+     0.3404,
+     0.2596,
+     0.4241
+    ],
+    "exact": [
+     0.8586,
+     0.7761,
+     0.9285
+    ],
+    "exact and clear": [
+     0.6191,
+     0.5095,
+     0.7236
+    ],
+    "seeds": 470
+   },
+   "strongest token, own stop": {
+    "nearest kind valid": [
+     0.7158,
+     0.6351,
+     0.7927
+    ],
+    "valid and clear": [
+     0.2377,
+     0.1654,
+     0.3131
+    ],
+    "exact": [
+     0.8572,
+     0.7779,
+     0.9268
+    ],
+    "exact and clear": [
+     0.4485,
+     0.3399,
+     0.5605
+    ],
+    "seeds": 470
+   },
+   "T = 1, only its strongest tokens, own stop": {
+    "nearest kind valid": [
+     0.7141,
+     0.6341,
+     0.7916
+    ],
+    "valid and clear": [
+     0.2377,
+     0.1654,
+     0.3131
+    ],
+    "exact": [
+     0.8498,
+     0.7709,
+     0.918
+    ],
+    "exact and clear": [
+     0.4485,
+     0.3399,
+     0.5605
+    ],
+    "seeds": 470
+   },
+   "T = 1, own stop": {
+    "nearest kind valid": [
+     0.7202,
+     0.6419,
+     0.7963
+    ],
+    "valid and clear": [
+     0.2343,
+     0.1631,
+     0.3086
+    ],
+    "exact": [
+     0.8531,
+     0.7766,
+     0.9199
+    ],
+    "exact and clear": [
+     0.4419,
+     0.3331,
+     0.5533
+    ],
+    "seeds": 470
+   }
+  },
+  "first row mixes 4 to 20": {
+   "exact code of the answer": {
+    "nearest kind valid": [
+     0.7358,
+     0.6768,
+     0.7909
+    ],
+    "valid and clear": [
+     0.3276,
+     0.27,
+     0.385
+    ],
+    "exact": [
+     0.8221,
+     0.7604,
+     0.8783
+    ],
+    "exact and clear": [
+     0.5503,
+     0.4703,
+     0.6298
+    ],
+    "seeds": 1881
+   },
+   "strongest token, own stop": {
+    "nearest kind valid": [
+     0.7104,
+     0.6547,
+     0.7623
+    ],
+    "valid and clear": [
+     0.2514,
+     0.2015,
+     0.3029
+    ],
+    "exact": [
+     0.7772,
+     0.7129,
+     0.8377
+    ],
+    "exact and clear": [
+     0.4416,
+     0.3668,
+     0.5173
+    ],
+    "seeds": 1881
+   },
+   "T = 1, only its strongest tokens, own stop": {
+    "nearest kind valid": [
+     0.6202,
+     0.5682,
+     0.6695
+    ],
+    "valid and clear": [
+     0.2023,
+     0.1587,
+     0.2482
+    ],
+    "exact": [
+     0.6273,
+     0.5584,
+     0.6927
+    ],
+    "exact and clear": [
+     0.3294,
+     0.2628,
+     0.3956
+    ],
+    "seeds": 1881
+   },
+   "T = 1, own stop": {
+    "nearest kind valid": [
+     0.6553,
+     0.6053,
+     0.7023
+    ],
+    "valid and clear": [
+     0.2026,
+     0.1579,
+     0.2498
+    ],
+    "exact": [
+     0.6031,
+     0.5389,
+     0.6661
+    ],
+    "exact and clear": [
+     0.306,
+     0.2434,
+     0.37
+    ],
+    "seeds": 1881
+   }
+  },
+  "strongest tokens differ from the written answer": {
+   "exact code of the answer": {
+    "nearest kind valid": [
+     0.7087,
+     0.6486,
+     0.7682
+    ],
+    "valid and clear": [
+     0.2733,
+     0.2162,
+     0.3307
+    ],
+    "exact": [
+     0.7565,
+     0.6788,
+     0.8276
+    ],
+    "exact and clear": [
+     0.4954,
+     0.4125,
+     0.5831
+    ],
+    "seeds": 912
+   },
+   "strongest token, own stop": {
+    "nearest kind valid": [
+     0.6719,
+     0.6099,
+     0.7316
+    ],
+    "valid and clear": [
+     0.2093,
+     0.1598,
+     0.2562
+    ],
+    "exact": [
+     0.6746,
+     0.5992,
+     0.7513
+    ],
+    "exact and clear": [
+     0.3842,
+     0.3052,
+     0.4655
+    ],
+    "seeds": 912
+   },
+   "T = 1, only its strongest tokens, own stop": {
+    "nearest kind valid": [
+     0.4083,
+     0.3543,
+     0.4631
+    ],
+    "valid and clear": [
+     0.0474,
+     0.027,
+     0.0697
+    ],
+    "exact": [
+     0.2058,
+     0.1459,
+     0.2683
+    ],
+    "exact and clear": [
+     0.0257,
+     0.0092,
+     0.0459
+    ],
+    "seeds": 912
+   },
+   "T = 1, own stop": {
+    "nearest kind valid": [
+     0.501,
+     0.4456,
+     0.5553
+    ],
+    "valid and clear": [
+     0.0917,
+     0.0589,
+     0.1294
+    ],
+    "exact": [
+     0.1653,
+     0.1148,
+     0.2205
+    ],
+    "exact and clear": [
+     0.0337,
+     0.0122,
+     0.0617
+    ],
+    "seeds": 912
+   }
+  },
+  "changed confident, first row mixes 4 or more": {
+   "exact code of the answer": {
+    "nearest kind valid": [
+     0.7682,
+     0.647,
+     0.8864
+    ],
+    "valid and clear": [
+     0.3136,
+     0.1894,
+     0.45
+    ],
+    "exact": [
+     0.8551,
+     0.6957,
+     0.9855
+    ],
+    "exact and clear": [
+     0.6232,
+     0.4344,
+     0.8261
+    ],
+    "seeds": 75
+   },
+   "strongest token, own stop": {
+    "nearest kind valid": [
+     0.7576,
+     0.6288,
+     0.8788
+    ],
+    "valid and clear": [
+     0.2659,
+     0.1485,
+     0.3947
+    ],
+    "exact": [
+     0.8986,
+     0.7681,
+     1.0
+    ],
+    "exact and clear": [
+     0.5254,
+     0.3297,
+     0.7174
+    ],
+    "seeds": 75
+   },
+   "T = 1, only its strongest tokens, own stop": {
+    "nearest kind valid": [
+     0.7576,
+     0.6288,
+     0.8788
+    ],
+    "valid and clear": [
+     0.2659,
+     0.1485,
+     0.3947
+    ],
+    "exact": [
+     0.8986,
+     0.7681,
+     1.0
+    ],
+    "exact and clear": [
+     0.5254,
+     0.3297,
+     0.7174
+    ],
+    "seeds": 75
+   },
+   "T = 1, own stop": {
+    "nearest kind valid": [
+     0.7576,
+     0.6288,
+     0.8788
+    ],
+    "valid and clear": [
+     0.2205,
+     0.1144,
+     0.3379
+    ],
+    "exact": [
+     0.8986,
+     0.7681,
+     1.0
+    ],
+    "exact and clear": [
+     0.4384,
+     0.2536,
+     0.6304
+    ],
+    "seeds": 75
+   }
+  },
+  "first row mixes over 20": {
+   "exact code of the answer": {
+    "nearest kind valid": [
+     0.5308,
+     0.396,
+     0.6656
+    ],
+    "valid and clear": [
+     0.1638,
+     0.0697,
+     0.2706
+    ],
+    "exact": [
+     0.6385,
+     0.3923,
+     0.8577
+    ],
+    "exact and clear": [
+     0.4731,
+     0.2423,
+     0.7038
+    ],
+    "seeds": 148
+   },
+   "strongest token, own stop": {
+    "nearest kind valid": [
+     0.5122,
+     0.3655,
+     0.6482
+    ],
+    "valid and clear": [
+     0.1328,
+     0.0505,
+     0.2249
+    ],
+    "exact": [
+     0.6962,
+     0.4654,
+     0.9038
+    ],
+    "exact and clear": [
+     0.3962,
+     0.1846,
+     0.6192
+    ],
+    "seeds": 148
+   },
+   "T = 1, only its strongest tokens, own stop": {
+    "nearest kind valid": [
+     0.2619,
+     0.1662,
+     0.368
+    ],
+    "valid and clear": [
+     0.0391,
+     0.0012,
+     0.0845
+    ],
+    "exact": [
+     0.2615,
+     0.0885,
+     0.4577
+    ],
+    "exact and clear": [
+     0.1731,
+     0.0,
+     0.3654
+    ],
+    "seeds": 148
+   },
+   "T = 1, own stop": {
+    "nearest kind valid": [
+     0.282,
+     0.1721,
+     0.4049
+    ],
+    "valid and clear": [
+     0.0214,
+     0.0,
+     0.0568
+    ],
+    "exact": [
+     0.2462,
+     0.0731,
+     0.4423
+    ],
+    "exact and clear": [
+     0.0962,
+     0.0,
+     0.25
+    ],
+    "seeds": 148
+   }
+  }
+ },
+ "T = 1.5": {
+  "all seeds": {
+   "exact code of the answer": {
+    "nearest kind valid": [
+     0.7796,
+     0.7327,
+     0.8236
+    ],
+    "valid and clear": [
+     0.3438,
+     0.285,
+     0.4015
+    ],
+    "exact": [
+     0.8327,
+     0.7764,
+     0.8842
+    ],
+    "exact and clear": [
+     0.5734,
+     0.501,
+     0.6459
+    ],
+    "seeds": 4224
+   },
+   "strongest token, own stop": {
+    "nearest kind valid": [
+     0.7633,
+     0.7169,
+     0.8087
+    ],
+    "valid and clear": [
+     0.2599,
+     0.2074,
+     0.3101
+    ],
+    "exact": [
+     0.7988,
+     0.7402,
+     0.853
+    ],
+    "exact and clear": [
+     0.44,
+     0.372,
+     0.5135
+    ],
+    "seeds": 4224
+   },
+   "T = 1.5, only its strongest tokens, own stop": {
+    "nearest kind valid": [
+     0.648,
+     0.6008,
+     0.697
+    ],
+    "valid and clear": [
+     0.1982,
+     0.1536,
+     0.2436
+    ],
+    "exact": [
+     0.5977,
+     0.5387,
+     0.6557
+    ],
+    "exact and clear": [
+     0.2961,
+     0.239,
+     0.3578
+    ],
+    "seeds": 4224
+   },
+   "T = 1.5, own stop": {
+    "nearest kind valid": [
+     0.6565,
+     0.6075,
+     0.7071
+    ],
+    "valid and clear": [
+     0.1648,
+     0.1245,
+     0.2067
+    ],
+    "exact": [
+     0.5557,
+     0.4987,
+     0.6122
+    ],
+    "exact and clear": [
+     0.2323,
+     0.1826,
+     0.2869
+    ],
+    "seeds": 4224
+   }
+  },
+  "first row mixes over 20": {
+   "exact code of the answer": {
+    "nearest kind valid": [
+     0.7448,
+     0.6939,
+     0.7931
+    ],
+    "valid and clear": [
+     0.3234,
+     0.2663,
+     0.3854
+    ],
+    "exact": [
+     0.8317,
+     0.7735,
+     0.8872
+    ],
+    "exact and clear": [
+     0.5649,
+     0.4829,
+     0.6459
+    ],
+    "seeds": 2316
+   },
+   "strongest token, own stop": {
+    "nearest kind valid": [
+     0.7197,
+     0.6675,
+     0.7706
+    ],
+    "valid and clear": [
+     0.2489,
+     0.1968,
+     0.3034
+    ],
+    "exact": [
+     0.7933,
+     0.7324,
+     0.8523
+    ],
+    "exact and clear": [
+     0.4427,
+     0.3665,
+     0.5211
+    ],
+    "seeds": 2316
+   },
+   "T = 1.5, only its strongest tokens, own stop": {
+    "nearest kind valid": [
+     0.5537,
+     0.5066,
+     0.6024
+    ],
+    "valid and clear": [
+     0.1562,
+     0.1161,
+     0.1991
+    ],
+    "exact": [
+     0.5023,
+     0.4399,
+     0.5664
+    ],
+    "exact and clear": [
+     0.2446,
+     0.1865,
+     0.3073
+    ],
+    "seeds": 2316
+   },
+   "T = 1.5, own stop": {
+    "nearest kind valid": [
+     0.5615,
+     0.5106,
+     0.6147
+    ],
+    "valid and clear": [
+     0.0973,
+     0.0684,
+     0.1285
+    ],
+    "exact": [
+     0.435,
+     0.3742,
+     0.4939
+    ],
+    "exact and clear": [
+     0.1498,
+     0.1081,
+     0.1953
+    ],
+    "seeds": 2316
+   }
+  },
+  "strongest tokens equal the written answer": {
+   "exact code of the answer": {
+    "nearest kind valid": [
+     0.7974,
+     0.7476,
+     0.8453
+    ],
+    "valid and clear": [
+     0.3698,
+     0.3048,
+     0.4345
+    ],
+    "exact": [
+     0.8527,
+     0.7951,
+     0.9058
+    ],
+    "exact and clear": [
+     0.6136,
+     0.5342,
+     0.6914
+    ],
+    "seeds": 2663
+   },
+   "strongest token, own stop": {
+    "nearest kind valid": [
+     0.796,
+     0.746,
+     0.8462
+    ],
+    "valid and clear": [
+     0.2832,
+     0.2235,
+     0.3409
+    ],
+    "exact": [
+     0.831,
+     0.7701,
+     0.8851
+    ],
+    "exact and clear": [
+     0.4602,
+     0.3813,
+     0.538
+    ],
+    "seeds": 2663
+   },
+   "T = 1.5, only its strongest tokens, own stop": {
+    "nearest kind valid": [
+     0.7965,
+     0.7463,
+     0.8461
+    ],
+    "valid and clear": [
+     0.282,
+     0.2221,
+     0.3396
+    ],
+    "exact": [
+     0.831,
+     0.7701,
+     0.8851
+    ],
+    "exact and clear": [
+     0.4578,
+     0.3785,
+     0.5356
+    ],
+    "seeds": 2663
+   },
+   "T = 1.5, own stop": {
+    "nearest kind valid": [
+     0.7728,
+     0.724,
+     0.8192
+    ],
+    "valid and clear": [
+     0.2151,
+     0.1652,
+     0.2643
+    ],
+    "exact": [
+     0.8073,
+     0.7491,
+     0.8606
+    ],
+    "exact and clear": [
+     0.3508,
+     0.2809,
+     0.4242
+    ],
+    "seeds": 2663
+   }
+  },
+  "changed confident, first row mixes 4 or more": {
+   "exact code of the answer": {
+    "nearest kind valid": [
+     0.7255,
+     0.6498,
+     0.7975
+    ],
+    "valid and clear": [
+     0.3379,
+     0.2612,
+     0.4188
+    ],
+    "exact": [
+     0.8328,
+     0.7487,
+     0.9094
+    ],
+    "exact and clear": [
+     0.6233,
+     0.5185,
+     0.726
+    ],
+    "seeds": 427
+   },
+   "strongest token, own stop": {
+    "nearest kind valid": [
+     0.7224,
+     0.645,
+     0.797
+    ],
+    "valid and clear": [
+     0.2549,
+     0.1848,
+     0.3304
+    ],
+    "exact": [
+     0.8453,
+     0.7659,
+     0.9154
+    ],
+    "exact and clear": [
+     0.4782,
+     0.3705,
+     0.5868
+    ],
+    "seeds": 427
+   },
+   "T = 1.5, only its strongest tokens, own stop": {
+    "nearest kind valid": [
+     0.7179,
+     0.6424,
+     0.7922
+    ],
+    "valid and clear": [
+     0.2486,
+     0.1791,
+     0.3252
+    ],
+    "exact": [
+     0.8271,
+     0.7461,
+     0.8988
+    ],
+    "exact and clear": [
+     0.44,
+     0.3345,
+     0.5441
+    ],
+    "seeds": 427
+   },
+   "T = 1.5, own stop": {
+    "nearest kind valid": [
+     0.6994,
+     0.6226,
+     0.7734
+    ],
+    "valid and clear": [
+     0.2174,
+     0.1497,
+     0.2911
+    ],
+    "exact": [
+     0.8067,
+     0.7293,
+     0.8792
+    ],
+    "exact and clear": [
+     0.3754,
+     0.2778,
+     0.4784
+    ],
+    "seeds": 427
+   }
+  },
+  "first row mixes 4 to 20": {
+   "exact code of the answer": {
+    "nearest kind valid": [
+     0.7972,
+     0.7375,
+     0.8502
+    ],
+    "valid and clear": [
+     0.3834,
+     0.3125,
+     0.4554
+    ],
+    "exact": [
+     0.8501,
+     0.787,
+     0.9071
+    ],
+    "exact and clear": [
+     0.6372,
+     0.5532,
+     0.7216
+    ],
+    "seeds": 1346
+   },
+   "strongest token, own stop": {
+    "nearest kind valid": [
+     0.7987,
+     0.7372,
+     0.854
+    ],
+    "valid and clear": [
+     0.2835,
+     0.2198,
+     0.3493
+    ],
+    "exact": [
+     0.8018,
+     0.7351,
+     0.8642
+    ],
+    "exact and clear": [
+     0.4688,
+     0.3841,
+     0.5543
+    ],
+    "seeds": 1346
+   },
+   "T = 1.5, only its strongest tokens, own stop": {
+    "nearest kind valid": [
+     0.7674,
+     0.7036,
+     0.8246
+    ],
+    "valid and clear": [
+     0.2478,
+     0.1877,
+     0.3117
+    ],
+    "exact": [
+     0.7228,
+     0.6562,
+     0.7875
+    ],
+    "exact and clear": [
+     0.3884,
+     0.3078,
+     0.4711
+    ],
+    "seeds": 1346
+   },
+   "T = 1.5, own stop": {
+    "nearest kind valid": [
+     0.7825,
+     0.7242,
+     0.8362
+    ],
+    "valid and clear": [
+     0.2361,
+     0.1783,
+     0.2977
+    ],
+    "exact": [
+     0.7343,
+     0.6725,
+     0.7942
+    ],
+    "exact and clear": [
+     0.3445,
+     0.2693,
+     0.4207
+    ],
+    "seeds": 1346
+   }
+  },
+  "strongest tokens differ from the written answer": {
+   "exact code of the answer": {
+    "nearest kind valid": [
+     0.7238,
+     0.6713,
+     0.7754
+    ],
+    "valid and clear": [
+     0.3065,
+     0.2505,
+     0.3661
+    ],
+    "exact": [
+     0.7778,
+     0.7089,
+     0.8406
+    ],
+    "exact and clear": [
+     0.5249,
+     0.4462,
+     0.6043
+    ],
+    "seeds": 1561
+   },
+   "strongest token, own stop": {
+    "nearest kind valid": [
+     0.6944,
+     0.6406,
+     0.7475
+    ],
+    "valid and clear": [
+     0.2321,
+     0.1835,
+     0.2835
+    ],
+    "exact": [
+     0.7238,
+     0.654,
+     0.7891
+    ],
+    "exact and clear": [
+     0.4033,
+     0.3268,
+     0.4778
+    ],
+    "seeds": 1561
+   },
+   "T = 1.5, only its strongest tokens, own stop": {
+    "nearest kind valid": [
+     0.373,
+     0.3227,
+     0.4254
+    ],
+    "valid and clear": [
+     0.0375,
+     0.02,
+     0.0596
+    ],
+    "exact": [
+     0.1782,
+     0.1302,
+     0.2269
+    ],
+    "exact and clear": [
+     0.0143,
+     0.005,
+     0.0258
+    ],
+    "seeds": 1561
+   },
+   "T = 1.5, own stop": {
+    "nearest kind valid": [
+     0.45,
+     0.3926,
+     0.5073
+    ],
+    "valid and clear": [
+     0.0492,
+     0.0273,
+     0.0766
+    ],
+    "exact": [
+     0.1255,
+     0.0868,
+     0.1657
+    ],
+    "exact and clear": [
+     0.0193,
+     0.0049,
+     0.0419
+    ],
+    "seeds": 1561
+   }
+  },
+  "first row mixes under 4": {
+   "exact code of the answer": {
+    "nearest kind valid": [
+     0.8533,
+     0.7774,
+     0.9188
+    ],
+    "valid and clear": [
+     0.3975,
+     0.2876,
+     0.5061
+    ],
+    "exact": [
+     0.8646,
+     0.7595,
+     0.9536
+    ],
+    "exact and clear": [
+     0.622,
+     0.4825,
+     0.7552
+    ],
+    "seeds": 562
+   },
+   "strongest token, own stop": {
+    "nearest kind valid": [
+     0.8239,
+     0.7375,
+     0.9012
+    ],
+    "valid and clear": [
+     0.2576,
+     0.1647,
+     0.3564
+    ],
+    "exact": [
+     0.8632,
+     0.758,
+     0.9527
+    ],
+    "exact and clear": [
+     0.4205,
+     0.2879,
+     0.5568
+    ],
+    "seeds": 562
+   },
+   "T = 1.5, only its strongest tokens, own stop": {
+    "nearest kind valid": [
+     0.8223,
+     0.7361,
+     0.8996
+    ],
+    "valid and clear": [
+     0.2542,
+     0.1623,
+     0.353
+    ],
+    "exact": [
+     0.8524,
+     0.7462,
+     0.9404
+    ],
+    "exact and clear": [
+     0.4136,
+     0.281,
+     0.5475
+    ],
+    "seeds": 562
+   },
+   "T = 1.5, own stop": {
+    "nearest kind valid": [
+     0.8562,
+     0.7825,
+     0.9197
+    ],
+    "valid and clear": [
+     0.2483,
+     0.1601,
+     0.3381
+    ],
+    "exact": [
+     0.8636,
+     0.7665,
+     0.9468
+    ],
+    "exact and clear": [
+     0.3865,
+     0.2601,
+     0.5157
+    ],
+    "seeds": 562
+   }
+  },
+  "changed confident, first row mixes under 4": {
+   "exact code of the answer": {
+    "nearest kind valid": [
+     0.6746,
+     0.5342,
+     0.8105
+    ],
+    "valid and clear": [
+     0.2049,
+     0.0965,
+     0.3261
+    ],
+    "exact": [
+     0.8824,
+     0.7059,
+     1.0
+    ],
+    "exact and clear": [
+     0.4893,
+     0.2834,
+     0.705
+    ],
+    "seeds": 118
+   },
+   "strongest token, own stop": {
+    "nearest kind valid": [
+     0.6439,
+     0.4982,
+     0.7869
+    ],
+    "valid and clear": [
+     0.1482,
+     0.0526,
+     0.2535
+    ],
+    "exact": [
+     0.8824,
+     0.7059,
+     1.0
+    ],
+    "exact and clear": [
+     0.3627,
+     0.1569,
+     0.5784
+    ],
+    "seeds": 118
+   },
+   "T = 1.5, only its strongest tokens, own stop": {
+    "nearest kind valid": [
+     0.6439,
+     0.4982,
+     0.7869
+    ],
+    "valid and clear": [
+     0.1482,
+     0.0526,
+     0.2535
+    ],
+    "exact": [
+     0.8392,
+     0.6627,
+     0.9765
+    ],
+    "exact and clear": [
+     0.3627,
+     0.1569,
+     0.5784
+    ],
+    "seeds": 118
+   },
+   "T = 1.5, own stop": {
+    "nearest kind valid": [
+     0.6789,
+     0.5386,
+     0.8158
+    ],
+    "valid and clear": [
+     0.1482,
+     0.0526,
+     0.2535
+    ],
+    "exact": [
+     0.8588,
+     0.7059,
+     0.9765
+    ],
+    "exact and clear": [
+     0.3627,
+     0.1569,
+     0.5784
+    ],
+    "seeds": 118
+   }
+  }
+ },
+ "paired over categories": {
+  "T = 0.25": {
+   "valid share minus strongest-token loop": [
+    -0.0012,
+    -0.0062,
+    0.004
+   ],
+   "different valid kinds minus strongest-token loop": [
+    0.2197,
+    0.1212,
+    0.3182
+   ],
+   "different valid and clear kinds minus strongest-token loop": [
+    -0.0227,
+    -0.0758,
+    0.0303
+   ],
+   "different valid kinds that the strongest-token loop never gives": [
+    0.3409,
+    0.25,
+    0.4318
+   ],
+   "valid share minus its own strongest tokens": [
+    0.0043,
+    -0.0002,
+    0.009
+   ],
+   "valid share minus its own strongest tokens, where these differ from the written answer": [
+    0.0046,
+    -0.0527,
+    0.0585
+   ]
+  },
+  "T = 1": {
+   "valid share minus strongest-token loop": [
+    -0.0426,
+    -0.0618,
+    -0.022
+   ],
+   "different valid kinds minus strongest-token loop": [
+    0.303,
+    0.1515,
+    0.4621
+   ],
+   "different valid and clear kinds minus strongest-token loop": [
+    -0.1667,
+    -0.2803,
+    -0.0606
+   ],
+   "different valid kinds that the strongest-token loop never gives": [
+    0.7348,
+    0.5833,
+    0.8939
+   ],
+   "valid share minus its own strongest tokens": [
+    0.0144,
+    0.0026,
+    0.0279
+   ],
+   "valid share minus its own strongest tokens, where these differ from the written answer": [
+    0.0927,
+    0.0488,
+    0.1381
+   ]
+  },
+  "T = 1.5": {
+   "valid share minus strongest-token loop": [
+    -0.1068,
+    -0.1397,
+    -0.0732
+   ],
+   "different valid kinds minus strongest-token loop": [
+    0.2348,
+    0.0227,
+    0.447
+   ],
+   "different valid and clear kinds minus strongest-token loop": [
+    -0.4773,
+    -0.6212,
+    -0.3409
+   ],
+   "different valid kinds that the strongest-token loop never gives": [
+    0.9773,
+    0.7955,
+    1.1667
+   ],
+   "valid share minus its own strongest tokens": [
+    0.0085,
+    -0.0121,
+    0.0294
+   ],
+   "valid share minus its own strongest tokens, where these differ from the written answer": [
+    0.0769,
+    0.0415,
+    0.1148
+   ]
+  }
+ }
+}
