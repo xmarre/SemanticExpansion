@@ -29,8 +29,8 @@ Both label sets give the same verdicts.
 |---|---|
 | Same text read again; same text as token ids | Difference exactly 0 everywhere |
 | Strongest rows against their own token ids (checked once) | Exactly 0: looking up a row is the same as writing its token |
-| Strongest rows against ordinary text, ten requests | **Other tokens in 10 of 10.** The encoder starts an answer without a space: `, ` + `Crest`. Text has one token for space and word |
-| Mask | One more open row for the strongest token, in all ten |
+| Strongest rows against ordinary text, ten requests | **Other tokens in 10 of 10.** The encoder starts an answer without a space: `, ` + `Crest`. Text joins the space to the word |
+| Mask | One more open row for the strongest token in six requests, two more in four |
 | Last row of the answer behind the refiner | 0.02 to 0.06 |
 | Closing rows behind the refiner | 0.01 to 0.02 |
 | 12 encoder layers, last answer row | 0.03 to 0.71. Large only in the first layers and for words whose tokens differ (*Crest*, *Cemetery*) |
@@ -99,7 +99,7 @@ Values are the length of the difference against the length of the second state. 
 - **Up to about 14 tokens, the other tokens are invisible** in kind and scene.
 - **Above 130 tokens the choice gets weaker**, also where all strongest tokens are the same (both shoe requests). The wide row does not bring a second kind. It brings less of the first.
 - **The two emblem cases do not show an effect of mixing alone.** Their loops wrote other tokens.
-- No hybrid, no added structure damage, no better category adherence. The eagle badge is the only new kind, and one case is no evidence.
+- No hybrid, no added structure damage, no better category adherence. The eagle badge is the only kind that the strongest token did not give as well, and one case is no evidence.
 
 ## 5. What this changes
 
@@ -111,7 +111,7 @@ Values are the length of the difference against the length of the second state. 
 | A weakened category may be necessary | Not in these five categories. It stays open for kinds that failed as text |
 | Better translators | Not useful now. They can only approach what the loop does already |
 
-**The strongest-token loop is discrete token selection inside the encoder.** It is a training-free *reference* for autonomous choice and transmission. This result does not make it the final mechanism.
+**The strongest-token loop is discrete token selection inside the encoder.** It is a training-free *reference* for autonomous choice and transmission. This result does not make it the final mechanism. Whether selection over the vocabulary fits the runtime contract is still open.
 
 **A small adapter should then change the preferences, and leave names and conditioning to the encoder.**
 
