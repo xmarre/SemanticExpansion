@@ -56,6 +56,10 @@ Part 1 gave no test: its positive control reached 0.68 of 0.85 ([values](../../r
 
 The first token is only a part of a name (*wool* carder bee). A failure can come from this limit.
 
+## Part 3: both on the same kinds
+
+Added after part 2, whose verdict is "partly" ([values](../../results/krea2-relation-test/score-tokens.json)). Parts 1 and 2 judged different categories and kinds, so their values cannot be compared. Part 3 uses only kinds that both can judge. **Value:** own output minus linear map, mean over categories, 95% interval. Above 0: the map to the code space loses relation that the encoder has. Else: not shown. It changes no earlier verdict.
+
 ## Limits
 
 One reader made the pairs and knew the hypothesis. A linear readout that fails does not show that the encoder lacks the knowledge. The categories have informed the design and are no fresh evidence.

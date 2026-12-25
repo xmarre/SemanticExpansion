@@ -184,6 +184,33 @@ def token_test(d: choice.Data, read: Mapping[tuple[int, str], str], sources: Map
     return {"read pairs": out, "all unseen categories, against the four nearest lists": close, "verdict": token_verdict(main["valid kinds"]["mean and interval"], main["valid against kinds of other categories"]["mean and interval"][0], same["mean and interval"])}
 
 
+@torch.no_grad()
+def paired(d: choice.Data, read: Mapping[tuple[int, str], str], sources: Mapping[tuple[int, str], set[str]], gain: torch.Tensor, first: Mapping[int, int]) -> dict:
+    """The linear map and the encoder's own output on exactly the same categories and kinds: those that both can judge."""
+    points, number = forecasts(d), {k: i for i, k in enumerate(d.key)}
+    wrong: dict[int, set[int]] = defaultdict(set)
+    valid: dict[int, set[int]] = defaultdict(set)
+    for (c, kind), letter in read.items():
+        if sources[c, kind] & set(SOURCES):
+            (valid if letter == "V" else wrong if letter in GROUPS["related, all"] else defaultdict(set))[c].add(number[kind])
+
+    def compare(rows: Sequence[tuple[int, set[int], set[int]]]) -> dict:
+        values = defaultdict(list)
+        for c, good, bad in rows:
+            good, bad = codes_of(d, c, sorted(good)), codes_of(d, c, sorted(bad))
+            bad = {k: v for k, v in bad.items() if first[k] not in {first[g] for g in good}}
+            if good and bad:
+                values["own output"].append(relations.above([float(gain[c, first[k]]) for k in good], [float(gain[c, first[k]]) for k in bad])["share"])
+                for name in ("linear map", "nearest lists"):
+                    values[name].append(above(points[name][c], good, bad))
+        gap = [a - b for a, b in zip(values["own output"], values["linear map"])]
+        return {"categories": len(gap)} | {n: interval(v) for n, v in values.items()} | {"own output - linear map": interval(gap)}
+
+    return {"read pairs, related, all": compare([(c, set(d.listed[c]) | valid[c], own) for c, own in sorted(wrong.items())])} | {
+        f"{s}, against the four nearest lists": compare([(c, set(d.listed[c]), set(close_lists(d, c))) for c in d.of(s, 0)]) for s in ("dev", "near", "far")
+    }
+
+
 def token_table(file: Path) -> torch.Tensor:
     from safetensors import safe_open
 
@@ -200,6 +227,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.add_argument(f"--{name}", type=Path, required=True)
     for name in ("text-encoder", "tokenizer"):
         parser.add_argument(f"--{name}", type=Path)
+    parser.add_argument("--paired", action="store_true", help="linear map and own output on the same kinds")
     args = parser.parse_args(argv)
     began = time.monotonic()
     s, bank, relative, x = choice.stored(args)
@@ -217,7 +245,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         tokenizer, spelled = AutoTokenizer.from_pretrained(args.tokenizer), {int(n): name for n, name in zip(bank.number.tolist(), s.names)}
         first = {n: tokenizer(f" {name}").input_ids[0] for n, name in spelled.items()}
-        found = token_test(d, read, sources, own_output(s.place[:, 0, loop.DEPTHS.index("end")], token_table(args.text_encoder)), first)
+        gain = own_output(s.place[:, 0, loop.DEPTHS.index("end")], token_table(args.text_encoder))
+        found = paired(d, read, sources, gain, first) if args.paired else token_test(d, read, sources, gain, first)
     else:
         found = test(d, read, sources)
     out = {"code": generate.code_state(contract.ROOT), **found, "seconds": {"loading": round(loaded - began, 1), "all": round(time.monotonic() - began, 1)}}

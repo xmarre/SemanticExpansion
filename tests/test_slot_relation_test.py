@@ -54,3 +54,5 @@ def test_the_own_output_is_read_against_the_average_category():
     out = relation_test.token_test(d, read, sources, relation_test.own_output(logits, torch.eye(d.kinds)), first)
     assert out["verdict"] == "the expectation holds the relation" and out["read pairs"]["sibling"]["valid kinds of the same source"]["mean and interval"][0] > 0.9
     assert relation_test.token_verdict([0.8, 0.7, 0.9], 0.9, [0.6, 0.4, 0.8]) == "partly"
+    both = relation_test.paired(d, read, sources, relation_test.own_output(logits, torch.eye(d.kinds)), first)
+    assert both["near, against the four nearest lists"]["own output"][0] > 0.9 and both["read pairs, related, all"]["categories"] > 0
