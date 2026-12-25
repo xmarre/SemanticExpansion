@@ -160,6 +160,37 @@ out["added_tokens"] = {a: {"by_plant": {p: f"{sum(v)}/{len(v)}" for p, v in x.it
 
 out["human_check_upper_bounds"] = {"confirmed_wrong_0_of_15": upper(0, 15), "absent_wrong_0_of_3": upper(0, 3)}
 
+# Second hierarchy, other wordings, and settings
+def generic_counts(folder, prefix, name_part, fields):
+    key, labels = load(folder / "blind_key.json"), {r["image_id"]: r for r in lines(folder / "blind_labels.jsonl")}
+    chosen = [labels[i] for n, i in key.items() if name_part in n and labels[i]["hierarchy_id"] == prefix.rstrip(".")]
+    return {"images": len(chosen), **{f: dict(Counter(c.removeprefix(prefix) for r in chosen for c in r[f]).most_common()) for f in fields}}
+
+
+second = pr2 / "results/krea2-second-gap-check"
+both = ("confirmed", "probable")
+out["other_generic_prompts"] = {
+    "a natural landform": generic_counts(second, "landforms.", "landforms.generic.", both),
+    "plants of the tropics": generic_counts(second, P, ".paraphrase1.", both),
+}
+landform_key, landform_rows = load(second / "blind_key.json"), {r["image_id"]: r for r in lines(second / "blind_labels.jsonl")}
+drawn = defaultdict(list)
+for n, i in landform_key.items():
+    if m := re.search(r"landforms\.incategory\.([a-z-]+)\.s", n):
+        drawn[m[1]].append("landforms." + m[1] in landform_rows[i]["confirmed"])
+out["landforms_drawn_by_name"] = [sum(map(all, drawn.values())), len(drawn)]
+settings = pr4 / "results/krea2-scene-settings"
+key, rows = load(settings / "blind_key.json"), {r["image_id"]: r for r in lines(settings / "blind_labels.jsonl")}
+found = defaultdict(lambda: defaultdict(Counter))
+for a, b in key.items():
+    name, image = (a, b) if b in rows else (b, a)
+    context = re.search(r"generic\.([a-z-]+)\.s", name)
+    if context:
+        for f in both:
+            found[context[1]][f].update(c.removeprefix(P) for c in rows[image][f])
+        found[context[1]]["tall"].update([bool(rows[image]["banana_like_plant"] or P + "banana" in rows[image]["confirmed"])])
+out["scene_settings"] = {c: {f: {str(k): v for k, v in n.items()} for f, n in x.items()} for c, x in found.items()}
+
 # Schedules and rounding of the timestep to bfloat16
 def sigmas(steps, mu):
     t = np.linspace(1, 1 / steps, steps)
