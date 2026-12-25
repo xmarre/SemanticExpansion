@@ -5,7 +5,7 @@
 | 89 unseen categories, 16 seeds | Effective valid kinds | Against the push | Against first token T = 2 | Valid | Invalid |
 |---|---:|---:|---:|---:|---:|
 | Push at layer 11 (saved, the reference of the goal) | 2.31 | 1.00 | | 79% | 21% |
-| First token T = 2 | 2.60 | 1.12 | 1.00 | 83% | 17% |
+| First token T = 2 | 2.59 | 1.12 | 1.00 | 83% | 17% |
 | Every token T = 1.5 | 2.56 | 1.11 | 0.98 | 82% | 18% |
 | **Every token T = 2** | **2.87** | **1.24** | **1.10** [+0.11, +0.45 kinds] | 80% | 20% |
 | Falling, 2 to 1 (secondary) | 2.79 | 1.21 | 1.08 [+0.06, +0.34] | 81% | 19% |
@@ -52,7 +52,7 @@
 | **Different valid visual kinds** | 3.0 | 3.1 | 3.2 | **3.5** | 3.4 | 3.3 |
 | Two seeds give two different valid kinds | 31% | 35% | 32% | 35% | 35% | 36% |
 | Leading kind | 53% | 55% | 55% | 50% | 52% | 53% |
-| Repeats the default | 55% | 56% | 55% | 48% | 51% | 50% |
+| Repeats the default | 55% | 56% | 55% | 48% | 50% | 50% |
 | Too general | 11% | 8% | 8% | 9% | 8% | 8% |
 | Rare kinds | 1.8% | 3.3% | 3.4% | 3.6% | 3.3% | 4.0% |
 | Better / same / worse than the push, categories | | 35 / 25 / 29 | 32 / 23 / 34 | **43 / 20 / 26** | 38 / 26 / 25 | 33 / 29 / 27 |
