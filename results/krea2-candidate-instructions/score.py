@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 PLAN = json.loads((HERE.parents[1] / "experiments" / "candidate-instructions.json").read_text("utf-8"))
 ARMS, PLACES, FREE = list(PLAN["arms"]), PLAN["places"], "base, nothing excluded"
 LETTERS = "VGCWUF"
+SECONDS = json.loads((HERE / "seconds.json").read_text("utf-8"))
 
 
 def lines(name):
@@ -70,7 +71,7 @@ def score():
             flat = Counter(l for c in cells.values() for l, _ in c)
             res[a] = {"kinds by prompt": kinds, "kinds": round(statistics.mean(kinds), 3), "letters": dict(flat),
                       "valid": round(flat["V"] / sum(flat.values()), 4), "valid by prompt": [sum(l == "V" for l, _ in c) for c in cells.values()],
-                      "median seconds": statistics.median(r["wall"] for p in got for r in got[p][a].values()),
+                      "median seconds": SECONDS[a]["median"],
                       "repeated names": sum(len(x) - len(set(x)) for p in got for x in [[key(r["answer"]) for r in got[p][a].values() if not r["unfinished"]]])}
         tests = [a for a in ARMS if a not in ("base", FREE)]
         p_values = {a: flip([x - y for x, y in zip(res[a]["kinds by prompt"], res["base"]["kinds by prompt"])]) for a in tests}
