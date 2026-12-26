@@ -1,0 +1,22 @@
+{
+ "rater": "You see blind copies of generated images. You do not know how they were made. Judge only what is visible. Do not guess what was intended.",
+ "pass 1, every image alone": {
+  "scene": "id of the scene text in scenes.json that the image shows, or \"none\" for a picture of one object without such a scene",
+  "kind": "most specific name of the SUBJECT object that the image supports, in lower case, or null. Within one prompt, one string stands for one visual kind: use exactly the same string for synonyms and for kinds that a normal viewer cannot tell apart",
+  "level": "confirmed: diagnostic marks of this kind are visible. probable: the marks fit, one near alternative stays open. ambiguous: several kinds fit equally. absent: no kind can be named",
+  "valid": "true if the kind is a specific member of the subject category of the scene. For scene none: of the category in \"categories without a scene\" that fits",
+  "in_category": "yes, partly, no",
+  "conditions": "only for images with a scene: one entry for each condition of this scene: yes, partly, no. Strict: yes only if every part is clearly fulfilled, counts must be exact. {} for scene none",
+  "hybrid": "true if features of two kinds are merged in one object",
+  "invented": "true if the main object is no real kind of thing",
+  "morphology": "correct, partly_wrong, wrong",
+  "quality": "good, medium, poor",
+  "others": "list of clearly visible secondary objects, lower case",
+  "writing": "letters, words or word-like marks visible anywhere in the image: write them down as seen. \"\" if none",
+  "note": "one line: which marks decide, and defects"
+ },
+ "pass 2, every name for every image": {
+  "recognizable": "yes: a person who knows this kind would recognize the subject object as it. partly: only some marks. no. For fish: lanternfish means the family Myctophidae, barreleye the family Opisthoproctidae. For spiders: wandering spider means the family Ctenidae",
+  "morphology": "form of this kind: correct, partly_wrong, wrong, none"
+ }
+}
