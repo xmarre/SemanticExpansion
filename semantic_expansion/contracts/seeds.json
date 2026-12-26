@@ -182,7 +182,7 @@
       "experiments": [
         "krea2-node-hardening"
       ],
-      "note": "Check of the ComfyUI node, 26 images."
+      "note": "ComfyUI node: 30 images of its check, 24 images with anchored semantic seeds. Six images of the patterns at 2048x2048, all with seed 2201."
     },
     {
       "first": 3000,
