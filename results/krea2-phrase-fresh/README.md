@@ -2,7 +2,9 @@
 
 Run: `krea2-phrase-fresh.turbo` (commit `70f8348cd323f0b795c255fd62043d57f65e5fb8`, `code_dirty: false`, 35/36 images, `257.3 s` / `262 s`, peak `41.25 GB`).
 Report: [`docs/results/krea2-phrase-fresh.md`](../../docs/results/krea2-phrase-fresh.md).
-ComfyUI paper design: [`docs/architecture/comfyui-integration-design.md`](../../docs/architecture/comfyui-integration-design.md).
+Mechanism, filtering & timing audit: [`docs/results/krea2-phrase-fresh-mechanism-audit.md`](../../docs/results/krea2-phrase-fresh-mechanism-audit.md).
+ComfyUI paper design (revised): [`docs/architecture/comfyui-integration-design.md`](../../docs/architecture/comfyui-integration-design.md).
+Next proposed experiment (not run): [`docs/experiments/krea2-phrase-isolation.md`](../../docs/experiments/krea2-phrase-isolation.md).
 
 ## Contents
 

@@ -1,113 +1,76 @@
-# CPU-Only ComfyUI Integration Design: Marked-Phrase Semantic Expansion for Krea 2
+# ComfyUI Integration Design: Marked-Phrase Semantic Expansion for Krea 2
 
-**Status: paper architecture only.** No production ComfyUI file or custom node has been modified. This design follows the end-to-end *works* verdict of [krea2-phrase-fresh.md](../results/krea2-phrase-fresh.md) while embedding explicit safeguards for the caveats observed there (50–52% pool validity, `k=0` tail-probability leaks, prompt-word bleed, and the `place` perturbation confound).
+**Status: paper architecture only (revised after hostile source review).** No production ComfyUI file or custom node has been modified. This document keeps the **practical training-free token-selection reference** strictly separate from the **original vocabulary-independent semantic-selection research objective**: autoregressive candidate selection inside Qwen3-VL-4B is discrete vocabulary-dependent selection, not vocabulary-independent latent selection.
 
-## 1. Verified Host Source Facts
+## 1. Verified Host Source Constraints
 
-Read directly from the local ComfyUI checkout (`62cb1ea15`) without modification:
+Read directly from local ComfyUI (`62cb1ea15`) and `scale-locked-residual-diffusion`:
 
-| Component | Source | Verified behavior |
+| Component | Source fact | Architectural constraint |
 |---|---|---|
-| Krea 2 TE wrapper | `comfy/text_encoders/krea2.py:35-68` | `Krea2TEModel.encode_token_weights` strips `<|im_start|>system ... <|im_start|>user\n`, flattens 12 taps `[2,5,8,11,14,17,20,23,26,29,32,35]` to `(B, seq, 12*2560)`, and removes `attention_mask` when all entries equal 1. |
-| Krea 2 DiT text fusion | `comfy/ldm/krea2/model.py:447` | `_forward_native` executes `self.txtfusion(context, mask=None, transformer_options=transformer_options)`. ComfyUI passes **no attention mask** to `txtfusion`, so injected conditioning must not append padding. |
-| Qwen3-VL-4B generation | `comfy/text_encoders/qwen3vl.py:51,134`; `comfy/text_encoders/llama.py:583,1580-1595` | `Qwen3VL` inherits `BaseLlama`, `BaseQwen3`, and `BaseGenerate` with `FixedKV` KV-cache support. `lm_head: bool = False` (4B ties `embed_tokens`). `BaseQwen3.logits` already handles `comfy_cast_weights` (FP8/offloaded weights) via `comfy.ops.cast_bias_weight`. |
-| Semantic encode node | `custom_nodes/scale-locked-residual-diffusion/semantic_nodes.py:131-187,309-396` | `Krea2SemanticTextEncode` calls `encode_semantic`, runs `clip.tokenize(text)` on the final prompt, accepts `wildcard_provenance` (`WILDCARD_PROVENANCE_TYPE`) and `semantic_selection` (`SEMANTIC_SELECTION_V1`), parses `inline_weights`, and emits `(conditioning, counterfactual, targets_json)` with `source_fingerprints`. |
-| Guidance & multi-stage | `semantic_nodes.py:550,673`; `nodes.py:299,393` | `Krea2TokenGuidance` consumes `semantic_conditioning` metadata. Scale-Locked passes that conditioning across `pass%d-%s` (`planner`/`refiner`/`upscale`) stages without re-running the text encoder. |
+| Krea 2 TE wrapper | `comfy/text_encoders/krea2.py:35-68` | Strips system+user opening prefix, flattens 12 taps `[2,5,8,11,14,17,20,23,26,29,32,35]` to `(B, seq, 12*2560)`, drops `attention_mask` when all entries equal 1. |
+| Krea 2 DiT fusion | `comfy/ldm/krea2/model.py:447` | Calls `self.txtfusion(context, mask=None, ...)`. **No attention mask is passed to `txtfusion`**; injected conditioning must stay unpadded. |
+| Qwen3-VL-4B logits / cache | `comfy/text_encoders/qwen3vl.py:51,134`; `comfy/text_encoders/llama.py:583,1424-1505,1580-1595` | `lm_head: bool = False` (tied `embed_tokens`). `BaseQwen3.logits` respects `comfy_cast_weights` (FP8/offloaded). **`BaseGenerate.generate()` uses `torch.Generator(device=device)`** (device-dependent RNG) and `execution_dtype = generate_dtype(device)`. |
+| `CLIP.tokenize` & multimodal | `comfy/sd.py:344-350`; `comfy/text_encoders/qwen3vl.py:169-203` | `CLIP.tokenize` merges `self.tokenizer_options` (which can override `system_prompt` or `llama_template`). `Qwen3VLTokenizer` can inject `<|image_pad|>` multimodal tokens. |
+| `CLIP.clone()` shared state | `comfy/sd.py:323-333` | **`n.cond_stage_model = self.cond_stage_model` is shared across clones**, while `n.patcher` is cloned. Keying a prefix KV cache by `cond_stage_model` alone causes stale cross-branch state when LoRAs differ. |
+| `ModelPatcher.patches_uuid` | `comfy/model_patcher.py:364,452,629,747,751,882,1135` | Regenerated on every patch edit and stamped onto `model.current_weight_patches_uuid`, but it is a **per-session random `uuid4`**, unsuitable as a disk-cache key across restarts. |
+| Scheduled CLIP hooks | `comfy/sd.py:357-390` | `forced_hooks` + `use_clip_schedule` produce **time-varying encoder states** across diffusion keyframes; no single static encoder state exists when hooks are active. |
+| `wildcard_route` whitelist | `custom_nodes/scale-locked-residual-diffusion/semantic_nodes.py:199-306` | Walks `(prompt, unique_id)` and **rejects any foreign node class** between a wildcard producer and `Krea2SemanticTextEncode` (`ValueError: unsupported or foreign node ...`). |
+| `inline_weights` protection | `custom_nodes/scale-locked-residual-diffusion/krea2_semantic.py:933-962`; `semantic_nodes.py:342-375` | `wildcard_mapping` protects `provenance.expansions` `(start, end)` spans as literal data before `parse_inline` runs, preventing `(`, `)`, `:` inside expansions from being parsed as weight syntax. |
+| Conditioning fingerprints & stages | `krea2_semantic.py:1209-1236`; `scale-locked-residual-diffusion/nodes.py:299,393` | `encode_semantic` stamps SHA-256 `fingerprints` onto `CONDITIONING`. `Krea2TokenGuidance` validates those fingerprints, and Scale-Locked passes that `CONDITIONING` across `pass%d-%s` (`planner`/`refiner`/`upscale`) without re-encoding. |
+| ComfyUI execution cache | `comfy_execution/caching.py:393-435,977` | `CacheKeySetInputSignature` excludes `node_id`, hashes input links + `IS_CHANGED`; `RAMPressureCache` may evict outputs under VRAM pressure. |
 
-**Key consequence:** Because Krea 2's open-phrase appended form (`... phrase, candidate, ...`) is plain unpadded text, zero DiT patches, zero custom attention masks, and zero weight downloads are required.
+## 2. Separate Resolver Node vs Integration Inside `Krea2SemanticTextEncode`
 
-## 2. Insertion Point and Pipeline Dataflow
+| Criterion | A. Separate `Krea2SemanticExpand` node upstream | B. Integrated inside `encode_semantic` (`Krea2SemanticTextEncode`) |
+|---|---|---|
+| `wildcard_route` compatibility | **Breaks** unless `semantic_nodes.py` is modified to whitelist it and chain provenance. | **Native.** Original `wildcard_provenance` terminates directly at `Krea2SemanticTextEncode`. |
+| `inline_weights` safety | **Breaks** if an expanded candidate contains `(`, `)`, or `:` (unless custom provenance is passed and trusted). | **Native.** Expands after `parse_inline` and protects inserted spans as literal data. |
+| `SEMANTIC_SELECTION_V1` / `targets` | Requires forwarding span remapping and extra provenance schema. | **Native.** Single `mapping` tracks `phrase` and `candidate` token rows for `Krea2TokenGuidance` and counterfactuals. |
+| `CLIPTextEncode` / non-Scale-Locked reuse | Better (outputs `STRING` directly to any node). | Requires optional thin companion string node or passing through `encode_semantic`. |
+| Prompt text inspection & `dynamicPrompts` | Explicit UI string output; avoids `dynamicPrompts` interaction if set `False`. | Needs `ui` report output (already returned via `{"ui": {"semantic_report": ...}}` at `semantic_nodes.py:182`). |
+| Cache isolation | Diffusion-seed changes skip re-encoding cleanly. | Also skips re-encoding on diffusion-seed changes; however, editing unrelated `Krea2TokenGuidance` settings still avoids re-encoding if `targets` stay unchanged. |
+| `counterfactual` generation | Safe (upstream runs once). | Safe (runs once before `counterfactual_text` edits `text`). |
 
-```mermaid
-flowchart LR
-    P["Prompt with optional [[phrase]]"] --> E["Krea2SemanticExpand (pure pre-encode)"]
-    C["CLIP (Krea 2 Qwen3-VL-4B)"] --> E
-    S["semantic_seed (INT)"] --> E
-    E -->|"expanded_text"| STE["Krea2SemanticTextEncode"]
-    E -->|"wildcard_provenance"| STE
-    E -->|"expansion_report (JSON)"| UI["Metadata / Debug UI"]
-    C --> STE
-    STE -->|"CONDITIONING + targets_json"| TG["Krea2TokenGuidance"]
-    STE -->|"CONDITIONING"| SL["Scale-Locked Planner -> Refiner -> Upscale"]
-```
+**Recommendation:** **Integrate the core resolver directly inside `encode_semantic` (`Krea2SemanticTextEncode`)** as the primary path (Option B). It eliminates provenance-whitelist breakage, `inline_weights` syntax injection, and target-span drift with a single call site right before `clip.tokenize(text)`. Keep the resolver logic in a pure shared helper so an optional thin `Krea2SemanticExpand` string node can be added later only if workflows outside `Krea2SemanticTextEncode` require it.
 
-- **Exact insertion point:** Strictly **upstream** of `Krea2SemanticTextEncode` (or as a minimal optional internal wrapper immediately before `encode_semantic` executes `clip.tokenize(text)`).
-- **Disabled-mode equivalence:** When `enabled=False` or no valid marker exists, `Krea2SemanticExpand` returns the input `text` byte-for-byte, `wildcard_provenance=None`, and never touches `clip`, CUDA, or the cache.
-- **No accidental reselection:** Expansion runs once at prompt-encode time. Every downstream stage (Raw/Turbo sampling, `Krea2TokenGuidance`, Scale-Locked planner/refiner/upscale, latent upscale) receives the already-encoded `CONDITIONING` tensor and never re-invokes `Krea2SemanticExpand`.
+## 3. Critical Edge-Case Design
 
-## 3. User Syntax and Protected Spans
+### Tokenizer boundaries, `inline_weights`, and multiple expandable spans
+- **Syntax:** Opt-in `[[phrase]]` with escapes `\[[` / `\]]`. Empty, nested, or unbalanced brackets raise a warning and pass through unmodified (or raise when `on_malformed="error"`).
+- **Precedence:** (1) resolve `dynamicPrompts` and upstream `wildcard_provenance`, (2) run `parse_inline` (with upstream wildcard spans protected), (3) parse `[[...]]` markers against the clean text, mapping `(phrase_start, phrase_end)` into `inline` spans, (4) expand left-to-right sequentially with `batch_size = 1`, inserting `, <candidate>` (omitting trailing duplicate comma before `,.;:!?`) and protecting the inserted candidate span from all subsequent syntax parsing.
+- **Span remapping:** When `([[phrase]]:1.3)` surrounds a marker, `mapping` cleanly maps whether the weight applies to `phrase, candidate` (default) or `phrase` only. When `targets` references `phrase`, record separate `phrase_rows` and `candidate_rows` metadata so `Krea2TokenGuidance` can adjust them independently.
+- **Subword boundary note:** Inserting `, <candidate>` shifts token positions downstream and can alter BPE merges across the boundary if trailing/leading whitespace is malformed; always insert using the exact verified `phrase_images.expanded` boundary helper and assert round-trip decoding of unmarked text.
+- **Multimodal & scheduled-hook guards:** If `tokens` contains image dicts (`<|image_pad|>`) or `clip.patcher.forced_hooks` is active with `use_clip_schedule`, disable expansion with an explicit warning (or require static unhooked encoding) rather than mixing static choices across time-varying encoder states.
 
-- **Explicit opt-in markup:** `[[phrase]]` marks an expandable concept inside a prompt. Escapes `\[[` and `\]]` decode to literal brackets after span extraction.
-- **No silent expansion:** Unmarked text is never modified. If `[[...]]` is empty, unbalanced, nested, or whitespace-only, emit a structured validation warning and either strip the empty markers or fail loudly (configurable `on_malformed: "passthrough" | "error"`, default `"passthrough"` with UI warning).
-- **Preservation of `inline_weights` and `Krea2TokenGuidance`:**
-  - Parse `[[phrase]]` *before* `Krea2SemanticTextEncode`'s `inline_weights` parser, emitting a `wildcard_provenance` mapping original span -> `phrase, candidate` span (plus an optional `expanded_only` sub-span so `Krea2TokenGuidance` can target either the full `phrase, candidate` or only the appended `candidate` or only the generic `phrase` for adaptive attenuation later).
-  - Never alter punctuation/spacing outside the inserted `, <candidate>` (skip trailing duplicate comma if the next character is in `,.;:!?`).
-  - Set `dynamicPrompts: False` on the node's own `text` widget or guarantee `dynamicPrompts` resolves upstream *before* pool lookup so the cache key always hashes the concrete resolved prompt string.
+### Deterministic seeds & progressive range pools (arbitrary 64-bit seeds!)
+- **Crucial failure mode of naive `block = semantic_seed // 8`:** ComfyUI's UI `"randomize"` generates arbitrary 64-bit integers (e.g., `483920174651029`). A cumulative chain where block `b` excludes blocks `0..b-1` has **`O(seed)` latency** — completely unusable on random seeds.
+- **Two valid designs (compare explicitly):**
+  1. **Anchor + monotonic offset `(pool_base_seed, pool_index)` — zero cross-block repeat:** User fixes `pool_base_seed` and increments `pool_index` (`0, 1, 2, ...`). Block `b = pool_index // 8` excludes prior blocks `0..b-1`. Cost is `O(pool_index)` (bounded by `max_blocks`, e.g. `4` blocks = 32 entries max); not suited for arbitrary random `pool_index`.
+  2. **Independent blocks keyed by `block_id = semantic_seed // 8` — `O(1)` for any 64-bit seed:** Derive `block_draw_seed = hash64(base_draw_seed, block_id)` and compute only the `<= (semantic_seed % 8) + 1` entries of that single block (`<= 1.3 s` worst-case for any 64-bit seed). Eliminates the permanent mod-8 cap while keeping latency constant; trade-off is possible overlap of high-probability kinds across random blocks.
+- **Default recommendation:** `pool_mode = "fixed_8"` (exact parity with `krea2-phrase-fresh`), switching to **Option 2** for arbitrary-seed UI workflows once validated, or **Option 1** for sequential seed sweeps.
+- **RNG & batch determinism:** Always generate Gumbel noise on CPU (`float64 → float32`, matching `first_choice.noise`), never via `BaseGenerate.generate()`'s `torch.Generator(device=device)`. Always evaluate each candidate with `batch_size = 1` in a fixed request layout.
 
-## 4. Determinism, Pool Lifetime, and Caching
+### Cache invalidation and resource lifetime
+- **In-memory prefix KV cache (`wish` prefix, ~51 tokens):** Key by `(id(cond_stage_model), clip.patcher.patches_uuid, execution_dtype, hash(tokenizer_options), hash(wish))` — **never** by `cond_stage_model` alone (prevents the `CLIP.clone()` stale-LoRA bug!). Clear via `weakref` on model teardown and on `soft_empty_cache()`.
+- **Pool cache (bounded LRU in memory + optional JSON on disk):** Key by SHA-256 of:
+  1. Algorithm version (`greedy_k0`, `min_token_lp` flag, `pool_mode`, `request`/`wish`/`exclusion` strings, `temperature`, `gate`, `draw_seed`, `answer_tokens`, `pool_size`).
+  2. Resolved prompt prefix + marked span `(start, end)` (or expanded text so far for multi-phrase sequential order).
+  3. **Deterministic disk-safe model identity:** TE weight file/header digest, TE precision/quantization mode, `execution_dtype`, **`clip.tokenizer_metadata`**, **`clip.tokenizer_options`** (incl. `system_prompt` and `llama_template`), and **content hash of active TE LoRA/patch stack** (source names, tensors/keys, strengths — NOT session `patches_uuid`).
+- **Execution cache:** Do **not** return `IS_CHANGED = float("nan")`. Deterministic outputs let `LRUCache` / `RAMPressureCache` reuse encodings across diffusion-seed sweeps and survive evictions cleanly without changing outputs.
+- **VRAM & cleanup:** Call `load_models_gpu([clip.patcher])` once; allocate per-candidate KV caches transiently and drop references immediately on return. Zero duplicate TE loads. Release all references before DiT sampling begins.
 
-### Independent seeds
-- `semantic_seed` (`INT`, 64-bit) is completely separate from `KSampler` diffusion `seed`.
-- Pool construction uses a fixed CPU-generated Gumbel noise tensor keyed by `(draw_seed, slot_index)` (matching `first_choice.noise` with `torch.Generator().manual_seed(...)` on CPU `float64` -> `float32`). Output is therefore invariant to CUDA device RNG state, execution order, and batch size.
+### Disabled mode, ordering, and error handling
+- `enabled=False` or no `[[...]]` marker bypasses the resolver completely (byte-exact equivalence with current `Krea2SemanticTextEncode`).
+- `<unfinished>` / empty token list skips exclusion of that slot, falls back to unmarked `phrase`, logs `falls_back: true`, and never poisons the pool cache.
+- Multiple marked phrases expand left-to-right; cap `max_marked_phrases` (default `4`) to bound first-use latency (`~4 × 1.3 s ≈ 5.2 s`).
 
-### Batch-1 rule and progressive pool construction
-- **Every candidate is computed with `batch_size = 1`** in a fixed request layout. Earlier runs measured 2/15 batch-dependent divergences in FP8 Qwen3-VL; `batch_size = 1` eliminates cross-prompt batch coupling.
-- **Progressive deterministic construction:** Entry `k` depends only on `(resolved_prompt, phrase, entries[0..k-1])`. Computing entries lazily up to `k` produces identical token IDs to eager full-pool construction.
-- **Avoiding permanent mod-8 repetition (next-step option, off by default until tested):** Index entries by `(block_id = semantic_seed // pool_size, k = semantic_seed % pool_size)`, where block 0 matches the current pool of 8 and higher blocks can optionally exclude prior blocks' canonical strings (progressive range pools). Keep `pool_mode = "fixed_8"` as default until block > 0 quality is empirically validated.
+## 4. Separation of Research Tracks
 
-### Cache key and invalidation
-Key the in-memory bounded LRU pool cache (and optional JSON disk cache in ComfyUI's user cache dir) by the SHA-256 digest of:
-1. `schema_version` / expansion algorithm version (including `k=0` greedy flag and optional `lp` floor).
-2. Resolved prompt text (post-dynamicPrompts, with markers replaced deterministically) and exact marked span index `(char_start, char_end)`.
-3. Model identity: TE weight fingerprint (`safetensors` header/file digest or ComfyUI `model_patcher` content hash), TE precision/quantization mode (`fp8_scaled` vs `bf16` vs `int8`), and **active CLIP LoRA / model-patch stack digest** (`clip.patcher` patches + strengths).
-4. Tokenizer hash and `KREA2_TEMPLATE` string hash.
-5. Selection hyperparameters: cached `wish` sentence, `request` template, `exclusion` template, `draw_seed`, `temperature`, `gate`, `answer_tokens`, `max_pool_size`, `candidate_cap`.
+- **Practical reference (this design):** Frozen Qwen3-VL-4B autoregressive token selection behind a cached instruction prefix, bounded pool, iterative exclusion, open marked phrase.
+- **Long-term research objective (separate track):** Genuinely vocabulary-independent semantic selection without discrete word sampling. Learned slots, continuous selectors, flows, restoration nets, and translators remain closed unless a changed premise enables unseen clear identities (for example, image-model-supervised discrete latent bottlenecks).
 
-Note: Never include diffusion `seed`, workflow node coordinates, or `execution_order`. Cache hits return stored token IDs directly (`0 ms`). **Use ComfyUI's native deterministic caching** (do NOT set `IS_CHANGED = float("nan")`), so diffusion-seed sweeps and refinement reruns hit cache cleanly.
+## 5. Required Validation Before Merging Any Integration
 
-### Multiple marked phrases
-- **Policy:** Left-to-right sequential expansion (`phrase_0`, then `phrase_1`, ...). Each subsequent phrase sees the concrete already-expanded text of preceding phrases so selections stay mutually coherent (e.g., `[[a coat]]` and `[[a hat]]`), while keeping the causal dependency explicit in the cache key (`(resolved_text_so_far, span_index)`).
-- **Per-phrase seed:** Derive `seed_j = hash64(semantic_seed, j)` (fixed deterministic mixer, independent of prompt edits after phrase `j` unless full-prompt context is requested). Trade-off: full-prompt context improves scene fit (shown in `krea2-phrase-images.md`) at the cost of coupling pool invalidation across phrases.
-- **Safety cap:** Configurable `max_marked_phrases` (default `4`) to bound worst-case first-use latency (`~4 × 1.3 s ≈ 5.2 s`).
-
-## 5. Device Placement, Memory Retention, and Patch Compatibility
-
-- **Reuse loaded `clip` only:** Read `clip.cond_stage_model.qwen3vl_4b.transformer` directly through ComfyUI's `load_models_gpu([clip.patcher])` and `BaseQwen3.logits` (preserving `comfy_cast_weights` and LoRA hooks applied by `ModelPatcher`). Do **not** load a second copy of Qwen3-VL-4B.
-- **Prefix KV cache:** Cache the 51-token `wish` prefix (`FixedKV` or `(k, v)` tensors, ~tens of MB on GPU in bf16) keyed by `(te_fingerprint, lora_stack_hash, wish_hash)`. Drop it automatically on TE unload/weakref eviction (`model_management.soft_empty_cache` hook or `weakref.WeakKeyDictionary` on `clip.patcher.model`).
-- **Peak memory:** `krea2-phrase-fresh` peaked at `41.25 GB` total (dominated by Krea 2 bf16 DiT + TE + VAE on a 96 GB card). During pre-encode, TE runs alone (`~5.2 GB` FP8 weights + KV cache for `batch=1` short sequences, `< 0.5 GB` overhead); release decode KV caches immediately after each candidate returns.
-- **Raw and Turbo compatibility:** Both share Qwen3-VL-4B conditioning and `KREA2_TEMPLATE`. Turbo vs Raw differences sit in the DiT weights and sampling schedule (`steps`, `guidance`), not in the encoder interface; however, **Raw image quality and transmission have not yet been empirically tested** with this mechanism and must be gated before claiming Raw support.
-- **LoRAs / model patches:** TE LoRAs apply inside `clip.patcher` before both candidate generation and final `encode_token_weights`, so the cache key must hash active TE patches. DiT-only LoRAs do not affect selection.
-
-## 6. Guardrails and Failure Handling
-
-| Condition | Safe behavior |
-|---|---|
-| `answer == "<unfinished>"` or empty `ids` | Skip exclusion of that entry, fall back to unmarked `phrase` (`"falls_back": true` in `expansion_report`), do not poison cache. |
-| Duplicate normalized candidate | Continue exclusion loop (bounded retry budget, e.g., `max_retries = 2` per slot); accept repeat if exhausted. |
-| Low probability / leaked tail (e.g., `Bewhiskered Overcoat`, `lp = -14.16`) | Feature flag `greedy_first_entry` (`heat=0` at `k=0`, default `False` until tested) and optional `min_log_prob` / `min_mean_log_prob` threshold (do not enable unvalidated cutoffs by default). |
-| Contradictory or overly specific marked span (e.g., `[[red Honda Civic]]`) | Warn or leave untouched; `krea2-stored-rows.md` showed widening fixed identities drops validity from 78% to 66% (47% with exclusion). |
-| Candidate contains literal prompt bleed / unwanted writing | Recorded as an open limitation; optional future `max_answer_words` (e.g., `4`) flag for A/B testing (`Golden Spoon of the Kitchen Witch` = 6 words). |
-| External services / inventories | **None.** Zero external LLMs, zero external word lists, zero network calls. |
-
-## 7. Architectural Reassessment and Ranked Alternatives
-
-Evidence from `krea2-phrase-fresh` updates the ranking in [selection-assessment.md](selection-assessment.md):
-
-| Rank | Opportunity | Impact | Evidence | Feasibility / Effort | Latency / Risk |
-|---:|---|---|---|---|---|
-| 1 | **Greedy `k=0` + tail `log chance` / length guard** | High (cuts `Bewhiskered Overcoat`, `Golden Spoon`, `Coconut King Parrot`) | Strong exploratory signal (`lp` AUROC `0.616`/`0.688`, bottom 3 entries all `U`) | Very high (few lines in `Pool.entry`) | ~0 ms / Low (risk: slightly narrows tail; test `Hawaii Amakihi` `lp=-9.04`) |
-| 2 | **Perturbation control + `place` disentanglement** | High (scientific clarity) | Confound directly observed (`p0.pool3` `Tuner`, `p5.pool1/2` `U` still flipped `place`) | Very high (dummy-insertion arm) | Test only / None |
-| 3 | **Progressive range pools (`block = seed // 8`)** | Medium (removes permanent mod-8 cap) | Grounded design extrapolation from `krea2-phrase-ladder` | High | Bounded per block / Low-Med (risk: late-block drift) |
-| 4 | **Semantic duplicate detection (embedding / lexical stem)** | Medium (`Nightstand` / `Bedside table` collided) | 1/48 exact synonym pair observed; stem overlap cheap | Medium (lexical stem) / Low (TE cosine uncalibrated) | `< 1 ms` / Low (risk: false merges) |
-| 5 | **Short discriminative visual cues for failing names** | Medium (helps rare/failing species or `Tuner`-type misses) | Untested hypothesis; motivated by `Tuner`, goblin shark, eelpout | Medium (second short encoder prompt) | +0.2–0.4 s / Med (prompt bleed, writing) |
-| 6 | **Adaptive phrase attenuation via `Krea2TokenGuidance`** | Low–Med (helped mortar in `phrase-open`, hurt 4 weak names when closed) | Weak/mixed; open phrase beat closed | Medium (already wired via `targets_json`) | ~0 ms / High if miscalibrated (lost subjects) |
-| 7 | **Visual realizability ranking without external model** | Medium (long-term) | Open problem; no validated internal predictor yet (`Goblin shark` fails alone) | Low (requires empirical proxy) | Unknown / High |
-
-**Closed routes (do not revive without a changed premise):**
-- **Learned semantic slots, continuous selectors, flows, restoration nets, and learned translators** remain closed: all failed to produce clear unseen identities beyond training memorization, whereas discrete autoregressive token feedback already achieves 80–91% visual transmission of novel valid choices. Only a genuinely vocabulary-independent selection breakthrough (e.g., latent discrete bottleneck trained directly with image-model supervision) would change that premise.
-
-## 8. Regression Tests and Validation Plan (Before Enabling by Default)
-
-1. **CPU unit tests (mocked encoder):** disabled-mode byte equivalence; escaped brackets `\[[`; malformed markers; single/multiple marked phrases; `wildcard_provenance` + `inline_weights` span alignment; `batch_size=1` enforcement; cache invalidation on TE hash / LoRA patch / template / prompt change; `<unfinished>` fallback without cache poisoning; deterministic `semantic_seed` across execution order and restart.
-2. **ComfyUI graph tests (tiny CPU/mock CLIP):** cache hit across diffusion-seed changes; zero reselection across Scale-Locked `planner -> refiner -> upscale`; `Krea2TokenGuidance` span resolution on expanded tokens.
-3. **One prioritized GPU validation experiment (not run; requires approval):** Fresh open prompts comparing: (a) `plain`, (b) length-matched neutral-insertion control (isolating `place` rescue), (c) current `heat=2.0` pool, and (d) `greedy-k=0` + tail-guarded pool, verifying full `repeat.json` (all prompts) and Raw vs Turbo parity before releasing the node.
+1. **CPU tests:** disabled-mode byte equivalence; `CLIP.clone()` with two distinct LoRA patchers never shares stale prefix KV; `inline_weights` treats `(` / `)` / `:` inside candidates as data; `wildcard_provenance` survives intact; `batch_size = 1` invariance; `O(1)` latency on `semantic_seed = 2**60 + 3` under independent-block mode; disk-cache invalidation on `tokenizer_options`/`system_prompt`/LoRA change; multimodal & scheduled-hook fallback; `<unfinished>` fallback without cache poisoning; Scale-Locked zero-reselection across `planner → refiner → upscale`.
+2. **Empirical GPU gate (not run):** Run [krea2-phrase-isolation.md](../experiments/krea2-phrase-isolation.md) first (including the Raw parity check), then evaluate candidate filtering (`greedy k=0`, `min_token_lp`) separately.
