@@ -1,5 +1,7 @@
 # Research status: evidence, ranking and next step
 
+> **Update (26 December 2026):** This page reflects the 24 December snapshot below. For the current training-free reference and latest empirical status, see [selection-assessment.md](architecture/selection-assessment.md), [krea2-phrase-fresh.md](results/krea2-phrase-fresh.md) (end-to-end *works* on both blind raters, selection split 11/18 vs 12/18, rendering *passed* 8/10 and 10/11, placement confound and `k=0` tail leaks noted), and the paper-only [comfyui-integration-design.md](architecture/comfyui-integration-design.md).
+
 What this project knows about generic prompts in Krea 2, which routes remain, and what should run next. State: 24 December 2026. Details and data are in the linked documents. Evidence classes follow [`research-contracts.md`](research-contracts.md). A ranking or a recommendation is a **judgment**, also where it cites data.
 
 ## Summary
