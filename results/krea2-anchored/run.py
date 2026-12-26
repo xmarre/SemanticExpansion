@@ -1,7 +1,7 @@
 """Measure the ``anchored`` mode of the ComfyUI node over long sequences of semantic seeds, and draw its choices.
 
     python run.py text   --comfy DIR --node DIR --encoder FILE --out DIR --limit SECONDS [--first FILE --share SECONDS]
-    python run.py images ... --turbo FILE --vae FILE
+    python run.py images ... --turbo FILE --vae FILE [--other FILE]
 
 ``--first`` names a Python file with ``run(clip, exp, save, seconds_left)`` that uses the same loaded encoder first.
 The clock, the prompts and the scenes come from ``krea2-node-hardening/run.py``.
@@ -103,6 +103,7 @@ def main():
     a.add_argument("--share", type=float, default=0)
     a.add_argument("--turbo")
     a.add_argument("--vae")
+    a.add_argument("--other", help="JSON file with wish, exclusion and one_branch: draw fixed_8 with this request instead of the second anchored set")
     a = a.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -201,6 +202,16 @@ LARGE = [
 ]
 
 
+def other_request(exp, arm):
+    """Give the node another request. Used only in this process, after the choices of the first set."""
+    import functools
+    exp.clear_caches()
+    exp.ExpandConfig = functools.partial(exp.ExpandConfig, wish=arm["wish"], exclusion_template=arm.get("exclusion", exp.DEFAULT_EXCLUSION))
+    if arm.get("one_branch"):
+        arms = load_file(HERE.parent / "krea2-candidate-instructions" / "arms.py", "instruction_arms")
+        exp.ComfyQwen3VLBackend = arms.one_branch_backend(exp)
+
+
 def draw(a, clock, save, exp, nodes, clip, timed, out):
     import logging
     import numpy as np
@@ -215,21 +226,25 @@ def draw(a, clock, save, exp, nodes, clip, timed, out):
     pictures.mkdir(exist_ok=True)
     encoder = nodes.Krea2SemanticTextEncode()
 
-    def encode(text, semantic_seed=0, on=True):
+    def encode(text, semantic_seed=0, on=True, mode="anchored"):
         r = encoder.encode(clip, text, "", True, True, "all", "none", "", semantic_expand=on, semantic_seed=semantic_seed,
-                           expand_pool_mode="anchored")
+                           expand_pool_mode=mode)
         r = r["result"] if isinstance(r, dict) else r
         return r[0], [e["answer"] for e in json.loads(r[2]).get("semantic_expansion", {}).get("entries", [])]
 
     conds, plain = {}, {}
     for i, text in enumerate(base.SCENES):
         plain[i] = encode(text.replace("[[", "").replace("]]", ""), on=False)[0]
-        for k in range(2):
+    plan = [("anchored0", "anchored"), ("other", "fixed_8") if a.other else ("anchored1", "anchored")]
+    for k, (name, mode) in enumerate(plan):
+        if name == "other":
+            other_request(exp, json.loads(Path(a.other).read_text("utf-8")))
+        for i, text in enumerate(base.SCENES):
             for d in range(4):
-                semantic_seed = image_seed(i, d, k)
-                (c, answers), s = timed(lambda: encode(text, semantic_seed))
-                conds[i, d, k] = c, answers, semantic_seed
-                save("encoded", scene=i, semantic_seed=semantic_seed, answers=answers, seconds=s)
+                semantic_seed = d if mode == "fixed_8" else image_seed(i, d, k)
+                (c, answers), s = timed(lambda: encode(text, semantic_seed, mode=mode))
+                conds[i, d, name] = c, answers, semantic_seed
+                save("encoded", set=name, scene=i, semantic_seed=semantic_seed, answers=answers, seconds=s)
     (vae, turbo), s = timed(lambda: (
         comfy.sd.VAE(sd=comfy.utils.load_torch_file(a.vae)), comfy.sd.load_diffusion_model(a.turbo)))
     save("load", what="transformer and VAE", seconds=s)
@@ -244,15 +259,15 @@ def draw(a, clock, save, exp, nodes, clip, timed, out):
     def negative(c):
         return [[torch.zeros_like(c[0][0]), {k: v for k, v in c[0][1].items() if k != "pooled_output"}]]
 
-    def small(k):
+    def small(name):
         for d in range(4):
             for i in range(len(base.SCENES)):
-                c, answers, semantic_seed = conds[i, d, k]
+                c, answers, semantic_seed = conds[i, d, name]
                 latent = comfy.sample.fix_empty_latent_channels(turbo, torch.zeros(1, 16, 128, 128))
                 noise = comfy.sample.prepare_noise(latent, 2200 + d)
                 x, s = timed(lambda: comfy.sample.sample(turbo, noise, 8, 1.0, "euler", "simple", c, negative(c), latent,
                                                          seed=2200 + d, disable_pbar=True))
-                write(f"s{i}-d{d}-anchored{k}.png", x, scene=i, diffusion_seed=2200 + d, semantic_seed=semantic_seed,
+                write(f"s{i}-d{d}-{name}.png", x, scene=i, diffusion_seed=2200 + d, semantic_seed=semantic_seed,
                       answers=answers, seconds=s)
 
     class Lines(logging.Handler):
@@ -260,7 +275,7 @@ def draw(a, clock, save, exp, nodes, clip, timed, out):
             if "resolution stage" in record.getMessage():
                 save("log", text=record.getMessage())
 
-    small(0)
+    small(plan[0][0])
     core = importlib.import_module("slrd_node.slrd_core")
     sampling = turbo.get_model_object("model_sampling")
     for steps in (8, 12):
@@ -277,7 +292,7 @@ def draw(a, clock, save, exp, nodes, clip, timed, out):
             turbo, plain[i], negative(plain[i]), {"samples": torch.zeros(1, 16, 256, 256)}, 2201, megapixels, 0.0, 0.0, **inputs))
         write(f"large{n + 1}.png", r[0]["samples"], scene=i, diffusion_seed=2201, inputs=changed, seconds=s)
         write(f"large{n + 1}-planner.png", r[1]["samples"], count=0, scene=i)
-    small(1)
+    small(plan[1][0])
 
 
 if __name__ == "__main__":

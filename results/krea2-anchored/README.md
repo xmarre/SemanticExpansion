@@ -16,3 +16,34 @@ Fixed before the run:
 
 `run.py` computes shared token paths once, alone and in the layout of the node. `computed` and `took` therefore describe
 the test and not the node. The rows of kind `time` hold the times of the node.
+
+## Result of the names
+
+The run stopped at its time limit of 490 s. All seeds in order are complete for `anchored`, seeds 0 to 31 for
+`independent_blocks`, and the random seeds for 6 of 12 prompts. Labels: `names-labels.jsonl`, one blind pass over 1,039
+names. Values: `python score.py`, saved in `score.json`.
+
+Different valid kinds per prompt, mean over 12 prompts, seeds in order:
+
+| draws | `fixed_8` | `independent_blocks` | `anchored` |
+|---:|---:|---:|---:|
+| 8 | 5.0 | 5.0 | 5.0 |
+| 16 | 5.0 | 7.8 | 7.8 |
+| 32 | 5.0 | 11.0 | 11.9 |
+| 64 | 5.0 | not measured | 16.8 |
+
+- `anchored` minus `fixed_8` at 64 draws: 11.8 kinds (95% of the bootstrap over prompts: 8.4 to 15.6).
+- `anchored` minus `independent_blocks` at 32 draws: 0.9 kinds (-1.1 to 3.1). No difference is shown.
+- Valid draws: 65% in the pool of 8, 72% `anchored`, 68% `independent_blocks`.
+- Saturation: the second 32 draws add 4.9 kinds, the first 32 give 11.9. The effective number after 64 draws is 11.8.
+  63% of the valid draws repeat a kind. The number of kinds after 64 draws lies between 9 and 32, by prompt.
+- Random seeds behave like seeds in order: 19.5 against 21.2 kinds on the same 6 prompts.
+- Two markers: 62 to 64 different pairs of names in 64 seeds. No dependence between the two names is shown (shuffle
+  test, p = 0.41, 1.00 and 0.95).
+- Times in the node, 4 prompts: 1.06 s for the first random seed, 0.32 and 0.48 s for the next two. A next seed costs
+  more when its place in the ladder is higher than all before, because the shorter ladder is then extended.
+  `independent_blocks`: 0.78 to 0.87 s for every seed.
+- The node gave the same name again for 12 of 12 random seeds, in another order and with other caches.
+
+Limits: one rater. A second rater agreed on valid or not valid for 88% of 203 shared names. Names are no proof that the
+image model can draw the kind.
