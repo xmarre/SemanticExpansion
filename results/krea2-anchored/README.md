@@ -47,3 +47,29 @@ Different valid kinds per prompt, mean over 12 prompts, seeds in order:
 
 Limits: one rater. A second rater agreed on valid or not valid for 88% of 203 shared names. Names are no proof that the
 image model can draw the kind.
+
+## Result of the images
+
+24 images at 1024x1024 with random `anchored` seeds, paired by diffusion seed with the 12 ordinary and 12 `fixed_8` images
+of `../krea2-node-hardening`. Labels: one blind rater. Values: `python image_score.py`. Pictures: `sheet.jpg`.
+
+| 12 images each, three scenes with two markers | Different kinds, confirmed and probable | Confirmed only | Conditions met |
+|---|---:|---:|---:|
+| Ordinary prompt | 6 | 3 | 43 of 48 |
+| `fixed_8`, seeds 0 to 3 | 20 | 17 | 45 of 48 |
+| `anchored`, first random set | 17 | 13 | 45 of 48 |
+| `anchored`, second random set | 22 | 17 | 44 of 48 |
+
+- The highest possible number is 24. The kinds are different, not all are valid.
+- About 33 of the 48 chosen names are clearly visible as chosen. This is a judgment of the author, who knew the names.
+  Flowers, birds, pastries and vehicles mostly work. Of eight monuments only three do, and names such as *Fire Department
+  Monument* give an ordinary statue. *Cake Pop Maker*, *Pastry Cutter* and *Pastry Blender* give implausible devices.
+- All conditions that fail concern the pastry, which does not stand to the left of the appliance. The ordinary prompt has
+  the same fault.
+- **Change of style:** four of the eight `anchored` bakery pictures look drawn instead of photographic, one of them
+  doubtful (`style-labels.jsonl`, blind, all 48 pictures). All ordinary and all `fixed_8` pictures are photographs. The
+  four share diffusion seeds 2202 and 2203. The prompt states no style, and all modes insert the name in the same way. So
+  the names are the likely cause, but one scene does not show it. A stated style in the prompt was not tested.
+
+The images took 370.8 s with loading, 3.9 s of sampling each. The first image took 78 s because of the first use of the
+transformer. The records of the 2048x2048 images in `images.jsonl` belong to the study of the ripple patterns.
