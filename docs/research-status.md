@@ -1,6 +1,6 @@
 # Research status: evidence, ranking and next step
 
-> **Update (26 December 2026):** This page reflects the 24 December snapshot below. For the current training-free reference and latest empirical status, see [selection-assessment.md](architecture/selection-assessment.md), [krea2-phrase-fresh.md](results/krea2-phrase-fresh.md) (end-to-end *works* on both blind raters, selection split 11/18 vs 12/18, rendering *passed* 8/10 and 10/11, placement confound and `k=0` tail leaks noted), and the paper-only [comfyui-integration-design.md](architecture/comfyui-integration-design.md).
+> **Update (26 December 2026):** This page preserves the 24 December snapshot below. Current production target is **Krea 2 Turbo only** (Raw testing is removed from the active roadmap; historical Raw findings stay in the evidence ledger). Latest empirical result: [krea2-phrase-isolation.md](results/krea2-phrase-isolation.md) separates semantic selection (`pool − neutral`: `+8/+7` conditions ignored, `+6/+5` all 4 conditions, `8/9`–`9/9` direct `V+transmitted`) from neutral placement rescue (`neutral − plain`: `place 7→15/18`, `p=0.0039`, zero diversity gain), replicates `pool − plain: works` (`+8/+8`), resolves the WSL `CLOCK_MONOTONIC` `2.87%` drift against Windows host and CUDA events, and supports the isolated Turbo reference in `semantic_expansion/comfyui_ref/` ([comfyui-integration-design.md](architecture/comfyui-integration-design.md)). Prior: [selection-assessment.md](architecture/selection-assessment.md), [krea2-phrase-fresh.md](results/krea2-phrase-fresh.md), [krea2-phrase-fresh-mechanism-audit.md](results/krea2-phrase-fresh-mechanism-audit.md).
 
 What this project knows about generic prompts in Krea 2, which routes remain, and what should run next. State: 24 December 2026. Details and data are in the linked documents. Evidence classes follow [`research-contracts.md`](research-contracts.md). A ranking or a recommendation is a **judgment**, also where it cites data.
 
@@ -75,7 +75,7 @@ All image results are for Turbo unless noted, with labels by one vision model th
 | Do Raw, a longer hand-over, the public diversity adapter or noise add kinds? | It sets the strongest method to beat, and shows whether Raw can teach | Stage 0 |
 | Are explicit attributes, relations and exclusions kept? | Needed for any use | Constraint test after a pass in images |
 | How many small plants do the labels miss? | It limits every zero | Open naming by a person on a random sample |
-| Do results hold in ComfyUI, on Raw, on INT8 weights and with LoRAs? | Needed for any use | After a pass. ComfyUI also does not round the timestep as the reference does |
+| Do results hold in ComfyUI, on INT8 weights and with LoRAs? (Production workflows use Krea 2 Turbo exclusively; Raw parity is not an active requirement) | Needed for any use | After a pass. ComfyUI also does not round the timestep as the reference does |
 
 Not needed for the next step: the block in which an unchanged run chooses, and whether a kind is weakly present in it.
 
@@ -104,7 +104,7 @@ Every entry is a **judgment** from the evidence above. No candidate was run on t
 | Compute, estimated | 15 to 35 min per run | 15 to 35 min | None beyond the stored states | 4 to 15 h for a pilot | Within the 1 to 2 h for all arms | 4 to 15 h for a pilot | About 2 min of images for the public file |
 | Engineering effort | Low: written up to the image test | Low: same code | Low: same code | High | Low as control, medium for use | High | Low: written |
 | Cost at inference | One short encoder pass per prompt and seed | Same | Almost none | None per step if fixed, small with a code | Almost none | None after merging | None, or a switch after step 1 |
-| Raw and Turbo | Same architecture, transfer untested | Same | Fitted states are tied to one fusion | Separate check, and Raw is about 13 times slower | Tied to one fusion | As TC | Turbo only for the public file |
+| Raw and Turbo | Production target is Turbo only (Raw testing removed from active roadmap; architecture is shared) | Same | Fitted states are tied to one fusion | Not prioritized (Raw is about 13 times slower) | Tied to one fusion | Not prioritized | Turbo only for the public file |
 | Quantization | Image model unchanged. Trained with the FP8 encoder | Same | Same | Must be tested for each format | Same as O | Must be tested | Must be tested |
 | LoRAs | Expected to combine. A LoRA on the fusion changes the target | Same | Same | Adds to the same weights | Same as O | Adds to the same weights | Adds to the same weights |
 | Semantic guidance and Scale-Locked workflows | One ordinary conditioning tensor can serve all passes. **Not tested** | Same | Needs a patch at the projector, or full states | Active in every pass, untested | Needs a patch, or full states | Active in every pass, untested | Tied to steps, so multi-stage schedules need care |

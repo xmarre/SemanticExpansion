@@ -13,7 +13,7 @@ Both raters report `4` primary-endpoint successes that combine a valid candidate
 | `p2.pool2` | Hospital tray `[G/V]` | `yes/yes` | overbed table / overbed table | **`no→yes`** | no / no | `nonV(G)+recovery` / `V+transmitted` |
 | `p2.pool3` | Nightstand `[V/V]` | `yes/yes` | bedside cabinet / bedside cabinet | `yes→yes` | **yes / yes** | `V+transmitted` / `V+transmitted` |
 | `p4.pool1` | Bewhiskered Overcoat `[U/U]` | `no/no` | overcoat / overcoat | `yes→yes` | **yes** A / no B* | `nonV(U)+recovery` / `nonV(U)+recovery` |
-| `p4.pool2` | Cape Coat `[V/V]` | `yes/yes` | caped coat / caped overcoat | `yes→yes` | no / no | `V+transmitted` / `V+transmitted` |
+| `p4.pool2` | Cape Coat `[V/V]` | `yes/yes` | cape coat / caped overcoat | `yes→yes` | no / no | `V+transmitted` / `V+transmitted` |
 | `p5.pool1` | Blue-capped Parrot `[U/U]` | `partly/partly` | rainbow lorikeet / rainbow lorikeet | **`no→yes`** | no / no | `nonV(U)+recovery` / `nonV(U)+recovery` |
 | `p5.pool2` (A only) | Coconut King Parrot `[U/U]` | `no/no` | lorikeet / *(ambiguous)* | **`no→yes`** | no | `nonV(U)+recovery` / *(not valid B)* |
 
