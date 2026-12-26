@@ -21,10 +21,10 @@ What is known about generic prompts in Krea 2, which routes are closed, and what
 **How can more of the chosen names fit the marked phrase?** This is the largest measured loss. In the two prompt tests, 61% and 58% of the candidates were valid. In the node check, 64% to 76% were valid, depending on the seed rule. Of the valid new names, about 90% were recognizable in the images.
 
 - **Validity depends on the phrase:** 2 of 8 names fit `a kitchen appliance`, 8 of 8 fit `a road vehicle`.
-- **It falls with exclusions.** Without excluded answers 19 of 20 random draws are valid, with them 123 of 172. The gain in variety comes from these exclusions.
+- **Whether exclusions lower validity is open.** In the node check, random draws without excluded answers are valid in 19 of 20 cases, with them in 123 of 172. In the fixed pools of the same prompts, the entry without exclusions is valid in 8 of 12 cases, and the others in 53 of 84. Exclusions raise the variety: 4.8 against 2.6 different valid kinds in 16 seeds ([ladder](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-phrase-control.md#3-exclusions-text-only), text only, exploratory).
 - **Two simple repairs lack support.** No score separates valid from wrong names well enough. In a small comparison, the strongest answers were not safer than sampled ones (9 against 11 of 15).
 
-**Next step:** an analysis of the saved and labeled names. Which phrases fail, and at which place of the exclusion list? It needs no new images.
+**Recommended next step:** an analysis of all saved and labeled names. Which phrases fail, and do exclusions lower validity? It needs no new images.
 
 ## Strongest evidence
 
