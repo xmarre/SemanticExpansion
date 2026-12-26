@@ -22,7 +22,7 @@ What is known about generic prompts in Krea 2, which routes are closed, and what
 | [Pool of 8](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/results/krea2-node-hardening/README.md), seeds 0 to 3 | 20 | 17 | 45 |
 | [Anchored seeds](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/results/krea2-anchored/README.md), two random sets | 17 and 22 | 13 and 17 | 45 and 44 |
 
-- **Anchored seeds are the choice for random semantic seeds or more than 8 images.** In 64 draws they reach 16.8 different valid kinds for each prompt, the pool of 8 stays at 5.0. This rests on names only. At 32 draws, no gain in kinds over independent blocks is shown (11.9 against 11.0). The advantage is time for a new seed: 0.32 to 0.48 s against 0.78 to 0.87 s.
+- **Anchored seeds are the choice for random semantic seeds or more than 8 images.** In short sequences the images are about as varied as with the pool of 8, and the conditions are kept equally well (table above). The advantage in long sequences rests on names only: 16.8 different valid kinds for each prompt in 64 draws, against 5.0 with the pool of 8. Over independent blocks, no gain in kinds is shown (11.9 against 11.0 at 32 draws, names only). The advantage there is time for a new seed: 0.32 to 0.48 s against 0.78 to 0.87 s.
 - **An added name can probably change the style of the whole image.** 4 of 8 anchored images of one scene look drawn, one of them doubtful. None of the 12 plain and 12 pool images does. The name is the likely cause and not the seed rule. This is not proven.
 
 ## Current open question
