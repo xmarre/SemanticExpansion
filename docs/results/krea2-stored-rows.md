@@ -81,7 +81,7 @@ So the rows move weight from wrong and general answers to specific ones. Too gen
 
 ## 7. One recommendation
 
-**A small end-to-end image test, at most 30 Turbo images and 5 GPU minutes, needs approval: does the reference beat the plain prompt in real images, with the rest of the prompt protected?**
+**Done, see [a marked phrase in longer prompts](krea2-phrase-images.md). A small end-to-end image test, at most 30 Turbo images and 5 GPU minutes: does the reference beat the plain prompt in real images, with the rest of the prompt protected?**
 
 | Five longer prompts, each with one marked phrase and fixed parts around it | Images |
 |---|---:|

@@ -1,6 +1,6 @@
 # Protocol: does the encoder's own choice for a marked phrase survive in images of longer prompts?
 
-**Status: ready, not run. Fixed before the run.** Code: `semantic_expansion/slots/phrase_images.py`. Plan: `experiments/phrase-images.json`. One run, 30 Turbo images, at most five GPU minutes with loading (the runner stops at 4.75). No training, no downloads. The 25 reserved categories are not read.
+**Status: done, see the [result](../results/krea2-phrase-images.md). Fixed before the run.** Code: `semantic_expansion/slots/phrase_images.py`. Plan: `experiments/phrase-images.json`. One run, 30 Turbo images, at most five GPU minutes with loading (the runner stops at 4.75). No training, no downloads. The 25 reserved categories are not read.
 
 **Question.** [Fixed rows with an excluded default](../results/krea2-stored-rows.md) give wide and valid *text* answers for single categories. Does the same mechanism give more valid kinds in *images*, when one phrase of a longer prompt is marked and everything else must stay? This is a feasibility test for a ComfyUI prototype. Five prompts cannot establish general effectiveness.
 
