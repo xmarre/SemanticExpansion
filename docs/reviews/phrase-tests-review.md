@@ -145,7 +145,7 @@ Evidence: [README](../../results/krea2-node-hardening/README.md), 30 images and 
 
 ## 8. What is worth doing next
 
-1. **Better candidates.** About 30% of the draws are still not valid, and this is now the largest loss. Validity depends strongly on the phrase: 2 of 8 names for "a kitchen appliance", 8 of 8 for "a road vehicle". The saved and labeled names of all tests allow a first analysis without new images: which phrases fail, and at which place of the exclusion list.
+1. **Better candidates: tested, no gain.** Five other instructions and samplers do not clearly improve the names. The phrase decides, and not the wording of the instruction. See [the second cycle](second-cycle.md).
 2. **Is the encoder's choice better than any valid name?** Same insertion, names shuffled between seeds or taken from a list of siblings, more prompts and fewer images for each. It matters for the scientific claim, and not for the use of the node.
 3. **Placement.** Several neutral texts, also a flat one, crossed with every prompt. Only with a direct interest in this feature.
 
