@@ -3,3 +3,4 @@
 *.jpg binary
 # Hashed before the key was opened. Line endings must stay as they were.
 results/krea2-node-campaign-visual/* -text
+results/krea2-candidate-instructions/labels-* -text
