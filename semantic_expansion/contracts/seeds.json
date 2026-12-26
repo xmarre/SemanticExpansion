@@ -160,7 +160,7 @@
       "first": 2120,
       "last": 2122,
       "purpose": "development",
-      "status": "reserved",
+      "status": "used",
       "experiments": [
         "krea2-phrase-isolation"
       ],
@@ -173,6 +173,16 @@
       "status": "reserved",
       "experiments": [],
       "note": "Later development runs. Assign a part to an experiment here before use."
+    },
+    {
+      "first": 2200,
+      "last": 2203,
+      "purpose": "development",
+      "status": "used",
+      "experiments": [
+        "krea2-node-hardening"
+      ],
+      "note": "Check of the ComfyUI node, 26 images."
     },
     {
       "first": 3000,

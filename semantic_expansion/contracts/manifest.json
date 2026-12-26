@@ -1,5 +1,5 @@
 {
-  "version": "2.9",
+  "version": "2.10",
   "files": {
     "concepts/birds.json": "31e3dde673632fd5325c93b60ba6dbb91c3ca63abc49814c161ef15233cc126b",
     "concepts/buildings.json": "255fa929e9dd9625d3b4b2b7f8eed5f99ffb770b250a655a2dd62ea735346de3",
@@ -10,12 +10,12 @@
     "concepts/landforms.json": "b9ecd5393c00699ed0c307e5731335e96c50d4e3a34982f87c3ef97dee98acc1",
     "concepts/tropical-plants.json": "e58243449aa9190e7b043d14c2f0fabf5d9a9912391d089662fbafca91e138c0",
     "concepts/wild-mushrooms.json": "cd721e12dccd66bb005c5ea5299ac17eafac228c93d1b10b8ea665bb30411549",
-    "docs/evaluation-protocol.md": "ba413bc8a2e8bd7d30e87caa29f0f8399809751f9fa791255dd9838a2dc75bfc",
+    "docs/evaluation-protocol.md": "307e98eb8bbbcb71a2d5b241bfcc6e5b03cd8ba3fd4febcd5b42bf42f6682c3d",
     "docs/research-contracts.md": "f7a7bc98e9e8971871a51a3720d5602b4a3dff40c8143eb677e7212d754cc1c5",
     "docs/visual-labeling.md": "2d35bb7d0a285ac56fe9ea77a3276c635a6c6e5078ef6e51a41a90e51720a671",
-    "semantic_expansion/contract.py": "e3e480dcea36a3c342243369ee6cd81e4d6d6a9d7aa99bfc10854c1ba29a6689",
+    "semantic_expansion/contract.py": "364c45928b3ccb8c62dc96323c8cff3fa30459def2d95227284d82ee9467afff",
     "semantic_expansion/contracts/families.tropical-plants.json": "02d43abf7e9eb51259cb7b9718090629aa4546fde27c7eb1a3430a43b41873e5",
-    "semantic_expansion/contracts/seeds.json": "8b13ba8651b28e665ddf4ceb5d8b1fdc15b19f3d905fe803a9b9259badbe3e53",
+    "semantic_expansion/contracts/seeds.json": "e27430ee2d2975201a7bb02729f9d759ab8c8ee008a197c47d76506ecc99828c",
     "semantic_expansion/records.py": "3d7ab84a5bca215386cf0a5168ca35c081df7e13858234b5e3a8b058e501c5bb",
     "semantic_expansion/schemas/calibration.schema.json": "064e99a41fc5a5ce670cce8696b0b40956b0ff2cf5df55ba5a2b056700e2e4f1",
     "semantic_expansion/schemas/concept_hierarchy.schema.json": "5e0a321348d420a1b2df0f5b7029852153d48e0d65400c4daba351de1686b6a4",

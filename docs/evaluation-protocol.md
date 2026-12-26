@@ -153,7 +153,9 @@ A control can be weak and damaging at once. One label such as `weak` that replac
 | 2108 to 2110 | Development | Used by the image tests with rebuilt states |
 | 2111 to 2115 | Development | Used by image tests of slots, selectors and encoder choices |
 | 2116 to 2119 | Development | Reserved for semantic slots |
-| 2120 to 2199 | Development | Reserved for later runs |
+| 2120 to 2122 | Development | Used by the three-arm test of named kinds and neutral insertion |
+| 2123 to 2199 | Development | Reserved for later runs |
+| 2200 to 2203 | Development | Used by the check of the ComfyUI node |
 | 3000 to 3127 | Held-out | Reserved for one frozen candidate |
 
 - A seed outside the table is not free. Register it first.
