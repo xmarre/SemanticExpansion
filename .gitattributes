@@ -1,3 +1,5 @@
 * text=auto eol=lf
 *.png binary
 *.jpg binary
+# Hashed before the key was opened. Line endings must stay as they were.
+results/krea2-node-campaign-visual/* -text
