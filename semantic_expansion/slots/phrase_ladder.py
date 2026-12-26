@@ -103,6 +103,31 @@ def choose(layout: Layout, tokenizer, words: Mapping, depths: int, units: Sequen
     return found
 
 
+def draw(sampler, run_id: str, run_dir: Path, jobs: Sequence[tuple[str, int, krea2.TextConditioning]], left, log) -> int:
+    """One image for each key, diffusion seed and conditioning, until the time is used. Returns the number of images."""
+    config, longest, done = sampler.config, 0.0, 0
+    with torch.no_grad():
+        for key, seed, cond in jobs:
+            if left() < 1.15 * longest + 2:
+                log(f"stopped after {done} of {len(jobs)} images: the time limit is near")
+                break
+            began = time.monotonic()
+            latents = krea2.denoise(sampler.transformer, krea2.initial_noise([seed], config, sampler.dtype, sampler.device), config.sigmas(), config, cond)
+            ok = bool(latents.isfinite().all())
+            row = {"schema_version": "1.0", "image_id": f"{run_id}.{key}", "run_id": run_id, "prompt_id": key, "seed": seed, "status": "ok" if ok else "failed", "failure": None if ok else "non-finite output",
+                   "path": None, "sha256": None, "batch_id": f"batch.{key}", "batch_size": 1, "batch_index": 0, "wall_time_s": 0.0}  # fmt: skip
+            if ok:
+                path = Path("images") / f"{key}.png"
+                sampler.decoder.decode(latents, config)[0].save(run_dir / path, compress_level=1)
+                row |= {"path": path.as_posix(), "sha256": hashlib.sha256((run_dir / path).read_bytes()).hexdigest()}
+            row["wall_time_s"] = round(time.monotonic() - began, 4)
+            longest = max(longest, row["wall_time_s"])
+            records.append("image", run_dir / "images.jsonl", [row])
+            done += 1
+            log(f"images: {done} of {len(jobs)}")
+    return done
+
+
 def run(args, plan: Mapping, words: Mapping, sampler=None) -> int:
     """``words``: the plan of the first test, with its prompts and requests."""
     started, saved = args.started or time.time(), getattr(args, "saved", None)
@@ -151,26 +176,7 @@ def run(args, plan: Mapping, words: Mapping, sampler=None) -> int:
     jobs = [u for u in units if u in conds]
     log(f"choices {'read' if saved else 'written'}: {len(jobs)} images follow")
 
-    config, longest, done = sampler.config, 0.0, 0
-    with torch.no_grad():
-        for p, i in jobs:
-            if plan["limit_seconds"] - elapsed() < 1.15 * longest + 2:
-                log(f"stopped after {done} of {len(jobs)} images: the time limit is near")
-                break
-            key, seed, began = key_of(p, LADDER, i), plan["evaluation"]["image_seeds"][i - 1], time.monotonic()
-            latents = krea2.denoise(sampler.transformer, krea2.initial_noise([seed], config, sampler.dtype, sampler.device), config.sigmas(), config, conds[p, i])
-            ok = bool(latents.isfinite().all())
-            row = {"schema_version": "1.0", "image_id": f"{run_id}.{key}", "run_id": run_id, "prompt_id": key, "seed": seed, "status": "ok" if ok else "failed", "failure": None if ok else "non-finite output",
-                   "path": None, "sha256": None, "batch_id": f"batch.{key}", "batch_size": 1, "batch_index": 0, "wall_time_s": 0.0}  # fmt: skip
-            if ok:
-                path = Path("images") / f"{key}.png"
-                sampler.decoder.decode(latents, config)[0].save(run_dir / path, compress_level=1)
-                row |= {"path": path.as_posix(), "sha256": hashlib.sha256((run_dir / path).read_bytes()).hexdigest()}
-            row["wall_time_s"] = round(time.monotonic() - began, 4)
-            longest = max(longest, row["wall_time_s"])
-            records.append("image", run_dir / "images.jsonl", [row])
-            done += 1
-            log(f"images: {done} of {len(jobs)}")
+    done = draw(sampler, run_id, run_dir, [(key_of(p, LADDER, i), plan["evaluation"]["image_seeds"][i - 1], conds[p, i]) for p, i in jobs], lambda: plan["limit_seconds"] - elapsed(), log)
     if str(sampler.device).startswith("cuda"):
         write("memory.json", {"peak_allocated_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2)})
     log(f"done: {done} images")

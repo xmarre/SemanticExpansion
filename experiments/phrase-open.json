@@ -1,0 +1,7 @@
+{
+ "evaluation": {"contract": "2.8", "experiment": "krea2-semantic-slots", "purpose": "development", "hierarchies": [], "image_seeds": [2111, 2112, 2113]},
+ "limit_seconds": 145,
+ "seconds_per_image": 6.3,
+ "rule": {"more": 2, "prompts": 2},
+ "weak names": ["Ctenidae", "Schizocosa ocularis", "Lycosa sp.", "Cannnon"]
+}
