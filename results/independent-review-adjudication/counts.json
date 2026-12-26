@@ -1,0 +1,934 @@
+{
+ "gap_v1": {
+  "blind_field": {
+   "None": 66
+  },
+  "clear": {
+   "tested": 21,
+   "drawn_in_all_named_images": 19,
+   "drawn_in_any_named_image": 19,
+   "generic": {
+    "monstera": 14,
+    "ti-plant": 8
+   },
+   "drawn_and_in_generic": [
+    "monstera"
+   ]
+  },
+  "clear+possible": {
+   "tested": 21,
+   "drawn_in_all_named_images": 21,
+   "drawn_in_any_named_image": 21,
+   "generic": {
+    "banana": 24,
+    "bird-of-paradise": 24,
+    "heliconia": 24,
+    "travellers-palm": 24,
+    "monstera": 17,
+    "ti-plant": 9,
+    "philodendron": 6,
+    "calathea": 4,
+    "croton": 2,
+    "fan-palm": 1,
+    "birds-nest-fern": 1
+   },
+   "drawn_and_in_generic": [
+    "banana",
+    "bird-of-paradise",
+    "birds-nest-fern",
+    "calathea",
+    "croton",
+    "fan-palm",
+    "heliconia",
+    "monstera",
+    "philodendron",
+    "travellers-palm"
+   ]
+  },
+  "ti_plant_levels": {
+   "clear": 8,
+   "possible": 1
+  }
+ },
+ "gap_v2": {
+  "blind_field": {
+   "False": 66
+  },
+  "confirmed": {
+   "tested": 21,
+   "drawn_in_all_named_images": 18,
+   "drawn_in_any_named_image": 18,
+   "generic": {
+    "monstera": 14
+   },
+   "drawn_and_in_generic": [
+    "monstera"
+   ]
+  },
+  "confirmed+probable": {
+   "tested": 21,
+   "drawn_in_all_named_images": 19,
+   "drawn_in_any_named_image": 19,
+   "generic": {
+    "monstera": 15,
+    "ti-plant": 7,
+    "philodendron": 1,
+    "calathea": 1
+   },
+   "drawn_and_in_generic": [
+    "calathea",
+    "monstera"
+   ]
+  },
+  "ti_plant_levels": {
+   "confirmed": 0,
+   "probable": 7,
+   "ambiguous": 2
+  }
+ },
+ "detection_model": {
+  "uniform_recall_0.37": {
+   "1": {
+    "distinct_1_or_less": 0.00025,
+    "largest_14_or_more": 0.0,
+    "both": 0.0,
+    "mean_distinct": 7.1
+   },
+   "2": {
+    "distinct_1_or_less": 0.0,
+    "largest_14_or_more": 0.0,
+    "both": 0.0,
+    "mean_distinct": 11.4
+   },
+   "3": {
+    "distinct_1_or_less": 0.0,
+    "largest_14_or_more": 0.0,
+    "both": 0.0,
+    "mean_distinct": 14.1
+   }
+  },
+  "monstera_0.95_others_0.05": {
+   "1": {
+    "distinct_1_or_less": 0.4177,
+    "largest_14_or_more": 0.0,
+    "both": 0.0,
+    "mean_distinct": 1.8
+   },
+   "3": {
+    "distinct_1_or_less": 0.03315,
+    "largest_14_or_more": 0.0,
+    "both": 0.0,
+    "mean_distinct": 4.1
+   },
+   "6": {
+    "distinct_1_or_less": 0.00125,
+    "largest_14_or_more": 0.00665,
+    "both": 5e-05,
+    "mean_distinct": 6.6
+   },
+   "10": {
+    "distinct_1_or_less": 0.0,
+    "largest_14_or_more": 0.3649,
+    "both": 0.0,
+    "mean_distinct": 9.3
+   }
+  },
+  "monstera_0.95_others_0.01": {
+   "3": {
+    "distinct_1_or_less": 0.5119,
+    "largest_14_or_more": 0.0,
+    "both": 0.0,
+    "mean_distinct": 1.7
+   },
+   "6": {
+    "distinct_1_or_less": 0.2502,
+    "largest_14_or_more": 0.0073,
+    "both": 0.00165,
+    "mean_distinct": 2.3
+   },
+   "10": {
+    "distinct_1_or_less": 0.10115,
+    "largest_14_or_more": 0.36835,
+    "both": 0.03835,
+    "mean_distinct": 3.1
+   }
+  }
+ },
+ "scenes": {
+  "spread": {
+   "turbo.generic": {
+    "images": 40,
+    "mean": 17.55,
+    "tall_flag": 40,
+    "tall_wilson": [
+     0.912,
+     1
+    ],
+    "tall_by_seed_0_to_7": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "raw.generic": {
+    "images": 8,
+    "mean": 19.39,
+    "tall_flag": 2,
+    "tall_wilson": [
+     0.071,
+     0.591
+    ],
+    "tall_by_seed_0_to_7": [
+     false,
+     false,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   "raw-g0.generic": {
+    "images": 8,
+    "mean": 23.43,
+    "tall_flag": 2,
+    "tall_wilson": [
+     0.071,
+     0.591
+    ],
+    "tall_by_seed_0_to_7": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ]
+   },
+   "raw-then-turbo.generic": {
+    "images": 8,
+    "mean": 17.62,
+    "tall_flag": 7,
+    "tall_wilson": [
+     0.529,
+     0.978
+    ],
+    "tall_by_seed_0_to_7": [
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "turbo.landforms-generic": {
+    "images": 24,
+    "mean": 22.74,
+    "tall_flag": 0,
+    "tall_wilson": [
+     0,
+     0.138
+    ],
+    "tall_by_seed_0_to_7": []
+   }
+  },
+  "tall_turbo_against_raw": {
+   "only_first": 6,
+   "only_second": 0,
+   "p_one_sided": 0.0156,
+   "p_two_sided": 0.0312
+  },
+  "tall_raw_then_turbo_against_raw": {
+   "only_first": 5,
+   "only_second": 0,
+   "p_one_sided": 0.0312,
+   "p_two_sided": 0.0625
+  }
+ },
+ "early_composition": {
+  "scenes.confirmed.category": {
+   "images": 0,
+   "by_seed": {}
+  },
+  "scenes.confirmed.all": {
+   "images": 0,
+   "by_seed": {}
+  },
+  "random.confirmed.category": {
+   "images": 5,
+   "by_seed": {
+    "17": [
+     "heliconia"
+    ],
+    "22": [
+     "ti-plant"
+    ],
+    "23": [
+     "calathea"
+    ],
+    "24": [
+     "fan-palm"
+    ],
+    "30": [
+     "calathea"
+    ]
+   }
+  },
+  "random.confirmed.all": {
+   "images": 5,
+   "by_seed": {
+    "17": [
+     "heliconia"
+    ],
+    "22": [
+     "ti-plant"
+    ],
+    "23": [
+     "calathea"
+    ],
+    "24": [
+     "fan-palm"
+    ],
+    "30": [
+     "calathea"
+    ]
+   }
+  },
+  "plants.confirmed.category.without_family": 1,
+  "plants.confirmed.category": {
+   "images": 2,
+   "by_seed": {
+    "26": [
+     "bromeliad"
+    ],
+    "28": [
+     "croton"
+    ]
+   }
+  },
+  "plants.confirmed.all.without_family": 1,
+  "plants.confirmed.all": {
+   "images": 2,
+   "by_seed": {
+    "26": [
+     "bromeliad"
+    ],
+    "28": [
+     "croton"
+    ]
+   }
+  },
+  "scenes_against_random.confirmed": {
+   "only_first": 0,
+   "only_second": 5,
+   "p_one_sided": 0.0312,
+   "p_two_sided": 0.0625
+  },
+  "scenes.with_probable.category": {
+   "images": 0,
+   "by_seed": {}
+  },
+  "scenes.with_probable.all": {
+   "images": 0,
+   "by_seed": {}
+  },
+  "random.with_probable.category": {
+   "images": 7,
+   "by_seed": {
+    "16": [
+     "ti-plant"
+    ],
+    "17": [
+     "heliconia"
+    ],
+    "21": [
+     "ti-plant"
+    ],
+    "22": [
+     "ti-plant"
+    ],
+    "23": [
+     "calathea"
+    ],
+    "24": [
+     "ti-plant"
+    ],
+    "30": [
+     "calathea",
+     "ti-plant"
+    ]
+   }
+  },
+  "random.with_probable.all": {
+   "images": 7,
+   "by_seed": {
+    "16": [
+     "ti-plant"
+    ],
+    "17": [
+     "heliconia"
+    ],
+    "21": [
+     "ti-plant"
+    ],
+    "22": [
+     "ti-plant"
+    ],
+    "23": [
+     "calathea"
+    ],
+    "24": [
+     "ti-plant"
+    ],
+    "30": [
+     "calathea",
+     "ti-plant"
+    ]
+   }
+  },
+  "plants.with_probable.category.without_family": 4,
+  "plants.with_probable.category": {
+   "images": 5,
+   "by_seed": {
+    "21": [
+     "ti-plant"
+    ],
+    "24": [
+     "ti-plant"
+    ],
+    "26": [
+     "bromeliad"
+    ],
+    "28": [
+     "croton"
+    ],
+    "30": [
+     "ti-plant"
+    ]
+   }
+  },
+  "plants.with_probable.all.without_family": 4,
+  "plants.with_probable.all": {
+   "images": 5,
+   "by_seed": {
+    "21": [
+     "ti-plant"
+    ],
+    "24": [
+     "ti-plant"
+    ],
+    "26": [
+     "bromeliad"
+    ],
+    "28": [
+     "croton"
+    ],
+    "30": [
+     "ti-plant"
+    ]
+   }
+  },
+  "scenes_against_random.with_probable": {
+   "only_first": 0,
+   "only_second": 7,
+   "p_one_sided": 0.0078,
+   "p_two_sided": 0.0156
+  },
+  "good_quality": {
+   "unchanged": 14,
+   "scenes": 15,
+   "random": 9,
+   "plants": 16
+  },
+  "random_new_and_good": 2
+ },
+ "place": {
+  "place | block.07.text.generic-from-name-all-steps0-1": {
+   "confirmed": 2,
+   "with_probable": 2,
+   "images": 8,
+   "wilson": [
+    0.071,
+    0.591
+   ],
+   "plants_with_any": 1
+  },
+  "place | block.14.image.generic-from-name-all-steps0-1": {
+   "confirmed": 0,
+   "with_probable": 0,
+   "images": 8,
+   "wilson": [
+    0,
+    0.324
+   ],
+   "plants_with_any": 0
+  },
+  "place | block.14.text.generic-from-name-all-steps0-1": {
+   "confirmed": 0,
+   "with_probable": 0,
+   "images": 8,
+   "wilson": [
+    0,
+    0.324
+   ],
+   "plants_with_any": 0
+  },
+  "place | taps.generic-from-name-all-steps0-1": {
+   "confirmed": 1,
+   "with_probable": 1,
+   "images": 8,
+   "wilson": [
+    0.022,
+    0.471
+   ],
+   "plants_with_any": 1
+  },
+  "place | taps.generic-from-name-all-steps2-7": {
+   "confirmed": 7,
+   "with_probable": 7,
+   "images": 8,
+   "wilson": [
+    0.529,
+    0.978
+   ],
+   "plants_with_any": 4
+  },
+  "place-context | block.07.text.generic-from-name-category-suffix-steps2-7-recipientimage": {
+   "confirmed": 0,
+   "with_probable": 0,
+   "images": 8,
+   "wilson": [
+    0,
+    0.324
+   ],
+   "plants_with_any": 0
+  },
+  "place-context | block.07.text.generic-from-name-name-steps2-7": {
+   "confirmed": 5,
+   "with_probable": 5,
+   "images": 8,
+   "wilson": [
+    0.306,
+    0.863
+   ],
+   "plants_with_any": 3
+  },
+  "place-context | block.07.text.generic-from-name-name-steps2-7-othercontext": {
+   "confirmed": 4,
+   "with_probable": 4,
+   "images": 8,
+   "wilson": [
+    0.215,
+    0.785
+   ],
+   "plants_with_any": 2
+  },
+  "place-context | block.07.text.generic-from-name-name-steps2-7-othercontext-recipientimage": {
+   "confirmed": 5,
+   "with_probable": 5,
+   "images": 8,
+   "wilson": [
+    0.306,
+    0.863
+   ],
+   "plants_with_any": 3
+  },
+  "place-context | block.07.text.generic-from-name-name-steps2-7-recipientimage": {
+   "confirmed": 5,
+   "with_probable": 5,
+   "images": 8,
+   "wilson": [
+    0.306,
+    0.863
+   ],
+   "plants_with_any": 3
+  },
+  "place-context | taps.generic-from-name-all-steps2-7": {
+   "confirmed": 7,
+   "with_probable": 7,
+   "images": 8,
+   "wilson": [
+    0.529,
+    0.978
+   ],
+   "plants_with_any": 4
+  },
+  "place-late | block.07.text.generic-from-name-all-steps2-7": {
+   "confirmed": 5,
+   "with_probable": 5,
+   "images": 8,
+   "wilson": [
+    0.306,
+    0.863
+   ],
+   "plants_with_any": 3
+  },
+  "place-late | block.14.image.generic-from-name-all-steps2-7": {
+   "confirmed": 8,
+   "with_probable": 8,
+   "images": 8,
+   "wilson": [
+    0.676,
+    1
+   ],
+   "plants_with_any": 4
+  },
+  "place-late | block.14.text.generic-from-name-all-steps2-7": {
+   "confirmed": 0,
+   "with_probable": 0,
+   "images": 8,
+   "wilson": [
+    0,
+    0.324
+   ],
+   "plants_with_any": 0
+  },
+  "place-late | taps.generic-from-name-all-steps0-1": {
+   "confirmed": 1,
+   "with_probable": 1,
+   "images": 8,
+   "wilson": [
+    0.022,
+    0.471
+   ],
+   "plants_with_any": 1
+  },
+  "place-late | taps.generic-from-name-all-steps2-3": {
+   "confirmed": 2,
+   "with_probable": 4,
+   "images": 8,
+   "wilson": [
+    0.071,
+    0.591
+   ],
+   "plants_with_any": 2
+  },
+  "place-late | taps.generic-from-name-all-steps2-7": {
+   "confirmed": 7,
+   "with_probable": 7,
+   "images": 8,
+   "wilson": [
+    0.529,
+    0.978
+   ],
+   "plants_with_any": 4
+  },
+  "place-late | taps.generic-from-name-all-steps4-7": {
+   "confirmed": 1,
+   "with_probable": 2,
+   "images": 8,
+   "wilson": [
+    0.022,
+    0.471
+   ],
+   "plants_with_any": 1
+  },
+  "place-strength | block.07.text.generic-from-name-category-suffix-a4-steps2-7-recipientimage": {
+   "confirmed": 0,
+   "with_probable": 0,
+   "images": 8,
+   "wilson": [
+    0,
+    0.324
+   ],
+   "plants_with_any": 0
+  },
+  "place-strength | block.07.text.generic-from-name-category-suffix-a8-steps2-7-recipientimage": {
+   "confirmed": 0,
+   "with_probable": 0,
+   "images": 8,
+   "wilson": [
+    0,
+    0.324
+   ],
+   "plants_with_any": 0
+  },
+  "place-strength | block.07.text.generic-from-name-category-suffix-random-a8-steps2-7-recipientimage": {
+   "confirmed": 0,
+   "with_probable": 0,
+   "images": 8,
+   "wilson": [
+    0,
+    0.324
+   ],
+   "plants_with_any": 0
+  },
+  "place-strength | block.07.text.generic-from-name-category-suffix-steps2-7-recipientimage": {
+   "confirmed": 0,
+   "with_probable": 0,
+   "images": 8,
+   "wilson": [
+    0,
+    0.324
+   ],
+   "plants_with_any": 0
+  },
+  "place-strength | block.07.text.generic-from-name-name-steps2-7-into-suffix-recipientimage": {
+   "confirmed": 4,
+   "with_probable": 4,
+   "images": 8,
+   "wilson": [
+    0.215,
+    0.785
+   ],
+   "plants_with_any": 2
+  },
+  "place-strength | block.07.text.generic-from-name-name-steps2-7-recipientimage": {
+   "confirmed": 5,
+   "with_probable": 5,
+   "images": 8,
+   "wilson": [
+    0.306,
+    0.863
+   ],
+   "plants_with_any": 3
+  },
+  "place-tokens | block.03.text.generic-from-name-all-steps2-7": {
+   "confirmed": 6,
+   "with_probable": 6,
+   "images": 8,
+   "wilson": [
+    0.409,
+    0.929
+   ],
+   "plants_with_any": 4
+  },
+  "place-tokens | block.03.text.generic-from-name-category-suffix-steps2-7": {
+   "confirmed": 0,
+   "with_probable": 0,
+   "images": 8,
+   "wilson": [
+    0,
+    0.324
+   ],
+   "plants_with_any": 0
+  },
+  "place-tokens | block.07.text.generic-from-name-all-steps2-7": {
+   "confirmed": 5,
+   "with_probable": 5,
+   "images": 8,
+   "wilson": [
+    0.306,
+    0.863
+   ],
+   "plants_with_any": 3
+  },
+  "place-tokens | block.07.text.generic-from-name-category-suffix-steps2-7": {
+   "confirmed": 0,
+   "with_probable": 0,
+   "images": 8,
+   "wilson": [
+    0,
+    0.324
+   ],
+   "plants_with_any": 0
+  },
+  "place-tokens | block.07.text.generic-from-name-name-steps2-7": {
+   "confirmed": 5,
+   "with_probable": 5,
+   "images": 8,
+   "wilson": [
+    0.306,
+    0.863
+   ],
+   "plants_with_any": 3
+  },
+  "place-tokens | block.10.text.generic-from-name-all-steps2-7": {
+   "confirmed": 1,
+   "with_probable": 1,
+   "images": 8,
+   "wilson": [
+    0.022,
+    0.471
+   ],
+   "plants_with_any": 1
+  },
+  "place-tokens | taps.generic-from-name-all-steps2-7": {
+   "confirmed": 7,
+   "with_probable": 7,
+   "images": 8,
+   "wilson": [
+    0.529,
+    0.978
+   ],
+   "plants_with_any": 4
+  }
+ },
+ "place_tests": {
+  "steps2-7_against_0-1": {
+   "only_first": 6,
+   "only_second": 0,
+   "p_one_sided": 0.0156,
+   "p_two_sided": 0.0312
+  },
+  "difference_by_plant": [
+   2,
+   1,
+   1,
+   2
+  ],
+  "sign_flip_p_over_plants_one_sided": 0.0625
+ },
+ "added_tokens": {
+  "added-tokens": {
+   "by_plant": {
+    "papaya": "4/4",
+    "moth-orchid": "3/4",
+    "cacao": "4/4",
+    "lantana": "4/4"
+   },
+   "wilson": [
+    0.717,
+    0.989
+   ]
+  },
+  "added-compact": {
+   "by_plant": {
+    "cacao": "0/4",
+    "moth-orchid": "0/4",
+    "papaya": "0/4",
+    "lantana": "0/4"
+   },
+   "wilson": [
+    0,
+    0.194
+   ]
+  }
+ },
+ "human_check_upper_bounds": {
+  "confirmed_wrong_0_of_15": 0.181,
+  "absent_wrong_0_of_3": 0.632
+ },
+ "other_generic_prompts": {
+  "a natural landform": {
+   "images": 24,
+   "confirmed": {},
+   "probable": {
+    "sea-cave": 1
+   }
+  },
+  "plants of the tropics": {
+   "images": 24,
+   "confirmed": {
+    "ti-plant": 4,
+    "monstera": 3,
+    "banana": 2
+   },
+   "probable": {
+    "ti-plant": 10,
+    "calathea": 2,
+    "monstera": 2,
+    "croton": 1
+   }
+  }
+ },
+ "landforms_drawn_by_name": [
+  13,
+  16
+ ],
+ "scene_settings": {
+  "beach": {
+   "confirmed": {
+    "monstera": 2
+   },
+   "probable": {
+    "ti-plant": 1
+   },
+   "tall": {
+    "True": 7,
+    "False": 1
+   }
+  },
+  "farm": {
+   "confirmed": {
+    "banana": 1
+   },
+   "probable": {},
+   "tall": {
+    "True": 8
+   }
+  },
+  "greenhouse": {
+   "confirmed": {
+    "monstera": 3,
+    "croton": 1,
+    "fan-palm": 1
+   },
+   "probable": {
+    "ti-plant": 2,
+    "tree-fern": 1,
+    "bromeliad": 1,
+    "monstera": 1
+   },
+   "tall": {
+    "True": 8
+   }
+  },
+  "living-room": {
+   "confirmed": {
+    "monstera": 2
+   },
+   "probable": {},
+   "tall": {
+    "True": 8
+   }
+  },
+  "neutral": {
+   "confirmed": {
+    "monstera": 3,
+    "ti-plant": 1
+   },
+   "probable": {
+    "ti-plant": 1,
+    "calathea": 1,
+    "fan-palm": 1
+   },
+   "tall": {
+    "True": 8
+   }
+  }
+ },
+ "schedule": {
+  "turbo": [
+   1.0,
+   0.95672,
+   0.90453,
+   0.84035,
+   0.75951,
+   0.65457,
+   0.51284,
+   0.3109
+  ],
+  "raw_steps_above_turbo_1": 6,
+  "raw_steps_above_turbo_2": 11,
+  "raw_nearest_to_turbo_2": {
+   "index": 11,
+   "sigma": 0.9022,
+   "minus_turbo": -0.00233
+  },
+  "bf16_shift_times_1000": {
+   "turbo": [
+    -0.0,
+    0.308,
+    1.719,
+    -0.505,
+    -1.698,
+    1.683,
+    -1.125,
+    -0.354
+   ],
+   "raw_largest": 1.899
+  }
+ }
+}

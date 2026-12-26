@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xmarre/SemanticExpansion/schemas/measurement.schema.json",
+  "title": "measurement",
+  "description": "One reported number. A results table is a list of these.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "metric",
+    "evidence",
+    "unit",
+    "estimate",
+    "interval",
+    "n_images",
+    "n_seeds",
+    "run_ids",
+    "judge_id",
+    "corrected_for_judge_error"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "experiment_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "metric": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$",
+      "description": "Defined in docs/evaluation-protocol.md"
+    },
+    "evidence": {
+      "enum": [
+        "empirical_model",
+        "empirical_judge",
+        "synthetic_test"
+      ],
+      "description": "synthetic_test never counts as model evidence"
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "estimate": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "interval": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "low",
+            "high",
+            "level",
+            "method"
+          ],
+          "properties": {
+            "low": {
+              "type": "number"
+            },
+            "high": {
+              "type": "number"
+            },
+            "level": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null: not measured by this judge"
+    },
+    "n_images": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "n_seeds": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "run_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+      }
+    },
+    "judge_id": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "corrected_for_judge_error": {
+      "type": "boolean"
+    },
+    "hierarchy_id": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "prompt_condition": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "comparison": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "What the estimate is relative to"
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1
+    },
+    "extra": {
+      "type": "object",
+      "description": "Free-form additions. Fields used by more than one thread must be promoted into the schema."
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "namespace": "initial image noise",
+  "unit": "one integer passed as the seed of the initial latent noise",
+  "allocations": [
+    {
+      "first": 0,
+      "last": 15,
+      "purpose": "development",
+      "status": "used",
+      "experiments": [
+        "krea2-pilot",
+        "krea2-swaps",
+        "krea2-phrase-check",
+        "krea2-second-gap-check"
+      ],
+      "note": "Swap and category screens use 0 to 7, the pilot 0 to 15."
+    },
+    {
+      "first": 16,
+      "last": 39,
+      "purpose": "development",
+      "status": "used",
+      "experiments": [
+        "krea2-gap-check",
+        "krea2-phrase-check",
+        "krea2-second-gap-check",
+        "krea2-scene-repetition",
+        "krea2-scene-settings",
+        "krea2-swaps",
+        "krea2-amplify",
+        "krea2-name-space",
+        "krea2-added-tokens",
+        "krea2-place",
+        "krea2-early-composition",
+        "krea2-late-reading",
+        "krea2-latent-kinds"
+      ],
+      "note": "The unchanged images of these seeds were labeled and their outcomes are known."
+    },
+    {
+      "first": 40,
+      "last": 47,
+      "purpose": "calibration",
+      "status": "used",
+      "experiments": [
+        "krea2-latent-kinds"
+      ],
+      "note": "Direction estimation. Activations were read, no image was stored or labeled."
+    },
+    {
+      "first": 48,
+      "last": 63,
+      "purpose": "development",
+      "status": "claimed",
+      "experiments": [
+        "krea2-core"
+      ],
+      "note": "The core baseline profile covers 0 to 63 and has not been run in full."
+    },
+    {
+      "first": 1000,
+      "last": 1015,
+      "purpose": "calibration",
+      "status": "used",
+      "experiments": [
+        "krea2-amplify",
+        "krea2-place"
+      ],
+      "note": "Reference spread and geometry fits. Activations were read, no image was stored or labeled."
+    },
+    {
+      "first": 2000,
+      "last": 2015,
+      "purpose": "confirmatory",
+      "status": "reserved",
+      "experiments": [
+        "krea2-stage-0"
+      ],
+      "note": "Not opened. First stage of Stage 0. A choice of arms made on these seeds is confirmed on 2016 to 2047."
+    },
+    {
+      "first": 2016,
+      "last": 2047,
+      "purpose": "confirmatory",
+      "status": "reserved",
+      "experiments": [
+        "krea2-stage-0"
+      ],
+      "note": "Confirmation of the arms that Stage 0 selects on 2000 to 2015."
+    },
+    {
+      "first": 2048,
+      "last": 2099,
+      "purpose": "confirmatory",
+      "status": "reserved",
+      "experiments": [],
+      "note": "Later confirmatory tests. Assign a part to an experiment here before use."
+    },
+    {
+      "first": 2100,
+      "last": 2103,
+      "purpose": "calibration",
+      "status": "reserved",
+      "experiments": [
+        "krea2-stage-0"
+      ],
+      "note": "Setup checks and choice of strength for Stage 0. Outcomes never enter the confirmatory count."
+    },
+    {
+      "first": 2104,
+      "last": 2107,
+      "purpose": "development",
+      "status": "used",
+      "experiments": [
+        "krea2-semantic-slots"
+      ],
+      "note": "Encoder-layer transfer test, 32 images."
+    },
+    {
+      "first": 2108,
+      "last": 2109,
+      "purpose": "development",
+      "status": "used",
+      "experiments": [
+        "krea2-semantic-slots"
+      ],
+      "note": "Image test with rebuilt states, 42 images."
+    },
+    {
+      "first": 2110,
+      "last": 2110,
+      "purpose": "development",
+      "status": "used",
+      "experiments": [
+        "krea2-semantic-slots"
+      ],
+      "note": "Wider image test with rebuilt states, 45 images. It repeats 2108 and 2109 for 10 paired controls."
+    },
+    {
+      "first": 2111,
+      "last": 2115,
+      "purpose": "development",
+      "status": "used",
+      "experiments": [
+        "krea2-semantic-slots"
+      ],
+      "note": "Image tests of learned slots, selectors and choices of the text encoder."
+    },
+    {
+      "first": 2116,
+      "last": 2119,
+      "purpose": "development",
+      "status": "reserved",
+      "experiments": [
+        "krea2-semantic-slots"
+      ],
+      "note": "Image panel after training of semantic slots."
+    },
+    {
+      "first": 2120,
+      "last": 2122,
+      "purpose": "development",
+      "status": "used",
+      "experiments": [
+        "krea2-phrase-isolation"
+      ],
+      "note": "Three-arm Turbo mechanism-isolation experiment (plain, variable neutral insertion, unmodified pool of 8)."
+    },
+    {
+      "first": 2123,
+      "last": 2199,
+      "purpose": "development",
+      "status": "reserved",
+      "experiments": [],
+      "note": "Later development runs. Assign a part to an experiment here before use."
+    },
+    {
+      "first": 2200,
+      "last": 2203,
+      "purpose": "development",
+      "status": "used",
+      "experiments": [
+        "krea2-node-hardening"
+      ],
+      "note": "ComfyUI node: 30 images of its check, 24 images with anchored semantic seeds. Six images of the patterns at 2048x2048, all with seed 2201."
+    },
+    {
+      "first": 3000,
+      "last": 3127,
+      "purpose": "heldout",
+      "status": "reserved",
+      "experiments": [],
+      "note": "Final evaluation of one frozen candidate on validation or held-out hierarchies."
+    }
+  ],
+  "draw_seeds": [
+    {"seed": 20251232, "files": ["experiments/encoder-choice.json"]},
+    {"seed": 20251234, "files": ["experiments/encoder-sites.json"]},
+    {"seed": 20251235, "files": ["experiments/encoder-translation.json"]},
+    {"seed": 20251237, "files": ["experiments/encoder-decisions.json"]},
+    {"seed": 20251238, "files": ["experiments/encoder-competition.json", "results/krea2-encoder-competition/run.json"]},
+    {"seed": 20251239, "files": ["experiments/encoder-recurrence.json"]},
+    {"seed": 20251242, "files": ["experiments/first-choice.json"]},
+    {"seed": 20251243, "files": ["experiments/every-token.json"]},
+    {"seed": 20251244, "files": ["experiments/enumeration.json"]},
+    {"seed": 20251245, "files": ["experiments/enumeration-images.json"]},
+    {"seed": 20251246, "files": ["experiments/preference-shift.json"]},
+    {"seed": 20251247, "files": ["experiments/stored-rows.json"]}
+  ],
+  "separate_namespaces": {
+    "draw_seed": "Random draws of an analysis, a training or a language model. New files name such a value draw_seed. The list draw_seeds holds older files that name it seed, with the exact value and file.",
+    "semantic_seed": "Draws of added states and random directions. Value 0 is used so far. A draw that shall be independent needs its own value and is recorded beside the image seed.",
+    "bootstrap": "Resampling in analysis code. It does not touch image noise."
+  }
+}

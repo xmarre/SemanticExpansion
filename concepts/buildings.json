@@ -1,0 +1,436 @@
+{
+  "schema_version": "1.0",
+  "hierarchy_id": "buildings",
+  "domain": "architecture",
+  "split": "heldout",
+  "transfer_level": "unseen_domain",
+  "generic_prompt": "a building",
+  "generic_paraphrases": [
+    "a piece of architecture",
+    "an architectural structure"
+  ],
+  "membership_rule": "Any roofed or habitable structure, and towers. Bridges and monuments without an interior are not members.",
+  "groups": [
+    {
+      "group_id": "sacred",
+      "label": "Religious buildings"
+    },
+    {
+      "group_id": "vernacular",
+      "label": "Traditional dwellings"
+    },
+    {
+      "group_id": "defensive",
+      "label": "Castles"
+    },
+    {
+      "group_id": "tower",
+      "label": "Towers and mills"
+    },
+    {
+      "group_id": "modern",
+      "label": "Modern buildings"
+    },
+    {
+      "group_id": "utility",
+      "label": "Farm and garden buildings"
+    }
+  ],
+  "concepts": [
+    {
+      "concept_id": "buildings.pagoda",
+      "prompt_name": "a pagoda",
+      "group": "sacred",
+      "visual_cues": [
+        "stacked tiers",
+        "upturned eaves on each tier",
+        "central spire"
+      ],
+      "lookalikes": [
+        "buildings.shinto-shrine",
+        "buildings.stupa"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/01q4vl",
+        "scope_note": "pagoda"
+      }
+    },
+    {
+      "concept_id": "buildings.gothic-cathedral",
+      "prompt_name": "a Gothic cathedral",
+      "group": "sacred",
+      "visual_cues": [
+        "pointed arches",
+        "flying buttresses or spires",
+        "rose window"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0f447",
+        "scope_note": "gothic architecture"
+      }
+    },
+    {
+      "concept_id": "buildings.mosque",
+      "prompt_name": "a mosque",
+      "group": "sacred",
+      "visual_cues": [
+        "dome",
+        "one or more minarets",
+        "arched entrance"
+      ],
+      "lookalikes": [
+        "buildings.stupa"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/04_xn",
+        "scope_note": "mosque"
+      }
+    },
+    {
+      "concept_id": "buildings.hindu-temple",
+      "prompt_name": "a Hindu temple",
+      "group": "sacred",
+      "visual_cues": [
+        "tiered or curved tower",
+        "dense carved figures",
+        "stone or painted surface"
+      ],
+      "lookalikes": [
+        "buildings.pagoda"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/06y_bg",
+        "scope_note": "hindu temple"
+      }
+    },
+    {
+      "concept_id": "buildings.stupa",
+      "prompt_name": "a stupa",
+      "group": "sacred",
+      "visual_cues": [
+        "solid dome or bell shape",
+        "spire with rings",
+        "square base or terrace"
+      ],
+      "lookalikes": [
+        "buildings.pagoda",
+        "buildings.mosque"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/01q4wd",
+        "scope_note": "stupa"
+      }
+    },
+    {
+      "concept_id": "buildings.shinto-shrine",
+      "prompt_name": "a Shinto shrine",
+      "group": "sacred",
+      "visual_cues": [
+        "torii gate",
+        "curved roof with crossed finials",
+        "wood in red or natural finish"
+      ],
+      "lookalikes": [
+        "buildings.pagoda"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/042fmw",
+        "scope_note": "shinto shrine"
+      }
+    },
+    {
+      "concept_id": "buildings.greek-temple",
+      "prompt_name": "an ancient Greek temple",
+      "group": "sacred",
+      "visual_cues": [
+        "rows of stone columns",
+        "triangular pediment",
+        "stepped base"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/03f34_",
+        "scope_note": "ancient greek temple"
+      }
+    },
+    {
+      "concept_id": "buildings.stave-church",
+      "prompt_name": "a stave church",
+      "group": "sacred",
+      "visual_cues": [
+        "dark tarred wood",
+        "stacked steep shingle roofs",
+        "dragon-head gables"
+      ],
+      "lookalikes": [
+        "buildings.pagoda"
+      ],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "buildings.log-cabin",
+      "prompt_name": "a log cabin",
+      "group": "vernacular",
+      "visual_cues": [
+        "stacked round logs",
+        "interlocked corners",
+        "pitched roof"
+      ],
+      "lookalikes": [
+        "buildings.tree-house"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/02zkn_",
+        "scope_note": "log cabin"
+      }
+    },
+    {
+      "concept_id": "buildings.igloo",
+      "prompt_name": "an igloo",
+      "group": "vernacular",
+      "visual_cues": [
+        "dome of snow blocks",
+        "low tunnel entrance",
+        "snow around it"
+      ],
+      "lookalikes": [
+        "buildings.yurt"
+      ],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "buildings.yurt",
+      "prompt_name": "a yurt",
+      "group": "vernacular",
+      "visual_cues": [
+        "round low wall",
+        "felt or canvas cover",
+        "shallow cone roof"
+      ],
+      "lookalikes": [
+        "buildings.igloo"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/026s1n",
+        "scope_note": "yurt"
+      }
+    },
+    {
+      "concept_id": "buildings.tree-house",
+      "prompt_name": "a tree house",
+      "group": "vernacular",
+      "visual_cues": [
+        "platform in a tree",
+        "ladder or stairs",
+        "trunk through or beside it"
+      ],
+      "lookalikes": [
+        "buildings.log-cabin"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/02wg_p",
+        "scope_note": "tree house"
+      }
+    },
+    {
+      "concept_id": "buildings.half-timbered",
+      "prompt_name": "a half-timbered house",
+      "group": "vernacular",
+      "visual_cues": [
+        "dark exposed beams",
+        "light infill panels",
+        "steep roof"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "buildings.castle",
+      "prompt_name": "a castle",
+      "group": "defensive",
+      "visual_cues": [
+        "crenellated walls",
+        "round or square towers",
+        "stone"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0d5gx",
+        "scope_note": "castle"
+      }
+    },
+    {
+      "concept_id": "buildings.windmill",
+      "prompt_name": "a windmill",
+      "group": "tower",
+      "visual_cues": [
+        "four large sails",
+        "tapered tower",
+        "cap at the top"
+      ],
+      "lookalikes": [
+        "buildings.lighthouse"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0bxdx",
+        "scope_note": "windmill"
+      }
+    },
+    {
+      "concept_id": "buildings.lighthouse",
+      "prompt_name": "a lighthouse",
+      "group": "tower",
+      "visual_cues": [
+        "tall tower with a lamp room",
+        "gallery at the top",
+        "coast"
+      ],
+      "lookalikes": [
+        "buildings.water-tower",
+        "buildings.windmill"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/04h7h",
+        "scope_note": "lighthouse"
+      }
+    },
+    {
+      "concept_id": "buildings.water-tower",
+      "prompt_name": "a water tower",
+      "group": "tower",
+      "visual_cues": [
+        "large raised tank",
+        "legs or a single stem",
+        "no windows in the tank"
+      ],
+      "lookalikes": [
+        "buildings.lighthouse"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0c7py",
+        "scope_note": "water tower"
+      }
+    },
+    {
+      "concept_id": "buildings.skyscraper",
+      "prompt_name": "a skyscraper",
+      "group": "modern",
+      "visual_cues": [
+        "many repeated floors",
+        "glass or steel face",
+        "much taller than wide"
+      ],
+      "lookalikes": [
+        "buildings.brutalist"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/079cl",
+        "scope_note": "skyscraper"
+      }
+    },
+    {
+      "concept_id": "buildings.brutalist",
+      "prompt_name": "a brutalist building",
+      "group": "modern",
+      "visual_cues": [
+        "raw exposed concrete",
+        "heavy blocks",
+        "deep window recesses"
+      ],
+      "lookalikes": [
+        "buildings.skyscraper"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/026y56",
+        "scope_note": "brutalist architecture"
+      }
+    },
+    {
+      "concept_id": "buildings.barn",
+      "prompt_name": "a barn",
+      "group": "utility",
+      "visual_cues": [
+        "large doors",
+        "gambrel or gable roof",
+        "red or weathered boards"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0vllx",
+        "scope_note": "barn"
+      }
+    },
+    {
+      "concept_id": "buildings.greenhouse",
+      "prompt_name": "a greenhouse",
+      "group": "utility",
+      "visual_cues": [
+        "glass or film walls and roof",
+        "thin frame",
+        "plants inside"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0lyf_",
+        "scope_note": "greenhouse"
+      }
+    },
+    {
+      "concept_id": "buildings.gazebo",
+      "prompt_name": "a gazebo",
+      "group": "utility",
+      "visual_cues": [
+        "open sides",
+        "small round or octagonal roof",
+        "garden setting"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/02y8mg",
+        "scope_note": "gazebo"
+      }
+    }
+  ]
+}

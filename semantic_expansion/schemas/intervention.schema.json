@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xmarre/SemanticExpansion/schemas/intervention.schema.json",
+  "title": "intervention",
+  "description": "One internal change to the model, with the claim it can support.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "intervention_id",
+    "kind",
+    "site",
+    "role",
+    "claim",
+    "randomness",
+    "donor_prompt_id",
+    "recipient_prompt_id",
+    "controls",
+    "held_fixed",
+    "parameters"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "intervention_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "kind": {
+      "enum": [
+        "state_swap",
+        "state_ablation",
+        "activation_addition",
+        "contextual_repulsion",
+        "attention_edit",
+        "adapter",
+        "other"
+      ]
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "tensor",
+        "layers",
+        "tokens",
+        "steps"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$",
+          "description": "Site name defined in the Krea 2 conditioning report"
+        },
+        "tensor": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Tensor name and symbolic shape"
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "tokens": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Token selection rule, e.g. category span, all text, all non-text"
+        },
+        "steps": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Denoising steps where the change is active"
+        }
+      }
+    },
+    "role": {
+      "enum": [
+        "treatment",
+        "control"
+      ],
+      "description": "A control never supports a claim by itself"
+    },
+    "claim": {
+      "enum": [
+        "sufficiency",
+        "necessity",
+        "natural_flow",
+        "mechanism_performance",
+        "none"
+      ],
+      "description": "See docs/research-contracts.md for what each claim requires"
+    },
+    "randomness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "deterministic",
+            "stochastic"
+          ]
+        },
+        "distribution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "per_sample",
+            "per_step",
+            "per_token"
+          ],
+          "description": "Only for stochastic interventions"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "stochastic"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "type",
+              "distribution",
+              "scope"
+            ]
+          }
+        }
+      ]
+    },
+    "donor_prompt_id": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "recipient_prompt_id": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null: applies to every prompt of the run"
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "control_type",
+          "intervention_id"
+        ],
+        "properties": {
+          "control_type": {
+            "enum": [
+              "identity_swap",
+              "unrelated_donor",
+              "generic_paraphrase_donor",
+              "token_count_matched",
+              "attention_mask_matched",
+              "position_matched",
+              "layer_order_permuted",
+              "norm_matched_random",
+              "context_only_donor",
+              "site_disabled",
+              "same_prompt_donor",
+              "full_state_replacement",
+              "other"
+            ]
+          },
+          "intervention_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "held_fixed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "token_count",
+        "attention_mask",
+        "token_positions",
+        "layer_stack",
+        "context_words",
+        "model_state"
+      ],
+      "properties": {
+        "token_count": {
+          "enum": [
+            "matched",
+            "differs",
+            "not_applicable"
+          ]
+        },
+        "attention_mask": {
+          "enum": [
+            "matched",
+            "differs",
+            "not_applicable"
+          ]
+        },
+        "token_positions": {
+          "enum": [
+            "matched",
+            "differs",
+            "not_applicable"
+          ]
+        },
+        "layer_stack": {
+          "enum": [
+            "matched",
+            "differs",
+            "not_applicable"
+          ]
+        },
+        "context_words": {
+          "enum": [
+            "matched",
+            "differs",
+            "not_applicable"
+          ]
+        },
+        "model_state": {
+          "enum": [
+            "matched",
+            "differs",
+            "not_applicable"
+          ]
+        }
+      }
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "extra": {
+      "type": "object",
+      "description": "Free-form additions. Fields used by more than one thread must be promoted into the schema."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "role": {
+            "const": "treatment"
+          },
+          "claim": {
+            "enum": [
+              "sufficiency",
+              "necessity"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "controls": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

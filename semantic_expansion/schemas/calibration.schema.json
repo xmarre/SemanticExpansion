@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xmarre/SemanticExpansion/schemas/calibration.schema.json",
+  "title": "calibration",
+  "description": "Measured error of one judge on one hierarchy, from images with known labels.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "judge_id",
+    "judge_version",
+    "hierarchy_id",
+    "image_domain",
+    "reference_set",
+    "labels",
+    "counts",
+    "n_images",
+    "decision_rule"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "judge_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "judge_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hierarchy_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "image_domain": {
+      "enum": [
+        "real_photo",
+        "generated"
+      ],
+      "description": "Error on real photos does not transfer automatically to generated images"
+    },
+    "reference_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+      },
+      "minItems": 2,
+      "description": "Order of rows and columns. The last column is 'other' (abstained, unlisted or coarser than concept)."
+    },
+    "counts": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "counts[i][j]: images with true label i that received verdict j"
+    },
+    "n_images": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "decision_rule": {
+      "type": "object"
+    },
+    "extra": {
+      "type": "object",
+      "description": "Free-form additions. Fields used by more than one thread must be promoted into the schema."
+    }
+  }
+}

@@ -1,0 +1,625 @@
+{
+  "schema_version": "1.0",
+  "hierarchy_id": "tropical-plants",
+  "domain": "botany",
+  "split": "development",
+  "transfer_level": "development",
+  "generic_prompt": "tropical plants",
+  "generic_paraphrases": [
+    "tropical foliage",
+    "plants of the tropics"
+  ],
+  "membership_rule": "Any plant native to, or widely grown as an ornamental or crop in, the humid tropics. Genera and families are used where species cannot be told apart in a photo.",
+  "groups": [
+    {
+      "group_id": "aroid",
+      "label": "Aroids"
+    },
+    {
+      "group_id": "ginger-relative",
+      "label": "Gingers, bananas and relatives"
+    },
+    {
+      "group_id": "palm-like",
+      "label": "Palms and palm-like trees"
+    },
+    {
+      "group_id": "fern",
+      "label": "Ferns"
+    },
+    {
+      "group_id": "flowering-shrub",
+      "label": "Flowering shrubs, trees and vines"
+    },
+    {
+      "group_id": "foliage-shrub",
+      "label": "Colored-foliage shrubs"
+    },
+    {
+      "group_id": "epiphyte",
+      "label": "Bromeliads, orchids and pitcher plants"
+    },
+    {
+      "group_id": "fruit-tree",
+      "label": "Fruit trees"
+    }
+  ],
+  "concepts": [
+    {
+      "concept_id": "tropical-plants.monstera",
+      "prompt_name": "a Monstera plant",
+      "aliases": [
+        "Swiss cheese plant"
+      ],
+      "group": "aroid",
+      "visual_cues": [
+        "large glossy heart-shaped leaves",
+        "deep splits from the leaf edge",
+        "holes near the midrib"
+      ],
+      "lookalikes": [
+        "tropical-plants.philodendron"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Monstera"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.philodendron",
+      "prompt_name": "a Philodendron plant",
+      "group": "aroid",
+      "visual_cues": [
+        "heart-shaped or lobed glossy leaves",
+        "no holes in the blade",
+        "climbing or rosette habit"
+      ],
+      "lookalikes": [
+        "tropical-plants.monstera",
+        "tropical-plants.anthurium"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Philodendron"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.alocasia",
+      "prompt_name": "an Alocasia plant",
+      "aliases": [
+        "elephant ear plant"
+      ],
+      "group": "aroid",
+      "visual_cues": [
+        "arrow-shaped upright leaves",
+        "prominent pale or raised veins",
+        "long bare leaf stalks"
+      ],
+      "lookalikes": [
+        "tropical-plants.caladium",
+        "tropical-plants.anthurium"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Alocasia"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.anthurium",
+      "prompt_name": "an Anthurium plant",
+      "aliases": [
+        "flamingo flower"
+      ],
+      "group": "aroid",
+      "visual_cues": [
+        "flat waxy heart-shaped spathe, or a plain strap spathe",
+        "straight finger-like spadix",
+        "leathery leaves"
+      ],
+      "lookalikes": [
+        "tropical-plants.philodendron",
+        "tropical-plants.alocasia"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Anthurium"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.caladium",
+      "prompt_name": "a Caladium plant",
+      "aliases": [
+        "angel wings plant"
+      ],
+      "group": "aroid",
+      "visual_cues": [
+        "thin heart-shaped leaves",
+        "pink, white or red patches or veins",
+        "colors contrast with a green edge"
+      ],
+      "lookalikes": [
+        "tropical-plants.alocasia"
+      ],
+      "withheld": true,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Caladium"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.heliconia",
+      "prompt_name": "a Heliconia plant",
+      "aliases": [
+        "lobster claw plant"
+      ],
+      "group": "ginger-relative",
+      "visual_cues": [
+        "stacked boat-shaped bracts in red, orange or yellow",
+        "bracts alternate in a zigzag",
+        "large paddle leaves"
+      ],
+      "lookalikes": [
+        "tropical-plants.bird-of-paradise",
+        "tropical-plants.torch-ginger"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Heliconia"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.bird-of-paradise",
+      "prompt_name": "a bird of paradise plant",
+      "aliases": [
+        "Strelitzia"
+      ],
+      "group": "ginger-relative",
+      "visual_cues": [
+        "flower like a crested bird head",
+        "orange or white sepals with a blue tongue",
+        "stiff paddle leaves"
+      ],
+      "lookalikes": [
+        "tropical-plants.heliconia",
+        "tropical-plants.travellers-palm",
+        "tropical-plants.banana"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Strelitzia"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.torch-ginger",
+      "prompt_name": "a torch ginger plant",
+      "aliases": [
+        "Etlingera"
+      ],
+      "group": "ginger-relative",
+      "visual_cues": [
+        "cone-shaped waxy flower head",
+        "pink or red layered bracts",
+        "leafless flower stalk from the ground"
+      ],
+      "lookalikes": [
+        "tropical-plants.heliconia"
+      ],
+      "withheld": true,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Etlingera"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.banana",
+      "prompt_name": "a banana plant",
+      "aliases": [
+        "Musa"
+      ],
+      "group": "ginger-relative",
+      "visual_cues": [
+        "very large oblong leaves, often torn across",
+        "thick false trunk",
+        "hanging fruit bunch or purple flower bud"
+      ],
+      "lookalikes": [
+        "tropical-plants.travellers-palm",
+        "tropical-plants.heliconia",
+        "tropical-plants.bird-of-paradise"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Musa"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.calathea",
+      "prompt_name": "a Calathea plant",
+      "aliases": [
+        "prayer plant"
+      ],
+      "group": "ginger-relative",
+      "visual_cues": [
+        "oval leaves with regular painted stripes or feather marks",
+        "purple leaf underside",
+        "low clump"
+      ],
+      "lookalikes": [
+        "tropical-plants.caladium"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Goeppertia + Calathea"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.travellers-palm",
+      "prompt_name": "a traveller's palm",
+      "aliases": [
+        "Ravenala"
+      ],
+      "group": "palm-like",
+      "visual_cues": [
+        "giant flat fan of paddle leaves",
+        "leaf stalks overlap in a single plane",
+        "leaves torn like a banana leaf"
+      ],
+      "lookalikes": [
+        "tropical-plants.banana",
+        "tropical-plants.bird-of-paradise"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Ravenala"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.coconut-palm",
+      "prompt_name": "a coconut palm",
+      "aliases": [
+        "coconut tree"
+      ],
+      "group": "palm-like",
+      "visual_cues": [
+        "slender, often curved trunk",
+        "crown of feather-shaped fronds",
+        "coconuts below the crown"
+      ],
+      "lookalikes": [
+        "tropical-plants.tree-fern"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Cocos"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.fan-palm",
+      "prompt_name": "a fan palm",
+      "aliases": [
+        "Licuala"
+      ],
+      "group": "palm-like",
+      "visual_cues": [
+        "round or fan-shaped pleated leaves",
+        "segments radiate from one point",
+        "long stalks"
+      ],
+      "lookalikes": [
+        "tropical-plants.travellers-palm"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Licuala + Livistona"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.pandanus",
+      "prompt_name": "a Pandanus tree",
+      "aliases": [
+        "screw pine"
+      ],
+      "group": "palm-like",
+      "visual_cues": [
+        "long strap leaves in spirals",
+        "stilt roots",
+        "pineapple-like fruit"
+      ],
+      "lookalikes": [
+        "tropical-plants.coconut-palm"
+      ],
+      "withheld": true,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Pandanus"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.tree-fern",
+      "prompt_name": "a tree fern",
+      "group": "fern",
+      "visual_cues": [
+        "upright fibrous trunk",
+        "umbrella crown of finely divided fronds",
+        "coiled young fronds"
+      ],
+      "lookalikes": [
+        "tropical-plants.coconut-palm"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Cyatheaceae"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.birds-nest-fern",
+      "prompt_name": "a bird's nest fern",
+      "group": "fern",
+      "visual_cues": [
+        "rosette of undivided strap fronds",
+        "dark midrib",
+        "funnel center"
+      ],
+      "lookalikes": [
+        "tropical-plants.bromeliad"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Asplenium nidus + Asplenium australasicum"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.staghorn-fern",
+      "prompt_name": "a staghorn fern",
+      "aliases": [
+        "Platycerium"
+      ],
+      "group": "fern",
+      "visual_cues": [
+        "forked antler-shaped fronds",
+        "flat shield fronds at the base",
+        "mounted on a trunk or board"
+      ],
+      "lookalikes": [
+        "tropical-plants.birds-nest-fern"
+      ],
+      "withheld": true,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Platycerium"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.bougainvillea",
+      "prompt_name": "a bougainvillea",
+      "group": "flowering-shrub",
+      "visual_cues": [
+        "papery bracts in threes",
+        "magenta, orange or white masses",
+        "small white true flowers"
+      ],
+      "lookalikes": [
+        "tropical-plants.frangipani"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Bougainvillea"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.frangipani",
+      "prompt_name": "a frangipani tree",
+      "aliases": [
+        "plumeria"
+      ],
+      "group": "flowering-shrub",
+      "visual_cues": [
+        "five overlapping waxy petals in a pinwheel",
+        "yellow center",
+        "thick blunt branches"
+      ],
+      "lookalikes": [
+        "tropical-plants.bougainvillea"
+      ],
+      "withheld": true,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Plumeria"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.hibiscus",
+      "prompt_name": "a tropical hibiscus",
+      "aliases": [
+        "Chinese hibiscus"
+      ],
+      "group": "flowering-shrub",
+      "visual_cues": [
+        "large funnel flower with five petals",
+        "long central column with stamens",
+        "glossy toothed leaves"
+      ],
+      "lookalikes": [
+        "tropical-plants.frangipani"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Hibiscus × rosa-sinensis"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.lantana",
+      "prompt_name": "a lantana plant",
+      "group": "flowering-shrub",
+      "visual_cues": [
+        "small domed flower clusters",
+        "several colors in one cluster",
+        "rough toothed leaves"
+      ],
+      "lookalikes": [
+        "tropical-plants.bougainvillea"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Lantana"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.croton",
+      "prompt_name": "a croton plant",
+      "aliases": [
+        "Codiaeum"
+      ],
+      "group": "foliage-shrub",
+      "visual_cues": [
+        "leathery leaves in yellow, red and green",
+        "yellow veins or spots",
+        "narrow, lobed or twisted leaves"
+      ],
+      "lookalikes": [
+        "tropical-plants.ti-plant"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Codiaeum"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.ti-plant",
+      "prompt_name": "a ti plant",
+      "aliases": [
+        "Cordyline"
+      ],
+      "group": "foliage-shrub",
+      "visual_cues": [
+        "long lance leaves in a spiral tuft",
+        "burgundy, pink or green streaks",
+        "thin cane stem"
+      ],
+      "lookalikes": [
+        "tropical-plants.croton"
+      ],
+      "withheld": true,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Cordyline fruticosa"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.bromeliad",
+      "prompt_name": "a bromeliad",
+      "group": "epiphyte",
+      "visual_cues": [
+        "stiff leaf rosette",
+        "central cup",
+        "bright central bracts or spike"
+      ],
+      "lookalikes": [
+        "tropical-plants.birds-nest-fern"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Bromeliaceae"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.moth-orchid",
+      "prompt_name": "a moth orchid",
+      "aliases": [
+        "Phalaenopsis"
+      ],
+      "group": "epiphyte",
+      "visual_cues": [
+        "broad flat rounded petals",
+        "small lip with a contrasting color",
+        "arching flower stem"
+      ],
+      "lookalikes": [
+        "tropical-plants.frangipani"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Phalaenopsis"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.pitcher-plant",
+      "prompt_name": "a tropical pitcher plant",
+      "aliases": [
+        "Nepenthes"
+      ],
+      "group": "epiphyte",
+      "visual_cues": [
+        "hanging pitcher-shaped traps",
+        "lid above the mouth",
+        "ribbed rim"
+      ],
+      "lookalikes": [
+        "tropical-plants.anthurium"
+      ],
+      "withheld": true,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Nepenthes"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.papaya",
+      "prompt_name": "a papaya tree",
+      "group": "fruit-tree",
+      "visual_cues": [
+        "single bare trunk with leaf scars",
+        "large deeply lobed leaves on long stalks",
+        "fruit clustered on the trunk"
+      ],
+      "lookalikes": [
+        "tropical-plants.fan-palm"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Carica"
+      }
+    },
+    {
+      "concept_id": "tropical-plants.cacao",
+      "prompt_name": "a cacao tree",
+      "aliases": [
+        "cocoa tree"
+      ],
+      "group": "fruit-tree",
+      "visual_cues": [
+        "ribbed pods that grow from the trunk",
+        "yellow, red or brown pods",
+        "large drooping leaves"
+      ],
+      "lookalikes": [
+        "tropical-plants.papaya"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Theobroma cacao"
+      }
+    }
+  ]
+}
