@@ -79,7 +79,7 @@ The prompt predicts the rescue, and the wording does not: "in view" fails for th
 
 ## 5. The check of the hardened node
 
-Evidence: [README](../../results/krea2-node-hardening/README.md), 26 images and 265 names. All counts below were recomputed from the frozen labels.
+Evidence: [README](../../results/krea2-node-hardening/README.md), 30 images and 265 names. 26 images were labeled blind, and four more at 2048x2048 were compared openly. All counts below were recomputed from the frozen labels.
 
 **Images.** Three new scenes, two marked phrases each, four diffusion seeds. Plain and expanded images share the diffusion seed.
 
@@ -111,7 +111,9 @@ Evidence: [README](../../results/krea2-node-hardening/README.md), 26 images and 
 - Between the two rules, `independent_blocks` has 0.4 more kinds (95% interval about −0.5 to 1.4, p = 0.46) and 4 more valid draws (p = 0.61). **No difference is shown, and equality is not shown.** A disadvantage of more than one kind is still possible.
 - So `anchored` is the reasonable choice for speed, and `independent_blocks` stays the choice for the widest range. Only 8 images for each prompt were tested. With many more images `anchored` has the same eight exclusion lists again, so its variety may level off earlier.
 - 175 of 265 valid *names* is no validity of any mode. The list holds each name once and mixes all modes and six more phrases.
-- The times are from the raw log, which is not part of the published files.
+- The times are means of 96 draws. The medians are 0.19 s and 0.89 s.
+
+**Large images.** At 2048x2048 with 8 steps, ripple patterns appear with and without expansion, so the expansion is not needed for them. With 12 steps and a higher lock sigma they mostly disappear in both. The expanded face in the background is more blurred at 8 steps. This is one scene and one seed, so a small added loss of quality is not excluded.
 
 **The node and the tested method.** 63 of 96 saved answers repeat exactly, and 5 of 12 pools completely. Method, tokens and noise are equal, but the numbers of the encoder pass differ slightly. Earlier image results therefore support the method, and not each stored name.
 
