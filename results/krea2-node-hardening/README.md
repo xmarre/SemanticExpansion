@@ -46,7 +46,7 @@ that did not show the mode. `python names_score.py` repeats the table.
 Three new scenes with two markers each, four diffusion seeds. The ordinary prompt and the expanded prompt share each
 diffusion seed, and the expanded one takes semantic seeds 0 to 3 of `fixed_8`. Two more images show semantic seed 1 at
 2048x2048. A language model labeled shuffled pictures without the settings or the chosen names, and the labels were frozen before
-the comparison. All pictures: `sheet.jpg`.
+the comparison. The 24 pictures of 1024x1024: `sheet.jpg`.
 
 | 12 images each at 1024x1024 | Ordinary prompt | With expansion |
 |---|---:|---:|
@@ -61,16 +61,23 @@ the comparison. All pictures: `sheet.jpg`.
 - **Conditions:** all failures are the pastry on the wrong side of the appliance. The ordinary prompt has the same fault.
 - **Doubtful choices:** a sparrowhawk is no small bird. The motorcycle appears beside a second vehicle. The time capsule monument carries its
   name as text.
-- **2048x2048:** both images keep the kinds of semantic seed 1. The terrace shows ripple patterns and a distorted face. There is no
-  ordinary image at this size, so the cause is open. The run used the `trajectory` mode with 8 steps.
+- **2048x2048:** `Krea2TurboFlowAlignedRegenerate` in `trajectory` mode, planner 1 MP. Both expanded images keep the kinds of semantic
+  seed 1. The terrace shows ripple patterns with 8 steps and lock sigma 0.6. **The ordinary prompt shows the same patterns
+  at these settings, so they do not come from the expansion.** With the node defaults (12 steps, 0.65) they mostly
+  disappear in both images. The run does not separate the step count from the lock sigma. At 8 steps the face in the
+  background is more blurred in the expanded image than in the ordinary one. One scene and seed, compared openly by the author:
+  `large.jpg`.
 - **What this does not show:** there is no arm with a neutral insertion or a fixed valid name. Earlier tests found that any insertion
   already adds some variety. Three scenes and one rater give no general rate.
 
 ## Cost
 
-381.4 s of GPU time on the host clock: text 162.5 s, restart 10.1 s, images 208.7 s, loading included. Sampling takes 3.9 s for an image
-of 1024x1024 with and without expansion, and 11.1 s for 2048x2048 in two stages. Allocated memory stays at 31.2 GB, the peak is
-36.5 GB.
+564.3 s of GPU time on the host clock for 30 images: text 162.5 s, restart 10.1 s, images 208.7 s, second 2048x2048 run 183.0 s,
+loading included. Sampling takes 3.9 s for an image of 1024x1024 with and without expansion. For 2048x2048 it takes 11 s with 8 steps
+and 20 s with 12. Allocated memory stays at 31.2 GB, the peak is 36.5 GB.
+
+`answers.jsonl` holds the seconds of every random seed. The median is 0.19 s for `anchored` and 0.89 s for `independent_blocks`.
+The slowest `anchored` value (2.6 s) is the first draw after the patched encoder was in use.
 
 ## Limits
 
