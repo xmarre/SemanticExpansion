@@ -237,6 +237,14 @@ def main():
                     c, rep, s = encode(clip, text, seed)
                     conds[i, seed] = c, text, [e["answer"] for e in rep["entries"]]
                     save("encoded", scene=i, seed=seed, answers=conds[i, seed][2], seconds=s)
+            p = prompts[7]  # its pool repeats names
+            for seed in range(8):
+                e, s, w = choose(clip, p["text"], seed, "fixed_8", p["draw_seed"], reject=True)
+                save("reject", prompt=7, seed=seed, entries=e, seconds=s, warnings=w)
+            for mode in ("fixed_8", "anchored"):  # one phrase marked twice
+                for seed in random_seeds(7):
+                    e, s, w = choose(clip, "On the calm sea are [[a cargo ship]] and [[a cargo ship]].", seed, mode)
+                    save("same phrase", mode=mode, seed=seed, entries=e, seconds=s, warnings=w)
             (vae, turbo), s = timed(lambda: (
                 comfy.sd.VAE(sd=comfy.utils.load_torch_file(a.vae)), comfy.sd.load_diffusion_model(a.turbo)))
             save("load", what="transformer and VAE", seconds=s)
