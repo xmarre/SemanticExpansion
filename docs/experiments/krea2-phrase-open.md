@@ -1,6 +1,6 @@
 # Protocol: the ladder's choices with the marked phrase left open
 
-**Status: first start stopped by its own time check after loading, no image drawn. Fixed before the run.** Code: `semantic_expansion/slots/phrase_open.py`. Plan: `experiments/phrase-open.json`. One run, 10 Turbo images, at most 2.5 minutes with loading. No training, no downloads, no new choices. The 25 reserved categories are not read.
+**Status: done at the second start, [result](../results/krea2-phrase-open.md). Fixed before the first start.** Code: `semantic_expansion/slots/phrase_open.py`. Plan: `experiments/phrase-open.json`. One run, 10 Turbo images, at most 2.5 minutes with loading. No training, no downloads, no new choices. The 25 reserved categories are not read.
 
 **Question.** The [ladder with a closed phrase](../results/krea2-phrase-ladder.md) changed two things at once: more kinds appeared, and four subjects disappeared. Which part caused which effect?
 

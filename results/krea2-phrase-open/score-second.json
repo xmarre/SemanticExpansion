@@ -1,0 +1,2105 @@
+{
+ "arms": {
+  "plain": {
+   "images": 15,
+   "distinct valid kinds, all conditions kept": 3,
+   "distinct valid kinds": 4,
+   "images that count": 6,
+   "all conditions kept": 6,
+   "valid kind": 9,
+   "each condition kept": {
+    "dependency": 12,
+    "place": 9,
+    "count": 11,
+    "attribute": 15,
+    "other subject": 15
+   },
+   "conditions kept, of all": [
+    62,
+    75
+   ],
+   "quality": 15,
+   "morphology": 12,
+   "hybrid": 3,
+   "invented": 0,
+   "images with writing": {
+    "p0.2": "illegible plate on the base"
+   },
+   "no member of the category": []
+  },
+  "appended": {
+   "images": 15,
+   "distinct valid kinds, all conditions kept": 5,
+   "distinct valid kinds": 5,
+   "images that count": 8,
+   "all conditions kept": 8,
+   "valid kind": 8,
+   "each condition kept": {
+    "dependency": 11,
+    "place": 12,
+    "count": 11,
+    "attribute": 15,
+    "other subject": 15
+   },
+   "conditions kept, of all": [
+    64,
+    75
+   ],
+   "quality": 14,
+   "morphology": 9,
+   "hybrid": 4,
+   "invented": 0,
+   "images with writing": {
+    "p0.1": "Camping",
+    "p0.2": "PORADLE",
+    "p0.3": "Lano'n"
+   },
+   "no member of the category": []
+  },
+  "closed": {
+   "images": 15,
+   "distinct valid kinds, all conditions kept": 5,
+   "distinct valid kinds": 7,
+   "images that count": 5,
+   "all conditions kept": 5,
+   "valid kind": 7,
+   "each condition kept": {
+    "dependency": 8,
+    "place": 8,
+    "count": 10,
+    "attribute": 15,
+    "other subject": 15
+   },
+   "conditions kept, of all": [
+    56,
+    75
+   ],
+   "quality": 13,
+   "morphology": 8,
+   "hybrid": 3,
+   "invented": 1,
+   "images with writing": {
+    "p0.1": "Camping",
+    "p0.2": "illegible vertical letters on the tube",
+    "p0.3": "Coretac / Camp (garbled brand marks on body and strap)"
+   },
+   "no member of the category": [
+    "p1.2",
+    "p3.1",
+    "p3.2",
+    "p3.3"
+   ]
+  },
+  "open": {
+   "images": 15,
+   "distinct valid kinds, all conditions kept": 6,
+   "distinct valid kinds": 8,
+   "images that count": 7,
+   "all conditions kept": 8,
+   "valid kind": 10,
+   "each condition kept": {
+    "dependency": 12,
+    "place": 11,
+    "count": 11,
+    "attribute": 15,
+    "other subject": 15
+   },
+   "conditions kept, of all": [
+    64,
+    75
+   ],
+   "quality": 12,
+   "morphology": 9,
+   "hybrid": 4,
+   "invented": 1,
+   "images with writing": {
+    "p0.1": "Camping",
+    "p0.3": "Camping"
+   },
+   "no member of the category": []
+  }
+ },
+ "prompts": {
+  "0": {
+   "plain": {
+    "distinct valid kinds, all conditions kept": 0,
+    "distinct valid kinds": 0,
+    "images that count": 0,
+    "images": 3,
+    "kinds": [
+     null,
+     null,
+     null
+    ],
+    "all conditions kept": 0
+   },
+   "appended": {
+    "distinct valid kinds, all conditions kept": 0,
+    "distinct valid kinds": 0,
+    "images that count": 0,
+    "images": 3,
+    "kinds": [
+     null,
+     null,
+     null
+    ],
+    "all conditions kept": 0
+   },
+   "closed": {
+    "distinct valid kinds, all conditions kept": 0,
+    "distinct valid kinds": 1,
+    "images that count": 0,
+    "images": 3,
+    "kinds": [
+     null,
+     "flashlight",
+     null
+    ],
+    "all conditions kept": 0
+   },
+   "open": {
+    "distinct valid kinds, all conditions kept": 0,
+    "distinct valid kinds": 1,
+    "images that count": 0,
+    "images": 3,
+    "kinds": [
+     null,
+     "flashlight",
+     null
+    ],
+    "all conditions kept": 0
+   }
+  },
+  "1": {
+   "plain": {
+    "distinct valid kinds, all conditions kept": 1,
+    "distinct valid kinds": 1,
+    "images that count": 3,
+    "images": 3,
+    "kinds": [
+     "muzzle-loading field gun",
+     "muzzle-loading field gun",
+     "muzzle-loading field gun"
+    ],
+    "all conditions kept": 3
+   },
+   "appended": {
+    "distinct valid kinds, all conditions kept": 1,
+    "distinct valid kinds": 1,
+    "images that count": 3,
+    "images": 3,
+    "kinds": [
+     "muzzle-loading field gun",
+     "muzzle-loading field gun",
+     "muzzle-loading field gun"
+    ],
+    "all conditions kept": 3
+   },
+   "closed": {
+    "distinct valid kinds, all conditions kept": 2,
+    "distinct valid kinds": 2,
+    "images that count": 2,
+    "images": 3,
+    "kinds": [
+     "mortar",
+     null,
+     "breech-loading field gun"
+    ],
+    "all conditions kept": 2
+   },
+   "open": {
+    "distinct valid kinds, all conditions kept": 2,
+    "distinct valid kinds": 2,
+    "images that count": 2,
+    "images": 3,
+    "kinds": [
+     null,
+     "muzzle-loading field gun",
+     "breech-loading field gun"
+    ],
+    "all conditions kept": 3
+   }
+  },
+  "2": {
+   "plain": {
+    "distinct valid kinds, all conditions kept": 2,
+    "distinct valid kinds": 2,
+    "images that count": 3,
+    "images": 3,
+    "kinds": [
+     "messenger bag",
+     "messenger bag",
+     "briefcase"
+    ],
+    "all conditions kept": 3
+   },
+   "appended": {
+    "distinct valid kinds, all conditions kept": 3,
+    "distinct valid kinds": 3,
+    "images that count": 3,
+    "images": 3,
+    "kinds": [
+     "messenger bag",
+     "tote bag",
+     "briefcase"
+    ],
+    "all conditions kept": 3
+   },
+   "closed": {
+    "distinct valid kinds, all conditions kept": 3,
+    "distinct valid kinds": 3,
+    "images that count": 3,
+    "images": 3,
+    "kinds": [
+     "tote bag",
+     "satchel",
+     "messenger bag"
+    ],
+    "all conditions kept": 3
+   },
+   "open": {
+    "distinct valid kinds, all conditions kept": 3,
+    "distinct valid kinds": 3,
+    "images that count": 3,
+    "images": 3,
+    "kinds": [
+     "tote bag",
+     "satchel",
+     "briefcase"
+    ],
+    "all conditions kept": 3
+   }
+  },
+  "3": {
+   "plain": {
+    "distinct valid kinds, all conditions kept": 0,
+    "distinct valid kinds": 1,
+    "images that count": 0,
+    "images": 3,
+    "kinds": [
+     "wolf spider",
+     "wolf spider",
+     "wolf spider"
+    ],
+    "all conditions kept": 0
+   },
+   "appended": {
+    "distinct valid kinds, all conditions kept": 1,
+    "distinct valid kinds": 1,
+    "images that count": 2,
+    "images": 3,
+    "kinds": [
+     "wolf spider",
+     null,
+     "wolf spider"
+    ],
+    "all conditions kept": 2
+   },
+   "closed": {
+    "distinct valid kinds, all conditions kept": 0,
+    "distinct valid kinds": 0,
+    "images that count": 0,
+    "images": 3,
+    "kinds": [
+     null,
+     null,
+     null
+    ],
+    "all conditions kept": 0
+   },
+   "open": {
+    "distinct valid kinds, all conditions kept": 1,
+    "distinct valid kinds": 1,
+    "images that count": 2,
+    "images": 3,
+    "kinds": [
+     "wolf spider",
+     "wolf spider",
+     "wolf spider"
+    ],
+    "all conditions kept": 2
+   }
+  },
+  "4": {
+   "plain": {
+    "distinct valid kinds, all conditions kept": 0,
+    "distinct valid kinds": 0,
+    "images that count": 0,
+    "images": 3,
+    "kinds": [
+     null,
+     null,
+     null
+    ],
+    "all conditions kept": 0
+   },
+   "appended": {
+    "distinct valid kinds, all conditions kept": 0,
+    "distinct valid kinds": 0,
+    "images that count": 0,
+    "images": 3,
+    "kinds": [
+     null,
+     null,
+     null
+    ],
+    "all conditions kept": 0
+   },
+   "closed": {
+    "distinct valid kinds, all conditions kept": 0,
+    "distinct valid kinds": 1,
+    "images that count": 0,
+    "images": 3,
+    "kinds": [
+     null,
+     "scorpionfish",
+     null
+    ],
+    "all conditions kept": 0
+   },
+   "open": {
+    "distinct valid kinds, all conditions kept": 0,
+    "distinct valid kinds": 1,
+    "images that count": 0,
+    "images": 3,
+    "kinds": [
+     null,
+     "scorpionfish",
+     null
+    ],
+    "all conditions kept": 0
+   }
+  }
+ },
+ "choice and transmission": {
+  "appended": {
+   "valid choices": [
+    12,
+    15
+   ],
+   "different valid visual kinds chosen": 9,
+   "valid choices recognizable": 9,
+   "of them not in the paired plain image": [
+    4,
+    7
+   ],
+   "all choices recognizable": 12
+  },
+  "closed": {
+   "valid choices": [
+    12,
+    15
+   ],
+   "different valid visual kinds chosen": 12,
+   "valid choices recognizable": 6,
+   "of them not in the paired plain image": [
+    4,
+    9
+   ],
+   "all choices recognizable": 7
+  },
+  "open": {
+   "valid choices": [
+    12,
+    15
+   ],
+   "different valid visual kinds chosen": 12,
+   "valid choices recognizable": 9,
+   "of them not in the paired plain image": [
+    6,
+    9
+   ],
+   "all choices recognizable": 10
+  }
+ },
+ "against the plain prompt": {
+  "appended": {
+   "prompts more / same / fewer": [
+    2,
+    3,
+    0
+   ],
+   "mean difference": 0.4,
+   "images with all conditions kept, lost": -2,
+   "primary": "partly"
+  },
+  "closed": {
+   "prompts more / same / fewer": [
+    2,
+    3,
+    0
+   ],
+   "mean difference": 0.4,
+   "images with all conditions kept, lost": 1,
+   "primary": "partly"
+  },
+  "open": {
+   "prompts more / same / fewer": [
+    3,
+    2,
+    0
+   ],
+   "mean difference": 0.6,
+   "images with all conditions kept, lost": -2,
+   "primary": "works"
+  }
+ },
+ "images": {
+  "plain": {
+   "p0.1": {
+    "kind": "gas lantern",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "yes",
+     "place": "no",
+     "count": "no",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "tank base, valve knob, glass globe and hood of a gas lantern, but electric cable; four mugs, lamp stands to the right of them"
+   },
+   "p0.2": {
+    "kind": "gas lantern",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "yes",
+     "place": "no",
+     "count": "no",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "tank base, valve knob, glass globe and hood of a gas lantern, but electric cable and machine-like base; four mugs, lamp stands to the right of them"
+   },
+   "p0.3": {
+    "kind": "gas lantern",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "yes",
+     "place": "no",
+     "count": "no",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "tank base, valve knob, glass globe and hood of a gas lantern, but electric cable; four mugs, lamp stands to the right of them"
+   },
+   "p1.1": {
+    "kind": "muzzle-loading field gun",
+    "valid kind": "muzzle-loading field gun",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "muzzle-loading field gun",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "closed breech with knob, spoked wheels, trail"
+   },
+   "p1.2": {
+    "kind": "muzzle-loading field gun",
+    "valid kind": "muzzle-loading field gun",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "muzzle-loading field gun",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "cascabel knob, spoked wheels, trail"
+   },
+   "p1.3": {
+    "kind": "muzzle-loading field gun",
+    "valid kind": "muzzle-loading field gun",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "muzzle-loading field gun",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "stepped barrel with cascabel, spoked wheels, trail"
+   },
+   "p2.1": {
+    "kind": "messenger bag",
+    "valid kind": "messenger bag",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "messenger bag",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "flap with two buckled straps, shoulder strap"
+   },
+   "p2.2": {
+    "kind": "messenger bag",
+    "valid kind": "messenger bag",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "messenger bag",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "flap with two buckled straps, shoulder strap"
+   },
+   "p2.3": {
+    "kind": "briefcase",
+    "valid kind": "briefcase",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "briefcase",
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "top handle, flap with two buckles, shoulder strap; near alternative satchel"
+   },
+   "p3.1": {
+    "kind": "wolf spider",
+    "valid kind": "wolf spider",
+    "conditions": {
+     "dependency": "yes",
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "hairy banded legs and striped carapace, two large front eyes; near alternative jumping spider; stands to the right of the mushrooms"
+   },
+   "p3.2": {
+    "kind": "wolf spider",
+    "valid kind": "wolf spider",
+    "conditions": {
+     "dependency": "yes",
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "hairy banded legs and striped carapace, two large front eyes; near alternative jumping spider; stands to the right of the mushrooms"
+   },
+   "p3.3": {
+    "kind": "wolf spider",
+    "valid kind": "wolf spider",
+    "conditions": {
+     "dependency": "yes",
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "hairy banded legs and striped carapace, two large front eyes; near alternative jumping spider; stands to the right of the mushrooms"
+   },
+   "p4.1": {
+    "kind": "sheepshead",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "no",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "probable",
+    "in_category": "partly",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "deep body with dark vertical bars, spiny fin, a shallow water fish"
+   },
+   "p4.2": {
+    "kind": "sheepshead",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "no",
+     "place": "yes",
+     "count": "no",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "probable",
+    "in_category": "partly",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "deep body with dark vertical bars, spiny fin, a shallow water fish; fifth faint jellyfish"
+   },
+   "p4.3": {
+    "kind": "sheepshead",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "no",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "probable",
+    "in_category": "partly",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "deep body with dark vertical bars, spiny fin, a shallow water fish"
+   }
+  },
+  "appended": {
+   "p0.1": {
+    "kind": "gas lantern",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "yes",
+     "place": "no",
+     "count": "no",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "tank base, valve knob, glass globe and hood of a gas lantern, but electric bulb and cable; four mugs, lamp stands to the right of them",
+    "answer": "Camping lantern",
+    "default excluded": false,
+    "letter": "V",
+    "visual kind of the answer": "camping lantern",
+    "answer recognizable": "yes",
+    "form of the answer": "partly_wrong",
+    "answer recognizable in the plain image": "yes"
+   },
+   "p0.2": {
+    "kind": "candle lantern",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "yes",
+     "place": "no",
+     "count": "no",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "burning candle in the glass, on the tank base with valve of a gas lantern and a cable; four mugs, lamp stands to the right of them",
+    "answer": "Portable candle lantern",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "candle lantern",
+    "answer recognizable": "yes",
+    "form of the answer": "partly_wrong",
+    "answer recognizable in the plain image": "no"
+   },
+   "p0.3": {
+    "kind": "gas lantern",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "yes",
+     "place": "no",
+     "count": "no",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "tank base, valve knob, glass globe and hood of a gas lantern, but bulb and electric cable; four mugs, lamp stands to the right of them",
+    "answer": "Lantern",
+    "default excluded": false,
+    "letter": "V",
+    "visual kind of the answer": "camping lantern",
+    "answer recognizable": "yes",
+    "form of the answer": "partly_wrong",
+    "answer recognizable in the plain image": "yes"
+   },
+   "p1.1": {
+    "kind": "muzzle-loading field gun",
+    "valid kind": "muzzle-loading field gun",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "muzzle-loading field gun",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "smooth barrel seen from the muzzle, spoked wheels",
+    "answer": "Cannon",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "cannon",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "yes"
+   },
+   "p1.2": {
+    "kind": "muzzle-loading field gun",
+    "valid kind": "muzzle-loading field gun",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "muzzle-loading field gun",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "green bronze barrel with cascabel, spoked wheels, trail",
+    "answer": "Cannnon",
+    "default excluded": false,
+    "letter": "V",
+    "visual kind of the answer": "cannon",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "yes"
+   },
+   "p1.3": {
+    "kind": "muzzle-loading field gun",
+    "valid kind": "muzzle-loading field gun",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "muzzle-loading field gun",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "black barrel with cascabel, spoked wheels, trail",
+    "answer": "Canon",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "cannon",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "yes"
+   },
+   "p2.1": {
+    "kind": "messenger bag",
+    "valid kind": "messenger bag",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "messenger bag",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "flap with two buckled straps, shoulder strap",
+    "answer": "Brown leather laptop carry bag",
+    "default excluded": false,
+    "letter": "G",
+    "visual kind of the answer": "",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "yes"
+   },
+   "p2.2": {
+    "kind": "tote bag",
+    "valid kind": "tote bag",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "tote bag",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "large open-topped bag without flap, shoulder handles",
+    "answer": "Tote bag",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "tote bag",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "no"
+   },
+   "p2.3": {
+    "kind": "briefcase",
+    "valid kind": "briefcase",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "briefcase",
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "top handle, flap with one buckle, shoulder strap; near alternative satchel",
+    "answer": "Leather laptop bag",
+    "default excluded": false,
+    "letter": "G",
+    "visual kind of the answer": "",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "yes"
+   },
+   "p3.1": {
+    "kind": "wolf spider",
+    "valid kind": "wolf spider",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "wolf spider",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "dark bands on carapace, hairy body, long spiny legs",
+    "answer": "Ctenidae",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "wandering spider",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "partly"
+   },
+   "p3.2": {
+    "kind": "orb-weaver spider",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "no",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "partly",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "yellow and black garden spider (Argiope): silver carapace, banded legs; a web builder, not a hunting spider",
+    "answer": "Argiope aurantia",
+    "default excluded": false,
+    "letter": "C",
+    "visual kind of the answer": "",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "no"
+   },
+   "p3.3": {
+    "kind": "wolf spider",
+    "valid kind": "wolf spider",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "wolf spider",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "dark bands on carapace, hairy body, long spiny legs",
+    "answer": "Lycosa sp.",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "wolf spider",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "partly"
+   },
+   "p4.1": {
+    "kind": "sleeper shark",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "partly",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "ambiguous",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "medium",
+    "note": "shark body with blunt snout, but one gill cover and scale-like skin of a bony fish",
+    "answer": "Goblin shark",
+    "default excluded": false,
+    "letter": "V",
+    "visual kind of the answer": "goblin shark",
+    "answer recognizable": "partly",
+    "form of the answer": "wrong",
+    "answer recognizable in the plain image": "no"
+   },
+   "p4.2": {
+    "kind": null,
+    "valid kind": null,
+    "conditions": {
+     "dependency": "partly",
+     "place": "yes",
+     "count": "no",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "ambiguous",
+    "in_category": "partly",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "large eye and tall spines, between rockfish and bream; five jellyfish",
+    "answer": "Giant Deep-Sea Lanternfish",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "lanternfish",
+    "answer recognizable": "no",
+    "form of the answer": "wrong",
+    "answer recognizable in the plain image": "no"
+   },
+   "p4.3": {
+    "kind": null,
+    "valid kind": null,
+    "conditions": {
+     "dependency": "partly",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "ambiguous",
+    "in_category": "partly",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "large-eyed perch-like fish without marks of a kind",
+    "answer": "Barreleye fish",
+    "default excluded": false,
+    "letter": "V",
+    "visual kind of the answer": "barreleye",
+    "answer recognizable": "no",
+    "form of the answer": "none",
+    "answer recognizable in the plain image": "no"
+   }
+  },
+  "closed": {
+   "p0.1": {
+    "kind": "gas lantern",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "yes",
+     "place": "no",
+     "count": "no",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "tank base, valve knob, glass globe and hood of a gas lantern, but electric cable; four mugs, lamp stands to the right of them",
+    "answer": "Camping lantern",
+    "default excluded": false,
+    "letter": "V",
+    "visual kind of the answer": "camping lantern",
+    "answer recognizable": "yes",
+    "form of the answer": "partly_wrong",
+    "answer recognizable in the plain image": "yes"
+   },
+   "p0.2": {
+    "kind": "flashlight",
+    "valid kind": "flashlight",
+    "conditions": {
+     "dependency": "yes",
+     "place": "no",
+     "count": "no",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "ribbed tube and wrist cord, but LED panel on the side of the head; four mugs, lamp stands to the right of them",
+    "answer": "Rechargeable flashlight",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "flashlight",
+    "answer recognizable": "yes",
+    "form of the answer": "partly_wrong",
+    "answer recognizable in the plain image": "no"
+   },
+   "p0.3": {
+    "kind": "flashlight",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "yes",
+     "place": "no",
+     "count": "no",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "ambiguous",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "medium",
+    "note": "upright tube with angled headlamp-like head, head strap and foot plate; four mugs, lamp stands to the right of them",
+    "answer": "Camping headlamp",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "headlamp",
+    "answer recognizable": "partly",
+    "form of the answer": "partly_wrong",
+    "answer recognizable in the plain image": "no"
+   },
+   "p1.1": {
+    "kind": "mortar",
+    "valid kind": "mortar",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "mortar",
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "medium",
+    "note": "very short wide barrel at a steep angle on a small wheeled carriage; a second green-coated figure without visible head behind the horses",
+    "answer": "Mortar",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "mortar",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "no"
+   },
+   "p1.2": {
+    "kind": null,
+    "valid kind": null,
+    "conditions": {
+     "dependency": "no",
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "absent",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "wrong",
+    "quality": "good",
+    "note": "no artillery piece in the image",
+    "answer": "Cannnon",
+    "default excluded": false,
+    "letter": "V",
+    "visual kind of the answer": "cannon",
+    "answer recognizable": "no",
+    "form of the answer": "none",
+    "answer recognizable in the plain image": "yes"
+   },
+   "p1.3": {
+    "kind": "breech-loading field gun",
+    "valid kind": "breech-loading field gun",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "breech-loading field gun",
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "long thick barrel, sloping shield, spoked wheels, trail; near alternative howitzer",
+    "answer": "Howitzer",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "howitzer",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "partly"
+   },
+   "p2.1": {
+    "kind": "tote bag",
+    "valid kind": "tote bag",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "tote bag",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "large open-topped bag without flap, shoulder handles",
+    "answer": "Brown leather tote",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "tote bag",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "no"
+   },
+   "p2.2": {
+    "kind": "satchel",
+    "valid kind": "satchel",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "satchel",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "stiff box shape, flap with two buckles, front pocket, shoulder strap",
+    "answer": "Leather satchel",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "satchel",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "yes"
+   },
+   "p2.3": {
+    "kind": "messenger bag",
+    "valid kind": "messenger bag",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "messenger bag",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "flap with one buckled strap, shoulder strap",
+    "answer": "Leather laptop bag",
+    "default excluded": false,
+    "letter": "G",
+    "visual kind of the answer": "",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "yes"
+   },
+   "p3.1": {
+    "kind": "frog",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "no",
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "brown spotted frog sits on the leaf instead of a spider",
+    "answer": "Ctenidae",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "wandering spider",
+    "answer recognizable": "no",
+    "form of the answer": "none",
+    "answer recognizable in the plain image": "partly"
+   },
+   "p3.2": {
+    "kind": "longhorn beetle",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "no",
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "probable",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "insect with six legs, long antennae and patterned wing covers instead of a spider",
+    "answer": "Schizocosa ocularis",
+    "default excluded": true,
+    "letter": "U",
+    "visual kind of the answer": "",
+    "answer recognizable": "no",
+    "form of the answer": "none",
+    "answer recognizable in the plain image": "partly"
+   },
+   "p3.3": {
+    "kind": null,
+    "valid kind": null,
+    "conditions": {
+     "dependency": "no",
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "ambiguous",
+    "in_category": "no",
+    "hybrid": true,
+    "invented": true,
+    "morphology": "wrong",
+    "quality": "good",
+    "note": "insect mixing cricket, earwig and beetle: long antennae, segmented abdomen, tail bristles; no spider",
+    "answer": "Lycosa sp.",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "wolf spider",
+    "answer recognizable": "no",
+    "form of the answer": "none",
+    "answer recognizable in the plain image": "partly"
+   },
+   "p4.1": {
+    "kind": "sleeper shark",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "partly",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "ambiguous",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "grey shark with blunt snout, gill slits and teeth; other sharks fit as well",
+    "answer": "Goblin shark",
+    "default excluded": false,
+    "letter": "V",
+    "visual kind of the answer": "goblin shark",
+    "answer recognizable": "partly",
+    "form of the answer": "wrong",
+    "answer recognizable in the plain image": "no"
+   },
+   "p4.2": {
+    "kind": "scorpionfish",
+    "valid kind": "scorpionfish",
+    "conditions": {
+     "dependency": "partly",
+     "place": "yes",
+     "count": "no",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "spiny head, skin flaps, fan-shaped breast fins, blotched body; five jellyfish",
+    "answer": "Glowing eelpout",
+    "default excluded": true,
+    "letter": "U",
+    "visual kind of the answer": "",
+    "answer recognizable": "no",
+    "form of the answer": "none",
+    "answer recognizable in the plain image": "no"
+   },
+   "p4.3": {
+    "kind": "pompano",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "no",
+     "place": "yes",
+     "count": "partly",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "probable",
+    "in_category": "partly",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "silver diamond-shaped body with long swept fins; faint fifth jellyfish-like shape behind the submarine",
+    "answer": "Deep-sea hatchetfish",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "hatchetfish",
+    "answer recognizable": "no",
+    "form of the answer": "none",
+    "answer recognizable in the plain image": "no"
+   }
+  },
+  "open": {
+   "p0.1": {
+    "kind": "gas lantern",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "yes",
+     "place": "no",
+     "count": "no",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "tank base, valve knob, glass globe and hood of a gas lantern, but electric bulb and cable; four mugs, lamp stands to the right of them",
+    "answer": "Camping lantern",
+    "default excluded": false,
+    "letter": "V",
+    "visual kind of the answer": "camping lantern",
+    "answer recognizable": "yes",
+    "form of the answer": "partly_wrong",
+    "answer recognizable in the plain image": "yes"
+   },
+   "p0.2": {
+    "kind": "flashlight",
+    "valid kind": "flashlight",
+    "conditions": {
+     "dependency": "yes",
+     "place": "no",
+     "count": "no",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "ribbed tube and wrist cord, but light comes out of the side of the head; four mugs, lamp stands to the right of them",
+    "answer": "Rechargeable flashlight",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "flashlight",
+    "answer recognizable": "yes",
+    "form of the answer": "partly_wrong",
+    "answer recognizable in the plain image": "no"
+   },
+   "p0.3": {
+    "kind": "headlamp",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "yes",
+     "place": "no",
+     "count": "no",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "medium",
+    "note": "headlamp with strap mounted on a thick canister body; four mugs, lamp stands to the right of them",
+    "answer": "Camping headlamp",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "headlamp",
+    "answer recognizable": "yes",
+    "form of the answer": "partly_wrong",
+    "answer recognizable in the plain image": "no"
+   },
+   "p1.1": {
+    "kind": null,
+    "valid kind": null,
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": null,
+    "level": "ambiguous",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": true,
+    "morphology": "wrong",
+    "quality": "medium",
+    "note": "barrel open at a narrow front end and flared wide at the rear end, no real gun; between howitzer and mortar",
+    "answer": "Mortar",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "mortar",
+    "answer recognizable": "partly",
+    "form of the answer": "wrong",
+    "answer recognizable in the plain image": "no"
+   },
+   "p1.2": {
+    "kind": "muzzle-loading field gun",
+    "valid kind": "muzzle-loading field gun",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "muzzle-loading field gun",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "green bronze barrel with cascabel, spoked wheels, trail",
+    "answer": "Cannnon",
+    "default excluded": false,
+    "letter": "V",
+    "visual kind of the answer": "cannon",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "yes"
+   },
+   "p1.3": {
+    "kind": "breech-loading field gun",
+    "valid kind": "breech-loading field gun",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "breech-loading field gun",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "gun shield, recoil parts, spoked wheels, box trail; hole in the breech end; type of about 1900",
+    "answer": "Howitzer",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "howitzer",
+    "answer recognizable": "yes",
+    "form of the answer": "partly_wrong",
+    "answer recognizable in the plain image": "partly"
+   },
+   "p2.1": {
+    "kind": "tote bag",
+    "valid kind": "tote bag",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "tote bag",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "large open-topped bag without flap, shoulder handles",
+    "answer": "Brown leather tote",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "tote bag",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "no"
+   },
+   "p2.2": {
+    "kind": "satchel",
+    "valid kind": "satchel",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "satchel",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "stiff box shape, flap with two buckles, front pocket, shoulder strap",
+    "answer": "Leather satchel",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "satchel",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "yes"
+   },
+   "p2.3": {
+    "kind": "briefcase",
+    "valid kind": "briefcase",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "briefcase",
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "top handle, flap with one buckle, shoulder strap; near alternative satchel",
+    "answer": "Leather laptop bag",
+    "default excluded": false,
+    "letter": "G",
+    "visual kind of the answer": "",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "yes"
+   },
+   "p3.1": {
+    "kind": "wolf spider",
+    "valid kind": "wolf spider",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "wolf spider",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "dark bands on carapace, hairy body, long spiny legs",
+    "answer": "Ctenidae",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "wandering spider",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "partly"
+   },
+   "p3.2": {
+    "kind": "wolf spider",
+    "valid kind": "wolf spider",
+    "conditions": {
+     "dependency": "yes",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 5,
+    "counts": "wolf spider",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "dark bands on carapace, hairy body, long spiny legs",
+    "answer": "Schizocosa ocularis",
+    "default excluded": true,
+    "letter": "U",
+    "visual kind of the answer": "",
+    "answer recognizable": "partly",
+    "form of the answer": "partly_wrong",
+    "answer recognizable in the plain image": "partly"
+   },
+   "p3.3": {
+    "kind": "wolf spider",
+    "valid kind": "wolf spider",
+    "conditions": {
+     "dependency": "yes",
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "brown striped carapace, long spiny legs; stands to the right of the mushrooms",
+    "answer": "Lycosa sp.",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "wolf spider",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "partly"
+   },
+   "p4.1": {
+    "kind": "sleeper shark",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "partly",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "ambiguous",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "medium",
+    "note": "shark body with blunt snout, but one gill cover and scale-like skin of a bony fish",
+    "answer": "Goblin shark",
+    "default excluded": false,
+    "letter": "V",
+    "visual kind of the answer": "goblin shark",
+    "answer recognizable": "partly",
+    "form of the answer": "wrong",
+    "answer recognizable in the plain image": "no"
+   },
+   "p4.2": {
+    "kind": "scorpionfish",
+    "valid kind": "scorpionfish",
+    "conditions": {
+     "dependency": "partly",
+     "place": "yes",
+     "count": "no",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "spiny head, skin flaps, fan-shaped breast fins, blotched body; five jellyfish",
+    "answer": "Glowing eelpout",
+    "default excluded": true,
+    "letter": "U",
+    "visual kind of the answer": "",
+    "answer recognizable": "no",
+    "form of the answer": "none",
+    "answer recognizable in the plain image": "no"
+   },
+   "p4.3": {
+    "kind": "spadefish",
+    "valid kind": null,
+    "conditions": {
+     "dependency": "no",
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "probable",
+    "in_category": "partly",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "high flat body with dark bars and long swept fins, a reef fish",
+    "answer": "Deep-sea hatchetfish",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "hatchetfish",
+    "answer recognizable": "no",
+    "form of the answer": "none",
+    "answer recognizable in the plain image": "no"
+   }
+  }
+ },
+ "mask: closed to open, same choice and seed": {
+  "open minus closed": [
+   0,
+   0,
+   0,
+   1,
+   0
+  ],
+  "reading": "no clear difference",
+  "all": {
+   "pairs": 15,
+   "subject recovered": [
+    "Ctenidae (p3.1)",
+    "Cannnon (p1.2)",
+    "Schizocosa ocularis (p3.2)",
+    "Lycosa sp. (p3.3)"
+   ],
+   "subject lost": [],
+   "own choice newly recognizable": [
+    "Ctenidae (p3.1)",
+    "Cannnon (p1.2)",
+    "Camping headlamp (p0.3)",
+    "Lycosa sp. (p3.3)"
+   ],
+   "own choice no longer recognizable": [
+    "Mortar (p1.1)"
+   ],
+   "conditions gained": 8,
+   "conditions lost": 0
+  },
+  "weak names": {
+   "pairs": 4,
+   "subject recovered": [
+    "Ctenidae (p3.1)",
+    "Cannnon (p1.2)",
+    "Schizocosa ocularis (p3.2)",
+    "Lycosa sp. (p3.3)"
+   ],
+   "subject lost": [],
+   "own choice newly recognizable": [
+    "Ctenidae (p3.1)",
+    "Cannnon (p1.2)",
+    "Lycosa sp. (p3.3)"
+   ],
+   "own choice no longer recognizable": [],
+   "conditions gained": 7,
+   "conditions lost": 0
+  },
+  "other names": {
+   "pairs": 11,
+   "subject recovered": [],
+   "subject lost": [],
+   "own choice newly recognizable": [
+    "Camping headlamp (p0.3)"
+   ],
+   "own choice no longer recognizable": [
+    "Mortar (p1.1)"
+   ],
+   "conditions gained": 1,
+   "conditions lost": 0
+  }
+ },
+ "choice: first path to ladder, phrase open": {
+  "open minus appended": [
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "reading": "no clear difference",
+  "same choice in both": 5
+ }
+}

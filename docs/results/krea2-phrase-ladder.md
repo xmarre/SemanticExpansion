@@ -92,7 +92,7 @@ The last column assumes three different entries, as consecutive seeds give in a 
 
 ## 6. One recommendation
 
-**10 Turbo images, at most 2.5 GPU minutes, no training, needs approval: the same ladder choices with the phrase left open.** Five of the 15 images exist already, because choice, seed and construction are identical. This separates the two changes of this run.
+**Done, see [the ladder with an open phrase](krea2-phrase-open.md). 10 Turbo images, at most 2.5 GPU minutes, no training: the same ladder choices with the phrase left open.** Five of the 15 images exist already, because choice, seed and construction are identical. This separates the two changes of this run.
 
 | Outcome | Next step |
 |---|---|
