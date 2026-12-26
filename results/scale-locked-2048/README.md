@@ -3,7 +3,7 @@
 Node: `Krea2TurboFlowAlignedRegenerate`, mode `trajectory`, ComfyUI-ScaleLockedResidualDiffusion `44ad155`. Krea 2 Turbo,
 Euler, `simple`, ordinary prompts, diffusion seed 2201, planner 1.0 MP unless stated. No production default was changed.
 
-**Result: the pattern needs the second high-resolution stage with its coupled restart noise, and a low restart sigma. A low step
+**Result: in these pictures the pattern appears when the second high-resolution stage uses coupled restart noise at a low sigma. A low step
 count is not the cause: more steps after the same release make the pattern stronger.**
 
 ## What the settings do
