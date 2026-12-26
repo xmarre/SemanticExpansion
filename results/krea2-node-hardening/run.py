@@ -3,6 +3,7 @@
     python run.py text     --comfy DIR --node DIR --encoder FILE --out DIR --limit SECONDS
     python run.py restart  ... (same options, a new process that must repeat the stored answers)
     python run.py images   ... --turbo FILE --vae FILE
+    python run.py large    ... --turbo FILE --vae FILE    (ordinary prompts for the 2048x2048 images, two step counts)
 
 Every result is appended to ``<out>/<part>.jsonl`` at once. The time limit covers the whole process and is measured
 with the clock of the Windows host, because the clock of WSL can run slow. The run stops when that clock is missing.
@@ -106,7 +107,7 @@ def random_seeds(i: int, n: int = 8) -> list[int]:
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("part", choices=("text", "restart", "images"))
+    a.add_argument("part", choices=("text", "restart", "images", "large"))
     for name in ("comfy", "node", "encoder", "out"):
         a.add_argument("--" + name, required=True)
     a.add_argument("--limit", type=float, required=True)
@@ -221,7 +222,7 @@ def main():
                     save("repeat", prompt=i, mode="fixed_8", seed=seed, answer=e[0]["answer"], seconds=s,
                          same=e[0]["answer"] == pools[p["run"], p["key"]][seed])
 
-        if a.part == "images":
+        if a.part in ("images", "large"):
             import numpy as np
             import comfy.sample
             import comfy.utils
@@ -237,14 +238,15 @@ def main():
                     c, rep, s = encode(clip, text, seed)
                     conds[i, seed] = c, text, [e["answer"] for e in rep["entries"]]
                     save("encoded", scene=i, seed=seed, answers=conds[i, seed][2], seconds=s)
-            p = prompts[7]  # its pool repeats names
-            for seed in range(8):
-                e, s, w = choose(clip, p["text"], seed, "fixed_8", p["draw_seed"], reject=True)
-                save("reject", prompt=7, seed=seed, entries=e, seconds=s, warnings=w)
-            for mode in ("fixed_8", "anchored"):  # one phrase marked twice
-                for seed in random_seeds(7):
-                    e, s, w = choose(clip, "On the calm sea are [[a cargo ship]] and [[a cargo ship]].", seed, mode)
-                    save("same phrase", mode=mode, seed=seed, entries=e, seconds=s, warnings=w)
+            if a.part == "images":
+                p = prompts[7]  # its pool repeats names
+                for seed in range(8):
+                    e, s, w = choose(clip, p["text"], seed, "fixed_8", p["draw_seed"], reject=True)
+                    save("reject", prompt=7, seed=seed, entries=e, seconds=s, warnings=w)
+                for mode in ("fixed_8", "anchored"):  # one phrase marked twice
+                    for seed in random_seeds(7):
+                        e, s, w = choose(clip, "On the calm sea are [[a cargo ship]] and [[a cargo ship]].", seed, mode)
+                        save("same phrase", mode=mode, seed=seed, entries=e, seconds=s, warnings=w)
             (vae, turbo), s = timed(lambda: (
                 comfy.sd.VAE(sd=comfy.utils.load_torch_file(a.vae)), comfy.sd.load_diffusion_model(a.turbo)))
             save("load", what="transformer and VAE", seconds=s)
@@ -260,7 +262,7 @@ def main():
             def negative(c):
                 return [[torch.zeros_like(c[0][0]), {k: v for k, v in c[0][1].items() if k != "pooled_output"}]]
 
-            for d in range(4):  # complete blocks: both arms of every scene share the diffusion seed
+            for d in range(4 if a.part == "images" else 0):  # complete blocks: both arms of every scene share the diffusion seed
                 for i in range(len(SCENES)):
                     for seed in (None, d):
                         c, text, answers = conds[i, seed]
@@ -273,13 +275,17 @@ def main():
                               semantic_seed=seed, answers=answers, prompt=text, seconds=s)
             # One conditioning through the planner and the high-resolution pass.
             slrd = importlib.import_module("slrd_node.nodes").Krea2TurboFlowAlignedRegenerate()
-            for i in (0, 2):
-                c, text, answers = conds[i, 1]
+            jobs = [(0, 1, 8, 0.6), (2, 1, 8, 0.6)]
+            if a.part == "large":
+                jobs = [(0, None, 8, 0.6), (2, None, 8, 0.6), (0, None, 12, 0.65), (0, 1, 12, 0.65)]
+            for i, seed, steps, lock in jobs:
+                c, text, answers = conds[i, seed]
                 latent = {"samples": torch.zeros(1, 16, 256, 256)}
-                r, s = timed(lambda: slrd.sample(turbo, c, negative(c), latent, 2201, 1.0, 0.0, 0.0, steps=8,
-                                                 composition_lock_sigma=0.6))
-                write(f"s{i}-d1-expanded-2048.png", r[0]["samples"], scene=i, diffusion_seed=2201, semantic_seed=1,
-                      answers=answers, prompt=text, seconds=s)
+                r, s = timed(lambda: slrd.sample(turbo, c, negative(c), latent, 2201, 1.0, 0.0, 0.0, steps=steps,
+                                                 composition_lock_sigma=lock))
+                arm = "plain" if seed is None else "expanded"
+                write(f"s{i}-d1-{arm}-2048{'' if steps == 8 else f'-{steps}steps'}.png", r[0]["samples"], scene=i,
+                      diffusion_seed=2201, semantic_seed=seed, steps=steps, answers=answers, prompt=text, seconds=s)
     save("done")
     clock.close("complete")
     print("complete", clock.seconds(), "s on the host clock,", clock.images, "images")
