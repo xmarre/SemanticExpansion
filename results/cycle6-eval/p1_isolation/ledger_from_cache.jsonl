@@ -1,0 +1,3 @@
+{"kind": "loaded_models", "host_s": 41.488, "images": 0, "seconds": 37.9}
+{"kind": "stopped_early", "host_s": 671.908, "images": 7, "arm": "F_pece_full_060"}
+{"kind": "p1_p2_done", "host_s": 671.908, "images": 7, "n_p1": 6, "n_p2": 1}

@@ -98,6 +98,9 @@ Inter-rater agreement: `valid_cat = 61/64 (0.953)`, `cond_ok = 63/64 (0.984)`. A
 
 ---
 
+
+> **Cycle-6 correction (timing, peak VRAM, and root cause):** `sB4k_d5501_C_sa2048_lock075` (`149.7 s`, `+72.7%`, `+5 GB` alloc) included cold first-call overhead (`planner 56.6 s` vs `30.2 s` warm); true warm `lock=0.75` vs `0.60` `4096²` final-stage cost is **`+43.6 s` (`64.6 s → 108.2 s`, `+67.5%`)** with identical `34.6 GB` sampling alloc. `_StageClock` resets peak memory stats per stage, masking the `4096²` `WanVAE` decode peak (`47.1 GB` alloc, `64.3–64.6 GB` reserved). See [results/cycle6-eval/README.md](../cycle6-eval/README.md) for the enlargement root-cause isolation and final exact 80-draw `C − A` joint-kind result (`−2` Rater A, `−3` Rater B).
+
 ## 4. `4096×4096` Turbo Validation & Stage-Aware Planner Sizing (PR #36)
 
 Reference config matching `Krea2_HDR_25LoRAs` planner geometry (`pmp=3.5, U=4, steps=12, trajectory`, tested with `euler`/`simple` base model without LoRAs; [probe.jsonl](p3_4096/probe.jsonl), [sP_plus.jsonl](p3_4096/sP_plus.jsonl)).

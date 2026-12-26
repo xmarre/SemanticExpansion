@@ -1,0 +1,302 @@
+[
+  {
+    "id": "clean060_pre(bilin)",
+    "file": "/home/toor/semantic-expansion-runs/cycle6-eval/p1_isolation/clean060_pre.png",
+    "metrics": {
+      "grid_gt8": 0.2613,
+      "grid_gt15": 0.0964,
+      "ex8_x": 1.463,
+      "ex8_y": 0.808,
+      "lap_std": 35.17,
+      "grad_2k": 3.44,
+      "sign": {
+        "s4": -0.328,
+        "s8": 0.408,
+        "s16": 0.093,
+        "s24": -0.045,
+        "sx_pk": 0.445,
+        "sx_lag": 9,
+        "sy8": 0.257,
+        "sy_pk": 0.257,
+        "sy_lag": 8,
+        "ux8": 0.447,
+        "ux_band": 0.253,
+        "gmean": 6.6
+      },
+      "tower": {
+        "s4": -0.168,
+        "s8": 0.242,
+        "s16": 0.039,
+        "s24": -0.009,
+        "sx_pk": 0.242,
+        "sx_lag": 8,
+        "sy8": 0.082,
+        "sy_pk": 0.102,
+        "sy_lag": 7,
+        "ux8": 0.529,
+        "ux_band": 0.155,
+        "gmean": 11.61
+      }
+    }
+  },
+  {
+    "id": "bicubic_pre",
+    "file": "/home/toor/semantic-expansion-runs/cycle6-eval/p1_enlargement/bicubic_pre.png",
+    "upscale_s": 0.0,
+    "decode_s": 2.509,
+    "host_s": 82.53,
+    "metrics": {
+      "grid_gt8": 0.1833,
+      "grid_gt15": 0.0497,
+      "ex8_x": 1.261,
+      "ex8_y": 0.78,
+      "lap_std": 36.28,
+      "grad_2k": 4.2,
+      "sign": {
+        "s4": -0.3,
+        "s8": 0.397,
+        "s16": 0.07,
+        "s24": -0.098,
+        "sx_pk": 0.411,
+        "sx_lag": 9,
+        "sy8": 0.243,
+        "sy_pk": 0.243,
+        "sy_lag": 8,
+        "ux8": 0.395,
+        "ux_band": 0.213,
+        "gmean": 6.66
+      },
+      "tower": {
+        "s4": -0.146,
+        "s8": 0.171,
+        "s16": -0.022,
+        "s24": -0.057,
+        "sx_pk": 0.171,
+        "sx_lag": 8,
+        "sy8": 0.15,
+        "sy_pk": 0.15,
+        "sy_lag": 8,
+        "ux8": 0.451,
+        "ux_band": 0.108,
+        "gmean": 12.24
+      }
+    }
+  },
+  {
+    "id": "nearest_pre",
+    "file": "/home/toor/semantic-expansion-runs/cycle6-eval/p1_enlargement/nearest_pre.png",
+    "upscale_s": 0.0,
+    "decode_s": 2.409,
+    "host_s": 89.6,
+    "metrics": {
+      "grid_gt8": 0.0828,
+      "grid_gt15": 0.0168,
+      "ex8_x": 1.513,
+      "ex8_y": 1.032,
+      "lap_std": 35.51,
+      "grad_2k": 5.3,
+      "sign": {
+        "s4": -0.207,
+        "s8": 0.262,
+        "s16": 0.03,
+        "s24": -0.02,
+        "sx_pk": 0.262,
+        "sx_lag": 8,
+        "sy8": 0.131,
+        "sy_pk": 0.131,
+        "sy_lag": 8,
+        "ux8": 0.311,
+        "ux_band": 0.167,
+        "gmean": 7.0
+      },
+      "tower": {
+        "s4": -0.103,
+        "s8": 0.042,
+        "s16": 0.009,
+        "s24": 0.006,
+        "sx_pk": 0.112,
+        "sx_lag": 9,
+        "sy8": 0.118,
+        "sy_pk": 0.148,
+        "sy_lag": 9,
+        "ux8": 0.262,
+        "ux_band": 0.061,
+        "gmean": 12.73
+      }
+    }
+  },
+  {
+    "id": "sesqui_pre",
+    "file": "/home/toor/semantic-expansion-runs/cycle6-eval/p1_enlargement/sesqui_pre.png",
+    "upscale_s": 1.766,
+    "decode_s": 2.666,
+    "host_s": 97.25,
+    "metrics": {
+      "grid_gt8": 0.1371,
+      "grid_gt15": 0.094,
+      "ex8_x": 2.201,
+      "ex8_y": 1.012,
+      "lap_std": 40.05,
+      "grad_2k": 5.47,
+      "sign": {
+        "s4": -0.03,
+        "s8": -0.068,
+        "s16": 0.004,
+        "s24": 0.022,
+        "sx_pk": 0.037,
+        "sx_lag": 22,
+        "sy8": -0.001,
+        "sy_pk": 0.024,
+        "sy_lag": 26,
+        "ux8": 0.082,
+        "ux_band": 0.097,
+        "gmean": 5.16
+      },
+      "tower": {
+        "s4": 0.05,
+        "s8": 0.018,
+        "s16": 0.023,
+        "s24": -0.042,
+        "sx_pk": 0.086,
+        "sx_lag": 11,
+        "sy8": 0.024,
+        "sy_pk": 0.025,
+        "sy_lag": 26,
+        "ux8": 0.05,
+        "ux_band": 0.045,
+        "gmean": 13.74
+      }
+    }
+  },
+  {
+    "id": "pixlanc_pre",
+    "file": "/home/toor/semantic-expansion-runs/cycle6-eval/p1_enlargement/pixlanc_pre.png",
+    "upscale_s": 11.999,
+    "decode_s": 2.513,
+    "host_s": 104.88,
+    "metrics": {
+      "grid_gt8": 0.0097,
+      "grid_gt15": 0.0007,
+      "ex8_x": 0.96,
+      "ex8_y": 0.98,
+      "lap_std": 11.82,
+      "grad_2k": 5.79,
+      "sign": {
+        "s4": -0.123,
+        "s8": -0.129,
+        "s16": 0.012,
+        "s24": 0.044,
+        "sx_pk": 0.045,
+        "sx_lag": 23,
+        "sy8": -0.012,
+        "sy_pk": 0.045,
+        "sy_lag": 26,
+        "ux8": 0.078,
+        "ux_band": 0.11,
+        "gmean": 3.83
+      },
+      "tower": {
+        "s4": 0.001,
+        "s8": -0.259,
+        "s16": 0.2,
+        "s24": -0.138,
+        "sx_pk": 0.2,
+        "sx_lag": 16,
+        "sy8": -0.001,
+        "sy_pk": 0.051,
+        "sy_lag": 26,
+        "ux8": 0.109,
+        "ux_band": 0.018,
+        "gmean": 7.21
+      }
+    }
+  },
+  {
+    "id": "G_pixlanc_060_3",
+    "file": "/home/toor/semantic-expansion-runs/cycle6-eval/p1_enlargement/G_pixlanc_060_3.png",
+    "lock_sigma": 0.6,
+    "upscale_s": 11.999,
+    "sample_s": 129.289,
+    "decode_s": 3.954,
+    "peak_alloc_mb": 39942.5,
+    "peak_res_mb": 45501.9,
+    "host_s": 244.13,
+    "metrics": {
+      "grid_gt8": 0.0062,
+      "grid_gt15": 0.0002,
+      "ex8_x": 1.054,
+      "ex8_y": 1.016,
+      "lap_std": 11.88,
+      "grad_2k": 6.29,
+      "sign": {
+        "s4": -0.099,
+        "s8": -0.116,
+        "s16": -0.003,
+        "s24": 0.034,
+        "sx_pk": 0.055,
+        "sx_lag": 26,
+        "sy8": 0.003,
+        "sy_pk": 0.027,
+        "sy_lag": 24,
+        "ux8": 0.084,
+        "ux_band": 0.1,
+        "gmean": 4.18
+      },
+      "tower": {
+        "s4": -0.037,
+        "s8": -0.279,
+        "s16": 0.21,
+        "s24": -0.116,
+        "sx_pk": 0.215,
+        "sx_lag": 6,
+        "sy8": -0.014,
+        "sy_pk": 0.049,
+        "sy_lag": 26,
+        "ux8": 0.118,
+        "ux_band": 0.019,
+        "gmean": 7.22
+      }
+    }
+  },
+  {
+    "id": "A_060_3(bilin)",
+    "file": "/home/toor/semantic-expansion-runs/cycle6-eval/p1_isolation/A_060_3.png",
+    "sample_s": 150.1,
+    "metrics": {
+      "grid_gt8": 0.0548,
+      "grid_gt15": 0.0121,
+      "ex8_x": 1.07,
+      "ex8_y": 1.143,
+      "lap_std": 27.32,
+      "grad_2k": 5.97,
+      "sign": {
+        "s4": -0.294,
+        "s8": 0.256,
+        "s16": 0.05,
+        "s24": -0.064,
+        "sx_pk": 0.256,
+        "sx_lag": 8,
+        "sy8": 0.021,
+        "sy_pk": 0.043,
+        "sy_lag": 6,
+        "ux8": 0.331,
+        "ux_band": 0.186,
+        "gmean": 5.92
+      },
+      "tower": {
+        "s4": -0.079,
+        "s8": 0.1,
+        "s16": 0.043,
+        "s24": 0.01,
+        "sx_pk": 0.1,
+        "sx_lag": 8,
+        "sy8": -0.002,
+        "sy_pk": 0.032,
+        "sy_lag": 12,
+        "ux8": 0.373,
+        "ux_band": 0.101,
+        "gmean": 10.47
+      }
+    }
+  }
+]
