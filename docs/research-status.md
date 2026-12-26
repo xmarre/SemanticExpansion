@@ -1,6 +1,6 @@
 # Research status
 
-What is known about generic prompts in Krea 2, which routes are closed, and what comes next. State: 26 December 2026, up to the [check of the ComfyUI node](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/results/krea2-node-hardening/README.md). The linked reports hold data, protocols and limits. Verdicts are quoted as published. **Exploratory** marks readings that no rule fixed before the run. Rankings are judgments.
+What is known about generic prompts in Krea 2, which routes are closed, and what comes next. State: 26 December 2026, up to the [second research cycle](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/reviews/second-cycle.md). The linked reports hold data, protocols and limits. Verdicts are quoted as published. **Exploratory** marks readings that no rule fixed before the run. Rankings are judgments.
 
 ## Current state
 
@@ -14,17 +14,31 @@ What is known about generic prompts in Krea 2, which routes are closed, and what
 - **Fixed verdict against the plain prompt: *works*** in both tests and for both raters. Over the 12 prompts, 8 gain and none loses (p = 0.008, combined after the results, [review](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/reviews/phrase-tests-review.md)).
 - **Against neutral text the raters differ:** *works* for rater A, *partly* for rater B. One image with an invalid name makes the difference.
 - **What is shown is that naming a kind works.** No test shows that the encoder's choice is better than any other valid name.
-- **The node repeats the direction.** In [three new scenes](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/results/krea2-node-hardening/README.md), 12 images show 20 different kinds, against 6 for the plain prompt with the same diffusion seeds (confirmed only: 17 against 3). 45 of 48 conditions are met, against 43. Limits: one rater, no arm with neutral text, and kinds were counted without a check that they fit the phrase.
+- **The node repeats the direction** in three new scenes with 12 images for each row. One rater, no arm with neutral text, and kinds were counted without a check that they fit the phrase.
+
+| Node, same diffusion seeds | Different kinds | Confirmed only | Conditions met, of 48 |
+|---|---:|---:|---:|
+| Plain prompt | 6 | 3 | 43 |
+| [Pool of 8](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/results/krea2-node-hardening/README.md), seeds 0 to 3 | 20 | 17 | 45 |
+| [Anchored seeds](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/results/krea2-anchored/README.md), two random sets | 17 and 22 | 13 and 17 | 45 and 44 |
+
+- **Anchored seeds are the choice for random semantic seeds or more than 8 images.** In 64 draws they reach 16.8 different valid kinds for each prompt, the pool of 8 stays at 5.0. This rests on names only. At 32 draws, no gain in kinds over independent blocks is shown (11.9 against 11.0). The advantage is time for a new seed: 0.32 to 0.48 s against 0.78 to 0.87 s.
+- **An added name can probably change the style of the whole image.** 4 of 8 anchored images of one scene look drawn, one of them doubtful. None of the 12 plain and 12 pool images does. The name is the likely cause and not the seed rule. This is not proven.
 
 ## Current open question
 
-**How can more of the chosen names fit the marked phrase?** This is the largest measured loss. In the two prompt tests, 61% and 58% of the candidates were valid. In the node check, 64% to 76% were valid, depending on the seed rule. Of the valid new names, about 90% were recognizable in the images.
+**About a third of the chosen names do not fit the marked phrase, and nothing tested repairs this.** In 384 saved draws 68% are valid, in 128 new draws 67% ([report](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-candidate-instructions.md)).
 
-- **Validity depends on the phrase:** 2 of 8 names fit `a kitchen appliance`, 8 of 8 fit `a road vehicle`.
-- **Whether exclusions lower validity is open.** In the node check, random draws without excluded answers are valid in 19 of 20 cases, with them in 123 of 172. In the fixed pools of the same prompts, the entry without exclusions is valid in 8 of 12 cases, and the others in 53 of 84. Exclusions raise the variety: 4.8 against 2.6 different valid kinds in 16 seeds ([ladder](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-phrase-control.md#3-exclusions-text-only), text only, exploratory).
-- **Two simple repairs lack support.** No score separates valid from wrong names well enough. In a small comparison, the strongest answers were not safer than sampled ones (9 against 11 of 15).
+- **No tested instruction improves the names.** Five variants against the current method, 880 names, 16 fresh prompts, two raters: no arm passed the rule fixed before the run. Differences below about one kind for each prompt cannot be excluded.
+- **The phrase decides more than the wording.** Valid names range from 18% (`a cake decoration`) to 96% (`a string instrument`) between phrases, and from 66% to 74% between the arms (first rater).
+- **Wrong categories and invented names cause most of the loss.** Conflicts with the scene and wrong grammar are rare.
+- **Exclusions stay.** They cost 7 and 10 points of validity by rater, which is not significant, and bring 1.3 and 1.1 more kinds.
+- **Scores of the encoder do not repair it.** They do not separate valid from wrong names well enough.
 
-**Recommended next step:** an analysis of all saved and labeled names. Which phrases fail, and do exclusions lower validity? It needs no new images.
+**Recommendations, not confirmed and not run:**
+
+1. Keep the instruction and the pool of 8. Stop the search for better wordings.
+2. A small paired test: does a stated style in the prompt, such as `a photograph of`, prevent the drawn look?
 
 ## Strongest evidence
 
@@ -38,7 +52,6 @@ What is known about generic prompts in Krea 2, which routes are closed, and what
 | Stored rows of the wish beat the ordinary request (+0.39 kinds [+0.08, +0.69]) and add to half exclusion (+0.58 [+0.26, +0.89]) | [Stored rows](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-stored-rows.md), fixed verdicts | Rows against higher temperature: *inconclusive*, −0.35 [−0.73, +0.02] |
 | Rows with half exclusion beat higher temperature: +0.49 kinds [+0.06, +0.86], +14 points of validity | Same report, **exploratory** | Not among the fixed verdicts |
 | Widening harms fixed identities: 78% valid falls to 66% with the rows and to 47% with half exclusion | Same report | The user must therefore mark what may vary |
-| Random semantic seeds: one new answer for each seed gives 4.2 different valid kinds in 8 images, independent blocks 4.6, one fixed pool of 8 gives 3.3 | [Node check](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/results/krea2-node-hardening/README.md), text only, 12 prompts | Between the first two no difference is shown, and equality is not shown. The first needs 0.24 s for a new seed, the second 0.92 s |
 | The marked phrase must stay open: opening it recovers 4 of 4 lost subjects | [Open phrase](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-phrase-open.md) | Five prompts, evaluated several times |
 | Separate category rows compete with a name: with these rows masked, 5 of 8 kinds are recognizable, against 2 of 8 | [Mask](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-mask-images.md), [conditions](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-constraint-images.md), [partial strength](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-attenuation-images.md) | Eight prompts for each test, with common names supplied by hand. For the encoder's own choices in longer prompts, the mask [loses subjects](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-phrase-ladder.md) |
 
@@ -66,16 +79,20 @@ A rejection covers the tested form. It does not show that the wider idea is impo
 - **Is the encoder's choice better than any valid name?** A test needs the same insertion with names shuffled between seeds or taken from siblings. It matters for the scientific claim and not for the use of the node.
 - **Better placement through inserted text.** Neutral text raised the kept place from 7 to 15 of 18 images. All changes lie in three of six prompts (p = 0.25 over prompts), and the cause is open. It adds no kinds, so it is a separate opportunity.
 - **Choice without the vocabulary.** The method selects discrete tokens inside the encoder. The original aim of a choice without them is not reached.
-- **Trained adapter.** It would have to beat about 90% transmission and 60% validity. The labeled names could serve as its training signal.
+- **Trained adapter.** It would have to beat about 90% transmission and two thirds of valid names. The labeled names could serve as its training signal.
 - **Partly weakened category rows.** An option for later, with a strength that depends on the name. A wrong mask costs the subject.
 - **Copied text rows with split attention weight, and variation of secondary objects.** Both are kept as separate uses.
 - **Comparison with existing methods.** [Stage 0][stage0] has not run, so no claim to be better than other methods is possible.
-- **Little or no evidence:** many images for one prompt with random seeds, large images (one scene, one seed), INT8 image weights, LoRAs on the image model.
+- **Prediction of a phrase's share of valid names.** The phrase is the strongest lever of the user. No rule for a new phrase was tested.
+- **Little or no evidence:** more than four images for one prompt with anchored seeds, INT8 image weights, LoRAs on the image model.
+
+**Separate finding on large images.** The grid pattern at 2048x2048 also appears without expansion. It follows a low release sigma of the Scale-Locked node and probably the coupled restart noise, not a low step count ([record](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/results/scale-locked-2048/README.md)). The noise test has one scene and one seed, and ghosting was not tested.
 
 ## Where to find more
 
 | Topic | Document |
 |---|---|
+| Second research cycle: names, anchored seeds, patterns at 2048x2048 | [second-cycle.md](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/reviews/second-cycle.md) |
 | Review of the phrase tests and the node, system model | [phrase-tests-review.md][review] |
 | Assessment after each earlier experiment | [selection-assessment.md][assessment] |
 | Contracts, counting rules, seeds | [research-contracts.md](research-contracts.md), [evaluation-protocol.md](evaluation-protocol.md) |
