@@ -58,6 +58,18 @@ def test_run_and_pack(tmp_path, monkeypatch):
     m.pack(run, tmp_path / "blind.zip", PLAN, SMALL, 16)
     assert len(json.loads((run / "key.json").read_text())["images"]) == len(rows)
 
+    # A stopped run, completed with the saved choices, gives the same images
+    part = tmp_path / "part"
+    part.mkdir()
+    (part / "images").symlink_to(run / "images")
+    (part / "choices.json").write_text((run / "choices.json").read_text())
+    (part / "images.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows[:2]))
+    assert m.run(SimpleNamespace(out=tmp_path, started=None, saved=part), {**PLAN, "limit_seconds": 900}, SMALL, sampler) == 0
+    rest = records.load("image", tmp_path / m.REST / "images.jsonl")
+    assert [(r["prompt_id"], r["seed"], r["sha256"]) for r in rest] == [(r["prompt_id"], r["seed"], r["sha256"]) for r in rows[2:]] and not (tmp_path / m.REST / "choices.json").exists()
+    m.pack(tmp_path / m.REST, tmp_path / "both.zip", PLAN, SMALL, 16, part)
+    assert {v["prompt_id"] for v in json.loads((tmp_path / m.REST / "key.json").read_text())["images"].values()} == {r["prompt_id"] for r in rows}
+
 
 def test_score_compares_three_arms():
     mixed, key, first, second, label = {"images": {}}, {"images": {}}, [], [], {}

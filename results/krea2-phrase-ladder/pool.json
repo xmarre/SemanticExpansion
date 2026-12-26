@@ -1,0 +1,330 @@
+{
+ "first answer rater": {
+  "a piece of camping gear": {
+   "nothing excluded": {
+    "valid share": 1.0,
+    "different valid kinds": 2,
+    "expected in 3 draws": 1.6
+   },
+   "ladder": {
+    "valid share": 0.6875,
+    "different valid kinds": 3,
+    "expected in 3 draws": 1.6625
+   },
+   "pool of 4": {
+    "valid share": 0.75,
+    "different valid kinds": 3,
+    "expected in 3 draws": 2.25
+   },
+   "pool of 8": {
+    "valid share": 0.5,
+    "different valid kinds": 4,
+    "expected in 3 draws": 1.5
+   },
+   "pool of 16": {
+    "valid share": 0.625,
+    "different valid kinds": 7,
+    "expected in 3 draws": 1.7767857142857144
+   }
+  },
+  "an artillery piece": {
+   "nothing excluded": {
+    "valid share": 0.75,
+    "different valid kinds": 2,
+    "expected in 3 draws": 1.5071428571428571
+   },
+   "ladder": {
+    "valid share": 0.75,
+    "different valid kinds": 4,
+    "expected in 3 draws": 1.85
+   },
+   "pool of 4": {
+    "valid share": 0.75,
+    "different valid kinds": 3,
+    "expected in 3 draws": 2.25
+   },
+   "pool of 8": {
+    "valid share": 0.75,
+    "different valid kinds": 3,
+    "expected in 3 draws": 1.8392857142857142
+   },
+   "pool of 16": {
+    "valid share": 0.625,
+    "different valid kinds": 5,
+    "expected in 3 draws": 1.7035714285714287
+   }
+  },
+  "a carrying bag": {
+   "nothing excluded": {
+    "valid share": 0.0625,
+    "different valid kinds": 1,
+    "expected in 3 draws": 0.1875
+   },
+   "ladder": {
+    "valid share": 0.6875,
+    "different valid kinds": 7,
+    "expected in 3 draws": 1.9160714285714286
+   },
+   "pool of 4": {
+    "valid share": 0.5,
+    "different valid kinds": 2,
+    "expected in 3 draws": 1.5
+   },
+   "pool of 8": {
+    "valid share": 0.75,
+    "different valid kinds": 5,
+    "expected in 3 draws": 2.142857142857143
+   },
+   "pool of 16": {
+    "valid share": 0.75,
+    "different valid kinds": 9,
+    "expected in 3 draws": 2.175
+   }
+  },
+  "a hunting spider": {
+   "nothing excluded": {
+    "valid share": 0.3125,
+    "different valid kinds": 3,
+    "expected in 3 draws": 0.8875
+   },
+   "ladder": {
+    "valid share": 0.125,
+    "different valid kinds": 2,
+    "expected in 3 draws": 0.375
+   },
+   "pool of 4": {
+    "valid share": 0.5,
+    "different valid kinds": 2,
+    "expected in 3 draws": 1.5
+   },
+   "pool of 8": {
+    "valid share": 0.25,
+    "different valid kinds": 2,
+    "expected in 3 draws": 0.75
+   },
+   "pool of 16": {
+    "valid share": 0.25,
+    "different valid kinds": 3,
+    "expected in 3 draws": 0.725
+   }
+  },
+  "a strange looking fish": {
+   "nothing excluded": {
+    "valid share": 0.5,
+    "different valid kinds": 5,
+    "expected in 3 draws": 1.3571428571428572
+   },
+   "ladder": {
+    "valid share": 0.625,
+    "different valid kinds": 8,
+    "expected in 3 draws": 1.825
+   },
+   "pool of 4": {
+    "valid share": 0.75,
+    "different valid kinds": 3,
+    "expected in 3 draws": 2.25
+   },
+   "pool of 8": {
+    "valid share": 0.875,
+    "different valid kinds": 7,
+    "expected in 3 draws": 2.625
+   },
+   "pool of 16": {
+    "valid share": 0.8125,
+    "different valid kinds": 11,
+    "expected in 3 draws": 2.3875
+   }
+  },
+  "mean of the five prompts": {
+   "nothing excluded": {
+    "valid share": 0.525,
+    "different valid kinds": 2.6,
+    "expected in 3 draws": 1.108
+   },
+   "ladder": {
+    "valid share": 0.575,
+    "different valid kinds": 4.8,
+    "expected in 3 draws": 1.526
+   },
+   "pool of 4": {
+    "valid share": 0.65,
+    "different valid kinds": 2.6,
+    "expected in 3 draws": 1.95
+   },
+   "pool of 8": {
+    "valid share": 0.625,
+    "different valid kinds": 4.2,
+    "expected in 3 draws": 1.771
+   },
+   "pool of 16": {
+    "valid share": 0.613,
+    "different valid kinds": 7.0,
+    "expected in 3 draws": 1.754
+   }
+  }
+ },
+ "second answer rater": {
+  "a piece of camping gear": {
+   "nothing excluded": {
+    "valid share": 1.0,
+    "different valid kinds": 2,
+    "expected in 3 draws": 1.6
+   },
+   "ladder": {
+    "valid share": 0.75,
+    "different valid kinds": 3,
+    "expected in 3 draws": 1.8017857142857143
+   },
+   "pool of 4": {
+    "valid share": 0.75,
+    "different valid kinds": 3,
+    "expected in 3 draws": 2.25
+   },
+   "pool of 8": {
+    "valid share": 0.5,
+    "different valid kinds": 4,
+    "expected in 3 draws": 1.5
+   },
+   "pool of 16": {
+    "valid share": 0.625,
+    "different valid kinds": 7,
+    "expected in 3 draws": 1.7767857142857144
+   }
+  },
+  "an artillery piece": {
+   "nothing excluded": {
+    "valid share": 0.75,
+    "different valid kinds": 2,
+    "expected in 3 draws": 1.5071428571428571
+   },
+   "ladder": {
+    "valid share": 0.75,
+    "different valid kinds": 4,
+    "expected in 3 draws": 1.85
+   },
+   "pool of 4": {
+    "valid share": 0.75,
+    "different valid kinds": 3,
+    "expected in 3 draws": 2.25
+   },
+   "pool of 8": {
+    "valid share": 0.625,
+    "different valid kinds": 3,
+    "expected in 3 draws": 1.6607142857142856
+   },
+   "pool of 16": {
+    "valid share": 0.5625,
+    "different valid kinds": 5,
+    "expected in 3 draws": 1.5642857142857143
+   }
+  },
+  "a carrying bag": {
+   "nothing excluded": {
+    "valid share": 0.0625,
+    "different valid kinds": 1,
+    "expected in 3 draws": 0.1875
+   },
+   "ladder": {
+    "valid share": 0.6875,
+    "different valid kinds": 7,
+    "expected in 3 draws": 1.9160714285714286
+   },
+   "pool of 4": {
+    "valid share": 0.5,
+    "different valid kinds": 2,
+    "expected in 3 draws": 1.5
+   },
+   "pool of 8": {
+    "valid share": 0.75,
+    "different valid kinds": 5,
+    "expected in 3 draws": 2.142857142857143
+   },
+   "pool of 16": {
+    "valid share": 0.75,
+    "different valid kinds": 9,
+    "expected in 3 draws": 2.175
+   }
+  },
+  "a hunting spider": {
+   "nothing excluded": {
+    "valid share": 0.3125,
+    "different valid kinds": 3,
+    "expected in 3 draws": 0.8875
+   },
+   "ladder": {
+    "valid share": 0.125,
+    "different valid kinds": 2,
+    "expected in 3 draws": 0.375
+   },
+   "pool of 4": {
+    "valid share": 0.5,
+    "different valid kinds": 2,
+    "expected in 3 draws": 1.5
+   },
+   "pool of 8": {
+    "valid share": 0.25,
+    "different valid kinds": 2,
+    "expected in 3 draws": 0.75
+   },
+   "pool of 16": {
+    "valid share": 0.25,
+    "different valid kinds": 3,
+    "expected in 3 draws": 0.725
+   }
+  },
+  "a strange looking fish": {
+   "nothing excluded": {
+    "valid share": 0.5,
+    "different valid kinds": 5,
+    "expected in 3 draws": 1.3571428571428572
+   },
+   "ladder": {
+    "valid share": 0.625,
+    "different valid kinds": 8,
+    "expected in 3 draws": 1.825
+   },
+   "pool of 4": {
+    "valid share": 0.75,
+    "different valid kinds": 3,
+    "expected in 3 draws": 2.25
+   },
+   "pool of 8": {
+    "valid share": 0.875,
+    "different valid kinds": 7,
+    "expected in 3 draws": 2.625
+   },
+   "pool of 16": {
+    "valid share": 0.8125,
+    "different valid kinds": 11,
+    "expected in 3 draws": 2.3875
+   }
+  },
+  "mean of the five prompts": {
+   "nothing excluded": {
+    "valid share": 0.525,
+    "different valid kinds": 2.6,
+    "expected in 3 draws": 1.108
+   },
+   "ladder": {
+    "valid share": 0.588,
+    "different valid kinds": 4.8,
+    "expected in 3 draws": 1.554
+   },
+   "pool of 4": {
+    "valid share": 0.65,
+    "different valid kinds": 2.6,
+    "expected in 3 draws": 1.95
+   },
+   "pool of 8": {
+    "valid share": 0.6,
+    "different valid kinds": 4.2,
+    "expected in 3 draws": 1.736
+   },
+   "pool of 16": {
+    "valid share": 0.6,
+    "different valid kinds": 7.0,
+    "expected in 3 draws": 1.726
+   }
+  }
+ }
+}

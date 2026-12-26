@@ -1,6 +1,6 @@
 # Protocol: a ladder of exclusions with the marked phrase closed, in images of longer prompts
 
-**Status: ready, not run. Fixed before the run.** Code: `semantic_expansion/slots/phrase_ladder.py`. Plan: `experiments/phrase-ladder.json`. One run, at most 15 Turbo images and 2.5 minutes with loading (the runner stops at 142 s from the start of the process). No training, no downloads. The 25 reserved categories are not read.
+**Status: started once and stopped by its time limit with all 15 choices and 5 of 15 images (draw 1 of each prompt). Fixed before the run.** Code: `semantic_expansion/slots/phrase_ladder.py`. Plan: `experiments/phrase-ladder.json`. One run, at most 15 Turbo images and 2.5 minutes with loading (the runner stops at 142 s from the start of the process). No training, no downloads. The 25 reserved categories are not read.
 
 **Question.** Does the improved training-free path show more different valid kinds than the plain prompt, with all conditions kept? This is an end-to-end test of feasibility. **Two parts change together, so a gain cannot show which part caused it.** Five prompts cannot establish general effectiveness.
 
@@ -64,3 +64,7 @@ The 15 new images and all 30 saved ones are mixed under new names and labeled ag
 | **No gain** | Otherwise |
 
 Against the earlier path: *better* with at least two kinds more in total and more kinds in at least two prompts, *worse* with at least two fewer, otherwise *no clear difference*.
+
+## Added after the stopped run
+
+Loading took 92 s instead of 28 s, so only 5 images were drawn. They have not been opened or labeled. `run --saved <folder>` reads the 15 saved choices, checks that they fit the text path, and draws only the 10 missing images with the fixed seeds. Prompts, choices, arms, labels and rules stay the same. One blind archive then holds all 15 images under new names.
