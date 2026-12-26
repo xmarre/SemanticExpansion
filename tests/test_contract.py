@@ -119,7 +119,7 @@ def test_minor_versions_add_and_slots_have_their_seeds():
     slots = plan(contract="2.1", experiment="krea2-semantic-slots", purpose="development", image_seeds=list(range(2104, 2120)))
     c.check_plan(slots)
     with pytest.raises(c.ContractError, match="no experiment yet"):
-        c.check_plan({**slots, "image_seeds": [2120]})
+        c.check_plan({**slots, "image_seeds": [2123]})
 
 
 def test_draw_seeds_are_no_image_seeds_and_hide_none(tmp_path):
