@@ -58,7 +58,7 @@ The prompt predicts the rescue, and the wording does not: "in view" fails for th
 
 ## 4. Limits for real use
 
-- **Random seeds were never tested in images.** All tests used three semantic seeds in a row, which always take three different entries. From the saved labels of the 12 prompts, for valid kinds chosen (text, rater A / B):
+- **Random seeds were never tested in these images.** All tests used three semantic seeds in a row, which always take three different entries. From the saved labels of the 12 prompts, for valid kinds chosen (text, rater A / B):
 
 | Seeds | 3 images | 8 images | 16 images |
 |---|---:|---:|---:|
@@ -75,9 +75,47 @@ The prompt predicts the rescue, and the wording does not: "in view" fails for th
 - Most images share diffusion seed 42. Different semantic seeds change birds, chairs and vessels there, so the choice alone changes the kind at fixed noise.
 - Four images use large random seeds with independent blocks: three exact names and one mismatch. This is no test of coverage with random seeds.
 - Four of 26 names do not fit the phrase. Three of nine plant images repeat the kind of the plain image.
-- One rater, not fully blind, one plain image for each scene and no neutral arm. The set shows steering. It does not show more variety than ordinary diffusion seeds give.
+- One rater, not fully blind, one plain image for each scene and no neutral arm. The set shows steering. It does not show more variety than ordinary diffusion seeds give. The next section has such a comparison.
 
-## 5. The earlier conclusions of this project
+## 5. The check of the hardened node
+
+Evidence: [README](../../results/krea2-node-hardening/README.md), 26 images and 265 names. All counts below were recomputed from the frozen labels.
+
+**Images.** Three new scenes, two marked phrases each, four diffusion seeds. Plain and expanded images share the diffusion seed.
+
+| 12 images in each arm | Plain | Expanded |
+|---|---:|---:|
+| Different kinds, confirmed only | 3 | 17 |
+| Confirmed and probable | 6 | 20 |
+| Ambiguous ones too | 12 | 23 |
+| Conditions met / failed / unclear, of 48 | 43 / 4 / 1 | 45 / 3 / 0 |
+| Images that meet all four conditions | 7 | 9 |
+
+- **This is the first node evidence against ordinary seed variation.** All six phrases gain at the main level. They come from three scenes and one rater, so this is a direction and no rate.
+- The size of the gain depends on the certainty level. The rater could not name the kinds of many plain shrubs, birds and appliances, and such images count as no kind.
+- *Different kinds* does not mean *valid kinds*. One of the 20 is a sparrowhawk for "a small bird". One is a strudel where the chosen name was "Lavash pastry".
+- The 96 conditions are 24 images of 1024x1024 with four conditions each. The rater judged 104, because two images of 2048x2048 are added. Those have 7 met and 1 unclear.
+- 19 of 24 chosen names appear: 15 confirmed, 3 probable, 1 ambiguous. The match was made by the author of the check, a language model that knew the names. It is not blind.
+- The conditions show no loss. They show no gain either: every failure is the same left-right error in one scene.
+- There is no arm with inserted text and no arm with another valid name. The gain is therefore *naming a kind*, as in the earlier tests.
+
+**Random semantic seeds.** 12 prompts, the same 8 random seeds for both modes, names rated without the mode.
+
+| Rule | Valid draws | Different valid kinds in 8 images | Time for a new seed |
+|---|---:|---:|---:|
+| One fixed pool (expected from its entries) | 64% | 3.3 | 0 after the pool |
+| `anchored`: list *s* mod 8, one answer with noise from the whole seed | 69 of 96 (72%) | 4.2 | 0.24 s |
+| `independent_blocks` | 73 of 96 (76%) | 4.6 | 0.92 s |
+
+- Both rules beat the fixed pool: +0.9 and +1.3 kinds, two-sided sign-flip tests over prompts p = 0.02 and 0.01.
+- Between the two rules, `independent_blocks` has 0.4 more kinds (95% interval about −0.5 to 1.4, p = 0.46) and 4 more valid draws (p = 0.61). **No difference is shown, and equality is not shown.** A disadvantage of more than one kind is still possible.
+- So `anchored` is the reasonable choice for speed, and `independent_blocks` stays the choice for the widest range. Only 8 images for each prompt were tested. With many more images `anchored` has the same eight exclusion lists again, so its variety may level off earlier.
+- 175 of 265 valid *names* is no validity of any mode. The list holds each name once and mixes all modes and six more phrases.
+- The times are from the raw log, which is not part of the published files.
+
+**The node and the tested method.** 63 of 96 saved answers repeat exactly, and 5 of 12 pools completely. Method, tokens and noise are equal, but the numbers of the encoder pass differ slightly. Earlier image results therefore support the method, and not each stored name.
+
+## 6. The earlier conclusions of this project
 
 | Earlier conclusion | Now |
 |---|---|
@@ -89,7 +127,7 @@ The prompt predicts the rescue, and the wording does not: "in view" fails for th
 | Failed images prove missing knowledge | Never supported, still not |
 | Greedy answers are safer than sampled ones | **Not supported.** With earlier answers excluded, the strongest answers are valid in 9 of 15 cases and sampled ones in 11 of 15 (five old prompts). A lower temperature is no obvious repair |
 
-## 6. The system model
+## 7. The system model
 
 | Bottleneck at the start | State |
 |---|---|
@@ -97,15 +135,15 @@ The prompt predicts the rescue, and the wording does not: "in view" fails for th
 | Transmission of a known kind | Resolved with direct token ids behind an open phrase |
 | Selection from a generic prompt | Resolved for use, through *token* selection inside the encoder. Not resolved for the original aim without vocabulary |
 | **New: validity of the candidates** | The largest measured loss |
-| **New: random seeds** | A fixed pool repeats, and independent blocks cost up to eight answers for each new seed |
+| **New: random seeds** | Mostly resolved in text: one answer for each new seed gives more kinds than a fixed pool. Many images for one prompt are not tested |
 
 - **Obsolete limits:** a fixed number of added rows, trained constructors as a condition for use, tests on Raw.
 - **No better architecture has become feasible.** Slots, flows and translators still lack transfer. An adapter would need to beat 90% transmission and 60% validity. The labeled candidates could later serve as its training signal.
-- **Unnecessary restriction in the node:** all marked phrases share one entry number, so two phrases reach 8 of 64 combinations.
+- **Unnecessary restriction in the first version of the node:** all marked phrases shared one entry number, so two phrases reached 8 of 64 combinations.
 
-## 7. What is worth doing next
+## 8. What is worth doing next
 
-1. **Cheap random seeds (development, text only, about one GPU minute).** Keep the eight exclusion lists of the first block. Seed *s* takes list *s* mod 8 and draws one answer with noise from the whole seed. Seeds 0 to 7 stay exactly as tested. After the first eight answers, a new random seed needs one answer (about 0.2 s) instead of 4.5 on average and up to eight. Compare validity, repeats and different kinds with independent blocks on the 12 fresh prompts. *Hypothesis: equal variety at a lower cost.*
+1. **Better candidates.** About 30% of the draws are still not valid, and this is now the largest loss. Validity depends strongly on the phrase: 2 of 8 names for "a kitchen appliance", 8 of 8 for "a road vehicle". The saved and labeled names of all tests allow a first analysis without new images: which phrases fail, and at which place of the exclusion list.
 2. **Is the encoder's choice better than any valid name?** Same insertion, names shuffled between seeds or taken from a list of siblings, more prompts and fewer images for each. It matters for the scientific claim, and not for the use of the node.
 3. **Placement.** Several neutral texts, also a flat one, crossed with every prompt. Only with a direct interest in this feature.
 
@@ -114,3 +152,5 @@ A check of answers by probability is not recommended: no score separates valid f
 ## Files
 
 `results/krea2-phrase-review/`: `independent-review.md`, `prompt_level.py` (tests over prompts), `label_table.py`, `seeds.py` (seeds in a row against random seeds), `heat.py` (strongest against sampled answers).
+
+`results/krea2-node-hardening/`: runner, names, frozen labels, key, sheet and scores of the node check.

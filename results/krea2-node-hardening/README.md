@@ -75,4 +75,5 @@ of 1024x1024 with and without expansion, and 11.1 s for 2048x2048 in two stages.
 ## Limits
 
 One rater for the names and one for the pictures, both language models. The rows of the raw log are not included, `answers.jsonl` holds every
-answer that the score uses. Image seeds: 2200 to 2203.
+answer that the score uses. The committed file names its seeds `semantic_seed`, because the seed check reads
+the field `seed` as an image seed. The runner writes `seed`. The times are from the raw log. Image seeds: 2200 to 2203, registered in contract 2.10.
