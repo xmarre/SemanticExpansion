@@ -1,4 +1,6 @@
-# Three-Arm Krea 2 Turbo Mechanism Isolation: Semantic Selection Drives Identity Diversity While Neutral Insertion Drives Placement Rescue
+# Three-Arm Krea 2 Turbo Mechanism Isolation: named kinds add diversity, inserted text can repair placement
+
+> **Read with the [review](../reviews/phrase-tests-review.md).** The counts and fixed verdicts below stand. Corrected there: p-values that treat images of one prompt as independent (over prompts, placement p = 0.25), "13/18 identical" (10 of 15 and 9 of 14 with a valid kind), the claim that the neutral texts hold no cues of view, and the claim that the encoder's *selection* was isolated. The test isolates *naming a kind*.
 
 **Result: the two effects separate cleanly across 18 complete matched triplets (`54/54` images, zero missing observations).**
 

@@ -8,6 +8,7 @@ import json
 import pytest
 import torch
 
+from semantic_expansion.slots import enumeration, phrase_isolation, stored_rows
 from semantic_expansion.comfyui_ref import (
     ExpandConfig,
     ModelIdentity,
@@ -246,6 +247,13 @@ def test_o1_arbitrary_64bit_seed_and_cpu_gumbel_determinism():
     g1 = gumbel_cpu(20251249, 4, 32)
     g2 = gumbel_cpu(20251249, 4, 32)
     assert g1.dtype == torch.float32 and torch.equal(g1, g2)
+
+
+def test_defaults_are_those_of_the_tested_method():
+    words, plan, cfg = json.loads(stored_rows.PLAN.read_text("utf-8")), json.loads(phrase_isolation.PLAN.read_text("utf-8")), ExpandConfig()
+    assert (cfg.wish, cfg.exclusion_template, cfg.request_template) == (words["wish"], words["exclusion"], plan["request"])
+    assert (cfg.temperature, cfg.gate, cfg.answer_tokens, cfg.draw_seed, cfg.seeds, cfg.pool_size) == tuple(plan[k] for k in ("heat", "gate", "answer_tokens", "draw_seed", "seeds", "pool"))
+    assert torch.equal(gumbel_cpu(cfg.draw_seed, 4, 32), enumeration.noise({"seed": plan["draw_seed"], "seeds": 4}, 32))
 
 
 def test_multimodal_scheduled_hooks_unfinished_and_duplicate_rejection():

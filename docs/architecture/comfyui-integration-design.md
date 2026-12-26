@@ -1,5 +1,7 @@
 # ComfyUI Integration Design: Marked-Phrase Semantic Expansion for Krea 2 Turbo
 
+> **State:** the node exists in the ComfyUI repository. This page is the paper design. The [review](../reviews/phrase-tests-review.md) adds two proposals: one answer for each random seed behind kept exclusion lists, and an own entry number for each marked phrase.
+
 **Status: reference package implemented and CPU-tested in `semantic_expansion/comfyui_ref/` (`tests/test_comfyui_ref.py`); production ComfyUI (`~/ComfyUI`) remains unmodified.** Production target is **Krea 2 Turbo exclusively** (Raw compatibility is not a prerequisite or requirement). Empirical gate [krea2-phrase-isolation.md](../results/krea2-phrase-isolation.md) passed (`pool` vs `plain`: `works` `+8/+8`; `pool` vs `neutral`: `+6` A / `+5` B `all4`, `+8/+7` `any`; `91.3%` combined novel valid transmission across two fresh runs; `6/6` repeatability). This document keeps the **practical training-free token-selection reference** strictly separate from the **original vocabulary-independent semantic-selection research objective**: autoregressive candidate selection inside Qwen3-VL-4B is discrete vocabulary-dependent selection, not vocabulary-independent latent selection.
 
 ## 1. Verified Host Source Constraints

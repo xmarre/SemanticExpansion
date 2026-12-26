@@ -50,3 +50,7 @@ Keep the training-free reference completely unchanged (stored instruction-prefix
 - Rendering: exact `Fraction(2, 3)` (pass `>= 2/3`, fail `< 1/2`, unclear between).
 - All blind labels (2 isolated image raters, 2 isolated position-blind candidate raters, Pass 1 before Pass 2, shuffled 54-image archive) committed and hashed to PR #5 before opening `key.json`.
 - Missing non-fallback samples stay explicit and bounded (`bounds_if_incomplete`), never silently skipped.
+
+## Added after the result
+
+Section 3 states that the neutral bank holds no cues such as "there" or "in view". The bank does contain "there", "in view", "in sight", "as seen" and "right here". The protocol also gives no rule for taking six of the open concepts. Both points are assessed in the [review](../reviews/phrase-tests-review.md).

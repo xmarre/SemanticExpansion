@@ -1,5 +1,7 @@
 # Six fresh open concepts: the candidate pool widens images and improves placement, while selection stays at the threshold
 
+> **Read with the [review](../reviews/phrase-tests-review.md).** Counts and fixed verdicts stand. The McNemar p-values treat images of one prompt as independent. Over prompts, the change in placement has p = 0.25 (A) and 0.375 (B), two-sided.
+
 **Result. Frozen end-to-end verdict: *works* from both independent blind raters, and invariant to the missing 36th image (`p5.pool3`).** On 17 matched pairs, distinct valid visual kinds with all four protected conditions kept rise from **2 to 8** (rater A: `+6`, 4 prompts up, 0 down, `lost = -6`) and from **1 to 6** (rater B: `+5`, 4 prompts up, 0 down, `lost = -5`). Ignoring conditions, valid kinds rise from **3 to 13** (A, `+10`) and **3 to 12** (B, `+9`), improving every prompt.
 
 **Secondary verdicts split on selection and expose two material caveats.**

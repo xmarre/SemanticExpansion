@@ -7,7 +7,7 @@ without modifying production ComfyUI files:
 - ``O(1)`` arbitrary 64-bit ``semantic_seed`` pools via ``pool_mode="independent_blocks"``
   (``block_draw_seed = hash64(base_draw_seed, seed // pool_size)``).
 - Optional sequential zero-repeat ``pool_mode="progressive_anchored"`` capped at ``max_blocks``.
-- CPU-only ``float64 -> float32`` Gumbel noise (never ``torch.Generator(device=device)``).
+- CPU-only Gumbel noise of the tested method (never ``torch.Generator(device=device)``).
 - Guards for multimodal tokens (``<|image_pad|>``) and scheduled CLIP hooks.
 - ``<unfinished>`` fallback without poisoning pool caches.
 - Opt-in deterministic duplicate rejection (``reject_duplicates=True``) addressing the
@@ -24,7 +24,6 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
-import numpy as np
 import torch
 
 from semantic_expansion.comfyui_ref.cache import (
@@ -45,8 +44,9 @@ ALGO_VERSION = "ref-1.0"
 POOL_MODES = ("fixed_8", "independent_blocks", "progressive_anchored")
 UNFINISHED = "<unfinished>"
 DEFAULT_REQUEST = "Picture: {picture} Subject: {phrase}.{out} Which specific kind is it? Answer with the name only."
-DEFAULT_WISH = "Give an ordinary real kind of the subject that fits the scene."
-DEFAULT_EXCLUSION = "Do not say {name}."
+# The tested wording (experiments/stored-rows.json)
+DEFAULT_WISH = "Think of 16 different specific kinds of the subject and choose one of them."
+DEFAULT_EXCLUSION = "It is not {}."  # names joined as "A, B or C"
 
 
 def _norm_words(text: str) -> str:
@@ -87,11 +87,9 @@ def block_address(semantic_seed: int, pool_mode: str, pool_size: int, max_blocks
 
 
 def gumbel_cpu(draw_seed: int, seeds: int, vocab_size: int) -> torch.Tensor:
-    """CPU ``float64 -> float32`` Gumbel noise matching ``first_choice.noise`` (device-independent)."""
-    rng = np.random.default_rng(int(draw_seed) & 0xFFFFFFFFFFFFFFFF)
-    u = rng.uniform(1e-12, 1.0 - 1e-12, size=(seeds, vocab_size))
-    g = -np.log(-np.log(u))
-    return torch.from_numpy(g.astype(np.float32))
+    """The noise of the tested method, ``enumeration.noise``. It comes from the CPU, so no device changes it."""
+    rows = [torch.rand(vocab_size, generator=torch.Generator().manual_seed((int(draw_seed) * 1000 + s) & 0x7FFFFFFFFFFFFFFF)) for s in range(seeds)]
+    return torch.stack(rows).clamp_(1e-7, 1 - 1e-7).log_().neg_().log_().neg_()
 
 
 @dataclass(frozen=True)
