@@ -1,6 +1,6 @@
 # Protocol: why are the encoder's own choices for a marked phrase not drawn?
 
-**Status: ready, not run. Fixed before the run.** Code: `semantic_expansion/slots/phrase_control.py`. Plan: `experiments/phrase-control.json`. One run, 12 Turbo images and text answers, at most 2.5 minutes with loading (the runner stops at 140 s from the start of the process). No training, no downloads. The 25 reserved categories are not read.
+**Status: done, [result](../results/krea2-phrase-control.md). Fixed before the run.** Code: `semantic_expansion/slots/phrase_control.py`. Plan: `experiments/phrase-control.json`. One run, 12 Turbo images and text answers, at most 2.5 minutes with loading (the runner stops at 140 s from the start of the process). No training, no downloads. The 25 reserved categories are not read.
 
 **Question.** In the [test with a marked phrase](../results/krea2-phrase-images.md) six choices were valid and new, and four of them could not be recognized. The choice stood *behind* the phrase. Is the drawing lost through the category words, the long scene, or the name itself?
 

@@ -94,7 +94,7 @@ Four of six new valid choices are not recognizable. In the [test with single cat
 
 ## 7. One recommendation
 
-**One small run, at most 12 Turbo images and 2.5 GPU minutes, no training, needs approval: is the drawing lost through the construction, the long prompt or missing knowledge?** It reuses the choices and the plain images of this test.
+**Done, see [the choice in place of the phrase](krea2-phrase-control.md). One small run, at most 12 Turbo images and 2.5 GPU minutes, no training: is the drawing lost through the construction, the long prompt or missing knowledge?** It reuses the choices and the plain images of this test.
 
 | Images | Conditioning, for the six new valid choices |
 |---:|---|
