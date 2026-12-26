@@ -50,12 +50,12 @@ Same prompts, same noise, places 1 to 7:
 | Valid, A / B | 65% / 65% | 72% / 75% |
 | Different valid kinds, A / B | 4.3 / 4.3 | 3.0 / 3.2 |
 
-**Probably a little, and the exchange is worth it.** The loss is 7 (A) and 10 (B) points, with 95% intervals from about −21 to +6 and −24 to +4. The gain is 1.3 and 1.1 different kinds (p = 0.03 and 0.09). The large difference in the earlier random draws (19 of 20 against 123 of 172) is not confirmed at that size. The exclusions stay.
+**Probably a little, and the exchange is worth it.** The loss is 7 (A) and 10 (B) points, with 95% intervals from about −20 to +6 and −24 to +4. The gain is 1.3 and 1.1 different kinds (p = 0.03 and 0.09). The large difference in the earlier random draws (19 of 20 against 123 of 172) is not confirmed at that size. The exclusions stay.
 
 ## 4. What follows
 
 - **Wording is not the lever.** Five clearly different instructions and samplers move validity by a few points. A longer search over wordings would fit noise.
-- **The phrase is the lever that a user has.** *A string instrument*, *a hair accessory* and *a Native American object* work nearly always. *A cake decoration*, *a pest control item* and *a blunt weapon* fail often, because the encoder reads a phrase by association and not by definition.
+- **The phrase is the lever that a user has.** *A string instrument*, *a hair accessory* and *a Native American object* give 80% valid names or more. *A cake decoration*, *a pest control item* and *a blunt weapon* fail often, because the encoder reads a phrase by association and not by definition.
 - **Earlier checks inside the encoder do not solve this.** Its probabilities and its own yes-or-no answers did not separate valid from wrong names ([every token](krea2-every-token.md)). No threshold was fitted here.
 
 ## Limits
