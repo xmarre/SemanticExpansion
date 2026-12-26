@@ -1,6 +1,6 @@
 # Protocol: a ladder of exclusions with the marked phrase closed, in images of longer prompts
 
-**Status: started once and stopped by its time limit with all 15 choices and 5 of 15 images (draw 1 of each prompt). Fixed before the run.** Code: `semantic_expansion/slots/phrase_ladder.py`. Plan: `experiments/phrase-ladder.json`. One run, at most 15 Turbo images and 2.5 minutes with loading (the runner stops at 142 s from the start of the process). No training, no downloads. The 25 reserved categories are not read.
+**Status: done in two starts, [result](../results/krea2-phrase-ladder.md). Fixed before the first start.** Code: `semantic_expansion/slots/phrase_ladder.py`. Plan: `experiments/phrase-ladder.json`. One run, at most 15 Turbo images and 2.5 minutes with loading (the runner stops at 142 s from the start of the process). No training, no downloads. The 25 reserved categories are not read.
 
 **Question.** Does the improved training-free path show more different valid kinds than the plain prompt, with all conditions kept? This is an end-to-end test of feasibility. **Two parts change together, so a gain cannot show which part caused it.** Five prompts cannot establish general effectiveness.
 

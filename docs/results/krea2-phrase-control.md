@@ -92,7 +92,7 @@ Replacement gives no large gain, so **no earlier negative result is overturned**
 
 ## 7. One recommendation
 
-**15 Turbo images, at most 2.5 GPU minutes, no training, needs approval: does the improved training-free path show more valid kinds than the plain prompt?** Same five prompts and diffusion seeds, compared with the saved plain images.
+**Done, see [the ladder with a closed phrase](krea2-phrase-ladder.md). 15 Turbo images, at most 2.5 GPU minutes, no training: does the improved training-free path show more valid kinds than the plain prompt?** Same five prompts and diffusion seeds, compared with the saved plain images.
 
 - **Choice:** the ladder, semantic seeds 0 to 2, always computed alone.
 - **Construction:** the choice behind the phrase, with the rows of the phrase masked.
