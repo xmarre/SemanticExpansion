@@ -1,0 +1,234 @@
+{
+ "first answer rater": {
+  "valid share by place in the pool": [
+   0.6,
+   0.8,
+   0.8,
+   0.4,
+   0.6,
+   0.4,
+   0.8,
+   0.6,
+   0.6,
+   0.8,
+   0.4,
+   0.8,
+   0.8,
+   0.4,
+   0.6,
+   0.4
+  ],
+  "pool of 4": {
+   "valid share": 0.65,
+   "different valid kinds, all entries": 2.6,
+   "any seeds": {
+    "1": 0.65,
+    "2": 1.14,
+    "3": 1.5,
+    "4": 1.78,
+    "6": 2.14,
+    "8": 2.34,
+    "16": 2.57
+   },
+   "seeds in a row": {
+    "1": 0.6,
+    "2": 1.4,
+    "3": 2.2,
+    "4": 2.6,
+    "6": 2.6,
+    "8": 2.6,
+    "16": 2.6
+   }
+  },
+  "pool of 8": {
+   "valid share": 0.62,
+   "different valid kinds, all entries": 4.2,
+   "any seeds": {
+    "1": 0.62,
+    "2": 1.14,
+    "3": 1.57,
+    "4": 1.93,
+    "6": 2.5,
+    "8": 2.92,
+    "16": 3.77
+   },
+   "seeds in a row": {
+    "1": 0.6,
+    "2": 1.4,
+    "3": 2.2,
+    "4": 2.6,
+    "6": 3.4,
+    "8": 4.2,
+    "16": 4.2
+   }
+  },
+  "by prompt": {
+   "a piece of camping gear": {
+    "pool of 4": [
+     3,
+     3
+    ],
+    "pool of 8": [
+     4,
+     4
+    ]
+   },
+   "an artillery piece": {
+    "pool of 4": [
+     3,
+     3
+    ],
+    "pool of 8": [
+     6,
+     3
+    ]
+   },
+   "a carrying bag": {
+    "pool of 4": [
+     2,
+     2
+    ],
+    "pool of 8": [
+     6,
+     5
+    ]
+   },
+   "a hunting spider": {
+    "pool of 4": [
+     2,
+     2
+    ],
+    "pool of 8": [
+     2,
+     2
+    ]
+   },
+   "a strange looking fish": {
+    "pool of 4": [
+     3,
+     3
+    ],
+    "pool of 8": [
+     7,
+     7
+    ]
+   }
+  }
+ },
+ "second answer rater": {
+  "valid share by place in the pool": [
+   0.6,
+   0.8,
+   0.8,
+   0.4,
+   0.4,
+   0.4,
+   0.8,
+   0.6,
+   0.6,
+   0.8,
+   0.4,
+   0.8,
+   0.8,
+   0.4,
+   0.6,
+   0.4
+  ],
+  "pool of 4": {
+   "valid share": 0.65,
+   "different valid kinds, all entries": 2.6,
+   "any seeds": {
+    "1": 0.65,
+    "2": 1.14,
+    "3": 1.5,
+    "4": 1.78,
+    "6": 2.14,
+    "8": 2.34,
+    "16": 2.57
+   },
+   "seeds in a row": {
+    "1": 0.6,
+    "2": 1.4,
+    "3": 2.2,
+    "4": 2.6,
+    "6": 2.6,
+    "8": 2.6,
+    "16": 2.6
+   }
+  },
+  "pool of 8": {
+   "valid share": 0.6,
+   "different valid kinds, all entries": 4.2,
+   "any seeds": {
+    "1": 0.6,
+    "2": 1.11,
+    "3": 1.54,
+    "4": 1.9,
+    "6": 2.48,
+    "8": 2.9,
+    "16": 3.77
+   },
+   "seeds in a row": {
+    "1": 0.6,
+    "2": 1.4,
+    "3": 2.2,
+    "4": 2.6,
+    "6": 3.4,
+    "8": 4.2,
+    "16": 4.2
+   }
+  },
+  "by prompt": {
+   "a piece of camping gear": {
+    "pool of 4": [
+     3,
+     3
+    ],
+    "pool of 8": [
+     4,
+     4
+    ]
+   },
+   "an artillery piece": {
+    "pool of 4": [
+     3,
+     3
+    ],
+    "pool of 8": [
+     5,
+     3
+    ]
+   },
+   "a carrying bag": {
+    "pool of 4": [
+     2,
+     2
+    ],
+    "pool of 8": [
+     6,
+     5
+    ]
+   },
+   "a hunting spider": {
+    "pool of 4": [
+     2,
+     2
+    ],
+    "pool of 8": [
+     2,
+     2
+    ]
+   },
+   "a strange looking fish": {
+    "pool of 4": [
+     3,
+     3
+    ],
+    "pool of 8": [
+     7,
+     7
+    ]
+   }
+  }
+ }
+}

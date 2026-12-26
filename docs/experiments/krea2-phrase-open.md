@@ -1,6 +1,6 @@
 # Protocol: the ladder's choices with the marked phrase left open
 
-**Status: ready, not run. Fixed before the run.** Code: `semantic_expansion/slots/phrase_open.py`. Plan: `experiments/phrase-open.json`. One run, 10 Turbo images, at most 2.5 minutes with loading. No training, no downloads, no new choices. The 25 reserved categories are not read.
+**Status: first start stopped by its own time check after loading, no image drawn. Fixed before the run.** Code: `semantic_expansion/slots/phrase_open.py`. Plan: `experiments/phrase-open.json`. One run, 10 Turbo images, at most 2.5 minutes with loading. No training, no downloads, no new choices. The 25 reserved categories are not read.
 
 **Question.** The [ladder with a closed phrase](../results/krea2-phrase-ladder.md) changed two things at once: more kinds appeared, and four subjects disappeared. Which part caused which effect?
 
@@ -43,3 +43,7 @@ All 55 images are mixed under new names and labeled again by two raters with the
 **Expected if the open phrase carries the category:** the weak names get their subject back. **Expected if it also competes:** some of the other names are no longer recognizable.
 
 These five prompts have been evaluated several times, and the choices are known. The result explains the last test. It confirms nothing for other prompts.
+
+## Added after the first start
+
+Loading took 102 s, so the ten images did not fit and the runner drew none. Two causes were found. The hashes of the model files (31.8 GB) are cached in the checkout, and a new checkout computes them again within the time limit. The operating system also emptied its file cache during the load. `prepare` now computes the hashes before the start, without the GPU. All other parts stay as they are.

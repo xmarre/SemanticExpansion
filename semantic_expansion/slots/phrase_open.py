@@ -4,7 +4,7 @@ Arms: ``plain``, ``appended`` (first choices, phrase open), ``closed`` (ladder, 
 ``appended`` against ``open`` shows the choice, ``closed`` against ``open`` shows the mask. Where the first path made the same choice for the same
 diffusion seed, its saved image is the image of ``open``.
 
-Order: ``run``, ``pack``, ``mix`` (all images under new names), ``score``. Protocol: ``docs/experiments/krea2-phrase-open.md``.
+Order: ``prepare`` (hashes of the model files, without the GPU, so that ``run`` does not compute them within its time limit), ``run``, ``pack``, ``mix`` (all images under new names), ``score``. Protocol: ``docs/experiments/krea2-phrase-open.md``.
 """
 
 from __future__ import annotations
@@ -23,6 +23,7 @@ from pathlib import Path
 import torch
 
 from semantic_expansion import contract, records
+from semantic_expansion.backends import krea2
 from semantic_expansion.slots import phrase_images, phrase_ladder
 from semantic_expansion.slots import first_choice as last
 from semantic_expansion.slots.control_images import far
@@ -172,7 +173,7 @@ def score(first: Sequence[Mapping], second: Sequence[Mapping], mixed: Mapping, k
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("run", "pack", "mix", "score"))
+    parser.add_argument("command", choices=("prepare", "run", "pack", "mix", "score"))
     for name in ("weights", "text-encoder", "tokenizer", "vae", "zip", "first-zip", "ladder-zip", "labels", "target"):
         parser.add_argument(f"--{name}", type=Path)
     parser.add_argument("--rater", default="a")
@@ -185,9 +186,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     plan, words, old, new = load(PLAN), load(phrase_images.PLAN), load(FIRST / "choices.json"), load(SECOND / "choices.json")
     contract.check_files()
     contract.check_plan(plan["evaluation"])
-    needed = {"run": ("weights", "text_encoder", "tokenizer", "vae"), "pack": ("zip",), "mix": ("zip", "first_zip", "ladder_zip", "target"), "score": ("labels",)}[args.command]
+    needed = {"prepare": ("weights", "text_encoder", "vae"), "run": ("weights", "text_encoder", "tokenizer", "vae"), "pack": ("zip",), "mix": ("zip", "first_zip", "ladder_zip", "target"), "score": ("labels",)}[args.command]
     if missing := [n for n in needed if getattr(args, n) is None]:
         parser.error(f"{args.command} needs --{', --'.join(missing)}")
+    if args.command == "prepare":
+        for name in needed:
+            for file in krea2.resolve_weight_files(getattr(args, name)):
+                print(name, krea2.sha256_file(file))
+        return 0
     if args.command == "run":
         return run(args, plan, words, old, new)
     if args.command == "pack":
