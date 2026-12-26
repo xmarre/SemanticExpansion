@@ -182,7 +182,7 @@
       "experiments": [
         "krea2-node-hardening"
       ],
-      "note": "Check of the ComfyUI node, 30 images."
+      "note": "Check of the ComfyUI node, 26 images."
     },
     {
       "first": 3000,

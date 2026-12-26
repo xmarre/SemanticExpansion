@@ -15,7 +15,7 @@
     "docs/visual-labeling.md": "2d35bb7d0a285ac56fe9ea77a3276c635a6c6e5078ef6e51a41a90e51720a671",
     "semantic_expansion/contract.py": "364c45928b3ccb8c62dc96323c8cff3fa30459def2d95227284d82ee9467afff",
     "semantic_expansion/contracts/families.tropical-plants.json": "02d43abf7e9eb51259cb7b9718090629aa4546fde27c7eb1a3430a43b41873e5",
-    "semantic_expansion/contracts/seeds.json": "50bf8b485cca6d02d626b98e4f2e9a5f0100f5529238a98f3a70f67d026ae514",
+    "semantic_expansion/contracts/seeds.json": "e27430ee2d2975201a7bb02729f9d759ab8c8ee008a197c47d76506ecc99828c",
     "semantic_expansion/records.py": "3d7ab84a5bca215386cf0a5168ca35c081df7e13858234b5e3a8b058e501c5bb",
     "semantic_expansion/schemas/calibration.schema.json": "064e99a41fc5a5ce670cce8696b0b40956b0ff2cf5df55ba5a2b056700e2e4f1",
     "semantic_expansion/schemas/concept_hierarchy.schema.json": "5e0a321348d420a1b2df0f5b7029852153d48e0d65400c4daba351de1686b6a4",
