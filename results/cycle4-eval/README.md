@@ -1,5 +1,7 @@
 # Cycle 4 — Per-Image Semantic Quality, Non-Square Transfer, and Stage-Aware Sizing
 
+**Scope correction.** The membership results below describe the cached-score experiment with fixed exclusions. The node uses full-string scoring and rebuilds exclusions from accepted answers. See the [policy audit](../cycle5-eval/README.md) before applying these results to the node.
+
 Target workflow: **Krea 2 Turbo only** (RTX PRO 6000 Blackwell 96 GB). No training, downloads, production checkout edits, merges, or reserved categories used.
 
 Cumulative GPU expenditure: **`~807.4 s / 1,200 s`** Windows host wall-clock (`43 / 60` new Turbo images):
@@ -46,9 +48,9 @@ Cumulative GPU expenditure: **`~807.4 s / 1,200 s`** Windows host wall-clock (`4
 - **All 30/160 swaps (`18.8%`):** net validity **`+9/−2 (+7)` Rater A**, **`+8/−1 (+7)` Rater B**.
 - **`chk_member` AUROC (`P(yes)>=P(no)`):** `0.846/0.847` open (`TPR=0.933/0.925, TNR=0.492/0.475`), `0.805/0.849` restrictive. Rejects `25/41` `U`, `16/38` `W`, `9/127` `V`.
 - **Greedy continuation (`t0_fb`, `t0_fb_rej_cm0`) and always-2 ranking (`bo2_*`, `sig2_cm`) collapsed diversity** (`Dup 0.203 -> 0.375`, `Rare 1.000 -> 0.629`) and lost end-to-end `K/10s(1k)` at `K=8, 16`.
-- **Prefix-cache BPE bug found and eliminated:** `chk_prefix_bench` (60 pairs) showed `48.46 ms` uncached vs `43.46 ms` trailing-space prefix-cached (`mean_abs_diff = 0.964`, 1 sign flip `'Garden ruler'`). Root cause verified with `qwen25_tokenizer`: ending the prefix at `"Proposed answer: "` prevented BPE merging the leading space into the first answer token (`Flameback`: 22 vs 20 tokens). PR #35 uses **exact full-string tokenization** (`diff = 0.0` verified on GPU).
+- **Prefix-cache BPE discrepancy in the experiment:** `chk_prefix_bench` (60 pairs) showed `48.46 ms` uncached vs `43.46 ms` trailing-space prefix-cached (`mean_abs_diff = 0.964`, 1 sign flip `'Garden ruler'`). Root cause verified with `qwen25_tokenizer`: ending the prefix at `"Proposed answer: "` prevented BPE merging the leading space into the first answer token (`Flameback`: 22 vs 20 tokens). PR #35 uses **exact full-string tokenization** (`diff = 0.0` verified on GPU).
 
-### Stage 2 — Unbiased paired Turbo `1024²` image evaluation (all 15 differing pairs in `s=0..7`, 30 images)
+### Stage 2 — Changed-pair Turbo `1024²` image evaluation (all 15 differing pairs in `s=0..7`, 30 images)
 Steady-state render time: `3.83–4.01 s/image` (peak VRAM `32.5 GB`). Blind Pass 1 agreement: `cond_ok 30/30 = 1.000`, `valid_cat 25/30 = 0.833`; `30/30` stayed `"photo"`.
 
 | Slice | Arm | Rater | `valid_cat` | `cond_ok` | `joint` | `qual` | Pass-2 `rec` |
@@ -89,7 +91,7 @@ Audit of all 27 Krea 2 workflows in `/home/toor/ComfyUI/user/default/workflows/`
   - `ComfyUI_41128` / `ASAG3` (`3744x5616`, `pmp=2.0`, `U=3`, 3 stg) -> `1248x1872` (`+17.4%`, 2 stg, est. `−13.2%` to `−14.8%`).
   - `ReDiverse_FT_AB` (`4576²`, `pmp=2.0`, `U=3`, 3 stg) -> `1536²` (`+19.0%`, 2 stg, est. `−12.7%`).
   - `Krea2_HDR_25LoRAs` (`4096²`, `pmp=3.5`, `U=4`, `lock=0.6`, 2 non-uniform stages `{1:0.124, 2:0.457, 4:0.419}`) -> `2048²` (`+19.7%`, **1 uniform `{4:1.0}` stage**, est. `−16.8%`).
-- Do **not** silently redefine decimal vs binary MP; propose optional `stage_aware_planner_sizing` in a **separate Scale-Locked PR** (keep out of PR #35).
+- These estimates use the aggregate growth limit. Rounding can violate individual stage limits. See the [aligned geometry audit](../cycle5-eval/README.md). Do **not** silently redefine decimal vs binary MP; propose optional `stage_aware_planner_sizing` in a **separate Scale-Locked PR** (keep out of PR #35).
 
 ---
 
@@ -118,4 +120,4 @@ Crop sheets: [c4_s3_sB.jpg](c4_s3_sB.jpg), [c4_s3_sP.jpg](c4_s3_sP.jpg).
 **Critical revision to Cycle-3 conclusion:**
 - **Grid fix transfers to `3:2`:** `indep_44` cuts `grid>8` by **5×–10.8×** (`sP_d3301`: `0.1631 -> 0.0151`, `gt15`: `0.0485 -> 0.0021`) with crisp eyeglasses, hair, and mullions and zero face ghosting.
 - **Ghosting IS observed at `lock=0.60, 4+4` on `sB` (`steps=12`, 2 stages):** both `coup_44` and `indep_44` show visible contour halos above the distant treeline/island and faint doubled diagonal cables (1:1 crops in `c4_s3_sB.jpg`). `066_33` reduced this sharply; **`142mp_1stg` (`1.42 MP`, 1 stage, `lock=0.60`) eliminated it completely while running 30% faster (`15.7–15.9 s` vs `22.6 s`)** with highest `pCorr`/`eCorr` (slightly softer micro-detail on `sP` hair/freckles: `gHalf 4.19` vs `4.73`).
-- Implication: whenever a small planner bump (`+6%` to `+20%`) removes a refinement stage, single-stage avoids both the periodic grid and completed-latent restart ghosting. Keep `restart_noise=independent` for genuinely multi-stage configs (`> +50%` away from a drop), and prioritize optional stage-aware planner sizing as a separate Scale-Locked PR.
+- The one-stage configuration removed visible halos in these bridge crops. Planner dimensions and the refinement path changed together. This comparison cannot isolate a restart effect or establish halo removal at other resolutions.
