@@ -1,69 +1,52 @@
-# Proposal: Isolating Semantic Selection, Perturbation, and Neutral Insertion (Plus Raw Parity)
+# Protocol: Three-Arm Krea 2 Turbo Mechanism Isolation (`plain`, `neutral`, `pool`)
 
-**Status: frozen draft — NOT executed. Awaits explicit GPU approval.** Do not run until approved. Does not consume the 25 reserved categories.
+**Status: frozen before any candidate or image is generated.** Code: `semantic_expansion/slots/phrase_isolation.py`. Scorer: `semantic_expansion/slots/phrase_scoring_3arm.py` (`SCORING_VERSION = "3.0"`). Plan: `experiments/phrase-isolation.json`. Contract `2.9`, development seeds `2120–2122`. **Krea 2 Turbo only** (no Raw GPU work; max `54` images, max `600 s` cumulative GPU wall-clock, `limit_seconds = 540`). No training, no downloads, no reserved categories read.
 
 ## 1. Scientific Question
 
-`krea2-phrase-fresh` achieved end-to-end *works* on both blind raters (`+6` A, `+5` B), **but** exploratory decomposition ([mechanism audit](../results/krea2-phrase-fresh-mechanism-audit.md)) showed:
-- Only `1/8` (A) and `1/6` (B) primary-endpoint items were simultaneously `V`, `rec=="yes"`, novel against `plain`, and `place: yes→yes` (`Cape Coat`).
-- `place` flipped `no→yes` on `7` pairs (A) / `6` pairs (B), including on `p0.pool3` (`Tuner`, divergent rendering) and `p5.pool1–2` (`U` bird names).
-- Meanwhile, `krea2-phrase-fresh` tested **Turbo only**, whereas the target production workflow uses **both Krea 2 Raw and Turbo**.
+Separate three mechanisms behind the `krea2-phrase-fresh` gain:
+1. **Semantic selection + perturbation** (`pool` minus `neutral`).
+2. **Non-specific token insertion / conditioning variation** (`neutral` minus `plain`).
+3. **End-to-end replication** (`pool` minus `plain`).
 
-This experiment separates three causes without mixing in candidate filtering (`greedy k=0` / `min_token_lp`), which stays a separate follow-on experiment (**Experiment B**).
+Keep the training-free reference completely unchanged (stored instruction-prefix rows, temperature `2.0`, probability gate `0.01`, iterative exclusion, `batch_size = 1`, open marked phrase, comma-appended, full contextual encoding). Do **not** apply greedy `k=0` or log-probability filtering.
 
-## 2. Experiment A — Turbo Mechanism Isolation
+## 2. Fresh Concepts (Independent Openness Screen)
 
-### Arms (same 6–8 fresh open prompts, same diffusion seeds, `batch_size = 1`)
+36 unused non-reserved categories sampled deterministically (`order_seed = 20261228`, spread across 36 domains, excluding all 25 reserved categories and all categories used in prior image/choice tests). Screened by an independent openness rater ([breadth.jsonl](../../results/krea2-phrase-isolation/breadth.jsonl)). Six `open: true` concepts from six distinct domains (no domain overlap with `krea2-phrase-fresh`), balancing 3 straightforward and 3 relational placement scenes:
 
-| Arm | Conditioning at marked `phrase` | Isolates |
-|---|---|---|
-| `plain` | `… phrase, …` (unchanged prompt) | Baseline collapse & baseline `place` rate |
-| `neutral` | `… phrase, of its kind, …` (or length-matched name-free appositive, exact token count matched per prompt to `pool`'s median added tokens, e.g., 2–3 neutral tokens, zero identity words, zero punctuation changes) | Pure token-insertion / distance / double-comma perturbation effect on `place`, subject presence, and diversity |
-| `pool` | Current unmodified `krea2-phrase-fresh` pool (`heat = 2.0`, `gate = 0.01`, `k = s % 8`, open phrase, iterative exclusion) | Full training-free reference (selection + perturbation + insertion) |
+| Prompt | Phrase | Placement type | Pool positions (`s % 8`) |
+|---|---|---|---|
+| `p0` | a hair styling tool | straightforward (`on the counter`) | `1, 2, 3` |
+| `p1` | a cargo or working ship | relational (`left of red buoy`) | `4, 5, 6` |
+| `p2` | a baby animal | straightforward (`on the grass`) | `0, 1, 2` |
+| `p3` | a holiday decoration | relational (`right of two white candles`) | `6, 7, 0` |
+| `p4` | an old-fashioned toy | straightforward (`on the blue rug`) | `3, 4, 5` |
+| `p5` | a coin-operated machine | relational (`left of wooden bench`) | `7, 0, 1` |
 
-- **New data logged at zero extra GPU cost:**
-  - `token_log_probs` per generated token (`min_token_lp`, `first_token_lp`, `sum_lp`, `mean_lp_per_token`) in `choices.json` — prepares Experiment B without running a second text pass.
-  - `DualClock` (`monotonic_s`, `epoch_s`, `clock_gap_s`) in `timing.json` so periodic host freezes remain separated from code overhead.
-  - Full `repeat.json` verification on all prompts (run before final budget margin, e.g. reserve `10 s`).
-- **Prompt set:** 6 fresh open concepts from the unused non-reserved pool (different from `phrase-fresh`'s 6 prompts so `plain` failures are fresh), 4 protected conditions each, balanced mix of simple and relational `place` phrasing, registered fresh development seeds (check `semantic_expansion/contracts/seeds.json` before committing the runnable JSON plan).
-- **Sample size:** `6 prompts × 3 arms × 3 diffusion seeds = 54 images` (all 54 generated and blind-rated together in one shuffled archive, using `phrase_scoring.score_v2` with exact `Fraction(2, 3)` rendering threshold and primary-endpoint decomposition!).
-- **Optional low-cost diagnostic (if time permits, separate arm or follow-up):** `pool` shuffled-prompt control (assigns a pool candidate from *another* prompt? No — that violates category membership intentionally; instead keep `neutral` strictly category-preserving!).
+## 3. Arms and Variable Neutral Control
 
-### Decision rules (v2.0 scorer, two isolated blind raters, pre-key commit)
+| Arm | Conditioning at marked `phrase` | Images |
+|---|---|---:|
+| `plain` | Unchanged prompt | 18 |
+| `neutral` | `… phrase, <neutral>, …` using draw-specific disjoint state-neutral bank `NEUTRAL_BANK[draw]` matching `len(cand_ids)` as closely as possible (`|Δtok|` minimized) | 18 |
+| `pool` | `… phrase, <candidate>, …` using exact unmodified `krea2-phrase-fresh` pool (`k = s % 8`) | 18 |
 
-| Contrast | Interpretation |
-|---|---|
-| `pool` vs `neutral` (primary mechanistic test) | **Selection + semantic perturbation adds value beyond token insertion** if `pool` exceeds `neutral` in distinct valid kinds (both all-4-conditions AND conditions-ignored reported side by side) with no ≥3 loss of kept conditions. |
-| `neutral` vs `plain` | Directly measures the **non-specific layout/insertion effect** (`place` flip rate, subject rescue, hybrid drop). If `neutral` reproduces `pool`'s `place` gain, the `place` rescue in `phrase-fresh` was positional perturbation, not semantic choice. |
-| `pool` vs `plain` | Replicates `krea2-phrase-fresh` on a fresh prompt set. |
+- `NEUTRAL_BANK` holds three disjoint families (draws 1, 2, 3; 24 entries each, with 4 distinct phrases per draw at lengths `2..5` tokens) with zero specificity, rarity, diversity, emphasis, identity, posture, or open/full-view cues (`"there"`, `"in view"`, `"as seen"`, `"which is right there"`, etc.), verified with the local Qwen3-VL tokenizer over lengths `1..8`.
+- **Interpretation limit:** Neutral English text still carries mild contextual meaning (deixis, visibility, or proximity); it controls token insertion, spacing, punctuation, and draw-to-draw variation, not pure zero-meaning positional shifting.
 
-## 3. Raw Parity Check — Run *Before* Further Turbo-Only Optimization
+## 4. Candidate Logging and Timing
 
-**Recommendation: run a small Raw parity check immediately after (or ahead of) Experiment B, before spending time tuning Turbo-specific filters (`greedy k=0`, `min_token_lp`, or attenuation).**
+- Retain all 48 candidates with token IDs, `token_log_probs`, `content_token_log_probs`, `log chance`, `strongest first token`, `excluded`, `duplicate_of_position`, `unfinished`, and `seconds`.
+- Record `DualClock` (`monotonic_s`, `epoch_s`, `clock_gap_s`), per-image CUDA event `denoise_ms` and `decode_save_gpu_ms`, `records_append_ms`, WSL `host.txt`, and external Windows host timestamps in parallel to separate WSL vs Windows pauses from code overhead.
+- Run reverse-order empty-memory `repeat.json` across **all 6 prompts** inside the `540 s` limit (17 s reserved inside `draw_images`).
 
-Rationale:
-- Krea 2 Raw (`steps = 52, guidance = 3.5, mu = None`) lacks Turbo distillation and post-training; its default collapse, `place` error rate, writing bleed, and response to appended names can differ materially from Turbo.
-- On the earlier baseline host, Raw-native took `313.9 s/img` vs Turbo `24.6 s/img` (**`12.8×` ratio**). Scaled to the measured `5.72 s/img` Turbo speed on the RTX PRO 6000 Blackwell, Raw-native is estimated at **`~73 s/img`** (`~80 s/img` effective with `3.2 s / 35.3 s` host pauses — **unmeasured on Blackwell; run 1-image calibration first!**).
-- Minimal decisive Raw parity design:
-  - `6` prompts (reuse Experiment A's prompts so Turbo–Raw comparison uses identical texts, reported as separate model profiles per `research-contracts.md`!) × `2` arms (`plain`, `pool`) × `1` diffusion seed = **`12` images** (expand to `2` seeds = `24` images only if `12` images leave transmission ambiguous).
-  - Reuse Experiment A's saved `choices.json` (same TE, same prompt, zero extra candidate-generation cost!).
-  - Answers: (1) does Raw show the same prototype collapse on these open concepts, (2) does Raw transmit the appended choice at a comparable rate, and (3) does Raw share Turbo's `place` flip?
+## 5. Frozen Decision Rules (Scorer v3.0, Two Isolated Blind Raters)
 
-## 4. Separate Experiment B — Candidate Filtering & Greedy `k=0` (Do Not Bundle Into A)
-
-Only after Experiment A + Raw parity clarify what actually drives gains:
-- Text-only screen first (zero images, `~1–2 min` GPU): compare `heat=2.0` pool vs `greedy k=0` pool (with full exclusion-history diffs logged) vs `min_token_lp` diagnostics on 30–50 fresh open prompts, blind-labeled for `V/G/C/W/U` and synonym collapse.
-- Never fit a filter cutoff to `krea2-phrase-fresh`'s 48 entries.
-
-## 5. Realistic Timing Estimates (RTX PRO 6000 Blackwell, incl. Host Pauses)
-
-Measured basis from `krea2-phrase-fresh`: `load = 23.2 s` (pre-hashed cached weights), cold `k=0 = 2.56 s`, warm candidate median `0.163 s` (`~1.4 s` per 8-entry pool), Turbo `wall_time_s = 5.72 s/img`, periodic host pause `~3.2 s` per `35.3 s` (**`+9.1%` real-time tax**).
-
-| Run | Images | Load + pools | Diffusion (`wall`) | Host-pause tax (~9–10%) | Repeat check + margin | Recommended `limit_seconds` |
-|---|---:|---:|---:|---:|---:|---:|
-| **Exp A (Turbo isolation)** | 54 | `23 + 11 = 34 s` | `54 × 5.75 = 311 s` | `+34 s` | `+25 s` | **`420 s` (7.0 min)** |
-| **Raw 1-img timing probe** | 1 | `23 s` | `~73 s` (est.) | `+10 s` | `+14 s` | **`150 s` (2.5 min)** |
-| **Raw parity (12 img, 1 seed)** | 12 | `23 + 0 = 23 s` | `~876 s` (est.) | `+90 s` | `+60 s` | **`1080 s` (18 min)** *(revise after probe)* |
-| **Exp B (text-only, 40 prompts × 2 modes)** | 0 | `23 + ~110 = 133 s` | `0 s` | `+13 s` | `+14 s` | **`180 s` (3.0 min)** |
-
-Note: If `limit_seconds` uses `DualClock.elapsed_monotonic()`, also set a hard outer wall-clock supervisor timeout (`limit_seconds + 20%`) so external host pauses never cause silent overrun or prematurely kill the last image like `p5.pool3`.
+- Primary endpoint per contrast (`pool−neutral`, `neutral−plain`, `pool−plain`), evaluated on complete matched triplets: distinct valid visual kinds per prompt with all 4 protected conditions kept.
+- Contrast verdict `works`: `sum(diff) >= 3`, `prompts_up >= 3`, `prompts_down <= 1`, and `conditions_lost < 3` (relative to the baseline arm of that contrast). `partly`: `sum(diff) > 0` without full rule. `no gain`: `sum(diff) <= 0`.
+- Mechanism classification: `semantic_selection_adds_beyond_neutral` (`pool_vs_neutral == works`), `neutral_accounts_for_joint_gain` (`pool_vs_plain == works` and `neutral_vs_plain == works`), `mixed_or_inconclusive_between_pool_and_neutral`, or `no_clear_joint_gain`.
+- Selection (all 18 scheduled choices): `>= 12` valid and `>= 12` distinct valid visual kinds within prompts.
+- Rendering: exact `Fraction(2, 3)` (pass `>= 2/3`, fail `< 1/2`, unclear between).
+- All blind labels (2 isolated image raters, 2 isolated position-blind candidate raters, Pass 1 before Pass 2, shuffled 54-image archive) committed and hashed to PR #5 before opening `key.json`.
+- Missing non-fallback samples stay explicit and bounded (`bounds_if_incomplete`), never silently skipped.

@@ -158,6 +158,16 @@
     },
     {
       "first": 2120,
+      "last": 2122,
+      "purpose": "development",
+      "status": "reserved",
+      "experiments": [
+        "krea2-phrase-isolation"
+      ],
+      "note": "Three-arm Turbo mechanism-isolation experiment (plain, variable neutral insertion, unmodified pool of 8)."
+    },
+    {
+      "first": 2123,
       "last": 2199,
       "purpose": "development",
       "status": "reserved",

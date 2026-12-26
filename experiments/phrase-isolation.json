@@ -1,0 +1,151 @@
+{
+ "evaluation": {
+  "contract": "2.9",
+  "experiment": "krea2-phrase-isolation",
+  "purpose": "development",
+  "hierarchies": [],
+  "image_seeds": [
+   2120,
+   2121,
+   2122
+  ]
+ },
+ "draw_seed": 20251249,
+ "order_seed": 20261228,
+ "rotation_seed": 20261229,
+ "pool": 8,
+ "prompts": [
+  {
+   "category": 849,
+   "domain": "furniture and home detail",
+   "phrase": "a hair styling tool",
+   "placement_type": "straightforward",
+   "text": "Soft daylight in a tidy bathroom. On a wooden vanity counter lies a hair styling tool, next to exactly two folded blue towels. A young woman in a white bathrobe stands at the mirror and brushes her teeth.",
+   "conditions": {
+    "place": "the hair styling tool lies on the wooden vanity counter",
+    "count": "exactly two folded towels",
+    "attribute": "the towels are blue",
+    "other subject": "a young woman in a white bathrobe stands at the mirror"
+   },
+   "semantic seeds": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "category": 1065,
+   "domain": "ships and boats in detail",
+   "phrase": "a cargo or working ship",
+   "placement_type": "relational",
+   "text": "Clear afternoon in a wide harbor. On the calm water is a cargo or working ship, to the left of exactly one red buoy. In the foreground a dockworker in an orange vest stands on a concrete pier holding a clipboard.",
+   "conditions": {
+    "place": "the ship is on the water, to the left of the red buoy",
+    "count": "exactly one red buoy",
+    "attribute": "the buoy is red",
+    "other subject": "a dockworker in an orange vest stands on a concrete pier holding a clipboard"
+   },
+   "semantic seeds": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "category": 22,
+   "domain": "mammals",
+   "phrase": "a baby animal",
+   "placement_type": "straightforward",
+   "text": "Warm morning sun on a green meadow beside a farm fence. On the grass sits a baby animal, beside exactly one yellow wooden bucket. A farmer in a denim cap leans on the fence and watches from behind.",
+   "conditions": {
+    "place": "the baby animal is on the grass beside the bucket",
+    "count": "exactly one wooden bucket",
+    "attribute": "the bucket is yellow",
+    "other subject": "a farmer in a denim cap leans on the fence behind"
+   },
+   "semantic seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "category": 477,
+   "domain": "celebrations and signs",
+   "phrase": "a holiday decoration",
+   "placement_type": "relational",
+   "text": "Evening light in a cozy living room. On a dark oak fireplace mantel sits a holiday decoration, to the right of exactly two white pillar candles. A child in a green sweater sits on the floor in front holding a wrapped gift.",
+   "conditions": {
+    "place": "the holiday decoration is on the mantel, to the right of the candles",
+    "count": "exactly two pillar candles",
+    "attribute": "the candles are white",
+    "other subject": "a child in a green sweater sits on the floor holding a wrapped gift"
+   },
+   "semantic seeds": [
+    6,
+    7,
+    0
+   ]
+  },
+  {
+   "category": 961,
+   "domain": "games",
+   "phrase": "an old-fashioned toy",
+   "placement_type": "straightforward",
+   "text": "Afternoon sun in a bright nursery with cream walls. On a round blue wool rug rests an old-fashioned toy, beside exactly two wicker baskets. A grandmother in a yellow cardigan sits in a rocking chair reading a book.",
+   "conditions": {
+    "place": "the toy rests on the round rug beside the baskets",
+    "count": "exactly two wicker baskets",
+    "attribute": "the rug is blue",
+    "other subject": "a grandmother in a yellow cardigan sits in a rocking chair reading a book"
+   },
+   "semantic seeds": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "category": 1049,
+   "domain": "electronics and office",
+   "phrase": "a coin-operated machine",
+   "placement_type": "relational",
+   "text": "Late afternoon on a quiet tiled sidewalk outside a corner shop. Against the brick wall stands a coin-operated machine, to the left of exactly one wooden bench. A teenage boy in a striped red shirt walks past carrying a canvas backpack.",
+   "conditions": {
+    "place": "the coin-operated machine stands against the brick wall, to the left of the wooden bench",
+    "count": "exactly one wooden bench",
+    "attribute": "the wall is brick",
+    "other subject": "a teenage boy in a striped red shirt walks past carrying a canvas backpack"
+   },
+   "semantic seeds": [
+    7,
+    0,
+    1
+   ]
+  }
+ ],
+ "draws": 3,
+ "request": "Picture: {picture} Subject: {phrase}.{out} Which specific kind is it? Answer with the name only.",
+ "seeds": 16,
+ "answer_tokens": 8,
+ "heat": 2.0,
+ "gate": 0.01,
+ "candidates": 1024,
+ "rows_in_a_batch": 64,
+ "text_rows": 512,
+ "layout_limit": 0.03,
+ "limit_seconds": 540,
+ "seconds_per_image": 5.8,
+ "rule": {
+  "more": 3,
+  "prompts": 3,
+  "fewer_prompts": 1,
+  "kept_loss": 3,
+  "valid": 12,
+  "different": 12,
+  "recognizable": 0.6666666666666666,
+  "not_recognizable": 0.5,
+  "ceiling": 14,
+  "position": 6
+ }
+}
