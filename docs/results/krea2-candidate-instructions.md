@@ -62,4 +62,6 @@ Same prompts, same noise, places 1 to 7:
 
 Both raters are the same language model in separate runs. They agree on valid or not for 95% of the names, and shared errors are possible. Sixteen prompts, one noise table. The arm `known` changes two texts together. The names were copied by hand from the computer that ran the test and checked against checksums of the original answers.
 
+The check of the evaluation contract has no form for a plan without images and refuses this one, so it did not guard the run. No image seed was used.
+
 Files: `results/krea2-candidate-instructions/` (`draws.jsonl`, `names.jsonl`, `labels-a.jsonl`, `labels-b.jsonl`, `rating.md`, `score.json`, `score.py`, `explore.py`, `arms.py`, `failure_classes.py`, `seconds.json`).
