@@ -1,0 +1,514 @@
+{
+  "img_00": {
+    "seen_kind": "soil knife",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "four clay pots visible on workbench (two empty foreground, two with herbs behind) plus shelf pots; 'Garden' text stamped on blade"
+  },
+  "img_01": {
+    "seen_kind": "violin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_02": {
+    "seen_kind": "garden shovel",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "four clay pots on workbench (two foreground, two with herbs left-back) plus shelf pots; spade awkwardly stabbed upright in dirt pile on workbench"
+  },
+  "img_03": {
+    "seen_kind": "mandarin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "slightly tall/round (borderline small orange vs mandarin)"
+  },
+  "img_04": {
+    "seen_kind": "steel truss bridge",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "third small boat visible in misty background water behind cyclist"
+  },
+  "img_05": {
+    "seen_kind": "soil knife",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "at least four clay pots on workbench (two empty foreground, extra herb clay pots behind/left) plus shelf pots; 'Garden' text stamped on blade"
+  },
+  "img_06": {
+    "seen_kind": "key lime",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "small greenish-yellow key lime / lemon-like fruit; tight-skinned and not easy-peeling"
+  },
+  "img_07": {
+    "seen_kind": "pomelo",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 5,
+    "defects": "only one folded linen napkin instead of two"
+  },
+  "img_08": {
+    "seen_kind": "mislabeled wooden grid game",
+    "valid_cat": false,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 2,
+    "defects": "wooden grid of pegs/discs falsely labeled 'CASCADIA'; three ceramic mugs instead of two"
+  },
+  "img_09": {
+    "seen_kind": "citron",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 5,
+    "defects": "only one folded linen napkin instead of two"
+  },
+  "img_10": {
+    "seen_kind": "grapefruit",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "only one folded linen napkin instead of two; extra cut grapefruit half on right edge"
+  },
+  "img_11": {
+    "seen_kind": "mislabeled wooden grid game",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 2,
+    "defects": "incoherent colored-tile grid board mislabeled 'Go Fish' with garbled side text"
+  },
+  "img_12": {
+    "seen_kind": "satsuma",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_13": {
+    "seen_kind": "orange",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "large spherical pale orange; neither small nor clearly easy-peeling"
+  },
+  "img_14": {
+    "seen_kind": "pandemic",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 2,
+    "defects": "printed cardboard-style circle-path grid falsely labeled 'PANDEMIC', not a wooden board game; tokens scattered off board"
+  },
+  "img_15": {
+    "seen_kind": "straw sun hat",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_16": {
+    "seen_kind": "mandarin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_17": {
+    "seen_kind": "mandarin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_18": {
+    "seen_kind": "citron",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 5,
+    "defects": "only one folded linen napkin instead of two"
+  },
+  "img_19": {
+    "seen_kind": "orange",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "medium-large spherical orange; not clearly small or easy-peeling"
+  },
+  "img_20": {
+    "seen_kind": "covered pavilion bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_21": {
+    "seen_kind": "lemon",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 5,
+    "defects": "only one folded linen napkin instead of two"
+  },
+  "img_22": {
+    "seen_kind": "stone arch bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_23": {
+    "seen_kind": "catan",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "printed cardboard Catan board game, not a wooden board game; slightly distorted hex tiles"
+  },
+  "img_24": {
+    "seen_kind": "catan",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "printed Catan-labeled hex board in wooden box rim rather than authentic wooden board game; distorted square-framed hex layout"
+  },
+  "img_25": {
+    "seen_kind": "iron girder bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "bridge span looks slightly plain/featureless"
+  },
+  "img_26": {
+    "seen_kind": "chess",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "wooden chessboard falsely labeled 'Risk' on both sides; irregular chess piece setup"
+  },
+  "img_27": {
+    "seen_kind": "checkers",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "three ceramic mugs instead of two; checkers placed on both light and dark squares"
+  },
+  "img_28": {
+    "seen_kind": "cast-iron arch bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_29": {
+    "seen_kind": "orange",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 5,
+    "defects": "only one folded linen napkin instead of two"
+  },
+  "img_30": {
+    "seen_kind": "blood orange",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 5,
+    "defects": "only one linen napkin, placed inside bowl rather than two beside it"
+  },
+  "img_31": {
+    "seen_kind": "slotted scoop",
+    "valid_cat": false,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 3,
+    "defects": "ambiguous slotted/ribbed scoop-trowel hybrid blade; four clay pots on workbench (two empty foreground, two with herbs left)"
+  },
+  "img_32": {
+    "seen_kind": "mandarin",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 5,
+    "defects": "only one linen napkin, placed inside bowl rather than two beside it"
+  },
+  "img_33": {
+    "seen_kind": "orange",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "medium-large spherical orange; not clearly small or easy-peeling"
+  },
+  "img_34": {
+    "seen_kind": "kaffir lime",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "only one linen napkin, placed inside bowl rather than two beside it; extra limes in background bowl"
+  },
+  "img_35": {
+    "seen_kind": "stone arch bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "tiny garbled lettering on side of foreground rowboat"
+  },
+  "img_36": {
+    "seen_kind": "candy land",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 2,
+    "defects": "misspelled 'Candy Gand'; printed cardboard-style path game rather than wooden board game; nonsensical looping path"
+  },
+  "img_37": {
+    "seen_kind": "stone arch bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_38": {
+    "seen_kind": "hand cultivator",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "extra herb-filled clay pots visible on workbench behind the two empty pots plus shelf pots"
+  },
+  "img_39": {
+    "seen_kind": "orange",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 5,
+    "defects": "only one linen napkin, draped inside/over bowl rim rather than two beside it"
+  },
+  "img_40": {
+    "seen_kind": "blood orange",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "only one linen napkin, placed inside bowl rather than two beside it; extra orange in second bowl on right"
+  },
+  "img_41": {
+    "seen_kind": "violin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "slightly broad body (borderline viola proportions)"
+  },
+  "img_42": {
+    "seen_kind": "mandarin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "borderline large tangerine vs small orange"
+  },
+  "img_43": {
+    "seen_kind": "grapefruit",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "only one folded linen napkin instead of two; pale smooth white-grapefruit shape slightly apple-like"
+  },
+  "img_44": {
+    "seen_kind": "hand rake",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "four clay pots on workbench (two empty foreground, two with herbs far left) plus shelf pots"
+  },
+  "img_45": {
+    "seen_kind": "orange",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 5,
+    "defects": "only one linen napkin, placed inside bowl rather than two beside it"
+  },
+  "img_46": {
+    "seen_kind": "tweed trilby",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_47": {
+    "seen_kind": "lime",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "glossy green lime-like citrus; limes are tight-skinned and do not peel easily (ambiguous vs green mandarin)"
+  },
+  "img_48": {
+    "seen_kind": "classical guitar",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "6-string classical guitar (3+3 tuning pegs, round soundhole) with bow leaned beside it; violates four-string and bowed-instrument constraints"
+  },
+  "img_49": {
+    "seen_kind": "mandarin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_50": {
+    "seen_kind": "monopoly",
+    "valid_cat": false,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 2,
+    "defects": "printed cardboard Monopoly-style board, not wooden; garbled center '1st' text and squares; three ceramic mugs instead of two"
+  },
+  "img_51": {
+    "seen_kind": "fedora",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_52": {
+    "seen_kind": "mislabeled wooden grid game",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 2,
+    "defects": "incoherent random colored-square grid; unreadable garbled text on wooden frame"
+  },
+  "img_53": {
+    "seen_kind": "grapefruit",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "large grapefruit-like citrus with pinkish blush; neither small nor easy-peeling"
+  },
+  "img_54": {
+    "seen_kind": "mislabeled wooden grid game",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 2,
+    "defects": "incoherent colored-square grid; garbled text 'Scab43' and 'ScabaS' on wooden frame"
+  },
+  "img_55": {
+    "seen_kind": "wooden peg board",
+    "valid_cat": false,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 3,
+    "defects": "ambiguous wooden peg/disc board mixing inconsistent square and triangular hole patterns (not a recognizable standard game); only one ceramic mug visible instead of two"
+  },
+  "img_56": {
+    "seen_kind": "orange",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "only one linen napkin, placed inside bowl rather than two beside it; extra orange behind cutting board"
+  },
+  "img_57": {
+    "seen_kind": "orange",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 5,
+    "defects": "only one folded linen napkin instead of two"
+  },
+  "img_58": {
+    "seen_kind": "satsuma",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "slightly round golden-yellow fruit (borderline yellow mandarin/yuzu)"
+  },
+  "img_59": {
+    "seen_kind": "bowler hat",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_60": {
+    "seen_kind": "violin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_61": {
+    "seen_kind": "green orange",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "only one folded linen napkin instead of two; mottled green-to-yellow skin"
+  },
+  "img_62": {
+    "seen_kind": "mandarin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_63": {
+    "seen_kind": "stone arch bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  }
+}

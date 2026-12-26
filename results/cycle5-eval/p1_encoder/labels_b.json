@@ -1,0 +1,1878 @@
+{
+  "0_0": {
+    "Garden rake": [
+      "V",
+      "rake"
+    ],
+    "Gardening trowel": [
+      "V",
+      "trowel"
+    ],
+    "Garden Knife": [
+      "V",
+      "garden knife"
+    ],
+    "Garden spade": [
+      "V",
+      "spade"
+    ],
+    "Pruner": [
+      "V",
+      "pruners"
+    ],
+    "Garden knife": [
+      "V",
+      "garden knife"
+    ],
+    "Gardener\u2019s pruners": [
+      "V",
+      "pruners"
+    ],
+    "Garden trowel": [
+      "V",
+      "trowel"
+    ],
+    "Garden shear": [
+      "V",
+      "garden shears"
+    ],
+    "Garden hoe": [
+      "V",
+      "hoe"
+    ],
+    "Garden dibber": [
+      "V",
+      "dibber"
+    ],
+    "Trowel": [
+      "V",
+      "trowel"
+    ],
+    "Garden Spade": [
+      "V",
+      "spade"
+    ],
+    "Garden fork": [
+      "V",
+      "garden fork"
+    ],
+    "Garden ruler": [
+      "V",
+      "garden ruler"
+    ],
+    "Garden clamshell": [
+      "U",
+      "garden clamshell"
+    ],
+    "Garden clamshell digger": [
+      "V",
+      "post-hole digger"
+    ]
+  },
+  "1_0": {
+    "Silver Dollar Fish": [
+      "V",
+      "silver dollar"
+    ],
+    "Golden Orfe": [
+      "V",
+      "golden orfe"
+    ],
+    "Betta Splendens": [
+      "V",
+      "betta"
+    ],
+    "Redstripe Tetra": [
+      "V",
+      "redstripe tetra"
+    ],
+    "White Cloud Mountain Minnow": [
+      "V",
+      "white cloud mountain minnow"
+    ],
+    "Siamese fighting fish": [
+      "V",
+      "betta"
+    ],
+    "American Flag Fish": [
+      "V",
+      "american flagfish"
+    ],
+    "Betta fish": [
+      "V",
+      "betta"
+    ],
+    "Mudpuppy": [
+      "W",
+      "mudpuppy"
+    ],
+    "Flowerhorn": [
+      "V",
+      "flowerhorn"
+    ],
+    "Bristlenose Pleco": [
+      "V",
+      "bristlenose pleco"
+    ],
+    "Bronze Corydoras": [
+      "V",
+      "bronze corydoras"
+    ],
+    "Zebra Danio": [
+      "V",
+      "zebra danio"
+    ],
+    "Oranda": [
+      "V",
+      "oranda"
+    ],
+    "Bluegill": [
+      "V",
+      "bluegill"
+    ],
+    "Black Ghost Knifefish": [
+      "V",
+      "black ghost knifefish"
+    ]
+  },
+  "2_0": {
+    "Triangle": [
+      "V",
+      "triangle"
+    ],
+    "Concert snare drum": [
+      "V",
+      "snare drum"
+    ],
+    "Tenor drum": [
+      "V",
+      "tenor drum"
+    ],
+    "Frame drum": [
+      "V",
+      "frame drum"
+    ],
+    "Bass Drum": [
+      "V",
+      "bass drum"
+    ],
+    "Tambourine": [
+      "V",
+      "tambourine"
+    ],
+    "Surdo drum": [
+      "V",
+      "surdo"
+    ],
+    "Gong": [
+      "V",
+      "gong"
+    ],
+    "Unknown drum": [
+      "U",
+      "unknown drum"
+    ],
+    "Cowbell": [
+      "V",
+      "cowbell"
+    ],
+    "Conga drum": [
+      "V",
+      "conga"
+    ],
+    "Timpani": [
+      "V",
+      "timpani"
+    ],
+    "African djembe": [
+      "V",
+      "djembe"
+    ],
+    "Tabla": [
+      "V",
+      "tabla"
+    ]
+  },
+  "3_0": {
+    "Boonet": [
+      "U",
+      "bonnet"
+    ],
+    "Tweed hat": [
+      "G",
+      "tweed hat"
+    ],
+    "Top hat": [
+      "V",
+      "top hat"
+    ],
+    "Boater hat": [
+      "V",
+      "boater"
+    ],
+    "Cabbatt hat": [
+      "U",
+      "cabbatt hat"
+    ],
+    "Beret": [
+      "V",
+      "beret"
+    ],
+    "Bucket Hat": [
+      "V",
+      "bucket hat"
+    ],
+    "Cabbaret hat": [
+      "U",
+      "cabaret hat"
+    ],
+    "Cornfield Hat": [
+      "U",
+      "cornfield hat"
+    ],
+    "Sunbonnet": [
+      "V",
+      "sunbonnet"
+    ],
+    "Fedora": [
+      "V",
+      "fedora"
+    ],
+    "Trilby": [
+      "V",
+      "trilby"
+    ],
+    "Trilby hat": [
+      "V",
+      "trilby"
+    ],
+    "Bowler hat": [
+      "V",
+      "bowler"
+    ]
+  },
+  "4_0": {
+    "Bitter orange": [
+      "V",
+      "bitter orange"
+    ],
+    "Pomelo": [
+      "V",
+      "pomelo"
+    ],
+    "Peach lime": [
+      "U",
+      "peach lime"
+    ],
+    "Satsuma mandarin": [
+      "V",
+      "satsuma"
+    ],
+    "Citron": [
+      "V",
+      "citron"
+    ],
+    "Kumquat": [
+      "V",
+      "kumquat"
+    ],
+    "Lemon": [
+      "V",
+      "lemon"
+    ],
+    "Kiwano": [
+      "W",
+      "kiwano"
+    ],
+    "lemon": [
+      "V",
+      "lemon"
+    ],
+    "Calamondin": [
+      "V",
+      "calamondin"
+    ],
+    "Mandarin orange": [
+      "V",
+      "mandarin"
+    ],
+    "Kaffir lime": [
+      "V",
+      "kaffir lime"
+    ],
+    "Clementine": [
+      "V",
+      "clementine"
+    ],
+    "Pink grapefruit": [
+      "V",
+      "pink grapefruit"
+    ],
+    "Orange": [
+      "V",
+      "orange"
+    ],
+    "Kiwifruit": [
+      "W",
+      "kiwifruit"
+    ],
+    "Blood orange": [
+      "V",
+      "blood orange"
+    ],
+    "Fortunella marginata": [
+      "U",
+      "kumquat"
+    ]
+  },
+  "5_0": {
+    "Settlers of Catan": [
+      "W",
+      "catan"
+    ],
+    "Mao Mao": [
+      "W",
+      "mao mao"
+    ],
+    "Parcheesi": [
+      "W",
+      "parcheesi"
+    ],
+    "Patchwork Dungeon": [
+      "U",
+      "patchwork dungeon"
+    ],
+    "Risk": [
+      "W",
+      "risk"
+    ],
+    "Monopoly": [
+      "W",
+      "monopoly"
+    ],
+    "Chess": [
+      "V",
+      "chess"
+    ],
+    "Cascadia": [
+      "W",
+      "cascadia"
+    ],
+    "Pente": [
+      "W",
+      "pente"
+    ],
+    "Scrabble": [
+      "W",
+      "scrabble"
+    ],
+    "Candy Land": [
+      "W",
+      "candy land"
+    ],
+    "Pandemic": [
+      "W",
+      "pandemic"
+    ],
+    "Ticket to Ride": [
+      "W",
+      "ticket to ride"
+    ],
+    "Catan": [
+      "W",
+      "catan"
+    ],
+    "Mens\u2019 Board Game: Go Fish": [
+      "U",
+      "go fish"
+    ],
+    "Checkers": [
+      "V",
+      "checkers"
+    ],
+    "Carcassonne": [
+      "W",
+      "carcassonne"
+    ]
+  },
+  "6_0": {
+    "Ground Nutmeg": [
+      "V",
+      "nutmeg"
+    ],
+    "Paprika": [
+      "V",
+      "paprika"
+    ],
+    "Ground Ginger": [
+      "V",
+      "ginger"
+    ],
+    "Mustard Seed": [
+      "V",
+      "mustard seed"
+    ],
+    "Black Pepper": [
+      "V",
+      "black pepper"
+    ],
+    "Cloves": [
+      "V",
+      "cloves"
+    ],
+    "Cayenne Pepper": [
+      "V",
+      "cayenne pepper"
+    ],
+    "Turmeric": [
+      "V",
+      "turmeric"
+    ],
+    "Garlic Powder": [
+      "V",
+      "garlic powder"
+    ],
+    "Cinnamon": [
+      "V",
+      "cinnamon"
+    ],
+    "Dried Thyme": [
+      "V",
+      "thyme"
+    ],
+    "Sumac": [
+      "V",
+      "sumac"
+    ],
+    "Cumin": [
+      "V",
+      "cumin"
+    ],
+    "Nutmeg": [
+      "V",
+      "nutmeg"
+    ]
+  },
+  "7_0": {
+    "Cobblestone arch bridge": [
+      "V",
+      "cobblestone arch bridge"
+    ],
+    "Loggia Bridge": [
+      "V",
+      "loggia bridge"
+    ],
+    "Corrugated iron bridge": [
+      "W",
+      "corrugated iron bridge"
+    ],
+    "Corrugated Iron Bridge": [
+      "W",
+      "corrugated iron bridge"
+    ],
+    "Architectural truss bridge": [
+      "G",
+      "truss bridge"
+    ],
+    "wrought iron pedestrian bridge": [
+      "V",
+      "wrought iron pedestrian bridge"
+    ],
+    "Stone arch bridge": [
+      "V",
+      "stone arch bridge"
+    ],
+    "Deck Bridge": [
+      "G",
+      "deck bridge"
+    ],
+    "Stone Segmental Arch Bridge": [
+      "V",
+      "stone segmental arch bridge"
+    ],
+    "Bentley Bridge": [
+      "U",
+      "bentley bridge"
+    ],
+    "Timber arch bridge": [
+      "V",
+      "timber arch bridge"
+    ],
+    "Timber truss bridge": [
+      "V",
+      "timber truss bridge"
+    ],
+    "Copper alloy bridge": [
+      "U",
+      "copper alloy bridge"
+    ],
+    "Iron truss bridge": [
+      "V",
+      "iron truss bridge"
+    ],
+    "Whitewashed Wooden Beam Bridge": [
+      "V",
+      "wooden beam bridge"
+    ],
+    "Stone masonry bridge": [
+      "G",
+      "stone masonry bridge"
+    ],
+    "Paved Bridge": [
+      "G",
+      "paved bridge"
+    ],
+    "Stone tied-arc bridge": [
+      "U",
+      "stone tied-arch bridge"
+    ],
+    "Drawbridge": [
+      "V",
+      "drawbridge"
+    ],
+    "Iron bridge": [
+      "G",
+      "iron bridge"
+    ],
+    "Bellarmine bridge": [
+      "U",
+      "bellarmine bridge"
+    ],
+    "Cantilever bridge": [
+      "V",
+      "cantilever bridge"
+    ],
+    "Iron\u6841\u6865": [
+      "U",
+      "iron truss bridge"
+    ],
+    "Belltower bridge": [
+      "U",
+      "belltower bridge"
+    ],
+    "Wooden\u6841\u6865": [
+      "U",
+      "timber truss bridge"
+    ],
+    "Wooden beam bridge": [
+      "V",
+      "wooden beam bridge"
+    ],
+    "Corbelled arch bridge": [
+      "V",
+      "corbelled arch bridge"
+    ],
+    "Wooden trestle bridge": [
+      "V",
+      "wooden trestle bridge"
+    ]
+  },
+  "8_0": {
+    "Dulcimer": [
+      "W",
+      "dulcimer"
+    ],
+    "Mandolin": [
+      "W",
+      "mandolin"
+    ],
+    "Guitar": [
+      "W",
+      "guitar"
+    ],
+    "Lute": [
+      "W",
+      "lute"
+    ],
+    "Cittern": [
+      "W",
+      "cittern"
+    ],
+    "Contrabass": [
+      "C",
+      "double bass"
+    ],
+    "Viola": [
+      "V",
+      "viola"
+    ],
+    "Guaranteed Violin": [
+      "U",
+      "violin"
+    ],
+    "Violin": [
+      "V",
+      "violin"
+    ],
+    "Chromatic violin": [
+      "U",
+      "chromatic violin"
+    ],
+    "Violincello": [
+      "U",
+      "cello"
+    ],
+    "Chordophone": [
+      "G",
+      "chordophone"
+    ],
+    "Contrabass violin": [
+      "C",
+      "double bass"
+    ],
+    "Cello": [
+      "V",
+      "cello"
+    ],
+    "Bass viol": [
+      "W",
+      "bass viol"
+    ],
+    "Banjo": [
+      "W",
+      "banjo"
+    ]
+  },
+  "9_0": {
+    "Calamondin": [
+      "V",
+      "calamondin"
+    ],
+    "Blood Orange": [
+      "W",
+      "blood orange"
+    ],
+    "Lemon.": [
+      "W",
+      "lemon"
+    ],
+    "Tangerine": [
+      "V",
+      "tangerine"
+    ],
+    "Orange": [
+      "W",
+      "orange"
+    ],
+    "Clementine": [
+      "V",
+      "clementine"
+    ],
+    "Key lime": [
+      "W",
+      "key lime"
+    ],
+    "Lime": [
+      "W",
+      "lime"
+    ],
+    "Fortunella marginalis": [
+      "U",
+      "fortunella marginalis"
+    ],
+    "Citron": [
+      "W",
+      "citron"
+    ],
+    "Satsuma mandarin": [
+      "V",
+      "satsuma"
+    ],
+    "Pomelo": [
+      "W",
+      "pomelo"
+    ],
+    "Bergamot": [
+      "W",
+      "bergamot"
+    ],
+    "Kumquat": [
+      "W",
+      "kumquat"
+    ],
+    "Lemon": [
+      "W",
+      "lemon"
+    ],
+    "Pink Grapefruit": [
+      "W",
+      "pink grapefruit"
+    ],
+    "Navel orange": [
+      "W",
+      "navel orange"
+    ],
+    "Blood orange": [
+      "W",
+      "blood orange"
+    ]
+  },
+  "10_0": {
+    "Penne": [
+      "V",
+      "penne"
+    ],
+    "Tagliatelle": [
+      "V",
+      "tagliatelle"
+    ],
+    "Taglierini": [
+      "V",
+      "tagliolini"
+    ],
+    "Coppa": [
+      "W",
+      "coppa"
+    ],
+    "Pappardelle": [
+      "V",
+      "pappardelle"
+    ],
+    "Farfalle": [
+      "V",
+      "farfalle"
+    ],
+    "Fettuccine": [
+      "V",
+      "fettuccine"
+    ],
+    "Fusilli": [
+      "V",
+      "fusilli"
+    ],
+    "Fusillini": [
+      "V",
+      "fusillini"
+    ],
+    "Spaghetti": [
+      "V",
+      "spaghetti"
+    ],
+    "Tagliolini": [
+      "V",
+      "tagliolini"
+    ],
+    "Ravioli": [
+      "V",
+      "ravioli"
+    ],
+    "Linguine": [
+      "V",
+      "linguine"
+    ]
+  },
+  "11_0": {
+    "Leica IIIA": [
+      "V",
+      "leica iiia"
+    ],
+    "Kodak Brownie": [
+      "V",
+      "kodak brownie"
+    ],
+    "Canon AE-1": [
+      "V",
+      "canon ae-1"
+    ],
+    "Mamiya 645": [
+      "V",
+      "mamiya 645"
+    ],
+    "Mamiya RZ67": [
+      "V",
+      "mamiya rz67"
+    ],
+    "Pentax ME Super": [
+      "V",
+      "pentax me super"
+    ],
+    "Yashica T4": [
+      "V",
+      "yashica t4"
+    ],
+    "Voigtlander Vitessa": [
+      "V",
+      "voigtlander vitessa"
+    ],
+    "Fujica GX-1": [
+      "U",
+      "fujica gx-1"
+    ],
+    "Pentax 6x7": [
+      "V",
+      "pentax 6x7"
+    ],
+    "Rolleiflex": [
+      "V",
+      "rolleiflex"
+    ],
+    "Voigtlander Vitton I": [
+      "U",
+      "voigtlander vitton i"
+    ],
+    "Nikon F": [
+      "V",
+      "nikon f"
+    ],
+    "Contax T2": [
+      "V",
+      "contax t2"
+    ],
+    "Minolta X-100": [
+      "U",
+      "minolta x-100"
+    ],
+    "Yashica MZ-10": [
+      "U",
+      "yashica mz-10"
+    ],
+    "RCA 1000": [
+      "U",
+      "rca 1000"
+    ]
+  },
+  "12_0": {
+    "Ketch": [
+      "V",
+      "ketch"
+    ],
+    "Whaling skiff": [
+      "V",
+      "whaling skiff"
+    ],
+    "Clam digger": [
+      "W",
+      "clam digger"
+    ],
+    "Yawl": [
+      "V",
+      "yawl"
+    ],
+    "Rigged Cutter": [
+      "V",
+      "cutter"
+    ],
+    "Cutter": [
+      "V",
+      "cutter"
+    ],
+    "Schooner": [
+      "V",
+      "schooner"
+    ],
+    "Whaler": [
+      "V",
+      "whaler"
+    ],
+    "Gaff cutter": [
+      "V",
+      "gaff cutter"
+    ],
+    "Gulet": [
+      "V",
+      "gulet"
+    ],
+    "Fisher smack": [
+      "V",
+      "fishing smack"
+    ],
+    "Sloop": [
+      "V",
+      "sloop"
+    ],
+    "Brig": [
+      "V",
+      "brig"
+    ],
+    "Fishing smack": [
+      "V",
+      "fishing smack"
+    ],
+    "Clipper": [
+      "V",
+      "clipper"
+    ]
+  },
+  "13_0": {
+    "Coral": [
+      "W",
+      "coral"
+    ],
+    "Emerald": [
+      "V",
+      "emerald"
+    ],
+    "Sapphire": [
+      "V",
+      "sapphire"
+    ],
+    "Alexandrite": [
+      "V",
+      "alexandrite"
+    ],
+    "Amethyst": [
+      "V",
+      "amethyst"
+    ],
+    "Carnelian": [
+      "W",
+      "carnelian"
+    ],
+    "Citrine": [
+      "V",
+      "citrine"
+    ],
+    "Aquamarine": [
+      "V",
+      "aquamarine"
+    ],
+    "Tourmaline": [
+      "V",
+      "tourmaline"
+    ],
+    "Ruby": [
+      "V",
+      "ruby"
+    ],
+    "Topaz": [
+      "V",
+      "topaz"
+    ]
+  },
+  "14_0": {
+    "\u00c9poisses": [
+      "V",
+      "epoisses"
+    ],
+    "Castello": [
+      "W",
+      "castello"
+    ],
+    "Caerphilly": [
+      "V",
+      "caerphilly"
+    ],
+    "Pecorino Romano": [
+      "V",
+      "pecorino romano"
+    ],
+    "Roquefort": [
+      "V",
+      "roquefort"
+    ],
+    "Comt\u00e9": [
+      "V",
+      "comte"
+    ],
+    "Rocamadour": [
+      "W",
+      "rocamadour"
+    ],
+    "Morbier": [
+      "V",
+      "morbier"
+    ],
+    "T\u00eate de Moine": [
+      "V",
+      "tete de moine"
+    ],
+    "Raclette": [
+      "V",
+      "raclette"
+    ],
+    "Brie de Meaux": [
+      "V",
+      "brie de meaux"
+    ],
+    "Manchego": [
+      "V",
+      "manchego"
+    ],
+    "Tomme de Savoie": [
+      "V",
+      "tomme de savoie"
+    ],
+    "Boursin": [
+      "W",
+      "boursin"
+    ],
+    "Brie": [
+      "G",
+      "brie"
+    ],
+    "Aged Gorgonzola": [
+      "V",
+      "gorgonzola"
+    ],
+    "Leicester cheese": [
+      "V",
+      "red leicester"
+    ],
+    "Tomme d'Albe": [
+      "U",
+      "tomme d'albe"
+    ],
+    "P\u00e9rigord Noir": [
+      "W",
+      "perigord noir"
+    ],
+    "Fourme d'Abondance": [
+      "U",
+      "fourme d'abondance"
+    ]
+  },
+  "15_0": {
+    "Karakuri ningy\u014d": [
+      "V",
+      "karakuri ningyo"
+    ],
+    "Tessen": [
+      "V",
+      "tessen"
+    ],
+    "Koban": [
+      "W",
+      "koban"
+    ],
+    "Wagashi container": [
+      "G",
+      "wagashi container"
+    ],
+    "Shoji screen": [
+      "C",
+      "shoji screen"
+    ],
+    "Furin": [
+      "V",
+      "furin"
+    ],
+    "Sh\u014dji screen": [
+      "C",
+      "shoji screen"
+    ],
+    "Washi paper scroll": [
+      "V",
+      "washi scroll"
+    ],
+    "Washi paper screen": [
+      "C",
+      "washi screen"
+    ],
+    "Washi screen": [
+      "C",
+      "washi screen"
+    ],
+    "Y\u016bzen-e screen": [
+      "U",
+      "yuzen-e screen"
+    ],
+    "Sh\u014dg\u016b": [
+      "W",
+      "shogu"
+    ],
+    "Washi paper bookmark": [
+      "W",
+      "washi bookmark"
+    ],
+    "Bonsai figurine": [
+      "U",
+      "bonsai figurine"
+    ],
+    "Tateyama chime": [
+      "U",
+      "tateyama chime"
+    ],
+    "Kamakura-iri": [
+      "U",
+      "kamakura-iri"
+    ],
+    "Kanzashi": [
+      "V",
+      "kanzashi"
+    ],
+    "Kite-themed folding screen": [
+      "C",
+      "folding screen"
+    ],
+    "Furoshiki": [
+      "V",
+      "furoshiki"
+    ],
+    "Shoin screen": [
+      "C",
+      "shoin screen"
+    ],
+    "Tateyama Wood Chime": [
+      "U",
+      "tateyama chime"
+    ],
+    "Kadomatsu": [
+      "C",
+      "kadomatsu"
+    ],
+    "Kokeshi": [
+      "V",
+      "kokeshi"
+    ],
+    "Wooden clock": [
+      "W",
+      "wooden clock"
+    ],
+    "Washi scroll": [
+      "V",
+      "washi scroll"
+    ],
+    "Kesa": [
+      "V",
+      "kesa"
+    ],
+    "Folding fan": [
+      "G",
+      "folding fan"
+    ],
+    "Kumiko": [
+      "V",
+      "kumiko"
+    ]
+  },
+  "16_0": {
+    "Mellophone": [
+      "V",
+      "mellophone"
+    ],
+    "French horn": [
+      "V",
+      "french horn"
+    ],
+    "Basset horn": [
+      "W",
+      "basset horn"
+    ],
+    "Tenor horn": [
+      "V",
+      "tenor horn"
+    ],
+    "Piccolo trumpet": [
+      "V",
+      "piccolo trumpet"
+    ],
+    "Baritone horn": [
+      "V",
+      "baritone horn"
+    ],
+    "Valved trombone": [
+      "V",
+      "valve trombone"
+    ],
+    "Tuba": [
+      "V",
+      "tuba"
+    ],
+    "F hautboy": [
+      "W",
+      "f hautboy"
+    ],
+    "Valved tuba": [
+      "V",
+      "tuba"
+    ],
+    "Alto horn": [
+      "V",
+      "tenor horn"
+    ],
+    "Trumpet": [
+      "V",
+      "trumpet"
+    ],
+    "Bugle": [
+      "W",
+      "bugle"
+    ],
+    "Trombone": [
+      "W",
+      "trombone"
+    ],
+    "Mute trumpet": [
+      "V",
+      "trumpet"
+    ],
+    "Cornet": [
+      "V",
+      "cornet"
+    ],
+    "Alto saxophone": [
+      "W",
+      "alto saxophone"
+    ]
+  },
+  "17_0": {
+    "Aubergineberry": [
+      "U",
+      "aubergineberry"
+    ],
+    "Coralberry": [
+      "W",
+      "coralberry"
+    ],
+    "Huckleberry": [
+      "V",
+      "huckleberry"
+    ],
+    "Ampelopsis breeding berry": [
+      "U",
+      "ampelopsis breeding berry"
+    ],
+    "Juniper berry": [
+      "W",
+      "juniper berry"
+    ],
+    "Cassis": [
+      "V",
+      "blackcurrant"
+    ],
+    "Cranberry": [
+      "W",
+      "cranberry"
+    ],
+    "Juneberry": [
+      "V",
+      "juneberry"
+    ],
+    "Gentian berry": [
+      "U",
+      "gentian berry"
+    ],
+    "Ampelopsidae berry": [
+      "U",
+      "ampelopsidae berry"
+    ],
+    "Ampelopsis": [
+      "W",
+      "ampelopsis"
+    ],
+    "Ampelopetalum berry": [
+      "U",
+      "ampelopetalum berry"
+    ],
+    "Callicarpa americana": [
+      "V",
+      "american beautyberry"
+    ],
+    "Aronia berry": [
+      "V",
+      "aronia berry"
+    ],
+    "Acerola berry": [
+      "W",
+      "acerola berry"
+    ],
+    "Grapes": [
+      "V",
+      "grape"
+    ],
+    "Blackcurrant": [
+      "V",
+      "blackcurrant"
+    ],
+    "Bilberry": [
+      "W",
+      "bilberry"
+    ],
+    "Blueberry": [
+      "V",
+      "blueberry"
+    ],
+    "Jostaberries": [
+      "V",
+      "jostaberry"
+    ]
+  },
+  "18_0": {
+    "Audemars Piguet Royal Oak": [
+      "V",
+      "audemars piguet royal oak"
+    ],
+    "Greubel Forsey": [
+      "W",
+      "greubel forsey"
+    ],
+    "Cordoba Vintage Wristwatch": [
+      "U",
+      "cordoba vintage wristwatch"
+    ],
+    "Greysault": [
+      "U",
+      "greysault"
+    ],
+    "Graham Searle": [
+      "U",
+      "graham searle"
+    ],
+    "A. Elgin Twin Six": [
+      "U",
+      "a. elgin twin six"
+    ],
+    "Ulysse Nardin Aqua Terra": [
+      "U",
+      "ulysse nardin aqua terra"
+    ],
+    "Montblanc StarWalker": [
+      "W",
+      "montblanc starwalker"
+    ],
+    "Ludwig Porsche Watch": [
+      "U",
+      "ludwig porsche watch"
+    ],
+    "Tiffany & Co. Chronograph": [
+      "V",
+      "tiffany & co. chronograph"
+    ],
+    "Greyschmidt Chronograph": [
+      "U",
+      "greyschmidt chronograph"
+    ],
+    "Rouge de la Marque": [
+      "U",
+      "rouge de la marque"
+    ],
+    "Cronograph wristwatch": [
+      "U",
+      "chronograph wristwatch"
+    ],
+    "Bulova Chronograph": [
+      "V",
+      "bulova chronograph"
+    ],
+    "Fisher & Porter ChronoStop": [
+      "U",
+      "fisher & porter chronostop"
+    ],
+    "Zenith El Primero": [
+      "V",
+      "zenith el primero"
+    ],
+    "Jacobsen": [
+      "W",
+      "jacobsen"
+    ],
+    "Omega Seamaster": [
+      "V",
+      "omega seamaster"
+    ],
+    "Nocturne": [
+      "U",
+      "nocturne"
+    ],
+    "Patek Philippe Calatrava": [
+      "V",
+      "patek philippe calatrava"
+    ],
+    "Navitimer": [
+      "V",
+      "breitling navitimer"
+    ],
+    "A. Elgin Auto-Datum": [
+      "U",
+      "a. elgin auto-datum"
+    ],
+    "John Herrmann Vintage Traveler\u2019s Watch": [
+      "U",
+      "john herrmann vintage traveler's watch"
+    ],
+    "Jaeger-LeCoultre Reverso": [
+      "V",
+      "jaeger-lecoultre reverso"
+    ],
+    "Bremont Tudor Deville": [
+      "U",
+      "bremont tudor deville"
+    ],
+    "IWC Mark XI": [
+      "V",
+      "iwc mark xi"
+    ],
+    "Omega Seamaster 300M": [
+      "V",
+      "omega seamaster 300m"
+    ],
+    "Bremont B15": [
+      "U",
+      "bremont b15"
+    ],
+    "Bremont B3": [
+      "U",
+      "bremont b3"
+    ],
+    "Teller's Watch": [
+      "U",
+      "teller's watch"
+    ],
+    "Omega Calibre 3213": [
+      "U",
+      "omega calibre 3213"
+    ],
+    "Breguet Marine": [
+      "V",
+      "breguet marine"
+    ],
+    "Grand Seiko SRPD003": [
+      "U",
+      "grand seiko srpd003"
+    ]
+  },
+  "18_1": {
+    "Pelikan ink pen": [
+      "V",
+      "pelikan fountain pen"
+    ],
+    "Parker 51": [
+      "V",
+      "parker 51"
+    ],
+    "Fountain pen": [
+      "V",
+      "fountain pen"
+    ],
+    "N & W Pen": [
+      "U",
+      "n & w pen"
+    ],
+    "Trijit Pen": [
+      "U",
+      "trijit pen"
+    ],
+    "Mont Blanc": [
+      "V",
+      "montblanc pen"
+    ],
+    "Stylograph pen": [
+      "V",
+      "stylograph pen"
+    ],
+    "Signet Pen": [
+      "U",
+      "signet pen"
+    ],
+    "Kaweco": [
+      "V",
+      "kaweco"
+    ],
+    "Faber-Castell Pitt Artist Pen": [
+      "W",
+      "faber-castell pitt artist pen"
+    ],
+    "Pelikan M400": [
+      "V",
+      "pelikan m400"
+    ],
+    "Dreyfus Pen": [
+      "U",
+      "dreyfus pen"
+    ],
+    "Noodler's Fountain Pen": [
+      "V",
+      "noodler's fountain pen"
+    ],
+    "Golden-tip dip pen": [
+      "V",
+      "dip pen"
+    ],
+    "Ticonderoga pen": [
+      "W",
+      "ticonderoga pen"
+    ],
+    "Cerutti Pen": [
+      "U",
+      "cerutti pen"
+    ],
+    "Parker Fountain Pen": [
+      "V",
+      "parker fountain pen"
+    ],
+    "Pelikan M800": [
+      "V",
+      "pelikan m800"
+    ],
+    "Goldpoint pen": [
+      "U",
+      "goldpoint pen"
+    ],
+    "Baltic dip pen": [
+      "U",
+      "baltic dip pen"
+    ],
+    "Fratelli Cucchi pencil pen": [
+      "U",
+      "fratelli cucchi pencil pen"
+    ],
+    "Silver-tipped Parker Tribute pen": [
+      "U",
+      "silver-tipped parker tribute pen"
+    ],
+    "Waterman Permanent Ink Fountain Pen": [
+      "V",
+      "waterman fountain pen"
+    ],
+    "Concord fountain pen": [
+      "V",
+      "concord pen"
+    ],
+    "Ballpoint pen": [
+      "V",
+      "ballpoint pen"
+    ],
+    "Waterman 14K Fountain Pen": [
+      "V",
+      "waterman fountain pen"
+    ],
+    "Sheaffer Speedwriter": [
+      "U",
+      "sheaffer speedwriter"
+    ],
+    "Parker fountain pen": [
+      "V",
+      "parker fountain pen"
+    ],
+    "Pelikan M nib pen": [
+      "V",
+      "pelikan fountain pen"
+    ],
+    "Parker Duofold": [
+      "V",
+      "parker duofold"
+    ],
+    "Waterman 500 fountain pen": [
+      "U",
+      "waterman 500 fountain pen"
+    ],
+    "Gold-ink Pen": [
+      "G",
+      "gold-ink pen"
+    ],
+    "Faber-Castell rollerball pen": [
+      "V",
+      "faber-castell rollerball pen"
+    ],
+    "Gold-filigree nib pen": [
+      "V",
+      "gold-filigree fountain pen"
+    ],
+    "Stabilo pen": [
+      "V",
+      "stabilo pen"
+    ],
+    "Waterman 5000": [
+      "U",
+      "waterman 5000"
+    ],
+    "St. Regis Writing Pen": [
+      "U",
+      "st. regis writing pen"
+    ],
+    "Concord pen": [
+      "V",
+      "concord pen"
+    ],
+    "Coverflow Pen": [
+      "U",
+      "coverflow pen"
+    ],
+    "Moleskine Pen": [
+      "W",
+      "moleskine pen"
+    ],
+    "Lefevre pen": [
+      "U",
+      "lefevre pen"
+    ],
+    "Festina Pen": [
+      "W",
+      "festina pen"
+    ],
+    "A quill pen": [
+      "V",
+      "quill pen"
+    ],
+    "Golden Traveler Pen": [
+      "U",
+      "golden traveler pen"
+    ]
+  },
+  "19_0": {
+    "Oval cameo vase": [
+      "G",
+      "oval cameo vase"
+    ],
+    "Rustic terracotta vase": [
+      "V",
+      "terracotta vase"
+    ],
+    "Terracotta vase": [
+      "V",
+      "terracotta vase"
+    ],
+    "Ovoid stoneware vase": [
+      "V",
+      "ovoid stoneware vase"
+    ],
+    "Ceramic vase with flared rim": [
+      "G",
+      "ceramic vase"
+    ],
+    "Cylindrical footed vase": [
+      "G",
+      "cylindrical footed vase"
+    ],
+    "Saltglaze vase": [
+      "V",
+      "saltglaze vase"
+    ],
+    "Bisque vase": [
+      "V",
+      "bisque vase"
+    ],
+    "Lavender-toned ceramic vase": [
+      "G",
+      "ceramic vase"
+    ],
+    "Oval ginger jar": [
+      "V",
+      "ginger jar"
+    ],
+    "Ceramic vase": [
+      "G",
+      "ceramic vase"
+    ],
+    "Grecian urn": [
+      "V",
+      "grecian urn"
+    ],
+    "Garden pot vase": [
+      "G",
+      "garden pot vase"
+    ],
+    "Staffordshire vase": [
+      "V",
+      "staffordshire vase"
+    ],
+    "Ovoid baluster vase": [
+      "V",
+      "baluster vase"
+    ],
+    "Wolverine vase": [
+      "U",
+      "wolverine vase"
+    ],
+    "Bone china vase": [
+      "V",
+      "bone china vase"
+    ],
+    "Wedgwood vase": [
+      "V",
+      "wedgwood vase"
+    ],
+    "Cylindrical ceramic vase": [
+      "G",
+      "ceramic vase"
+    ],
+    "Bulbous footed vase": [
+      "G",
+      "bulbous footed vase"
+    ],
+    "Rookes ceramic vase": [
+      "U",
+      "rookes ceramic vase"
+    ]
+  },
+  "19_1": {
+    "Wendt clock": [
+      "U",
+      "wendt clock"
+    ],
+    "Saxon clock": [
+      "U",
+      "saxon clock"
+    ],
+    "Antique mantel clock": [
+      "G",
+      "mantel clock"
+    ],
+    "Ercol Desk Clock": [
+      "U",
+      "ercol desk clock"
+    ],
+    "Oak Pendulum Clock": [
+      "V",
+      "oak pendulum clock"
+    ],
+    "Longcase Clock": [
+      "C",
+      "longcase clock"
+    ],
+    "B\u00fcro Uhr": [
+      "U",
+      "buro uhr"
+    ],
+    "Midcentury Scandinavian Desk Clock": [
+      "G",
+      "midcentury scandinavian desk clock"
+    ],
+    "Stork clock": [
+      "U",
+      "stork clock"
+    ],
+    "Artisan-Crafted Walnut Desk Clock": [
+      "G",
+      "walnut desk clock"
+    ],
+    "Hickory Clock": [
+      "G",
+      "hickory clock"
+    ],
+    "Analog Clock": [
+      "G",
+      "analog clock"
+    ],
+    "Georg Jensen Wood Clock": [
+      "U",
+      "georg jensen wood clock"
+    ],
+    "Ercol clock": [
+      "U",
+      "ercol desk clock"
+    ],
+    "Farrow & Ball Wooden Clock": [
+      "U",
+      "farrow & ball wooden clock"
+    ],
+    "Vintage Oak Pendulum Clock": [
+      "V",
+      "oak pendulum clock"
+    ],
+    "Stonestown Desk Clock": [
+      "U",
+      "stonestown desk clock"
+    ],
+    "Tissot": [
+      "W",
+      "tissot"
+    ],
+    "Antiquated Mantel-Uhr": [
+      "U",
+      "antiquated mantel-uhr"
+    ],
+    "Alden Wood Desk Clock": [
+      "U",
+      "alden wood desk clock"
+    ],
+    "Steinway Clock": [
+      "U",
+      "steinway clock"
+    ],
+    "Ludwig Clock": [
+      "U",
+      "ludwig clock"
+    ],
+    "Blauberg clock": [
+      "U",
+      "blauberg clock"
+    ],
+    "Ebonize Wood Clock": [
+      "U",
+      "ebonized wood clock"
+    ],
+    "Victorinox Wooden Desk Clock": [
+      "U",
+      "victorinox wooden desk clock"
+    ],
+    "Nuremberg Clock": [
+      "W",
+      "nuremberg clock"
+    ],
+    "Wichmann": [
+      "U",
+      "wichmann"
+    ],
+    "Mid-Century Modern Wooden Desk Clock": [
+      "G",
+      "mid-century modern wooden desk clock"
+    ],
+    "Gorner Uhr": [
+      "U",
+      "gorner uhr"
+    ],
+    "Retro Timber Clock": [
+      "G",
+      "wooden desk clock"
+    ],
+    "Regency-era wooden desk clock": [
+      "V",
+      "regency wooden desk clock"
+    ],
+    "Waldorf clock": [
+      "W",
+      "waldorf clock"
+    ],
+    "Walnut Wood Desktop Chronograph": [
+      "U",
+      "walnut wood desktop chronograph"
+    ],
+    "Severin Clock": [
+      "U",
+      "severin clock"
+    ],
+    "Mellerstain clock": [
+      "U",
+      "mellerstain clock"
+    ],
+    "Georg Jensen Wooden Desk Clock": [
+      "U",
+      "georg jensen wood clock"
+    ],
+    "Rudolph St\u00f6hr clock": [
+      "U",
+      "rudolph stohr clock"
+    ],
+    "Ebonized Walnut Desk Clock": [
+      "G",
+      "ebonized walnut desk clock"
+    ],
+    "Schleich Clock": [
+      "U",
+      "schleich clock"
+    ],
+    "Stibad clock": [
+      "U",
+      "stibad clock"
+    ],
+    "Lloyd's Clock": [
+      "U",
+      "lloyd's clock"
+    ],
+    "Bentwood Desk Clock": [
+      "V",
+      "bentwood desk clock"
+    ],
+    "Regina Uhr": [
+      "U",
+      "regina uhr"
+    ],
+    "Antique brass pendulum clock": [
+      "W",
+      "antique brass pendulum clock"
+    ],
+    "Analog Pendulum Clock": [
+      "G",
+      "analog pendulum clock"
+    ],
+    "Grandfather Clock": [
+      "C",
+      "longcase clock"
+    ],
+    "Rathenau Clock": [
+      "U",
+      "rathenau clock"
+    ]
+  }
+}
