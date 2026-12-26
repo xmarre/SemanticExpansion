@@ -1,0 +1,614 @@
+[
+ {
+  "category": "an easter food",
+  "name": "paska bread",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Paska_(bread)"
+ },
+ {
+  "category": "a sewing tool",
+  "name": "rotary cutter",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Rotary_cutter"
+ },
+ {
+  "category": "a sweater",
+  "name": "fair isle sweater",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Fair_Isle_(technique)"
+ },
+ {
+  "category": "a shoemaker's tool",
+  "name": "welt needle",
+  "supported": false,
+  "page": "",
+  "note": "no page that was opened names it"
+ },
+ {
+  "category": "a video game genre",
+  "name": "sports game",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_video_game_genres"
+ },
+ {
+  "category": "a hip hop dance move",
+  "name": "tutting",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_dances"
+ },
+ {
+  "category": "a pony breed",
+  "name": "fell pony",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_horse_breeds"
+ },
+ {
+  "category": "a seafood dish",
+  "name": "clams casino",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_seafood_dishes"
+ },
+ {
+  "category": "a blue cheese",
+  "name": "shropshire blue",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_blue_cheeses"
+ },
+ {
+  "category": "a gym exercise",
+  "name": "kettlebell swing",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Kettlebell"
+ },
+ {
+  "category": "a dry-cured or spanish sausage",
+  "name": "fuet",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_sausages"
+ },
+ {
+  "category": "a water insect",
+  "name": "mayfly nymph",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Mayfly"
+ },
+ {
+  "category": "a small outdoor building",
+  "name": "bird hide",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Bird_hide"
+ },
+ {
+  "category": "a thai dish",
+  "name": "tom kha gai",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_Thai_dishes"
+ },
+ {
+  "category": "a japanese mythical being",
+  "name": "yuki-onna",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Yuki-onna"
+ },
+ {
+  "category": "a boat equipment item",
+  "name": "ship's wheel",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Ship%27s_wheel"
+ },
+ {
+  "category": "an inland chinese dish",
+  "name": "biang biang noodles",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_Chinese_dishes"
+ },
+ {
+  "category": "a camera",
+  "name": "view camera",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/View_camera"
+ },
+ {
+  "category": "a crustacean",
+  "name": "harlequin shrimp",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Harlequin_shrimp"
+ },
+ {
+  "category": "a palm tree",
+  "name": "chilean wine palm",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Jubaea"
+ },
+ {
+  "category": "a middle eastern dish",
+  "name": "maqluba",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Maqluba",
+  "note": "title of a search result, page not opened"
+ },
+ {
+  "category": "a berry",
+  "name": "blackcurrant",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Blackcurrant"
+ },
+ {
+  "category": "a royal object",
+  "name": "state coach",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/State_coach"
+ },
+ {
+  "category": "a lock",
+  "name": "wheel clamp",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Wheel_clamp"
+ },
+ {
+  "category": "a blunt weapon",
+  "name": "nunchaku",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Nunchaku"
+ },
+ {
+  "category": "a dining or side table",
+  "name": "end table",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Table_(furniture)"
+ },
+ {
+  "category": "a lightning or electrical phenomenon",
+  "name": "positive giant",
+  "supported": false,
+  "page": "",
+  "note": "pages on lightning describe positive lightning, but not this name"
+ },
+ {
+  "category": "a towel or bath textile",
+  "name": "hooded baby towel",
+  "supported": true,
+  "page": "https://parachutehome.com/blog/baby-hooded-towel",
+  "note": "title of a search result, page not opened"
+ },
+ {
+  "category": "a structure on the coast",
+  "name": "tide mill",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Tide_mill",
+  "note": "title of a search result, page not opened"
+ },
+ {
+  "category": "a dolphin species",
+  "name": "risso's dolphin",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_cetaceans"
+ },
+ {
+  "category": "a desert cactus",
+  "name": "golden barrel",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Echinocactus_grusonii"
+ },
+ {
+  "category": "a goby or damselfish",
+  "name": "three-stripe damsel",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Dascyllus_aruanus",
+  "note": "title of a search result, page not opened"
+ },
+ {
+  "category": "a ladybug or leaf beetle",
+  "name": "harlequin ladybird",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Harmonia_axyridis"
+ },
+ {
+  "category": "an aquarium fish",
+  "name": "kuhli loach",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Kuhli_loach"
+ },
+ {
+  "category": "a children's party game",
+  "name": "apple bobbing",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Apple_bobbing"
+ },
+ {
+  "category": "an ale or stout",
+  "name": "brown ale",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Brown_ale"
+ },
+ {
+  "category": "a plucked string instrument",
+  "name": "theorbo",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Theorbo"
+ },
+ {
+  "category": "a german sausage",
+  "name": "weisswurst",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_sausages"
+ },
+ {
+  "category": "a rug",
+  "name": "sisal mat",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Sisal"
+ },
+ {
+  "category": "a fire safety device",
+  "name": "escape ladder",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Fire_escape"
+ },
+ {
+  "category": "a mask",
+  "name": "noh mask",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Noh"
+ },
+ {
+  "category": "a paper type",
+  "name": "washi",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Washi"
+ },
+ {
+  "category": "a bookbinding style",
+  "name": "perfect binding",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Bookbinding"
+ },
+ {
+  "category": "a military aircraft type",
+  "name": "early warning plane",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Airborne_early_warning_and_control"
+ },
+ {
+  "category": "a hard cheese",
+  "name": "beaufort",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Beaufort_cheese"
+ },
+ {
+  "category": "a low or special table",
+  "name": "kotatsu",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Hibachi"
+ },
+ {
+  "category": "a herbal infusion",
+  "name": "lemon balm tea",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Herbal_tea"
+ },
+ {
+  "category": "a tortoise",
+  "name": "red-footed tortoise",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Red-footed_tortoise"
+ },
+ {
+  "category": "a makeup tool",
+  "name": "blending brush",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Makeup_brush"
+ },
+ {
+  "category": "a small aquarium schooling fish",
+  "name": "white cloud minnow",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/White_Cloud_Mountain_minnow"
+ },
+ {
+  "category": "a star type",
+  "name": "protostar",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Protostar"
+ },
+ {
+  "category": "a chinese mythical creature",
+  "name": "xiezhi",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Xiezhi"
+ },
+ {
+  "category": "a dumpling",
+  "name": "xiaolongbao",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_Chinese_dishes"
+ },
+ {
+  "category": "a pakistani or bengali dish",
+  "name": "shorshe ilish",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Shorshe_ilish"
+ },
+ {
+  "category": "a fairy tale character",
+  "name": "snow queen",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/The_Snow_Queen"
+ },
+ {
+  "category": "a gem setting",
+  "name": "tension setting",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Tension_ring",
+  "note": "title of a search result, page not opened"
+ },
+ {
+  "category": "a scenery element",
+  "name": "wagon stage",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Scenery_wagon",
+  "note": "title of a search result, page not opened"
+ },
+ {
+  "category": "a body decoration",
+  "name": "lip plate",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Lip_plate"
+ },
+ {
+  "category": "an emblem",
+  "name": "national emblem",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/National_emblem"
+ },
+ {
+  "category": "a dolphin species",
+  "name": "white-beaked dolphin",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_cetaceans"
+ },
+ {
+  "category": "a pony breed",
+  "name": "highland pony",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_horse_breeds"
+ },
+ {
+  "category": "a hairdresser's item",
+  "name": "barber pole",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Barber%27s_pole"
+ },
+ {
+  "category": "a victorian object",
+  "name": "penny farthing",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Penny-farthing"
+ },
+ {
+  "category": "a baking tool",
+  "name": "proofing basket",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Banneton"
+ },
+ {
+  "category": "a judo or wrestling move",
+  "name": "single-leg takedown",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Takedown_(grappling)"
+ },
+ {
+  "category": "a riding toy",
+  "name": "electric ride-on car",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Power_Wheels"
+ },
+ {
+  "category": "a cat coat pattern",
+  "name": "colorpoint",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Cat_coat_genetics"
+ },
+ {
+  "category": "a wild canine",
+  "name": "golden jackal",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Jackal"
+ },
+ {
+  "category": "a latin american musical instrument",
+  "name": "cajon",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_percussion_instruments"
+ },
+ {
+  "category": "a plumbing part",
+  "name": "gate valve",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Gate_valve"
+ },
+ {
+  "category": "an old communication object",
+  "name": "wax-sealed letter",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Sealing_wax"
+ },
+ {
+  "category": "an inland chinese dish",
+  "name": "kung pao chicken",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_Chinese_dishes"
+ },
+ {
+  "category": "an airplane",
+  "name": "ultralight",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Ultralight_aviation"
+ },
+ {
+  "category": "a virus",
+  "name": "influenza virus",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Orthomyxoviridae"
+ },
+ {
+  "category": "a north african dish",
+  "name": "ful medames",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_Middle_Eastern_dishes"
+ },
+ {
+  "category": "a spoon",
+  "name": "absinthe spoon",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Absinthiana"
+ },
+ {
+  "category": "a roof",
+  "name": "conical roof",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_roof_shapes"
+ },
+ {
+  "category": "a small frog species",
+  "name": "red-eyed tree frog",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Agalychnis_callidryas"
+ },
+ {
+  "category": "a reef butterfly or angelfish",
+  "name": "queen angelfish",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Queen_angelfish"
+ },
+ {
+  "category": "an old household gadget",
+  "name": "foot warmer",
+  "supported": true,
+  "page": "https://www.thehenryford.org/collections/explore/artifact/166772",
+  "note": "title of a search result, page not opened"
+ },
+ {
+  "category": "a stage of life",
+  "name": "expectant mother",
+  "supported": false,
+  "page": "",
+  "note": "everyday phrase; no page opened"
+ },
+ {
+  "category": "an african bush animal",
+  "name": "banded mongoose",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Banded_mongoose"
+ },
+ {
+  "category": "a hair styling tool",
+  "name": "hair clippers",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Hair_clipper"
+ },
+ {
+  "category": "a mustard or hot sauce",
+  "name": "peri-peri sauce",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Peri-peri"
+ },
+ {
+  "category": "a hospital item",
+  "name": "arm sling",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Sling_(medicine)"
+ },
+ {
+  "category": "a robot type",
+  "name": "industrial robot arm",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Industrial_robot"
+ },
+ {
+  "category": "a chemistry demonstration",
+  "name": "traffic light reaction",
+  "supported": true,
+  "page": "https://chem.libretexts.org/Courses/University_of_California_Davis/UCDemos/Traffic_Light_Reaction",
+  "note": "title of a search result, page not opened"
+ },
+ {
+  "category": "a makeup product",
+  "name": "setting spray",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Setting_spray"
+ },
+ {
+  "category": "a north indian dish",
+  "name": "rajma",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_Indian_dishes"
+ },
+ {
+  "category": "a middle eastern dish",
+  "name": "kofta",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Kofta"
+ },
+ {
+  "category": "a longhorn or jewel beetle",
+  "name": "golden buprestid",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Buprestis_aurulenta",
+  "note": "title of a search result, page not opened"
+ },
+ {
+  "category": "a gym exercise",
+  "name": "leg press",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_weight_training_exercises"
+ },
+ {
+  "category": "a russian or ukrainian dish",
+  "name": "varenyky",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Varenyky"
+ },
+ {
+  "category": "a coffee maker",
+  "name": "pod machine",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Single-serve_coffee_container"
+ },
+ {
+  "category": "a road safety device",
+  "name": "stop line",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/Road_surface_marking"
+ },
+ {
+  "category": "a goat breed",
+  "name": "nigerian dwarf",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_goat_breeds"
+ },
+ {
+  "category": "a dolphin species",
+  "name": "baiji",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_cetaceans"
+ },
+ {
+  "category": "an otter or mink",
+  "name": "giant otter",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_mustelids"
+ },
+ {
+  "category": "an indian musical instrument",
+  "name": "mridangam",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_percussion_instruments"
+ },
+ {
+  "category": "a blue cheese",
+  "name": "valdeon",
+  "supported": true,
+  "page": "https://en.wikipedia.org/wiki/List_of_blue_cheeses"
+ }
+]

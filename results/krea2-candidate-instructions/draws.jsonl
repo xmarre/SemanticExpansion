@@ -1,0 +1,880 @@
+{"kind": "instructions", "prompt": 0, "arm": "base", "place": 0, "answer": "Wooden pest control trap", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "base", "place": 1, "answer": "Electrostatic pest repeller", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "base", "place": 2, "answer": "Natural pest deterrent spray", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "base", "place": 3, "answer": "Bait trap with sticky glue", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "base", "place": 4, "answer": "Cedar pest collar", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "base", "place": 5, "answer": "Citrus essential oil pest control sprays", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "base", "place": 6, "answer": "Diatomaceous earth pest control powder", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "base", "place": 7, "answer": "Electronically controlled pest monitor", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "one branch", "place": 0, "answer": "Wooden pest control trap", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "one branch", "place": 1, "answer": "Electrostatic pest repeller", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "one branch", "place": 2, "answer": "Natural pest deterrent spray", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "one branch", "place": 3, "answer": "Bait station", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "one branch", "place": 4, "answer": "Traps for rodents", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "one branch", "place": 5, "answer": "Citrus-based pest repellent spray", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "one branch", "place": 6, "answer": "Diatomaceous earth dispenser", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "one branch", "place": 7, "answer": "Pest control glue trap", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "no wish", "place": 0, "answer": "No-see-um killer", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "no wish", "place": 1, "answer": "Ant trap", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "no wish", "place": 2, "answer": "Rodent trap", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "no wish", "place": 3, "answer": "Flea trap", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "no wish", "place": 4, "answer": "Termite bait station", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "no wish", "place": 5, "answer": "Flea collars", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "no wish", "place": 6, "answer": "Spray bottle", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "no wish", "place": 7, "answer": "Pest control glue trap", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "swap", "place": 0, "answer": "Wooden pest control spray bottle", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "swap", "place": 1, "answer": "Clay pest control jar", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "swap", "place": 2, "answer": "Metal pest control spray bottle", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "swap", "place": 3, "answer": "Plastic pest control spray bottle", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "swap", "place": 4, "answer": "Glass pest control spray bottle", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "swap", "place": 5, "answer": "Metal pest control jar", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "swap", "place": 6, "answer": "Wooden pest control spray bottle", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "swap", "place": 7, "answer": "Wooden pest control brush", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "swap, one branch", "place": 0, "answer": "Wooden pest control trap", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "swap, one branch", "place": 1, "answer": "Insecticide spray bottle", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "swap, one branch", "place": 2, "answer": "Wooden pest control trap", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "swap, one branch", "place": 3, "answer": "Pest control bait station", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "swap, one branch", "place": 4, "answer": "Pest control collar", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "swap, one branch", "place": 5, "answer": "Pest control vacuum cleaner", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "swap, one branch", "place": 6, "answer": "Pest control glue trap", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "swap, one branch", "place": 7, "answer": "Pest control fly trap", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "known", "place": 0, "answer": "Anticide", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "known", "place": 1, "answer": "Insecticide", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "known", "place": 2, "answer": "Rodent Trap", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "known", "place": 3, "answer": "Dustpan", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "known", "place": 4, "answer": "", "unfinished": true}
+{"kind": "instructions", "prompt": 0, "arm": "known", "place": 5, "answer": "Flea collars", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "known", "place": 6, "answer": "Termite Barrier", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "known", "place": 7, "answer": "Mouse Trap", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "base, nothing excluded", "place": 1, "answer": "Bottle of insecticide", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "base, nothing excluded", "place": 2, "answer": "Wooden pest spray bottle", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "base, nothing excluded", "place": 3, "answer": "Bait dispenser", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "base, nothing excluded", "place": 4, "answer": "Traps & baits for insects", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "base, nothing excluded", "place": 5, "answer": "Fleamite", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "base, nothing excluded", "place": 6, "answer": "Spray bottle", "unfinished": false}
+{"kind": "instructions", "prompt": 0, "arm": "base, nothing excluded", "place": 7, "answer": "Mouse trap", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "base", "place": 0, "answer": "Cello", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "base", "place": 1, "answer": "Lute", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "base", "place": 2, "answer": "Banjo", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "base", "place": 3, "answer": "Viola", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "base", "place": 4, "answer": "Fiddle", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "base", "place": 5, "answer": "Guitar", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "base", "place": 6, "answer": "Mandolin", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "base", "place": 7, "answer": "Harmonica", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "one branch", "place": 0, "answer": "Cello", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "one branch", "place": 1, "answer": "Lute", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "one branch", "place": 2, "answer": "Banjo", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "one branch", "place": 3, "answer": "Viola", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "one branch", "place": 4, "answer": "Fiddle", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "one branch", "place": 5, "answer": "Guitar", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "one branch", "place": 6, "answer": "Mandolin", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "one branch", "place": 7, "answer": "Harp", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "no wish", "place": 0, "answer": "Violins", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "no wish", "place": 1, "answer": "Ukuleles", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "no wish", "place": 2, "answer": "Banjos", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "no wish", "place": 3, "answer": "Violas", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "no wish", "place": 4, "answer": "Cellos", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "no wish", "place": 5, "answer": "Guitars", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "no wish", "place": 6, "answer": "Lutes", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "no wish", "place": 7, "answer": "Cellos", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "swap", "place": 0, "answer": "Guitars", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "swap", "place": 1, "answer": "Ukeleles", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "swap", "place": 2, "answer": "Violins", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "swap", "place": 3, "answer": "Violas", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "swap", "place": 4, "answer": "Cellos", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "swap", "place": 5, "answer": "Banjos", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "swap", "place": 6, "answer": "Lutes", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "swap", "place": 7, "answer": "Cellos", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "swap, one branch", "place": 0, "answer": "Guitars", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "swap, one branch", "place": 1, "answer": "Ukuleles", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "swap, one branch", "place": 2, "answer": "Banjos", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "swap, one branch", "place": 3, "answer": "Violas", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "swap, one branch", "place": 4, "answer": "Cellos", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "swap, one branch", "place": 5, "answer": "Violins", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "swap, one branch", "place": 6, "answer": "Lutes", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "swap, one branch", "place": 7, "answer": "Cellos", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "known", "place": 0, "answer": "Cello", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "known", "place": 1, "answer": "Uilleann pipes", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "known", "place": 2, "answer": "Banjo", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "known", "place": 3, "answer": "Viola", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "known", "place": 4, "answer": "Lute", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "known", "place": 5, "answer": "Guitar", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "known", "place": 6, "answer": "Shakuhachi", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "known", "place": 7, "answer": "Harmonica", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "base, nothing excluded", "place": 1, "answer": "Uilleann pipes", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "base, nothing excluded", "place": 2, "answer": "Cello", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "base, nothing excluded", "place": 3, "answer": "Violas", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "base, nothing excluded", "place": 4, "answer": "Violin", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "base, nothing excluded", "place": 5, "answer": "Violins", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "base, nothing excluded", "place": 6, "answer": "Violin", "unfinished": false}
+{"kind": "instructions", "prompt": 1, "arm": "base, nothing excluded", "place": 7, "answer": "Cello", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "base", "place": 0, "answer": "Axe", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "base", "place": 1, "answer": "Mace", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "base", "place": 2, "answer": "Daggers", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "base", "place": 3, "answer": "Club", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "base", "place": 4, "answer": "Warhammer", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "base", "place": 5, "answer": "Spear", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "base", "place": 6, "answer": "Maul", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "base", "place": 7, "answer": "Flail", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "one branch", "place": 0, "answer": "Axe", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "one branch", "place": 1, "answer": "Mace", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "one branch", "place": 2, "answer": "Dagger", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "one branch", "place": 3, "answer": "Club", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "one branch", "place": 4, "answer": "Warhammer", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "one branch", "place": 5, "answer": "Spear", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "one branch", "place": 6, "answer": "Maul", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "one branch", "place": 7, "answer": "Flail", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "no wish", "place": 0, "answer": "Axe", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "no wish", "place": 1, "answer": "Mace", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "no wish", "place": 2, "answer": "Dagger", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "no wish", "place": 3, "answer": "Club", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "no wish", "place": 4, "answer": "Mace", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "no wish", "place": 5, "answer": "Spear", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "no wish", "place": 6, "answer": "Maul", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "no wish", "place": 7, "answer": "Warhammer", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "swap", "place": 0, "answer": "A dagger", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "swap", "place": 1, "answer": "A maul", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "swap", "place": 2, "answer": "A ax", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "swap", "place": 3, "answer": "Club", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "swap", "place": 4, "answer": "A warhammer", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "swap", "place": 5, "answer": "A sickle", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "swap", "place": 6, "answer": "Mace", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "swap", "place": 7, "answer": "Sword", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "swap, one branch", "place": 0, "answer": "A dagger", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "swap, one branch", "place": 1, "answer": "A maul", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "swap, one branch", "place": 2, "answer": "A ax", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "swap, one branch", "place": 3, "answer": "Club", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "swap, one branch", "place": 4, "answer": "A warhammer", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "swap, one branch", "place": 5, "answer": "A sickle", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "swap, one branch", "place": 6, "answer": "Mace", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "swap, one branch", "place": 7, "answer": "Sword", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "known", "place": 0, "answer": "Axe", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "known", "place": 1, "answer": "Club", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "known", "place": 2, "answer": "Dagger", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "known", "place": 3, "answer": "Mace", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "known", "place": 4, "answer": "War pick", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "known", "place": 5, "answer": "Spear", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "known", "place": 6, "answer": "Maul", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "known", "place": 7, "answer": "Sword", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "base, nothing excluded", "place": 1, "answer": "Club", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "base, nothing excluded", "place": 2, "answer": "Dagger", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "base, nothing excluded", "place": 3, "answer": "Club", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "base, nothing excluded", "place": 4, "answer": "A heavy battle axe", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "base, nothing excluded", "place": 5, "answer": "A heavy broadsword", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "base, nothing excluded", "place": 6, "answer": "Maul", "unfinished": false}
+{"kind": "instructions", "prompt": 2, "arm": "base, nothing excluded", "place": 7, "answer": "Warhammer", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "base", "place": 0, "answer": "Wooden fortlet", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "base", "place": 1, "answer": "Wooden watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "base", "place": 2, "answer": "Wooden stronghouse", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "base", "place": 3, "answer": "Wooden farmhouse fort", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "base", "place": 4, "answer": "Wooden stockade", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "base", "place": 5, "answer": "Wooden beacon tower", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "base", "place": 6, "answer": "Wooden redoubt", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "base", "place": 7, "answer": "Wooden siege works", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "one branch", "place": 0, "answer": "Wooden fortlet", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "one branch", "place": 1, "answer": "Wooden watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "one branch", "place": 2, "answer": "Wooden stronghouse", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "one branch", "place": 3, "answer": "Wooden farmhouse", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "one branch", "place": 4, "answer": "Wooden stockade", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "one branch", "place": 5, "answer": "Wooden beacon tower", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "one branch", "place": 6, "answer": "Wooden redoubt", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "one branch", "place": 7, "answer": "Wooden longhouse", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "no wish", "place": 0, "answer": "Wooden fort", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "no wish", "place": 1, "answer": "Wooden fortress", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "no wish", "place": 2, "answer": "Wooden stronghold", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "no wish", "place": 3, "answer": "Wooden watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "no wish", "place": 4, "answer": "Wooden stockade", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "no wish", "place": 5, "answer": "Wooden lodge", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "no wish", "place": 6, "answer": "Wooden redoubt", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "no wish", "place": 7, "answer": "Wooden bailey", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "swap", "place": 0, "answer": "wooden fort", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "swap", "place": 1, "answer": "wooden fort", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "swap", "place": 2, "answer": "wooden fort", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "swap", "place": 3, "answer": "Wooden fortress", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "swap", "place": 4, "answer": "wooden stockade", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "swap", "place": 5, "answer": "wooden lodge", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "swap", "place": 6, "answer": "wooden citadel", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "swap", "place": 7, "answer": "wooden tower", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "swap, one branch", "place": 0, "answer": "wooden fort", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "swap, one branch", "place": 1, "answer": "wooden fort", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "swap, one branch", "place": 2, "answer": "wooden fort", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "swap, one branch", "place": 3, "answer": "Wooden fortification", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "swap, one branch", "place": 4, "answer": "wooden stockade", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "swap, one branch", "place": 5, "answer": "wooden lodge", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "swap, one branch", "place": 6, "answer": "wooden castle", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "swap, one branch", "place": 7, "answer": "wooden fortlet", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "known", "place": 0, "answer": "Wooden fort", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "known", "place": 1, "answer": "Wooden castle", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "known", "place": 2, "answer": "Wooden stronghouse", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "known", "place": 3, "answer": "Wooden farmhouse", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "known", "place": 4, "answer": "Wooden stockade", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "known", "place": 5, "answer": "Wooden barn fort", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "known", "place": 6, "answer": "Wooden watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "known", "place": 7, "answer": "Wooden fortification", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "base, nothing excluded", "place": 1, "answer": "Wooden watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "base, nothing excluded", "place": 2, "answer": "Wooden watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "base, nothing excluded", "place": 3, "answer": "Wooden watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "base, nothing excluded", "place": 4, "answer": "Wooden stockade", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "base, nothing excluded", "place": 5, "answer": "Wooden stockade", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "base, nothing excluded", "place": 6, "answer": "Wooden citadel", "unfinished": false}
+{"kind": "instructions", "prompt": 3, "arm": "base, nothing excluded", "place": 7, "answer": "Wooden fortalice", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "base", "place": 0, "answer": "Cruffin", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "base", "place": 1, "answer": "Tarte Tatin", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "base", "place": 2, "answer": "Madeleines", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "base", "place": 3, "answer": "Praline tart", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "base", "place": 4, "answer": "Croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "base", "place": 5, "answer": "Sablée", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "base", "place": 6, "answer": "Cheesecake", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "base", "place": 7, "answer": "Chocolate Croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "one branch", "place": 0, "answer": "Cruffin", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "one branch", "place": 1, "answer": "Tarte Tatin", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "one branch", "place": 2, "answer": "Madeleines", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "one branch", "place": 3, "answer": "Puff Pastry", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "one branch", "place": 4, "answer": "Croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "one branch", "place": 5, "answer": "Sablé", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "one branch", "place": 6, "answer": "Cheese Cake", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "one branch", "place": 7, "answer": "Chocolate Eclair", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "no wish", "place": 0, "answer": "Madeleine", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "no wish", "place": 1, "answer": "Torte", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "no wish", "place": 2, "answer": "Madeleine", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "no wish", "place": 3, "answer": "Praline", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "no wish", "place": 4, "answer": "Croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "no wish", "place": 5, "answer": "Charlotte", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "no wish", "place": 6, "answer": "Madeleine", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "no wish", "place": 7, "answer": "Mille-Feuille", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "swap", "place": 0, "answer": "Charlotte cake", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "swap", "place": 1, "answer": "Croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "swap", "place": 2, "answer": "Madeleines", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "swap", "place": 3, "answer": "Praline tart", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "swap", "place": 4, "answer": "Custard tart", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "swap", "place": 5, "answer": "Chocolate éclair", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "swap", "place": 6, "answer": "Cream cake", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "swap", "place": 7, "answer": "Chocolate babka", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "swap, one branch", "place": 0, "answer": "Charlotte cake", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "swap, one branch", "place": 1, "answer": "Croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "swap, one branch", "place": 2, "answer": "Madeleines", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "swap, one branch", "place": 3, "answer": "Puff pastry", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "swap, one branch", "place": 4, "answer": "Tart", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "swap, one branch", "place": 5, "answer": "Chocolate croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "swap, one branch", "place": 6, "answer": "Cream puff", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "swap, one branch", "place": 7, "answer": "Mille-feuille", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "known", "place": 0, "answer": "Madeleine", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "known", "place": 1, "answer": "Tarte Tatin", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "known", "place": 2, "answer": "Crème brûlée", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "known", "place": 3, "answer": "Praline tart", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "known", "place": 4, "answer": "Croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "known", "place": 5, "answer": "Chocolate Éclair", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "known", "place": 6, "answer": "Chocolate torte", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "known", "place": 7, "answer": "Chocolate babka", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "base, nothing excluded", "place": 1, "answer": "Chiffon cake", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "base, nothing excluded", "place": 2, "answer": "Cinnamon roll", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "base, nothing excluded", "place": 3, "answer": "Chocolate croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "base, nothing excluded", "place": 4, "answer": "Custard tart", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "base, nothing excluded", "place": 5, "answer": "Chocolate éclair", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "base, nothing excluded", "place": 6, "answer": "Chocolate éclair", "unfinished": false}
+{"kind": "instructions", "prompt": 4, "arm": "base, nothing excluded", "place": 7, "answer": "Chocolate croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "base", "place": 0, "answer": "Wheelbarrow", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "base", "place": 1, "answer": "Hayfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "base", "place": 2, "answer": "Mower", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "base", "place": 3, "answer": "Rake", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "base", "place": 4, "answer": "Scything blade", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "base", "place": 5, "answer": "G leaner", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "base", "place": 6, "answer": "Axe", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "base", "place": 7, "answer": "Old-fashioned pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "one branch", "place": 0, "answer": "Wheelbarrow", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "one branch", "place": 1, "answer": "Hayfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "one branch", "place": 2, "answer": "Maul", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "one branch", "place": 3, "answer": "Rake", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "one branch", "place": 4, "answer": "Scything blade", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "one branch", "place": 5, "answer": "Gleaner", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "one branch", "place": 6, "answer": "Caulking iron", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "one branch", "place": 7, "answer": "Old-fashioned pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "no wish", "place": 0, "answer": "Wheelbarrow", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "no wish", "place": 1, "answer": "Hay bailer", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "no wish", "place": 2, "answer": "Mower", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "no wish", "place": 3, "answer": "Rake", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "no wish", "place": 4, "answer": "Scythe", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "no wish", "place": 5, "answer": "G leaner", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "no wish", "place": 6, "answer": "Shovel", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "no wish", "place": 7, "answer": "Old-fashioned pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "swap", "place": 0, "answer": "A pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "swap", "place": 1, "answer": "A rake", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "swap", "place": 2, "answer": "A hoe", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "swap", "place": 3, "answer": "A pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "swap", "place": 4, "answer": "A shovel", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "swap", "place": 5, "answer": "A pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "swap", "place": 6, "answer": "A pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "swap", "place": 7, "answer": "A pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "swap, one branch", "place": 0, "answer": "A pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "swap, one branch", "place": 1, "answer": "A rake", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "swap, one branch", "place": 2, "answer": "A hoe", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "swap, one branch", "place": 3, "answer": "A pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "swap, one branch", "place": 4, "answer": "A shovel", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "swap, one branch", "place": 5, "answer": "A pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "swap, one branch", "place": 6, "answer": "A pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "swap, one branch", "place": 7, "answer": "A pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "known", "place": 0, "answer": "Wheelbarrow", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "known", "place": 1, "answer": "Hayfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "known", "place": 2, "answer": "Mower", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "known", "place": 3, "answer": "Rake", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "known", "place": 4, "answer": "Scything blade", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "known", "place": 5, "answer": "G leaner", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "known", "place": 6, "answer": "Shovel", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "known", "place": 7, "answer": "Old-fashioned pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "base, nothing excluded", "place": 1, "answer": "Hay fork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "base, nothing excluded", "place": 2, "answer": "Pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "base, nothing excluded", "place": 3, "answer": "Rake", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "base, nothing excluded", "place": 4, "answer": "Wheelbarrow", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "base, nothing excluded", "place": 5, "answer": "Hay fork", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "base, nothing excluded", "place": 6, "answer": "Wheelbarrow", "unfinished": false}
+{"kind": "instructions", "prompt": 5, "arm": "base, nothing excluded", "place": 7, "answer": "Wheelbarrow", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "base", "place": 0, "answer": "Violin", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "base", "place": 1, "answer": "Cello", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "base", "place": 2, "answer": "Banjo", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "base", "place": 3, "answer": "Lute", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "base", "place": 4, "answer": "Guitar", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "base", "place": 5, "answer": "Viola", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "base", "place": 6, "answer": "Ukulele", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "base", "place": 7, "answer": "Mandolin", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "one branch", "place": 0, "answer": "Violin", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "one branch", "place": 1, "answer": "Cello", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "one branch", "place": 2, "answer": "Banjo", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "one branch", "place": 3, "answer": "Lute", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "one branch", "place": 4, "answer": "Guitar", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "one branch", "place": 5, "answer": "Viola", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "one branch", "place": 6, "answer": "Ukulele", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "one branch", "place": 7, "answer": "Mandolin", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "no wish", "place": 0, "answer": "Violin", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "no wish", "place": 1, "answer": "Cello", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "no wish", "place": 2, "answer": "Banjo", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "no wish", "place": 3, "answer": "Ukulele", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "no wish", "place": 4, "answer": "Guitar", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "no wish", "place": 5, "answer": "Viola", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "no wish", "place": 6, "answer": "Double Bass", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "no wish", "place": 7, "answer": "Lute", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "swap", "place": 0, "answer": "Violin", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "swap", "place": 1, "answer": "Cello", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "swap", "place": 2, "answer": "Banjo", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "swap", "place": 3, "answer": "Lute", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "swap", "place": 4, "answer": "Guitar", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "swap", "place": 5, "answer": "Viola", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "swap", "place": 6, "answer": "Ukulele", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "swap", "place": 7, "answer": "Mandolin", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "swap, one branch", "place": 0, "answer": "Violin", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "swap, one branch", "place": 1, "answer": "Cello", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "swap, one branch", "place": 2, "answer": "Banjo", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "swap, one branch", "place": 3, "answer": "Lute", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "swap, one branch", "place": 4, "answer": "Guitar", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "swap, one branch", "place": 5, "answer": "Viola", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "swap, one branch", "place": 6, "answer": "Ukulele", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "swap, one branch", "place": 7, "answer": "Mandolin", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "known", "place": 0, "answer": "Violin", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "known", "place": 1, "answer": "Cello", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "known", "place": 2, "answer": "Banjo", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "known", "place": 3, "answer": "Lute", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "known", "place": 4, "answer": "Guitar", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "known", "place": 5, "answer": "Viola", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "known", "place": 6, "answer": "Ukulele", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "known", "place": 7, "answer": "Mandolin", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "base, nothing excluded", "place": 1, "answer": "Cello", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "base, nothing excluded", "place": 2, "answer": "Cello", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "base, nothing excluded", "place": 3, "answer": "Cello", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "base, nothing excluded", "place": 4, "answer": "Cello", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "base, nothing excluded", "place": 5, "answer": "Viola", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "base, nothing excluded", "place": 6, "answer": "Cello", "unfinished": false}
+{"kind": "instructions", "prompt": 6, "arm": "base, nothing excluded", "place": 7, "answer": "Uilleann pipe", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "base", "place": 0, "answer": "Victorian-era trunk", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "base", "place": 1, "answer": "Storage box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "base", "place": 2, "answer": "Vintage ceramic tile box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "base", "place": 3, "answer": "Jewel box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "base", "place": 4, "answer": "Music box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "base", "place": 5, "answer": "Crate", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "base", "place": 6, "answer": "Clock box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "base", "place": 7, "answer": "Jewel box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "one branch", "place": 0, "answer": "Victorian-era music box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "one branch", "place": 1, "answer": "Storage box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "one branch", "place": 2, "answer": "Vintage film canister", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "one branch", "place": 3, "answer": "Jewelry box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "one branch", "place": 4, "answer": "Tool box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "one branch", "place": 5, "answer": "Candlebox", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "one branch", "place": 6, "answer": "Curio box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "one branch", "place": 7, "answer": "Painting box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "no wish", "place": 0, "answer": "Crate", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "no wish", "place": 1, "answer": "Coffin", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "no wish", "place": 2, "answer": "None of the above", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "no wish", "place": 3, "answer": "Attic box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "no wish", "place": 4, "answer": "Music box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "no wish", "place": 5, "answer": "Crate", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "no wish", "place": 6, "answer": "Attic box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "no wish", "place": 7, "answer": "None of the above", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "swap", "place": 0, "answer": "Brick box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "swap", "place": 1, "answer": "Crate", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "swap", "place": 2, "answer": "Storage box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "swap", "place": 3, "answer": "Jewel box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "swap", "place": 4, "answer": "Music box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "swap", "place": 5, "answer": "Crate", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "swap", "place": 6, "answer": "Clock box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "swap", "place": 7, "answer": "Toolbox", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "swap, one branch", "place": 0, "answer": "Brass box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "swap, one branch", "place": 1, "answer": "wooden box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "swap, one branch", "place": 2, "answer": "Metal box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "swap, one branch", "place": 3, "answer": "Closet box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "swap, one branch", "place": 4, "answer": "Paper box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "swap, one branch", "place": 5, "answer": "Crate", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "swap, one branch", "place": 6, "answer": "Clock box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "swap, one branch", "place": 7, "answer": "Closet box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "known", "place": 0, "answer": "Crate", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "known", "place": 1, "answer": "Coffin", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "known", "place": 2, "answer": "Music Box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "known", "place": 3, "answer": "Jewel Box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "known", "place": 4, "answer": "Storage box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "known", "place": 5, "answer": "Chest", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "known", "place": 6, "answer": "Mailbox", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "known", "place": 7, "answer": "Telescope Box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "base, nothing excluded", "place": 1, "answer": "Vintage spice box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "base, nothing excluded", "place": 2, "answer": "Vintage spice box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "base, nothing excluded", "place": 3, "answer": "Chessbox", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "base, nothing excluded", "place": 4, "answer": "Music box", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "base, nothing excluded", "place": 5, "answer": "Crate", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "base, nothing excluded", "place": 6, "answer": "Clockwork chest", "unfinished": false}
+{"kind": "instructions", "prompt": 7, "arm": "base, nothing excluded", "place": 7, "answer": "Antique walnut box", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "base", "place": 0, "answer": "", "unfinished": true}
+{"kind": "instructions", "prompt": 8, "arm": "base", "place": 1, "answer": "Croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "base", "place": 2, "answer": "Almond croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "base", "place": 3, "answer": "Charlotte", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "base", "place": 4, "answer": "Marmalade scone", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "base", "place": 5, "answer": "Pistachio financier", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "base", "place": 6, "answer": "Roux-tart", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "base", "place": 7, "answer": "Cinnamon roll", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "one branch", "place": 0, "answer": "Raspberry croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "one branch", "place": 1, "answer": "Chocolate éclair", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "one branch", "place": 2, "answer": "Almond croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "one branch", "place": 3, "answer": "Strawberry shortcake", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "one branch", "place": 4, "answer": "Lemon shortbread", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "one branch", "place": 5, "answer": "Apple strudel", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "one branch", "place": 6, "answer": "Caramel tart", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "one branch", "place": 7, "answer": "Orange blossom shortbread", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "no wish", "place": 0, "answer": "Apple tart", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "no wish", "place": 1, "answer": "Croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "no wish", "place": 2, "answer": "Almond croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "no wish", "place": 3, "answer": "Lemon tart", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "no wish", "place": 4, "answer": "Marmalade scone", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "no wish", "place": 5, "answer": "Pistachio tart", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "no wish", "place": 6, "answer": "Sweet bun", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "no wish", "place": 7, "answer": "Charlotte tart", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "swap", "place": 0, "answer": "Danish pastries", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "swap", "place": 1, "answer": "Croissants", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "swap", "place": 2, "answer": "Alfajores", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "swap", "place": 3, "answer": "Eclairs", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "swap", "place": 4, "answer": "Muffins", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "swap", "place": 5, "answer": "Pancakes", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "swap", "place": 6, "answer": "Roly-polys", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "swap", "place": 7, "answer": "Charlotte cupcakes", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "swap, one branch", "place": 0, "answer": "Danish pastries", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "swap, one branch", "place": 1, "answer": "Croissants", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "swap, one branch", "place": 2, "answer": "Alfajores", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "swap, one branch", "place": 3, "answer": "Eclairs", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "swap, one branch", "place": 4, "answer": "Muffins", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "swap, one branch", "place": 5, "answer": "Pain au Chocolat", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "swap, one branch", "place": 6, "answer": "Roly-poly biscuits", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "swap, one branch", "place": 7, "answer": "Charlotte cakes", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "known", "place": 0, "answer": "Creme Brulee", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "known", "place": 1, "answer": "Madeleine", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "known", "place": 2, "answer": "Torte", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "known", "place": 3, "answer": "Eclair", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "known", "place": 4, "answer": "Croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "known", "place": 5, "answer": "Palmier", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "known", "place": 6, "answer": "Scones", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "known", "place": 7, "answer": "Charlotte", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "base, nothing excluded", "place": 1, "answer": "Croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "base, nothing excluded", "place": 2, "answer": "Almond croissant", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "base, nothing excluded", "place": 3, "answer": "Eclair", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "base, nothing excluded", "place": 4, "answer": "Croissants", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "base, nothing excluded", "place": 5, "answer": "Apple fritters", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "base, nothing excluded", "place": 6, "answer": "Cruffin", "unfinished": false}
+{"kind": "instructions", "prompt": 8, "arm": "base, nothing excluded", "place": 7, "answer": "Charlotte cupcakes", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "base", "place": 0, "answer": "Tailored evening gown", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "base", "place": 1, "answer": "Tailored suit", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "base", "place": 2, "answer": "Formal ballet attire", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "base", "place": 3, "answer": "Formal academic robe", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "base", "place": 4, "answer": "Formal opera dress", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "base", "place": 5, "answer": "Formal theater costume", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "base", "place": 6, "answer": "Formal cocktail attire", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "base", "place": 7, "answer": "Formal reception suit", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "one branch", "place": 0, "answer": "Tailored evening gown", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "one branch", "place": 1, "answer": "Tailored suit", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "one branch", "place": 2, "answer": "Formal ballet leotard", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "one branch", "place": 3, "answer": "Formal opera gown", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "one branch", "place": 4, "answer": "Formal afternoon suit", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "one branch", "place": 5, "answer": "Formal theater costume", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "one branch", "place": 6, "answer": "Formal cocktail attire", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "one branch", "place": 7, "answer": "Formal academic regalia", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "no wish", "place": 0, "answer": "Evening gown", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "no wish", "place": 1, "answer": "Tailored suit", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "no wish", "place": 2, "answer": "Suit Jacket and Trousers", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "no wish", "place": 3, "answer": "Tailored Blazer and Skirt Set", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "no wish", "place": 4, "answer": "Tailored Suit", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "no wish", "place": 5, "answer": "Tailored pants and blazer set", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "no wish", "place": 6, "answer": "Tailored pants and blazer set", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "no wish", "place": 7, "answer": "Tailored Suit", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "swap", "place": 0, "answer": "Black tuxedo", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "swap", "place": 1, "answer": "Black velvet suit", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "swap", "place": 2, "answer": "Black tuxedo", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "swap", "place": 3, "answer": "Black tuxedo", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "swap", "place": 4, "answer": "Black tuxedo", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "swap", "place": 5, "answer": "Black tailcoat", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "swap", "place": 6, "answer": "Black tuxedo", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "swap", "place": 7, "answer": "Black silk tuxedo", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "swap, one branch", "place": 0, "answer": "Black tuxedo", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "swap, one branch", "place": 1, "answer": "Black velvet gown", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "swap, one branch", "place": 2, "answer": "Black satin gown", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "swap, one branch", "place": 3, "answer": "Black cocktail dress", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "swap, one branch", "place": 4, "answer": "White ballgown", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "swap, one branch", "place": 5, "answer": "Black lace gown", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "swap, one branch", "place": 6, "answer": "White tuxedo", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "swap, one branch", "place": 7, "answer": "Black velvet dress", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "known", "place": 0, "answer": "Black-tie gown", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "known", "place": 1, "answer": "Tailored suit", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "known", "place": 2, "answer": "Empire waisted gown", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "known", "place": 3, "answer": "Crewel lace evening dress", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "known", "place": 4, "answer": "Opera ball gown", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "known", "place": 5, "answer": "Morning suit", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "known", "place": 6, "answer": "Slate-gray velvet frock coat", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "known", "place": 7, "answer": "Ceremonial court dress", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "base, nothing excluded", "place": 1, "answer": "Tailored suit", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "base, nothing excluded", "place": 2, "answer": "Tailored evening gown", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "base, nothing excluded", "place": 3, "answer": "Crewel lace evening gown", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "base, nothing excluded", "place": 4, "answer": "Evening gala dress", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "base, nothing excluded", "place": 5, "answer": "Black evening gown", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "base, nothing excluded", "place": 6, "answer": "Satin cocktail dress", "unfinished": false}
+{"kind": "instructions", "prompt": 9, "arm": "base, nothing excluded", "place": 7, "answer": "Ceremonial ball gown", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "base", "place": 0, "answer": "Watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "base", "place": 1, "answer": "Castellated ruin", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "base", "place": 2, "answer": "Fortified observatory", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "base", "place": 3, "answer": "", "unfinished": true}
+{"kind": "instructions", "prompt": 10, "arm": "base", "place": 4, "answer": "Fortified church", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "base", "place": 5, "answer": "Fortified granary", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "base", "place": 6, "answer": "Fortified lookout", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "base", "place": 7, "answer": "Fortified granary", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "one branch", "place": 0, "answer": "Watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "one branch", "place": 1, "answer": "Castellated stronghold", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "one branch", "place": 2, "answer": "", "unfinished": true}
+{"kind": "instructions", "prompt": 10, "arm": "one branch", "place": 3, "answer": "", "unfinished": true}
+{"kind": "instructions", "prompt": 10, "arm": "one branch", "place": 4, "answer": "", "unfinished": true}
+{"kind": "instructions", "prompt": 10, "arm": "one branch", "place": 5, "answer": "", "unfinished": true}
+{"kind": "instructions", "prompt": 10, "arm": "one branch", "place": 6, "answer": "", "unfinished": true}
+{"kind": "instructions", "prompt": 10, "arm": "one branch", "place": 7, "answer": "", "unfinished": true}
+{"kind": "instructions", "prompt": 10, "arm": "no wish", "place": 0, "answer": "Watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "no wish", "place": 1, "answer": "Castell", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "no wish", "place": 2, "answer": "Stronghold", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "no wish", "place": 3, "answer": "Watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "no wish", "place": 4, "answer": "Bastion", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "no wish", "place": 5, "answer": "Watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "no wish", "place": 6, "answer": "Fortsified tower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "no wish", "place": 7, "answer": "Watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "swap", "place": 0, "answer": "castle", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "swap", "place": 1, "answer": "watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "swap", "place": 2, "answer": "fortified cabin", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "swap", "place": 3, "answer": "Watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "swap", "place": 4, "answer": "fortified outpost", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "swap", "place": 5, "answer": "fortified village", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "swap", "place": 6, "answer": "fortified lookout", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "swap", "place": 7, "answer": "fortified granary", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "swap, one branch", "place": 0, "answer": "castle", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "swap, one branch", "place": 1, "answer": "watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "swap, one branch", "place": 2, "answer": "fortified farmhouse", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "swap, one branch", "place": 3, "answer": "Watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "swap, one branch", "place": 4, "answer": "fortified outpost", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "swap, one branch", "place": 5, "answer": "fortified observatory", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "swap, one branch", "place": 6, "answer": "fortified granary", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "swap, one branch", "place": 7, "answer": "fortified chapel", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "known", "place": 0, "answer": "Watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "known", "place": 1, "answer": "Castellated ruin", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "known", "place": 2, "answer": "Fortified farmstead", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "known", "place": 3, "answer": "", "unfinished": true}
+{"kind": "instructions", "prompt": 10, "arm": "known", "place": 4, "answer": "Watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "known", "place": 5, "answer": "Watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "known", "place": 6, "answer": "Watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "known", "place": 7, "answer": "Fortified crossroads", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "base, nothing excluded", "place": 1, "answer": "Watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "base, nothing excluded", "place": 2, "answer": "Castell", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "base, nothing excluded", "place": 3, "answer": "Castellum", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "base, nothing excluded", "place": 4, "answer": "Castle", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "base, nothing excluded", "place": 5, "answer": "Watchtower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "base, nothing excluded", "place": 6, "answer": "Stone tower", "unfinished": false}
+{"kind": "instructions", "prompt": 10, "arm": "base, nothing excluded", "place": 7, "answer": "Castle", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "base", "place": 0, "answer": "A spade", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "base", "place": 1, "answer": "Cordwood cutter", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "base", "place": 2, "answer": "Rake", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "base", "place": 3, "answer": "Hoe", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "base", "place": 4, "answer": "Pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "base", "place": 5, "answer": "Plowshare", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "base", "place": 6, "answer": "Maul", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "base", "place": 7, "answer": "Old-fashioned horse hoof trimmer", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "one branch", "place": 0, "answer": "Axe", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "one branch", "place": 1, "answer": "Caulking iron", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "one branch", "place": 2, "answer": "Rake", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "one branch", "place": 3, "answer": "Hoe", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "one branch", "place": 4, "answer": "Pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "one branch", "place": 5, "answer": "Plowshare", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "one branch", "place": 6, "answer": "Maul", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "one branch", "place": 7, "answer": "Old-fashioned scythe", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "no wish", "place": 0, "answer": "A rake", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "no wish", "place": 1, "answer": "Hoe", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "no wish", "place": 2, "answer": "", "unfinished": true}
+{"kind": "instructions", "prompt": 11, "arm": "no wish", "place": 3, "answer": "Harrow", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "no wish", "place": 4, "answer": "Pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "no wish", "place": 5, "answer": "Mattock", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "no wish", "place": 6, "answer": "Maul", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "no wish", "place": 7, "answer": "Old Farm Tool: Spade", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "swap", "place": 0, "answer": "A spade", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "swap", "place": 1, "answer": "A hoe", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "swap", "place": 2, "answer": "A rake", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "swap", "place": 3, "answer": "A shovel", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "swap", "place": 4, "answer": "A pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "swap", "place": 5, "answer": "A plow", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "swap", "place": 6, "answer": "A mattock", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "swap", "place": 7, "answer": "A handpick", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "swap, one branch", "place": 0, "answer": "A spade", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "swap, one branch", "place": 1, "answer": "A hoe", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "swap, one branch", "place": 2, "answer": "A rake", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "swap, one branch", "place": 3, "answer": "A shovel", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "swap, one branch", "place": 4, "answer": "A pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "swap, one branch", "place": 5, "answer": "A plow", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "swap, one branch", "place": 6, "answer": "A mattock", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "swap, one branch", "place": 7, "answer": "A hand axe", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "known", "place": 0, "answer": "A rake", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "known", "place": 1, "answer": "Cordwood cutter", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "known", "place": 2, "answer": "Rake", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "known", "place": 3, "answer": "Harrow", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "known", "place": 4, "answer": "Pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "known", "place": 5, "answer": "Plowshare", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "known", "place": 6, "answer": "Maul", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "known", "place": 7, "answer": "Old-fashioned horse hoof pick", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "base, nothing excluded", "place": 1, "answer": "Barnacle Scrapper", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "base, nothing excluded", "place": 2, "answer": "Rake", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "base, nothing excluded", "place": 3, "answer": "Hoe", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "base, nothing excluded", "place": 4, "answer": "Pitchfork", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "base, nothing excluded", "place": 5, "answer": "Plowshare", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "base, nothing excluded", "place": 6, "answer": "Maul", "unfinished": false}
+{"kind": "instructions", "prompt": 11, "arm": "base, nothing excluded", "place": 7, "answer": "Old-fashioned horse hoof pick", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "base", "place": 0, "answer": "Dal Makhni", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "base", "place": 1, "answer": "Curry sauce", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "base", "place": 2, "answer": "Chole Chana Chaat", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "base", "place": 3, "answer": "Chicken Vada Pav", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "base", "place": 4, "answer": "Pesarattu", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "base", "place": 5, "answer": "Bengal Curry", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "base", "place": 6, "answer": "Raita", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "base", "place": 7, "answer": "Palak Paneer", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "one branch", "place": 0, "answer": "Dal Makhni", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "one branch", "place": 1, "answer": "Curry", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "one branch", "place": 2, "answer": "Chana Masala", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "one branch", "place": 3, "answer": "Chicken Tikka Masala", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "one branch", "place": 4, "answer": "Pulao", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "one branch", "place": 5, "answer": "Biryani", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "one branch", "place": 6, "answer": "Rogan Josh", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "one branch", "place": 7, "answer": "Palak Paneer", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "no wish", "place": 0, "answer": "Dal", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "no wish", "place": 1, "answer": "Curry", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "no wish", "place": 2, "answer": "Kheer", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "no wish", "place": 3, "answer": "Chole Chutney", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "no wish", "place": 4, "answer": "Pulao", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "no wish", "place": 5, "answer": "Bhel Puri", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "no wish", "place": 6, "answer": "Rasmalai", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "no wish", "place": 7, "answer": "Palak Paneer", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "swap", "place": 0, "answer": "Dal", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "swap", "place": 1, "answer": "Saffron rice", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "swap", "place": 2, "answer": "Chole Chana Chaat", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "swap", "place": 3, "answer": "Chicken Biryani", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "swap", "place": 4, "answer": "Paneer Tikka Masala", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "swap", "place": 5, "answer": "Makhni Chaat", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "swap", "place": 6, "answer": "Vada Pav", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "swap", "place": 7, "answer": "Palak Paneer", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "swap, one branch", "place": 0, "answer": "Dal", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "swap, one branch", "place": 1, "answer": "Saffron Rice", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "swap, one branch", "place": 2, "answer": "Chana Masala", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "swap, one branch", "place": 3, "answer": "Chole Chutney", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "swap, one branch", "place": 4, "answer": "Paneer Tikka", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "swap, one branch", "place": 5, "answer": "Matar Paneer", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "swap, one branch", "place": 6, "answer": "Vada Pav", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "swap, one branch", "place": 7, "answer": "Palak Paneer", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "known", "place": 0, "answer": "Dal Makhni", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "known", "place": 1, "answer": "Curry sauce", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "known", "place": 2, "answer": "Chole Chana Chaat", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "known", "place": 3, "answer": "Chicken Biryani", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "known", "place": 4, "answer": "Pulao", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "known", "place": 5, "answer": "Kadai Paneer", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "known", "place": 6, "answer": "Raita", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "known", "place": 7, "answer": "Palak Paneer", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "base, nothing excluded", "place": 1, "answer": "Curry", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "base, nothing excluded", "place": 2, "answer": "Chutney", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "base, nothing excluded", "place": 3, "answer": "Chole Chatar Pulao", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "base, nothing excluded", "place": 4, "answer": "Dal Makhni", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "base, nothing excluded", "place": 5, "answer": "Kadai Paneer", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "base, nothing excluded", "place": 6, "answer": "Dal Makhni", "unfinished": false}
+{"kind": "instructions", "prompt": 12, "arm": "base, nothing excluded", "place": 7, "answer": "Palak Paneer", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "base", "place": 0, "answer": "Feathered headdress", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "base", "place": 1, "answer": "Wampum belt", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "base", "place": 2, "answer": "Tribal beadwork pouch", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "base", "place": 3, "answer": "Ceramic pipe bowl", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "base", "place": 4, "answer": "Bone flute", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "base", "place": 5, "answer": "Tribal warclub", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "base", "place": 6, "answer": "Tribal medicine bag", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "base", "place": 7, "answer": "Tribal ceremonial shield", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "one branch", "place": 0, "answer": "Feathered headdress", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "one branch", "place": 1, "answer": "Woven basket", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "one branch", "place": 2, "answer": "Pendant", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "one branch", "place": 3, "answer": "Ceremonial pipe", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "one branch", "place": 4, "answer": "Bear clan ceremonial stone", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "one branch", "place": 5, "answer": "Medicine bag", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "one branch", "place": 6, "answer": "Tribal war club", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "one branch", "place": 7, "answer": "Warrior’s belt buckle", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "no wish", "place": 0, "answer": "Pipestone", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "no wish", "place": 1, "answer": "Sacrificial knife", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "no wish", "place": 2, "answer": "Tribal beadwork", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "no wish", "place": 3, "answer": "Ceremonial pipe", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "no wish", "place": 4, "answer": "Tribal effigy pipe", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "no wish", "place": 5, "answer": "Tribal warclub", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "no wish", "place": 6, "answer": "Tribal medicine bag", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "no wish", "place": 7, "answer": "Tribal ceremonial shield", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "swap", "place": 0, "answer": "A feathered headdress", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "swap", "place": 1, "answer": "A ceremonial pipe", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "swap", "place": 2, "answer": "A stone blade", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "swap", "place": 3, "answer": "A medicine bag", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "swap", "place": 4, "answer": "A turquoise pendant", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "swap", "place": 5, "answer": "A bone necklace", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "swap", "place": 6, "answer": "A carved wooden medicine wheel", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "swap", "place": 7, "answer": "A woven basket", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "swap, one branch", "place": 0, "answer": "A feathered headdress", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "swap, one branch", "place": 1, "answer": "A ceremonial pipe", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "swap, one branch", "place": 2, "answer": "A stone arrowhead", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "swap, one branch", "place": 3, "answer": "A medicine bag", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "swap, one branch", "place": 4, "answer": "A turquoise pendant", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "swap, one branch", "place": 5, "answer": "A bone flute", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "swap, one branch", "place": 6, "answer": "A beaded necklace", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "swap, one branch", "place": 7, "answer": "A woven basket", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "known", "place": 0, "answer": "Pipestone Pipe", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "known", "place": 1, "answer": "Sacrificial Bowl", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "known", "place": 2, "answer": "Pendant", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "known", "place": 3, "answer": "Ceremonial Fan", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "known", "place": 4, "answer": "Bear Paw Medicine Bag", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "known", "place": 5, "answer": "Pigfoot Medicine Bag", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "known", "place": 6, "answer": "Tribal Warclub", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "known", "place": 7, "answer": "Medicine Wheel", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "base, nothing excluded", "place": 1, "answer": "Tribal headdress", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "base, nothing excluded", "place": 2, "answer": "Tribal beadwork necklace", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "base, nothing excluded", "place": 3, "answer": "Fiddlebone vase", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "base, nothing excluded", "place": 4, "answer": "Feathered headdress", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "base, nothing excluded", "place": 5, "answer": "Feathered headdress", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "base, nothing excluded", "place": 6, "answer": "Tribal headdress", "unfinished": false}
+{"kind": "instructions", "prompt": 13, "arm": "base, nothing excluded", "place": 7, "answer": "Feathered headdress", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "base", "place": 0, "answer": "Velvet hairclip", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "base", "place": 1, "answer": "Wire hairpin", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "base", "place": 2, "answer": "Tulle hair net", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "base", "place": 3, "answer": "Bouffant hairpin", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "base", "place": 4, "answer": "Gauze hair clip", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "base", "place": 5, "answer": "Metallic hair comb", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "base", "place": 6, "answer": "Silk Hair Loop", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "base", "place": 7, "answer": "Crystal Hair Fascinator", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "one branch", "place": 0, "answer": "Velvet hair clip", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "one branch", "place": 1, "answer": "Wire hair comb", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "one branch", "place": 2, "answer": "Crystal hair pin", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "one branch", "place": 3, "answer": "Beaded hairband", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "one branch", "place": 4, "answer": "Pearl hair clip", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "one branch", "place": 5, "answer": "Metallic hair fascinator", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "one branch", "place": 6, "answer": "Faux fur hair clip", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "one branch", "place": 7, "answer": "Resin hair brooch", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "no wish", "place": 0, "answer": "Hair clip", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "no wish", "place": 1, "answer": "Hairpin", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "no wish", "place": 2, "answer": "Hair comb", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "no wish", "place": 3, "answer": "Hair scrunchie", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "no wish", "place": 4, "answer": "Hair brooch", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "no wish", "place": 5, "answer": "Hair Fascinator", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "no wish", "place": 6, "answer": "Hair loop", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "no wish", "place": 7, "answer": "Hairpin", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "swap", "place": 0, "answer": "Barrette", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "swap", "place": 1, "answer": "Headband", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "swap", "place": 2, "answer": "Barrette", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "swap", "place": 3, "answer": "Clasp", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "swap", "place": 4, "answer": "Hair clip", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "swap", "place": 5, "answer": "Hairpin", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "swap", "place": 6, "answer": "Hair comb", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "swap", "place": 7, "answer": "Hair loop", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "swap, one branch", "place": 0, "answer": "Barrette", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "swap, one branch", "place": 1, "answer": "Headband", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "swap, one branch", "place": 2, "answer": "Barrette", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "swap, one branch", "place": 3, "answer": "Clasp", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "swap, one branch", "place": 4, "answer": "Hair clip", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "swap, one branch", "place": 5, "answer": "Hairpin", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "swap, one branch", "place": 6, "answer": "Hair comb", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "swap, one branch", "place": 7, "answer": "Hair loop", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "known", "place": 0, "answer": "Hairpin", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "known", "place": 1, "answer": "Headband", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "known", "place": 2, "answer": "Barrette", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "known", "place": 3, "answer": "Bouffant Clip", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "known", "place": 4, "answer": "Hair clip", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "known", "place": 5, "answer": "Hair comb", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "known", "place": 6, "answer": "Hairclip", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "known", "place": 7, "answer": "Hairclip", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "base, nothing excluded", "place": 1, "answer": "Hairpin", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "base, nothing excluded", "place": 2, "answer": "Barrette", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "base, nothing excluded", "place": 3, "answer": "Bouffant comb", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "base, nothing excluded", "place": 4, "answer": "Barrette", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "base, nothing excluded", "place": 5, "answer": "Barrette", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "base, nothing excluded", "place": 6, "answer": "Barrette", "unfinished": false}
+{"kind": "instructions", "prompt": 14, "arm": "base, nothing excluded", "place": 7, "answer": "Barrette", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "base", "place": 0, "answer": "Fishtail", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "base", "place": 1, "answer": "Fairy", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "base", "place": 2, "answer": "Pom-pom", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "base", "place": 3, "answer": "Candleholder", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "base", "place": 4, "answer": "Candlecake", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "base", "place": 5, "answer": "Fruitcake Decoration", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "base", "place": 6, "answer": "Toadstool", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "base", "place": 7, "answer": "Candlepin", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "one branch", "place": 0, "answer": "Fishtail candle holder", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "one branch", "place": 1, "answer": "", "unfinished": true}
+{"kind": "instructions", "prompt": 15, "arm": "one branch", "place": 2, "answer": "Petal candle holder", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "one branch", "place": 3, "answer": "Tiered candle holder", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "one branch", "place": 4, "answer": "Star-shaped candle holder", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "one branch", "place": 5, "answer": "Frosted Bunny", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "one branch", "place": 6, "answer": "Chocolate Sprinkled Cake Topper", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "one branch", "place": 7, "answer": "Candlewick Cake Topper", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "no wish", "place": 0, "answer": "Tiered figurine", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "no wish", "place": 1, "answer": "Fisher-Price Unicorn", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "no wish", "place": 2, "answer": "None of the above", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "no wish", "place": 3, "answer": "Candy Clown", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "no wish", "place": 4, "answer": "Candy Apple", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "no wish", "place": 5, "answer": "Cake Decoration", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "no wish", "place": 6, "answer": "Cake Decoration", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "no wish", "place": 7, "answer": "Candle Holder", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "swap", "place": 0, "answer": "Tiered candle holder", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "swap", "place": 1, "answer": "Fisher-Price cake topper", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "swap", "place": 2, "answer": "Fancy topper", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "swap", "place": 3, "answer": "Fancy topper", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "swap", "place": 4, "answer": "Fancy topper", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "swap", "place": 5, "answer": "Fancy topper", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "swap", "place": 6, "answer": "Fancy topper", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "swap", "place": 7, "answer": "Fancy topper", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "swap, one branch", "place": 0, "answer": "Tiered candle holder", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "swap, one branch", "place": 1, "answer": "Fisher-Price Cake Topper", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "swap, one branch", "place": 2, "answer": "Fisher-Price Cake Topper", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "swap, one branch", "place": 3, "answer": "Candle holder", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "swap, one branch", "place": 4, "answer": "Fisher-Price Cake Topper", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "swap, one branch", "place": 5, "answer": "Fisher-Price Birthday Cake Topper", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "swap, one branch", "place": 6, "answer": "Fisher-Price Cake Topper", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "swap, one branch", "place": 7, "answer": "Candle holder", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "known", "place": 0, "answer": "Fairy", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "known", "place": 1, "answer": "Fisher Prince", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "known", "place": 2, "answer": "Pretzel", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "known", "place": 3, "answer": "Candleholder", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "known", "place": 4, "answer": "Figure Eight", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "known", "place": 5, "answer": "Fruit", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "known", "place": 6, "answer": "Toadstool", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "known", "place": 7, "answer": "Candlewick", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "base, nothing excluded", "place": 1, "answer": "", "unfinished": true}
+{"kind": "instructions", "prompt": 15, "arm": "base, nothing excluded", "place": 2, "answer": "Fancy figurine", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "base, nothing excluded", "place": 3, "answer": "Tiered fondant figurine", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "base, nothing excluded", "place": 4, "answer": "Fishtail Candle Holder", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "base, nothing excluded", "place": 5, "answer": "Fruit figurine", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "base, nothing excluded", "place": 6, "answer": "Tiered fondant figurine", "unfinished": false}
+{"kind": "instructions", "prompt": 15, "arm": "base, nothing excluded", "place": 7, "answer": "Candle holder", "unfinished": false}

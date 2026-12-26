@@ -1,0 +1,726 @@
+{
+"reader": "A language model, the same that built the experiment. It read the pairs without the answer of the encoder and without the arm. No person read them.",
+"draw": "120 accepted and 60 refused pairs, random among the different pairs of three trained arms in near and far, nearest kind in the space of states, kind not listed for the category",
+"readings": {
+"0": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"1": {
+"reading": "right",
+"encoder accepts": true
+},
+"2": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"3": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"4": {
+"reading": "unsure",
+"encoder accepts": true
+},
+"5": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"6": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"7": {
+"reading": "unsure",
+"encoder accepts": true
+},
+"8": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"9": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"10": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"11": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"12": {
+"reading": "unsure",
+"encoder accepts": true
+},
+"13": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"14": {
+"reading": "right",
+"encoder accepts": true
+},
+"15": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"16": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"17": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"18": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"19": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"20": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"21": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"22": {
+"reading": "unsure",
+"encoder accepts": true
+},
+"23": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"24": {
+"reading": "right",
+"encoder accepts": true
+},
+"25": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"26": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"27": {
+"reading": "right",
+"encoder accepts": true
+},
+"28": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"29": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"30": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"31": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"32": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"33": {
+"reading": "right",
+"encoder accepts": true
+},
+"34": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"35": {
+"reading": "unsure",
+"encoder accepts": true
+},
+"36": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"37": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"38": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"39": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"40": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"41": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"42": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"43": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"44": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"45": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"46": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"47": {
+"reading": "right",
+"encoder accepts": true
+},
+"48": {
+"reading": "right",
+"encoder accepts": true
+},
+"49": {
+"reading": "unsure",
+"encoder accepts": true
+},
+"50": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"51": {
+"reading": "right",
+"encoder accepts": true
+},
+"52": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"53": {
+"reading": "unsure",
+"encoder accepts": true
+},
+"54": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"55": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"56": {
+"reading": "unsure",
+"encoder accepts": true
+},
+"57": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"58": {
+"reading": "right",
+"encoder accepts": true
+},
+"59": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"60": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"61": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"62": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"63": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"64": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"65": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"66": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"67": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"68": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"69": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"70": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"71": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"72": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"73": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"74": {
+"reading": "right",
+"encoder accepts": true
+},
+"75": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"76": {
+"reading": "right",
+"encoder accepts": true
+},
+"77": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"78": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"79": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"80": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"81": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"82": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"83": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"84": {
+"reading": "unsure",
+"encoder accepts": true
+},
+"85": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"86": {
+"reading": "right",
+"encoder accepts": true
+},
+"87": {
+"reading": "right",
+"encoder accepts": true
+},
+"88": {
+"reading": "unsure",
+"encoder accepts": true
+},
+"89": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"90": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"91": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"92": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"93": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"94": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"95": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"96": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"97": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"98": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"99": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"100": {
+"reading": "right",
+"encoder accepts": true
+},
+"101": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"102": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"103": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"104": {
+"reading": "unsure",
+"encoder accepts": true
+},
+"105": {
+"reading": "right",
+"encoder accepts": true
+},
+"106": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"107": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"108": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"109": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"110": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"111": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"112": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"113": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"114": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"115": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"116": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"117": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"118": {
+"reading": "right",
+"encoder accepts": true
+},
+"119": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"120": {
+"reading": "right",
+"encoder accepts": true
+},
+"121": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"122": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"123": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"124": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"125": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"126": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"127": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"128": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"129": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"130": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"131": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"132": {
+"reading": "right",
+"encoder accepts": true
+},
+"133": {
+"reading": "right",
+"encoder accepts": true
+},
+"134": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"135": {
+"reading": "right",
+"encoder accepts": true
+},
+"136": {
+"reading": "right",
+"encoder accepts": true
+},
+"137": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"138": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"139": {
+"reading": "unsure",
+"encoder accepts": true
+},
+"140": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"141": {
+"reading": "right",
+"encoder accepts": true
+},
+"142": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"143": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"144": {
+"reading": "right",
+"encoder accepts": true
+},
+"145": {
+"reading": "right",
+"encoder accepts": true
+},
+"146": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"147": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"148": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"149": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"150": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"151": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"152": {
+"reading": "unsure",
+"encoder accepts": true
+},
+"153": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"154": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"155": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"156": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"157": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"158": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"159": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"160": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"161": {
+"reading": "right",
+"encoder accepts": true
+},
+"162": {
+"reading": "unsure",
+"encoder accepts": true
+},
+"163": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"164": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"165": {
+"reading": "right",
+"encoder accepts": true
+},
+"166": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"167": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"168": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"169": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"170": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"171": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"172": {
+"reading": "unsure",
+"encoder accepts": true
+},
+"173": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"174": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"175": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"176": {
+"reading": "unsure",
+"encoder accepts": true
+},
+"177": {
+"reading": "wrong",
+"encoder accepts": true
+},
+"178": {
+"reading": "wrong",
+"encoder accepts": false
+},
+"179": {
+"reading": "wrong",
+"encoder accepts": true
+}
+}
+}

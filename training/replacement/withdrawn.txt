@@ -1,0 +1,106 @@
+# Names that were written in the inventories and taken out again when the inventories were read a second time.
+# category without its article :: names :: reason
+kangaroo relative :: bilby :: belongs to another group
+marten or polecat :: stoat, least weasel, long-tailed weasel :: belongs to another group
+mongoose or civet :: fossa, linsang, genet :: belongs to another group
+mouse or vole :: lemming, jerboa, dormouse, jumping mouse :: belongs to another group
+spaniel breed :: pekingese, papillon :: belongs to another group
+auk or cormorant :: anhinga :: belongs to another group
+wild sheep or goat :: chamois :: belongs to another group
+pike or perch :: largemouth bass, smallmouth bass, bluegill, nile perch :: belongs to another group
+carp or catfish :: tench :: belongs to another group
+reef butterfly or angelfish :: moorish idol, blue tang :: belongs to another group
+orange or mandarin :: kumquat, tangelo :: belongs to another group
+goby or damselfish :: mandarin fish, bicolor blenny, lawnmower blenny :: belongs to another group
+triggerfish or puffer :: boxfish, cowfish, filefish :: belongs to another group
+scorpionfish or anglerfish :: red gurnard :: belongs to another group
+lobster or shrimp species :: krill :: belongs to another group
+jellyfish species :: portuguese man o' war, comb jelly :: belongs to another group
+jellyfish :: portuguese man o' war :: belongs to another group
+scorpion or centipede :: whip scorpion :: belongs to another group
+starfish :: brittle star, basket star :: belongs to another group
+octopus or cuttlefish :: vampire squid :: belongs to another group
+sailboat type :: windsurfer :: belongs to another group
+ale or stout :: lambic :: belongs to another group
+lager or pale beer :: cream ale :: belongs to another group
+strong alcoholic drink :: baileys :: belongs to another group
+nut :: coco de mer :: belongs to another group
+kind of timber :: bamboo :: belongs to another group
+some smoke :: steam, mist, dry ice vapor :: belongs to another group
+optical phenomenon :: lunar eclipse :: belongs to another group
+burial place :: headstone, funeral pyre :: belongs to another group
+canned or preserved fish :: dried squid :: belongs to another group
+bandage or dressing :: splint, neck brace :: belongs to another group
+balloon type :: speech balloon :: belongs to another group
+brooch or pin :: medal, tie clip :: belongs to another group
+mirror :: shadow box :: belongs to another group
+bee product :: wax seal :: belongs to another group
+bee dwelling :: bamboo bundle :: no established name
+milkshake or frozen drink :: bubble milk tea, mango lassi :: belongs to another group
+pizza :: calzone :: belongs to another group
+tex-mex dish :: taco al pastor, elote, churro, torta, sope, gordita :: belongs to another group
+christmas food :: chocolate advent calendar :: no established name
+tire or wheel :: whitewater wheel :: no established name
+lock :: skeleton key lock :: no established name
+drinking cup :: moka cup :: no established name
+colorful tropical bird :: blue-crowned pitta :: no established name
+carnivorous plant :: purple trumpet :: no established name
+puppet :: string clown, stick puppet :: no established name
+fortified place :: crusader krak :: no established name
+military vehicle :: ambulance truck, bridge layer :: no established name
+heraldic component :: compartment, field, charge, ordinary, canton :: too general to stand alone
+curve or line figure :: whirl :: no established name
+means of payment :: piggy bank savings :: a description
+calligraphy tool :: guard sheet :: no established name
+animal shelter or enclosure :: cattle barnyard, goat shed :: a description
+crop storage form :: hay barnloft, straw bale wall, sheaf stook :: a description
+warehouse or storage building :: tobacco barnhouse :: no established name
+hand signal or sign :: crossed arms no, turn signal by cyclist, traffic stop signal, army halt fist :: a description
+bathroom or washing place :: swimming pool changing room, beach shower :: a description
+road safety device :: bus lane lettering, arrow marking :: a description
+electricity experiment or device :: compass and wire :: a description
+small pet accessory :: water bottle dispenser :: a description
+cake decoration :: naked cake crumb coat, macaron ring :: a description
+work hat :: bakery cap, beekeeper's veil hat :: a description
+pest control item :: ladybug release box, beer trap for slugs :: a description
+label or tag :: ear tag for cattle, sale sticker :: a description
+fireplace or hearth accessory :: matches holder :: a description
+children's room furniture item :: bean cushion :: a description
+astronaut's item :: sleeping bag for weightlessness, gloves for spacewalk, oxygen backpack :: a description
+classic car style :: tailfin cadillac style car :: a description
+coin-operated machine :: telescope at a viewpoint :: a description
+gaming device :: plug-and-play tv game :: a description
+music playback device :: streaming speaker :: a description
+memory or disk medium :: cloud server :: belongs to another group
+communication device :: semaphore flags :: belongs to another group
+law or court person :: barrister in a wig, police escort :: a description
+teacher or student type :: graduate in gown, schoolchild with backpack :: a description
+stage of life :: bride and groom :: a description
+burger or hot dog :: bratwurst in a bun, chicago dog :: a description
+polish or czech dish :: goulash with dumplings :: a description
+spanish tapa :: dates in bacon :: a description
+shellfish dish :: scallops in shell :: a description
+noodle soup :: tortellini in broth, soba in broth :: a description
+inland chinese dish :: boiled fish in chili, lamb skewers :: a description
+ancient building type :: theater of epidaurus type :: a description
+firefighting vehicle :: helicopter with bucket, command car :: a description
+part of a theater :: scene dock :: too uncommon
+statue type :: garden statue, saint statue :: a description
+van or bus type :: hippie van :: a description
+pottery object :: terracotta army figure :: a description
+body pose :: lying on the side, standing on tiptoe :: a description
+facial expression :: look of surprise, tears :: a description
+religious artwork :: arabesque tile :: a description
+fossil :: amber insect :: a description
+animal skeleton or fossil :: amber insect, archaeopteryx specimen :: a description
+battery :: potato battery :: belongs to another group
+wheel or rim :: ferris wheel :: belongs to another group
+galaxy type :: quasar host :: a description
+display or sign technology :: marquee letters :: a description
+crown shape :: oak wreath, bishop's mitre :: belongs to another group
+decoration of honor :: golden fleece :: second name of an order
+flying machine :: kite :: belongs to another group
+bracelet :: slave bracelet :: withdrawn wording
+offal dish :: faggots :: withdrawn wording
+lightning or electrical phenomenon :: positive giant :: no reference found
+shoemaker's tool :: welt needle :: no reference found

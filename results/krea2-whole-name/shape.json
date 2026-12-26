@@ -1,0 +1,74 @@
+{
+ "whole name, corrected": {
+  "effective kinds": 10.0,
+  "largest share": 0.1871,
+  "share on listed kinds": 0.0838,
+  "mean rank of the usual likelihood": 0.3533,
+  "mean tokens": 2.6602,
+  "share of one-token names": 0.0519
+ },
+ "first token, corrected": {
+  "effective kinds": 10.0,
+  "largest share": 0.2415,
+  "share on listed kinds": 0.0646,
+  "mean rank of the usual likelihood": 0.5556,
+  "mean tokens": 2.2184,
+  "share of one-token names": 0.1695
+ },
+ "similarity to the linear map": {
+  "effective kinds": 10.0,
+  "largest share": 0.3844,
+  "share on listed kinds": 0.0845,
+  "mean rank of the usual likelihood": 0.4771,
+  "mean tokens": 2.6653,
+  "share of one-token names": 0.0699
+ },
+ "whole name, raw": {
+  "effective kinds": 10.0,
+  "largest share": 0.417,
+  "share on listed kinds": 0.1408,
+  "mean rank of the usual likelihood": 0.8274,
+  "mean tokens": 1.9408,
+  "share of one-token names": 0.3259
+ },
+ "whole name, raw, for each token": {
+  "effective kinds": 10.0,
+  "largest share": 0.3788,
+  "share on listed kinds": 0.1492,
+  "mean rank of the usual likelihood": 0.6824,
+  "mean tokens": 3.4888,
+  "share of one-token names": 0.0346
+ },
+ "whole name, corrected, for each token": {
+  "effective kinds": 10.0,
+  "largest share": 0.4085,
+  "share on listed kinds": 0.0475,
+  "mean rank of the usual likelihood": 0.688,
+  "mean tokens": 1.4245,
+  "share of one-token names": 0.6229
+ },
+ "even draw": {
+  "effective kinds": 300.0,
+  "largest share": 0.0033,
+  "share on listed kinds": 0.0045,
+  "mean rank of the usual likelihood": 0.4983,
+  "mean tokens": 2.558,
+  "share of one-token names": 0.0711
+ },
+ "whole name, corrected, natural weight": {
+  "effective kinds": 98.357,
+  "largest share": 0.0303,
+  "share on listed kinds": 0.0214,
+  "mean rank of the usual likelihood": 0.4259,
+  "mean tokens": 2.569,
+  "share of one-token names": 0.0574
+ },
+ "pool": {
+  "listed kinds in the pool": 1.35,
+  "listed trained kinds": 1.55,
+  "same first token as another candidate": 0.3101,
+  "rank correlation of the corrected and the usual likelihood, whole name, corrected": -0.1515,
+  "rank correlation of the corrected and the usual likelihood, whole name, raw": 0.6822,
+  "rank correlation of the corrected and the usual likelihood, whole name, corrected, for each token": -0.1354
+ }
+}

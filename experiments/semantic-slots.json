@@ -1,0 +1,84 @@
+{
+  "evaluation": {
+    "contract": "2.1",
+    "experiment": "krea2-semantic-slots",
+    "purpose": "development",
+    "hierarchies": [
+      "tropical-plants",
+      "landforms"
+    ],
+    "image_seeds": [
+      2104,
+      2105,
+      2106,
+      2107,
+      2108,
+      2109,
+      2110,
+      2111,
+      2112,
+      2113,
+      2114,
+      2115,
+      2116,
+      2117,
+      2118,
+      2119
+    ],
+    "name_free_texts": [
+      "tropical plants, an uncommon kind",
+      "tropical plants, a nice picture",
+      "a geological formation, an uncommon kind",
+      "a geological formation, a nice picture"
+    ]
+  },
+  "words": "training/slot-inventory.txt",
+  "overlaps": "training/slot-overlaps.txt",
+  "arms": {
+    "encoder-adapter": {
+      "form": "encoder",
+      "rank": 16,
+      "rate": 0.001
+    },
+    "encoder-adapter-half": {
+      "form": "encoder",
+      "rank": 16,
+      "train_categories": 51,
+      "rate": 0.001
+    },
+    "encoder-inputs": {
+      "form": "encoder",
+      "rank": 0,
+      "rate": 0.001
+    },
+    "direct": {
+      "form": "direct",
+      "rate": 0.0003
+    }
+  },
+  "images": {
+    "prompts": {
+      "tropical-plants": "tropical plants",
+      "landforms": "a geological formation"
+    },
+    "forms": [
+      "none",
+      "slots",
+      "wrong-category",
+      "random",
+      "phrase",
+      "neutral-phrase"
+    ],
+    "semantic_seed_offset": 1000000,
+    "phrases": {
+      "tropical-plants": {
+        "phrase": "tropical plants, an uncommon kind",
+        "neutral-phrase": "tropical plants, a nice picture"
+      },
+      "landforms": {
+        "phrase": "a geological formation, an uncommon kind",
+        "neutral-phrase": "a geological formation, a nice picture"
+      }
+    }
+  }
+}

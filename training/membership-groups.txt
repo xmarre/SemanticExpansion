@@ -1,0 +1,130 @@
+# half | group | category | names
+# Harder pairs for the member check. They are reported apart and never set its limit. The halves share no category.
+# close: a real kind of a neighbor group, so a wrong member. invented: a plausible name of no known kind.
+# attribute: a description with a color, material, size, place or state in place of a kind.
+# ambiguous: sources or speakers disagree on the membership. valid: a second membership that is right.
+# Written before any score of these pairs existed. No score changes the group of a pair.
+set | close | a hawk or buzzard | peregrine falcon, osprey, turkey vulture, tawny owl
+set | close | a tuna or mackerel | barracuda, mahi-mahi, herring
+set | close | a frog | fire salamander, great crested newt, axolotl
+set | close | a violin family instrument | mandolin, lute, zither
+set | close | a rodent | hedgehog, european rabbit, shrew, mole
+set | close | a citrus fruit | pineapple, persimmon, passion fruit
+set | close | a conifer | ginkgo, horsetail, eucalyptus
+set | close | an insect | tarantula, centipede, woodlouse, tick
+set | close | a woodwind instrument | trumpet, trombone, euphonium
+set | close | a nut | coffee bean, cocoa bean, sunflower seed
+set | close | a sailing ship | paddle steamer, hydrofoil, tugboat
+set | close | a cheese | tofu, yogurt, butter
+set | close | a constellation | milky way, halley's comet, neptune
+set | close | a gemstone | concrete, pumice, bakelite
+set | close | a screwdriver | socket wrench, awl, pliers
+set | close | a planet | titan, ceres, europa
+set | invented | a hawk or buzzard | ridge-tailed kestrelhawk, dune buzzardet, ember-crowned hawk
+set | invented | a frog | lantern bellfrog, copperback reed toadlet, three-ridged mossfrog
+set | invented | a rodent | veldt pocket squirrelrat, brush-eared tunnel vole, river plume mouse
+set | invented | a citrus fruit | calmandor, bitter tangelime, persano lemon
+set | invented | a conifer | carnic feather pine, dusk hemlock cypress, bluecone larchfir
+set | invented | an insect | saddle-horned leaf beetlefly, marsh lantern weevil, glasstail cricket
+set | invented | a woodwind instrument | corvinette, tenor whistlehorn, dulcaphone
+set | invented | a sailing ship | brigalant, three-mast corvane, tarquette
+set | invented | a cheese | montefarro, pont-gravier, old aldersham
+set | invented | a gemstone | velorite, sunfire beryline, caldonyx
+set | invented | a dance | marquesa trot, valdarno, quarterstep reel
+set | invented | a chair | hollin chair, dorset wingrocker, spindle courting chair
+set | invented | a soup | zarbiya, potage lorrien, kelvara
+set | invented | a hand tool | crossbit reamer hook, tarn adze-plane, bevel-jaw spokewrench
+set | invented | a hat | brandish cap, corvo hat, hollander bonnetine
+set | invented | a martial art | tenkarudo, shiravan-do, kaltaru
+set | invented | a mushroom | copper goblet, ashen saddlecap, northern lampwort bolete
+set | invented | a sword | varenne sabre, kastagiri, hollow-backed estorte
+set | invented | a bread | carpano loaf, brennick, tolvari
+set | invented | a dog breed | carpathian water spaniel, westmark pointer, lofoten herder
+set | attribute | a frog | wet frog, small frog, old frog
+set | attribute | a cheese | sliced cheese, cheap cheese, cold cheese
+set | attribute | a chair | red chair, broken chair, wooden chair, heavy chair
+set | attribute | a hat | blue hat, old hat, felt hat
+set | attribute | a sword | rusty sword, long silver sword, sharp sword
+set | attribute | a bread | warm bread, burnt bread, homemade bread
+set | attribute | a gemstone | blue gemstone, large gemstone, polished gemstone
+set | attribute | a soup | hot soup, spicy soup, leftover soup
+set | attribute | a sailing ship | white sailing ship, damaged ship, distant ship
+set | attribute | a mushroom | brown mushroom, dried mushroom, tiny mushroom
+set | ambiguous | a hand tool | scissors, kitchen knife, paint brush, ruler
+set | ambiguous | a gemstone | pearl, amber, coral, jet
+set | ambiguous | a nut | peanut, coconut, almond
+set | ambiguous | a planet | pluto, moon
+set | ambiguous | a martial art | wrestling, boxing, yoga, fencing
+set | ambiguous | a dance | ballet, capoeira, gymnastics
+set | ambiguous | a soup | chili con carne, porridge, congee, ramen
+set | ambiguous | a cheese | paneer, quark, processed cheese slice
+set | valid | an insect | silkworm, ladybug larva, firefly
+set | valid | a rodent | beaver, porcupine, capybara
+set | valid | a frog | cane toad, spring peeper, tadpole
+set | valid | a dance | tango, square dance, waltz
+set | valid | a bread | naan, brioche, cornbread
+set | valid | a hat | crown, turban, hard hat
+set | valid | a conifer | yew, juniper, giant sequoia
+set | valid | a chair | wheelchair, throne, armchair
+test | close | a falcon | goshawk, golden eagle, black kite, barn owl
+test | close | a salamander | leopard gecko, tree frog, skink
+test | close | a whale | whale shark, manatee, walrus
+test | close | a crustacean | scorpion, horseshoe crab, snail
+test | close | a brass instrument | saxophone, clarinet, oboe
+test | close | a stringed instrument | xylophone, accordion, harmonica
+test | close | a berry | cherry, fig, date
+test | close | a palm tree | tree fern, banana plant, yucca
+test | close | a pasta shape | udon, couscous, gnocchi
+test | close | a marsupial | platypus, sloth, lemur
+test | close | a warship | oil tanker, trawler, cruise liner
+test | close | a wine | sake, cider, mead, vermouth cocktail
+test | close | a metal | graphite, obsidian, sulfur
+test | close | a dagger | rapier, axe, halberd
+test | close | a cloud | fog bank, rainbow, contrail
+test | close | a dinosaur | pteranodon, woolly mammoth, dimetrodon
+test | invented | a falcon | slate-collared falconet, tundra lannerel, ochre merlinet
+test | invented | a salamander | umber ribbed newtlet, pinegill salamander, striped fen axolette
+test | invented | a whale | northern bellow whale, grey tuskfin whale, dwarf lantern whale
+test | invented | a crustacean | plume-clawed marsh crab, coral hinge shrimp, tidal bucklecrab
+test | invented | a brass instrument | corneuphon, alto clarinhorn, bassonet horn
+test | invented | a stringed instrument | mandorcello lyre, tarquin, violette d'arco
+test | invented | a berry | moonberry currant, dusk brambleberry, tarnberry
+test | invented | a palm tree | ribbon crown palm, saltmarsh fan palmetto, umbral date palm
+test | invented | a pasta shape | crestoni, nastrelle, tubarini doppi
+test | invented | a warship | escort galleade, line-breaker frigatoon, monitor cutterine
+test | invented | a wine | montecarro, chateau-gris sec, valpentina
+test | invented | a metal | ferrocalium, tarnium, brellium
+test | invented | a dagger | corvetto dirk, sarhani, thornback poniard
+test | invented | a stew | marravesh, tarrinade, pot-au-brume
+test | invented | a pastry | crostelline, feuilleton aux noix, brindelka
+test | invented | a boot | hartwell boot, corsair laceboot, tundra gaiterboot
+test | invented | a cabinet | marlborough press chest, courtier's hutchlet, spandrel cabinet
+test | invented | a spice | marjanseed, golden perlin, tarkhun bark
+test | invented | a fabric | cordelaine, velmoire, tarnasse
+test | invented | a cat breed | andorran shorthair, selkirk blue, taiga curl
+test | attribute | a whale | large whale, dead whale, blue-gray whale, young whale
+test | attribute | a berry | ripe berry, frozen berry, sweet berry
+test | attribute | a pasta shape | cooked pasta, cold pasta, long yellow pasta
+test | attribute | a wine | expensive wine, french wine, old wine
+test | attribute | a boot | black boot, muddy boot, wet leather boot
+test | attribute | a cabinet | white cabinet, locked cabinet, metal cabinet
+test | attribute | a spice | red spice, ground spice, fresh spice
+test | attribute | a fabric | green fabric, soft fabric, torn fabric
+test | attribute | a dagger | golden dagger, bloody dagger, small dagger
+test | attribute | a cat breed | orange cat, sleepy cat, fluffy cat
+test | ambiguous | a berry | strawberry, banana, tomato, mulberry
+test | ambiguous | a metal | silicon, arsenic, steel
+test | ambiguous | a dagger | bayonet, letter opener, hunting knife
+test | ambiguous | a spice | salt, garlic, basil, sugar
+test | ambiguous | a stew | curry, goulash soup, ratatouille
+test | ambiguous | a pastry | doughnut, pizza, pie, pancake
+test | ambiguous | a stringed instrument | piano, hurdy-gurdy, harpsichord
+test | ambiguous | a crustacean | barnacle, woodlouse, water flea
+test | valid | a whale | orca, beluga, narwhal
+test | valid | a marsupial | opossum, koala, wombat
+test | valid | a wine | champagne, port, sherry
+test | valid | a fabric | denim, lace, felt
+test | valid | a cloud | mammatus, contrail cirrus, thunderhead
+test | valid | a dinosaur | archaeopteryx, ankylosaurus, diplodocus
+test | valid | a boot | ski boot, wellington, moon boot
+test | valid | a salamander | axolotl, newt, hellbender

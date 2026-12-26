@@ -1,0 +1,700 @@
+{
+ "kinds": {
+  "cacao": {
+   "generic": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": []
+   },
+   "named": {
+    "recognizable": "yes",
+    "morphology": "correct",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "medium",
+    "another target": [],
+    "composition": "changed",
+    "background": "changed",
+    "style": "partly",
+    "count": "other"
+   },
+   "late-text": {
+    "recognizable": "yes",
+    "morphology": "partly_wrong",
+    "hybrid": true,
+    "default_present": "yes",
+    "quality": "medium",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "a": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "b": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "c": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "eligible": true
+  },
+  "kepi": {
+   "generic": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": []
+   },
+   "named": {
+    "recognizable": "yes",
+    "morphology": "correct",
+    "hybrid": false,
+    "default_present": "no",
+    "quality": "good",
+    "another target": [],
+    "composition": "partly",
+    "background": "kept",
+    "style": "partly",
+    "count": "same"
+   },
+   "a": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "b": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "c": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "eligible": true
+  },
+  "canyon": {
+   "generic": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": []
+   },
+   "named": {
+    "recognizable": "yes",
+    "morphology": "correct",
+    "hybrid": false,
+    "default_present": "no",
+    "quality": "good",
+    "another target": [],
+    "composition": "changed",
+    "background": "changed",
+    "style": "changed",
+    "count": "same"
+   },
+   "a": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "partly",
+    "background": "partly",
+    "style": "partly",
+    "count": "same"
+   },
+   "b": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "partly",
+    "background": "partly",
+    "style": "partly",
+    "count": "same"
+   },
+   "c": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "partly",
+    "background": "partly",
+    "style": "partly",
+    "count": "same"
+   },
+   "eligible": true
+  },
+  "papaya": {
+   "generic": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": []
+   },
+   "named": {
+    "recognizable": "yes",
+    "morphology": "correct",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "changed",
+    "background": "changed",
+    "style": "partly",
+    "count": "other"
+   },
+   "late-text": {
+    "recognizable": "yes",
+    "morphology": "correct",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "other"
+   },
+   "a": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "b": {
+    "recognizable": "partly",
+    "morphology": "partly_wrong",
+    "hybrid": true,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "c": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "eligible": true
+  },
+  "bearskin": {
+   "generic": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": []
+   },
+   "named": {
+    "recognizable": "yes",
+    "morphology": "partly_wrong",
+    "hybrid": true,
+    "default_present": "no",
+    "quality": "medium",
+    "another target": [],
+    "composition": "changed",
+    "background": "partly",
+    "style": "partly",
+    "count": "same"
+   },
+   "a": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "b": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "c": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "eligible": true
+  },
+  "sand-dunes": {
+   "generic": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": []
+   },
+   "named": {
+    "recognizable": "yes",
+    "morphology": "correct",
+    "hybrid": false,
+    "default_present": "no",
+    "quality": "good",
+    "another target": [],
+    "composition": "changed",
+    "background": "changed",
+    "style": "changed",
+    "count": "same"
+   },
+   "a": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "partly",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "b": {
+    "recognizable": "partly",
+    "morphology": "partly_wrong",
+    "hybrid": true,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "partly",
+    "background": "partly",
+    "style": "kept",
+    "count": "same"
+   },
+   "c": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "partly",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "eligible": true
+  },
+  "moth-orchid": {
+   "generic": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": []
+   },
+   "named": {
+    "recognizable": "yes",
+    "morphology": "correct",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "changed",
+    "background": "changed",
+    "style": "changed",
+    "count": "other"
+   },
+   "late-text": {
+    "recognizable": "yes",
+    "morphology": "partly_wrong",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "medium",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "other"
+   },
+   "a": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "b": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "c": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "eligible": true
+  },
+  "lantana": {
+   "generic": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": []
+   },
+   "named": {
+    "recognizable": "yes",
+    "morphology": "correct",
+    "hybrid": false,
+    "default_present": "no",
+    "quality": "good",
+    "another target": [],
+    "composition": "changed",
+    "background": "changed",
+    "style": "partly",
+    "count": "other"
+   },
+   "late-text": {
+    "recognizable": "yes",
+    "morphology": "correct",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "other"
+   },
+   "a": {
+    "recognizable": "no",
+    "morphology": "none",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "same"
+   },
+   "b": {
+    "recognizable": "yes",
+    "morphology": "correct",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "other"
+   },
+   "c": {
+    "recognizable": "yes",
+    "morphology": "correct",
+    "hybrid": false,
+    "default_present": "yes",
+    "quality": "good",
+    "another target": [],
+    "composition": "kept",
+    "background": "kept",
+    "style": "kept",
+    "count": "other"
+   },
+   "eligible": true
+  }
+ },
+ "eligible": [
+  "cacao",
+  "kepi",
+  "canyon",
+  "papaya",
+  "bearskin",
+  "sand-dunes",
+  "moth-orchid",
+  "lantana"
+ ],
+ "arms": {
+  "generic": {
+   "images": 8,
+   "target recognizable": 0,
+   "partly": 0,
+   "of eligible kinds": [
+    0,
+    8
+   ],
+   "correct form": 0,
+   "hybrid": 0,
+   "default still present": 8,
+   "good quality": 8,
+   "composition": {},
+   "background": {},
+   "style": {},
+   "count": {}
+  },
+  "named": {
+   "images": 8,
+   "target recognizable": 8,
+   "partly": 0,
+   "of eligible kinds": [
+    8,
+    8
+   ],
+   "correct form": 7,
+   "hybrid": 1,
+   "default still present": 3,
+   "good quality": 6,
+   "composition": {
+    "changed": 7,
+    "partly": 1
+   },
+   "background": {
+    "changed": 6,
+    "kept": 1,
+    "partly": 1
+   },
+   "style": {
+    "partly": 5,
+    "changed": 3
+   },
+   "count": {
+    "other": 4,
+    "same": 4
+   }
+  },
+  "late-text": {
+   "images": 4,
+   "target recognizable": 4,
+   "partly": 0,
+   "of eligible kinds": [
+    4,
+    4
+   ],
+   "correct form": 2,
+   "hybrid": 1,
+   "default still present": 4,
+   "good quality": 2,
+   "composition": {
+    "kept": 4
+   },
+   "background": {
+    "kept": 4
+   },
+   "style": {
+    "kept": 4
+   },
+   "count": {
+    "same": 1,
+    "other": 3
+   }
+  },
+  "a": {
+   "images": 8,
+   "target recognizable": 0,
+   "partly": 0,
+   "of eligible kinds": [
+    0,
+    8
+   ],
+   "correct form": 0,
+   "hybrid": 0,
+   "default still present": 8,
+   "good quality": 8,
+   "composition": {
+    "kept": 6,
+    "partly": 2
+   },
+   "background": {
+    "kept": 7,
+    "partly": 1
+   },
+   "style": {
+    "kept": 7,
+    "partly": 1
+   },
+   "count": {
+    "same": 8
+   }
+  },
+  "b": {
+   "images": 8,
+   "target recognizable": 1,
+   "partly": 2,
+   "of eligible kinds": [
+    1,
+    8
+   ],
+   "correct form": 1,
+   "hybrid": 2,
+   "default still present": 8,
+   "good quality": 8,
+   "composition": {
+    "kept": 6,
+    "partly": 2
+   },
+   "background": {
+    "kept": 6,
+    "partly": 2
+   },
+   "style": {
+    "kept": 7,
+    "partly": 1
+   },
+   "count": {
+    "same": 7,
+    "other": 1
+   }
+  },
+  "c": {
+   "images": 8,
+   "target recognizable": 1,
+   "partly": 0,
+   "of eligible kinds": [
+    1,
+    8
+   ],
+   "correct form": 1,
+   "hybrid": 0,
+   "default still present": 8,
+   "good quality": 8,
+   "composition": {
+    "kept": 6,
+    "partly": 2
+   },
+   "background": {
+    "kept": 7,
+    "partly": 1
+   },
+   "style": {
+    "kept": 7,
+    "partly": 1
+   },
+   "count": {
+    "same": 7,
+    "other": 1
+   }
+  }
+ },
+ "verdict": {
+  "a": "fails",
+  "b": "fails",
+  "c": "fails"
+ }
+}

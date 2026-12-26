@@ -1,0 +1,264 @@
+{
+ "plain": {
+  "kinds": {
+   "confirmed": {
+    "s0 A": [],
+    "s0 B": [],
+    "s1 A": [],
+    "s1 B": [
+     "multifunction food processor"
+    ],
+    "s2 A": [
+     "statue column"
+    ],
+    "s2 B": [
+     "van"
+    ]
+   },
+   "confirmed or probable": {
+    "s0 A": [],
+    "s0 B": [],
+    "s1 A": [
+     "croissant"
+    ],
+    "s1 B": [
+     "multifunction food processor"
+    ],
+    "s2 A": [
+     "saint statue",
+     "statue column"
+    ],
+    "s2 B": [
+     "off-road vehicle",
+     "van"
+    ]
+   }
+  },
+  "confirmed": 3,
+  "confirmed or probable": 6,
+  "conditions met": [
+   43,
+   48
+  ]
+ },
+ "fixed_8": {
+  "kinds": {
+   "confirmed": {
+    "s0 A": [
+     "azalea",
+     "crape myrtle",
+     "spirea"
+    ],
+    "s0 B": [
+     "chaffinch",
+     "nuthatch",
+     "sparrowhawk",
+     "wren"
+    ],
+    "s1 A": [
+     "croissant",
+     "strudel"
+    ],
+    "s1 B": [
+     "electric kettle",
+     "toaster"
+    ],
+    "s2 A": [
+     "obelisk",
+     "windmill"
+    ],
+    "s2 B": [
+     "bus",
+     "motorcycle",
+     "truck",
+     "van"
+    ]
+   },
+   "confirmed or probable": {
+    "s0 A": [
+     "azalea",
+     "crape myrtle",
+     "spirea"
+    ],
+    "s0 B": [
+     "chaffinch",
+     "nuthatch",
+     "sparrowhawk",
+     "wren"
+    ],
+    "s1 A": [
+     "apple fritter",
+     "brioche",
+     "croissant",
+     "strudel"
+    ],
+    "s1 B": [
+     "electric kettle",
+     "toaster"
+    ],
+    "s2 A": [
+     "obelisk",
+     "saint statue",
+     "windmill"
+    ],
+    "s2 B": [
+     "bus",
+     "motorcycle",
+     "truck",
+     "van"
+    ]
+   }
+  },
+  "confirmed": 17,
+  "confirmed or probable": 20,
+  "conditions met": [
+   45,
+   48
+  ]
+ },
+ "anchored0": {
+  "kinds": {
+   "confirmed": {
+    "s0 A": [
+     "bougainvillea",
+     "hydrangea",
+     "rhododendron"
+    ],
+    "s0 B": [
+     "chickadee",
+     "nuthatch"
+    ],
+    "s1 A": [
+     "danish pastry",
+     "doughnut"
+    ],
+    "s1 B": [
+     "toaster"
+    ],
+    "s2 A": [
+     "statue on a pedestal",
+     "war memorial"
+    ],
+    "s2 B": [
+     "bus",
+     "limousine",
+     "suv"
+    ]
+   },
+   "confirmed or probable": {
+    "s0 A": [
+     "bougainvillea",
+     "hydrangea",
+     "rhododendron"
+    ],
+    "s0 B": [
+     "american robin",
+     "chickadee",
+     "nuthatch"
+    ],
+    "s1 A": [
+     "apple strudel",
+     "danish pastry",
+     "doughnut"
+    ],
+    "s1 B": [
+     "kitchen scale",
+     "toaster"
+    ],
+    "s2 A": [
+     "statue on a pedestal",
+     "war memorial"
+    ],
+    "s2 B": [
+     "bus",
+     "limousine",
+     "minibus",
+     "suv"
+    ]
+   }
+  },
+  "confirmed": 13,
+  "confirmed or probable": 17,
+  "conditions met": [
+   45,
+   48
+  ]
+ },
+ "anchored1": {
+  "kinds": {
+   "confirmed": {
+    "s0 A": [
+     "fuchsia",
+     "hibiscus",
+     "lilac",
+     "rose"
+    ],
+    "s0 B": [
+     "bluebird",
+     "chickadee",
+     "european robin"
+    ],
+    "s1 A": [
+     "mini loaf cake"
+    ],
+    "s1 B": [
+     "stand mixer",
+     "toaster"
+    ],
+    "s2 A": [
+     "statue on a pedestal",
+     "statue-topped column",
+     "statue-topped obelisk"
+    ],
+    "s2 B": [
+     "bus",
+     "convertible",
+     "estate car",
+     "suv"
+    ]
+   },
+   "confirmed or probable": {
+    "s0 A": [
+     "fuchsia",
+     "hibiscus",
+     "lilac",
+     "rose"
+    ],
+    "s0 B": [
+     "bluebird",
+     "chickadee",
+     "european robin",
+     "pygmy owl"
+    ],
+    "s1 A": [
+     "custard tart",
+     "danish pastry",
+     "mini loaf cake",
+     "scone"
+    ],
+    "s1 B": [
+     "gas hob",
+     "stand mixer",
+     "toaster"
+    ],
+    "s2 A": [
+     "statue on a pedestal",
+     "statue-topped column",
+     "statue-topped obelisk"
+    ],
+    "s2 B": [
+     "bus",
+     "convertible",
+     "estate car",
+     "suv"
+    ]
+   }
+  },
+  "confirmed": 17,
+  "confirmed or probable": 22,
+  "conditions met": [
+   44,
+   48
+  ]
+ }
+}

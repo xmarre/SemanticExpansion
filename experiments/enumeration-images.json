@@ -1,0 +1,14 @@
+{
+ "evaluation": {"contract": "2.7", "experiment": "krea2-semantic-slots", "purpose": "development", "hierarchies": [], "image_seeds": [2111, 2112, 2113]},
+ "seed": 20251245,
+ "reference": "every token, T 2",
+ "narrow": 1.5,
+ "categories": 5,
+ "places": 8,
+ "draws": {"generic": 1, "single": 2, "list": 3},
+ "other_names": 2,
+ "rows": 8,
+ "text_rows": 512,
+ "layout_limit": 0.03,
+ "rule": {"valid_choices": 6, "drawn": 0.6667}
+}

@@ -1,0 +1,239 @@
+{
+ "prompts": 12,
+ "anchored, counted": {
+  "valid": 0.721,
+  "kinds in order": {
+   "4": 2.583,
+   "8": 5.0,
+   "16": 7.833,
+   "32": 11.917,
+   "64": 16.833
+  },
+  "kinds in any order": {
+   "4": 2.535,
+   "8": 4.421,
+   "16": 7.255,
+   "32": 11.28,
+   "64": 16.833
+  },
+  "effective kinds": 11.8,
+  "repeats among valid": 0.633,
+  "kinds by prompt": [
+   9,
+   12,
+   18,
+   24,
+   13,
+   16,
+   11,
+   11,
+   15,
+   32,
+   26,
+   15
+  ]
+ },
+ "independent_blocks, counted": {
+  "valid": 0.68,
+  "kinds in order": {
+   "4": 2.583,
+   "8": 5.0,
+   "16": 7.75,
+   "32": 11.0
+  },
+  "kinds in any order": {
+   "4": 2.451,
+   "8": 4.348,
+   "16": 7.176,
+   "32": 11.0
+  },
+  "effective kinds": 9.127,
+  "repeats among valid": 0.48,
+  "kinds by prompt": [
+   7,
+   10,
+   10,
+   14,
+   11,
+   9,
+   8,
+   9,
+   14,
+   19,
+   9,
+   12
+  ]
+ },
+ "anchored, random": {
+  "valid": 0.76,
+  "kinds in order": {
+   "4": 2.5,
+   "8": 4.5,
+   "16": 8.5,
+   "32": 13.333,
+   "64": 19.5
+  },
+  "kinds in any order": {
+   "4": 2.773,
+   "8": 4.989,
+   "16": 8.421,
+   "32": 13.254,
+   "64": 19.5
+  },
+  "effective kinds": 14.257,
+  "repeats among valid": 0.598,
+  "kinds by prompt": [
+   16,
+   18,
+   19,
+   11,
+   27,
+   26
+  ]
+ },
+ "fixed_8, counted": {
+  "valid": 0.646,
+  "kinds in order": {
+   "4": 2.583,
+   "8": 5.0,
+   "16": 5.0,
+   "32": 5.0,
+   "64": 5.0
+  },
+  "kinds in any order": {
+   "4": 2.155,
+   "8": 3.435,
+   "16": 4.587,
+   "32": 4.989,
+   "64": 5.0
+  },
+  "effective kinds": 4.961,
+  "repeats among valid": 0.879,
+  "kinds by prompt": [
+   3,
+   5,
+   6,
+   5,
+   5,
+   4,
+   6,
+   4,
+   7,
+   7,
+   4,
+   4
+  ]
+ },
+ "anchored minus fixed_8, 8 draws": [
+  0.0,
+  [
+   0.0,
+   0.0
+  ]
+ ],
+ "anchored minus fixed_8, 16 draws": [
+  2.833,
+  [
+   1.67,
+   4.17
+  ]
+ ],
+ "anchored minus fixed_8, 32 draws": [
+  6.917,
+  [
+   4.67,
+   9.08
+  ]
+ ],
+ "anchored minus fixed_8, 64 draws": [
+  11.833,
+  [
+   8.42,
+   15.58
+  ]
+ ],
+ "anchored minus independent_blocks, 8 draws": [
+  0.0,
+  [
+   0.0,
+   0.0
+  ]
+ ],
+ "anchored minus independent_blocks, 16 draws": [
+  0.083,
+  [
+   -1.33,
+   1.58
+  ]
+ ],
+ "anchored minus independent_blocks, 32 draws": [
+  0.917,
+  [
+   -1.08,
+   3.08
+  ]
+ ],
+ "valid by place in the ladder": {
+  "0": 0.802,
+  "1": 0.771,
+  "2": 0.75,
+  "3": 0.729,
+  "4": 0.656,
+  "5": 0.677,
+  "6": 0.729,
+  "7": 0.656
+ },
+ "two markers": {
+  "0": {
+   "bits": 3.85,
+   "different pairs": 62,
+   "p": 0.405,
+   "valid": [
+    0.75,
+    0.594
+   ],
+   "valid kinds": [
+    24,
+    15
+   ]
+  },
+  "1": {
+   "bits": 4.77,
+   "different pairs": 64,
+   "p": 1.0,
+   "valid": [
+    0.578,
+    0.375
+   ],
+   "valid kinds": [
+    21,
+    13
+   ]
+  },
+  "2": {
+   "bits": 3.34,
+   "different pairs": 63,
+   "p": 0.952,
+   "valid": [
+    0.297,
+    0.953
+   ],
+   "valid kinds": [
+    12,
+    12
+   ]
+  }
+ },
+ "seconds": {
+  "anchored, seed 1": 1.059,
+  "anchored, seed 2": 0.321,
+  "anchored, seed 3": 0.481,
+  "independent_blocks, seed 1": 0.793,
+  "independent_blocks, seed 2": 0.871,
+  "independent_blocks, seed 3": 0.779
+ },
+ "equal to the node itself": [
+  12,
+  12
+ ]
+}

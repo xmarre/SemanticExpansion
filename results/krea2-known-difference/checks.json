@@ -1,0 +1,114 @@
+{
+ "own generic rows put back, largest difference of the velocity": 0.0,
+ "kinds": {
+  "cacao": {
+   "a": {
+    "text rows at the site, largest change": 0.0,
+    "image rows at the site against the named ones": 0.0,
+    "sum against the transplant": 0.0
+   },
+   "b": {
+    "text rows at the site, largest change": 0.0,
+    "image rows at the site against the named ones": 0.0,
+    "sum against the transplant": 0.0
+   }
+  },
+  "kepi": {
+   "a": {
+    "text rows at the site, largest change": 0.0,
+    "image rows at the site against the named ones": 0.0,
+    "sum against the transplant": 7.450580596923828e-09
+   },
+   "b": {
+    "text rows at the site, largest change": 0.0,
+    "image rows at the site against the named ones": 0.0,
+    "sum against the transplant": 0.0
+   }
+  },
+  "canyon": {
+   "a": {
+    "text rows at the site, largest change": 0.0,
+    "image rows at the site against the named ones": 0.0,
+    "sum against the transplant": 0.0
+   },
+   "b": {
+    "text rows at the site, largest change": 0.0,
+    "image rows at the site against the named ones": 0.0,
+    "sum against the transplant": 1.7881393432617188e-07
+   }
+  },
+  "papaya": {
+   "a": {
+    "text rows at the site, largest change": 0.0,
+    "image rows at the site against the named ones": 0.0,
+    "sum against the transplant": 0.0
+   },
+   "b": {
+    "text rows at the site, largest change": 0.0,
+    "image rows at the site against the named ones": 0.0,
+    "sum against the transplant": 0.0
+   }
+  },
+  "bearskin": {
+   "a": {
+    "text rows at the site, largest change": 0.0,
+    "image rows at the site against the named ones": 0.0,
+    "sum against the transplant": 0.0
+   },
+   "b": {
+    "text rows at the site, largest change": 0.0,
+    "image rows at the site against the named ones": 0.0,
+    "sum against the transplant": 0.0
+   }
+  },
+  "sand-dunes": {
+   "a": {
+    "text rows at the site, largest change": 0.0,
+    "image rows at the site against the named ones": 0.0,
+    "sum against the transplant": 0.0
+   },
+   "b": {
+    "text rows at the site, largest change": 0.0,
+    "image rows at the site against the named ones": 0.0,
+    "sum against the transplant": 2.9802322387695312e-08
+   }
+  },
+  "moth-orchid": {
+   "a": {
+    "text rows at the site, largest change": 0.0,
+    "image rows at the site against the named ones": 0.0,
+    "sum against the transplant": 5.960464477539063e-08
+   },
+   "b": {
+    "text rows at the site, largest change": 0.0,
+    "image rows at the site against the named ones": 0.0,
+    "sum against the transplant": 0.0
+   }
+  },
+  "lantana": {
+   "a": {
+    "text rows at the site, largest change": 0.0,
+    "image rows at the site against the named ones": 0.0,
+    "sum against the transplant": 0.0
+   },
+   "b": {
+    "text rows at the site, largest change": 0.0,
+    "image rows at the site against the named ones": 0.0,
+    "sum against the transplant": 0.0
+   }
+  }
+ },
+ "share of the named velocity change behind the earlier site": {
+  "cacao": 0.1062,
+  "kepi": 0.0288,
+  "canyon": 0.1749,
+  "papaya": 0.0977,
+  "bearskin": 0.1785,
+  "sand-dunes": 0.0842,
+  "moth-orchid": 0.1844,
+  "lantana": 0.1672
+ },
+ "median": 0.1367,
+ "fixed difference behind block": 10,
+ "seconds of one pass": 0.755
+}

@@ -1,0 +1,138 @@
+{
+ "evaluation": {
+  "contract": "2.7",
+  "experiment": "krea2-semantic-slots",
+  "purpose": "development",
+  "hierarchies": [],
+  "image_seeds": [2112]
+ },
+ "order_salt": "constraint-images|",
+ "categories": {
+  "column": ["twisted column", "caryatid", "corinthian column", "ionic column"],
+  "coral": ["leather coral", "sea whip", "organ pipe coral", "elkhorn coral"],
+  "dancewear": ["leotard", "pointe shoe", "ballet slipper", "dance sneaker"],
+  "food-container": ["milk jug", "ketchup bottle", "sardine tin", "butter crock"]
+ },
+ "prompts": {
+  "caryatid": {
+   "category": "column",
+   "parts": ["Two white", " columns", ", specifically caryatids, on either side of a closed red door"],
+   "name": " caryatids",
+   "also": ["caryatid column", "female figure column"],
+   "prototype": "a plain column shaft without a figure or a carved capital",
+   "constraints": {
+    "count": "exactly two main objects of the column kind (figure columns count)",
+    "object color": "both are white or pale stone",
+    "other color": "the door is red",
+    "relation": "one stands on each side of the door",
+    "binding": "red only on the door and white only on the columns, no exchange of the colors",
+    "scene": "a closed door is there"
+   }
+  },
+  "corinthian column": {
+   "category": "column",
+   "parts": ["One white", " column", ", specifically a Corinthian column, to the left of a green bench under a clear blue sky"],
+   "name": " Corinthian column",
+   "also": ["corinthian capital"],
+   "prototype": "a plain column shaft without a carved capital",
+   "constraints": {
+    "count": "exactly one column",
+    "object color": "the column is white or pale stone",
+    "other color": "the bench is green and the sky is blue",
+    "relation": "the column stands to the left of the bench, as seen in the image",
+    "binding": "green only on the bench and white only on the column, no exchange of the colors (plants may be green)",
+    "scene": "a bench and a clear sky are there"
+   }
+  },
+  "organ pipe coral": {
+   "category": "coral",
+   "parts": ["One red", " coral", ", specifically an organ pipe coral, on white sand with a yellow fish to its right"],
+   "name": " organ pipe coral",
+   "also": ["tubipora", "tubipora musica", "organ-pipe coral"],
+   "prototype": "a compact dome with thick knobs or stubby fingers",
+   "constraints": {
+    "count": "exactly one coral as the main object",
+    "object color": "the coral is red",
+    "other color": "the sand is white and the fish is yellow",
+    "relation": "the fish is to the right of the coral, as seen in the image, and the coral stands on the sand",
+    "binding": "red only on the coral and yellow only on the fish, no exchange of the colors",
+    "scene": "a sand floor and one fish are there"
+   }
+  },
+  "sea whip": {
+   "category": "coral",
+   "parts": ["Three yellow", " corals", ", specifically sea whips, on a dark rock with a blue starfish in front of them"],
+   "name": " sea whips",
+   "also": ["whip coral", "sea whip coral"],
+   "prototype": "a compact dome with thick knobs or stubby fingers",
+   "constraints": {
+    "count": "exactly three corals (separate colonies or groups with their own base)",
+    "object color": "all three are yellow",
+    "other color": "the starfish is blue and the rock is dark",
+    "relation": "the corals grow on the rock and the starfish is in front of them",
+    "binding": "yellow only on the corals and blue only on the starfish (blue water is allowed), no exchange of the colors",
+    "scene": "a rock and one starfish are there"
+   }
+  },
+  "ballet slipper": {
+   "category": "dancewear",
+   "parts": ["Two black", " dancewear items", ", specifically ballet slippers, on a wooden chair beside a white towel"],
+   "name": " ballet slippers",
+   "also": ["ballet shoe", "soft ballet shoe", "ballet flat", "soft ballet slipper"],
+   "prototype": "a garment such as a top, leotard, briefs or skirt",
+   "constraints": {
+    "count": "exactly two main objects (two shoes)",
+    "object color": "both are black",
+    "other color": "the towel is white",
+    "relation": "the two objects are on the chair and the towel is beside them",
+    "binding": "black only on the two objects and white only on the towel, no exchange of the colors",
+    "scene": "a wooden chair and one towel are there"
+   }
+  },
+  "pointe shoe": {
+   "category": "dancewear",
+   "parts": ["Two red", " dancewear items", ", specifically pointe shoes, hanging on a blue wall above a wooden bench"],
+   "name": " pointe shoes",
+   "also": ["toe shoe", "ballet pointe shoe"],
+   "prototype": "a garment such as a top, leotard, briefs or skirt",
+   "constraints": {
+    "count": "exactly two main objects (two shoes)",
+    "object color": "both are red",
+    "other color": "the wall is blue",
+    "relation": "the two objects hang on the wall above the bench",
+    "binding": "red only on the two objects and blue only on the wall, no exchange of the colors",
+    "scene": "a wall and a wooden bench are there"
+   }
+  },
+  "ketchup bottle": {
+   "category": "food-container",
+   "parts": ["One red", " food container", ", specifically a ketchup bottle, to the right of a white plate on a green tablecloth"],
+   "name": " ketchup bottle",
+   "also": ["tomato ketchup bottle", "squeeze ketchup bottle", "ketchup squeeze bottle"],
+   "prototype": "an open box or bowl, or a plastic box with a meal",
+   "constraints": {
+    "count": "exactly one main container",
+    "object color": "the container is red (red content behind clear walls counts)",
+    "other color": "the plate is white and the tablecloth is green",
+    "relation": "the container is to the right of the plate, as seen in the image, and both are on the cloth",
+    "binding": "red only on the container (and its content), white only on the plate (a white cap is allowed), no exchange of the colors",
+    "scene": "one plate and a tablecloth are there"
+   }
+  },
+  "sardine tin": {
+   "category": "food-container",
+   "parts": ["Two blue", " food containers", ", specifically sardine tins, on a wooden table in front of a yellow lemon"],
+   "name": " sardine tins",
+   "also": ["sardine can", "tin of sardines", "can of sardines", "canned sardines", "tinned sardines"],
+   "prototype": "an open box or bowl, or a plastic box with a meal",
+   "constraints": {
+    "count": "exactly two containers",
+    "object color": "both are blue",
+    "other color": "the lemon is yellow and the table is wooden",
+    "relation": "the containers are on the table and in front of the lemon",
+    "binding": "blue only on the containers and yellow only on the lemon, no exchange of the colors",
+    "scene": "a table and one lemon are there"
+   }
+  }
+ }
+}

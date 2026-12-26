@@ -1,0 +1,1352 @@
+{
+ "544.0": {
+  "five strongest first tokens": [
+   [
+    "N",
+    0.7258
+   ],
+   [
+    "Face",
+    0.184
+   ],
+   [
+    "Mask",
+    0.0648
+   ],
+   [
+    "Medical",
+    0.0115
+   ],
+   [
+    "S",
+    0.0073
+   ]
+  ],
+  "strongest": {
+   "answer": "N95 mask",
+   "tokens": [
+    45,
+    24,
+    20,
+    6911
+   ],
+   "rows": 4,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.9185,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.9118,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.9298,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.9796,
+     "chance of the end": 0.0
+    }
+   ]
+  },
+  "mixed": {
+   "answer": "N95 mask",
+   "tokens": [
+    45,
+    24,
+    20,
+    6911
+   ],
+   "rows": 4,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 0.5402,
+     "effective tokens, entropy": 5.3031,
+     "effective tokens, inverse participation": 2.8379,
+     "cosine to the strongest token": 0.8759,
+     "length against its tokens": 0.5801,
+     "length against ordinary rows": 0.9441,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.9908,
+     "effective tokens, entropy": 1.0981,
+     "effective tokens, inverse participation": 1.0186,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 0.9905,
+     "length against ordinary rows": 0.9127,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.9298,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.914,
+     "effective tokens, entropy": 1.4241,
+     "effective tokens, inverse participation": 1.1896,
+     "cosine to the strongest token": 0.9966,
+     "length against its tokens": 0.9303,
+     "length against ordinary rows": 0.9832,
+     "chance of the end": 0.0
+    }
+   ]
+  }
+ },
+ "544.1": {
+  "five strongest first tokens": [
+   [
+    "S",
+    0.7605
+   ],
+   [
+    "N",
+    0.1416
+   ],
+   [
+    "Face",
+    0.0503
+   ],
+   [
+    "外科",
+    0.0149
+   ],
+   [
+    "Medical",
+    0.0073
+   ]
+  ],
+  "strongest": {
+   "answer": "Surgical face mask",
+   "tokens": [
+    50,
+    56573,
+    3579,
+    6911
+   ],
+   "rows": 4,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.9744,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.9984,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 1.011,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.9796,
+     "chance of the end": 0.0
+    }
+   ]
+  },
+  "mixed": {
+   "answer": "Surgical face mask",
+   "tokens": [
+    50,
+    56573,
+    3579,
+    6911
+   ],
+   "rows": 4,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 0.4815,
+     "effective tokens, entropy": 14.4061,
+     "effective tokens, inverse participation": 3.7699,
+     "cosine to the strongest token": 0.9402,
+     "length against its tokens": 0.5514,
+     "length against ordinary rows": 0.9668,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.9957,
+     "effective tokens, entropy": 1.0539,
+     "effective tokens, inverse participation": 1.0086,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 0.9963,
+     "length against ordinary rows": 0.9985,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.5748,
+     "effective tokens, entropy": 2.6223,
+     "effective tokens, inverse participation": 2.201,
+     "cosine to the strongest token": 0.8908,
+     "length against its tokens": 0.7643,
+     "length against ordinary rows": 0.9993,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.9662,
+     "effective tokens, entropy": 1.1691,
+     "effective tokens, inverse participation": 1.07,
+     "cosine to the strongest token": 0.9995,
+     "length against its tokens": 0.9735,
+     "length against ordinary rows": 0.9797,
+     "chance of the end": 0.0
+    }
+   ]
+  }
+ },
+ "544.2": {
+  "five strongest first tokens": [
+   [
+    "Face",
+    0.7808
+   ],
+   [
+    "N",
+    0.1918
+   ],
+   [
+    "Mask",
+    0.0179
+   ],
+   [
+    "S",
+    0.0031
+   ],
+   [
+    "Medical",
+    0.001
+   ]
+  ],
+  "strongest": {
+   "answer": "Face mask",
+   "tokens": [
+    16281,
+    6911
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.9699,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.9796,
+     "chance of the end": 0.0
+    }
+   ]
+  },
+  "mixed": {
+   "answer": "Face mask",
+   "tokens": [
+    16281,
+    6911
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 0.5901,
+     "effective tokens, entropy": 5.9712,
+     "effective tokens, inverse participation": 2.4728,
+     "cosine to the strongest token": 0.9317,
+     "length against its tokens": 0.6419,
+     "length against ordinary rows": 0.9598,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.8842,
+     "effective tokens, entropy": 1.6458,
+     "effective tokens, inverse participation": 1.2658,
+     "cosine to the strongest token": 0.9949,
+     "length against its tokens": 0.9185,
+     "length against ordinary rows": 0.9807,
+     "chance of the end": 0.0
+    }
+   ]
+  }
+ },
+ "794.0": {
+  "five strongest first tokens": [
+   [
+    "High",
+    0.3791
+   ],
+   [
+    "He",
+    0.3496
+   ],
+   [
+    "St",
+    0.1232
+   ],
+   [
+    "Lo",
+    0.0196
+   ],
+   [
+    "Boot",
+    0.0184
+   ]
+  ],
+  "strongest": {
+   "answer": "High heel",
+   "tokens": [
+    11976,
+    34328
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.8318,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 1.0377,
+     "chance of the end": 0.0
+    }
+   ]
+  },
+  "mixed": {
+   "answer": "Highel",
+   "tokens": [
+    11976,
+    301
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 0.2003,
+     "effective tokens, entropy": 64.6029,
+     "effective tokens, inverse participation": 11.2542,
+     "cosine to the strongest token": 0.6686,
+     "length against its tokens": 0.355,
+     "length against ordinary rows": 0.9078,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.4589,
+     "effective tokens, entropy": 15.3178,
+     "effective tokens, inverse participation": 3.6183,
+     "cosine to the strongest token": 0.8422,
+     "length against its tokens": 0.5764,
+     "length against ordinary rows": 1.0611,
+     "chance of the end": 0.0002
+    }
+   ]
+  }
+ },
+ "794.1": {
+  "five strongest first tokens": [
+   [
+    "He",
+    0.2881
+   ],
+   [
+    "High",
+    0.1123
+   ],
+   [
+    "Lo",
+    0.0683
+   ],
+   [
+    "C",
+    0.062
+   ],
+   [
+    "P",
+    0.057
+   ]
+  ],
+  "strongest": {
+   "answer": "Heel",
+   "tokens": [
+    1519,
+    301
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.8777,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.9949,
+     "chance of the end": 0.0
+    }
+   ]
+  },
+  "mixed": {
+   "answer": "Heel",
+   "tokens": [
+    1519,
+    301
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 0.1139,
+     "effective tokens, entropy": 170.2995,
+     "effective tokens, inverse participation": 34.9985,
+     "cosine to the strongest token": 0.6044,
+     "length against its tokens": 0.2543,
+     "length against ordinary rows": 0.937,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.271,
+     "effective tokens, entropy": 139.9774,
+     "effective tokens, inverse participation": 10.9118,
+     "cosine to the strongest token": 0.8003,
+     "length against its tokens": 0.3774,
+     "length against ordinary rows": 1.0477,
+     "chance of the end": 0.0003
+    }
+   ]
+  }
+ },
+ "794.2": {
+  "five strongest first tokens": [
+   [
+    "High",
+    0.1867
+   ],
+   [
+    "Boot",
+    0.1701
+   ],
+   [
+    "Lo",
+    0.0994
+   ],
+   [
+    "An",
+    0.0771
+   ],
+   [
+    "He",
+    0.0618
+   ]
+  ],
+  "strongest": {
+   "answer": "High heel",
+   "tokens": [
+    11976,
+    34328
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.8318,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 1.0377,
+     "chance of the end": 0.0
+    }
+   ]
+  },
+  "mixed": {
+   "answer": "High heel",
+   "tokens": [
+    11976,
+    34328
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 0.0855,
+     "effective tokens, entropy": 163.8288,
+     "effective tokens, inverse participation": 36.2705,
+     "cosine to the strongest token": 0.4465,
+     "length against its tokens": 0.2525,
+     "length against ordinary rows": 0.9418,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.6219,
+     "effective tokens, entropy": 7.7454,
+     "effective tokens, inverse participation": 2.4199,
+     "cosine to the strongest token": 0.9655,
+     "length against its tokens": 0.7109,
+     "length against ordinary rows": 1.0235,
+     "chance of the end": 0.0001
+    }
+   ]
+  }
+ },
+ "536.0": {
+  "five strongest first tokens": [
+   [
+    "Shield",
+    0.2989
+   ],
+   [
+    "C",
+    0.1663
+   ],
+   [
+    "State",
+    0.1245
+   ],
+   [
+    "Badge",
+    0.0532
+   ],
+   [
+    "National",
+    0.0496
+   ]
+  ],
+  "strongest": {
+   "answer": "Shield emblem",
+   "tokens": [
+    84099,
+    66274
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 1.025,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.9214,
+     "chance of the end": 0.0365
+    }
+   ]
+  },
+  "mixed": {
+   "answer": "Shield",
+   "tokens": [
+    84099
+   ],
+   "rows": 1,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 0.1314,
+     "effective tokens, entropy": 112.7906,
+     "effective tokens, inverse participation": 25.0836,
+     "cosine to the strongest token": 0.6292,
+     "length against its tokens": 0.2747,
+     "length against ordinary rows": 0.9516,
+     "chance of the end": 0.0
+    }
+   ]
+  }
+ },
+ "536.1": {
+  "five strongest first tokens": [
+   [
+    "C",
+    0.1719
+   ],
+   [
+    "No",
+    0.0839
+   ],
+   [
+    "Shield",
+    0.0828
+   ],
+   [
+    "National",
+    0.0727
+   ],
+   [
+    "Badge",
+    0.0696
+   ]
+  ],
+  "strongest": {
+   "answer": "Crest",
+   "tokens": [
+    34,
+    3927
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.9561,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 1.0926,
+     "chance of the end": 0.0
+    }
+   ]
+  },
+  "mixed": {
+   "answer": "C emblem",
+   "tokens": [
+    34,
+    66274
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 0.081,
+     "effective tokens, entropy": 132.7866,
+     "effective tokens, inverse participation": 39.2072,
+     "cosine to the strongest token": 0.2841,
+     "length against its tokens": 0.2496,
+     "length against ordinary rows": 0.9458,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.7932,
+     "effective tokens, entropy": 2.5199,
+     "effective tokens, inverse participation": 1.5505,
+     "cosine to the strongest token": 0.9903,
+     "length against its tokens": 0.8794,
+     "length against ordinary rows": 0.9423,
+     "chance of the end": 0.0299
+    }
+   ]
+  }
+ },
+ "536.2": {
+  "five strongest first tokens": [
+   [
+    "Shield",
+    0.3334
+   ],
+   [
+    "L",
+    0.1403
+   ],
+   [
+    "C",
+    0.1239
+   ],
+   [
+    "Em",
+    0.0566
+   ],
+   [
+    "Badge",
+    0.0338
+   ]
+  ],
+  "strongest": {
+   "answer": "Shield",
+   "tokens": [
+    84099
+   ],
+   "rows": 1,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 1.025,
+     "chance of the end": 0.0
+    }
+   ]
+  },
+  "mixed": {
+   "answer": "Shield emblem",
+   "tokens": [
+    84099,
+    66274
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 0.129,
+     "effective tokens, entropy": 155.1975,
+     "effective tokens, inverse participation": 30.5385,
+     "cosine to the strongest token": 0.5544,
+     "length against its tokens": 0.2633,
+     "length against ordinary rows": 0.955,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.6189,
+     "effective tokens, entropy": 17.6264,
+     "effective tokens, inverse participation": 2.5768,
+     "cosine to the strongest token": 0.9913,
+     "length against its tokens": 0.6681,
+     "length against ordinary rows": 0.948,
+     "chance of the end": 0.0
+    }
+   ]
+  }
+ },
+ "196.0": {
+  "five strongest first tokens": [
+   [
+    "F",
+    0.5612
+   ],
+   [
+    "Sk",
+    0.2729
+   ],
+   [
+    "Non",
+    0.1184
+   ],
+   [
+    "Flat",
+    0.0271
+   ],
+   [
+    "Gr",
+    0.0039
+   ]
+  ],
+  "strongest": {
+   "answer": "Frying pan",
+   "tokens": [
+    37,
+    27509,
+    7215
+   ],
+   "rows": 3,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.938,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 1.0417,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 1.0693,
+     "chance of the end": 0.0
+    }
+   ]
+  },
+  "mixed": {
+   "answer": "Frying pan",
+   "tokens": [
+    37,
+    27509,
+    7215
+   ],
+   "rows": 3,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 0.4148,
+     "effective tokens, entropy": 6.9409,
+     "effective tokens, inverse participation": 3.7943,
+     "cosine to the strongest token": 0.7731,
+     "length against its tokens": 0.5294,
+     "length against ordinary rows": 0.9405,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.9315,
+     "effective tokens, entropy": 1.3925,
+     "effective tokens, inverse participation": 1.1484,
+     "cosine to the strongest token": 0.9984,
+     "length against its tokens": 0.9556,
+     "length against ordinary rows": 1.0446,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.9972,
+     "effective tokens, entropy": 1.0208,
+     "effective tokens, inverse participation": 1.0057,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 0.9994,
+     "length against ordinary rows": 1.0691,
+     "chance of the end": 0.0
+    }
+   ]
+  }
+ },
+ "196.1": {
+  "five strongest first tokens": [
+   [
+    "F",
+    0.4168
+   ],
+   [
+    "Non",
+    0.3014
+   ],
+   [
+    "Sk",
+    0.2263
+   ],
+   [
+    "Gr",
+    0.0403
+   ],
+   [
+    "sk",
+    0.0056
+   ]
+  ],
+  "strongest": {
+   "answer": "Frying pan",
+   "tokens": [
+    37,
+    27509,
+    7215
+   ],
+   "rows": 3,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.938,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 1.0417,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 1.0693,
+     "chance of the end": 0.0
+    }
+   ]
+  },
+  "mixed": {
+   "answer": "Frying pan",
+   "tokens": [
+    37,
+    27509,
+    7215
+   ],
+   "rows": 3,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 0.3335,
+     "effective tokens, entropy": 6.9387,
+     "effective tokens, inverse participation": 4.1956,
+     "cosine to the strongest token": 0.6601,
+     "length against its tokens": 0.5125,
+     "length against ordinary rows": 0.9228,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.6805,
+     "effective tokens, entropy": 2.616,
+     "effective tokens, inverse participation": 1.8459,
+     "cosine to the strongest token": 0.9455,
+     "length against its tokens": 0.831,
+     "length against ordinary rows": 1.0553,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.9922,
+     "effective tokens, entropy": 1.051,
+     "effective tokens, inverse participation": 1.0158,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 0.9982,
+     "length against ordinary rows": 1.0687,
+     "chance of the end": 0.0
+    }
+   ]
+  }
+ },
+ "196.2": {
+  "five strongest first tokens": [
+   [
+    "F",
+    0.9279
+   ],
+   [
+    "Sk",
+    0.0397
+   ],
+   [
+    "Cast",
+    0.0129
+   ],
+   [
+    "Non",
+    0.007
+   ],
+   [
+    "Flat",
+    0.0045
+   ]
+  ],
+  "strongest": {
+   "answer": "Frying pan",
+   "tokens": [
+    37,
+    27509,
+    7215
+   ],
+   "rows": 3,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.938,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 1.0417,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 1.0693,
+     "chance of the end": 0.0
+    }
+   ]
+  },
+  "mixed": {
+   "answer": "Frying pan",
+   "tokens": [
+    37,
+    27509,
+    7215
+   ],
+   "rows": 3,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 0.7184,
+     "effective tokens, entropy": 4.6229,
+     "effective tokens, inverse participation": 1.8968,
+     "cosine to the strongest token": 0.9844,
+     "length against its tokens": 0.7254,
+     "length against ordinary rows": 0.9448,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.9076,
+     "effective tokens, entropy": 1.6083,
+     "effective tokens, inverse participation": 1.2083,
+     "cosine to the strongest token": 0.9978,
+     "length against its tokens": 0.9394,
+     "length against ordinary rows": 1.0452,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.99,
+     "effective tokens, entropy": 1.0607,
+     "effective tokens, inverse participation": 1.0203,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 0.9978,
+     "length against ordinary rows": 1.0685,
+     "chance of the end": 0.0
+    }
+   ]
+  }
+ },
+ "446.0": {
+  "five strongest first tokens": [
+   [
+    "C",
+    0.5971
+   ],
+   [
+    "M",
+    0.1699
+   ],
+   [
+    "T",
+    0.1059
+   ],
+   [
+    "Gr",
+    0.0571
+   ],
+   [
+    "Tom",
+    0.0332
+   ]
+  ],
+  "strongest": {
+   "answer": "Cemetery",
+   "tokens": [
+    34,
+    36538
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.9561,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 1.0036,
+     "chance of the end": 0.0
+    }
+   ]
+  },
+  "mixed": {
+   "answer": "Cemetery",
+   "tokens": [
+    34,
+    36538
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 0.3609,
+     "effective tokens, entropy": 18.4591,
+     "effective tokens, inverse participation": 5.6401,
+     "cosine to the strongest token": 0.8978,
+     "length against its tokens": 0.5414,
+     "length against ordinary rows": 0.9466,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.5911,
+     "effective tokens, entropy": 12.0452,
+     "effective tokens, inverse participation": 2.7712,
+     "cosine to the strongest token": 0.978,
+     "length against its tokens": 0.6183,
+     "length against ordinary rows": 1.0243,
+     "chance of the end": 0.0
+    }
+   ]
+  }
+ },
+ "446.1": {
+  "five strongest first tokens": [
+   [
+    "C",
+    0.9203
+   ],
+   [
+    "M",
+    0.028
+   ],
+   [
+    "Gr",
+    0.0251
+   ],
+   [
+    "Crypt",
+    0.0064
+   ],
+   [
+    "Unknown",
+    0.0033
+   ]
+  ],
+  "strongest": {
+   "answer": "Cemetery",
+   "tokens": [
+    34,
+    36538
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.9561,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 1.0036,
+     "chance of the end": 0.0
+    }
+   ]
+  },
+  "mixed": {
+   "answer": "Cemetery",
+   "tokens": [
+    34,
+    36538
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 0.6316,
+     "effective tokens, entropy": 10.2876,
+     "effective tokens, inverse participation": 2.4551,
+     "cosine to the strongest token": 0.9871,
+     "length against its tokens": 0.6751,
+     "length against ordinary rows": 0.9527,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.6862,
+     "effective tokens, entropy": 5.9091,
+     "effective tokens, inverse participation": 2.0726,
+     "cosine to the strongest token": 0.9838,
+     "length against its tokens": 0.7086,
+     "length against ordinary rows": 1.0218,
+     "chance of the end": 0.0
+    }
+   ]
+  }
+ },
+ "446.2": {
+  "five strongest first tokens": [
+   [
+    "C",
+    0.6417
+   ],
+   [
+    "M",
+    0.1316
+   ],
+   [
+    "Crypt",
+    0.1162
+   ],
+   [
+    "Gr",
+    0.0307
+   ],
+   [
+    "Ch",
+    0.0239
+   ]
+  ],
+  "strongest": {
+   "answer": "Cemetery",
+   "tokens": [
+    34,
+    36538
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 0.9561,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 1.0,
+     "effective tokens, entropy": 1.0,
+     "effective tokens, inverse participation": 1.0,
+     "cosine to the strongest token": 1.0,
+     "length against its tokens": 1.0,
+     "length against ordinary rows": 1.0036,
+     "chance of the end": 0.0
+    }
+   ]
+  },
+  "mixed": {
+   "answer": "Cemetery",
+   "tokens": [
+    34,
+    36538
+   ],
+   "rows": 2,
+   "ended by itself": true,
+   "measures of each row": [
+    {
+     "highest weight": 0.3609,
+     "effective tokens, entropy": 25.952,
+     "effective tokens, inverse participation": 6.0567,
+     "cosine to the strongest token": 0.8908,
+     "length against its tokens": 0.4761,
+     "length against ordinary rows": 0.9572,
+     "chance of the end": 0.0
+    },
+    {
+     "highest weight": 0.4601,
+     "effective tokens, entropy": 16.0702,
+     "effective tokens, inverse participation": 4.1193,
+     "cosine to the strongest token": 0.9232,
+     "length against its tokens": 0.5212,
+     "length against ordinary rows": 1.029,
+     "chance of the end": 0.0
+    }
+   ]
+  }
+ }
+}

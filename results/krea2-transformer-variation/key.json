@@ -1,0 +1,189 @@
+{
+ "salt": "1d7ce4e19f5237ae4f3cba0aaa93efb2",
+ "images": {
+  "img000": {
+   "prompt_id": "glassware.b1",
+   "seed": 2111
+  },
+  "img001": {
+   "prompt_id": "plants.a4",
+   "seed": 2111
+  },
+  "img002": {
+   "prompt_id": "plants.generic.s17",
+   "seed": 2111
+  },
+  "img003": {
+   "prompt_id": "hat.a2",
+   "seed": 2111
+  },
+  "img004": {
+   "prompt_id": "glassware.a3",
+   "seed": 2111
+  },
+  "img005": {
+   "prompt_id": "plants.b4",
+   "seed": 2111
+  },
+  "img006": {
+   "prompt_id": "hat.generic.s2112",
+   "seed": 2111
+  },
+  "img007": {
+   "prompt_id": "glassware.b4",
+   "seed": 2111
+  },
+  "img008": {
+   "prompt_id": "plants.generic.s16",
+   "seed": 2111
+  },
+  "img009": {
+   "prompt_id": "hat.c1",
+   "seed": 2111
+  },
+  "img010": {
+   "prompt_id": "plants.a1",
+   "seed": 2111
+  },
+  "img011": {
+   "prompt_id": "glassware.generic.s2112",
+   "seed": 2111
+  },
+  "img012": {
+   "prompt_id": "glassware.a2",
+   "seed": 2111
+  },
+  "img013": {
+   "prompt_id": "glassware.c4",
+   "seed": 2111
+  },
+  "img014": {
+   "prompt_id": "hat.b2",
+   "seed": 2111
+  },
+  "img015": {
+   "prompt_id": "hat.b1",
+   "seed": 2111
+  },
+  "img016": {
+   "prompt_id": "plants.b3",
+   "seed": 2111
+  },
+  "img017": {
+   "prompt_id": "plants.a3",
+   "seed": 2111
+  },
+  "img018": {
+   "prompt_id": "hat.c2",
+   "seed": 2111
+  },
+  "img019": {
+   "prompt_id": "hat.c3",
+   "seed": 2111
+  },
+  "img020": {
+   "prompt_id": "plants.b1",
+   "seed": 2111
+  },
+  "img021": {
+   "prompt_id": "plants.a2",
+   "seed": 2111
+  },
+  "img022": {
+   "prompt_id": "plants.c1",
+   "seed": 2111
+  },
+  "img023": {
+   "prompt_id": "glassware.b3",
+   "seed": 2111
+  },
+  "img024": {
+   "prompt_id": "plants.c2",
+   "seed": 2111
+  },
+  "img025": {
+   "prompt_id": "hat.a1",
+   "seed": 2111
+  },
+  "img026": {
+   "prompt_id": "plants.b2",
+   "seed": 2111
+  },
+  "img027": {
+   "prompt_id": "hat.c4",
+   "seed": 2111
+  },
+  "img028": {
+   "prompt_id": "glassware.c1",
+   "seed": 2111
+  },
+  "img029": {
+   "prompt_id": "hat.generic.s2111",
+   "seed": 2111
+  },
+  "img030": {
+   "prompt_id": "glassware.b2",
+   "seed": 2111
+  },
+  "img031": {
+   "prompt_id": "plants.c4",
+   "seed": 2111
+  },
+  "img032": {
+   "prompt_id": "hat.generic.s2113",
+   "seed": 2111
+  },
+  "img033": {
+   "prompt_id": "hat.a4",
+   "seed": 2111
+  },
+  "img034": {
+   "prompt_id": "hat.b3",
+   "seed": 2111
+  },
+  "img035": {
+   "prompt_id": "plants.generic.s19",
+   "seed": 2111
+  },
+  "img036": {
+   "prompt_id": "glassware.generic.s2111",
+   "seed": 2111
+  },
+  "img037": {
+   "prompt_id": "glassware.c3",
+   "seed": 2111
+  },
+  "img038": {
+   "prompt_id": "glassware.generic.s2113",
+   "seed": 2111
+  },
+  "img039": {
+   "prompt_id": "hat.b4",
+   "seed": 2111
+  },
+  "img040": {
+   "prompt_id": "plants.c3",
+   "seed": 2111
+  },
+  "img041": {
+   "prompt_id": "glassware.a1",
+   "seed": 2111
+  },
+  "img042": {
+   "prompt_id": "glassware.c2",
+   "seed": 2111
+  },
+  "img043": {
+   "prompt_id": "glassware.a4",
+   "seed": 2111
+  },
+  "img044": {
+   "prompt_id": "plants.generic.s18",
+   "seed": 2111
+  },
+  "img045": {
+   "prompt_id": "hat.a3",
+   "seed": 2111
+  }
+ }
+}

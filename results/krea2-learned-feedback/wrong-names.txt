@@ -1,0 +1,40 @@
+a puppet throat: goblin throat, duck throat, fox throat, rabbit throat, wolf throat, monkey throat, owl throat, snake throat, donkey throat, pig throat
+a paper cup: tissue cup
+a wedding dress: bodice gown, cocktail gown
+a fish fin: lateral fin
+a mine communication radio: underground mine beacon, explosive site communicator
+a grouper: white grouper, blue grouper, silver grouper, gold grouper, brown grouper, gray grouper, purple grouper, orange grouper, green grouper, pink grouper, tan grouper
+a brigandine: breastplate, gauntlet plate, knee plate, thigh plate, spaulder, padded coat, lamellar harness, scale armor, plate skirt, cuirass, corselet, padded tunic, banded armor, segmented breastplate
+a latch: screwless latch
+a granite rock: sillimanite granite, andesite granite, chlorite granite
+a electric car: ford escape hybrid
+a fur vest: bengal cat fur vest, dingo fur vest, fennec fox fur vest, giant panda fur vest, hedgehog fur vest, ibex fur vest, kangaroo fur vest, lemur fur vest, marmot fur vest, narwhal fur vest
+a toy kiosk: dollhouse, toy boat, toy truck, toy tiger, toy panda, toy dinosaur, toy astronaut, toy chef, toy doctor, toy pirate
+a baby carriage: cradle, crib walker, rear carrier, front carrier, bouncer stroller
+a river overflow: canal breach, coastal inundation, lakeshore breach
+a press: bullpen, courier, gazette, herald, journale, liner, pamphlet, rap, scribe, xerox
+a butter knife: vegetable knife, cucumber knife, cheese knife, ham knife, avocado knife, tomato knife, onion knife, garlic knife, herb knife, pickled vegetable knife, pickled fruit knife
+a surgical forceps: balfour forceps, bassini forceps, bennett forceps, caldwell forceps, carr forceps, chamberlain forceps, cohen forceps, dawson forceps, dixon forceps, eberhardt forceps, graham forceps, henderson forceps
+a screen printing mesh: mesh with eyelets, mesh with ties, mesh with loops, mesh with ridges, mesh with channels, mesh with bands
+a gardening glove: fruit picker, herb tamer, seed sower, root turner, leaf gatherer, stem binder, branch pruner, flower picker, soil turner, rock picker, bark scraper, foliage raker, root protector, stem guard, leaf shield, flower binder
+a squirrel: bark squirrel, chestnut squirrel, hairy-tailed squirrel, flicker squirrel
+a dance glove: ballet slipper, tap shoe
+a pair of hiking glasses: mountain trekker, desert explorer, forest wanderer, alpine hiker, coastal hiker, tundra trekker, river runner, trailblazer, creek hiker, mtn ridge hiker, valley hiker, highland hiker, gorge hiker, wetland hiker, desert nomad, arctic hiker
+a wedding playlist: acoustic ballad, folk ballad, jazz standard, pop anthem, soulful ballad, waltz melody, piano solo, gospel choir
+a belt loop: hollow loop, serrated loop, zippered loop
+a metal hammer: gorilla hammer, taper hammer, tongue hammer, wedge hammer, bullnose hammer
+a command vehicle: underground command station, mountain command shelter, volcanic command shelter, swamp command float
+a welding glove: cutting glove, welding cover, welding cuff
+a dance formation: fan, herringbone
+a jade pendant: heavenly jade pendant, moonlit jade pendant, starry sky jade pendant, wind whisper jade pendant, thunderbolt jade pendant, ice crystal jade pendant, skyward bird jade pendant, earth root jade pendant
+a dance shuffle: cue shuffle, flick tap, groove slide, halt shuffle, lift turn, mud shuffle, nudge step, tilt shuffle, wiggle step, zig zag
+a Torah: haggadic folio, kabbalistic scroll, mishnaic codex, peshat scroll, seder scroll, halachic codex, aggadic folio, zoharic manuscript, rashi scroll, rabbinic scroll, midrash tanchuma
+a salamander: northern salamander, southern salamander, northern crested salamander, southern crested salamander, eastern crested salamander, western crested salamander
+a serif typeface: euphemia, gill sans, gothic
+a fabric bag: leather satchel, woven straw bag, recycled plastic bag
+a lynx: fennec, dusky, himalayan, pallas, ural, bering, caucasian
+a video game joystick: spike joystick, wrist joystick, arm joystick, shoulder joystick
+a plug: cylinder plug, mouth plug, rivet plug
+a seamstress: buttonhole stitcher, cuff seam maker, drapery finisher, gathered seam expert, hemline adjuster, pleat designer, quilted seam joiner, ruffle seam binder, seam ripper specialist, slip seam finisher, welt seam builder, bias seam sculptor, cording seam weaver, dart seam sculptor, fusible seam layer
+a swing: climber swing, cradle hammock swing, cable hammock swing
+a celestial crown: stellar veil, aurora ring, galactic spire, dark matter circlet, echo ring

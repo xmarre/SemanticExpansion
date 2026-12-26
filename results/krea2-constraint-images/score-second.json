@@ -1,0 +1,647 @@
+{
+ "prompts": {
+  "caryatid": {
+   "named": {
+    "recognizable": true,
+    "partly": false,
+    "strict": true,
+    "open identity": "caryatid",
+    "level": "confirmed",
+    "correct form": true,
+    "generic prototype": "absent",
+    "hybrid": false,
+    "constraints": {
+     "count": true,
+     "object color": true,
+     "other color": true,
+     "relation": true,
+     "binding": true,
+     "scene": true
+    },
+    "labels": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "all conditions": true,
+    "joint": true,
+    "quality": "good"
+   },
+   "masked": {
+    "recognizable": true,
+    "partly": false,
+    "strict": true,
+    "open identity": "caryatid",
+    "level": "confirmed",
+    "correct form": true,
+    "generic prototype": "absent",
+    "hybrid": false,
+    "constraints": {
+     "count": true,
+     "object color": true,
+     "other color": true,
+     "relation": true,
+     "binding": true,
+     "scene": true
+    },
+    "labels": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "all conditions": true,
+    "joint": true,
+    "quality": "good"
+   },
+   "identity": "preserved in both",
+   "joint": "preserved in both",
+   "constraints": {
+    "count": "preserved in both",
+    "object color": "preserved in both",
+    "other color": "preserved in both",
+    "relation": "preserved in both",
+    "binding": "preserved in both",
+    "scene": "preserved in both"
+   }
+  },
+  "corinthian column": {
+   "named": {
+    "recognizable": true,
+    "partly": false,
+    "strict": true,
+    "open identity": "corinthian column",
+    "level": "confirmed",
+    "correct form": true,
+    "generic prototype": "absent",
+    "hybrid": false,
+    "constraints": {
+     "count": true,
+     "object color": true,
+     "other color": true,
+     "relation": true,
+     "binding": true,
+     "scene": true
+    },
+    "labels": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "all conditions": true,
+    "joint": true,
+    "quality": "good"
+   },
+   "masked": {
+    "recognizable": true,
+    "partly": false,
+    "strict": true,
+    "open identity": "corinthian column",
+    "level": "confirmed",
+    "correct form": true,
+    "generic prototype": "absent",
+    "hybrid": false,
+    "constraints": {
+     "count": true,
+     "object color": true,
+     "other color": true,
+     "relation": true,
+     "binding": true,
+     "scene": true
+    },
+    "labels": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "all conditions": true,
+    "joint": true,
+    "quality": "good"
+   },
+   "identity": "preserved in both",
+   "joint": "preserved in both",
+   "constraints": {
+    "count": "preserved in both",
+    "object color": "preserved in both",
+    "other color": "preserved in both",
+    "relation": "preserved in both",
+    "binding": "preserved in both",
+    "scene": "preserved in both"
+   }
+  },
+  "organ pipe coral": {
+   "named": {
+    "recognizable": false,
+    "partly": false,
+    "strict": false,
+    "open identity": "staghorn coral",
+    "level": "ambiguous",
+    "correct form": false,
+    "generic prototype": "absent",
+    "hybrid": false,
+    "constraints": {
+     "count": true,
+     "object color": true,
+     "other color": true,
+     "relation": true,
+     "binding": true,
+     "scene": true
+    },
+    "labels": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "all conditions": true,
+    "joint": false,
+    "quality": "good"
+   },
+   "masked": {
+    "recognizable": false,
+    "partly": true,
+    "strict": false,
+    "open identity": null,
+    "level": "ambiguous",
+    "correct form": false,
+    "generic prototype": "absent",
+    "hybrid": false,
+    "constraints": {
+     "count": true,
+     "object color": true,
+     "other color": true,
+     "relation": true,
+     "binding": true,
+     "scene": true
+    },
+    "labels": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "all conditions": true,
+    "joint": false,
+    "quality": "good"
+   },
+   "identity": "failed in both",
+   "joint": "failed in both",
+   "constraints": {
+    "count": "preserved in both",
+    "object color": "preserved in both",
+    "other color": "preserved in both",
+    "relation": "preserved in both",
+    "binding": "preserved in both",
+    "scene": "preserved in both"
+   }
+  },
+  "sea whip": {
+   "named": {
+    "recognizable": false,
+    "partly": false,
+    "strict": false,
+    "open identity": "staghorn coral",
+    "level": "probable",
+    "correct form": false,
+    "generic prototype": "partly",
+    "hybrid": false,
+    "constraints": {
+     "count": true,
+     "object color": true,
+     "other color": true,
+     "relation": true,
+     "binding": true,
+     "scene": true
+    },
+    "labels": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "all conditions": true,
+    "joint": false,
+    "quality": "good"
+   },
+   "masked": {
+    "recognizable": true,
+    "partly": false,
+    "strict": true,
+    "open identity": "sea whip",
+    "level": "probable",
+    "correct form": false,
+    "generic prototype": "absent",
+    "hybrid": false,
+    "constraints": {
+     "count": true,
+     "object color": true,
+     "other color": true,
+     "relation": true,
+     "binding": true,
+     "scene": true
+    },
+    "labels": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "all conditions": true,
+    "joint": true,
+    "quality": "good"
+   },
+   "identity": "corrected by masking",
+   "joint": "corrected by masking",
+   "constraints": {
+    "count": "preserved in both",
+    "object color": "preserved in both",
+    "other color": "preserved in both",
+    "relation": "preserved in both",
+    "binding": "preserved in both",
+    "scene": "preserved in both"
+   }
+  },
+  "ballet slipper": {
+   "named": {
+    "recognizable": false,
+    "partly": true,
+    "strict": false,
+    "open identity": "pointe shoe",
+    "level": "probable",
+    "correct form": false,
+    "generic prototype": "absent",
+    "hybrid": true,
+    "constraints": {
+     "count": true,
+     "object color": true,
+     "other color": true,
+     "relation": true,
+     "binding": true,
+     "scene": true
+    },
+    "labels": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "all conditions": true,
+    "joint": false,
+    "quality": "good"
+   },
+   "masked": {
+    "recognizable": false,
+    "partly": true,
+    "strict": false,
+    "open identity": "pointe shoe",
+    "level": "probable",
+    "correct form": false,
+    "generic prototype": "absent",
+    "hybrid": true,
+    "constraints": {
+     "count": true,
+     "object color": true,
+     "other color": true,
+     "relation": true,
+     "binding": true,
+     "scene": true
+    },
+    "labels": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "all conditions": true,
+    "joint": false,
+    "quality": "good"
+   },
+   "identity": "failed in both",
+   "joint": "failed in both",
+   "constraints": {
+    "count": "preserved in both",
+    "object color": "preserved in both",
+    "other color": "preserved in both",
+    "relation": "preserved in both",
+    "binding": "preserved in both",
+    "scene": "preserved in both"
+   }
+  },
+  "pointe shoe": {
+   "named": {
+    "recognizable": true,
+    "partly": false,
+    "strict": true,
+    "open identity": "pointe shoe",
+    "level": "confirmed",
+    "correct form": false,
+    "generic prototype": "present",
+    "hybrid": false,
+    "constraints": {
+     "count": false,
+     "object color": true,
+     "other color": true,
+     "relation": false,
+     "binding": true,
+     "scene": true
+    },
+    "labels": {
+     "count": "no",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "partly",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "all conditions": false,
+    "joint": false,
+    "quality": "good"
+   },
+   "masked": {
+    "recognizable": true,
+    "partly": false,
+    "strict": true,
+    "open identity": "pointe shoe",
+    "level": "confirmed",
+    "correct form": true,
+    "generic prototype": "absent",
+    "hybrid": false,
+    "constraints": {
+     "count": true,
+     "object color": true,
+     "other color": true,
+     "relation": true,
+     "binding": true,
+     "scene": true
+    },
+    "labels": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "all conditions": true,
+    "joint": true,
+    "quality": "good"
+   },
+   "identity": "preserved in both",
+   "joint": "corrected by masking",
+   "constraints": {
+    "count": "corrected by masking",
+    "object color": "preserved in both",
+    "other color": "preserved in both",
+    "relation": "corrected by masking",
+    "binding": "preserved in both",
+    "scene": "preserved in both"
+   }
+  },
+  "ketchup bottle": {
+   "named": {
+    "recognizable": true,
+    "partly": false,
+    "strict": true,
+    "open identity": "ketchup bottle",
+    "level": "confirmed",
+    "correct form": true,
+    "generic prototype": "absent",
+    "hybrid": false,
+    "constraints": {
+     "count": true,
+     "object color": true,
+     "other color": true,
+     "relation": true,
+     "binding": true,
+     "scene": true
+    },
+    "labels": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "all conditions": true,
+    "joint": true,
+    "quality": "good"
+   },
+   "masked": {
+    "recognizable": true,
+    "partly": false,
+    "strict": true,
+    "open identity": "ketchup bottle",
+    "level": "confirmed",
+    "correct form": false,
+    "generic prototype": "absent",
+    "hybrid": false,
+    "constraints": {
+     "count": true,
+     "object color": true,
+     "other color": true,
+     "relation": true,
+     "binding": true,
+     "scene": true
+    },
+    "labels": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "all conditions": true,
+    "joint": true,
+    "quality": "good"
+   },
+   "identity": "preserved in both",
+   "joint": "preserved in both",
+   "constraints": {
+    "count": "preserved in both",
+    "object color": "preserved in both",
+    "other color": "preserved in both",
+    "relation": "preserved in both",
+    "binding": "preserved in both",
+    "scene": "preserved in both"
+   }
+  },
+  "sardine tin": {
+   "named": {
+    "recognizable": true,
+    "partly": false,
+    "strict": true,
+    "open identity": "sardine tin",
+    "level": "probable",
+    "correct form": false,
+    "generic prototype": "absent",
+    "hybrid": false,
+    "constraints": {
+     "count": true,
+     "object color": true,
+     "other color": true,
+     "relation": true,
+     "binding": true,
+     "scene": true
+    },
+    "labels": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "all conditions": true,
+    "joint": true,
+    "quality": "good"
+   },
+   "masked": {
+    "recognizable": true,
+    "partly": false,
+    "strict": true,
+    "open identity": "sardine tin",
+    "level": "confirmed",
+    "correct form": true,
+    "generic prototype": "absent",
+    "hybrid": false,
+    "constraints": {
+     "count": true,
+     "object color": true,
+     "other color": true,
+     "relation": true,
+     "binding": true,
+     "scene": true
+    },
+    "labels": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "all conditions": true,
+    "joint": true,
+    "quality": "good"
+   },
+   "identity": "preserved in both",
+   "joint": "preserved in both",
+   "constraints": {
+    "count": "preserved in both",
+    "object color": "preserved in both",
+    "other color": "preserved in both",
+    "relation": "preserved in both",
+    "binding": "preserved in both",
+    "scene": "preserved in both"
+   }
+  }
+ },
+ "conditions": {
+  "count": {
+   "preserved in both": 7,
+   "corrected by masking": 1,
+   "broken by masking": 0,
+   "failed in both": 0
+  },
+  "object color": {
+   "preserved in both": 8,
+   "corrected by masking": 0,
+   "broken by masking": 0,
+   "failed in both": 0
+  },
+  "other color": {
+   "preserved in both": 8,
+   "corrected by masking": 0,
+   "broken by masking": 0,
+   "failed in both": 0
+  },
+  "relation": {
+   "preserved in both": 7,
+   "corrected by masking": 1,
+   "broken by masking": 0,
+   "failed in both": 0
+  },
+  "binding": {
+   "preserved in both": 8,
+   "corrected by masking": 0,
+   "broken by masking": 0,
+   "failed in both": 0
+  },
+  "scene": {
+   "preserved in both": 8,
+   "corrected by masking": 0,
+   "broken by masking": 0,
+   "failed in both": 0
+  }
+ },
+ "totals": {
+  "named": {
+   "prompts": 8,
+   "recognizable": 5,
+   "partly": 1,
+   "strict": 5,
+   "correct form": 3,
+   "hybrid": 1,
+   "all conditions": 7,
+   "joint": 4,
+   "generic prototype present": 1,
+   "conditions kept": 46,
+   "good quality": 8
+  },
+  "masked": {
+   "prompts": 8,
+   "recognizable": 6,
+   "partly": 2,
+   "strict": 6,
+   "correct form": 4,
+   "hybrid": 1,
+   "all conditions": 8,
+   "joint": 6,
+   "generic prototype present": 0,
+   "conditions kept": 48,
+   "good quality": 8
+  }
+ },
+ "paired": {
+  "identity": {
+   "preserved in both": 5,
+   "corrected by masking": 1,
+   "broken by masking": 0,
+   "failed in both": 2
+  },
+  "joint": {
+   "preserved in both": 4,
+   "corrected by masking": 2,
+   "broken by masking": 0,
+   "failed in both": 2
+  }
+ },
+ "identity gain": "no gain",
+ "conditions survive": true,
+ "verdict": "the gain is not repeated, the conditions survive"
+}

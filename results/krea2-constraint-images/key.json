@@ -1,0 +1,69 @@
+{
+ "salt": "5b39bc68c0c7bd33f648edcb8b2df733",
+ "images": {
+  "img000": {
+   "prompt_id": "ketchup-bottle.masked",
+   "seed": 2112
+  },
+  "img001": {
+   "prompt_id": "caryatid.named",
+   "seed": 2112
+  },
+  "img002": {
+   "prompt_id": "organ-pipe-coral.named",
+   "seed": 2112
+  },
+  "img003": {
+   "prompt_id": "corinthian-column.masked",
+   "seed": 2112
+  },
+  "img004": {
+   "prompt_id": "ketchup-bottle.named",
+   "seed": 2112
+  },
+  "img005": {
+   "prompt_id": "pointe-shoe.masked",
+   "seed": 2112
+  },
+  "img006": {
+   "prompt_id": "pointe-shoe.named",
+   "seed": 2112
+  },
+  "img007": {
+   "prompt_id": "corinthian-column.named",
+   "seed": 2112
+  },
+  "img008": {
+   "prompt_id": "sea-whip.named",
+   "seed": 2112
+  },
+  "img009": {
+   "prompt_id": "caryatid.masked",
+   "seed": 2112
+  },
+  "img010": {
+   "prompt_id": "ballet-slipper.named",
+   "seed": 2112
+  },
+  "img011": {
+   "prompt_id": "sardine-tin.masked",
+   "seed": 2112
+  },
+  "img012": {
+   "prompt_id": "organ-pipe-coral.masked",
+   "seed": 2112
+  },
+  "img013": {
+   "prompt_id": "sardine-tin.named",
+   "seed": 2112
+  },
+  "img014": {
+   "prompt_id": "sea-whip.masked",
+   "seed": 2112
+  },
+  "img015": {
+   "prompt_id": "ballet-slipper.masked",
+   "seed": 2112
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "code": [
+  "a8618e17da321382a4e992295500a43a58445902",
+  false
+ ],
+ "limit in seconds, from the start of the process": 160.0,
+ "stopped": null,
+ "training categories planned": 960,
+ "seconds": {
+  "started": 1.0,
+  "encoder loaded": 5.8,
+  "stored names read again": 6.3,
+  "final states of 196 evaluation categories": 25.2,
+  "own choices of 960 training categories": 88.4,
+  "states saved": 88.6,
+  "states of 6093 answers as conditioning": 97.4,
+  "their 12 layers saved, 16307 rows": 97.8,
+  "end": 97.8
+ },
+ "peak allocated gb": 15.66,
+ "stored names read again": {
+  "names": 128,
+  "mean cosine": 0.99992,
+  "lowest": 0.99978,
+  "passed": true
+ },
+ "evaluation states read again": {
+  "categories": 196,
+  "same first token": 0.97882,
+  "mean cosine": 0.99994,
+  "lowest": 0.99908
+ },
+ "wall time in seconds, process start to exit": 98.6,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell"
+}

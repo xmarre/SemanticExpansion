@@ -1,0 +1,86 @@
+{
+ "world": "shared",
+ "seed": 0,
+ "steps": 3000,
+ "categories": 40,
+ "arms": {
+  "dictionary": {
+   "seen_hit_rate": 1.0,
+   "seen_names": 15.666666666666666,
+   "seen_on_category": 1.0,
+   "verdict": "fail",
+   "hit_rate": 0.0,
+   "median_names": 0,
+   "unlisted_rate": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "p_value": 1.0,
+   "categories": 24
+  },
+  "moved residual": {
+   "seen_hit_rate": 0.7890625,
+   "seen_names": 15.416666666666666,
+   "seen_on_category": 0.7890625,
+   "verdict": "pass",
+   "hit_rate": 0.7864583333333334,
+   "median_names": 15,
+   "unlisted_rate": 0.0,
+   "wins": 24,
+   "losses": 0,
+   "p_value": 5.960464477539063e-08,
+   "categories": 24
+  },
+  "gaussian": {
+   "seen_hit_rate": 0.07421875,
+   "seen_names": 4.083333333333333,
+   "seen_on_category": 0.9869791666666666,
+   "verdict": "fail",
+   "hit_rate": 0.047526041666666664,
+   "median_names": 2,
+   "unlisted_rate": 0.8919270833333334,
+   "wins": 22,
+   "losses": 0,
+   "p_value": 2.384185791015625e-07,
+   "categories": 24
+  },
+  "random pairs": {
+   "seen_hit_rate": 0.0,
+   "seen_names": 0.0,
+   "seen_on_category": 1.0,
+   "verdict": "fail",
+   "hit_rate": 0.0,
+   "median_names": 0,
+   "unlisted_rate": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "p_value": 1.0,
+   "categories": 24
+  },
+  "assignment": {
+   "seen_hit_rate": 0.6080729166666666,
+   "seen_names": 13.75,
+   "seen_on_category": 0.9817708333333334,
+   "verdict": "pass",
+   "hit_rate": 0.5286458333333334,
+   "median_names": 13,
+   "unlisted_rate": 0.0026041666666666665,
+   "wins": 24,
+   "losses": 0,
+   "p_value": 5.960464477539063e-08,
+   "categories": 24
+  },
+  "flow": {
+   "seen_hit_rate": 0.00390625,
+   "seen_names": 0.25,
+   "seen_on_category": 0.9791666666666666,
+   "verdict": "fail",
+   "hit_rate": 0.0,
+   "median_names": 0,
+   "unlisted_rate": 0.7096354166666666,
+   "wins": 0,
+   "losses": 0,
+   "p_value": 1.0,
+   "categories": 24
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "what": "dense bias of this repository against selective_logsumexp, text_mass and the image mixture of the node's source, random FP32 tensors on a CPU; the node itself was not run",
+ "source": "xmarre/ComfyUI-ScaleLockedResidualDiffusion",
+ "revision": "adb912b3c63dbbd8e7adc87e061e2fa1f361a865",
+ "cases": [
+  {
+   "scale of queries and keys": 1,
+   "gain": 0.00390625,
+   "relative difference": 2.6234260985802393e-07
+  },
+  {
+   "scale of queries and keys": 1,
+   "gain": 0.25,
+   "relative difference": 2.6767835947794083e-07
+  },
+  {
+   "scale of queries and keys": 3,
+   "gain": 0.00390625,
+   "relative difference": 5.420030788627628e-07
+  },
+  {
+   "scale of queries and keys": 3,
+   "gain": 0.25,
+   "relative difference": 5.825918947266473e-07
+  },
+  {
+   "scale of queries and keys": 6,
+   "gain": 0.00390625,
+   "relative difference": 1.2763014183292398e-06
+  },
+  {
+   "scale of queries and keys": 6,
+   "gain": 0.25,
+   "relative difference": 1.3701037460123189e-06
+  }
+ ]
+}

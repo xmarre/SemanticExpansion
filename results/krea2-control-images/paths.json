@@ -1,0 +1,808 @@
+{
+ "524.0": {
+  "name": "condenser",
+  "tokens": {
+   "prompt": [
+    "a",
+    "\u0120piece",
+    "\u0120of",
+    "\u0120laboratory",
+    "\u0120glass",
+    "ware"
+   ],
+   "name": [
+    "\u0120cond",
+    "enser"
+   ],
+   "the full text starts with the prompt and the comma": true,
+   "name tokens as stored": true
+  },
+  "active rows": {
+   "named": 14,
+   "stored": 14,
+   "reader": 16,
+   "generic": 11
+  },
+  "same mask, named and stored": true,
+  "encoder states, stored against named": {
+   "prompt and comma": 0.0,
+   "closing rows": 0.52563
+  },
+  "behind the projector": {
+   "stored against named": {
+    "prompt and comma": 0.0,
+    "closing rows": 0.09393
+   },
+   "reader against named": {
+    "prompt and comma": 0.0,
+    "closing rows": 0.09393
+   },
+   "named against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.09144
+   },
+   "stored against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.0
+   },
+   "reader against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.0
+   }
+  },
+  "behind the refiner": {
+   "stored against named": {
+    "prompt and comma": 0.02495,
+    "closing rows": 0.08468
+   },
+   "reader against named": {
+    "prompt and comma": 0.02496,
+    "closing rows": 0.08504
+   },
+   "named against the generic prompt": {
+    "prompt": 0.03635,
+    "closing rows": 0.08104
+   },
+   "stored against the generic prompt": {
+    "prompt": 0.02077,
+    "closing rows": 0.00898
+   },
+   "reader against the generic prompt": {
+    "prompt": 0.02896,
+    "closing rows": 0.01341
+   }
+  },
+  "name rows, stored against named": {
+   "projector": 0.00572,
+   "refiner": 0.02397
+  },
+  "name rows, reader": {
+   "rows": 4,
+   "of the name": 2,
+   "length against the exact rows": 1.0323,
+   "best cosine of each exact row": [
+    0.631,
+    0.764
+   ],
+   "best cosine of each reader row": [
+    0.631,
+    0.744,
+    0.762,
+    0.764
+   ]
+  },
+  "first velocity": {
+   "stored against named": 0.19484,
+   "reader against named": 0.20895,
+   "reader against stored": 0.20414,
+   "named against the generic prompt": 0.30082,
+   "stored against the generic prompt": 0.27546,
+   "reader against the generic prompt": 0.30895
+  }
+ },
+ "524.1": {
+  "name": "volumetric flask",
+  "tokens": {
+   "prompt": [
+    "a",
+    "\u0120piece",
+    "\u0120of",
+    "\u0120laboratory",
+    "\u0120glass",
+    "ware"
+   ],
+   "name": [
+    "\u0120volum",
+    "etric",
+    "\u0120flask"
+   ],
+   "the full text starts with the prompt and the comma": true,
+   "name tokens as stored": true
+  },
+  "active rows": {
+   "named": 15,
+   "stored": 15,
+   "reader": 16,
+   "generic": 11
+  },
+  "same mask, named and stored": true,
+  "encoder states, stored against named": {
+   "prompt and comma": 0.0,
+   "closing rows": 0.34739
+  },
+  "behind the projector": {
+   "stored against named": {
+    "prompt and comma": 0.0,
+    "closing rows": 0.06019
+   },
+   "reader against named": {
+    "prompt and comma": 0.0,
+    "closing rows": 0.06019
+   },
+   "named against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.05968
+   },
+   "stored against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.0
+   },
+   "reader against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.0
+   }
+  },
+  "behind the refiner": {
+   "stored against named": {
+    "prompt and comma": 0.01522,
+    "closing rows": 0.04844
+   },
+   "reader against named": {
+    "prompt and comma": 0.02418,
+    "closing rows": 0.05005
+   },
+   "named against the generic prompt": {
+    "prompt": 0.04484,
+    "closing rows": 0.04969
+   },
+   "stored against the generic prompt": {
+    "prompt": 0.03782,
+    "closing rows": 0.01332
+   },
+   "reader against the generic prompt": {
+    "prompt": 0.04858,
+    "closing rows": 0.01861
+   }
+  },
+  "name rows, stored against named": {
+   "projector": 0.00603,
+   "refiner": 0.01185
+  },
+  "name rows, reader": {
+   "rows": 4,
+   "of the name": 3,
+   "length against the exact rows": 1.0237,
+   "best cosine of each exact row": [
+    0.462,
+    0.537,
+    0.82
+   ],
+   "best cosine of each reader row": [
+    0.462,
+    0.769,
+    0.814,
+    0.82
+   ]
+  },
+  "first velocity": {
+   "stored against named": 0.09972,
+   "reader against named": 0.18936,
+   "reader against stored": 0.16433,
+   "named against the generic prompt": 0.35101,
+   "stored against the generic prompt": 0.34443,
+   "reader against the generic prompt": 0.39702
+  }
+ },
+ "280.0": {
+  "name": "lug wrench",
+  "tokens": {
+   "prompt": [
+    "a",
+    "\u0120screw",
+    "driver",
+    "\u0120or",
+    "\u0120wrench"
+   ],
+   "name": [
+    "\u0120lug",
+    "\u0120wrench"
+   ],
+   "the full text starts with the prompt and the comma": true,
+   "name tokens as stored": true
+  },
+  "active rows": {
+   "named": 13,
+   "stored": 13,
+   "reader": 15,
+   "generic": 10
+  },
+  "same mask, named and stored": true,
+  "encoder states, stored against named": {
+   "prompt and comma": 0.0,
+   "closing rows": 0.42224
+  },
+  "behind the projector": {
+   "stored against named": {
+    "prompt and comma": 0.0,
+    "closing rows": 0.0724
+   },
+   "reader against named": {
+    "prompt and comma": 0.0,
+    "closing rows": 0.0724
+   },
+   "named against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.07221
+   },
+   "stored against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.0
+   },
+   "reader against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.0
+   }
+  },
+  "behind the refiner": {
+   "stored against named": {
+    "prompt and comma": 0.02823,
+    "closing rows": 0.0527
+   },
+   "reader against named": {
+    "prompt and comma": 0.02947,
+    "closing rows": 0.05328
+   },
+   "named against the generic prompt": {
+    "prompt": 0.04469,
+    "closing rows": 0.05527
+   },
+   "stored against the generic prompt": {
+    "prompt": 0.0267,
+    "closing rows": 0.01276
+   },
+   "reader against the generic prompt": {
+    "prompt": 0.04969,
+    "closing rows": 0.01628
+   }
+  },
+  "name rows, stored against named": {
+   "projector": 0.00748,
+   "refiner": 0.02469
+  },
+  "name rows, reader": {
+   "rows": 4,
+   "of the name": 2,
+   "length against the exact rows": 1.0889,
+   "best cosine of each exact row": [
+    0.626,
+    0.838
+   ],
+   "best cosine of each reader row": [
+    0.626,
+    0.823,
+    0.834,
+    0.838
+   ]
+  },
+  "first velocity": {
+   "stored against named": 0.30634,
+   "reader against named": 0.45932,
+   "reader against stored": 0.37527,
+   "named against the generic prompt": 0.40649,
+   "stored against the generic prompt": 0.31692,
+   "reader against the generic prompt": 0.46887
+  }
+ },
+ "280.1": {
+  "name": "monkey wrench",
+  "tokens": {
+   "prompt": [
+    "a",
+    "\u0120screw",
+    "driver",
+    "\u0120or",
+    "\u0120wrench"
+   ],
+   "name": [
+    "\u0120monkey",
+    "\u0120wrench"
+   ],
+   "the full text starts with the prompt and the comma": true,
+   "name tokens as stored": true
+  },
+  "active rows": {
+   "named": 13,
+   "stored": 13,
+   "reader": 15,
+   "generic": 10
+  },
+  "same mask, named and stored": true,
+  "encoder states, stored against named": {
+   "prompt and comma": 0.0,
+   "closing rows": 0.34631
+  },
+  "behind the projector": {
+   "stored against named": {
+    "prompt and comma": 0.0,
+    "closing rows": 0.08384
+   },
+   "reader against named": {
+    "prompt and comma": 0.0,
+    "closing rows": 0.08384
+   },
+   "named against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.08239
+   },
+   "stored against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.0
+   },
+   "reader against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.0
+   }
+  },
+  "behind the refiner": {
+   "stored against named": {
+    "prompt and comma": 0.01857,
+    "closing rows": 0.06511
+   },
+   "reader against named": {
+    "prompt and comma": 0.02296,
+    "closing rows": 0.06686
+   },
+   "named against the generic prompt": {
+    "prompt": 0.03669,
+    "closing rows": 0.06677
+   },
+   "stored against the generic prompt": {
+    "prompt": 0.02884,
+    "closing rows": 0.00796
+   },
+   "reader against the generic prompt": {
+    "prompt": 0.04278,
+    "closing rows": 0.01039
+   }
+  },
+  "name rows, stored against named": {
+   "projector": 0.00465,
+   "refiner": 0.0145
+  },
+  "name rows, reader": {
+   "rows": 4,
+   "of the name": 2,
+   "length against the exact rows": 0.9987,
+   "best cosine of each exact row": [
+    0.584,
+    0.857
+   ],
+   "best cosine of each reader row": [
+    0.584,
+    0.823,
+    0.85,
+    0.857
+   ]
+  },
+  "first velocity": {
+   "stored against named": 0.19571,
+   "reader against named": 0.51848,
+   "reader against stored": 0.59817,
+   "named against the generic prompt": 0.60333,
+   "stored against the generic prompt": 0.65162,
+   "reader against the generic prompt": 0.37671
+  }
+ },
+ "521.0": {
+  "name": "rola bola",
+  "tokens": {
+   "prompt": [
+    "a",
+    "\u0120j",
+    "uggling",
+    "\u0120or",
+    "\u0120balancing",
+    "\u0120prop"
+   ],
+   "name": [
+    "\u0120ro",
+    "la",
+    "\u0120bola"
+   ],
+   "the full text starts with the prompt and the comma": true,
+   "name tokens as stored": true
+  },
+  "active rows": {
+   "named": 15,
+   "stored": 15,
+   "reader": 16,
+   "generic": 11
+  },
+  "same mask, named and stored": true,
+  "encoder states, stored against named": {
+   "prompt and comma": 0.0,
+   "closing rows": 0.35774
+  },
+  "behind the projector": {
+   "stored against named": {
+    "prompt and comma": 0.0,
+    "closing rows": 0.06687
+   },
+   "reader against named": {
+    "prompt and comma": 0.0,
+    "closing rows": 0.06687
+   },
+   "named against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.066
+   },
+   "stored against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.0
+   },
+   "reader against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.0
+   }
+  },
+  "behind the refiner": {
+   "stored against named": {
+    "prompt and comma": 0.02345,
+    "closing rows": 0.04873
+   },
+   "reader against named": {
+    "prompt and comma": 0.02529,
+    "closing rows": 0.04917
+   },
+   "named against the generic prompt": {
+    "prompt": 0.04618,
+    "closing rows": 0.05091
+   },
+   "stored against the generic prompt": {
+    "prompt": 0.03412,
+    "closing rows": 0.01559
+   },
+   "reader against the generic prompt": {
+    "prompt": 0.04607,
+    "closing rows": 0.02226
+   }
+  },
+  "name rows, stored against named": {
+   "projector": 0.00523,
+   "refiner": 0.02551
+  },
+  "name rows, reader": {
+   "rows": 4,
+   "of the name": 3,
+   "length against the exact rows": 1.0339,
+   "best cosine of each exact row": [
+    0.626,
+    0.475,
+    0.839
+   ],
+   "best cosine of each reader row": [
+    0.626,
+    0.646,
+    0.829,
+    0.839
+   ]
+  },
+  "first velocity": {
+   "stored against named": 0.18769,
+   "reader against named": 0.47724,
+   "reader against stored": 0.48193,
+   "named against the generic prompt": 0.66651,
+   "stored against the generic prompt": 0.66286,
+   "reader against the generic prompt": 0.8395
+  }
+ },
+ "521.1": {
+  "name": "juggling ball",
+  "tokens": {
+   "prompt": [
+    "a",
+    "\u0120j",
+    "uggling",
+    "\u0120or",
+    "\u0120balancing",
+    "\u0120prop"
+   ],
+   "name": [
+    "\u0120j",
+    "uggling",
+    "\u0120ball"
+   ],
+   "the full text starts with the prompt and the comma": true,
+   "name tokens as stored": true
+  },
+  "active rows": {
+   "named": 15,
+   "stored": 15,
+   "reader": 16,
+   "generic": 11
+  },
+  "same mask, named and stored": true,
+  "encoder states, stored against named": {
+   "prompt and comma": 0.0,
+   "closing rows": 0.39337
+  },
+  "behind the projector": {
+   "stored against named": {
+    "prompt and comma": 0.0,
+    "closing rows": 0.06571
+   },
+   "reader against named": {
+    "prompt and comma": 0.0,
+    "closing rows": 0.06571
+   },
+   "named against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.06533
+   },
+   "stored against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.0
+   },
+   "reader against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.0
+   }
+  },
+  "behind the refiner": {
+   "stored against named": {
+    "prompt and comma": 0.01779,
+    "closing rows": 0.04681
+   },
+   "reader against named": {
+    "prompt and comma": 0.02571,
+    "closing rows": 0.04683
+   },
+   "named against the generic prompt": {
+    "prompt": 0.03673,
+    "closing rows": 0.04792
+   },
+   "stored against the generic prompt": {
+    "prompt": 0.02916,
+    "closing rows": 0.01085
+   },
+   "reader against the generic prompt": {
+    "prompt": 0.03232,
+    "closing rows": 0.01527
+   }
+  },
+  "name rows, stored against named": {
+   "projector": 0.0067,
+   "refiner": 0.02449
+  },
+  "name rows, reader": {
+   "rows": 4,
+   "of the name": 3,
+   "length against the exact rows": 1.0219,
+   "best cosine of each exact row": [
+    0.708,
+    0.53,
+    0.848
+   ],
+   "best cosine of each reader row": [
+    0.708,
+    0.579,
+    0.815,
+    0.848
+   ]
+  },
+  "first velocity": {
+   "stored against named": 0.16482,
+   "reader against named": 0.13687,
+   "reader against stored": 0.1508,
+   "named against the generic prompt": 0.48334,
+   "stored against the generic prompt": 0.4162,
+   "reader against the generic prompt": 0.46642
+  }
+ },
+ "797.0": {
+  "name": "kepi",
+  "tokens": {
+   "prompt": [
+    "a",
+    "\u0120military",
+    "\u0120hat"
+   ],
+   "name": [
+    "\u0120ke",
+    "pi"
+   ],
+   "the full text starts with the prompt and the comma": true,
+   "name tokens as stored": true
+  },
+  "active rows": {
+   "named": 11,
+   "stored": 11,
+   "reader": 13,
+   "generic": 8
+  },
+  "same mask, named and stored": true,
+  "encoder states, stored against named": {
+   "prompt and comma": 0.0,
+   "closing rows": 0.26085
+  },
+  "behind the projector": {
+   "stored against named": {
+    "prompt and comma": 0.0,
+    "closing rows": 0.06042
+   },
+   "reader against named": {
+    "prompt and comma": 0.0,
+    "closing rows": 0.06042
+   },
+   "named against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.06021
+   },
+   "stored against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.0
+   },
+   "reader against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.0
+   }
+  },
+  "behind the refiner": {
+   "stored against named": {
+    "prompt and comma": 0.01539,
+    "closing rows": 0.04785
+   },
+   "reader against named": {
+    "prompt and comma": 0.02238,
+    "closing rows": 0.04642
+   },
+   "named against the generic prompt": {
+    "prompt": 0.03631,
+    "closing rows": 0.04758
+   },
+   "stored against the generic prompt": {
+    "prompt": 0.03059,
+    "closing rows": 0.01215
+   },
+   "reader against the generic prompt": {
+    "prompt": 0.04486,
+    "closing rows": 0.01796
+   }
+  },
+  "name rows, stored against named": {
+   "projector": 0.0063,
+   "refiner": 0.02181
+  },
+  "name rows, reader": {
+   "rows": 4,
+   "of the name": 2,
+   "length against the exact rows": 0.9415,
+   "best cosine of each exact row": [
+    0.692,
+    0.87
+   ],
+   "best cosine of each reader row": [
+    0.692,
+    0.823,
+    0.867,
+    0.87
+   ]
+  },
+  "first velocity": {
+   "stored against named": 0.11795,
+   "reader against named": 0.33843,
+   "reader against stored": 0.369,
+   "named against the generic prompt": 0.58932,
+   "stored against the generic prompt": 0.60079,
+   "reader against the generic prompt": 0.54574
+  }
+ },
+ "797.1": {
+  "name": "bearskin",
+  "tokens": {
+   "prompt": [
+    "a",
+    "\u0120military",
+    "\u0120hat"
+   ],
+   "name": [
+    "\u0120bears",
+    "kin"
+   ],
+   "the full text starts with the prompt and the comma": true,
+   "name tokens as stored": true
+  },
+  "active rows": {
+   "named": 11,
+   "stored": 11,
+   "reader": 13,
+   "generic": 8
+  },
+  "same mask, named and stored": true,
+  "encoder states, stored against named": {
+   "prompt and comma": 0.0,
+   "closing rows": 0.40952
+  },
+  "behind the projector": {
+   "stored against named": {
+    "prompt and comma": 0.0,
+    "closing rows": 0.09801
+   },
+   "reader against named": {
+    "prompt and comma": 0.0,
+    "closing rows": 0.09801
+   },
+   "named against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.09518
+   },
+   "stored against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.0
+   },
+   "reader against the generic prompt": {
+    "prompt": 0.0,
+    "closing rows": 0.0
+   }
+  },
+  "behind the refiner": {
+   "stored against named": {
+    "prompt and comma": 0.0242,
+    "closing rows": 0.07583
+   },
+   "reader against named": {
+    "prompt and comma": 0.02729,
+    "closing rows": 0.0755
+   },
+   "named against the generic prompt": {
+    "prompt": 0.05031,
+    "closing rows": 0.07811
+   },
+   "stored against the generic prompt": {
+    "prompt": 0.04528,
+    "closing rows": 0.02184
+   },
+   "reader against the generic prompt": {
+    "prompt": 0.05107,
+    "closing rows": 0.02553
+   }
+  },
+  "name rows, stored against named": {
+   "projector": 0.00773,
+   "refiner": 0.06066
+  },
+  "name rows, reader": {
+   "rows": 4,
+   "of the name": 2,
+   "length against the exact rows": 1.0714,
+   "best cosine of each exact row": [
+    0.558,
+    0.849
+   ],
+   "best cosine of each reader row": [
+    0.558,
+    0.819,
+    0.847,
+    0.849
+   ]
+  },
+  "first velocity": {
+   "stored against named": 0.1452,
+   "reader against named": 0.30752,
+   "reader against stored": 0.32666,
+   "named against the generic prompt": 0.81423,
+   "stored against the generic prompt": 0.81494,
+   "reader against the generic prompt": 0.81986
+  }
+ }
+}

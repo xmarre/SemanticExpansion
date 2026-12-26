@@ -1,0 +1,84 @@
+{
+ "relations": 150,
+ "questions": {
+  "member": {
+   "share": 1.0,
+   "of": 150,
+   "interval": [
+    0.9802265618354915,
+    1.0
+   ],
+   "needs": "at least 0.8",
+   "ok": true
+  },
+  "fits": {
+   "share": 0.9867,
+   "of": 150,
+   "interval": [
+    0.9586250301064232,
+    0.997625807922446
+   ],
+   "needs": "at least 0.75",
+   "ok": true
+  },
+  "narrows": {
+   "share": 0.98,
+   "of": 150,
+   "interval": [
+    0.9491229320214765,
+    0.9945270700447408
+   ],
+   "needs": "at least 0.8",
+   "ok": true
+  },
+  "leaks": {
+   "share": 0.0,
+   "of": 150,
+   "interval": [
+    0.0,
+    0.019773438164508494
+   ],
+   "needs": "at most 0.05",
+   "ok": true
+  },
+  "real": {
+   "share": 0.9933,
+   "of": 150,
+   "interval": [
+    0.9687661830790568,
+    0.9996581031641312
+   ],
+   "needs": "at least 0.9",
+   "ok": true
+  },
+  "visual": {
+   "share": 0.98,
+   "of": 150,
+   "interval": [
+    0.9491229320214765,
+    0.9945270700447408
+   ],
+   "needs": "at least 0.85",
+   "ok": true
+  },
+  "redundant": {
+   "share": 0.0089,
+   "of": 561,
+   "interval": [
+    0.003518229291164854,
+    0.018647853956749838
+   ],
+   "needs": "at most 0.2",
+   "ok": true
+  }
+ },
+ "all_right": 0.98,
+ "lists": {
+  "names": 795,
+  "wrong": 8,
+  "share": 0.0101,
+  "needs": "at most 0.2",
+  "ok": true
+ },
+ "passed": true
+}

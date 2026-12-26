@@ -1,0 +1,3 @@
+{"kind": "loaded_clip", "host_s": 3.058, "seconds": 1.61}
+{"kind": "chk_prefix_bench", "host_s": 127.235, "n": 60, "mean_uncached_ms": 48.46, "mean_cached_ms": 43.46, "mean_abs_diff": 0.9, "sign_agree": 0.983}
+{"kind": "stage1_done", "host_s": 127.235, "total_unique": 244, "wall_s": 117.96}

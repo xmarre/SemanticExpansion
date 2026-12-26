@@ -1,0 +1,97 @@
+{
+ "evaluation": {
+  "contract": "2.7",
+  "experiment": "krea2-semantic-slots",
+  "purpose": "development",
+  "hierarchies": [],
+  "image_seeds": [
+   2111
+  ]
+ },
+ "categories": {
+  "524": {
+   "domain": "laboratory",
+   "split": "far",
+   "prompt": "a piece of laboratory glassware",
+   "exact": [
+    "condenser",
+    "volumetric flask"
+   ]
+  },
+  "280": {
+   "domain": "tools and machines",
+   "split": "near",
+   "prompt": "a screwdriver or wrench",
+   "exact": [
+    "lug wrench",
+    "monkey wrench"
+   ]
+  },
+  "521": {
+   "domain": "performance",
+   "split": "far",
+   "prompt": "a juggling or balancing prop",
+   "exact": [
+    "rola bola",
+    "juggling ball"
+   ]
+  },
+  "797": {
+   "domain": "clothing",
+   "split": "near",
+   "prompt": "a military hat",
+   "exact": [
+    "kepi",
+    "bearskin"
+   ]
+  }
+ },
+ "parts": {
+  "524": [
+   "side arm",
+   "flask body"
+  ],
+  "280": [
+   "screwdriver handle",
+   "screwdriver blade or second tool"
+  ],
+  "521": [
+   "ball",
+   "stick or stand"
+  ],
+  "797": [
+   "visor",
+   "red band",
+   "front badge"
+  ]
+ },
+ "foreign": {
+  "condenser": [
+   "flask body"
+  ],
+  "volumetric flask": [
+   "side arm"
+  ],
+  "lug wrench": [
+   "screwdriver handle",
+   "screwdriver blade or second tool"
+  ],
+  "monkey wrench": [
+   "screwdriver handle",
+   "screwdriver blade or second tool"
+  ],
+  "rola bola": [
+   "ball",
+   "stick or stand"
+  ],
+  "juggling ball": [
+   "stick or stand"
+  ],
+  "kepi": [],
+  "bearskin": [
+   "visor",
+   "red band",
+   "front badge"
+  ]
+ }
+}

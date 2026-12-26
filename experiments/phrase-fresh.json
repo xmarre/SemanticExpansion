@@ -1,0 +1,148 @@
+{
+ "evaluation": {
+  "contract": "2.8",
+  "experiment": "krea2-semantic-slots",
+  "purpose": "development",
+  "hierarchies": [],
+  "image_seeds": [
+   2111,
+   2112,
+   2113
+  ]
+ },
+ "draw_seed": 20251248,
+ "order_seed": 20261226,
+ "rotation_seed": 20261227,
+ "pool": 8,
+ "prompts": [
+  {
+   "category": 497,
+   "domain": "music",
+   "phrase": "a music accessory",
+   "text": "Morning light in a small attic room. On a wooden desk is a music accessory, to the right of exactly two green glass bottles. A girl with a red knitted hat sits behind the desk and looks out of the window.",
+   "conditions": {
+    "place": "the music accessory is to the right of the bottles",
+    "count": "exactly two bottles",
+    "attribute": "the bottles are of green glass",
+    "other subject": "a girl with a red knitted hat sits behind the desk and looks out of the window"
+   },
+   "semantic seeds": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "category": 438,
+   "domain": "buildings and rooms",
+   "phrase": "a tall structure",
+   "text": "Early evening in a wide river valley. On the far bank rises a tall structure, to the left of exactly one large oak tree. In the foreground a fisherman in a yellow raincoat stands in a small blue wooden boat.",
+   "conditions": {
+    "place": "the tall structure is on the far bank, to the left of the large tree",
+    "count": "exactly one large tree stands out beside the structure",
+    "attribute": "the boat is small, blue and made of wood",
+    "other subject": "a fisherman in a yellow raincoat stands in the boat in the foreground"
+   },
+   "semantic seeds": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "category": 877,
+   "domain": "body and medicine",
+   "phrase": "a hospital room item",
+   "text": "In a quiet ward with pale blue walls there is a hospital room item, to the left of a bed. Exactly two white pillows lie on the bed, and a nurse with short grey hair stands at the window and holds a clipboard.",
+   "conditions": {
+    "place": "the hospital room item is to the left of the bed",
+    "count": "exactly two white pillows on the bed",
+    "attribute": "the walls are pale blue",
+    "other subject": "a nurse with short grey hair stands at the window and holds a clipboard"
+   },
+   "semantic seeds": [
+    6,
+    7,
+    0
+   ]
+  },
+  {
+   "category": 947,
+   "domain": "belief and story",
+   "phrase": "a fairy tale object",
+   "text": "A clearing in a dark pine forest at dawn. On a mossy tree stump is a fairy tale object, to the right of exactly two white rabbits. An old woman in a purple cloak kneels behind the stump and holds a lantern.",
+   "conditions": {
+    "place": "the fairy tale object is on the tree stump, to the right of the rabbits",
+    "count": "exactly two rabbits",
+    "attribute": "the rabbits are white",
+    "other subject": "an old woman in a purple cloak kneels behind the stump and holds a lantern"
+   },
+   "semantic seeds": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "category": 244,
+   "domain": "clothes",
+   "phrase": "a coat",
+   "text": "A rainy street in an old town at night. A tall man with a short black beard wears a coat and stands to the left of a red telephone box. Exactly one small white dog sits at his feet, and a woman on a bicycle rides past behind them.",
+   "conditions": {
+    "place": "the man stands to the left of the telephone box",
+    "count": "exactly one dog, small and white, at the feet of the man",
+    "attribute": "the telephone box is red",
+    "other subject": "a woman on a bicycle rides past behind them"
+   },
+   "semantic seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "category": 36,
+   "domain": "birds",
+   "phrase": "a colorful tropical bird",
+   "text": "A shady garden after rain. On the edge of a stone fountain sits a colorful tropical bird, to the left of exactly two yellow lemons. A boy in a striped blue shirt stands behind the fountain and holds a straw hat.",
+   "conditions": {
+    "place": "the bird sits on the edge of the fountain, to the left of the lemons",
+    "count": "exactly two lemons",
+    "attribute": "the lemons are yellow",
+    "other subject": "a boy in a striped blue shirt stands behind the fountain and holds a straw hat"
+   },
+   "semantic seeds": [
+    7,
+    0,
+    1
+   ]
+  }
+ ],
+ "draws": 3,
+ "overlaps with an earlier test": {
+  "54": "a deep sea fish"
+ },
+ "request": "Picture: {picture} Subject: {phrase}.{out} Which specific kind is it? Answer with the name only.",
+ "seeds": 16,
+ "answer_tokens": 8,
+ "heat": 2.0,
+ "gate": 0.01,
+ "candidates": 1024,
+ "rows_in_a_batch": 64,
+ "text_rows": 512,
+ "layout_limit": 0.03,
+ "limit_seconds": 262,
+ "seconds_per_image": 6.2,
+ "rule": {
+  "more": 3,
+  "prompts": 3,
+  "fewer_prompts": 1,
+  "kept_loss": 3,
+  "valid": 12,
+  "different": 12,
+  "recognizable": 0.667,
+  "not_recognizable": 0.5,
+  "ceiling": 14,
+  "position": 6
+ }
+}

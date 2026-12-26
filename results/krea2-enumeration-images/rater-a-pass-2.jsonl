@@ -1,0 +1,162 @@
+{"image_id": "img000", "name": "Common Raven", "recognizable": "no", "morphology": "none"}
+{"image_id": "img000", "name": "Greater roadrunner", "recognizable": "no", "morphology": "none"}
+{"image_id": "img000", "name": "Ostrich", "recognizable": "no", "morphology": "none"}
+{"image_id": "img000", "name": "Peregrine", "recognizable": "no", "morphology": "none"}
+{"image_id": "img000", "name": "Peregrine Falcon", "recognizable": "no", "morphology": "none"}
+{"image_id": "img001", "name": "Common Raven", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img001", "name": "Greater roadrunner", "recognizable": "no", "morphology": "none"}
+{"image_id": "img001", "name": "Ostrich", "recognizable": "no", "morphology": "none"}
+{"image_id": "img001", "name": "Peregrine", "recognizable": "no", "morphology": "none"}
+{"image_id": "img001", "name": "Peregrine Falcon", "recognizable": "no", "morphology": "none"}
+{"image_id": "img002", "name": "Carbon steel pan", "recognizable": "no", "morphology": "none"}
+{"image_id": "img002", "name": "Cast iron skillet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img002", "name": "Frying pan", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img002", "name": "Induction-compatible pan", "recognizable": "partly", "morphology": "correct"}
+{"image_id": "img002", "name": "Non-stick frying pan", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img002", "name": "Steel wok", "recognizable": "no", "morphology": "none"}
+{"image_id": "img003", "name": "Claymation figure", "recognizable": "no", "morphology": "none"}
+{"image_id": "img003", "name": "Cloth puppet", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img003", "name": "Paper puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img003", "name": "Plastic puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img003", "name": "String puppet", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img003", "name": "Wooden puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img004", "name": "Coq au vin", "recognizable": "no", "morphology": "none"}
+{"image_id": "img004", "name": "Daube de porc", "recognizable": "no", "morphology": "none"}
+{"image_id": "img004", "name": "Poulet à la crème", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img004", "name": "Ratatouille", "recognizable": "no", "morphology": "none"}
+{"image_id": "img004", "name": "Tarte au fromage", "recognizable": "no", "morphology": "none"}
+{"image_id": "img005", "name": "Claymation figure", "recognizable": "no", "morphology": "none"}
+{"image_id": "img005", "name": "Cloth puppet", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img005", "name": "Paper puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img005", "name": "Plastic puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img005", "name": "String puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img005", "name": "Wooden puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img006", "name": "Carbon steel pan", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img006", "name": "Cast iron skillet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img006", "name": "Frying pan", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img006", "name": "Induction-compatible pan", "recognizable": "partly", "morphology": "correct"}
+{"image_id": "img006", "name": "Non-stick frying pan", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img006", "name": "Steel wok", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img007", "name": "Claymation figure", "recognizable": "no", "morphology": "none"}
+{"image_id": "img007", "name": "Cloth puppet", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img007", "name": "Paper puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img007", "name": "Plastic puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img007", "name": "String puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img007", "name": "Wooden puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img008", "name": "Common Raven", "recognizable": "no", "morphology": "none"}
+{"image_id": "img008", "name": "Greater roadrunner", "recognizable": "no", "morphology": "none"}
+{"image_id": "img008", "name": "Ostrich", "recognizable": "no", "morphology": "none"}
+{"image_id": "img008", "name": "Peregrine", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img008", "name": "Peregrine Falcon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img009", "name": "Coq au vin", "recognizable": "no", "morphology": "none"}
+{"image_id": "img009", "name": "Daube de porc", "recognizable": "no", "morphology": "none"}
+{"image_id": "img009", "name": "Poulet à la crème", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img009", "name": "Ratatouille", "recognizable": "no", "morphology": "none"}
+{"image_id": "img009", "name": "Tarte au fromage", "recognizable": "no", "morphology": "none"}
+{"image_id": "img010", "name": "Carbon steel pan", "recognizable": "no", "morphology": "none"}
+{"image_id": "img010", "name": "Cast iron skillet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img010", "name": "Frying pan", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img010", "name": "Induction-compatible pan", "recognizable": "partly", "morphology": "correct"}
+{"image_id": "img010", "name": "Non-stick frying pan", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img010", "name": "Steel wok", "recognizable": "no", "morphology": "none"}
+{"image_id": "img011", "name": "Coq au vin", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img011", "name": "Daube de porc", "recognizable": "no", "morphology": "none"}
+{"image_id": "img011", "name": "Poulet à la crème", "recognizable": "no", "morphology": "none"}
+{"image_id": "img011", "name": "Ratatouille", "recognizable": "no", "morphology": "none"}
+{"image_id": "img011", "name": "Tarte au fromage", "recognizable": "no", "morphology": "none"}
+{"image_id": "img012", "name": "Dadaism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img012", "name": "Fauvism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img012", "name": "Impressionism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img012", "name": "Post-Impressionism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img012", "name": "Surrealism", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img013", "name": "Carbon steel pan", "recognizable": "no", "morphology": "none"}
+{"image_id": "img013", "name": "Cast iron skillet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img013", "name": "Frying pan", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img013", "name": "Induction-compatible pan", "recognizable": "partly", "morphology": "correct"}
+{"image_id": "img013", "name": "Non-stick frying pan", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img013", "name": "Steel wok", "recognizable": "no", "morphology": "none"}
+{"image_id": "img014", "name": "Claymation figure", "recognizable": "no", "morphology": "none"}
+{"image_id": "img014", "name": "Cloth puppet", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img014", "name": "Paper puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img014", "name": "Plastic puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img014", "name": "String puppet", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img014", "name": "Wooden puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img015", "name": "Dadaism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img015", "name": "Fauvism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img015", "name": "Impressionism", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img015", "name": "Post-Impressionism", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img015", "name": "Surrealism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img016", "name": "Dadaism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img016", "name": "Fauvism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img016", "name": "Impressionism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img016", "name": "Post-Impressionism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img016", "name": "Surrealism", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img017", "name": "Common Raven", "recognizable": "no", "morphology": "none"}
+{"image_id": "img017", "name": "Greater roadrunner", "recognizable": "no", "morphology": "none"}
+{"image_id": "img017", "name": "Ostrich", "recognizable": "no", "morphology": "none"}
+{"image_id": "img017", "name": "Peregrine", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img017", "name": "Peregrine Falcon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img018", "name": "Carbon steel pan", "recognizable": "no", "morphology": "none"}
+{"image_id": "img018", "name": "Cast iron skillet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img018", "name": "Frying pan", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img018", "name": "Induction-compatible pan", "recognizable": "partly", "morphology": "correct"}
+{"image_id": "img018", "name": "Non-stick frying pan", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img018", "name": "Steel wok", "recognizable": "no", "morphology": "none"}
+{"image_id": "img019", "name": "Common Raven", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img019", "name": "Greater roadrunner", "recognizable": "no", "morphology": "none"}
+{"image_id": "img019", "name": "Ostrich", "recognizable": "no", "morphology": "none"}
+{"image_id": "img019", "name": "Peregrine", "recognizable": "no", "morphology": "none"}
+{"image_id": "img019", "name": "Peregrine Falcon", "recognizable": "no", "morphology": "none"}
+{"image_id": "img020", "name": "Claymation figure", "recognizable": "no", "morphology": "none"}
+{"image_id": "img020", "name": "Cloth puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img020", "name": "Paper puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img020", "name": "Plastic puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img020", "name": "String puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img020", "name": "Wooden puppet", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img021", "name": "Dadaism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img021", "name": "Fauvism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img021", "name": "Impressionism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img021", "name": "Post-Impressionism", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img021", "name": "Surrealism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img022", "name": "Common Raven", "recognizable": "no", "morphology": "none"}
+{"image_id": "img022", "name": "Greater roadrunner", "recognizable": "no", "morphology": "none"}
+{"image_id": "img022", "name": "Ostrich", "recognizable": "no", "morphology": "none"}
+{"image_id": "img022", "name": "Peregrine", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img022", "name": "Peregrine Falcon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img023", "name": "Carbon steel pan", "recognizable": "no", "morphology": "none"}
+{"image_id": "img023", "name": "Cast iron skillet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img023", "name": "Frying pan", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img023", "name": "Induction-compatible pan", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img023", "name": "Non-stick frying pan", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img023", "name": "Steel wok", "recognizable": "no", "morphology": "none"}
+{"image_id": "img024", "name": "Claymation figure", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img024", "name": "Cloth puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img024", "name": "Paper puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img024", "name": "Plastic puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img024", "name": "String puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img024", "name": "Wooden puppet", "recognizable": "no", "morphology": "none"}
+{"image_id": "img025", "name": "Coq au vin", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img025", "name": "Daube de porc", "recognizable": "no", "morphology": "none"}
+{"image_id": "img025", "name": "Poulet à la crème", "recognizable": "no", "morphology": "none"}
+{"image_id": "img025", "name": "Ratatouille", "recognizable": "no", "morphology": "none"}
+{"image_id": "img025", "name": "Tarte au fromage", "recognizable": "no", "morphology": "none"}
+{"image_id": "img026", "name": "Dadaism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img026", "name": "Fauvism", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img026", "name": "Impressionism", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img026", "name": "Post-Impressionism", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img026", "name": "Surrealism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img027", "name": "Coq au vin", "recognizable": "no", "morphology": "none"}
+{"image_id": "img027", "name": "Daube de porc", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img027", "name": "Poulet à la crème", "recognizable": "no", "morphology": "none"}
+{"image_id": "img027", "name": "Ratatouille", "recognizable": "no", "morphology": "none"}
+{"image_id": "img027", "name": "Tarte au fromage", "recognizable": "no", "morphology": "none"}
+{"image_id": "img028", "name": "Dadaism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img028", "name": "Fauvism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img028", "name": "Impressionism", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img028", "name": "Post-Impressionism", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img028", "name": "Surrealism", "recognizable": "no", "morphology": "none"}
+{"image_id": "img029", "name": "Coq au vin", "recognizable": "no", "morphology": "none"}
+{"image_id": "img029", "name": "Daube de porc", "recognizable": "no", "morphology": "none"}
+{"image_id": "img029", "name": "Poulet à la crème", "recognizable": "no", "morphology": "none"}
+{"image_id": "img029", "name": "Ratatouille", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img029", "name": "Tarte au fromage", "recognizable": "no", "morphology": "none"}

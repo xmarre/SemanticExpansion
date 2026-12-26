@@ -1,0 +1,11 @@
+{
+ "code": {"text": "53255fbe567ef7db625dc5fc0b45d11aac2e12bd", "review": "377b1611331fb20af972ccf65f310929402d0670"},
+ "gpu_seconds": {"failed start": 288.2, "complete start": 578.0, "limit": 1200},
+ "peak_reserved_gb": 46.44,
+ "sha256": {"entries.json": "bb38de0d70ffcb2c8907b425a2979c4a3f94fda10e7f6205db002f642fdb14aa", "audit.json": "be1aef828e7dfadba0e427d80afea216cd3a664fc104fbe9dd67022e7125024a", "sample.txt": "8f744458327ee610351347e03822969806596da6982697e3871211de48a08086"},
+ "splits": {"train": {"categories": 1595, "requests": 8571, "names": 34393, "different names": 31500}, "dev": {"categories": 58, "names": 1373}, "near": {"categories": 100, "names": 1439, "exposure": {"absent": 978, "related": 319, "seen": 133}}, "far": {"categories": 336, "names": 4950, "exposure": {"absent": 3419, "related": 1032, "seen": 179}}},
+ "member check": {"limit": -0.1793, "set": {"right": [319, 330], "related": [46, 220], "unrelated": [2, 198]}, "test": {"right": [355, 360], "related": [41, 256], "unrelated": [6, 214]}, "passed": true},
+ "accepted": {"member": 0.9267, "fits": 0.92, "narrows": 0.86, "leaks": 0.3, "real": 0.7333, "visual": 0.9133, "redundant": 0.1218, "wrong names in lists": 0.2964, "passed": false},
+ "signals, right above wrong": {"membership score": 0.623, "requests of the category that gave the name": 0.52, "other categories that hold the name": 0.525},
+ "answers": {"all": 16360, "repeat their request": 0.3263, "requests": 8571, "requests that keep an answer": 6230, "categories with at least 3 requests and 4 kinds left": 813}
+}

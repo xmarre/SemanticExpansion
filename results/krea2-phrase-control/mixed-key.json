@@ -1,0 +1,29 @@
+{
+ "salt": "fd4ca5ae1a2a0a612650d5255cce5c84",
+ "images": {
+  "img000": "saved:p3.plain1",
+  "img001": "saved:p2.plain2",
+  "img002": "new:img002",
+  "img003": "saved:p0.plain2",
+  "img004": "new:img000",
+  "img005": "new:img007",
+  "img006": "saved:p4.plain2",
+  "img007": "saved:p0.expanded2",
+  "img008": "saved:p2.expanded2",
+  "img009": "saved:p3.expanded1",
+  "img010": "saved:p4.plain1",
+  "img011": "new:img004",
+  "img012": "saved:p4.expanded3",
+  "img013": "new:img010",
+  "img014": "new:img001",
+  "img015": "saved:p4.expanded1",
+  "img016": "new:img003",
+  "img017": "saved:p4.expanded2",
+  "img018": "saved:p4.plain3",
+  "img019": "new:img008",
+  "img020": "new:img009",
+  "img021": "new:img011",
+  "img022": "new:img005",
+  "img023": "new:img006"
+ }
+}

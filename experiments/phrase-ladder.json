@@ -1,0 +1,6 @@
+{
+ "evaluation": {"contract": "2.8", "experiment": "krea2-semantic-slots", "purpose": "development", "hierarchies": [], "image_seeds": [2111, 2112, 2113]},
+ "depths": 4,
+ "limit_seconds": 142,
+ "rule": {"more": 2, "prompts": 2}
+}

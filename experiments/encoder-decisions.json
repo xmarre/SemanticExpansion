@@ -1,0 +1,13 @@
+{
+ "seed": 20251237,
+ "seeds": 16,
+ "strengths": [0.7, 0.9],
+ "rows_in_a_batch": 384,
+ "answer_tokens": 12,
+ "check_names": 128,
+ "check_cosine": 0.99,
+ "folds": 3,
+ "ridges": [0.01, 0.1, 1.0, 10.0, 100.0],
+ "directions": 64,
+ "sample": 200
+}

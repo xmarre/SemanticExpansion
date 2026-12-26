@@ -1,0 +1,13 @@
+{
+ "code": [
+  "cb63ed19ead5c448b1a6be69ccdd29bf1939ce41",
+  false
+ ],
+ "limit_minutes": 5.0,
+ "phases": {
+  "0 categories written": 5.2,
+  "members checked": 21.8,
+  "answers checked against their requests": 43.4
+ },
+ "peak_reserved_gb": 21.41
+}

@@ -1,0 +1,39 @@
+{
+ "a running bird": [
+  "Common Raven",
+  "Greater roadrunner",
+  "Ostrich",
+  "Peregrine",
+  "Peregrine Falcon"
+ ],
+ "a french dish": [
+  "Coq au vin",
+  "Daube de porc",
+  "Poulet à la crème",
+  "Ratatouille",
+  "Tarte au fromage"
+ ],
+ "a painting style": [
+  "Dadaism",
+  "Fauvism",
+  "Impressionism",
+  "Post-Impressionism",
+  "Surrealism"
+ ],
+ "a puppet": [
+  "Claymation figure",
+  "Cloth puppet",
+  "Paper puppet",
+  "Plastic puppet",
+  "String puppet",
+  "Wooden puppet"
+ ],
+ "a flat cooking pan": [
+  "Carbon steel pan",
+  "Cast iron skillet",
+  "Frying pan",
+  "Induction-compatible pan",
+  "Non-stick frying pan",
+  "Steel wok"
+ ]
+}

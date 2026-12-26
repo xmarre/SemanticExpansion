@@ -1,0 +1,387 @@
+{"image_id":"img000","name":"hair brush","recognizable":"partly","morphology":"correct"}
+{"image_id":"img000","name":"hair crimper","recognizable":"no","morphology":"correct"}
+{"image_id":"img000","name":"hair curling iron","recognizable":"no","morphology":"correct"}
+{"image_id":"img000","name":"hair dryer","recognizable":"partly","morphology":"correct"}
+{"image_id":"img000","name":"hair irony","recognizable":"no","morphology":"correct"}
+{"image_id":"img000","name":"hair spacing comb","recognizable":"no","morphology":"correct"}
+{"image_id":"img000","name":"hair straightener","recognizable":"no","morphology":"correct"}
+{"image_id":"img000","name":"hot air brush","recognizable":"yes","morphology":"correct"}
+{"image_id":"img001","name":"bottle washer","recognizable":"no","morphology":"wrong"}
+{"image_id":"img001","name":"coin operated laundry chute","recognizable":"no","morphology":"wrong"}
+{"image_id":"img001","name":"coin operated popcorn machine","recognizable":"no","morphology":"wrong"}
+{"image_id":"img001","name":"coin return machine","recognizable":"partly","morphology":"wrong"}
+{"image_id":"img001","name":"nickelodeon","recognizable":"no","morphology":"wrong"}
+{"image_id":"img001","name":"pay phone","recognizable":"no","morphology":"wrong"}
+{"image_id":"img001","name":"vending machine","recognizable":"no","morphology":"wrong"}
+{"image_id":"img002","name":"bulk carrier","recognizable":"yes","morphology":"correct"}
+{"image_id":"img002","name":"container ship","recognizable":"no","morphology":"correct"}
+{"image_id":"img002","name":"oil tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img002","name":"tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img002","name":"tugboat","recognizable":"no","morphology":"correct"}
+{"image_id":"img003","name":"christma angel ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img003","name":"crystal ball ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img003","name":"festive garland cluster","recognizable":"no","morphology":"correct"}
+{"image_id":"img003","name":"festive gingerbread man ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img003","name":"festive snowflake ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img003","name":"festive tree ornament","recognizable":"yes","morphology":"correct"}
+{"image_id":"img003","name":"holiday light garland","recognizable":"no","morphology":"correct"}
+{"image_id":"img003","name":"star shaped sleigh ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img004","name":"old fashioned brass alarm clock","recognizable":"no","morphology":"correct"}
+{"image_id":"img004","name":"old fashioned porcelain doll","recognizable":"no","morphology":"correct"}
+{"image_id":"img004","name":"old fashioned tin soldier","recognizable":"no","morphology":"correct"}
+{"image_id":"img004","name":"teddy bear","recognizable":"no","morphology":"correct"}
+{"image_id":"img004","name":"vintage leather covered automaton","recognizable":"no","morphology":"correct"}
+{"image_id":"img004","name":"vintage porcelain train set","recognizable":"no","morphology":"correct"}
+{"image_id":"img004","name":"wind up music box","recognizable":"no","morphology":"correct"}
+{"image_id":"img004","name":"wooden wind up train","recognizable":"no","morphology":"correct"}
+{"image_id":"img005","name":"hair brush","recognizable":"partly","morphology":"correct"}
+{"image_id":"img005","name":"hair crimper","recognizable":"no","morphology":"correct"}
+{"image_id":"img005","name":"hair curling iron","recognizable":"no","morphology":"correct"}
+{"image_id":"img005","name":"hair dryer","recognizable":"partly","morphology":"correct"}
+{"image_id":"img005","name":"hair irony","recognizable":"no","morphology":"correct"}
+{"image_id":"img005","name":"hair spacing comb","recognizable":"no","morphology":"correct"}
+{"image_id":"img005","name":"hair straightener","recognizable":"no","morphology":"correct"}
+{"image_id":"img005","name":"hot air brush","recognizable":"yes","morphology":"correct"}
+{"image_id":"img006","name":"christma angel ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img006","name":"crystal ball ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img006","name":"festive garland cluster","recognizable":"yes","morphology":"correct"}
+{"image_id":"img006","name":"festive gingerbread man ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img006","name":"festive snowflake ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img006","name":"festive tree ornament","recognizable":"partly","morphology":"correct"}
+{"image_id":"img006","name":"holiday light garland","recognizable":"no","morphology":"correct"}
+{"image_id":"img006","name":"star shaped sleigh ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img007","name":"christma angel ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img007","name":"crystal ball ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img007","name":"festive garland cluster","recognizable":"partly","morphology":"correct"}
+{"image_id":"img007","name":"festive gingerbread man ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img007","name":"festive snowflake ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img007","name":"festive tree ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img007","name":"holiday light garland","recognizable":"yes","morphology":"correct"}
+{"image_id":"img007","name":"star shaped sleigh ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img008","name":"bottle washer","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img008","name":"coin operated laundry chute","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img008","name":"coin operated popcorn machine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img008","name":"coin return machine","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img008","name":"nickelodeon","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img008","name":"pay phone","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img008","name":"vending machine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img009","name":"old fashioned brass alarm clock","recognizable":"no","morphology":"correct"}
+{"image_id":"img009","name":"old fashioned porcelain doll","recognizable":"no","morphology":"correct"}
+{"image_id":"img009","name":"old fashioned tin soldier","recognizable":"no","morphology":"correct"}
+{"image_id":"img009","name":"teddy bear","recognizable":"no","morphology":"correct"}
+{"image_id":"img009","name":"vintage leather covered automaton","recognizable":"no","morphology":"correct"}
+{"image_id":"img009","name":"vintage porcelain train set","recognizable":"no","morphology":"correct"}
+{"image_id":"img009","name":"wind up music box","recognizable":"no","morphology":"correct"}
+{"image_id":"img009","name":"wooden wind up train","recognizable":"no","morphology":"correct"}
+{"image_id":"img010","name":"christma angel ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img010","name":"crystal ball ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img010","name":"festive garland cluster","recognizable":"no","morphology":"correct"}
+{"image_id":"img010","name":"festive gingerbread man ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img010","name":"festive snowflake ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img010","name":"festive tree ornament","recognizable":"yes","morphology":"correct"}
+{"image_id":"img010","name":"holiday light garland","recognizable":"no","morphology":"correct"}
+{"image_id":"img010","name":"star shaped sleigh ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img011","name":"hair brush","recognizable":"partly","morphology":"correct"}
+{"image_id":"img011","name":"hair crimper","recognizable":"no","morphology":"correct"}
+{"image_id":"img011","name":"hair curling iron","recognizable":"no","morphology":"correct"}
+{"image_id":"img011","name":"hair dryer","recognizable":"partly","morphology":"correct"}
+{"image_id":"img011","name":"hair irony","recognizable":"no","morphology":"correct"}
+{"image_id":"img011","name":"hair spacing comb","recognizable":"no","morphology":"correct"}
+{"image_id":"img011","name":"hair straightener","recognizable":"no","morphology":"correct"}
+{"image_id":"img011","name":"hot air brush","recognizable":"yes","morphology":"correct"}
+{"image_id":"img012","name":"old fashioned brass alarm clock","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img012","name":"old fashioned porcelain doll","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img012","name":"old fashioned tin soldier","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img012","name":"teddy bear","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img012","name":"vintage leather covered automaton","recognizable":"yes","morphology":"partly_wrong"}
+{"image_id":"img012","name":"vintage porcelain train set","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img012","name":"wind up music box","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img012","name":"wooden wind up train","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img013","name":"old fashioned brass alarm clock","recognizable":"no","morphology":"correct"}
+{"image_id":"img013","name":"old fashioned porcelain doll","recognizable":"no","morphology":"correct"}
+{"image_id":"img013","name":"old fashioned tin soldier","recognizable":"no","morphology":"correct"}
+{"image_id":"img013","name":"teddy bear","recognizable":"no","morphology":"correct"}
+{"image_id":"img013","name":"vintage leather covered automaton","recognizable":"no","morphology":"correct"}
+{"image_id":"img013","name":"vintage porcelain train set","recognizable":"no","morphology":"correct"}
+{"image_id":"img013","name":"wind up music box","recognizable":"no","morphology":"correct"}
+{"image_id":"img013","name":"wooden wind up train","recognizable":"no","morphology":"correct"}
+{"image_id":"img014","name":"christma angel ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img014","name":"crystal ball ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img014","name":"festive garland cluster","recognizable":"no","morphology":"correct"}
+{"image_id":"img014","name":"festive gingerbread man ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img014","name":"festive snowflake ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img014","name":"festive tree ornament","recognizable":"yes","morphology":"correct"}
+{"image_id":"img014","name":"holiday light garland","recognizable":"no","morphology":"correct"}
+{"image_id":"img014","name":"star shaped sleigh ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img015","name":"baby badger","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img015","name":"baby deer","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img015","name":"baby fox","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img015","name":"baby goat","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img015","name":"baby hedgehog","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img015","name":"baby porcupine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img015","name":"baby rabbit","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img016","name":"bulk carrier","recognizable":"no","morphology":"correct"}
+{"image_id":"img016","name":"container ship","recognizable":"no","morphology":"correct"}
+{"image_id":"img016","name":"oil tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img016","name":"tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img016","name":"tugboat","recognizable":"yes","morphology":"partly_wrong"}
+{"image_id":"img017","name":"baby badger","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img017","name":"baby deer","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img017","name":"baby fox","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img017","name":"baby goat","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img017","name":"baby hedgehog","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img017","name":"baby porcupine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img017","name":"baby rabbit","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img018","name":"hair brush","recognizable":"no","morphology":"correct"}
+{"image_id":"img018","name":"hair crimper","recognizable":"no","morphology":"correct"}
+{"image_id":"img018","name":"hair curling iron","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img018","name":"hair dryer","recognizable":"partly","morphology":"correct"}
+{"image_id":"img018","name":"hair irony","recognizable":"no","morphology":"correct"}
+{"image_id":"img018","name":"hair spacing comb","recognizable":"no","morphology":"correct"}
+{"image_id":"img018","name":"hair straightener","recognizable":"no","morphology":"correct"}
+{"image_id":"img018","name":"hot air brush","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img019","name":"bottle washer","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img019","name":"coin operated laundry chute","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img019","name":"coin operated popcorn machine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img019","name":"coin return machine","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img019","name":"nickelodeon","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img019","name":"pay phone","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img019","name":"vending machine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img020","name":"bottle washer","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img020","name":"coin operated laundry chute","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img020","name":"coin operated popcorn machine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img020","name":"coin return machine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img020","name":"nickelodeon","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img020","name":"pay phone","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img020","name":"vending machine","recognizable":"yes","morphology":"partly_wrong"}
+{"image_id":"img021","name":"bulk carrier","recognizable":"yes","morphology":"correct"}
+{"image_id":"img021","name":"container ship","recognizable":"no","morphology":"correct"}
+{"image_id":"img021","name":"oil tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img021","name":"tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img021","name":"tugboat","recognizable":"no","morphology":"correct"}
+{"image_id":"img022","name":"baby badger","recognizable":"no","morphology":"correct"}
+{"image_id":"img022","name":"baby deer","recognizable":"no","morphology":"correct"}
+{"image_id":"img022","name":"baby fox","recognizable":"yes","morphology":"correct"}
+{"image_id":"img022","name":"baby goat","recognizable":"no","morphology":"correct"}
+{"image_id":"img022","name":"baby hedgehog","recognizable":"no","morphology":"correct"}
+{"image_id":"img022","name":"baby porcupine","recognizable":"no","morphology":"correct"}
+{"image_id":"img022","name":"baby rabbit","recognizable":"no","morphology":"correct"}
+{"image_id":"img023","name":"bottle washer","recognizable":"no","morphology":"wrong"}
+{"image_id":"img023","name":"coin operated laundry chute","recognizable":"no","morphology":"wrong"}
+{"image_id":"img023","name":"coin operated popcorn machine","recognizable":"no","morphology":"wrong"}
+{"image_id":"img023","name":"coin return machine","recognizable":"partly","morphology":"wrong"}
+{"image_id":"img023","name":"nickelodeon","recognizable":"no","morphology":"wrong"}
+{"image_id":"img023","name":"pay phone","recognizable":"no","morphology":"wrong"}
+{"image_id":"img023","name":"vending machine","recognizable":"no","morphology":"wrong"}
+{"image_id":"img024","name":"baby badger","recognizable":"no","morphology":"correct"}
+{"image_id":"img024","name":"baby deer","recognizable":"no","morphology":"correct"}
+{"image_id":"img024","name":"baby fox","recognizable":"no","morphology":"correct"}
+{"image_id":"img024","name":"baby goat","recognizable":"yes","morphology":"correct"}
+{"image_id":"img024","name":"baby hedgehog","recognizable":"no","morphology":"correct"}
+{"image_id":"img024","name":"baby porcupine","recognizable":"no","morphology":"correct"}
+{"image_id":"img024","name":"baby rabbit","recognizable":"no","morphology":"correct"}
+{"image_id":"img025","name":"hair brush","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img025","name":"hair crimper","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img025","name":"hair curling iron","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img025","name":"hair dryer","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img025","name":"hair irony","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img025","name":"hair spacing comb","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img025","name":"hair straightener","recognizable":"yes","morphology":"partly_wrong"}
+{"image_id":"img025","name":"hot air brush","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img026","name":"christma angel ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img026","name":"crystal ball ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img026","name":"festive garland cluster","recognizable":"no","morphology":"correct"}
+{"image_id":"img026","name":"festive gingerbread man ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img026","name":"festive snowflake ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img026","name":"festive tree ornament","recognizable":"yes","morphology":"correct"}
+{"image_id":"img026","name":"holiday light garland","recognizable":"no","morphology":"correct"}
+{"image_id":"img026","name":"star shaped sleigh ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img027","name":"baby badger","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img027","name":"baby deer","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img027","name":"baby fox","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img027","name":"baby goat","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img027","name":"baby hedgehog","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img027","name":"baby porcupine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img027","name":"baby rabbit","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img028","name":"christma angel ornament","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img028","name":"crystal ball ornament","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img028","name":"festive garland cluster","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img028","name":"festive gingerbread man ornament","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img028","name":"festive snowflake ornament","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img028","name":"festive tree ornament","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img028","name":"holiday light garland","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img028","name":"star shaped sleigh ornament","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img029","name":"christma angel ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img029","name":"crystal ball ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img029","name":"festive garland cluster","recognizable":"no","morphology":"correct"}
+{"image_id":"img029","name":"festive gingerbread man ornament","recognizable":"yes","morphology":"correct"}
+{"image_id":"img029","name":"festive snowflake ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img029","name":"festive tree ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img029","name":"holiday light garland","recognizable":"no","morphology":"correct"}
+{"image_id":"img029","name":"star shaped sleigh ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img030","name":"old fashioned brass alarm clock","recognizable":"no","morphology":"correct"}
+{"image_id":"img030","name":"old fashioned porcelain doll","recognizable":"no","morphology":"correct"}
+{"image_id":"img030","name":"old fashioned tin soldier","recognizable":"no","morphology":"correct"}
+{"image_id":"img030","name":"teddy bear","recognizable":"no","morphology":"correct"}
+{"image_id":"img030","name":"vintage leather covered automaton","recognizable":"no","morphology":"correct"}
+{"image_id":"img030","name":"vintage porcelain train set","recognizable":"no","morphology":"correct"}
+{"image_id":"img030","name":"wind up music box","recognizable":"no","morphology":"correct"}
+{"image_id":"img030","name":"wooden wind up train","recognizable":"no","morphology":"correct"}
+{"image_id":"img031","name":"old fashioned brass alarm clock","recognizable":"no","morphology":"correct"}
+{"image_id":"img031","name":"old fashioned porcelain doll","recognizable":"no","morphology":"correct"}
+{"image_id":"img031","name":"old fashioned tin soldier","recognizable":"partly","morphology":"correct"}
+{"image_id":"img031","name":"teddy bear","recognizable":"no","morphology":"correct"}
+{"image_id":"img031","name":"vintage leather covered automaton","recognizable":"no","morphology":"correct"}
+{"image_id":"img031","name":"vintage porcelain train set","recognizable":"no","morphology":"correct"}
+{"image_id":"img031","name":"wind up music box","recognizable":"no","morphology":"correct"}
+{"image_id":"img031","name":"wooden wind up train","recognizable":"no","morphology":"correct"}
+{"image_id":"img032","name":"bulk carrier","recognizable":"yes","morphology":"correct"}
+{"image_id":"img032","name":"container ship","recognizable":"no","morphology":"correct"}
+{"image_id":"img032","name":"oil tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img032","name":"tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img032","name":"tugboat","recognizable":"no","morphology":"correct"}
+{"image_id":"img033","name":"old fashioned brass alarm clock","recognizable":"yes","morphology":"correct"}
+{"image_id":"img033","name":"old fashioned porcelain doll","recognizable":"no","morphology":"correct"}
+{"image_id":"img033","name":"old fashioned tin soldier","recognizable":"no","morphology":"correct"}
+{"image_id":"img033","name":"teddy bear","recognizable":"no","morphology":"correct"}
+{"image_id":"img033","name":"vintage leather covered automaton","recognizable":"no","morphology":"correct"}
+{"image_id":"img033","name":"vintage porcelain train set","recognizable":"no","morphology":"correct"}
+{"image_id":"img033","name":"wind up music box","recognizable":"no","morphology":"correct"}
+{"image_id":"img033","name":"wooden wind up train","recognizable":"no","morphology":"correct"}
+{"image_id":"img034","name":"hair brush","recognizable":"partly","morphology":"correct"}
+{"image_id":"img034","name":"hair crimper","recognizable":"no","morphology":"correct"}
+{"image_id":"img034","name":"hair curling iron","recognizable":"no","morphology":"correct"}
+{"image_id":"img034","name":"hair dryer","recognizable":"partly","morphology":"correct"}
+{"image_id":"img034","name":"hair irony","recognizable":"no","morphology":"correct"}
+{"image_id":"img034","name":"hair spacing comb","recognizable":"no","morphology":"correct"}
+{"image_id":"img034","name":"hair straightener","recognizable":"no","morphology":"correct"}
+{"image_id":"img034","name":"hot air brush","recognizable":"yes","morphology":"correct"}
+{"image_id":"img035","name":"bulk carrier","recognizable":"yes","morphology":"correct"}
+{"image_id":"img035","name":"container ship","recognizable":"no","morphology":"correct"}
+{"image_id":"img035","name":"oil tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img035","name":"tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img035","name":"tugboat","recognizable":"no","morphology":"correct"}
+{"image_id":"img036","name":"bottle washer","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img036","name":"coin operated laundry chute","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img036","name":"coin operated popcorn machine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img036","name":"coin return machine","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img036","name":"nickelodeon","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img036","name":"pay phone","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img036","name":"vending machine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img037","name":"hair brush","recognizable":"no","morphology":"correct"}
+{"image_id":"img037","name":"hair crimper","recognizable":"no","morphology":"correct"}
+{"image_id":"img037","name":"hair curling iron","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img037","name":"hair dryer","recognizable":"partly","morphology":"correct"}
+{"image_id":"img037","name":"hair irony","recognizable":"no","morphology":"correct"}
+{"image_id":"img037","name":"hair spacing comb","recognizable":"no","morphology":"correct"}
+{"image_id":"img037","name":"hair straightener","recognizable":"no","morphology":"correct"}
+{"image_id":"img037","name":"hot air brush","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img038","name":"old fashioned brass alarm clock","recognizable":"no","morphology":"correct"}
+{"image_id":"img038","name":"old fashioned porcelain doll","recognizable":"no","morphology":"correct"}
+{"image_id":"img038","name":"old fashioned tin soldier","recognizable":"no","morphology":"correct"}
+{"image_id":"img038","name":"teddy bear","recognizable":"no","morphology":"correct"}
+{"image_id":"img038","name":"vintage leather covered automaton","recognizable":"no","morphology":"correct"}
+{"image_id":"img038","name":"vintage porcelain train set","recognizable":"no","morphology":"correct"}
+{"image_id":"img038","name":"wind up music box","recognizable":"no","morphology":"correct"}
+{"image_id":"img038","name":"wooden wind up train","recognizable":"no","morphology":"correct"}
+{"image_id":"img039","name":"bulk carrier","recognizable":"no","morphology":"correct"}
+{"image_id":"img039","name":"container ship","recognizable":"yes","morphology":"correct"}
+{"image_id":"img039","name":"oil tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img039","name":"tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img039","name":"tugboat","recognizable":"no","morphology":"correct"}
+{"image_id":"img040","name":"baby badger","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img040","name":"baby deer","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img040","name":"baby fox","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img040","name":"baby goat","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img040","name":"baby hedgehog","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img040","name":"baby porcupine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img040","name":"baby rabbit","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img041","name":"hair brush","recognizable":"no","morphology":"correct"}
+{"image_id":"img041","name":"hair crimper","recognizable":"no","morphology":"correct"}
+{"image_id":"img041","name":"hair curling iron","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img041","name":"hair dryer","recognizable":"partly","morphology":"correct"}
+{"image_id":"img041","name":"hair irony","recognizable":"no","morphology":"correct"}
+{"image_id":"img041","name":"hair spacing comb","recognizable":"no","morphology":"correct"}
+{"image_id":"img041","name":"hair straightener","recognizable":"no","morphology":"correct"}
+{"image_id":"img041","name":"hot air brush","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img042","name":"bottle washer","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img042","name":"coin operated laundry chute","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img042","name":"coin operated popcorn machine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img042","name":"coin return machine","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img042","name":"nickelodeon","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img042","name":"pay phone","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img042","name":"vending machine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img043","name":"baby badger","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img043","name":"baby deer","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img043","name":"baby fox","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img043","name":"baby goat","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img043","name":"baby hedgehog","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img043","name":"baby porcupine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img043","name":"baby rabbit","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img044","name":"hair brush","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img044","name":"hair crimper","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img044","name":"hair curling iron","recognizable":"yes","morphology":"partly_wrong"}
+{"image_id":"img044","name":"hair dryer","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img044","name":"hair irony","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img044","name":"hair spacing comb","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img044","name":"hair straightener","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img044","name":"hot air brush","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img045","name":"bulk carrier","recognizable":"yes","morphology":"correct"}
+{"image_id":"img045","name":"container ship","recognizable":"no","morphology":"correct"}
+{"image_id":"img045","name":"oil tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img045","name":"tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img045","name":"tugboat","recognizable":"no","morphology":"correct"}
+{"image_id":"img046","name":"bottle washer","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img046","name":"coin operated laundry chute","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img046","name":"coin operated popcorn machine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img046","name":"coin return machine","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img046","name":"nickelodeon","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img046","name":"pay phone","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img046","name":"vending machine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img047","name":"bulk carrier","recognizable":"yes","morphology":"correct"}
+{"image_id":"img047","name":"container ship","recognizable":"no","morphology":"correct"}
+{"image_id":"img047","name":"oil tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img047","name":"tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img047","name":"tugboat","recognizable":"no","morphology":"correct"}
+{"image_id":"img048","name":"baby badger","recognizable":"no","morphology":"correct"}
+{"image_id":"img048","name":"baby deer","recognizable":"no","morphology":"correct"}
+{"image_id":"img048","name":"baby fox","recognizable":"no","morphology":"correct"}
+{"image_id":"img048","name":"baby goat","recognizable":"no","morphology":"correct"}
+{"image_id":"img048","name":"baby hedgehog","recognizable":"no","morphology":"correct"}
+{"image_id":"img048","name":"baby porcupine","recognizable":"no","morphology":"correct"}
+{"image_id":"img048","name":"baby rabbit","recognizable":"yes","morphology":"correct"}
+{"image_id":"img049","name":"old fashioned brass alarm clock","recognizable":"no","morphology":"correct"}
+{"image_id":"img049","name":"old fashioned porcelain doll","recognizable":"no","morphology":"correct"}
+{"image_id":"img049","name":"old fashioned tin soldier","recognizable":"no","morphology":"correct"}
+{"image_id":"img049","name":"teddy bear","recognizable":"no","morphology":"correct"}
+{"image_id":"img049","name":"vintage leather covered automaton","recognizable":"no","morphology":"correct"}
+{"image_id":"img049","name":"vintage porcelain train set","recognizable":"no","morphology":"correct"}
+{"image_id":"img049","name":"wind up music box","recognizable":"no","morphology":"correct"}
+{"image_id":"img049","name":"wooden wind up train","recognizable":"no","morphology":"correct"}
+{"image_id":"img050","name":"bulk carrier","recognizable":"yes","morphology":"correct"}
+{"image_id":"img050","name":"container ship","recognizable":"no","morphology":"correct"}
+{"image_id":"img050","name":"oil tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img050","name":"tanker","recognizable":"no","morphology":"correct"}
+{"image_id":"img050","name":"tugboat","recognizable":"no","morphology":"correct"}
+{"image_id":"img051","name":"bottle washer","recognizable":"partly","morphology":"wrong"}
+{"image_id":"img051","name":"coin operated laundry chute","recognizable":"no","morphology":"wrong"}
+{"image_id":"img051","name":"coin operated popcorn machine","recognizable":"no","morphology":"wrong"}
+{"image_id":"img051","name":"coin return machine","recognizable":"partly","morphology":"wrong"}
+{"image_id":"img051","name":"nickelodeon","recognizable":"no","morphology":"wrong"}
+{"image_id":"img051","name":"pay phone","recognizable":"no","morphology":"wrong"}
+{"image_id":"img051","name":"vending machine","recognizable":"no","morphology":"wrong"}
+{"image_id":"img052","name":"christma angel ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img052","name":"crystal ball ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img052","name":"festive garland cluster","recognizable":"no","morphology":"correct"}
+{"image_id":"img052","name":"festive gingerbread man ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img052","name":"festive snowflake ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img052","name":"festive tree ornament","recognizable":"no","morphology":"correct"}
+{"image_id":"img052","name":"holiday light garland","recognizable":"no","morphology":"correct"}
+{"image_id":"img052","name":"star shaped sleigh ornament","recognizable":"yes","morphology":"correct"}
+{"image_id":"img053","name":"baby badger","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img053","name":"baby deer","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img053","name":"baby fox","recognizable":"partly","morphology":"partly_wrong"}
+{"image_id":"img053","name":"baby goat","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img053","name":"baby hedgehog","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img053","name":"baby porcupine","recognizable":"no","morphology":"partly_wrong"}
+{"image_id":"img053","name":"baby rabbit","recognizable":"no","morphology":"partly_wrong"}

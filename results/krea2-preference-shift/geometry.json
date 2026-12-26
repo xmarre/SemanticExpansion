@@ -1,0 +1,442 @@
+{
+ "donors": 212,
+ "domains": 44,
+ "evaluation categories": 89,
+ "after block": {
+  "11": {
+   "length of the ordinary state": 30.01,
+   "D": {
+    "length, median": 3.386,
+    "length of the mean against the mean length": 0.969,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.937,
+    "agreement of two donors": 0.9385,
+    "in one domain": 0.9521,
+    "effective rank, with and without the mean": [
+     1.13,
+     9.44
+    ],
+    "agreement of means from two halves of the domains": 0.9989,
+    "mean without one domain against the whole mean, lowest": 1.0,
+    "agreement of the donors' mean with evaluation categories": 0.9694,
+    "share of their squared length along it": 0.94,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.7967
+   },
+   "E": {
+    "length, median": 1.906,
+    "length of the mean against the mean length": 0.8653,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.7425,
+    "agreement of two donors": 0.7497,
+    "in one domain": 0.7854,
+    "effective rank, with and without the mean": [
+     1.76,
+     15.82
+    ],
+    "agreement of means from two halves of the domains": 0.9949,
+    "mean without one domain against the whole mean, lowest": 0.9999,
+    "agreement of the donors' mean with evaluation categories": 0.8667,
+    "share of their squared length along it": 0.7545,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.5337
+   },
+   "C": {
+    "length, median": 3.751,
+    "length of the mean against the mean length": 0.9609,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.9216,
+    "agreement of two donors": 0.9231,
+    "in one domain": 0.9371,
+    "effective rank, with and without the mean": [
+     1.17,
+     13.72
+    ],
+    "agreement of means from two halves of the domains": 0.9986,
+    "mean without one domain against the whole mean, lowest": 1.0,
+    "agreement of the donors' mean with evaluation categories": 0.9615,
+    "share of their squared length along it": 0.9246,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.6771
+   },
+   "I": {
+    "length, median": 1.733,
+    "length of the mean against the mean length": 0.808,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.6486,
+    "agreement of two donors": 0.656,
+    "in one domain": 0.7074,
+    "effective rank, with and without the mean": [
+     2.19,
+     6.63
+    ],
+    "agreement of means from two halves of the domains": 0.992,
+    "mean without one domain against the whole mean, lowest": 0.9998,
+    "agreement of the donors' mean with evaluation categories": 0.8128,
+    "share of their squared length along it": 0.6713,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.4899
+   },
+   "agreement of the parts, one category": {
+    "D, E": 0.4362,
+    "D, C": 0.9037,
+    "E, C": 0.6166,
+    "I, D": -0.47,
+    "I, E": -0.621
+   },
+   "agreement of the parts, means": {
+    "D, E": 0.4654,
+    "D, C": 0.9267,
+    "E, C": 0.6402,
+    "I, D": -0.4935,
+    "I, E": -0.6239
+   },
+   "length of I against D plus E": 0.3255,
+   "change with an unrelated default against C": 0.9655
+  },
+  "17": {
+   "length of the ordinary state": 38.92,
+   "D": {
+    "length, median": 7.181,
+    "length of the mean against the mean length": 0.9697,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.9379,
+    "agreement of two donors": 0.9398,
+    "in one domain": 0.9592,
+    "effective rank, with and without the mean": [
+     1.13,
+     17.08
+    ],
+    "agreement of means from two halves of the domains": 0.9986,
+    "mean without one domain against the whole mean, lowest": 1.0,
+    "agreement of the donors' mean with evaluation categories": 0.9682,
+    "share of their squared length along it": 0.9375,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.9186
+   },
+   "E": {
+    "length, median": 3.274,
+    "length of the mean against the mean length": 0.8902,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.7823,
+    "agreement of two donors": 0.7905,
+    "in one domain": 0.8268,
+    "effective rank, with and without the mean": [
+     1.58,
+     22.06
+    ],
+    "agreement of means from two halves of the domains": 0.9956,
+    "mean without one domain against the whole mean, lowest": 0.9999,
+    "agreement of the donors' mean with evaluation categories": 0.8842,
+    "share of their squared length along it": 0.7838,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.5104
+   },
+   "C": {
+    "length, median": 7.357,
+    "length of the mean against the mean length": 0.9654,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.9298,
+    "agreement of two donors": 0.9314,
+    "in one domain": 0.9505,
+    "effective rank, with and without the mean": [
+     1.15,
+     21.54
+    ],
+    "agreement of means from two halves of the domains": 0.9985,
+    "mean without one domain against the whole mean, lowest": 1.0,
+    "agreement of the donors' mean with evaluation categories": 0.9634,
+    "share of their squared length along it": 0.9284,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.8776
+   },
+   "I": {
+    "length, median": 2.932,
+    "length of the mean against the mean length": 0.8699,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.748,
+    "agreement of two donors": 0.7514,
+    "in one domain": 0.793,
+    "effective rank, with and without the mean": [
+     1.71,
+     21.33
+    ],
+    "agreement of means from two halves of the domains": 0.9947,
+    "mean without one domain against the whole mean, lowest": 1.0,
+    "agreement of the donors' mean with evaluation categories": 0.86,
+    "share of their squared length along it": 0.7431,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.5425
+   },
+   "agreement of the parts, one category": {
+    "D, E": 0.3687,
+    "D, C": 0.9354,
+    "E, C": 0.5475,
+    "I, D": -0.5209,
+    "I, E": -0.6603
+   },
+   "agreement of the parts, means": {
+    "D, E": 0.3867,
+    "D, C": 0.943,
+    "E, C": 0.5653,
+    "I, D": -0.5562,
+    "I, E": -0.6441
+   },
+   "length of I against D plus E": 0.2795,
+   "change with an unrelated default against C": 0.9771
+  },
+  "23": {
+   "length of the ordinary state": 61.1,
+   "D": {
+    "length, median": 19.659,
+    "length of the mean against the mean length": 0.9073,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.8197,
+    "agreement of two donors": 0.8223,
+    "in one domain": 0.8762,
+    "effective rank, with and without the mean": [
+     1.47,
+     19.04
+    ],
+    "agreement of means from two halves of the domains": 0.9953,
+    "mean without one domain against the whole mean, lowest": 0.9999,
+    "agreement of the donors' mean with evaluation categories": 0.9006,
+    "share of their squared length along it": 0.8128,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.8727
+   },
+   "E": {
+    "length, median": 14.529,
+    "length of the mean against the mean length": 0.7892,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.6127,
+    "agreement of two donors": 0.6234,
+    "in one domain": 0.673,
+    "effective rank, with and without the mean": [
+     2.53,
+     35.69
+    ],
+    "agreement of means from two halves of the domains": 0.9913,
+    "mean without one domain against the whole mean, lowest": 0.9999,
+    "agreement of the donors' mean with evaluation categories": 0.7692,
+    "share of their squared length along it": 0.6003,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.5235
+   },
+   "C": {
+    "length, median": 22.058,
+    "length of the mean against the mean length": 0.8792,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.7687,
+    "agreement of two donors": 0.7725,
+    "in one domain": 0.8178,
+    "effective rank, with and without the mean": [
+     1.67,
+     32.35
+    ],
+    "agreement of means from two halves of the domains": 0.995,
+    "mean without one domain against the whole mean, lowest": 0.9999,
+    "agreement of the donors' mean with evaluation categories": 0.8669,
+    "share of their squared length along it": 0.7541,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.7675
+   },
+   "I": {
+    "length, median": 11.282,
+    "length of the mean against the mean length": 0.7425,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.5447,
+    "agreement of two donors": 0.5519,
+    "in one domain": 0.6197,
+    "effective rank, with and without the mean": [
+     3.21,
+     40.54
+    ],
+    "agreement of means from two halves of the domains": 0.9876,
+    "mean without one domain against the whole mean, lowest": 0.9999,
+    "agreement of the donors' mean with evaluation categories": 0.7195,
+    "share of their squared length along it": 0.5259,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.653
+   },
+   "agreement of the parts, one category": {
+    "D, E": 0.1794,
+    "D, C": 0.7738,
+    "E, C": 0.602,
+    "I, D": -0.4645,
+    "I, E": -0.4241
+   },
+   "agreement of the parts, means": {
+    "D, E": 0.1617,
+    "D, C": 0.7974,
+    "E, C": 0.6038,
+    "I, D": -0.5083,
+    "I, E": -0.3214
+   },
+   "length of I against D plus E": 0.333,
+   "change with an unrelated default against C": 0.8694
+  },
+  "29": {
+   "length of the ordinary state": 183.63,
+   "D": {
+    "length, median": 45.522,
+    "length of the mean against the mean length": 0.6949,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.4647,
+    "agreement of two donors": 0.4855,
+    "in one domain": 0.6156,
+    "effective rank, with and without the mean": [
+     4.13,
+     38.38
+    ],
+    "agreement of means from two halves of the domains": 0.9792,
+    "mean without one domain against the whole mean, lowest": 0.9996,
+    "agreement of the donors' mean with evaluation categories": 0.6676,
+    "share of their squared length along it": 0.4521,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.7319
+   },
+   "E": {
+    "length, median": 43.277,
+    "length of the mean against the mean length": 0.5079,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.2402,
+    "agreement of two donors": 0.2673,
+    "in one domain": 0.3429,
+    "effective rank, with and without the mean": [
+     13.5,
+     64.14
+    ],
+    "agreement of means from two halves of the domains": 0.9603,
+    "mean without one domain against the whole mean, lowest": 0.9996,
+    "agreement of the donors' mean with evaluation categories": 0.4753,
+    "share of their squared length along it": 0.2407,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.4181
+   },
+   "C": {
+    "length, median": 58.267,
+    "length of the mean against the mean length": 0.6069,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.3535,
+    "agreement of two donors": 0.3713,
+    "in one domain": 0.4732,
+    "effective rank, with and without the mean": [
+     6.96,
+     61.92
+    ],
+    "agreement of means from two halves of the domains": 0.9732,
+    "mean without one domain against the whole mean, lowest": 0.9997,
+    "agreement of the donors' mean with evaluation categories": 0.5632,
+    "share of their squared length along it": 0.3289,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.6269
+   },
+   "I": {
+    "length, median": 29.887,
+    "length of the mean against the mean length": 0.4484,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.1889,
+    "agreement of two donors": 0.2073,
+    "in one domain": 0.2994,
+    "effective rank, with and without the mean": [
+     20.45,
+     75.95
+    ],
+    "agreement of means from two halves of the domains": 0.9449,
+    "mean without one domain against the whole mean, lowest": 0.9994,
+    "agreement of the donors' mean with evaluation categories": 0.419,
+    "share of their squared length along it": 0.1876,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.5167
+   },
+   "agreement of the parts, one category": {
+    "D, E": 0.2298,
+    "D, C": 0.6835,
+    "E, C": 0.7286,
+    "I, D": -0.5185,
+    "I, E": -0.411
+   },
+   "agreement of the parts, means": {
+    "D, E": 0.2797,
+    "D, C": 0.8101,
+    "E, C": 0.7257,
+    "I, D": -0.6751,
+    "I, E": -0.4397
+   },
+   "length of I against D plus E": 0.3331,
+   "change with an unrelated default against C": 0.6939
+  },
+  "36": {
+   "length of the ordinary state": 473.07,
+   "D": {
+    "length, median": 144.775,
+    "length of the mean against the mean length": 0.4689,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.2072,
+    "agreement of two donors": 0.217,
+    "in one domain": 0.3239,
+    "effective rank, with and without the mean": [
+     17.53,
+     92.89
+    ],
+    "agreement of means from two halves of the domains": 0.9469,
+    "mean without one domain against the whole mean, lowest": 0.9992,
+    "agreement of the donors' mean with evaluation categories": 0.4487,
+    "share of their squared length along it": 0.2098,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.6344
+   },
+   "E": {
+    "length, median": 178.346,
+    "length of the mean against the mean length": 0.2598,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.0616,
+    "agreement of two donors": 0.0668,
+    "in one domain": 0.1124,
+    "effective rank, with and without the mean": [
+     75.9,
+     106.42
+    ],
+    "agreement of means from two halves of the domains": 0.8374,
+    "mean without one domain against the whole mean, lowest": 0.9979,
+    "agreement of the donors' mean with evaluation categories": 0.2418,
+    "share of their squared length along it": 0.067,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.3225
+   },
+   "C": {
+    "length, median": 215.934,
+    "length of the mean against the mean length": 0.3532,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.1176,
+    "agreement of two donors": 0.1242,
+    "in one domain": 0.1917,
+    "effective rank, with and without the mean": [
+     44.15,
+     118.7
+    ],
+    "agreement of means from two halves of the domains": 0.9105,
+    "mean without one domain against the whole mean, lowest": 0.9991,
+    "agreement of the donors' mean with evaluation categories": 0.3209,
+    "share of their squared length along it": 0.1122,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.4946
+   },
+   "I": {
+    "length, median": 110.318,
+    "length of the mean against the mean length": 0.234,
+    "the same for random directions": 0.0687,
+    "share of the squared length in the mean": 0.0495,
+    "agreement of two donors": 0.0527,
+    "in one domain": 0.0939,
+    "effective rank, with and without the mean": [
+     83.82,
+     104.3
+    ],
+    "agreement of means from two halves of the domains": 0.8104,
+    "mean without one domain against the whole mean, lowest": 0.9973,
+    "agreement of the donors' mean with evaluation categories": 0.2105,
+    "share of their squared length along it": 0.0523,
+    "alike ordinary states, alike changes: correlation of pairs, mean removed": 0.3407
+   },
+   "agreement of the parts, one category": {
+    "D, E": 0.2001,
+    "D, C": 0.5905,
+    "E, C": 0.7649,
+    "I, D": -0.4808,
+    "I, E": -0.3842
+   },
+   "agreement of the parts, means": {
+    "D, E": 0.2604,
+    "D, C": 0.8064,
+    "E, C": 0.7293,
+    "I, D": -0.7044,
+    "I, E": -0.3581
+   },
+   "length of I against D plus E": 0.3428,
+   "change with an unrelated default against C": 0.5762
+  }
+ }
+}

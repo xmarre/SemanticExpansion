@@ -1,0 +1,104 @@
+{
+ "checkpoints": false,
+ "seconds of one vector-Jacobian product": {
+  "plants": 1.112,
+  "hat": 1.125
+ },
+ "seconds of one sketch": {
+  "plants": 40.19,
+  "hat": 35.92
+ },
+ "projected seconds, everything": 267.8,
+ "plants": {
+  "singular values": [
+   1304.2203,
+   1067.1799,
+   815.699,
+   490.7033,
+   409.6114,
+   388.5154,
+   356.1962,
+   305.1874,
+   281.4229,
+   236.1027,
+   194.6472,
+   184.2598
+  ],
+  "singular values of the finite differences": [
+   488.1457,
+   329.3026,
+   247.1998,
+   206.4174,
+   202.9702,
+   175.1287,
+   157.8148,
+   149.6837,
+   144.3086,
+   132.6035,
+   106.9774,
+   83.3755
+  ],
+  "effective rank among the probes": 4.222,
+  "rows": 3,
+  "probes": 12,
+  "kept": 8,
+  "vector-Jacobian products against finite differences": {
+   "cosine": 0.5301,
+   "relative difference": 0.9117
+  },
+  "share of the kept directions inside the first sketch": 0.5876,
+  "copies against originals, largest relative difference of the gradient": 0.0,
+  "orthogonality error": 4.172325134277344e-06,
+  "share of each row in the kept directions": [
+   0.0551,
+   0.4037,
+   0.5411
+  ]
+ },
+ "hat": {
+  "singular values": [
+   1317.6328,
+   1285.1708,
+   1088.6067,
+   751.2504,
+   607.8273,
+   532.9019,
+   459.5909,
+   432.1411,
+   367.9755,
+   293.2449,
+   240.8157,
+   179.9447
+  ],
+  "singular values of the finite differences": [
+   554.892,
+   332.3716,
+   259.514,
+   240.8421,
+   221.3347,
+   197.1193,
+   158.5764,
+   154.4998,
+   144.194,
+   131.461,
+   118.8529,
+   106.933
+  ],
+  "effective rank among the probes": 5.423,
+  "rows": 3,
+  "probes": 12,
+  "kept": 8,
+  "vector-Jacobian products against finite differences": {
+   "cosine": 0.5991,
+   "relative difference": 0.886
+  },
+  "share of the kept directions inside the first sketch": 0.57,
+  "copies against originals, largest relative difference of the gradient": 0.0,
+  "orthogonality error": 2.86102294921875e-06,
+  "share of each row in the kept directions": [
+   0.2165,
+   0.4888,
+   0.2947
+  ]
+ }
+}

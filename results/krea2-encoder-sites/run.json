@@ -1,0 +1,169 @@
+{
+ "code": [
+  "82be011a6bc2c72f50cce38e110b605f7132648a",
+  false
+ ],
+ "limit in seconds, from the start of the process": 108,
+ "stopped": "the time limit, in part 2",
+ "seconds": {
+  "started": 0.8,
+  "encoder loaded": 7.8,
+  "wording chosen": 22.4,
+  "donors read": 30.2,
+  "first category, part 1": 31.5,
+  "part 1, 24 categories": 66.9,
+  "directions made": 70.9,
+  "first category, part 2": 75.0,
+  "part 2, 15 categories": 100.8,
+  "end": 100.8
+ },
+ "peak allocated gb": 25.12,
+ "wording": {
+  "wordings": [
+   {
+    "wording": "Category: {}. Name one specific member of this category. Answer with the name only.",
+    "name before the category": 0.5625,
+    "name alone": 0.6041666666666666,
+    "generic request gives a listed kind": 0.5
+   },
+   {
+    "wording": "Category: {}. Name one specific kind. If a kind is given, name it. Answer with the name only.",
+    "name before the category": 0.5208333333333334,
+    "name alone": 0.6666666666666666,
+    "generic request gives a listed kind": 0.5
+   },
+   {
+    "wording": "Subject: {}. Which specific kind is it? Answer with the name only.",
+    "name before the category": 0.8125,
+    "name alone": 0.7708333333333334,
+    "generic request gives a listed kind": 0.5
+   }
+  ],
+  "chosen": 2,
+  "categories": [
+   1009,
+   348,
+   638,
+   359,
+   1024,
+   255,
+   146,
+   1173,
+   926,
+   869,
+   1093,
+   414,
+   3,
+   822,
+   704,
+   136
+  ]
+ },
+ "kinds with more tokens than their category, of all listed": {
+  "a hunting dog": [
+   7,
+   14
+  ],
+  "a moss or lichen": [
+   0,
+   11
+  ],
+  "a german or austrian dish": [
+   0,
+   14
+  ],
+  "a part of a fortress": [
+   0,
+   14
+  ],
+  "a burial place": [
+   1,
+   13
+  ],
+  "a board game": [
+   2,
+   15
+  ],
+  "a tuna or mackerel": [
+   0,
+   13
+  ],
+  "a blue cheese": [
+   5,
+   12
+  ],
+  "a ham": [
+   9,
+   12
+  ],
+  "a cut of beef": [
+   0,
+   15
+  ],
+  "a wheel or rim": [
+   0,
+   11
+  ],
+  "a transport worker": [
+   1,
+   15
+  ],
+  "a ballroom dance": [
+   2,
+   12
+  ],
+  "a dancewear item": [
+   0,
+   11
+  ],
+  "a heraldic or ceremonial flag": [
+   0,
+   13
+  ],
+  "a puppet": [
+   5,
+   12
+  ],
+  "a protective face covering": [
+   1,
+   14
+  ],
+  "a traditional mask": [
+   4,
+   15
+  ],
+  "a kind of mine": [
+   0,
+   14
+  ],
+  "a cave formation": [
+   0,
+   13
+  ],
+  "a type of cave": [
+   0,
+   15
+  ],
+  "a fire safety device": [
+   0,
+   14
+  ],
+  "a calligraphy tool": [
+   0,
+   11
+  ],
+  "an ink or writing fluid": [
+   0,
+   13
+  ]
+ },
+ "check": {
+  "name rows at point 0 against the same words": 0.0,
+  "own rows against no change": 0.0,
+  "passed": true
+ },
+ "place for part 2": [
+  "all name tokens into the last category tokens",
+  11
+ ]
+}

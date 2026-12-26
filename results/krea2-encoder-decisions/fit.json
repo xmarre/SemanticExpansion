@@ -1,0 +1,116 @@
+{
+ "rows in the fit": 16276,
+ "categories": 960,
+ "different answers": 4074,
+ "different answers inside categories": 4729,
+ "fits": {
+  "own choices, not balanced": {
+   "ridge": 10.0,
+   "own answers right in categories left out, balanced": 0.1091
+  },
+  "own choices": {
+   "ridge": 1.0,
+   "own answers right in categories left out, balanced": 0.1362
+  },
+  "own choices, final state": {
+   "ridge": 1.0,
+   "own answers right in categories left out, balanced": 0.1266
+  },
+  "own choices, three states": {
+   "ridge": 1.0,
+   "own answers right in categories left out, balanced": 0.1333
+  },
+  "first token, own choices": {
+   "ridge": 1.0,
+   "own answers right in categories left out, balanced": 0.0651
+  },
+  "first token and generic state, own choices": {
+   "ridge": 1.0,
+   "own answers right in categories left out, balanced": 0.3066
+  },
+  "own choices and named requests": {
+   "ridge": 0.1,
+   "own answers right in categories left out, balanced": 0.1921
+  },
+  "generic state and change": {
+   "ridge": 1.0,
+   "own answers right in categories left out, balanced": 0.1172
+  },
+  "change to change": {
+   "ridge": 100.0,
+   "cosine of the predicted change in categories left out": 0.101
+  },
+  "differences inside a category": {
+   "ridge": 100.0,
+   "cosine of the predicted change in categories left out": 0.104
+  }
+ },
+ "seconds": {
+  "own choices, not balanced": 11.5,
+  "own choices": 25.4,
+  "own choices, final state": 29.6,
+  "own choices, three states": 50.8,
+  "first token, own choices": 57.7,
+  "first token and generic state, own choices": 67.6,
+  "own choices and named requests": 79.6,
+  "generic state and change": 122.3,
+  "change to change": 134.5,
+  "differences inside a category": 143.1,
+  "end": 167.4
+ },
+ "main fit": "own choices and named requests",
+ "states of the difference maps": "layers 32 and 35",
+ "length of the output of the main fit, median": 0.7597,
+ "own rows of the fit": {
+  "rows": 3000,
+  "right answer": 0.5573,
+  "clear": 0.0963,
+  "median length": 0.756
+ },
+ "states": {
+  "training categories": {
+   "pairs of one answer": 1228,
+   "categories": 682,
+   "squared difference, same for all requests": 0.0462,
+   "of the category": 0.3467,
+   "of the kind": 0.6071,
+   "squared distance of two named kinds of one category to their mean": 0.5621
+  },
+  "unseen categories": {
+   "pairs of one answer": 219,
+   "categories": 104,
+   "squared difference, same for all requests": 0.0484,
+   "of the category": 0.3318,
+   "of the kind": 0.6198,
+   "squared distance of two named kinds of one category to their mean": 0.5841
+  },
+  "nearest named state has the same kind, unseen categories": {
+   "ridge": 100.0,
+   "answers": 219,
+   "own state, difference to the unchanged request": 0.105,
+   "own state, difference to the mean named state": 0.2055,
+   "the same after a fitted map": 0.137,
+   "by chance": 0.0731
+  },
+  "change of the state by a seed, unseen categories": {
+   "seed changes the answer": {
+    "seeds": 2178,
+    "median length": 28.056,
+    "share in the main directions between categories": 0.1533,
+    "share in the main directions between named kinds": 0.1535
+   },
+   "seed keeps the answer": {
+    "seeds": 2046,
+    "median length": 27.133,
+    "share in the main directions between categories": 0.1464,
+    "share in the main directions between named kinds": 0.1439
+   },
+   "for comparison": {
+    "differences between categories in the main directions between named kinds": 0.2521,
+    "median distance of a category to the mean": 81.696,
+    "median distance of a named kind to the mean of its category": 47.449,
+    "share of a random vector": 0.0125
+   }
+  }
+ }
+}

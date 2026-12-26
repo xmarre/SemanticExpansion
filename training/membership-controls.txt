@@ -1,0 +1,438 @@
+# half | kind | category | names
+# Known pairs for the member check. Names of the reviewed word list, pairs chosen by a hash.
+# related: a name of another category of the same domain. unrelated: a name of another domain.
+# overlap: chosen as a wrong pair, but it can be a valid member. Not used. Marked by a language model before any score existed.
+set | right | a bear | polar bear, grizzly bear, giant panda, black bear, sun bear
+set | related | a bear | pachycephalosaurus, golden lion tamarin, iguana, porcupine
+set | unrelated | a bear | hazmat suit, rapeseed, cosmopolitan
+set | right | a dinosaur | tyrannosaurus rex, triceratops, stegosaurus, velociraptor, brachiosaurus
+set | related | a dinosaur | shire horse, agouti, opossum, proboscis monkey
+set | unrelated | a dinosaur | dishwasher, sourdough, shirt dress
+set | right | a dog | border collie, dachshund, dalmatian, greyhound, pug
+set | related | a dog | clydesdale, opossum, gorilla, anole
+set | unrelated | a dog | laptop, gargoyle, snapdragon
+set | right | a farm animal | cow, pig, sheep, goat, donkey
+set | related | a farm animal | chipmunk, stegosaurus
+set | unrelated | a farm animal | kinetic mobile, bombardier beetle, dried chili
+set | overlap | a farm animal | corgi, icelandic horse
+set | right | a horse breed | clydesdale, arabian horse, appaloosa, shetland pony, friesian
+set | related | a horse breed | rottweiler, iguana, water buffalo, squirrel
+set | unrelated | a horse breed | daguerreotype, goliath beetle, covered wagon
+set | right | a lizard | chameleon, iguana, gecko, komodo dragon, bearded dragon
+set | related | a lizard | ankylosaurus, bloodhound, capybara, bilby
+set | unrelated | a lizard | mealworm, stonemason, cornflower
+set | right | a marsupial | kangaroo, koala, wombat, tasmanian devil, opossum
+set | related | a marsupial | basilisk, great dane, pachycephalosaurus, friesian
+set | unrelated | a marsupial | jackhammer, foil, curling
+set | right | a monkey or ape | gorilla, chimpanzee, orangutan, baboon, mandrill
+set | related | a monkey or ape | chipmunk, bulldog, monitor lizard, stegosaurus
+set | unrelated | a monkey or ape | chariot, helter skelter, espadrilles
+set | right | a rodent | squirrel, beaver, porcupine, capybara, chinchilla
+set | related | a rodent | chihuahua, therizinosaurus, bilby, thorny devil
+set | unrelated | a rodent | helter skelter, underwater photograph, tape measure
+set | right | a painting style | impressionist painting, cubist painting, watercolor painting, surrealist painting, pointillist painting
+set | related | a painting style | equestrian statue, long exposure photograph, cyanotype, polaroid
+set | unrelated | a painting style | sea fan, curling, scarab
+set | right | a photograph type | macro photograph, aerial photograph, infrared photograph, long exposure photograph, daguerreotype
+set | related | a photograph type | pop art, equestrian statue, terracotta figurine, sand sculpture
+set | unrelated | a photograph type | basket maker, walleye, bibimbap
+set | right | a sculpture | marble bust, bronze statue, wire sculpture, ice sculpture, sand sculpture
+set | related | a sculpture | fauvist painting, cyanotype, ink wash painting, aerial photograph
+set | unrelated | a sculpture | aquamarine, luge, mars rover
+set | right | a cake | wedding cake, birthday cake, cupcakes, bundt cake, swiss roll
+set | unrelated | a cake | ruby, saddleback caterpillar, paella pan
+set | right | a bag | backpack, handbag, tote bag, briefcase, messenger bag
+set | related | a bag | nurse uniform, wedding dress, wellington boots, beekeeper suit
+set | unrelated | a bag | bulldog, basking shark, chimpanzee
+set | right | a dress | wedding dress, cocktail dress, ball gown, sundress, qipao
+set | related | a dress | platform shoes, doctor's bag, saddlebag
+set | unrelated | a dress | space probe, hammerhead shark, afghan hound
+set | overlap | a dress | graduation gown
+set | right | a shoe | high heels, sneakers, sandals, loafers, cowboy boots
+set | related | a shoe | briefcase, ball gown, school uniform, judge's robe
+set | unrelated | a shoe | nail gun, cedar, alpaca
+set | right | a uniform | nurse uniform, police uniform, astronaut suit, firefighter gear, chef's whites
+set | related | a uniform | platform shoes, handbag, flapper dress, messenger bag
+set | unrelated | a uniform | agouti, inchworm, stained glass
+set | right | a breakfast | pancakes, waffles, granola, porridge, omelette
+set | related | a breakfast | trifle, vanilla pods
+set | unrelated | a breakfast | compass, refrigerator, peeler
+set | overlap | a breakfast | dim sum, focaccia
+set | right | a cocktail | martini, mojito, margarita, pina colada, old fashioned
+set | related | a cocktail | apricot, pavlova, clam chowder, turmeric
+set | unrelated | a cocktail | scarab, birthday cake, microcar
+set | right | a dessert | tiramisu, cheesecake, creme brulee, macarons, eclair
+set | related | a dessert | gyoza, old fashioned, saffron
+set | unrelated | a dessert | garlic press, dishwasher, astronaut suit
+set | overlap | a dessert | orange
+set | right | a dish from the americas | tacos, hamburger, hot dog, burrito, ceviche
+set | related | a dish from the americas | pisco sour, strawberry
+set | unrelated | a dish from the americas | hemlock tree, longsword, figure skating
+set | overlap | a dish from the americas | bagel, cheesecake
+set | right | a fruit | apple, orange, strawberry, grape, watermelon
+set | related | a fruit | bagel, french toast, trifle, sushi
+set | unrelated | a fruit | tugboat, lupin, coracle
+set | right | a kind of bread | baguette, ciabatta, focaccia, sourdough, naan
+set | related | a kind of bread | macarons, saffron, omelette, bloody mary
+set | unrelated | a kind of bread | sandals, sea nettle, fauvist painting
+set | right | a spice | cinnamon sticks, star anise, saffron, turmeric, cloves
+set | related | a spice | watermelon, apple pie, bibimbap, congee
+set | unrelated | a spice | ferris wheel, hay wagon, figurehead
+set | right | an asian dish | sushi, ramen, pad thai, dim sum, bibimbap
+set | related | an asian dish | crepes, macarons, kiwi, whiskey sour
+set | unrelated | an asian dish | wood carver, paella pan, nightstand
+set | right | a bed | bunk bed, four-poster bed, canopy bed, hammock, futon
+set | related | a bed | chandelier, wardrobe, stand mixer, milk churn
+set | unrelated | a bed | lemon, cubist painting, creme brulee
+set | right | a cooking pot or pan | frying pan, wok, dutch oven, tagine, saucepan
+set | related | a cooking pot or pan | lava lamp, toaster, locker, bunk bed
+set | unrelated | a cooking pot or pan | bagel, bombardier beetle, x-ray image
+set | right | a kitchen appliance | toaster, blender, microwave oven, refrigerator, kettle
+set | related | a kitchen appliance | cardboard box, hammock, hurricane lantern
+set | unrelated | a kitchen appliance | laksa, petunia, cymbals
+set | overlap | a kitchen appliance | saucepan
+set | right | a lamp | lava lamp, chandelier, floor lamp, paper lantern, oil lamp
+set | related | a lamp | apothecary cabinet, saucepan, sleigh bed, kettle
+set | unrelated | a lamp | bluebell, scimitar, belt sander
+set | right | a piece of storage furniture | bookcase, wardrobe, chest of drawers, filing cabinet, sideboard
+set | related | a piece of storage furniture | jerrycan, floor lamp, microwave oven, griddle
+set | unrelated | a piece of storage furniture | petunia, backgammon, fanny pack
+set | right | a storage container | treasure chest, wicker basket, wooden crate, barrel, suitcase
+set | related | a storage container | toaster, bunk bed, lava lamp
+set | unrelated | a storage container | prairie dog, high heels, firefighter gear
+set | overlap | a storage container | chest of drawers
+set | right | a beetle | stag beetle, rhinoceros beetle, scarab, dung beetle, hercules beetle
+set | related | a beetle | antlion larva, silkworm, tent caterpillar, puss moth caterpillar
+set | unrelated | a beetle | mooring rope, tamales, thermometer
+set | right | a caterpillar or larva | hornworm, woolly bear caterpillar, silkworm, inchworm, saddleback caterpillar
+set | related | a caterpillar or larva | firefly, scarab, ladybug, weevil
+set | unrelated | a caterpillar or larva | rapier, mapo tofu, snapdragon
+set | right | a boat | canoe, gondola, catamaran, tugboat, rowboat
+set | related | a boat | oar, anchor, figurehead, life buoy
+set | unrelated | a boat | hercules beetle, bulldozer, frying pan
+set | right | an item on a ship | anchor, ship's wheel, life buoy, porthole, figurehead
+set | related | an item on a ship | dhow, fishing trawler
+set | unrelated | an item on a ship | ceviche, pisco sour, zweihander
+set | overlap | an item on a ship | inflatable raft, rowboat
+set | right | a gemstone | ruby, emerald, sapphire, amethyst, opal
+set | related | a gemstone | crackle glass, frosted glass, sea glass, fused glass
+set | unrelated | a gemstone | helter skelter, sitar, cajon
+set | right | a kind of glass | stained glass, frosted glass, sea glass, murano glass, fused glass
+set | related | a kind of glass | ruby, garnet, turquoise, citrine
+set | unrelated | a kind of glass | corkscrew, minivan, juggler
+set | right | a percussion instrument | drum kit, xylophone, tambourine, bongo drums, gong
+set | related | a percussion instrument | cello, zither, violin, lute
+set | unrelated | a percussion instrument | lava lamp, hurdles, tiffany lamp
+set | right | a string instrument | violin, cello, harp, acoustic guitar, banjo
+set | related | a string instrument | tabla, gong, maracas, drum kit
+set | unrelated | a string instrument | fairy, can opener, mandrill
+set | right | a fantasy or horror character | wizard, vampire, werewolf, zombie, fairy
+set | unrelated | a fantasy or horror character | mancala, bubble coral, stained glass
+set | right | a craftsperson at work | blacksmith, potter, carpenter, weaver, glassblower
+set | related | a craftsperson at work | mime, fire eater, tightrope walker, clown
+set | unrelated | a craftsperson at work | tequila sunrise, afghan hound, crocus
+set | right | a performer | ballerina, clown, magician, mime, juggler
+set | related | a performer | wood carver, carpenter, tailor, bookbinder
+set | unrelated | a performer | foil, dice, barrel
+set | right | a cereal or field crop | wheat, barley, rye, oats, corn
+set | related | a cereal or field crop | yarrow, cedar, daffodil, forget-me-not
+set | unrelated | a cereal or field crop | gecko, tiramisu, porthole
+set | right | a conifer | spruce, fir, cedar, redwood, cypress
+set | related | a conifer | zinnia, rapeseed, forget-me-not, thistle
+set | unrelated | a conifer | zweihander, acoustic guitar, server rack
+set | right | a garden flower | tulip, daffodil, sunflower, dahlia, peony
+set | related | a garden flower | wheat, cedar
+set | unrelated | a garden flower | rhinoceros beetle, moorish idol, parasaurolophus
+set | overlap | a garden flower | cowslip, rapeseed
+set | right | a wildflower | poppy, bluebell, daisy, dandelion, buttercup
+set | related | a wildflower | millet, monkey puzzle tree
+set | unrelated | a wildflower | wellington boots, bolt cutters, pad thai
+set | overlap | a wildflower | crocus, hemp
+set | right | a board or table game | chess set, checkers, backgammon, go board, dominoes
+set | related | a board or table game | roller coaster, drop tower, log flume, ferris wheel
+set | unrelated | a board or table game | tornado, hand plane, circular saw
+set | right | a fairground attraction | ferris wheel, roller coaster, carousel, bumper cars, drop tower
+set | related | a fairground attraction | go board, mahjong tiles, dominoes
+set | unrelated | a fairground attraction | sapphire, gulab jamun, daisy
+set | overlap | a fairground attraction | dartboard
+set | right | a game fish | salmon, trout, tuna, swordfish, marlin
+set | related | a game fish | brain coral
+set | unrelated | a game fish | pansy, mason jar, mapo tofu
+set | overlap | a game fish | great white shark, parrotfish, zebra shark
+set | right | a jellyfish or coral | moon jellyfish, box jellyfish, brain coral, staghorn coral, sea fan
+set | related | a jellyfish or coral | barracuda, clownfish, leopard shark, hammerhead shark
+set | unrelated | a jellyfish or coral | mime, cornflower, sailor suit
+set | right | a shark | great white shark, hammerhead shark, whale shark, tiger shark, nurse shark
+set | related | a shark | damselfish, perch, elkhorn coral, trout
+set | unrelated | a shark | lily, cowslip, proboscis monkey
+set | right | a tropical fish | clownfish, angelfish, blue tang, lionfish, betta fish
+set | related | a tropical fish | goblin shark, table coral, bubble coral
+set | unrelated | a tropical fish | stockpot, marmot, street lamp
+set | overlap | a tropical fish | catfish
+set | right | a winter sport | ice hockey, figure skating, snowboarding, bobsled, curling
+set | related | a winter sport | boxing, taekwondo, fencing, judo
+set | unrelated | a winter sport | vampire, swordfish, damselfish
+set | right | an athletics or combat sport | boxing, fencing, judo, sumo wrestling, pole vault
+set | related | an athletics or combat sport | ski jumping, snowboarding, bobsled, luge
+set | unrelated | an athletics or combat sport | turmeric, daybed, arcade cabinet
+set | right | a computer or console | laptop, mainframe computer, desktop computer, arcade cabinet, handheld game console
+set | related | a computer or console | flip phone, satellite phone, walkie-talkie, telegraph key
+set | unrelated | a computer or console | speed skating, naan, wallaby
+set | right | a telephone or radio | rotary phone, smartphone, flip phone, payphone, walkie-talkie
+set | related | a telephone or radio | supercomputer, desktop computer
+set | unrelated | a telephone or radio | allosaurus, ink wash painting, oil lamp
+set | overlap | a telephone or radio | smartwatch, tablet computer
+set | right | a hand tool | hammer, screwdriver, wrench, pliers, handsaw
+set | unrelated | a hand tool | chandelier, chihuahua, shire horse
+set | overlap | a hand tool | heat gun, nail gun, spatula, voltmeter
+set | right | a kitchen utensil | whisk, ladle, spatula, rolling pin, colander
+set | related | a kitchen utensil | bandsaw, clamp, lathe
+set | unrelated | a kitchen utensil | pufferfish, great dane, hornworm
+set | overlap | a kitchen utensil | kitchen scale
+set | right | a measuring instrument | compass, thermometer, barometer, vernier caliper, sextant
+set | related | a measuring instrument | clamp, belt sander, grater, peeler
+set | unrelated | a measuring instrument | hurdy-gurdy, woolly bear caterpillar, dirndl
+set | right | a power tool | electric drill, circular saw, chainsaw, angle grinder, jigsaw tool
+set | related | a power tool | hacksaw, kitchen scale, corkscrew, pliers
+set | unrelated | a power tool | perch, sandals, marmoset
+set | right | a car | convertible, limousine, pickup truck, sports car, station wagon
+set | related | a car | space shuttle, garbage truck, hay wagon, lunar lander
+set | unrelated | a car | hacksaw, bibimbap, soybean
+set | right | a horse-drawn or animal-drawn vehicle | stagecoach, chariot, sleigh, covered wagon, hansom cab
+set | related | a horse-drawn or animal-drawn vehicle | tow truck, space probe, minivan, cement mixer
+set | unrelated | a horse-drawn or animal-drawn vehicle | bundt cake, elf, pinball machine
+set | right | a spacecraft | space shuttle, saturn v rocket, lunar lander, space station, mars rover
+set | related | a spacecraft | hearse, excavator, stagecoach, microcar
+set | unrelated | a spacecraft | ukiyo-e print, mancala, garlic press
+set | right | a working vehicle | bulldozer, excavator, fire engine, ambulance, garbage truck
+set | related | a working vehicle | buggy, space probe, sports car, chariot
+set | unrelated | a working vehicle | mango, giant panda, gyoza
+set | right | a sword | katana, rapier, claymore, scimitar, gladius
+set | unrelated | a sword | burrito, steamroller, garnet
+set | right | a weather event | thunderstorm, tornado, blizzard, rainbow, hailstorm
+set | unrelated | a weather event | sleigh, cypress, sloth bear
+test | right | a bat | fruit bat, vampire bat, horseshoe bat, long-eared bat, leaf-nosed bat
+test | related | a bat | garter snake, coati, margay, cane toad
+test | unrelated | a bat | celery, lotus, harem pants
+test | right | a cat breed | siamese, persian, maine coon, sphynx, scottish fold
+test | related | a cat breed | jaguar, poison dart frog, mata mata, raccoon
+test | unrelated | a cat breed | griffin, rhododendron, ocarina
+test | right | a hoofed animal | giraffe, zebra, bison, moose, elk
+test | related | a hoofed animal | puma, honey badger, blue whale, sea turtle
+test | unrelated | a hoofed animal | manchego, ninja, tank
+test | right | a marine mammal | orca, humpback whale, dolphin, walrus, seal
+test | related | a marine mammal | cane toad, copperhead, ferret, ghost bat
+test | unrelated | a marine mammal | dressing table, basketball, mozzarella
+test | right | a small carnivore | raccoon, badger, skunk, weasel, mongoose
+test | related | a small carnivore | dolphin, tree frog
+test | unrelated | a small carnivore | seaplane, harmonica, kite
+test | overlap | a small carnivore | bengal, pallas cat
+test | right | a snake | king cobra, rattlesnake, python, anaconda, coral snake
+test | related | a snake | musk ox, sea lion, bullfrog, red panda
+test | unrelated | a snake | dirt bike, burrata, bunsen burner
+test | right | a turtle | sea turtle, snapping turtle, box turtle, galapagos tortoise, softshell turtle
+test | related | a turtle | clouded leopard, abyssinian, manatee, musk ox
+test | unrelated | a turtle | oregano, toffee, road bicycle
+test | right | a wild cat | lion, tiger, leopard, cheetah, jaguar
+test | related | a wild cat | pipistrelle, radiated tortoise, kudu, hellbender
+test | unrelated | a wild cat | shepherd's pie, carriage clock, battle axe
+test | right | an amphibian | tree frog, poison dart frog, bullfrog, fire salamander, axolotl
+test | related | an amphibian | camel, sperm whale, persian, margay
+test | unrelated | an amphibian | slip knot, mechanical pencil, romanesco
+test | right | a graphic image | pencil sketch, comic strip, blueprint, woodcut, linocut
+test | related | a graphic image | macrame, beadwork, corn dolly
+test | unrelated | a graphic image | american football, chamois, butterfly knife
+test | overlap | a graphic image | stained wood inlay
+test | right | a handicraft | origami, macrame, mosaic, quilling, scrimshaw
+test | related | a handicraft | caricature, blueprint, pixel art
+test | unrelated | a handicraft | zulu warrior, cobra lily
+test | overlap | a handicraft | botanical illustration, clove hitch
+test | right | a holiday decoration | christmas tree, jack-o'-lantern, menorah, advent wreath, paper dragon
+test | related | a holiday decoration | laser show
+test | unrelated | a holiday decoration | spinning top, bomber jacket, copperhead
+test | overlap | a holiday decoration | roman candle, sky lantern, tiki torch
+test | right | fireworks and lights | sparkler, roman candle, sky lantern, catherine wheel, bonfire
+test | related | fireworks and lights | pinata, nutcracker, paper dragon
+test | unrelated | fireworks and lights | camel, serval, cable car
+test | overlap | fireworks and lights | christmas tree
+test | right | a coat or jacket | trench coat, leather jacket, parka, tuxedo jacket, bomber jacket
+test | related | a coat or jacket | cameo, baseball cap, pleated skirt, swimming goggles
+test | unrelated | a coat or jacket | katydid, spider crab, shoji screen
+test | right | a hat | top hat, fedora, beret, baseball cap, bowler hat
+test | related | a hat | hoop earrings, blazer, monocle, cargo pants
+test | unrelated | a hat | cuckoo clock, terrapin, snow globe
+test | right | a pair of trousers or a skirt | blue jeans, leggings, kilt, cargo pants, bell-bottoms
+test | related | a pair of trousers or a skirt | tuxedo jacket, baseball cap, choker, reading glasses
+test | unrelated | a pair of trousers or a skirt | war hammer, galvanized steel, lacewing
+test | right | a piece of jewelry | pearl necklace, diamond ring, brooch, hoop earrings, charm bracelet
+test | related | a piece of jewelry | deerstalker, kilt, aviator sunglasses, tuxedo jacket
+test | unrelated | a piece of jewelry | chef's knife, sphynx, carpet beater
+test | right | eyewear | aviator sunglasses, monocle, cat-eye glasses, ski goggles, reading glasses
+test | related | eyewear | choker, jodhpurs, varsity jacket, cowboy hat
+test | unrelated | eyewear | toy soldier, fennel bulb, rowing
+test | right | a berry | blueberry, raspberry, blackberry, gooseberry, cranberry
+test | related | a berry | paella, fennel bulb, linguine, feta
+test | unrelated | a berry | upright piano, serval, tricorne
+test | right | a candy | lollipop, gummy bears, candy cane, licorice, cotton candy
+test | related | a candy | moussaka, cheddar, almond, espresso
+test | unrelated | a candy | altocumulus clouds, paper dragon, caricature
+test | right | a cheese | brie, cheddar, gouda, blue cheese, parmesan
+test | related | a cheese | fennel bulb, goji berry, linguine, masala chai
+test | unrelated | a cheese | reel-to-reel recorder, sand cat, security camera
+test | right | a european dish | paella, pizza, moussaka, fish and chips, goulash
+test | related | a european dish | licorice, cheddar, raspberry, celery
+test | unrelated | a european dish | digital clock, lamellar armor, weigela
+test | right | a hot drink | espresso, cappuccino, matcha, hot chocolate, masala chai
+test | related | a hot drink | lingonberry, carrot, marzipan
+test | unrelated | a hot drink | samurai, abalone, seesaw
+test | overlap | a hot drink | borscht
+test | right | a nut or seed | walnut, almond, pistachio, cashew, hazelnut
+test | related | a nut or seed | leek, jelly beans, borscht, masala chai
+test | unrelated | a nut or seed | sheet bend, cassette player, scythe
+test | right | a pasta shape | spaghetti, penne, farfalle, ravioli, fusilli
+test | related | a pasta shape | risotto, macadamia, burrata, carrot
+test | unrelated | a pasta shape | picnic table, scallop, cruise ship
+test | right | a vegetable | carrot, broccoli, tomato, eggplant, bell pepper
+test | related | a vegetable | blue cheese, candy cane, quiche, pine nuts
+test | unrelated | a vegetable | weigela, paper cutout, coriander
+test | right | a cleaning tool | broom, mop, vacuum cleaner, feather duster, bucket
+test | related | a cleaning tool | bud vase, drinking horn, shoji screen, wristwatch
+test | unrelated | a cleaning tool | lightship, woodcut, water polo
+test | right | a clock or watch | grandfather clock, cuckoo clock, alarm clock, pocket watch, wristwatch
+test | related | a clock or watch | martini glass, dustpan, nesting tables, bud vase
+test | unrelated | a clock or watch | jackalope, bismuth crystal, bladderwort
+test | right | a drinking vessel | wine glass, teacup, beer stein, coffee mug, goblet
+test | related | a drinking vessel | water clock, console table, shoji screen, toilet brush
+test | unrelated | a drinking vessel | okapi, devon rex, slate
+test | right | a flower pot or vase | terracotta pot, glass vase, hanging planter, window box, porcelain vase
+test | related | a flower pot or vase | scrub brush, drinking horn, cuckoo clock, drafting table
+test | unrelated | a flower pot or vase | risotto, kite, alder
+test | right | a table | coffee table, dining table, picnic table, dressing table, console table
+test | related | a table | canteen, toilet brush, porcelain vase, shoji screen
+test | unrelated | a table | manx, musk ox, bear trap
+test | right | a window covering or screen | venetian blinds, roller blind, roman shade, plantation shutters, shoji screen
+test | related | a window covering or screen | tumbler, dressing table, carpet beater, jardiniere
+test | unrelated | a window covering or screen | harmonica, musket, pottery bowl
+test | right | a butterfly or moth | monarch butterfly, swallowtail, blue morpho, luna moth, atlas moth
+test | related | a butterfly or moth | whip scorpion, mayfly, earwig, lacewing
+test | unrelated | a butterfly or moth | ragdoll, hellbender, ballpoint pen
+test | right | an arachnid | tarantula, scorpion, jumping spider, black widow, orb weaver
+test | related | an arachnid | death's-head hawkmoth, wasp, praying mantis, brimstone butterfly
+test | unrelated | an arachnid | sage, feather duster, gulper eel
+test | right | an insect | grasshopper, praying mantis, dragonfly, cicada, stick insect
+test | related | an insect | jumping spider, crab spider
+test | unrelated | an insect | paper cutout, landing net, volleyball
+test | overlap | an insect | painted lady, swallowtail
+test | right | a knot | bowline, reef knot, monkey's fist, figure-eight knot, clove hitch
+test | related | a knot | trireme, oil tanker, cruise ship, viking longship
+test | unrelated | a knot | squid, amphibious vehicle, broomrape
+test | right | a ship | aircraft carrier, container ship, cruise ship, submarine, viking longship
+test | related | a ship | carrick bend, monkey's fist, bowline, figure-eight knot
+test | unrelated | a ship | diwali lamps, chef's knife, nougat
+test | right | a kind of wood | walnut wood, ebony, driftwood, plywood, mahogany
+test | related | a kind of wood | fluorite, gold leaf, brushed steel, bismuth crystal
+test | unrelated | a kind of wood | seaplane, pleated skirt, basil
+test | right | a metal surface | polished brass, rusted iron, brushed steel, tarnished copper, gold leaf
+test | related | a metal surface | obsidian, teak, malachite, basalt rock
+test | unrelated | a metal surface | death's-head hawkmoth, sun hat, pocket watch
+test | right | a mineral or rock | quartz, pyrite, obsidian, malachite, granite
+test | related | a mineral or rock | brushed steel, ebony, rosewood, burl wood
+test | unrelated | a mineral or rock | bunsen burner, penny-farthing, vampire bat
+test | right | a keyboard instrument | grand piano, pipe organ, accordion, harpsichord, synthesizer
+test | related | a keyboard instrument | flute, alphorn, pan flute, bassoon
+test | unrelated | a keyboard instrument | cannon, box cutter, bison
+test | right | a wind instrument | flute, trumpet, saxophone, clarinet, tuba
+test | related | a wind instrument | upright piano, clavichord
+test | unrelated | a wind instrument | viking, merry-go-round, brussels sprouts
+test | overlap | a wind instrument | concertina, pipe organ
+test | right | a mythical creature | dragon, unicorn, griffin, phoenix, minotaur
+test | unrelated | a mythical creature | duckweed, jack-o'-lantern, paintbrush
+test | right | a historical warrior | samurai, viking, roman legionary, spartan hoplite, medieval knight
+test | related | a historical warrior | surgeon, welder, beekeeper, judge
+test | unrelated | a historical warrior | peacoat, broomrape, limpet
+test | right | a professional at work | surgeon, firefighter, chef, farmer, pilot
+test | related | a professional at work | ninja, aztec eagle warrior, medieval knight, spartan hoplite
+test | unrelated | a professional at work | ibex, action camera, manatee
+test | right | a carnivorous or parasitic plant | venus flytrap, sundew, butterwort, bladderwort, cobra lily
+test | related | a carnivorous or parasitic plant | parsley, marsh marigold, birch, lilac
+test | unrelated | a carnivorous or parasitic plant | tiger, motor scooter, cable car
+test | right | a deciduous tree | oak, maple, birch, beech, willow
+test | related | a deciduous tree | sage, water lily, dodder
+test | unrelated | a deciduous tree | siamese, pipistrelle, hoop earrings
+test | overlap | a deciduous tree | lilac
+test | right | a flowering shrub | hydrangea, azalea, rhododendron, camellia, lilac
+test | related | a flowering shrub | venus flytrap, oak, lotus, lemongrass
+test | unrelated | a flowering shrub | lamellar armor, florist, pince-nez
+test | right | a kitchen herb | rosemary, basil, thyme, sage, mint
+test | related | a kitchen herb | butterwort, water lily, elm, viburnum
+test | unrelated | a kitchen herb | dining table, fusilli, pinata
+test | right | a water plant | water lily, cattail, lotus, duckweed, water hyacinth
+test | related | a water plant | plane tree, marjoram, rafflesia, azalea
+test | unrelated | a water plant | monkey bars, risotto, paella
+test | right | a piece of playground equipment | swing set, slide, seesaw, sandbox, monkey bars
+test | related | a piece of playground equipment | matryoshka doll, kite, rubik's cube, rag doll
+test | unrelated | a piece of playground equipment | box camera, brimstone butterfly, coffee table
+test | right | a toy | teddy bear, yo-yo, rubik's cube, toy train, spinning top
+test | unrelated | a toy | diwali lamps, hellbender
+test | overlap | a toy | catapult, sandbox, seesaw, slide, trampoline
+test | right | a crustacean | lobster, shrimp, crayfish, hermit crab, barnacle
+test | related | a crustacean | oyster, blobfish, cuttlefish, conch
+test | unrelated | a crustacean | caracal, cassette player, bucket hat
+test | right | a deep-sea creature | anglerfish, viperfish, gulper eel, blobfish, barreleye
+test | unrelated | a deep-sea creature | chopper motorcycle, bonsai pot, buddleia
+test | overlap | a deep-sea creature | cuttlefish, hermit crab, limpet, lobster
+test | right | a mollusk | octopus, squid, cuttlefish, nautilus, garden snail
+test | related | a mollusk | sea cucumber, fiddler crab, lobster, krill
+test | unrelated | a mollusk | linden, submarine, harmonica
+test | right | a ball | soccer ball, basketball, tennis ball, bowling ball, american football
+test | related | a ball | snorkeling, kitesurfing, kayaking, diving
+test | unrelated | a ball | zebrawood, halberd, tinsel garland
+test | right | a water sport | surfing, kayaking, water polo, windsurfing, diving
+test | related | a water sport | cricket ball, golf ball, baseball, ping pong ball
+test | unrelated | a water sport | turnip, bladderwort, pumice
+test | right | a camera | polaroid camera, dslr camera, movie camera, pinhole camera, twin-lens reflex camera
+test | related | a camera | reel-to-reel recorder, quadruped robot, jukebox, loudspeaker
+test | unrelated | a camera | sheet bend, sky lantern, watering can
+test | right | a robot | humanoid robot, robot arm, quadruped robot, industrial welding robot, spider robot
+test | related | a robot | box camera, loudspeaker, dslr camera, rangefinder camera
+test | unrelated | a robot | clipper ship, clam, petri dish
+test | right | an audio device | record player, cassette player, jukebox, headphones, gramophone
+test | related | an audio device | camcorder, industrial welding robot, view camera, robot arm
+test | unrelated | an audio device | paper cup, toy piano, papyrus
+test | right | a fishing or hunting item | fishing rod, fishing net, lobster trap, bow and arrow, harpoon
+test | related | a fishing or hunting item | rake, crayon, test tube
+test | unrelated | a fishing or hunting item | squid, brazil nut, manticore
+test | overlap | a fishing or hunting item | bowie knife
+test | right | a garden tool | rake, shovel, watering can, wheelbarrow, pruning shears
+test | related | a garden tool | paring knife, pencil, bear trap, petri dish
+test | unrelated | a garden tool | leek, pixel art, driftwood
+test | right | a knife | chef's knife, cleaver, bread knife, pocket knife, butterfly knife
+test | related | a knife | trowel, test tube, fishing rod, quill
+test | unrelated | a knife | jet skiing, manticore, meerkat
+test | right | a piece of laboratory equipment | microscope, bunsen burner, erlenmeyer flask, test tube, centrifuge
+test | related | a piece of laboratory equipment | bread knife, pruning shears, calligraphy brush, crossbow
+test | unrelated | a piece of laboratory equipment | record player, fez, quartz
+test | right | a writing or drawing instrument | fountain pen, pencil, quill, paintbrush, crayon
+test | related | a writing or drawing instrument | crossbow, microscope, chef's knife, scythe
+test | unrelated | a writing or drawing instrument | tube worm, trapdoor spider, tagliatelle
+test | right | a military vehicle | tank, armored car, half-track, amphibious vehicle, missile launcher
+test | related | a military vehicle | tram, tandem bicycle, rack railway
+test | unrelated | a military vehicle | bowie knife, vacuum cleaner, oyster
+test | overlap | a military vehicle | glider
+test | right | a train | steam locomotive, bullet train, monorail, tram, subway train
+test | related | a train | amphibious vehicle, chopper motorcycle, helicopter, drone
+test | unrelated | a train | pickerelweed, wooden blocks, badger
+test | right | a two-wheeled vehicle | road bicycle, cruiser motorcycle, penny-farthing, mountain bike, moped
+test | related | a two-wheeled vehicle | paraglider, minesweeper vehicle, monorail, freight train
+test | unrelated | a two-wheeled vehicle | mechanical pencil, squeegee, diwali lamps
+test | right | an aircraft | biplane, helicopter, airliner, hot air balloon, glider
+test | related | an aircraft | funicular, motor scooter, half-track, chopper motorcycle
+test | unrelated | an aircraft | walrus, cicada, paper cutout
+test | right | a historical weapon | mace, halberd, trident, battle axe, war hammer
+test | related | a historical weapon | kite shield, breastplate, chainmail, greaves
+test | unrelated | a historical weapon | mammatus clouds, asparagus, teak
+test | right | a piece of armor | plate armor, chainmail, samurai armor, great helm, gauntlet
+test | related | a piece of armor | battle axe, nunchaku, war hammer, trebuchet
+test | unrelated | a piece of armor | moose, tinsel garland, mongol archer
+test | right | a kind of cloud | cumulus clouds, cirrus clouds, cumulonimbus cloud, lenticular cloud, mammatus clouds
+test | unrelated | a kind of cloud | buddleia, shot glass, persian

@@ -1,0 +1,4 @@
+{"id": "s0_d2201_105mp_12s_060", "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_d2b/s0_d2201_105mp_12s_060.png", "scene": "s0", "seed": 2201, "seconds": 36.995, "host_s": 105.79}
+{"id": "s0_d2202_105mp_12s_060", "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_d2b/s0_d2202_105mp_12s_060.png", "scene": "s0", "seed": 2202, "seconds": 13.1, "host_s": 120.92}
+{"id": "sG_d2201_105mp_12s_060", "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_d2b/sG_d2201_105mp_12s_060.png", "scene": "sG", "seed": 2201, "seconds": 13.246, "host_s": 136.52}
+{"id": "sG_d2202_105mp_12s_060", "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_d2b/sG_d2202_105mp_12s_060.png", "scene": "sG", "seed": 2202, "seconds": 13.391, "host_s": 152.13}

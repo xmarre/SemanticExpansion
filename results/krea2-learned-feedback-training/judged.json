@@ -1,0 +1,735 @@
+{
+ "reader": "usable",
+ "A construction": {
+  "near names": {
+   "verdict": "not shown",
+   "states": "no",
+   "reader": "no",
+   "right": {
+    "trained": 0.0,
+    "sibling": 0.0,
+    "random code": 0.0,
+    "untrained": 0.0
+   },
+   "follows a changed code": 0.0
+  },
+  "far names": {
+   "verdict": "not shown",
+   "states": "no",
+   "reader": "no",
+   "right": {
+    "trained": 0.0,
+    "sibling": 0.0,
+    "random code": 0.0,
+    "untrained": 0.0
+   },
+   "follows a changed code": 0.0
+  },
+  "withheld names": {
+   "verdict": "not shown",
+   "states": "no",
+   "reader": "no",
+   "right": {
+    "trained": 0.0,
+    "sibling": 0.0,
+    "random code": 0.0,
+    "untrained": 0.0
+   },
+   "follows a changed code": 0.0
+  },
+  "seen names": {
+   "verdict": "not shown",
+   "states": "no",
+   "reader": "open",
+   "right": {
+    "trained": 0.0,
+    "sibling": 0.0,
+    "random code": 0.0,
+    "untrained": 0.0
+   },
+   "follows a changed code": 0.0
+  },
+  "near names, other wording": {
+   "verdict": "not shown",
+   "states": "no",
+   "reader": "not usable",
+   "right": {
+    "trained": 0.0,
+    "sibling": 0.0,
+    "random code": 0.0,
+    "untrained": 0.0
+   },
+   "follows a changed code": 0.0
+  }
+ },
+ "B and C selection": {
+  "1024 categories": {
+   "near": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0,
+     "other prompt": 0,
+     "one seed": 0,
+     "untrained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     },
+     "other prompt": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     },
+     "one seed": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     },
+     "untrained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "far": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0,
+     "other prompt": 0,
+     "one seed": 0,
+     "untrained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     },
+     "other prompt": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     },
+     "one seed": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     },
+     "untrained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "train": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0,
+     "other prompt": 0,
+     "one seed": 0,
+     "untrained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     },
+     "other prompt": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     },
+     "one seed": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     },
+     "untrained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   }
+  },
+  "512 categories": {
+   "near": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "far": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "train": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   }
+  },
+  "512 categories, equal exposure": {
+   "near": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "far": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "train": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   }
+  },
+  "lists only": {
+   "near": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "far": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "train": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   }
+  },
+  "no prompt": {
+   "near": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "far": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "train": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   }
+  }
+ },
+ "B and C selection in codes": {
+  "1024 categories": {
+   "train": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0,
+     "other prompt": 0,
+     "one seed": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     },
+     "other prompt": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     },
+     "one seed": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "near": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0,
+     "other prompt": 0,
+     "one seed": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     },
+     "other prompt": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     },
+     "one seed": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "far": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0,
+     "other prompt": 0,
+     "one seed": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     },
+     "other prompt": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     },
+     "one seed": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   }
+  },
+  "512 categories": {
+   "train": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "near": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "far": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   }
+  },
+  "512 categories, equal exposure": {
+   "train": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "near": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "far": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   }
+  },
+  "lists only": {
+   "train": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "near": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "far": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   }
+  },
+  "no prompt": {
+   "train": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "near": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   },
+   "far": {
+    "verdict": "not shown",
+    "categories_passing": {
+     "trained": 0
+    },
+    "categories": 48,
+    "means": {
+     "trained": {
+      "clear": 0.0,
+      "valid": 0.0,
+      "kinds": 0.0,
+      "effective": 0.0,
+      "largest": 0.0,
+      "new": 0.0
+     }
+    }
+   }
+  }
+ },
+ "next": "The construction fails, so the selection cannot be judged behind the second pass. Read the selection in code space only."
+}

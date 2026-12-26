@@ -1,0 +1,32 @@
+{
+ "evaluation": {"contract": "2.10", "experiment": "krea2-candidate-instructions", "purpose": "development", "hierarchies": [], "image_seeds": []},
+ "draw_seed": 20251250,
+ "places": 8,
+ "arms": {
+  "base": {"wish": "Think of 16 different specific kinds of the subject and choose one of them."},
+  "one branch": {"wish": "Think of 16 different specific kinds of the subject and choose one of them.", "one_branch": true},
+  "no wish": {"wish": ""},
+  "swap": {"wish": "Choose one specific kind that could take the place of the subject, so that every other statement about the picture stays true and the number stays the same."},
+  "swap, one branch": {"wish": "Choose one specific kind that could take the place of the subject, so that every other statement about the picture stays true and the number stays the same.", "one_branch": true},
+  "known": {"wish": "Think of 16 different specific kinds of the subject and choose one of them. It must be a real kind with an established name that is easy to recognize in a picture.", "exclusion": "It is not {}, and it looks clearly different."},
+  "base, nothing excluded": {"wish": "Think of 16 different specific kinds of the subject and choose one of them.", "exclusion": "", "skip_first": true}
+ },
+ "prompts": [
+  {"id": 0, "group": "plain", "text": "A dusty garden shed in summer. On a wooden shelf stands [[a pest control item]], to the left of exactly two clay flower pots. A woman in a green apron looks in through the open door."},
+  {"id": 1, "group": "plural", "text": "Backstage in an old theater. Against a red brick wall lean [[three string instruments]], beside exactly one black folding chair. A man in a grey suit ties his shoe in the background."},
+  {"id": 2, "group": "plain", "text": "A stone hall lit by torches. On a long oak table lies [[a blunt weapon]], next to exactly one silver goblet. A guard in a blue tunic sleeps on a bench by the wall."},
+  {"id": 3, "group": "restricted", "text": "Morning mist over a wide green plain. On a low hill stands [[a fortified place built of wood]], to the right of exactly two tall pine trees. In the foreground a rider in a brown cloak looks at it."},
+  {"id": 4, "group": "plain", "text": "A sunny café terrace. On a white saucer lies [[a sweet pastry]], to the right of exactly one glass of water. A man in a straw hat reads a map at the next table."},
+  {"id": 5, "group": "plain", "text": "A barn with light falling through the planks. Against the wall leans [[an old farm tool]], to the left of exactly two hay bales. A girl in red rubber boots feeds a hen in front."},
+  {"id": 6, "group": "plain", "text": "A quiet music room with tall windows. On a dark blue sofa lies [[a string instrument]], beside exactly one yellow cushion. A boy in a white shirt looks out of the window."},
+  {"id": 7, "group": "plain", "text": "An attic full of warm evening light. On the wooden floor stands [[a box]], in front of exactly one large mirror. An old man in a checked shirt climbs up the ladder behind it."},
+  {"id": 8, "group": "plural", "text": "A village bakery before dawn. On a floured wooden table lie [[some sweet pastries]], to the left of exactly one blue milk jug. A baker with a white cap opens the oven behind the table."},
+  {"id": 9, "group": "plain", "text": "The marble staircase of a grand hotel. A young woman with short dark hair wears [[a formal outfit]] and holds exactly one white rose. A porter in a red jacket carries a suitcase behind them."},
+  {"id": 10, "group": "plain", "text": "Late afternoon in a dry mountain valley. On a rocky ridge stands [[a fortified place]], above exactly one narrow bridge. In the foreground a shepherd in a white coat leads three goats."},
+  {"id": 11, "group": "restricted", "text": "A bright workshop with a stone floor. On a green cloth lies [[an old farm tool with a long wooden handle]], beside exactly two iron horseshoes. A man in a leather apron sharpens a knife in the background."},
+  {"id": 12, "group": "plain", "text": "A family dinner under warm lamps. In the middle of a round table stands [[an Indian dish]], beside exactly two small brass cups. A woman in an orange sari laughs behind the table."},
+  {"id": 13, "group": "plain", "text": "A small museum room with grey walls. In a glass case lies [[a Native American object]], above exactly one white label. A boy in a yellow raincoat presses his nose against the glass."},
+  {"id": 14, "group": "plain", "text": "A vanity table in soft morning light. On a lace cloth lies [[a hair accessory]], to the right of exactly two perfume bottles. A woman in a pink dressing gown sits behind the table."},
+  {"id": 15, "group": "plain", "text": "A birthday party in a garden. On top of a white cake sits [[a cake decoration]], between exactly two burning candles. A child in a striped shirt claps behind the cake."}
+ ]
+}

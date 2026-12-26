@@ -1,0 +1,2046 @@
+{
+ "confirmed or probable": {
+  "arms": {
+   "flow": {
+    "images": 24,
+    "category right": 17,
+    "one valid kind": 14,
+    "hybrid": 3,
+    "invented": 4,
+    "morphology": {
+     "correct": 11,
+     "partly_wrong": 13
+    },
+    "quality": {
+     "good": 24
+    },
+    "outside the list": 7
+   },
+   "linear": {
+    "images": 8,
+    "category right": 8,
+    "one valid kind": 2,
+    "hybrid": 2,
+    "invented": 2,
+    "morphology": {
+     "correct": 6,
+     "partly_wrong": 2
+    },
+    "quality": {
+     "good": 7,
+     "reduced": 1
+    },
+    "outside the list": 0
+   },
+   "generic": {
+    "images": 20,
+    "category right": 15,
+    "one valid kind": 13,
+    "hybrid": 1,
+    "invented": 3,
+    "morphology": {
+     "correct": 15,
+     "partly_wrong": 5
+    },
+    "quality": {
+     "good": 20
+    },
+    "outside the list": 3
+   },
+   "exact": {
+    "images": 8,
+    "category right": 8,
+    "one valid kind": 7,
+    "hybrid": 1,
+    "invented": 1,
+    "morphology": {
+     "correct": 6,
+     "partly_wrong": 2
+    },
+    "quality": {
+     "good": 8
+    },
+    "outside the list": 1
+   },
+   "generic, matched seeds": {
+    "images": 8,
+    "category right": 6,
+    "one valid kind": 5,
+    "hybrid": 1,
+    "invented": 1,
+    "morphology": {
+     "correct": 5,
+     "partly_wrong": 3
+    },
+    "quality": {
+     "good": 8
+    },
+    "outside the list": 1
+   }
+  },
+  "same code against shuffled codes": {
+   "same code, both seeds": 6,
+   "of": 12,
+   "expected with shuffled codes": 3.0,
+   "p, one-sided": 0.0123
+  },
+  "categories": {
+   "39": {
+    "kinds": {
+     "flow": [
+      [
+       "flow-0",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "flow-0",
+       2112,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "flow-1",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "flow-1",
+       2112,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "flow-2",
+       2111,
+       "bull snake",
+       "probable",
+       true
+      ],
+      [
+       "flow-2",
+       2112,
+       "bull snake",
+       "probable",
+       true
+      ]
+     ],
+     "linear": [
+      [
+       "linear",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "linear",
+       2112,
+       null,
+       "ambiguous",
+       false
+      ]
+     ],
+     "generic": [
+      [
+       "generic",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "generic",
+       2112,
+       "bull snake",
+       "probable",
+       true
+      ],
+      [
+       "generic",
+       2113,
+       "bull snake",
+       "probable",
+       true
+      ],
+      [
+       "generic",
+       2114,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "generic",
+       2115,
+       null,
+       "ambiguous",
+       false
+      ]
+     ],
+     "exact": [
+      [
+       "exact-0",
+       2111,
+       "corn snake",
+       "confirmed",
+       true
+      ],
+      [
+       "exact-1",
+       2111,
+       "milk snake",
+       "confirmed",
+       true
+      ]
+     ]
+    },
+    "usual kind of the generic prompt": "bull snake",
+    "share of the flow with the usual kind": 0.333,
+    "distinct valid kinds in three images": {
+     "flow": 1,
+     "generic": 0.9
+    },
+    "distinct valid kinds, all images": {
+     "flow": 1,
+     "generic": 1,
+     "linear": 0
+    },
+    "valid kinds of the flow that no generic image shows": [],
+    "valid kinds of the flow that the linear map does not show": [
+     "bull snake"
+    ],
+    "same kind as the generic image with this noise": 1,
+    "same kind as the linear map with this noise": 0,
+    "agreement": {
+     "same code, two seeds": {
+      "pairs": 3,
+      "same kind": 1,
+      "share": 0.333
+     },
+     "two codes, same seed": {
+      "pairs": 6,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "two codes, two seeds": {
+      "pairs": 6,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "generic, two seeds": {
+      "pairs": 10,
+      "same kind": 1,
+      "share": 0.1
+     },
+     "linear map, two seeds": {
+      "pairs": 1,
+      "same kind": 0,
+      "share": 0.0
+     }
+    }
+   },
+   "1058": {
+    "kinds": {
+     "flow": [
+      [
+       "flow-0",
+       2111,
+       "row-crop tractor",
+       "probable",
+       true
+      ],
+      [
+       "flow-0",
+       2112,
+       "open-station tractor",
+       "probable",
+       true
+      ],
+      [
+       "flow-1",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "flow-1",
+       2112,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "flow-2",
+       2111,
+       "row-crop tractor",
+       "probable",
+       true
+      ],
+      [
+       "flow-2",
+       2112,
+       "row-crop tractor",
+       "probable",
+       true
+      ]
+     ],
+     "linear": [
+      [
+       "linear",
+       2111,
+       "row-crop tractor",
+       "probable",
+       true
+      ],
+      [
+       "linear",
+       2112,
+       "row-crop tractor",
+       "probable",
+       true
+      ]
+     ],
+     "generic": [
+      [
+       "generic",
+       2111,
+       "row-crop tractor",
+       "probable",
+       true
+      ],
+      [
+       "generic",
+       2112,
+       "vintage tractor",
+       "probable",
+       true
+      ],
+      [
+       "generic",
+       2113,
+       "row-crop tractor",
+       "probable",
+       true
+      ],
+      [
+       "generic",
+       2114,
+       "open-station tractor",
+       "probable",
+       true
+      ],
+      [
+       "generic",
+       2115,
+       "row-crop tractor",
+       "probable",
+       true
+      ]
+     ],
+     "exact": [
+      [
+       "exact-0",
+       2111,
+       "hay loader",
+       "probable",
+       true
+      ],
+      [
+       "exact-1",
+       2111,
+       "row-crop tractor",
+       "probable",
+       true
+      ]
+     ]
+    },
+    "usual kind of the generic prompt": "row-crop tractor",
+    "share of the flow with the usual kind": 0.5,
+    "distinct valid kinds in three images": {
+     "flow": 1.5,
+     "generic": 2.2
+    },
+    "distinct valid kinds, all images": {
+     "flow": 2,
+     "generic": 3,
+     "linear": 1
+    },
+    "valid kinds of the flow that no generic image shows": [],
+    "valid kinds of the flow that the linear map does not show": [
+     "open-station tractor"
+    ],
+    "same kind as the generic image with this noise": 2,
+    "same kind as the linear map with this noise": 3,
+    "agreement": {
+     "same code, two seeds": {
+      "pairs": 3,
+      "same kind": 1,
+      "share": 0.333
+     },
+     "two codes, same seed": {
+      "pairs": 6,
+      "same kind": 1,
+      "share": 0.167
+     },
+     "two codes, two seeds": {
+      "pairs": 6,
+      "same kind": 1,
+      "share": 0.167
+     },
+     "generic, two seeds": {
+      "pairs": 10,
+      "same kind": 3,
+      "share": 0.3
+     },
+     "linear map, two seeds": {
+      "pairs": 1,
+      "same kind": 1,
+      "share": 1.0
+     }
+    }
+   },
+   "542": {
+    "kinds": {
+     "flow": [
+      [
+       "flow-0",
+       2111,
+       "marionette",
+       "confirmed",
+       true
+      ],
+      [
+       "flow-0",
+       2112,
+       "marionette",
+       "confirmed",
+       true
+      ],
+      [
+       "flow-1",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "flow-1",
+       2112,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "flow-2",
+       2111,
+       "felt mouth puppet",
+       "probable",
+       true
+      ],
+      [
+       "flow-2",
+       2112,
+       "felt mouth puppet",
+       "probable",
+       true
+      ]
+     ],
+     "linear": [
+      [
+       "linear",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "linear",
+       2112,
+       null,
+       "ambiguous",
+       false
+      ]
+     ],
+     "generic": [
+      [
+       "generic",
+       2111,
+       "muppet",
+       "confirmed",
+       true
+      ],
+      [
+       "generic",
+       2112,
+       "muppet",
+       "confirmed",
+       true
+      ],
+      [
+       "generic",
+       2113,
+       "muppet",
+       "confirmed",
+       true
+      ],
+      [
+       "generic",
+       2114,
+       "muppet",
+       "confirmed",
+       true
+      ],
+      [
+       "generic",
+       2115,
+       "muppet",
+       "confirmed",
+       true
+      ]
+     ],
+     "exact": [
+      [
+       "exact-0",
+       2111,
+       "muppet",
+       "confirmed",
+       true
+      ],
+      [
+       "exact-1",
+       2111,
+       "bunraku doll",
+       "probable",
+       true
+      ]
+     ]
+    },
+    "usual kind of the generic prompt": "muppet",
+    "share of the flow with the usual kind": 0.0,
+    "distinct valid kinds in three images": {
+     "flow": 2,
+     "generic": 1
+    },
+    "distinct valid kinds, all images": {
+     "flow": 2,
+     "generic": 1,
+     "linear": 0
+    },
+    "valid kinds of the flow that no generic image shows": [
+     "felt mouth puppet",
+     "marionette"
+    ],
+    "valid kinds of the flow that the linear map does not show": [
+     "felt mouth puppet",
+     "marionette"
+    ],
+    "same kind as the generic image with this noise": 0,
+    "same kind as the linear map with this noise": 0,
+    "agreement": {
+     "same code, two seeds": {
+      "pairs": 3,
+      "same kind": 2,
+      "share": 0.667
+     },
+     "two codes, same seed": {
+      "pairs": 6,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "two codes, two seeds": {
+      "pairs": 6,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "generic, two seeds": {
+      "pairs": 10,
+      "same kind": 10,
+      "share": 1.0
+     },
+     "linear map, two seeds": {
+      "pairs": 1,
+      "same kind": 0,
+      "share": 0.0
+     }
+    }
+   },
+   "565": {
+    "kinds": {
+     "flow": [
+      [
+       "flow-0",
+       2111,
+       "paper wasp nest",
+       "confirmed",
+       false
+      ],
+      [
+       "flow-0",
+       2112,
+       "paper wasp nest",
+       "confirmed",
+       false
+      ],
+      [
+       "flow-1",
+       2111,
+       "nest hole in wood",
+       "probable",
+       true
+      ],
+      [
+       "flow-1",
+       2112,
+       "nest hole in wood",
+       "probable",
+       true
+      ],
+      [
+       "flow-2",
+       2111,
+       "nest hole in wood",
+       "probable",
+       true
+      ],
+      [
+       "flow-2",
+       2112,
+       "nest hole in wood",
+       "probable",
+       true
+      ]
+     ],
+     "linear": [
+      [
+       "linear",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "linear",
+       2112,
+       null,
+       "ambiguous",
+       false
+      ]
+     ],
+     "generic": [
+      [
+       "generic",
+       2111,
+       "nest hole in wood",
+       "ambiguous",
+       false
+      ],
+      [
+       "generic",
+       2112,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "generic",
+       2113,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "generic",
+       2114,
+       "nest hole in wood",
+       "probable",
+       true
+      ],
+      [
+       "generic",
+       2115,
+       null,
+       "ambiguous",
+       false
+      ]
+     ],
+     "exact": [
+      [
+       "exact-0",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "exact-1",
+       2111,
+       "wooden nest box",
+       "probable",
+       true
+      ]
+     ]
+    },
+    "usual kind of the generic prompt": "nest hole in wood",
+    "share of the flow with the usual kind": 0.667,
+    "distinct valid kinds in three images": {
+     "flow": 1,
+     "generic": 0.6
+    },
+    "distinct valid kinds, all images": {
+     "flow": 1,
+     "generic": 1,
+     "linear": 0
+    },
+    "valid kinds of the flow that no generic image shows": [],
+    "valid kinds of the flow that the linear map does not show": [
+     "nest hole in wood"
+    ],
+    "same kind as the generic image with this noise": 0,
+    "same kind as the linear map with this noise": 0,
+    "agreement": {
+     "same code, two seeds": {
+      "pairs": 3,
+      "same kind": 2,
+      "share": 0.667
+     },
+     "two codes, same seed": {
+      "pairs": 6,
+      "same kind": 2,
+      "share": 0.333
+     },
+     "two codes, two seeds": {
+      "pairs": 6,
+      "same kind": 2,
+      "share": 0.333
+     },
+     "generic, two seeds": {
+      "pairs": 10,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "linear map, two seeds": {
+      "pairs": 1,
+      "same kind": 0,
+      "share": 0.0
+     }
+    }
+   }
+  },
+  "codes": {
+   "39.flow-0": {
+    "outcome": "no clear kind",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "common krait",
+    "ratio": 0.9915,
+    "lean": 0.522,
+    "listed": false,
+    "trained": true,
+    "clean kind": "common krait",
+    "clean ratio": 0.9915,
+    "clean listed": false,
+    "code kind": "death adder",
+    "code ratio": 0.9964,
+    "code listed": false
+   },
+   "39.flow-1": {
+    "outcome": "mixture or invented form",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "common krait",
+    "ratio": 0.9218,
+    "lean": 0.476,
+    "listed": false,
+    "trained": true,
+    "clean kind": "common krait",
+    "clean ratio": 0.9218,
+    "clean listed": false,
+    "code kind": "common european adder",
+    "code ratio": 0.9853,
+    "code listed": false
+   },
+   "39.flow-2": {
+    "outcome": "one kind, repeated",
+    "kinds": [
+     "bull snake",
+     "bull snake"
+    ],
+    "kind": "green mamba",
+    "ratio": 0.9983,
+    "lean": 0.474,
+    "listed": false,
+    "trained": true,
+    "clean kind": "green mamba",
+    "clean ratio": 0.9983,
+    "clean listed": false,
+    "code kind": "common european adder",
+    "code ratio": 0.9816,
+    "code listed": false
+   },
+   "39.linear": {
+    "outcome": "no clear kind",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "king cobra",
+    "ratio": 0.9769,
+    "lean": 0.532,
+    "listed": false,
+    "trained": true,
+    "clean kind": "king cobra",
+    "clean ratio": 0.9769,
+    "clean listed": false,
+    "code kind": "king cobra",
+    "code ratio": 0.9854,
+    "code listed": false
+   },
+   "1058.flow-0": {
+    "outcome": "a kind for each image seed",
+    "kinds": [
+     "row-crop tractor",
+     "open-station tractor"
+    ],
+    "kind": "hay rake",
+    "ratio": 0.9664,
+    "lean": 0.531,
+    "listed": false,
+    "trained": true,
+    "clean kind": "hay rake",
+    "clean ratio": 0.9664,
+    "clean listed": false,
+    "code kind": "disc harrow",
+    "code ratio": 0.9896,
+    "code listed": false
+   },
+   "1058.flow-1": {
+    "outcome": "mixture or invented form",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "seed drill",
+    "ratio": 0.9938,
+    "lean": 0.508,
+    "listed": false,
+    "trained": true,
+    "clean kind": "seed drill",
+    "clean ratio": 0.9938,
+    "clean listed": false,
+    "code kind": "motor grader",
+    "code ratio": 0.9939,
+    "code listed": false
+   },
+   "1058.flow-2": {
+    "outcome": "one kind, repeated",
+    "kinds": [
+     "row-crop tractor",
+     "row-crop tractor"
+    ],
+    "kind": "disc harrow",
+    "ratio": 0.9756,
+    "lean": 0.533,
+    "listed": false,
+    "trained": true,
+    "clean kind": "disc harrow",
+    "clean ratio": 0.9756,
+    "clean listed": false,
+    "code kind": "moldboard plow",
+    "code ratio": 0.9886,
+    "code listed": false
+   },
+   "1058.linear": {
+    "outcome": "one kind, repeated",
+    "kinds": [
+     "row-crop tractor",
+     "row-crop tractor"
+    ],
+    "kind": "tractor",
+    "ratio": 0.977,
+    "lean": 0.503,
+    "listed": false,
+    "trained": true,
+    "clean kind": "tractor",
+    "clean ratio": 0.9591,
+    "clean listed": false,
+    "code kind": "forage harvester",
+    "code ratio": 0.9944,
+    "code listed": false
+   },
+   "542.flow-0": {
+    "outcome": "one kind, repeated",
+    "kinds": [
+     "marionette",
+     "marionette"
+    ],
+    "kind": "paper doll",
+    "ratio": 0.9836,
+    "lean": 0.536,
+    "listed": false,
+    "trained": true,
+    "clean kind": "paper doll",
+    "clean ratio": 0.9836,
+    "clean listed": false,
+    "code kind": "paper doll",
+    "code ratio": 0.9737,
+    "code listed": false
+   },
+   "542.flow-1": {
+    "outcome": "no clear kind",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "porcelain doll",
+    "ratio": 0.8858,
+    "lean": 0.594,
+    "listed": false,
+    "trained": true,
+    "clean kind": "porcelain doll",
+    "clean ratio": 0.8858,
+    "clean listed": false,
+    "code kind": "porcelain doll",
+    "code ratio": 0.9279,
+    "code listed": false
+   },
+   "542.flow-2": {
+    "outcome": "one kind, repeated",
+    "kinds": [
+     "felt mouth puppet",
+     "felt mouth puppet"
+    ],
+    "kind": "porcelain doll",
+    "ratio": 0.9479,
+    "lean": 0.565,
+    "listed": false,
+    "trained": true,
+    "clean kind": "porcelain doll",
+    "clean ratio": 0.9479,
+    "clean listed": false,
+    "code kind": "porcelain doll",
+    "code ratio": 0.9971,
+    "code listed": false
+   },
+   "542.linear": {
+    "outcome": "no clear kind",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "rag doll",
+    "ratio": 0.9159,
+    "lean": 0.508,
+    "listed": false,
+    "trained": true,
+    "clean kind": "rag doll",
+    "clean ratio": 0.9159,
+    "clean listed": false,
+    "code kind": "rag doll",
+    "code ratio": 0.966,
+    "code listed": false
+   },
+   "565.flow-0": {
+    "outcome": "no clear kind",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "wool carder bee",
+    "ratio": 0.9863,
+    "lean": 0.508,
+    "listed": false,
+    "trained": true,
+    "clean kind": "wool carder bee",
+    "clean ratio": 0.9863,
+    "clean listed": false,
+    "code kind": "wool carder bee",
+    "code ratio": 0.9935,
+    "code listed": false
+   },
+   "565.flow-1": {
+    "outcome": "one kind, repeated",
+    "kinds": [
+     "nest hole in wood",
+     "nest hole in wood"
+    ],
+    "kind": "western honey bee",
+    "ratio": 0.9952,
+    "lean": 0.657,
+    "listed": false,
+    "trained": true,
+    "clean kind": "western honey bee",
+    "clean ratio": 0.9952,
+    "clean listed": false,
+    "code kind": "western honey bee",
+    "code ratio": 0.9881,
+    "code listed": false
+   },
+   "565.flow-2": {
+    "outcome": "one kind, repeated",
+    "kinds": [
+     "nest hole in wood",
+     "nest hole in wood"
+    ],
+    "kind": "common carder bee",
+    "ratio": 0.9719,
+    "lean": 0.457,
+    "listed": false,
+    "trained": true,
+    "clean kind": "common carder bee",
+    "clean ratio": 0.9719,
+    "clean listed": false,
+    "code kind": "wool carder bee",
+    "code ratio": 0.9862,
+    "code listed": false
+   },
+   "565.linear": {
+    "outcome": "mixture or invented form",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "paper wasp",
+    "ratio": 0.944,
+    "lean": 0.591,
+    "listed": false,
+    "trained": true,
+    "clean kind": "paper wasp",
+    "clean ratio": 0.909,
+    "clean listed": false,
+    "code kind": "wool carder bee",
+    "code ratio": 0.9945,
+    "code listed": false
+   }
+  }
+ },
+ "confirmed": {
+  "arms": {
+   "flow": {
+    "images": 24,
+    "category right": 17,
+    "one valid kind": 2,
+    "hybrid": 3,
+    "invented": 4,
+    "morphology": {
+     "correct": 11,
+     "partly_wrong": 13
+    },
+    "quality": {
+     "good": 24
+    },
+    "outside the list": 0
+   },
+   "linear": {
+    "images": 8,
+    "category right": 8,
+    "one valid kind": 0,
+    "hybrid": 2,
+    "invented": 2,
+    "morphology": {
+     "correct": 6,
+     "partly_wrong": 2
+    },
+    "quality": {
+     "good": 7,
+     "reduced": 1
+    },
+    "outside the list": 0
+   },
+   "generic": {
+    "images": 20,
+    "category right": 15,
+    "one valid kind": 5,
+    "hybrid": 1,
+    "invented": 3,
+    "morphology": {
+     "correct": 15,
+     "partly_wrong": 5
+    },
+    "quality": {
+     "good": 20
+    },
+    "outside the list": 0
+   },
+   "exact": {
+    "images": 8,
+    "category right": 8,
+    "one valid kind": 3,
+    "hybrid": 1,
+    "invented": 1,
+    "morphology": {
+     "correct": 6,
+     "partly_wrong": 2
+    },
+    "quality": {
+     "good": 8
+    },
+    "outside the list": 0
+   },
+   "generic, matched seeds": {
+    "images": 8,
+    "category right": 6,
+    "one valid kind": 2,
+    "hybrid": 1,
+    "invented": 1,
+    "morphology": {
+     "correct": 5,
+     "partly_wrong": 3
+    },
+    "quality": {
+     "good": 8
+    },
+    "outside the list": 0
+   }
+  },
+  "same code against shuffled codes": {
+   "same code, both seeds": 1,
+   "of": 12,
+   "expected with shuffled codes": 0.333,
+   "p, one-sided": 0.3333
+  },
+  "categories": {
+   "39": {
+    "kinds": {
+     "flow": [
+      [
+       "flow-0",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "flow-0",
+       2112,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "flow-1",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "flow-1",
+       2112,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "flow-2",
+       2111,
+       "bull snake",
+       "probable",
+       false
+      ],
+      [
+       "flow-2",
+       2112,
+       "bull snake",
+       "probable",
+       false
+      ]
+     ],
+     "linear": [
+      [
+       "linear",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "linear",
+       2112,
+       null,
+       "ambiguous",
+       false
+      ]
+     ],
+     "generic": [
+      [
+       "generic",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "generic",
+       2112,
+       "bull snake",
+       "probable",
+       false
+      ],
+      [
+       "generic",
+       2113,
+       "bull snake",
+       "probable",
+       false
+      ],
+      [
+       "generic",
+       2114,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "generic",
+       2115,
+       null,
+       "ambiguous",
+       false
+      ]
+     ],
+     "exact": [
+      [
+       "exact-0",
+       2111,
+       "corn snake",
+       "confirmed",
+       true
+      ],
+      [
+       "exact-1",
+       2111,
+       "milk snake",
+       "confirmed",
+       true
+      ]
+     ]
+    },
+    "usual kind of the generic prompt": null,
+    "share of the flow with the usual kind": 0.0,
+    "distinct valid kinds in three images": {
+     "flow": 0,
+     "generic": 0
+    },
+    "distinct valid kinds, all images": {
+     "flow": 0,
+     "generic": 0,
+     "linear": 0
+    },
+    "valid kinds of the flow that no generic image shows": [],
+    "valid kinds of the flow that the linear map does not show": [],
+    "same kind as the generic image with this noise": 0,
+    "same kind as the linear map with this noise": 0,
+    "agreement": {
+     "same code, two seeds": {
+      "pairs": 3,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "two codes, same seed": {
+      "pairs": 6,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "two codes, two seeds": {
+      "pairs": 6,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "generic, two seeds": {
+      "pairs": 10,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "linear map, two seeds": {
+      "pairs": 1,
+      "same kind": 0,
+      "share": 0.0
+     }
+    }
+   },
+   "1058": {
+    "kinds": {
+     "flow": [
+      [
+       "flow-0",
+       2111,
+       "row-crop tractor",
+       "probable",
+       false
+      ],
+      [
+       "flow-0",
+       2112,
+       "open-station tractor",
+       "probable",
+       false
+      ],
+      [
+       "flow-1",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "flow-1",
+       2112,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "flow-2",
+       2111,
+       "row-crop tractor",
+       "probable",
+       false
+      ],
+      [
+       "flow-2",
+       2112,
+       "row-crop tractor",
+       "probable",
+       false
+      ]
+     ],
+     "linear": [
+      [
+       "linear",
+       2111,
+       "row-crop tractor",
+       "probable",
+       false
+      ],
+      [
+       "linear",
+       2112,
+       "row-crop tractor",
+       "probable",
+       false
+      ]
+     ],
+     "generic": [
+      [
+       "generic",
+       2111,
+       "row-crop tractor",
+       "probable",
+       false
+      ],
+      [
+       "generic",
+       2112,
+       "vintage tractor",
+       "probable",
+       false
+      ],
+      [
+       "generic",
+       2113,
+       "row-crop tractor",
+       "probable",
+       false
+      ],
+      [
+       "generic",
+       2114,
+       "open-station tractor",
+       "probable",
+       false
+      ],
+      [
+       "generic",
+       2115,
+       "row-crop tractor",
+       "probable",
+       false
+      ]
+     ],
+     "exact": [
+      [
+       "exact-0",
+       2111,
+       "hay loader",
+       "probable",
+       false
+      ],
+      [
+       "exact-1",
+       2111,
+       "row-crop tractor",
+       "probable",
+       false
+      ]
+     ]
+    },
+    "usual kind of the generic prompt": null,
+    "share of the flow with the usual kind": 0.0,
+    "distinct valid kinds in three images": {
+     "flow": 0,
+     "generic": 0
+    },
+    "distinct valid kinds, all images": {
+     "flow": 0,
+     "generic": 0,
+     "linear": 0
+    },
+    "valid kinds of the flow that no generic image shows": [],
+    "valid kinds of the flow that the linear map does not show": [],
+    "same kind as the generic image with this noise": 0,
+    "same kind as the linear map with this noise": 0,
+    "agreement": {
+     "same code, two seeds": {
+      "pairs": 3,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "two codes, same seed": {
+      "pairs": 6,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "two codes, two seeds": {
+      "pairs": 6,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "generic, two seeds": {
+      "pairs": 10,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "linear map, two seeds": {
+      "pairs": 1,
+      "same kind": 0,
+      "share": 0.0
+     }
+    }
+   },
+   "542": {
+    "kinds": {
+     "flow": [
+      [
+       "flow-0",
+       2111,
+       "marionette",
+       "confirmed",
+       true
+      ],
+      [
+       "flow-0",
+       2112,
+       "marionette",
+       "confirmed",
+       true
+      ],
+      [
+       "flow-1",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "flow-1",
+       2112,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "flow-2",
+       2111,
+       "felt mouth puppet",
+       "probable",
+       false
+      ],
+      [
+       "flow-2",
+       2112,
+       "felt mouth puppet",
+       "probable",
+       false
+      ]
+     ],
+     "linear": [
+      [
+       "linear",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "linear",
+       2112,
+       null,
+       "ambiguous",
+       false
+      ]
+     ],
+     "generic": [
+      [
+       "generic",
+       2111,
+       "muppet",
+       "confirmed",
+       true
+      ],
+      [
+       "generic",
+       2112,
+       "muppet",
+       "confirmed",
+       true
+      ],
+      [
+       "generic",
+       2113,
+       "muppet",
+       "confirmed",
+       true
+      ],
+      [
+       "generic",
+       2114,
+       "muppet",
+       "confirmed",
+       true
+      ],
+      [
+       "generic",
+       2115,
+       "muppet",
+       "confirmed",
+       true
+      ]
+     ],
+     "exact": [
+      [
+       "exact-0",
+       2111,
+       "muppet",
+       "confirmed",
+       true
+      ],
+      [
+       "exact-1",
+       2111,
+       "bunraku doll",
+       "probable",
+       false
+      ]
+     ]
+    },
+    "usual kind of the generic prompt": "muppet",
+    "share of the flow with the usual kind": 0.0,
+    "distinct valid kinds in three images": {
+     "flow": 1,
+     "generic": 1
+    },
+    "distinct valid kinds, all images": {
+     "flow": 1,
+     "generic": 1,
+     "linear": 0
+    },
+    "valid kinds of the flow that no generic image shows": [
+     "marionette"
+    ],
+    "valid kinds of the flow that the linear map does not show": [
+     "marionette"
+    ],
+    "same kind as the generic image with this noise": 0,
+    "same kind as the linear map with this noise": 0,
+    "agreement": {
+     "same code, two seeds": {
+      "pairs": 3,
+      "same kind": 1,
+      "share": 0.333
+     },
+     "two codes, same seed": {
+      "pairs": 6,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "two codes, two seeds": {
+      "pairs": 6,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "generic, two seeds": {
+      "pairs": 10,
+      "same kind": 10,
+      "share": 1.0
+     },
+     "linear map, two seeds": {
+      "pairs": 1,
+      "same kind": 0,
+      "share": 0.0
+     }
+    }
+   },
+   "565": {
+    "kinds": {
+     "flow": [
+      [
+       "flow-0",
+       2111,
+       "paper wasp nest",
+       "confirmed",
+       false
+      ],
+      [
+       "flow-0",
+       2112,
+       "paper wasp nest",
+       "confirmed",
+       false
+      ],
+      [
+       "flow-1",
+       2111,
+       "nest hole in wood",
+       "probable",
+       false
+      ],
+      [
+       "flow-1",
+       2112,
+       "nest hole in wood",
+       "probable",
+       false
+      ],
+      [
+       "flow-2",
+       2111,
+       "nest hole in wood",
+       "probable",
+       false
+      ],
+      [
+       "flow-2",
+       2112,
+       "nest hole in wood",
+       "probable",
+       false
+      ]
+     ],
+     "linear": [
+      [
+       "linear",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "linear",
+       2112,
+       null,
+       "ambiguous",
+       false
+      ]
+     ],
+     "generic": [
+      [
+       "generic",
+       2111,
+       "nest hole in wood",
+       "ambiguous",
+       false
+      ],
+      [
+       "generic",
+       2112,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "generic",
+       2113,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "generic",
+       2114,
+       "nest hole in wood",
+       "probable",
+       false
+      ],
+      [
+       "generic",
+       2115,
+       null,
+       "ambiguous",
+       false
+      ]
+     ],
+     "exact": [
+      [
+       "exact-0",
+       2111,
+       null,
+       "ambiguous",
+       false
+      ],
+      [
+       "exact-1",
+       2111,
+       "wooden nest box",
+       "probable",
+       false
+      ]
+     ]
+    },
+    "usual kind of the generic prompt": null,
+    "share of the flow with the usual kind": 0.0,
+    "distinct valid kinds in three images": {
+     "flow": 0,
+     "generic": 0
+    },
+    "distinct valid kinds, all images": {
+     "flow": 0,
+     "generic": 0,
+     "linear": 0
+    },
+    "valid kinds of the flow that no generic image shows": [],
+    "valid kinds of the flow that the linear map does not show": [],
+    "same kind as the generic image with this noise": 0,
+    "same kind as the linear map with this noise": 0,
+    "agreement": {
+     "same code, two seeds": {
+      "pairs": 3,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "two codes, same seed": {
+      "pairs": 6,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "two codes, two seeds": {
+      "pairs": 6,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "generic, two seeds": {
+      "pairs": 10,
+      "same kind": 0,
+      "share": 0.0
+     },
+     "linear map, two seeds": {
+      "pairs": 1,
+      "same kind": 0,
+      "share": 0.0
+     }
+    }
+   }
+  },
+  "codes": {
+   "39.flow-0": {
+    "outcome": "no clear kind",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "common krait",
+    "ratio": 0.9915,
+    "lean": 0.522,
+    "listed": false,
+    "trained": true,
+    "clean kind": "common krait",
+    "clean ratio": 0.9915,
+    "clean listed": false,
+    "code kind": "death adder",
+    "code ratio": 0.9964,
+    "code listed": false
+   },
+   "39.flow-1": {
+    "outcome": "mixture or invented form",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "common krait",
+    "ratio": 0.9218,
+    "lean": 0.476,
+    "listed": false,
+    "trained": true,
+    "clean kind": "common krait",
+    "clean ratio": 0.9218,
+    "clean listed": false,
+    "code kind": "common european adder",
+    "code ratio": 0.9853,
+    "code listed": false
+   },
+   "39.flow-2": {
+    "outcome": "no clear kind",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "green mamba",
+    "ratio": 0.9983,
+    "lean": 0.474,
+    "listed": false,
+    "trained": true,
+    "clean kind": "green mamba",
+    "clean ratio": 0.9983,
+    "clean listed": false,
+    "code kind": "common european adder",
+    "code ratio": 0.9816,
+    "code listed": false
+   },
+   "39.linear": {
+    "outcome": "no clear kind",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "king cobra",
+    "ratio": 0.9769,
+    "lean": 0.532,
+    "listed": false,
+    "trained": true,
+    "clean kind": "king cobra",
+    "clean ratio": 0.9769,
+    "clean listed": false,
+    "code kind": "king cobra",
+    "code ratio": 0.9854,
+    "code listed": false
+   },
+   "1058.flow-0": {
+    "outcome": "no clear kind",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "hay rake",
+    "ratio": 0.9664,
+    "lean": 0.531,
+    "listed": false,
+    "trained": true,
+    "clean kind": "hay rake",
+    "clean ratio": 0.9664,
+    "clean listed": false,
+    "code kind": "disc harrow",
+    "code ratio": 0.9896,
+    "code listed": false
+   },
+   "1058.flow-1": {
+    "outcome": "mixture or invented form",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "seed drill",
+    "ratio": 0.9938,
+    "lean": 0.508,
+    "listed": false,
+    "trained": true,
+    "clean kind": "seed drill",
+    "clean ratio": 0.9938,
+    "clean listed": false,
+    "code kind": "motor grader",
+    "code ratio": 0.9939,
+    "code listed": false
+   },
+   "1058.flow-2": {
+    "outcome": "no clear kind",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "disc harrow",
+    "ratio": 0.9756,
+    "lean": 0.533,
+    "listed": false,
+    "trained": true,
+    "clean kind": "disc harrow",
+    "clean ratio": 0.9756,
+    "clean listed": false,
+    "code kind": "moldboard plow",
+    "code ratio": 0.9886,
+    "code listed": false
+   },
+   "1058.linear": {
+    "outcome": "no clear kind",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "tractor",
+    "ratio": 0.977,
+    "lean": 0.503,
+    "listed": false,
+    "trained": true,
+    "clean kind": "tractor",
+    "clean ratio": 0.9591,
+    "clean listed": false,
+    "code kind": "forage harvester",
+    "code ratio": 0.9944,
+    "code listed": false
+   },
+   "542.flow-0": {
+    "outcome": "one kind, repeated",
+    "kinds": [
+     "marionette",
+     "marionette"
+    ],
+    "kind": "paper doll",
+    "ratio": 0.9836,
+    "lean": 0.536,
+    "listed": false,
+    "trained": true,
+    "clean kind": "paper doll",
+    "clean ratio": 0.9836,
+    "clean listed": false,
+    "code kind": "paper doll",
+    "code ratio": 0.9737,
+    "code listed": false
+   },
+   "542.flow-1": {
+    "outcome": "no clear kind",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "porcelain doll",
+    "ratio": 0.8858,
+    "lean": 0.594,
+    "listed": false,
+    "trained": true,
+    "clean kind": "porcelain doll",
+    "clean ratio": 0.8858,
+    "clean listed": false,
+    "code kind": "porcelain doll",
+    "code ratio": 0.9279,
+    "code listed": false
+   },
+   "542.flow-2": {
+    "outcome": "no clear kind",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "porcelain doll",
+    "ratio": 0.9479,
+    "lean": 0.565,
+    "listed": false,
+    "trained": true,
+    "clean kind": "porcelain doll",
+    "clean ratio": 0.9479,
+    "clean listed": false,
+    "code kind": "porcelain doll",
+    "code ratio": 0.9971,
+    "code listed": false
+   },
+   "542.linear": {
+    "outcome": "no clear kind",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "rag doll",
+    "ratio": 0.9159,
+    "lean": 0.508,
+    "listed": false,
+    "trained": true,
+    "clean kind": "rag doll",
+    "clean ratio": 0.9159,
+    "clean listed": false,
+    "code kind": "rag doll",
+    "code ratio": 0.966,
+    "code listed": false
+   },
+   "565.flow-0": {
+    "outcome": "no clear kind",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "wool carder bee",
+    "ratio": 0.9863,
+    "lean": 0.508,
+    "listed": false,
+    "trained": true,
+    "clean kind": "wool carder bee",
+    "clean ratio": 0.9863,
+    "clean listed": false,
+    "code kind": "wool carder bee",
+    "code ratio": 0.9935,
+    "code listed": false
+   },
+   "565.flow-1": {
+    "outcome": "no clear kind",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "western honey bee",
+    "ratio": 0.9952,
+    "lean": 0.657,
+    "listed": false,
+    "trained": true,
+    "clean kind": "western honey bee",
+    "clean ratio": 0.9952,
+    "clean listed": false,
+    "code kind": "western honey bee",
+    "code ratio": 0.9881,
+    "code listed": false
+   },
+   "565.flow-2": {
+    "outcome": "no clear kind",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "common carder bee",
+    "ratio": 0.9719,
+    "lean": 0.457,
+    "listed": false,
+    "trained": true,
+    "clean kind": "common carder bee",
+    "clean ratio": 0.9719,
+    "clean listed": false,
+    "code kind": "wool carder bee",
+    "code ratio": 0.9862,
+    "code listed": false
+   },
+   "565.linear": {
+    "outcome": "mixture or invented form",
+    "kinds": [
+     null,
+     null
+    ],
+    "kind": "paper wasp",
+    "ratio": 0.944,
+    "lean": 0.591,
+    "listed": false,
+    "trained": true,
+    "clean kind": "paper wasp",
+    "clean ratio": 0.909,
+    "clean listed": false,
+    "code kind": "wool carder bee",
+    "code ratio": 0.9945,
+    "code listed": false
+   }
+  }
+ }
+}

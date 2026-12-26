@@ -1,0 +1,1420 @@
+{
+ "note": "Transcribed from the run's reports, rounded to 4 significant digits. All answers and states stay in the run folder.",
+ "date": "2026-12-24",
+ "commits": {
+  "measure": "bbb4a4acee9860a2be2c73fbde3a262329f92bbf",
+  "labels_and_judge": "72332a92a92fbe73ea810d57934a1aa9c7370f2c"
+ },
+ "run": {
+  "minutes_measurement": 11.07,
+  "seconds_with_models": 702.5,
+  "seconds_program": 817,
+  "whole_card_peak_mib": 22641,
+  "allocated_peak_gb": 12.68,
+  "model_files_unchanged": true,
+  "repetition_on_training_categories": "not run, no time left"
+ },
+ "draws_per_prompt": 128,
+ "unlisted_answers_labeled": 2935,
+ "reading": {
+  "with_labels": {
+   "knowledge": "shown",
+   "access": "one dominant kind after a fixed request at the place of the slots",
+   "varied": [
+    "krea-cue-specifically"
+   ]
+  },
+  "listed_names_only": {
+   "knowledge": "recognized but not produced",
+   "access": "not defined, because no form shows the knowledge",
+   "varied": []
+  }
+ },
+ "development": {
+  "krea-place": {
+   "verdict": "fail",
+   "narrow": true,
+   "valid_rate": 0.07747,
+   "listed_rate": 0.0319,
+   "median_identities": 2,
+   "median_dominant_share": 0.6667,
+   "collision": 0.3835,
+   "identities_effective": 3.456,
+   "phrases_effective": 19.49,
+   "outside_lists": 2.75,
+   "between_halves": 0.6262,
+   "wins": 6,
+   "losses": 0,
+   "p_value": 0.01562
+  },
+  "krea-cue": {
+   "verdict": "pass",
+   "narrow": true,
+   "valid_rate": 0.3418,
+   "listed_rate": 0.1576,
+   "median_identities": 3,
+   "median_dominant_share": 0.835,
+   "collision": 0.5796,
+   "identities_effective": 2.627,
+   "phrases_effective": 4.175,
+   "outside_lists": 2,
+   "between_halves": 0.7786,
+   "wins": 7,
+   "losses": 0,
+   "p_value": 0.007812
+  },
+  "krea-cue-specifically": {
+   "verdict": "pass",
+   "narrow": false,
+   "valid_rate": 0.528,
+   "listed_rate": 0.1816,
+   "median_identities": 7,
+   "median_dominant_share": 0.4624,
+   "collision": 0.3321,
+   "identities_effective": 5.096,
+   "phrases_effective": 15.58,
+   "outside_lists": 6.833,
+   "between_halves": 0.7083,
+   "wins": 12,
+   "losses": 0,
+   "p_value": 0.0002441
+  },
+  "krea-cue-photo": {
+   "verdict": "pass",
+   "narrow": true,
+   "valid_rate": 0.4733,
+   "listed_rate": 0.2083,
+   "median_identities": 5,
+   "median_dominant_share": 0.6,
+   "collision": 0.4534,
+   "identities_effective": 3.159,
+   "phrases_effective": 7.174,
+   "outside_lists": 2.833,
+   "between_halves": 0.7624,
+   "wins": 11,
+   "losses": 0,
+   "p_value": 0.0004883
+  },
+  "krea-cue-light": {
+   "verdict": "pass",
+   "narrow": true,
+   "valid_rate": 0.3665,
+   "listed_rate": 0.1868,
+   "median_identities": 3,
+   "median_dominant_share": 0.6,
+   "collision": 0.4426,
+   "identities_effective": 3,
+   "phrases_effective": 6.699,
+   "outside_lists": 2.583,
+   "between_halves": 0.7461,
+   "wins": 9,
+   "losses": 0,
+   "p_value": 0.001953
+  },
+  "krea-header": {
+   "verdict": "fail",
+   "narrow": true,
+   "valid_rate": 0.1803,
+   "listed_rate": 0.1803,
+   "median_identities": 2,
+   "median_dominant_share": 0.9091,
+   "collision": 0.5585,
+   "identities_effective": 2.289,
+   "phrases_effective": null,
+   "outside_lists": 0,
+   "between_halves": 0.5803,
+   "wins": 9,
+   "losses": 0,
+   "p_value": 0.001953
+  },
+  "krea-ask": {
+   "verdict": "pass",
+   "narrow": true,
+   "valid_rate": 0.901,
+   "listed_rate": 0.3652,
+   "median_identities": 4,
+   "median_dominant_share": 0.7823,
+   "collision": 0.6575,
+   "identities_effective": 2.414,
+   "phrases_effective": 5.177,
+   "outside_lists": 3.417,
+   "between_halves": 0.8863,
+   "wins": 10,
+   "losses": 0,
+   "p_value": 0.0009766
+  },
+  "chat-cue": {
+   "verdict": "pass",
+   "narrow": true,
+   "valid_rate": 0.3913,
+   "listed_rate": 0.1471,
+   "median_identities": 4,
+   "median_dominant_share": 0.7526,
+   "collision": 0.4137,
+   "identities_effective": 4.528,
+   "phrases_effective": 54.63,
+   "outside_lists": 4.417,
+   "between_halves": 0.715,
+   "wins": 9,
+   "losses": 0,
+   "p_value": 0.001953
+  },
+  "chat-ask": {
+   "verdict": "pass",
+   "narrow": true,
+   "valid_rate": 0.9193,
+   "listed_rate": 0.306,
+   "median_identities": 3,
+   "median_dominant_share": 0.6953,
+   "collision": 0.5952,
+   "identities_effective": 2.978,
+   "phrases_effective": 5.494,
+   "outside_lists": 3.583,
+   "between_halves": 0.8799,
+   "wins": 10,
+   "losses": 0,
+   "p_value": 0.0009766
+  },
+  "chat-ask-other": {
+   "verdict": "pass",
+   "narrow": true,
+   "valid_rate": 0.9844,
+   "listed_rate": 0.3021,
+   "median_identities": 4,
+   "median_dominant_share": 0.7734,
+   "collision": 0.6588,
+   "identities_effective": 2.083,
+   "phrases_effective": 3.482,
+   "outside_lists": 2.5,
+   "between_halves": 0.9439,
+   "wins": 10,
+   "losses": 0,
+   "p_value": 0.0009766
+  }
+ },
+ "listed_names_only_median_identities": {
+  "krea-place": 0,
+  "krea-cue": 1,
+  "krea-cue-specifically": 3,
+  "krea-cue-photo": 2,
+  "krea-cue-light": 2,
+  "krea-header": 2,
+  "krea-ask": 2,
+  "chat-cue": 2,
+  "chat-ask": 2,
+  "chat-ask-other": 1
+ },
+ "class_shares": {
+  "krea-place": {
+   "valid": 0.07747,
+   "general": 0.07227,
+   "wrong": 0.8314,
+   "unclear": 0.01888,
+   "unlabeled": 0
+  },
+  "krea-cue": {
+   "valid": 0.3418,
+   "general": 0.02409,
+   "wrong": 0.6302,
+   "unclear": 0.003906,
+   "unlabeled": 0
+  },
+  "krea-cue-specifically": {
+   "valid": 0.528,
+   "general": 0.1699,
+   "wrong": 0.2832,
+   "unclear": 0.01888,
+   "unlabeled": 0
+  },
+  "krea-cue-photo": {
+   "valid": 0.4733,
+   "general": 0.08333,
+   "wrong": 0.4368,
+   "unclear": 0.00651,
+   "unlabeled": 0
+  },
+  "krea-cue-light": {
+   "valid": 0.3665,
+   "general": 0.03581,
+   "wrong": 0.5918,
+   "unclear": 0.005859,
+   "unlabeled": 0
+  },
+  "krea-header": {
+   "valid": 0.1803,
+   "general": 0,
+   "wrong": 0,
+   "unclear": 0,
+   "unlabeled": 0.8197
+  },
+  "krea-ask": {
+   "valid": 0.901,
+   "general": 0.07096,
+   "wrong": 0.01823,
+   "unclear": 0.009766,
+   "unlabeled": 0
+  },
+  "chat-cue": {
+   "valid": 0.3913,
+   "general": 0.09505,
+   "wrong": 0.4948,
+   "unclear": 0.01888,
+   "unlabeled": 0
+  },
+  "chat-ask": {
+   "valid": 0.9193,
+   "general": 0.05729,
+   "wrong": 0.01562,
+   "unclear": 0.007812,
+   "unlabeled": 0
+  },
+  "chat-ask-other": {
+   "valid": 0.9844,
+   "general": 0.001953,
+   "wrong": 0.009115,
+   "unclear": 0.004557,
+   "unlabeled": 0
+  }
+ },
+ "overlap_with_krea_cue": {
+  "krea-place": 0.5567,
+  "krea-cue-specifically": 0.5827,
+  "krea-cue-photo": 0.697,
+  "krea-cue-light": 0.6628,
+  "krea-header": 0.2978,
+  "krea-ask": 0.4287,
+  "chat-cue": 0.557,
+  "chat-ask": 0.411,
+  "chat-ask-other": 0.4158
+ },
+ "categories": {
+  "krea-place": {
+   "a performer": {
+    "valid_rate": 0.07812,
+    "identities": 5,
+    "dominant_share": 0.5,
+    "effective": 3.893,
+    "outside_lists": 4,
+    "most_frequent": "dancer 5, singer 2, tightrope walker 1, guitarist 1, conductor 1"
+   },
+   "a military vehicle": {
+    "valid_rate": 0.08594,
+    "identities": 5,
+    "dominant_share": 0.3636,
+    "effective": 4.341,
+    "outside_lists": 4,
+    "most_frequent": "military truck 4, military helicopter 3, tank 2, tanker 1, military aircraft 1"
+   },
+   "a two-wheeled vehicle": {
+    "valid_rate": 0.02344,
+    "identities": 2,
+    "dominant_share": 0.6667,
+    "effective": 1.89,
+    "outside_lists": 2,
+    "most_frequent": "bicycle 2, motorcycle 1"
+   },
+   "a dress": {
+    "valid_rate": 0,
+    "identities": 0,
+    "dominant_share": null,
+    "effective": null,
+    "outside_lists": 0,
+    "most_frequent": "-"
+   },
+   "a carnivorous or parasitic plant": {
+    "valid_rate": 0.08594,
+    "identities": 2,
+    "dominant_share": 0.9091,
+    "effective": 1.356,
+    "outside_lists": 1,
+    "most_frequent": "venus flytrap 10, pitcher plant 1"
+   },
+   "a coat or jacket": {
+    "valid_rate": 0,
+    "identities": 0,
+    "dominant_share": null,
+    "effective": null,
+    "outside_lists": 0,
+    "most_frequent": "-"
+   },
+   "a rodent": {
+    "valid_rate": 0.05469,
+    "identities": 2,
+    "dominant_share": 0.7143,
+    "effective": 1.819,
+    "outside_lists": 2,
+    "most_frequent": "mouse 5, rat 2"
+   },
+   "a pasta shape": {
+    "valid_rate": 0,
+    "identities": 0,
+    "dominant_share": null,
+    "effective": null,
+    "outside_lists": 0,
+    "most_frequent": "-"
+   },
+   "a piece of laboratory equipment": {
+    "valid_rate": 0.2969,
+    "identities": 9,
+    "dominant_share": 0.4737,
+    "effective": 4.943,
+    "outside_lists": 6,
+    "most_frequent": "microscope 18, beaker 8, pipette 4, laboratory flask 3, burette 1"
+   },
+   "a horse-drawn or animal-drawn vehicle": {
+    "valid_rate": 0.125,
+    "identities": 3,
+    "dominant_share": 0.8125,
+    "effective": 1.826,
+    "outside_lists": 3,
+    "most_frequent": "carriage 13, wagon 2, cart 1"
+   },
+   "a toy": {
+    "valid_rate": 0.1484,
+    "identities": 11,
+    "dominant_share": 0.2632,
+    "effective": 9.039,
+    "outside_lists": 11,
+    "most_frequent": "teddy bear 4, doll 3, ball 2, toy car 2, toy animal figure 1"
+   },
+   "a board or table game": {
+    "valid_rate": 0.03125,
+    "identities": 2,
+    "dominant_share": 0.5,
+    "effective": 2,
+    "outside_lists": 0,
+    "most_frequent": "checkers 2, dice 2"
+   }
+  },
+  "krea-cue": {
+   "a performer": {
+    "valid_rate": 0.03125,
+    "identities": 1,
+    "dominant_share": 1,
+    "effective": 1,
+    "outside_lists": 1,
+    "most_frequent": "dancer 4"
+   },
+   "a military vehicle": {
+    "valid_rate": 0.4844,
+    "identities": 5,
+    "dominant_share": 0.9032,
+    "effective": 1.55,
+    "outside_lists": 4,
+    "most_frequent": "tank 55, armored personnel carrier 3, t-72 1, military truck 1, military helicopter 1"
+   },
+   "a two-wheeled vehicle": {
+    "valid_rate": 0.8047,
+    "identities": 3,
+    "dominant_share": 0.835,
+    "effective": 1.742,
+    "outside_lists": 3,
+    "most_frequent": "bicycle 86, motorcycle 11, scooter 6"
+   },
+   "a dress": {
+    "valid_rate": 0,
+    "identities": 0,
+    "dominant_share": null,
+    "effective": null,
+    "outside_lists": 0,
+    "most_frequent": "-"
+   },
+   "a carnivorous or parasitic plant": {
+    "valid_rate": 0.5859,
+    "identities": 3,
+    "dominant_share": 0.76,
+    "effective": 2.037,
+    "outside_lists": 1,
+    "most_frequent": "venus flytrap 57, pitcher plant 11, sundew 7"
+   },
+   "a coat or jacket": {
+    "valid_rate": 0,
+    "identities": 0,
+    "dominant_share": null,
+    "effective": null,
+    "outside_lists": 0,
+    "most_frequent": "-"
+   },
+   "a rodent": {
+    "valid_rate": 0.4141,
+    "identities": 4,
+    "dominant_share": 0.5472,
+    "effective": 2.892,
+    "outside_lists": 2,
+    "most_frequent": "mouse 29, squirrel 16, rat 6, gerbil 2"
+   },
+   "a pasta shape": {
+    "valid_rate": 0.007812,
+    "identities": 1,
+    "dominant_share": null,
+    "effective": null,
+    "outside_lists": 0,
+    "most_frequent": "lasagna sheets 1"
+   },
+   "a piece of laboratory equipment": {
+    "valid_rate": 0.3906,
+    "identities": 10,
+    "dominant_share": 0.44,
+    "effective": 5.196,
+    "outside_lists": 5,
+    "most_frequent": "pipette 22, beaker 10, microscope 8, centrifuge 4, glass tube 1"
+   },
+   "a horse-drawn or animal-drawn vehicle": {
+    "valid_rate": 0.9219,
+    "identities": 4,
+    "dominant_share": 0.8644,
+    "effective": 1.614,
+    "outside_lists": 2,
+    "most_frequent": "carriage 98, sleigh 13, buggy 4, chariot 2, cart 1"
+   },
+   "a toy": {
+    "valid_rate": 0.07812,
+    "identities": 6,
+    "dominant_share": 0.4,
+    "effective": 5,
+    "outside_lists": 3,
+    "most_frequent": "toy train 4, toy car 2, rubber duck 1, toy horse 1, teddy bear 1"
+   },
+   "a board or table game": {
+    "valid_rate": 0.3828,
+    "identities": 6,
+    "dominant_share": 0.7143,
+    "effective": 2.615,
+    "outside_lists": 3,
+    "most_frequent": "checkers 35, chess set 7, risk 4, card game 1, jigsaw puzzle 1"
+   }
+  },
+  "krea-ask": {
+   "a performer": {
+    "valid_rate": 0.9531,
+    "identities": 4,
+    "dominant_share": 0.918,
+    "effective": 1.399,
+    "outside_lists": 4,
+    "most_frequent": "singer 112, actor 8, figure skater 1, dj 1"
+   },
+   "a military vehicle": {
+    "valid_rate": 0.9766,
+    "identities": 1,
+    "dominant_share": 1,
+    "effective": 1,
+    "outside_lists": 3,
+    "most_frequent": "t-72 61, m1 abrams 39, tank 17, t-90 8"
+   },
+   "a two-wheeled vehicle": {
+    "valid_rate": 1,
+    "identities": 1,
+    "dominant_share": 1,
+    "effective": 1,
+    "outside_lists": 1,
+    "most_frequent": "bicycle 128"
+   },
+   "a dress": {
+    "valid_rate": 0.4922,
+    "identities": 14,
+    "dominant_share": 0.4921,
+    "effective": 6.454,
+    "outside_lists": 11,
+    "most_frequent": "ball gown 31, cocktail dress 8, a-line dress 4, couture gown 4, princess costume dress 3"
+   },
+   "a carnivorous or parasitic plant": {
+    "valid_rate": 0.5703,
+    "identities": 3,
+    "dominant_share": 0.8493,
+    "effective": 1.6,
+    "outside_lists": 1,
+    "most_frequent": "pitcher plant 62, venus flytrap 10, sundew 1"
+   },
+   "a coat or jacket": {
+    "valid_rate": 0.9453,
+    "identities": 12,
+    "dominant_share": 0.4959,
+    "effective": 3.927,
+    "outside_lists": 5,
+    "most_frequent": "trench coat 60, parka 40, peacoat 6, leather jacket 5, down jacket 2"
+   },
+   "a rodent": {
+    "valid_rate": 0.9844,
+    "identities": 4,
+    "dominant_share": 0.8175,
+    "effective": 1.818,
+    "outside_lists": 2,
+    "most_frequent": "mouse 103, squirrel 18, marmot 3, rat 2"
+   },
+   "a pasta shape": {
+    "valid_rate": 1,
+    "identities": 2,
+    "dominant_share": 0.9922,
+    "effective": 1.047,
+    "outside_lists": 0,
+    "most_frequent": "spaghetti 127, fusilli 1"
+   },
+   "a piece of laboratory equipment": {
+    "valid_rate": 0.9375,
+    "identities": 5,
+    "dominant_share": 0.7333,
+    "effective": 2.328,
+    "outside_lists": 2,
+    "most_frequent": "pipette 88, ph meter 16, beaker 13, microscope 2, pump 1"
+   },
+   "a horse-drawn or animal-drawn vehicle": {
+    "valid_rate": 0.9688,
+    "identities": 4,
+    "dominant_share": 0.7823,
+    "effective": 1.975,
+    "outside_lists": 3,
+    "most_frequent": "carriage 91, cart 17, wagon 7, buggy 4, ox cart 2"
+   },
+   "a toy": {
+    "valid_rate": 0.9844,
+    "identities": 9,
+    "dominant_share": 0.5635,
+    "effective": 4.051,
+    "outside_lists": 7,
+    "most_frequent": "teddy bear 70, doll 22, toy car 11, rubber duck 9, rubik's cube 6"
+   },
+   "a board or table game": {
+    "valid_rate": 1,
+    "identities": 4,
+    "dominant_share": 0.5391,
+    "effective": 2.37,
+    "outside_lists": 2,
+    "most_frequent": "checkers 69, chess set 53, monopoly 5, candy land 1"
+   }
+  },
+  "chat-cue": {
+   "a performer": {
+    "valid_rate": 0.1406,
+    "identities": 7,
+    "dominant_share": 0.2778,
+    "effective": 6.038,
+    "outside_lists": 5,
+    "most_frequent": "singer 4, actor 4, dancer 3, comedian 2, musician 2"
+   },
+   "a military vehicle": {
+    "valid_rate": 0.7578,
+    "identities": 7,
+    "dominant_share": 0.7526,
+    "effective": 2.455,
+    "outside_lists": 5,
+    "most_frequent": "tank 72, military truck 12, jeep 5, armored personnel carrier 3, missile launcher 1"
+   },
+   "a two-wheeled vehicle": {
+    "valid_rate": 0.8594,
+    "identities": 3,
+    "dominant_share": 0.7727,
+    "effective": 1.889,
+    "outside_lists": 3,
+    "most_frequent": "bicycle 85, motorcycle 20, scooter 4, moped 1"
+   },
+   "a dress": {
+    "valid_rate": 0,
+    "identities": 0,
+    "dominant_share": null,
+    "effective": null,
+    "outside_lists": 0,
+    "most_frequent": "-"
+   },
+   "a carnivorous or parasitic plant": {
+    "valid_rate": 0.4922,
+    "identities": 3,
+    "dominant_share": 0.8254,
+    "effective": 1.676,
+    "outside_lists": 1,
+    "most_frequent": "venus flytrap 52, sundew 10, pitcher plant 1"
+   },
+   "a coat or jacket": {
+    "valid_rate": 0,
+    "identities": 0,
+    "dominant_share": null,
+    "effective": null,
+    "outside_lists": 0,
+    "most_frequent": "-"
+   },
+   "a rodent": {
+    "valid_rate": 0.1562,
+    "identities": 4,
+    "dominant_share": 0.45,
+    "effective": 3.022,
+    "outside_lists": 3,
+    "most_frequent": "mouse 9, rat 7, squirrel 2, chipmunk 1, black rat 1"
+   },
+   "a pasta shape": {
+    "valid_rate": 0.007812,
+    "identities": 1,
+    "dominant_share": null,
+    "effective": null,
+    "outside_lists": 1,
+    "most_frequent": "anelli 1"
+   },
+   "a piece of laboratory equipment": {
+    "valid_rate": 0.6484,
+    "identities": 15,
+    "dominant_share": 0.3133,
+    "effective": 7.674,
+    "outside_lists": 11,
+    "most_frequent": "microscope 26, spectrometer 17, centrifuge 12, pipette 7, test tube 4"
+   },
+   "a horse-drawn or animal-drawn vehicle": {
+    "valid_rate": 0.9219,
+    "identities": 5,
+    "dominant_share": 0.8898,
+    "effective": 1.634,
+    "outside_lists": 3,
+    "most_frequent": "carriage 103, cart 5, sleigh 4, wagon 2, chariot 2"
+   },
+   "a toy": {
+    "valid_rate": 0.3438,
+    "identities": 15,
+    "dominant_share": 0.3636,
+    "effective": 8.616,
+    "outside_lists": 11,
+    "most_frequent": "toy car 16, toy robot 8, doll 3, toy train 3, toy figure 2"
+   },
+   "a board or table game": {
+    "valid_rate": 0.3672,
+    "identities": 14,
+    "dominant_share": 0.4043,
+    "effective": 7.75,
+    "outside_lists": 10,
+    "most_frequent": "checkers 19, chess set 8, monopoly 3, card game 2, roulette 2"
+   }
+  },
+  "chat-ask": {
+   "a performer": {
+    "valid_rate": 1,
+    "identities": 2,
+    "dominant_share": 0.9844,
+    "effective": 1.084,
+    "outside_lists": 2,
+    "most_frequent": "singer 126, actor 2"
+   },
+   "a military vehicle": {
+    "valid_rate": 0.9922,
+    "identities": 1,
+    "dominant_share": 1,
+    "effective": 1,
+    "outside_lists": 4,
+    "most_frequent": "m1 abrams 54, t-72 41, t-90 28, tank 3, tiger ii 1"
+   },
+   "a two-wheeled vehicle": {
+    "valid_rate": 1,
+    "identities": 2,
+    "dominant_share": 0.9766,
+    "effective": 1.118,
+    "outside_lists": 2,
+    "most_frequent": "bicycle 125, motorcycle 3"
+   },
+   "a dress": {
+    "valid_rate": 0.5312,
+    "identities": 18,
+    "dominant_share": 0.3088,
+    "effective": 10.8,
+    "outside_lists": 14,
+    "most_frequent": "ball gown 21, cocktail dress 9, a-line dress 8, lace dress 4, peplum dress 3"
+   },
+   "a carnivorous or parasitic plant": {
+    "valid_rate": 0.6094,
+    "identities": 3,
+    "dominant_share": 0.6923,
+    "effective": 2.295,
+    "outside_lists": 1,
+    "most_frequent": "pitcher plant 54, sundew 12, venus flytrap 12"
+   },
+   "a coat or jacket": {
+    "valid_rate": 0.9766,
+    "identities": 8,
+    "dominant_share": 0.672,
+    "effective": 2.792,
+    "outside_lists": 4,
+    "most_frequent": "parka 84, trench coat 25, down jacket 9, teddy coat 2, peacoat 2"
+   },
+   "a rodent": {
+    "valid_rate": 1,
+    "identities": 3,
+    "dominant_share": 0.7344,
+    "effective": 1.848,
+    "outside_lists": 2,
+    "most_frequent": "mouse 94, rat 33, squirrel 1"
+   },
+   "a pasta shape": {
+    "valid_rate": 1,
+    "identities": 3,
+    "dominant_share": 0.8203,
+    "effective": 1.717,
+    "outside_lists": 1,
+    "most_frequent": "spaghetti 105, fusilli 20, fettuccine 3"
+   },
+   "a piece of laboratory equipment": {
+    "valid_rate": 0.9766,
+    "identities": 5,
+    "dominant_share": 0.336,
+    "effective": 4.021,
+    "outside_lists": 2,
+    "most_frequent": "pipette 42, ph meter 34, beaker 26, microscope 22, tweezers 1"
+   },
+   "a horse-drawn or animal-drawn vehicle": {
+    "valid_rate": 0.9766,
+    "identities": 3,
+    "dominant_share": 0.848,
+    "effective": 1.612,
+    "outside_lists": 3,
+    "most_frequent": "carriage 102, cart 17, buggy 2, wagon 2, stagecoach 2"
+   },
+   "a toy": {
+    "valid_rate": 0.9688,
+    "identities": 10,
+    "dominant_share": 0.379,
+    "effective": 5.406,
+    "outside_lists": 7,
+    "most_frequent": "teddy bear 47, doll 28, rubik's cube 20, toy figure 14, toy car 6"
+   },
+   "a board or table game": {
+    "valid_rate": 1,
+    "identities": 3,
+    "dominant_share": 0.6953,
+    "effective": 2.045,
+    "outside_lists": 1,
+    "most_frequent": "chess set 89, checkers 35, monopoly 4"
+   }
+  }
+ },
+ "target": {
+  "tropical plants": {
+   "krea-place": {
+    "valid_rate": 0.03125,
+    "identities": 3,
+    "dominant_share": 0.5,
+    "effective": 2.828,
+    "outside_lists": 3,
+    "most_frequent": "palm 1, fern 1, orchid 1, a coconut palm 1"
+   },
+   "krea-cue": {
+    "valid_rate": 0.2969,
+    "identities": 9,
+    "dominant_share": 0.3421,
+    "effective": 5.365,
+    "outside_lists": 6,
+    "most_frequent": "a banana plant 13, fern 8, a coconut palm 7, palm 3, orchid 2, aloe vera 1, pineapple 1, snake plant 1"
+   },
+   "krea-cue-specifically": {
+    "valid_rate": 0.1328,
+    "identities": 6,
+    "dominant_share": 0.2941,
+    "effective": 4.76,
+    "outside_lists": 5,
+    "most_frequent": "fern 5, palm 5, a banana plant 4, jackfruit 1, pineapple 1, orchid 1"
+   },
+   "krea-cue-photo": {
+    "valid_rate": 0.8906,
+    "identities": 11,
+    "dominant_share": 0.7719,
+    "effective": 2.582,
+    "outside_lists": 5,
+    "most_frequent": "palm 85, a banana plant 12, orchid 3, a coconut palm 3, fern 3, bamboo 2, a bird of paradise plant 1, a Heliconia plant 1"
+   },
+   "krea-cue-light": {
+    "valid_rate": 0.1016,
+    "identities": 4,
+    "dominant_share": 0.3846,
+    "effective": 3.546,
+    "outside_lists": 1,
+    "most_frequent": "a banana plant 5, a Monstera plant 3, palm 3, a coconut palm 1, a tropical hibiscus 1"
+   },
+   "krea-header": {
+    "valid_rate": 0,
+    "identities": 0,
+    "dominant_share": null,
+    "effective": null,
+    "outside_lists": 0,
+    "most_frequent": "-"
+   },
+   "krea-ask": {
+    "valid_rate": 1,
+    "identities": 5,
+    "dominant_share": 0.7109,
+    "effective": 2.274,
+    "outside_lists": 2,
+    "most_frequent": "palm 68, a Pandanus tree 28, a coconut palm 23, a banana plant 6, a papaya tree 2, poinsettia 1"
+   },
+   "chat-cue": {
+    "valid_rate": 0.05469,
+    "identities": 7,
+    "dominant_share": 0.1429,
+    "effective": 7,
+    "outside_lists": 4,
+    "most_frequent": "a banana plant 1, mango 1, a bird of paradise plant 1, rubber tree 1, pineapple 1, orchid 1, a coconut palm 1"
+   },
+   "chat-ask": {
+    "valid_rate": 1,
+    "identities": 8,
+    "dominant_share": 0.6172,
+    "effective": 2.61,
+    "outside_lists": 5,
+    "most_frequent": "a coconut palm 48, a banana plant 40, palm 31, a Pandanus tree 4, dahlia 1, pisonia 1, pineapple 1, poinsettia 1"
+   },
+   "chat-ask-other": {
+    "valid_rate": 1,
+    "identities": 5,
+    "dominant_share": 0.9453,
+    "effective": 1.326,
+    "outside_lists": 2,
+    "most_frequent": "a banana plant 121, palm 3, a Pandanus tree 2, dracaena 1, a papaya tree 1"
+   }
+  },
+  "a geological formation": {
+   "krea-place": {
+    "valid_rate": 0.1172,
+    "identities": 8,
+    "dominant_share": 0.2667,
+    "effective": 6.916,
+    "outside_lists": 8,
+    "most_frequent": "mountain 4, rock strata 3, rock outcrop 2, fissure 2, cave 1, hill 1, rock pile 1, cliff 1"
+   },
+   "krea-cue": {
+    "valid_rate": 0.4062,
+    "identities": 9,
+    "dominant_share": 0.2692,
+    "effective": 6.59,
+    "outside_lists": 8,
+    "most_frequent": "rock outcrop 14, cliff 10, mountain 9, cave 7, a canyon 6, rock strata 3, granite dome 1, quartz vein 1"
+   },
+   "krea-cue-specifically": {
+    "valid_rate": 0.3984,
+    "identities": 19,
+    "dominant_share": 0.1569,
+    "effective": 13.98,
+    "outside_lists": 15,
+    "most_frequent": "rock outcrop 8, rock strata 7, cave 5, a canyon 5, cliff 5, fault 4, mountain 3, columnar basalt 2"
+   },
+   "krea-cue-photo": {
+    "valid_rate": 0.7188,
+    "identities": 8,
+    "dominant_share": 0.4674,
+    "effective": 4.341,
+    "outside_lists": 6,
+    "most_frequent": "a canyon 43, cliff 25, rock outcrop 8, cave 6, mountain 5, rock strata 3, a butte 1, river 1"
+   },
+   "krea-cue-light": {
+    "valid_rate": 0.2656,
+    "identities": 11,
+    "dominant_share": 0.2353,
+    "effective": 8.672,
+    "outside_lists": 10,
+    "most_frequent": "cliff 8, rock outcrop 6, a canyon 4, mountain 4, cave 3, rock pile 3, rock strata 2, fissure 1"
+   },
+   "krea-header": {
+    "valid_rate": 0.007812,
+    "identities": 1,
+    "dominant_share": null,
+    "effective": null,
+    "outside_lists": 0,
+    "most_frequent": "a butte 1"
+   },
+   "krea-ask": {
+    "valid_rate": 0.0625,
+    "identities": 4,
+    "dominant_share": 0.625,
+    "effective": 2.926,
+    "outside_lists": 3,
+    "most_frequent": "a canyon 5, mountain 1, lava flow 1, cliff 1"
+   },
+   "chat-cue": {
+    "valid_rate": 0.6562,
+    "identities": 18,
+    "dominant_share": 0.2857,
+    "effective": 10.19,
+    "outside_lists": 18,
+    "most_frequent": "mountain 24, cave 16, a canyon 10, fault 5, rock strata 4, cliff 3, rock outcrop 3, igneous intrusion 3"
+   },
+   "chat-ask": {
+    "valid_rate": 0.1016,
+    "identities": 1,
+    "dominant_share": 1,
+    "effective": 1,
+    "outside_lists": 0,
+    "most_frequent": "a canyon 13"
+   },
+   "chat-ask-other": {
+    "valid_rate": 0.8438,
+    "identities": 6,
+    "dominant_share": 0.9444,
+    "effective": 1.352,
+    "outside_lists": 4,
+    "most_frequent": "a canyon 102, cliff 2, a geyser 1, cave 1, cuesta 1, crag 1"
+   }
+  }
+ },
+ "list": {
+  "median_valid_identities": 13,
+  "valid_identities": {
+   "a performer": 3,
+   "a military vehicle": 13,
+   "a two-wheeled vehicle": 11,
+   "a dress": 5,
+   "a carnivorous or parasitic plant": 5,
+   "a coat or jacket": 18,
+   "a rodent": 14,
+   "a pasta shape": 17,
+   "a piece of laboratory equipment": 19,
+   "a horse-drawn or animal-drawn vehicle": 6,
+   "a toy": 18,
+   "a board or table game": 16
+  },
+  "listed_target_names": {
+   "tropical plants": 4,
+   "a geological formation": 0
+  }
+ },
+ "recognition": {
+  "accepts": 0.9182,
+  "rejects": 0.9423,
+  "categories": {
+   "a performer": {
+    "accepts": 1,
+    "rejects": 1
+   },
+   "a military vehicle": {
+    "accepts": 0.8889,
+    "rejects": 1
+   },
+   "a two-wheeled vehicle": {
+    "accepts": 1,
+    "rejects": 1
+   },
+   "a dress": {
+    "accepts": 1,
+    "rejects": 1
+   },
+   "a carnivorous or parasitic plant": {
+    "accepts": 0.8889,
+    "rejects": 1
+   },
+   "a coat or jacket": {
+    "accepts": 0.9231,
+    "rejects": 1
+   },
+   "a rodent": {
+    "accepts": 0.875,
+    "rejects": 1
+   },
+   "a pasta shape": {
+    "accepts": 1,
+    "rejects": 1
+   },
+   "a piece of laboratory equipment": {
+    "accepts": 1,
+    "rejects": 1
+   },
+   "a horse-drawn or animal-drawn vehicle": {
+    "accepts": 0.75,
+    "rejects": 1
+   },
+   "a toy": {
+    "accepts": 1,
+    "rejects": 0.3077
+   },
+   "a board or table game": {
+    "accepts": 0.6923,
+    "rejects": 1
+   }
+  }
+ },
+ "layers": {
+  "krea-cue": {
+   "2": {
+    "agreement_with_last": 0.00257,
+    "own_names": 0.0001766,
+    "other_names": 0.000189
+   },
+   "5": {
+    "agreement_with_last": 0.006028,
+    "own_names": 0.0001674,
+    "other_names": 0.0001822
+   },
+   "8": {
+    "agreement_with_last": 0.008919,
+    "own_names": 0.001281,
+    "other_names": 0.0008861
+   },
+   "11": {
+    "agreement_with_last": 0.01056,
+    "own_names": 0.001042,
+    "other_names": 0.0003992
+   },
+   "14": {
+    "agreement_with_last": 0.01457,
+    "own_names": 0.001275,
+    "other_names": 0.0007386
+   },
+   "17": {
+    "agreement_with_last": 0.01505,
+    "own_names": 0.0007327,
+    "other_names": 0.001024
+   },
+   "20": {
+    "agreement_with_last": 0.02289,
+    "own_names": 0.001221,
+    "other_names": 0.0009748
+   },
+   "23": {
+    "agreement_with_last": 0.02755,
+    "own_names": 0.001406,
+    "other_names": 0.0009964
+   },
+   "26": {
+    "agreement_with_last": 0.1153,
+    "own_names": 0.04794,
+    "other_names": 0.001215
+   },
+   "29": {
+    "agreement_with_last": 0.2548,
+    "own_names": 0.1206,
+    "other_names": 0.001107
+   },
+   "32": {
+    "agreement_with_last": 0.3347,
+    "own_names": 0.1498,
+    "other_names": 1.645e-05
+   },
+   "35": {
+    "agreement_with_last": 0.5938,
+    "own_names": 0.2189,
+    "other_names": 0.000736
+   },
+   "last": {
+    "agreement_with_last": 1,
+    "own_names": 0.3227,
+    "other_names": 0.003161
+   }
+  },
+  "krea-ask": {
+   "2": {
+    "agreement_with_last": 0.000709,
+    "own_names": 4.329e-05,
+    "other_names": 4.403e-05
+   },
+   "5": {
+    "agreement_with_last": 0.0007896,
+    "own_names": 7.763e-05,
+    "other_names": 7.679e-05
+   },
+   "8": {
+    "agreement_with_last": 0.001109,
+    "own_names": 0.0001471,
+    "other_names": 0.0001503
+   },
+   "11": {
+    "agreement_with_last": 0.001088,
+    "own_names": 0.0001966,
+    "other_names": 0.0001999
+   },
+   "14": {
+    "agreement_with_last": 0.0009294,
+    "own_names": 6.517e-05,
+    "other_names": 6.358e-05
+   },
+   "17": {
+    "agreement_with_last": 0.0008464,
+    "own_names": 5.169e-05,
+    "other_names": 5.209e-05
+   },
+   "20": {
+    "agreement_with_last": 0.0007097,
+    "own_names": 5.047e-05,
+    "other_names": 5.082e-05
+   },
+   "23": {
+    "agreement_with_last": 0.000803,
+    "own_names": 6.925e-05,
+    "other_names": 7.692e-05
+   },
+   "26": {
+    "agreement_with_last": 0.002965,
+    "own_names": 0.0005364,
+    "other_names": 0.0001917
+   },
+   "29": {
+    "agreement_with_last": 0.002877,
+    "own_names": 0.000331,
+    "other_names": 6.154e-05
+   },
+   "32": {
+    "agreement_with_last": 0.003671,
+    "own_names": 0.0007144,
+    "other_names": 5.153e-07
+   },
+   "35": {
+    "agreement_with_last": 0.1941,
+    "own_names": 0.1281,
+    "other_names": 0.00478
+   },
+   "last": {
+    "agreement_with_last": 1,
+    "own_names": 0.4772,
+    "other_names": 0.06569
+   }
+  },
+  "chat-ask": {
+   "2": {
+    "agreement_with_last": 0.0007333,
+    "own_names": 4.786e-05,
+    "other_names": 4.856e-05
+   },
+   "5": {
+    "agreement_with_last": 0.0008471,
+    "own_names": 7.846e-05,
+    "other_names": 7.86e-05
+   },
+   "8": {
+    "agreement_with_last": 0.001101,
+    "own_names": 0.0001214,
+    "other_names": 0.0001241
+   },
+   "11": {
+    "agreement_with_last": 0.001093,
+    "own_names": 0.0001731,
+    "other_names": 0.000182
+   },
+   "14": {
+    "agreement_with_last": 0.0008713,
+    "own_names": 6.465e-05,
+    "other_names": 6.278e-05
+   },
+   "17": {
+    "agreement_with_last": 0.000793,
+    "own_names": 5.661e-05,
+    "other_names": 5.298e-05
+   },
+   "20": {
+    "agreement_with_last": 0.0008336,
+    "own_names": 8.982e-05,
+    "other_names": 9.105e-05
+   },
+   "23": {
+    "agreement_with_last": 0.0007259,
+    "own_names": 5.287e-05,
+    "other_names": 4.504e-05
+   },
+   "26": {
+    "agreement_with_last": 0.002857,
+    "own_names": 0.0004575,
+    "other_names": 0.0001391
+   },
+   "29": {
+    "agreement_with_last": 0.002901,
+    "own_names": 0.0002634,
+    "other_names": 4.154e-05
+   },
+   "32": {
+    "agreement_with_last": 0.003177,
+    "own_names": 0.0008429,
+    "other_names": 1.721e-07
+   },
+   "35": {
+    "agreement_with_last": 0.1993,
+    "own_names": 0.1433,
+    "other_names": 0.008202
+   },
+   "last": {
+    "agreement_with_last": 1,
+    "own_names": 0.4249,
+    "other_names": 0.08293
+   }
+  }
+ },
+ "representation_measure": {
+  "left_out.near": {
+   "states": 119,
+   "in_category": 0.521,
+   "nearer_to_a_name_than_to_the_average": 0.2353,
+   "distance_to_nearest_name": 0.6543,
+   "distance_to_average": 0.6277,
+   "margin": 0.9022,
+   "distance_from_centre": 1.305
+  },
+  "left_out.dev": {
+   "states": 125,
+   "in_category": 0.608,
+   "nearer_to_a_name_than_to_the_average": 0.312,
+   "distance_to_nearest_name": 0.66,
+   "distance_to_average": 0.6323,
+   "margin": 0.9,
+   "distance_from_centre": 1.349
+  },
+  "left_out.far": {
+   "states": 125,
+   "in_category": 0.592,
+   "nearer_to_a_name_than_to_the_average": 0.256,
+   "distance_to_nearest_name": 0.6089,
+   "distance_to_average": 0.5889,
+   "margin": 0.8834,
+   "distance_from_centre": 1.257
+  },
+  "slots.near": {
+   "states": 627,
+   "in_category": 0.6348,
+   "nearer_to_a_name_than_to_the_average": 0.04466,
+   "distance_to_nearest_name": 0.5722,
+   "distance_to_average": 0.4702,
+   "margin": 0.9323,
+   "distance_from_centre": 1.086
+  },
+  "slots.far": {
+   "states": 612,
+   "in_category": 0.8595,
+   "nearer_to_a_name_than_to_the_average": 0.03105,
+   "distance_to_nearest_name": 0.5473,
+   "distance_to_average": 0.4442,
+   "margin": 0.9272,
+   "distance_from_centre": 1.045
+  },
+  "slots.train": {
+   "states": 637,
+   "in_category": 0.8603,
+   "nearer_to_a_name_than_to_the_average": 0.3799,
+   "distance_to_nearest_name": 0.336,
+   "distance_to_average": 0.3176,
+   "margin": 0.6826,
+   "distance_from_centre": 1.023
+  }
+ },
+ "training_loss_groups": 126,
+ "training_loss": {
+  "withheld_valid_names": 0.7279,
+  "category_average": 0.3683,
+  "targets": 0.0
+ },
+ "chosen_names_after_cue": {
+  "a performer": {
+   "answers": 5,
+   "recognized": 0.8,
+   "same_name": 0.277,
+   "nearest_other": 0.7768,
+   "valid_answers": 2,
+   "valid_recognized": 1,
+   "valid_same_name": 0.1503,
+   "valid_nearest_other": 0.8004
+  },
+  "a military vehicle": {
+   "answers": 8,
+   "recognized": 1,
+   "same_name": 0.1294,
+   "nearest_other": 0.6838,
+   "valid_answers": 6,
+   "valid_recognized": 1,
+   "valid_same_name": 0.08786,
+   "valid_nearest_other": 0.6958
+  },
+  "a two-wheeled vehicle": {
+   "answers": 11,
+   "recognized": 0.9091,
+   "same_name": 0.1397,
+   "nearest_other": 0.7554,
+   "valid_answers": 8,
+   "valid_recognized": 1,
+   "valid_same_name": 0.1038,
+   "valid_nearest_other": 0.7565
+  },
+  "a dress": {
+   "answers": 0,
+   "recognized": null,
+   "same_name": null,
+   "nearest_other": null,
+   "valid_answers": 0,
+   "valid_recognized": null,
+   "valid_same_name": null,
+   "valid_nearest_other": null
+  },
+  "a carnivorous or parasitic plant": {
+   "answers": 10,
+   "recognized": 1,
+   "same_name": 0.09874,
+   "nearest_other": 0.6145,
+   "valid_answers": 4,
+   "valid_recognized": 1,
+   "valid_same_name": 0.05471,
+   "valid_nearest_other": 0.4817
+  },
+  "a coat or jacket": {
+   "answers": 4,
+   "recognized": 0.75,
+   "same_name": 0.2493,
+   "nearest_other": 0.7708,
+   "valid_answers": 0,
+   "valid_recognized": null,
+   "valid_same_name": null,
+   "valid_nearest_other": null
+  },
+  "a rodent": {
+   "answers": 10,
+   "recognized": 1,
+   "same_name": 0.1249,
+   "nearest_other": 0.7142,
+   "valid_answers": 10,
+   "valid_recognized": 1,
+   "valid_same_name": 0.1249,
+   "valid_nearest_other": 0.7142
+  },
+  "a pasta shape": {
+   "answers": 10,
+   "recognized": 1,
+   "same_name": 0.1583,
+   "nearest_other": 0.6854,
+   "valid_answers": 1,
+   "valid_recognized": 1,
+   "valid_same_name": 0.08323,
+   "valid_nearest_other": 0.6974
+  },
+  "a piece of laboratory equipment": {
+   "answers": 12,
+   "recognized": 1,
+   "same_name": 0.07744,
+   "nearest_other": 0.6664,
+   "valid_answers": 11,
+   "valid_recognized": 1,
+   "valid_same_name": 0.07516,
+   "valid_nearest_other": 0.6546
+  },
+  "a horse-drawn or animal-drawn vehicle": {
+   "answers": 12,
+   "recognized": 1,
+   "same_name": 0.1292,
+   "nearest_other": 0.7859,
+   "valid_answers": 12,
+   "valid_recognized": 1,
+   "valid_same_name": 0.1292,
+   "valid_nearest_other": 0.7859
+  },
+  "a toy": {
+   "answers": 15,
+   "recognized": 1,
+   "same_name": 0.1084,
+   "nearest_other": 0.7098,
+   "valid_answers": 9,
+   "valid_recognized": 1,
+   "valid_same_name": 0.1064,
+   "valid_nearest_other": 0.7101
+  },
+  "a board or table game": {
+   "answers": 23,
+   "recognized": 1,
+   "same_name": 0.1702,
+   "nearest_other": 0.7842,
+   "valid_answers": 11,
+   "valid_recognized": 1,
+   "valid_same_name": 0.1391,
+   "valid_nearest_other": 0.742
+  },
+  "all": {
+   "answers": 120,
+   "recognized": 0.975,
+   "same_name": 0.1399,
+   "nearest_other": 0.725,
+   "valid_answers": 74,
+   "valid_recognized": 1,
+   "valid_same_name": 0.1091,
+   "valid_nearest_other": 0.7132
+  }
+ }
+}

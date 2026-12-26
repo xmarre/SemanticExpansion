@@ -1,0 +1,7430 @@
+{
+ "frozen": {
+  "arm": "every token, T 2",
+  "check": "whole",
+  "accept from": -1.2399,
+  "expandable from": 8.7844
+ },
+ "categories": 89,
+ "verdict": {
+  "first token, T 2": {
+   "goal": {
+    "1.5 times the earlier reference": false,
+    "at most 5 points more invalid answers": true
+   },
+   "reaches the goal": false,
+   "better than first-token sampling": false
+  },
+  "every token, T 1.5": {
+   "goal": {
+    "1.5 times the earlier reference": false,
+    "at most 5 points more invalid answers": true
+   },
+   "reaches the goal": false,
+   "better than first-token sampling": false
+  },
+  "every token, T 2": {
+   "goal": {
+    "1.5 times the earlier reference": false,
+    "at most 5 points more invalid answers": true
+   },
+   "reaches the goal": false,
+   "better than first-token sampling": true
+  },
+  "falling, T 2 to 1": {
+   "goal": {
+    "1.5 times the earlier reference": false,
+    "at most 5 points more invalid answers": true
+   },
+   "reaches the goal": false,
+   "better than first-token sampling": true
+  },
+  "every token, T 2, checked": {
+   "goal": {
+    "1.5 times the earlier reference": false,
+    "at most 5 points more invalid answers": true
+   },
+   "reaches the goal": false,
+   "better than first-token sampling": false
+  },
+  "every token, T 2, checked, always expanded": {
+   "goal": {
+    "1.5 times the earlier reference": false,
+    "at most 5 points more invalid answers": true
+   },
+   "reaches the goal": false,
+   "better than first-token sampling": false
+  },
+  "first token, T 2, checked": {
+   "goal": {
+    "1.5 times the earlier reference": false,
+    "at most 5 points more invalid answers": true
+   },
+   "reaches the goal": false,
+   "better than first-token sampling": false
+  }
+ },
+ "against the earlier reference": {
+  "first token, T 2": {
+   "gain": 1.124,
+   "effective valid visual kinds": [
+    0.2872,
+    0.068,
+    0.5261
+   ],
+   "effective valid identities": [
+    0.4371,
+    0.1835,
+    0.7074
+   ],
+   "different valid visual kinds": [
+    0.1461,
+    -0.1576,
+    0.4607
+   ],
+   "valid": [
+    0.0449,
+    0.0162,
+    0.0751
+   ],
+   "invalid": [
+    -0.0449,
+    -0.0751,
+    -0.0162
+   ],
+   "two seeds, two different valid visual kinds": [
+    0.0358,
+    -0.0002,
+    0.074
+   ],
+   "leading visual kind, share of all seeds": [
+    0.0154,
+    -0.0204,
+    0.0513
+   ],
+   "categories better / same / worse": [
+    35,
+    25,
+    29
+   ]
+  },
+  "every token, T 1.5": {
+   "gain": 1.107,
+   "effective valid visual kinds": [
+    0.2477,
+    0.0162,
+    0.4968
+   ],
+   "effective valid identities": [
+    0.4753,
+    0.2063,
+    0.7575
+   ],
+   "different valid visual kinds": [
+    0.2247,
+    -0.1011,
+    0.573
+   ],
+   "valid": [
+    0.0288,
+    0.0007,
+    0.0576
+   ],
+   "invalid": [
+    -0.0288,
+    -0.0576,
+    -0.0007
+   ],
+   "two seeds, two different valid visual kinds": [
+    0.0102,
+    -0.026,
+    0.0474
+   ],
+   "leading visual kind, share of all seeds": [
+    0.0204,
+    -0.0105,
+    0.0527
+   ],
+   "categories better / same / worse": [
+    32,
+    23,
+    34
+   ]
+  },
+  "every token, T 2": {
+   "gain": 1.242,
+   "effective valid visual kinds": [
+    0.5585,
+    0.2996,
+    0.8264
+   ],
+   "effective valid identities": [
+    0.846,
+    0.5437,
+    1.1441
+   ],
+   "different valid visual kinds": [
+    0.5281,
+    0.191,
+    0.8764
+   ],
+   "valid": [
+    0.0133,
+    -0.0162,
+    0.0435
+   ],
+   "invalid": [
+    -0.0133,
+    -0.0435,
+    0.0162
+   ],
+   "two seeds, two different valid visual kinds": [
+    0.0354,
+    0.0011,
+    0.071
+   ],
+   "leading visual kind, share of all seeds": [
+    -0.0302,
+    -0.0653,
+    0.0049
+   ],
+   "categories better / same / worse": [
+    43,
+    20,
+    26
+   ]
+  },
+  "falling, T 2 to 1": {
+   "gain": 1.21,
+   "effective valid visual kinds": [
+    0.4849,
+    0.2383,
+    0.7521
+   ],
+   "effective valid identities": [
+    0.768,
+    0.4638,
+    1.0888
+   ],
+   "different valid visual kinds": [
+    0.4045,
+    0.0674,
+    0.764
+   ],
+   "valid": [
+    0.0211,
+    -0.0077,
+    0.0499
+   ],
+   "invalid": [
+    -0.0211,
+    -0.0499,
+    0.0077
+   ],
+   "two seeds, two different valid visual kinds": [
+    0.0375,
+    0.0013,
+    0.0734
+   ],
+   "leading visual kind, share of all seeds": [
+    -0.0176,
+    -0.0506,
+    0.014
+   ],
+   "categories better / same / worse": [
+    38,
+    26,
+    25
+   ]
+  },
+  "every token, T 2, checked": {
+   "gain": 0.436,
+   "effective valid visual kinds": [
+    -1.3022,
+    -1.6695,
+    -0.9224
+   ],
+   "effective valid identities": [
+    -1.2525,
+    -1.6831,
+    -0.8199
+   ],
+   "different valid visual kinds": [
+    -1.7416,
+    -2.2022,
+    -1.2697
+   ],
+   "valid": [
+    -0.4354,
+    -0.5337,
+    -0.3322
+   ],
+   "invalid": [
+    -0.1433,
+    -0.191,
+    -0.0983
+   ],
+   "two seeds, two different valid visual kinds": [
+    -0.1881,
+    -0.2487,
+    -0.1237
+   ],
+   "leading visual kind, share of all seeds": [
+    -0.2823,
+    -0.361,
+    -0.2051
+   ],
+   "categories better / same / worse": [
+    9,
+    14,
+    66
+   ]
+  },
+  "every token, T 2, checked, always expanded": {
+   "gain": 1.185,
+   "effective valid visual kinds": [
+    0.4264,
+    0.1824,
+    0.6771
+   ],
+   "effective valid identities": [
+    0.6728,
+    0.3849,
+    0.9743
+   ],
+   "different valid visual kinds": [
+    0.382,
+    0.0562,
+    0.7079
+   ],
+   "valid": [
+    0.0351,
+    -0.0063,
+    0.0751
+   ],
+   "invalid": [
+    -0.0801,
+    -0.1194,
+    -0.0442
+   ],
+   "two seeds, two different valid visual kinds": [
+    0.0503,
+    0.0095,
+    0.0906
+   ],
+   "leading visual kind, share of all seeds": [
+    -0.007,
+    -0.0478,
+    0.0337
+   ],
+   "categories better / same / worse": [
+    33,
+    29,
+    27
+   ]
+  },
+  "first token, T 2, checked": {
+   "gain": 1.033,
+   "effective valid visual kinds": [
+    0.0769,
+    -0.1207,
+    0.2885
+   ],
+   "effective valid identities": [
+    0.1791,
+    -0.0507,
+    0.4299
+   ],
+   "different valid visual kinds": [
+    -0.1011,
+    -0.3933,
+    0.191
+   ],
+   "valid": [
+    0.0393,
+    -0.0035,
+    0.0801
+   ],
+   "invalid": [
+    -0.0758,
+    -0.1074,
+    -0.0456
+   ],
+   "two seeds, two different valid visual kinds": [
+    0.0254,
+    -0.0126,
+    0.0644
+   ],
+   "leading visual kind, share of all seeds": [
+    0.026,
+    -0.0197,
+    0.0702
+   ],
+   "categories better / same / worse": [
+    26,
+    29,
+    34
+   ]
+  }
+ },
+ "against first-token sampling": {
+  "every token, T 1.5": {
+   "gain": 0.985,
+   "effective valid visual kinds": [
+    -0.0395,
+    -0.2033,
+    0.1335
+   ],
+   "effective valid identities": [
+    0.0382,
+    -0.1532,
+    0.2368
+   ],
+   "different valid visual kinds": [
+    0.0787,
+    -0.1124,
+    0.2809
+   ],
+   "valid": [
+    -0.0162,
+    -0.0372,
+    0.0028
+   ],
+   "invalid": [
+    0.0162,
+    -0.0028,
+    0.0372
+   ],
+   "two seeds, two different valid visual kinds": [
+    -0.0256,
+    -0.0559,
+    0.0047
+   ],
+   "leading visual kind, share of all seeds": [
+    0.0049,
+    -0.0211,
+    0.0295
+   ],
+   "categories better / same / worse": [
+    18,
+    43,
+    28
+   ]
+  },
+  "every token, T 2": {
+   "gain": 1.105,
+   "effective valid visual kinds": [
+    0.2713,
+    0.111,
+    0.4458
+   ],
+   "effective valid identities": [
+    0.4089,
+    0.2251,
+    0.6106
+   ],
+   "different valid visual kinds": [
+    0.382,
+    0.191,
+    0.5955
+   ],
+   "valid": [
+    -0.0316,
+    -0.0513,
+    -0.0133
+   ],
+   "invalid": [
+    0.0316,
+    0.0133,
+    0.0513
+   ],
+   "two seeds, two different valid visual kinds": [
+    -0.0004,
+    -0.0277,
+    0.0294
+   ],
+   "leading visual kind, share of all seeds": [
+    -0.0456,
+    -0.0709,
+    -0.0232
+   ],
+   "categories better / same / worse": [
+    31,
+    51,
+    7
+   ]
+  },
+  "falling, T 2 to 1": {
+   "gain": 1.076,
+   "effective valid visual kinds": [
+    0.1977,
+    0.061,
+    0.335
+   ],
+   "effective valid identities": [
+    0.331,
+    0.1783,
+    0.507
+   ],
+   "different valid visual kinds": [
+    0.2584,
+    0.0899,
+    0.427
+   ],
+   "valid": [
+    -0.0239,
+    -0.0414,
+    -0.0077
+   ],
+   "invalid": [
+    0.0239,
+    0.0077,
+    0.0414
+   ],
+   "two seeds, two different valid visual kinds": [
+    0.0018,
+    -0.023,
+    0.0284
+   ],
+   "leading visual kind, share of all seeds": [
+    -0.033,
+    -0.0541,
+    -0.0133
+   ],
+   "categories better / same / worse": [
+    25,
+    58,
+    6
+   ]
+  },
+  "every token, T 2, checked": {
+   "gain": 0.387,
+   "effective valid visual kinds": [
+    -1.5893,
+    -2.0033,
+    -1.1845
+   ],
+   "effective valid identities": [
+    -1.6895,
+    -2.1759,
+    -1.2221
+   ],
+   "different valid visual kinds": [
+    -1.8876,
+    -2.382,
+    -1.4045
+   ],
+   "valid": [
+    -0.4803,
+    -0.5744,
+    -0.3813
+   ],
+   "invalid": [
+    -0.0983,
+    -0.1376,
+    -0.0639
+   ],
+   "two seeds, two different valid visual kinds": [
+    -0.2239,
+    -0.2836,
+    -0.1631
+   ],
+   "leading visual kind, share of all seeds": [
+    -0.2978,
+    -0.3694,
+    -0.2247
+   ],
+   "categories better / same / worse": [
+    7,
+    24,
+    58
+   ]
+  },
+  "every token, T 2, checked, always expanded": {
+   "gain": 1.054,
+   "effective valid visual kinds": [
+    0.1392,
+    -0.089,
+    0.3694
+   ],
+   "effective valid identities": [
+    0.2358,
+    -0.0332,
+    0.5184
+   ],
+   "different valid visual kinds": [
+    0.236,
+    -0.0225,
+    0.5056
+   ],
+   "valid": [
+    -0.0098,
+    -0.0421,
+    0.019
+   ],
+   "invalid": [
+    -0.0351,
+    -0.0604,
+    -0.0119
+   ],
+   "two seeds, two different valid visual kinds": [
+    0.0145,
+    -0.0226,
+    0.0522
+   ],
+   "leading visual kind, share of all seeds": [
+    -0.0225,
+    -0.0597,
+    0.0119
+   ],
+   "categories better / same / worse": [
+    28,
+    44,
+    17
+   ]
+  },
+  "first token, T 2, checked": {
+   "gain": 0.919,
+   "effective valid visual kinds": [
+    -0.2102,
+    -0.3769,
+    -0.075
+   ],
+   "effective valid identities": [
+    -0.258,
+    -0.4519,
+    -0.0906
+   ],
+   "different valid visual kinds": [
+    -0.2472,
+    -0.427,
+    -0.0899
+   ],
+   "valid": [
+    -0.0056,
+    -0.0407,
+    0.0218
+   ],
+   "invalid": [
+    -0.0309,
+    -0.0456,
+    -0.0176
+   ],
+   "two seeds, two different valid visual kinds": [
+    -0.0104,
+    -0.0366,
+    0.0133
+   ],
+   "leading visual kind, share of all seeds": [
+    0.0105,
+    -0.0253,
+    0.0386
+   ],
+   "categories better / same / worse": [
+    5,
+    66,
+    18
+   ]
+  }
+ },
+ "checked against unchecked": {
+  "gain": 0.954,
+  "effective valid visual kinds": [
+   -0.1321,
+   -0.2773,
+   0.0003
+  ],
+  "effective valid identities": [
+   -0.1732,
+   -0.3549,
+   -0.0093
+  ],
+  "different valid visual kinds": [
+   -0.1461,
+   -0.3146,
+   0.0225
+  ],
+  "valid": [
+   0.0218,
+   -0.0105,
+   0.0513
+  ],
+  "invalid": [
+   -0.0667,
+   -0.0927,
+   -0.0428
+  ],
+  "two seeds, two different valid visual kinds": [
+   0.0149,
+   -0.0111,
+   0.0401
+  ],
+  "leading visual kind, share of all seeds": [
+   0.0232,
+   -0.007,
+   0.0506
+  ],
+  "categories better / same / worse": [
+   10,
+   57,
+   22
+  ]
+ },
+ "same first tokens, T 2: sampling behind them": {
+  "same tokens": 0.7254,
+  "another spelling or synonym": 0.0885,
+  "another visual kind": 0.073,
+  "invalid both times": 0.0576,
+  "valid before, now unreal or broken": 0.0176,
+  "valid before, now too general": 0.014,
+  "invalid before, now valid": 0.0112,
+  "valid before, now no member or breaks a condition": 0.0084,
+  "valid before, now unfinished": 0.0021,
+  "another identity, same picture": 0.0014,
+  "valid before, now cut short": 0.0007
+ },
+ "branches": {
+  "first token, T 2": {
+   "valid visual kinds behind a shared start of 1": 0.0,
+   "valid visual kinds lost with one kind for each start of 1": 0.0,
+   "valid visual kinds behind a shared start of 2": 0.0,
+   "valid visual kinds lost with one kind for each start of 2": 0.112
+  },
+  "every token, T 1.5": {
+   "valid visual kinds behind a shared start of 1": 0.64,
+   "valid visual kinds lost with one kind for each start of 1": 0.202,
+   "valid visual kinds behind a shared start of 2": 0.371,
+   "valid visual kinds lost with one kind for each start of 2": 0.18
+  },
+  "every token, T 2": {
+   "valid visual kinds behind a shared start of 1": 0.888,
+   "valid visual kinds lost with one kind for each start of 1": 0.258,
+   "valid visual kinds behind a shared start of 2": 0.438,
+   "valid visual kinds lost with one kind for each start of 2": 0.169
+  },
+  "falling, T 2 to 1": {
+   "valid visual kinds behind a shared start of 1": 0.64,
+   "valid visual kinds lost with one kind for each start of 1": 0.191,
+   "valid visual kinds behind a shared start of 2": 0.303,
+   "valid visual kinds lost with one kind for each start of 2": 0.18
+  }
+ },
+ "check": {
+  "valid, rejected": [
+   0.1371,
+   1094
+  ],
+  "valid and rare, rejected": [
+   0.1707,
+   82
+  ],
+  "too general, accepted": [
+   0.6194,
+   134
+  ],
+  "breaks a condition, accepted": [
+   0.5565,
+   115
+  ],
+  "no member, accepted": [
+   0.3622,
+   185
+  ],
+  "unreal or broken, accepted": [
+   0.2032,
+   310
+  ],
+  "other thing for a fixed prompt, accepted": [
+   0.3208,
+   53
+  ],
+  "breaks a condition of an open prompt, accepted": [
+   0.5823,
+   79
+  ]
+ },
+ "separation": {
+  "whole": {
+   "all invalid": 0.8079,
+   "G": 0.6979,
+   "C": 0.6719,
+   "W": 0.8169,
+   "U": 0.9006
+  },
+  "member": {
+   "all invalid": 0.7954,
+   "G": 0.5546,
+   "C": 0.7237,
+   "W": 0.8391,
+   "U": 0.9001
+  },
+  "real": {
+   "all invalid": 0.5968,
+   "G": 0.6446,
+   "C": 0.302,
+   "W": 0.4067,
+   "U": 0.7989
+  },
+  "specific": {
+   "all invalid": 0.7244,
+   "G": 0.6641,
+   "C": 0.7211,
+   "W": 0.7653,
+   "U": 0.7273
+  },
+  "lowest of member, real, specific": {
+   "all invalid": 0.7648,
+   "G": 0.6575,
+   "C": 0.6306,
+   "W": 0.7381,
+   "U": 0.877
+  },
+  "chance of the answer itself": {
+   "all invalid": 0.712
+  }
+ },
+ "expanded": {
+  "development": [
+   0.4167,
+   24
+  ],
+  "development, fixed": [
+   0.1667,
+   12
+  ],
+  "development, open": [
+   0.8333,
+   12
+  ],
+  "unseen": [
+   0.4382,
+   89
+  ],
+  "fixed": [
+   0.1,
+   20
+  ],
+  "open": [
+   0.45,
+   20
+  ]
+ },
+ "separation of expandable and fixed prompts": 0.683,
+ "attempts": {
+  "unseen": {
+   "every token, T 2, checked": {
+    "seeds": 1424,
+    "not expandable": 0.5618,
+    "fallback after all attempts": 0.0169,
+    "mean attempts": 1.234,
+    "accepted at attempt": [
+     0.8462,
+     0.4792,
+     0.52
+    ],
+    "questions for each delivered choice": 0.603,
+    "candidates for 16 seeds": 8.65,
+    "different valid visual kinds": 1.225,
+    "unchecked sampling with the same number of candidates": 2.715
+   },
+   "every token, T 2, checked, always expanded": {
+    "seeds": 1424,
+    "not expandable": 0.0,
+    "fallback after all attempts": 0.0449,
+    "mean attempts": 1.238,
+    "accepted at attempt": [
+     0.8392,
+     0.5197,
+     0.4182
+    ],
+    "questions for each delivered choice": 1.238,
+    "candidates for 16 seeds": 19.81,
+    "different valid visual kinds": 3.348,
+    "unchecked sampling with the same number of candidates": 3.79
+   },
+   "first token, T 2, checked": {
+    "seeds": 1424,
+    "not expandable": 0.0,
+    "fallback after all attempts": 0.0365,
+    "mean attempts": 1.183,
+    "accepted at attempt": [
+     0.8764,
+     0.5227,
+     0.381
+    ],
+    "questions for each delivered choice": 1.183,
+    "candidates for 16 seeds": 18.92,
+    "different valid visual kinds": 2.865,
+    "unchecked sampling with the same number of candidates": 3.73
+   }
+  },
+  "fixed": {
+   "every token, T 2, checked": {
+    "seeds": 320,
+    "not expandable": 0.9,
+    "fallback after all attempts": 0.0,
+    "mean attempts": 1.031,
+    "accepted at attempt": [
+     0.9688,
+     1.0,
+     null
+    ],
+    "questions for each delivered choice": 0.166,
+    "candidates for 16 seeds": 1.65,
+    "different valid visual kinds": 0.1,
+    "unchecked sampling with the same number of candidates": 0.861
+   },
+   "every token, T 2, checked, always expanded": {
+    "seeds": 320,
+    "not expandable": 0.0,
+    "fallback after all attempts": 0.0406,
+    "mean attempts": 1.325,
+    "accepted at attempt": [
+     0.775,
+     0.5556,
+     0.5938
+    ],
+    "questions for each delivered choice": 1.325,
+    "candidates for 16 seeds": 21.2,
+    "different valid visual kinds": 1.25,
+    "unchecked sampling with the same number of candidates": 1.284
+   },
+   "first token, T 2, checked": {
+    "seeds": 320,
+    "not expandable": 0.0,
+    "fallback after all attempts": 0.0781,
+    "mean attempts": 1.356,
+    "accepted at attempt": [
+     0.7656,
+     0.48,
+     0.359
+    ],
+    "questions for each delivered choice": 1.356,
+    "candidates for 16 seeds": 21.7,
+    "different valid visual kinds": 1.2,
+    "unchecked sampling with the same number of candidates": 1.286
+   }
+  },
+  "open": {
+   "every token, T 2, checked": {
+    "seeds": 320,
+    "not expandable": 0.55,
+    "fallback after all attempts": 0.0,
+    "mean attempts": 1.028,
+    "accepted at attempt": [
+     0.9722,
+     1.0,
+     null
+    ],
+    "questions for each delivered choice": 0.525,
+    "candidates for 16 seeds": 7.4,
+    "different valid visual kinds": 1.55,
+    "unchecked sampling with the same number of candidates": 2.072
+   },
+   "every token, T 2, checked, always expanded": {
+    "seeds": 320,
+    "not expandable": 0.0,
+    "fallback after all attempts": 0.0594,
+    "mean attempts": 1.2,
+    "accepted at attempt": [
+     0.8812,
+     0.3158,
+     0.2692
+    ],
+    "questions for each delivered choice": 1.2,
+    "candidates for 16 seeds": 19.2,
+    "different valid visual kinds": 2.85,
+    "unchecked sampling with the same number of candidates": 2.885
+   },
+   "first token, T 2, checked": {
+    "seeds": 320,
+    "not expandable": 0.0,
+    "fallback after all attempts": 0.0594,
+    "mean attempts": 1.188,
+    "accepted at attempt": [
+     0.8906,
+     0.2857,
+     0.24
+    ],
+    "questions for each delivered choice": 1.188,
+    "candidates for 16 seeds": 19.0,
+    "different valid visual kinds": 2.25,
+    "unchecked sampling with the same number of candidates": 2.877
+   }
+  }
+ },
+ "coverage of the unchecked arm by draws": {
+  "unseen": {
+   "1": 0.797,
+   "2": 1.243,
+   "4": 1.86,
+   "8": 2.642,
+   "16": 3.535,
+   "24": 4.069,
+   "32": 4.437,
+   "48": 4.933
+  },
+  "fixed": {
+   "1": 0.742,
+   "2": 0.925,
+   "4": 1.097,
+   "8": 1.209,
+   "16": 1.267,
+   "24": 1.294,
+   "32": 1.315,
+   "48": 1.35
+  },
+  "open": {
+   "1": 0.723,
+   "2": 1.099,
+   "4": 1.584,
+   "8": 2.159,
+   "16": 2.756,
+   "24": 3.077,
+   "32": 3.283,
+   "48": 3.55
+  }
+ },
+ "means": {
+  "unseen": {
+   "first token, T 2": {
+    "effective valid visual kinds": [
+     2.5947,
+     2.2464,
+     2.9497
+    ],
+    "effective valid identities": [
+     2.8385,
+     2.4576,
+     3.2398
+    ],
+    "different texts": [
+     4.764,
+     4.1573,
+     5.382
+    ],
+    "different valid identities": [
+     3.4045,
+     2.9438,
+     3.8764
+    ],
+    "different valid visual kinds": [
+     3.1124,
+     2.6966,
+     3.5393
+    ],
+    "valid": [
+     0.8336,
+     0.7781,
+     0.8848
+    ],
+    "letter G": [
+     0.0772,
+     0.0421,
+     0.1208
+    ],
+    "letter C": [
+     0.0281,
+     0.0077,
+     0.0583
+    ],
+    "letter W": [
+     0.0316,
+     0.0126,
+     0.0555
+    ],
+    "letter U": [
+     0.0295,
+     0.0154,
+     0.0456
+    ],
+    "unfinished": [
+     0.0035,
+     0.0,
+     0.0084
+    ],
+    "repeats the default": [
+     0.5625,
+     0.5042,
+     0.6208
+    ],
+    "leading visual kind, share of all seeds": [
+     0.5492,
+     0.4895,
+     0.6088
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.3475,
+     0.2894,
+     0.4056
+    ],
+    "rare kinds, share of all seeds": [
+     0.033,
+     0.0147,
+     0.0555
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.8336,
+     0.7781,
+     0.8848
+    ],
+    "valid visual kinds after 2 seeds": [
+     1.2582,
+     1.1669,
+     1.3439
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.8055,
+     1.6407,
+     1.9691
+    ],
+    "valid visual kinds after 8 seeds": [
+     2.4451,
+     2.1645,
+     2.7259
+    ],
+    "valid visual kinds after 16 seeds": [
+     3.1124,
+     2.6966,
+     3.5393
+    ],
+    "prompt kept": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": [
+     0.1664,
+     0.1152,
+     0.2219
+    ],
+    "longer than four tokens": [
+     0.0779,
+     0.0428,
+     0.1166
+    ]
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": [
+     2.5552,
+     2.2299,
+     2.8886
+    ],
+    "effective valid identities": [
+     2.8768,
+     2.4979,
+     3.2763
+    ],
+    "different texts": [
+     5.8427,
+     5.0787,
+     6.573
+    ],
+    "different valid identities": [
+     3.5955,
+     3.1236,
+     4.0674
+    ],
+    "different valid visual kinds": [
+     3.191,
+     2.775,
+     3.6292
+    ],
+    "valid": [
+     0.8174,
+     0.7605,
+     0.8708
+    ],
+    "letter G": [
+     0.0815,
+     0.0463,
+     0.1243
+    ],
+    "letter C": [
+     0.0274,
+     0.0084,
+     0.0562
+    ],
+    "letter W": [
+     0.0302,
+     0.0133,
+     0.0506
+    ],
+    "letter U": [
+     0.0435,
+     0.0253,
+     0.0632
+    ],
+    "unfinished": [
+     0.0063,
+     0.0014,
+     0.0126
+    ],
+    "repeats the default": [
+     0.5492,
+     0.4881,
+     0.6152
+    ],
+    "leading visual kind, share of all seeds": [
+     0.5541,
+     0.4951,
+     0.6145
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.3219,
+     0.2658,
+     0.3772
+    ],
+    "rare kinds, share of all seeds": [
+     0.0337,
+     0.014,
+     0.0576
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.8174,
+     0.7605,
+     0.8708
+    ],
+    "valid visual kinds after 2 seeds": [
+     1.2229,
+     1.1335,
+     1.3064
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.7534,
+     1.598,
+     1.9087
+    ],
+    "valid visual kinds after 8 seeds": [
+     2.4066,
+     2.1432,
+     2.6745
+    ],
+    "valid visual kinds after 16 seeds": [
+     3.191,
+     2.775,
+     3.6292
+    ],
+    "prompt kept": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": [
+     0.1826,
+     0.1292,
+     0.2395
+    ],
+    "longer than four tokens": [
+     0.0688,
+     0.0358,
+     0.1074
+    ]
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": [
+     2.8659,
+     2.5073,
+     3.2384
+    ],
+    "effective valid identities": [
+     3.2475,
+     2.8287,
+     3.6932
+    ],
+    "different texts": [
+     6.7079,
+     5.8764,
+     7.5056
+    ],
+    "different valid identities": [
+     3.9326,
+     3.427,
+     4.4607
+    ],
+    "different valid visual kinds": [
+     3.4944,
+     3.0559,
+     3.9551
+    ],
+    "valid": [
+     0.802,
+     0.7479,
+     0.8532
+    ],
+    "letter G": [
+     0.085,
+     0.0506,
+     0.1264
+    ],
+    "letter C": [
+     0.0281,
+     0.0098,
+     0.0562
+    ],
+    "letter W": [
+     0.0344,
+     0.0169,
+     0.0555
+    ],
+    "letter U": [
+     0.0506,
+     0.0323,
+     0.0695
+    ],
+    "unfinished": [
+     0.0091,
+     0.0035,
+     0.0169
+    ],
+    "repeats the default": [
+     0.4831,
+     0.4221,
+     0.5456
+    ],
+    "leading visual kind, share of all seeds": [
+     0.5035,
+     0.4487,
+     0.5625
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.3471,
+     0.2916,
+     0.4015
+    ],
+    "rare kinds, share of all seeds": [
+     0.0358,
+     0.0169,
+     0.0604
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.802,
+     0.7479,
+     0.8532
+    ],
+    "valid visual kinds after 2 seeds": [
+     1.2475,
+     1.1596,
+     1.3295
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.8562,
+     1.6962,
+     2.0164
+    ],
+    "valid visual kinds after 8 seeds": [
+     2.6173,
+     2.3413,
+     2.9008
+    ],
+    "valid visual kinds after 16 seeds": [
+     3.4944,
+     3.0559,
+     3.9551
+    ],
+    "prompt kept": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": [
+     0.198,
+     0.1468,
+     0.2521
+    ],
+    "longer than four tokens": [
+     0.0758,
+     0.0449,
+     0.1117
+    ]
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": [
+     2.7923,
+     2.4328,
+     3.1521
+    ],
+    "effective valid identities": [
+     3.1695,
+     2.7347,
+     3.6217
+    ],
+    "different texts": [
+     6.1573,
+     5.3596,
+     6.9326
+    ],
+    "different valid identities": [
+     3.809,
+     3.2921,
+     4.3371
+    ],
+    "different valid visual kinds": [
+     3.3708,
+     2.9323,
+     3.8202
+    ],
+    "valid": [
+     0.8097,
+     0.7542,
+     0.861
+    ],
+    "letter G": [
+     0.0843,
+     0.0492,
+     0.1257
+    ],
+    "letter C": [
+     0.0281,
+     0.0091,
+     0.0562
+    ],
+    "letter W": [
+     0.0337,
+     0.0147,
+     0.0569
+    ],
+    "letter U": [
+     0.0442,
+     0.0267,
+     0.0625
+    ],
+    "unfinished": [
+     0.0056,
+     0.0014,
+     0.0112
+    ],
+    "repeats the default": [
+     0.5049,
+     0.4466,
+     0.5674
+    ],
+    "leading visual kind, share of all seeds": [
+     0.5162,
+     0.4614,
+     0.5745
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.3493,
+     0.2918,
+     0.4057
+    ],
+    "rare kinds, share of all seeds": [
+     0.033,
+     0.0147,
+     0.0548
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.8097,
+     0.7542,
+     0.861
+    ],
+    "valid visual kinds after 2 seeds": [
+     1.252,
+     1.1639,
+     1.336
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.8447,
+     1.6823,
+     2.0066
+    ],
+    "valid visual kinds after 8 seeds": [
+     2.5654,
+     2.2837,
+     2.8556
+    ],
+    "valid visual kinds after 16 seeds": [
+     3.3708,
+     2.9323,
+     3.8202
+    ],
+    "prompt kept": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": [
+     0.1903,
+     0.139,
+     0.2458
+    ],
+    "longer than four tokens": [
+     0.073,
+     0.0407,
+     0.1096
+    ]
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": [
+     2.3075,
+     2.0565,
+     2.552
+    ],
+    "effective valid identities": [
+     2.4015,
+     2.1441,
+     2.6486
+    ],
+    "different texts": [
+     5.0449,
+     4.6404,
+     5.4494
+    ],
+    "different valid identities": [
+     3.1124,
+     2.7978,
+     3.4157
+    ],
+    "different valid visual kinds": [
+     2.9663,
+     2.6517,
+     3.2809
+    ],
+    "valid": [
+     0.7886,
+     0.7289,
+     0.8427
+    ],
+    "letter G": [
+     0.1117,
+     0.0695,
+     0.1594
+    ],
+    "letter C": [
+     0.0253,
+     0.0056,
+     0.0534
+    ],
+    "letter W": [
+     0.0414,
+     0.019,
+     0.0688
+    ],
+    "letter U": [
+     0.033,
+     0.0154,
+     0.0527
+    ],
+    "unfinished": [
+     0.0098,
+     0.0,
+     0.0253
+    ],
+    "repeats the default": [
+     0.5463,
+     0.4923,
+     0.6025
+    ],
+    "leading visual kind, share of all seeds": [
+     0.5337,
+     0.4775,
+     0.5906
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.3117,
+     0.2593,
+     0.3641
+    ],
+    "rare kinds, share of all seeds": [
+     0.0183,
+     0.0056,
+     0.0351
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.7886,
+     0.7289,
+     0.8427
+    ],
+    "valid visual kinds after 2 seeds": [
+     1.1954,
+     1.101,
+     1.2817
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.6992,
+     1.5511,
+     1.8453
+    ],
+    "valid visual kinds after 8 seeds": [
+     2.2919,
+     2.0644,
+     2.5109
+    ],
+    "valid visual kinds after 16 seeds": [
+     2.9663,
+     2.6517,
+     3.2809
+    ],
+    "prompt kept": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": [
+     0.2114,
+     0.1573,
+     0.2711
+    ],
+    "longer than four tokens": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": [
+     1.0053,
+     0.6887,
+     1.3583
+    ],
+    "effective valid identities": [
+     1.149,
+     0.7815,
+     1.5615
+    ],
+    "different texts": [
+     2.6292,
+     2.0787,
+     3.2584
+    ],
+    "different valid identities": [
+     1.382,
+     0.9326,
+     1.8764
+    ],
+    "different valid visual kinds": [
+     1.2247,
+     0.8427,
+     1.6517
+    ],
+    "valid": [
+     0.3532,
+     0.2626,
+     0.4481
+    ],
+    "letter G": [
+     0.0421,
+     0.0112,
+     0.0822
+    ],
+    "letter C": [
+     0.0147,
+     0.0014,
+     0.04
+    ],
+    "letter W": [
+     0.0091,
+     0.0,
+     0.0232
+    ],
+    "letter U": [
+     0.0021,
+     0.0,
+     0.0056
+    ],
+    "unfinished": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "repeats the default": [
+     0.2402,
+     0.1692,
+     0.316
+    ],
+    "leading visual kind, share of all seeds": [
+     0.2514,
+     0.1798,
+     0.3273
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.1236,
+     0.0772,
+     0.1743
+    ],
+    "rare kinds, share of all seeds": [
+     0.0253,
+     0.0084,
+     0.0471
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.3532,
+     0.2626,
+     0.4481
+    ],
+    "valid visual kinds after 2 seeds": [
+     0.5061,
+     0.3762,
+     0.6421
+    ],
+    "valid visual kinds after 4 seeds": [
+     0.7062,
+     0.5111,
+     0.9101
+    ],
+    "valid visual kinds after 8 seeds": [
+     0.9467,
+     0.666,
+     1.2534
+    ],
+    "valid visual kinds after 16 seeds": [
+     1.2247,
+     0.8427,
+     1.6517
+    ],
+    "prompt kept": [
+     0.5787,
+     0.4761,
+     0.677
+    ],
+    "invalid": [
+     0.0681,
+     0.0281,
+     0.1152
+    ],
+    "longer than four tokens": [
+     0.0442,
+     0.0162,
+     0.0794
+    ]
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": [
+     2.7339,
+     2.3744,
+     3.1088
+    ],
+    "effective valid identities": [
+     3.0743,
+     2.6532,
+     3.5161
+    ],
+    "different texts": [
+     5.6854,
+     4.9775,
+     6.3933
+    ],
+    "different valid identities": [
+     3.7416,
+     3.236,
+     4.2697
+    ],
+    "different valid visual kinds": [
+     3.3483,
+     2.8986,
+     3.809
+    ],
+    "valid": [
+     0.8237,
+     0.7669,
+     0.8757
+    ],
+    "letter G": [
+     0.0779,
+     0.0435,
+     0.1215
+    ],
+    "letter C": [
+     0.019,
+     0.0035,
+     0.0449
+    ],
+    "letter W": [
+     0.019,
+     0.0063,
+     0.0351
+    ],
+    "letter U": [
+     0.0154,
+     0.0056,
+     0.0267
+    ],
+    "unfinished": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "repeats the default": [
+     0.5014,
+     0.4396,
+     0.5646
+    ],
+    "leading visual kind, share of all seeds": [
+     0.5267,
+     0.4705,
+     0.585
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.362,
+     0.3019,
+     0.4238
+    ],
+    "rare kinds, share of all seeds": [
+     0.04,
+     0.0183,
+     0.0667
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.8237,
+     0.7669,
+     0.8757
+    ],
+    "valid visual kinds after 2 seeds": [
+     1.2643,
+     1.1715,
+     1.3548
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.8459,
+     1.6717,
+     2.0193
+    ],
+    "valid visual kinds after 8 seeds": [
+     2.5502,
+     2.2572,
+     2.8563
+    ],
+    "valid visual kinds after 16 seeds": [
+     3.3483,
+     2.8986,
+     3.809
+    ],
+    "prompt kept": [
+     0.0449,
+     0.0197,
+     0.0766
+    ],
+    "invalid": [
+     0.1313,
+     0.0871,
+     0.1819
+    ],
+    "longer than four tokens": [
+     0.0751,
+     0.0428,
+     0.1124
+    ]
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": [
+     2.3844,
+     2.0622,
+     2.7168
+    ],
+    "effective valid identities": [
+     2.5805,
+     2.2245,
+     2.9605
+    ],
+    "different texts": [
+     4.0787,
+     3.573,
+     4.6067
+    ],
+    "different valid identities": [
+     3.0899,
+     2.6629,
+     3.5506
+    ],
+    "different valid visual kinds": [
+     2.8652,
+     2.4607,
+     3.2921
+    ],
+    "valid": [
+     0.8279,
+     0.7661,
+     0.882
+    ],
+    "letter G": [
+     0.0878,
+     0.0491,
+     0.1369
+    ],
+    "letter C": [
+     0.0211,
+     0.0042,
+     0.0492
+    ],
+    "letter W": [
+     0.019,
+     0.0049,
+     0.0372
+    ],
+    "letter U": [
+     0.0077,
+     0.0007,
+     0.0176
+    ],
+    "unfinished": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "repeats the default": [
+     0.573,
+     0.5119,
+     0.6313
+    ],
+    "leading visual kind, share of all seeds": [
+     0.5597,
+     0.5,
+     0.6201
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.3371,
+     0.2773,
+     0.3989
+    ],
+    "rare kinds, share of all seeds": [
+     0.0407,
+     0.019,
+     0.0667
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.8279,
+     0.7661,
+     0.882
+    ],
+    "valid visual kinds after 2 seeds": [
+     1.2317,
+     1.1347,
+     1.326
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.7343,
+     1.5641,
+     1.9064
+    ],
+    "valid visual kinds after 8 seeds": [
+     2.2971,
+     2.0225,
+     2.5761
+    ],
+    "valid visual kinds after 16 seeds": [
+     2.8652,
+     2.4607,
+     3.2921
+    ],
+    "prompt kept": [
+     0.0365,
+     0.0105,
+     0.0709
+    ],
+    "invalid": [
+     0.1355,
+     0.0892,
+     0.1882
+    ],
+    "longer than four tokens": [
+     0.0779,
+     0.0414,
+     0.1194
+    ]
+   }
+  },
+  "fixed": {
+   "first token, T 2": {
+    "effective valid visual kinds": [
+     1.1527,
+     0.9377,
+     1.3838
+    ],
+    "effective valid identities": [
+     1.3288,
+     1.0023,
+     1.7246
+    ],
+    "different texts": [
+     3.75,
+     2.55,
+     5.1
+    ],
+    "different valid identities": [
+     1.45,
+     1.05,
+     1.9
+    ],
+    "different valid visual kinds": [
+     1.2,
+     0.95,
+     1.5
+    ],
+    "valid": [
+     0.7125,
+     0.5656,
+     0.85
+    ],
+    "letter G": [
+     0.0094,
+     0.0,
+     0.0281
+    ],
+    "letter C": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "letter W": [
+     0.1187,
+     0.0312,
+     0.2406
+    ],
+    "letter U": [
+     0.1594,
+     0.0625,
+     0.275
+    ],
+    "unfinished": [
+     0.0813,
+     0.0,
+     0.1969
+    ],
+    "repeats the default": [
+     0.7406,
+     0.6062,
+     0.8626
+    ],
+    "leading visual kind, share of all seeds": [
+     0.6656,
+     0.5125,
+     0.8156
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.0471,
+     0.0096,
+     0.0996
+    ],
+    "rare kinds, share of all seeds": [
+     0.0063,
+     0.0,
+     0.0187
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.7125,
+     0.5656,
+     0.85
+    ],
+    "valid visual kinds after 2 seeds": [
+     0.8662,
+     0.7242,
+     0.9892
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.0289,
+     0.861,
+     1.1901
+    ],
+    "valid visual kinds after 8 seeds": [
+     1.1485,
+     0.9381,
+     1.369
+    ],
+    "valid visual kinds after 16 seeds": [
+     1.2,
+     0.95,
+     1.5
+    ],
+    "prompt kept": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": [
+     0.2875,
+     0.15,
+     0.4344
+    ],
+    "longer than four tokens": [
+     0.1812,
+     0.0656,
+     0.3219
+    ]
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": [
+     1.1874,
+     1.0377,
+     1.3816
+    ],
+    "effective valid identities": [
+     1.391,
+     1.1147,
+     1.7267
+    ],
+    "different texts": [
+     4.35,
+     2.95,
+     5.9
+    ],
+    "different valid identities": [
+     1.55,
+     1.15,
+     2.0
+    ],
+    "different valid visual kinds": [
+     1.25,
+     1.05,
+     1.5
+    ],
+    "valid": [
+     0.7562,
+     0.6375,
+     0.8688
+    ],
+    "letter G": [
+     0.0031,
+     0.0,
+     0.0094
+    ],
+    "letter C": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "letter W": [
+     0.0906,
+     0.025,
+     0.1719
+    ],
+    "letter U": [
+     0.15,
+     0.0656,
+     0.2531
+    ],
+    "unfinished": [
+     0.0688,
+     0.0,
+     0.175
+    ],
+    "repeats the default": [
+     0.7219,
+     0.5813,
+     0.8531
+    ],
+    "leading visual kind, share of all seeds": [
+     0.7156,
+     0.5906,
+     0.8375
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.0454,
+     0.0075,
+     0.0958
+    ],
+    "rare kinds, share of all seeds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.7562,
+     0.6375,
+     0.8688
+    ],
+    "valid visual kinds after 2 seeds": [
+     0.9262,
+     0.8279,
+     1.0121
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.0846,
+     0.9735,
+     1.2132
+    ],
+    "valid visual kinds after 8 seeds": [
+     1.1954,
+     1.0335,
+     1.3971
+    ],
+    "valid visual kinds after 16 seeds": [
+     1.25,
+     1.05,
+     1.5
+    ],
+    "prompt kept": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": [
+     0.2437,
+     0.1313,
+     0.3625
+    ],
+    "longer than four tokens": [
+     0.2094,
+     0.0906,
+     0.3469
+    ]
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": [
+     1.2052,
+     1.0377,
+     1.4103
+    ],
+    "effective valid identities": [
+     1.5434,
+     1.1552,
+     2.0167
+    ],
+    "different texts": [
+     4.9,
+     3.3,
+     6.7
+    ],
+    "different valid identities": [
+     1.7,
+     1.25,
+     2.3
+    ],
+    "different valid visual kinds": [
+     1.25,
+     1.05,
+     1.5
+    ],
+    "valid": [
+     0.7344,
+     0.6155,
+     0.8531
+    ],
+    "letter G": [
+     0.0063,
+     0.0,
+     0.0187
+    ],
+    "letter C": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "letter W": [
+     0.1,
+     0.0344,
+     0.1782
+    ],
+    "letter U": [
+     0.1594,
+     0.075,
+     0.2531
+    ],
+    "unfinished": [
+     0.0531,
+     0.0,
+     0.1406
+    ],
+    "repeats the default": [
+     0.6719,
+     0.5219,
+     0.8156
+    ],
+    "leading visual kind, share of all seeds": [
+     0.6875,
+     0.5594,
+     0.8187
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.0471,
+     0.0075,
+     0.0992
+    ],
+    "rare kinds, share of all seeds": [
+     0.0063,
+     0.0,
+     0.0187
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.7344,
+     0.6155,
+     0.8531
+    ],
+    "valid visual kinds after 2 seeds": [
+     0.9129,
+     0.8229,
+     1.0008
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.0914,
+     0.9808,
+     1.2239
+    ],
+    "valid visual kinds after 8 seeds": [
+     1.2082,
+     1.0429,
+     1.419
+    ],
+    "valid visual kinds after 16 seeds": [
+     1.25,
+     1.05,
+     1.5
+    ],
+    "prompt kept": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": [
+     0.2656,
+     0.1469,
+     0.3845
+    ],
+    "longer than four tokens": [
+     0.2344,
+     0.1187,
+     0.3688
+    ]
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": [
+     1.2052,
+     1.0377,
+     1.4103
+    ],
+    "effective valid identities": [
+     1.5596,
+     1.1552,
+     2.0569
+    ],
+    "different texts": [
+     4.7,
+     3.2,
+     6.4
+    ],
+    "different valid identities": [
+     1.7,
+     1.25,
+     2.3
+    ],
+    "different valid visual kinds": [
+     1.25,
+     1.05,
+     1.5
+    ],
+    "valid": [
+     0.7312,
+     0.6094,
+     0.8531
+    ],
+    "letter G": [
+     0.0063,
+     0.0,
+     0.0187
+    ],
+    "letter C": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "letter W": [
+     0.1031,
+     0.0344,
+     0.1875
+    ],
+    "letter U": [
+     0.1594,
+     0.075,
+     0.2531
+    ],
+    "unfinished": [
+     0.0656,
+     0.0031,
+     0.1562
+    ],
+    "repeats the default": [
+     0.6813,
+     0.5344,
+     0.825
+    ],
+    "leading visual kind, share of all seeds": [
+     0.6844,
+     0.5531,
+     0.8156
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.0471,
+     0.0075,
+     0.0992
+    ],
+    "rare kinds, share of all seeds": [
+     0.0063,
+     0.0,
+     0.0187
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.7312,
+     0.6094,
+     0.8531
+    ],
+    "valid visual kinds after 2 seeds": [
+     0.9075,
+     0.8167,
+     0.9967
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.0899,
+     0.9795,
+     1.2218
+    ],
+    "valid visual kinds after 8 seeds": [
+     1.2082,
+     1.0429,
+     1.419
+    ],
+    "valid visual kinds after 16 seeds": [
+     1.25,
+     1.05,
+     1.5
+    ],
+    "prompt kept": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": [
+     0.2687,
+     0.1469,
+     0.3906
+    ],
+    "longer than four tokens": [
+     0.2188,
+     0.1,
+     0.3563
+    ]
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": [
+     0.1,
+     0.0,
+     0.25
+    ],
+    "effective valid identities": [
+     0.1,
+     0.0,
+     0.25
+    ],
+    "different texts": [
+     1.15,
+     1.0,
+     1.4
+    ],
+    "different valid identities": [
+     0.1,
+     0.0,
+     0.25
+    ],
+    "different valid visual kinds": [
+     0.1,
+     0.0,
+     0.25
+    ],
+    "valid": [
+     0.0656,
+     0.0,
+     0.1812
+    ],
+    "letter G": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "letter C": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "letter W": [
+     0.0344,
+     0.0,
+     0.1031
+    ],
+    "letter U": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unfinished": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "repeats the default": [
+     0.0844,
+     0.0,
+     0.2188
+    ],
+    "leading visual kind, share of all seeds": [
+     0.0656,
+     0.0,
+     0.1812
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rare kinds, share of all seeds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.0656,
+     0.0,
+     0.1812
+    ],
+    "valid visual kinds after 2 seeds": [
+     0.0771,
+     0.0,
+     0.2
+    ],
+    "valid visual kinds after 4 seeds": [
+     0.0909,
+     0.0,
+     0.2319
+    ],
+    "valid visual kinds after 8 seeds": [
+     0.0994,
+     0.0,
+     0.2487
+    ],
+    "valid visual kinds after 16 seeds": [
+     0.1,
+     0.0,
+     0.25
+    ],
+    "prompt kept": [
+     0.9,
+     0.75,
+     1.0
+    ],
+    "invalid": [
+     0.0344,
+     0.0,
+     0.1031
+    ],
+    "longer than four tokens": [
+     0.1,
+     0.0,
+     0.25
+    ]
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": [
+     1.2102,
+     1.0377,
+     1.4236
+    ],
+    "effective valid identities": [
+     1.4609,
+     1.1099,
+     1.8827
+    ],
+    "different texts": [
+     3.5,
+     2.4488,
+     4.8
+    ],
+    "different valid identities": [
+     1.55,
+     1.15,
+     2.05
+    ],
+    "different valid visual kinds": [
+     1.25,
+     1.05,
+     1.5
+    ],
+    "valid": [
+     0.8781,
+     0.7906,
+     0.9531
+    ],
+    "letter G": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "letter C": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "letter W": [
+     0.0594,
+     0.0031,
+     0.1437
+    ],
+    "letter U": [
+     0.0219,
+     0.0,
+     0.0563
+    ],
+    "unfinished": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "repeats the default": [
+     0.6781,
+     0.4969,
+     0.8406
+    ],
+    "leading visual kind, share of all seeds": [
+     0.8156,
+     0.7094,
+     0.9125
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.0767,
+     0.0167,
+     0.1542
+    ],
+    "rare kinds, share of all seeds": [
+     0.0125,
+     0.0,
+     0.0375
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.8781,
+     0.7906,
+     0.9531
+    ],
+    "valid visual kinds after 2 seeds": [
+     1.0312,
+     0.9421,
+     1.1237
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.1579,
+     1.0214,
+     1.3292
+    ],
+    "valid visual kinds after 8 seeds": [
+     1.2324,
+     1.0474,
+     1.466
+    ],
+    "valid visual kinds after 16 seeds": [
+     1.25,
+     1.05,
+     1.5
+    ],
+    "prompt kept": [
+     0.0406,
+     0.0094,
+     0.0813
+    ],
+    "invalid": [
+     0.0813,
+     0.0125,
+     0.1688
+    ],
+    "longer than four tokens": [
+     0.2344,
+     0.1,
+     0.3844
+    ]
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": [
+     1.1658,
+     0.9463,
+     1.4121
+    ],
+    "effective valid identities": [
+     1.2985,
+     0.9755,
+     1.715
+    ],
+    "different texts": [
+     2.85,
+     2.05,
+     3.8
+    ],
+    "different valid identities": [
+     1.35,
+     1.0,
+     1.8
+    ],
+    "different valid visual kinds": [
+     1.2,
+     0.95,
+     1.5
+    ],
+    "valid": [
+     0.8406,
+     0.7156,
+     0.9375
+    ],
+    "letter G": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "letter C": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "letter W": [
+     0.0656,
+     0.0,
+     0.1781
+    ],
+    "letter U": [
+     0.0156,
+     0.0,
+     0.0406
+    ],
+    "unfinished": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "repeats the default": [
+     0.7,
+     0.5156,
+     0.8625
+    ],
+    "leading visual kind, share of all seeds": [
+     0.775,
+     0.6469,
+     0.8875
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.0813,
+     0.02,
+     0.1625
+    ],
+    "rare kinds, share of all seeds": [
+     0.0094,
+     0.0,
+     0.0281
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.8406,
+     0.7156,
+     0.9375
+    ],
+    "valid visual kinds after 2 seeds": [
+     0.9971,
+     0.8525,
+     1.1192
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.1169,
+     0.9264,
+     1.3124
+    ],
+    "valid visual kinds after 8 seeds": [
+     1.1834,
+     0.9479,
+     1.4384
+    ],
+    "valid visual kinds after 16 seeds": [
+     1.2,
+     0.95,
+     1.5
+    ],
+    "prompt kept": [
+     0.0781,
+     0.0187,
+     0.1562
+    ],
+    "invalid": [
+     0.0813,
+     0.0125,
+     0.1938
+    ],
+    "longer than four tokens": [
+     0.1812,
+     0.0594,
+     0.325
+    ]
+   }
+  },
+  "open": {
+   "first token, T 2": {
+    "effective valid visual kinds": [
+     1.9494,
+     1.4384,
+     2.4757
+    ],
+    "effective valid identities": [
+     2.011,
+     1.4634,
+     2.5846
+    ],
+    "different texts": [
+     3.95,
+     2.75,
+     5.35
+    ],
+    "different valid identities": [
+     2.25,
+     1.6,
+     2.9013
+    ],
+    "different valid visual kinds": [
+     2.15,
+     1.55,
+     2.75
+    ],
+    "valid": [
+     0.7344,
+     0.5655,
+     0.8875
+    ],
+    "letter G": [
+     0.0094,
+     0.0,
+     0.025
+    ],
+    "letter C": [
+     0.1938,
+     0.0625,
+     0.3531
+    ],
+    "letter W": [
+     0.025,
+     0.0031,
+     0.0594
+    ],
+    "letter U": [
+     0.0375,
+     0.0125,
+     0.0688
+    ],
+    "unfinished": [
+     0.0063,
+     0.0,
+     0.0187
+    ],
+    "repeats the default": [
+     0.5875,
+     0.4344,
+     0.7406
+    ],
+    "leading visual kind, share of all seeds": [
+     0.5344,
+     0.375,
+     0.6969
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.23,
+     0.1158,
+     0.35
+    ],
+    "rare kinds, share of all seeds": [
+     0.0156,
+     0.0,
+     0.0469
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.7344,
+     0.5655,
+     0.8875
+    ],
+    "valid visual kinds after 2 seeds": [
+     1.0296,
+     0.802,
+     1.2433
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.4075,
+     1.0705,
+     1.7568
+    ],
+    "valid visual kinds after 8 seeds": [
+     1.8212,
+     1.3537,
+     2.3253
+    ],
+    "valid visual kinds after 16 seeds": [
+     2.15,
+     1.55,
+     2.75
+    ],
+    "prompt kept": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": [
+     0.2656,
+     0.1125,
+     0.4345
+    ],
+    "longer than four tokens": [
+     0.0219,
+     0.0,
+     0.05
+    ]
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": [
+     2.1286,
+     1.587,
+     2.7098
+    ],
+    "effective valid identities": [
+     2.253,
+     1.6475,
+     2.9064
+    ],
+    "different texts": [
+     5.05,
+     3.7,
+     6.5
+    ],
+    "different valid identities": [
+     2.7,
+     1.95,
+     3.5
+    ],
+    "different valid visual kinds": [
+     2.5,
+     1.85,
+     3.2
+    ],
+    "valid": [
+     0.7312,
+     0.5656,
+     0.8813
+    ],
+    "letter G": [
+     0.0063,
+     0.0,
+     0.0156
+    ],
+    "letter C": [
+     0.2094,
+     0.0813,
+     0.3594
+    ],
+    "letter W": [
+     0.0187,
+     0.0,
+     0.0469
+    ],
+    "letter U": [
+     0.0344,
+     0.0063,
+     0.0688
+    ],
+    "unfinished": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "repeats the default": [
+     0.5437,
+     0.4,
+     0.6844
+    ],
+    "leading visual kind, share of all seeds": [
+     0.5094,
+     0.3656,
+     0.65
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.2754,
+     0.16,
+     0.3987
+    ],
+    "rare kinds, share of all seeds": [
+     0.0219,
+     0.0031,
+     0.0469
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.7312,
+     0.5656,
+     0.8813
+    ],
+    "valid visual kinds after 2 seeds": [
+     1.0771,
+     0.8421,
+     1.3004
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.5154,
+     1.159,
+     1.8711
+    ],
+    "valid visual kinds after 8 seeds": [
+     2.0175,
+     1.5009,
+     2.5571
+    ],
+    "valid visual kinds after 16 seeds": [
+     2.5,
+     1.85,
+     3.2
+    ],
+    "prompt kept": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": [
+     0.2687,
+     0.1187,
+     0.4344
+    ],
+    "longer than four tokens": [
+     0.0312,
+     0.0,
+     0.0813
+    ]
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": [
+     2.4314,
+     1.7912,
+     3.1063
+    ],
+    "effective valid identities": [
+     2.6113,
+     1.9248,
+     3.3378
+    ],
+    "different texts": [
+     5.75,
+     4.25,
+     7.3013
+    ],
+    "different valid identities": [
+     3.0,
+     2.2,
+     3.85
+    ],
+    "different valid visual kinds": [
+     2.75,
+     2.0,
+     3.55
+    ],
+    "valid": [
+     0.7125,
+     0.5469,
+     0.8625
+    ],
+    "letter G": [
+     0.0156,
+     0.0,
+     0.0375
+    ],
+    "letter C": [
+     0.2031,
+     0.0781,
+     0.3563
+    ],
+    "letter W": [
+     0.0281,
+     0.0031,
+     0.0594
+    ],
+    "letter U": [
+     0.0406,
+     0.0094,
+     0.0813
+    ],
+    "unfinished": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "repeats the default": [
+     0.4688,
+     0.3312,
+     0.6125
+    ],
+    "leading visual kind, share of all seeds": [
+     0.4469,
+     0.3094,
+     0.5875
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.3054,
+     0.1846,
+     0.4275
+    ],
+    "rare kinds, share of all seeds": [
+     0.025,
+     0.0063,
+     0.05
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.7125,
+     0.5469,
+     0.8625
+    ],
+    "valid visual kinds after 2 seeds": [
+     1.0992,
+     0.8575,
+     1.3346
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.6183,
+     1.2305,
+     2.0071
+    ],
+    "valid visual kinds after 8 seeds": [
+     2.2117,
+     1.6432,
+     2.799
+    ],
+    "valid visual kinds after 16 seeds": [
+     2.75,
+     2.0,
+     3.55
+    ],
+    "prompt kept": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": [
+     0.2875,
+     0.1375,
+     0.4531
+    ],
+    "longer than four tokens": [
+     0.0437,
+     0.0031,
+     0.1031
+    ]
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": [
+     2.3227,
+     1.7348,
+     2.9472
+    ],
+    "effective valid identities": [
+     2.4842,
+     1.849,
+     3.1699
+    ],
+    "different texts": [
+     5.35,
+     3.9,
+     6.9
+    ],
+    "different valid identities": [
+     2.85,
+     2.1,
+     3.6
+    ],
+    "different valid visual kinds": [
+     2.65,
+     1.95,
+     3.4
+    ],
+    "valid": [
+     0.725,
+     0.5625,
+     0.875
+    ],
+    "letter G": [
+     0.0156,
+     0.0,
+     0.0375
+    ],
+    "letter C": [
+     0.2,
+     0.0719,
+     0.3532
+    ],
+    "letter W": [
+     0.0219,
+     0.0,
+     0.0531
+    ],
+    "letter U": [
+     0.0375,
+     0.0063,
+     0.0781
+    ],
+    "unfinished": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "repeats the default": [
+     0.5062,
+     0.3656,
+     0.6531
+    ],
+    "leading visual kind, share of all seeds": [
+     0.4781,
+     0.3343,
+     0.625
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.2888,
+     0.1696,
+     0.4163
+    ],
+    "rare kinds, share of all seeds": [
+     0.025,
+     0.0031,
+     0.0563
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.725,
+     0.5625,
+     0.875
+    ],
+    "valid visual kinds after 2 seeds": [
+     1.0887,
+     0.8524,
+     1.3163
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.5713,
+     1.2026,
+     1.9425
+    ],
+    "valid visual kinds after 8 seeds": [
+     2.1269,
+     1.598,
+     2.6836
+    ],
+    "valid visual kinds after 16 seeds": [
+     2.65,
+     1.95,
+     3.4
+    ],
+    "prompt kept": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": [
+     0.275,
+     0.125,
+     0.4375
+    ],
+    "longer than four tokens": [
+     0.0187,
+     0.0,
+     0.05
+    ]
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": [
+     1.3488,
+     0.5802,
+     2.2219
+    ],
+    "effective valid identities": [
+     1.4662,
+     0.6236,
+     2.4029
+    ],
+    "different texts": [
+     2.65,
+     1.6,
+     3.85
+    ],
+    "different valid identities": [
+     1.7,
+     0.7488,
+     2.8
+    ],
+    "different valid visual kinds": [
+     1.55,
+     0.65,
+     2.55
+    ],
+    "valid": [
+     0.4313,
+     0.2344,
+     0.6344
+    ],
+    "letter G": [
+     0.0031,
+     0.0,
+     0.0094
+    ],
+    "letter C": [
+     0.0063,
+     0.0,
+     0.0156
+    ],
+    "letter W": [
+     0.0031,
+     0.0,
+     0.0094
+    ],
+    "letter U": [
+     0.0063,
+     0.0,
+     0.0187
+    ],
+    "unfinished": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "repeats the default": [
+     0.2531,
+     0.1062,
+     0.4219
+    ],
+    "leading visual kind, share of all seeds": [
+     0.2687,
+     0.1187,
+     0.4375
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.1921,
+     0.0679,
+     0.3287
+    ],
+    "rare kinds, share of all seeds": [
+     0.0094,
+     0.0,
+     0.025
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.4313,
+     0.2344,
+     0.6344
+    ],
+    "valid visual kinds after 2 seeds": [
+     0.6408,
+     0.3304,
+     0.9608
+    ],
+    "valid visual kinds after 4 seeds": [
+     0.9327,
+     0.4501,
+     1.4489
+    ],
+    "valid visual kinds after 8 seeds": [
+     1.2685,
+     0.5664,
+     2.0548
+    ],
+    "valid visual kinds after 16 seeds": [
+     1.55,
+     0.65,
+     2.55
+    ],
+    "prompt kept": [
+     0.55,
+     0.35,
+     0.75
+    ],
+    "invalid": [
+     0.0187,
+     0.0031,
+     0.0406
+    ],
+    "longer than four tokens": [
+     0.0094,
+     0.0,
+     0.0281
+    ]
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": [
+     2.5084,
+     1.7947,
+     3.2589
+    ],
+    "effective valid identities": [
+     2.7457,
+     1.953,
+     3.5996
+    ],
+    "different texts": [
+     5.05,
+     3.7488,
+     6.5
+    ],
+    "different valid identities": [
+     3.15,
+     2.25,
+     4.1
+    ],
+    "different valid visual kinds": [
+     2.85,
+     2.05,
+     3.7
+    ],
+    "valid": [
+     0.75,
+     0.5906,
+     0.8875
+    ],
+    "letter G": [
+     0.0156,
+     0.0,
+     0.0375
+    ],
+    "letter C": [
+     0.1344,
+     0.0344,
+     0.2625
+    ],
+    "letter W": [
+     0.0281,
+     0.0031,
+     0.0688
+    ],
+    "letter U": [
+     0.0125,
+     0.0,
+     0.0281
+    ],
+    "unfinished": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "repeats the default": [
+     0.4625,
+     0.3187,
+     0.6125
+    ],
+    "leading visual kind, share of all seeds": [
+     0.4688,
+     0.3344,
+     0.6031
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.3308,
+     0.2038,
+     0.4604
+    ],
+    "rare kinds, share of all seeds": [
+     0.0312,
+     0.0031,
+     0.075
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.75,
+     0.5906,
+     0.8875
+    ],
+    "valid visual kinds after 2 seeds": [
+     1.1579,
+     0.9183,
+     1.3842
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.7012,
+     1.3117,
+     2.0954
+    ],
+    "valid visual kinds after 8 seeds": [
+     2.3146,
+     1.7171,
+     2.9447
+    ],
+    "valid visual kinds after 16 seeds": [
+     2.85,
+     2.05,
+     3.7
+    ],
+    "prompt kept": [
+     0.0594,
+     0.0,
+     0.1688
+    ],
+    "invalid": [
+     0.1906,
+     0.0781,
+     0.3281
+    ],
+    "longer than four tokens": [
+     0.0375,
+     0.0,
+     0.0844
+    ]
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": [
+     2.0527,
+     1.4235,
+     2.7534
+    ],
+    "effective valid identities": [
+     2.1143,
+     1.4602,
+     2.8443
+    ],
+    "different texts": [
+     3.55,
+     2.45,
+     5.0
+    ],
+    "different valid identities": [
+     2.35,
+     1.6,
+     3.15
+    ],
+    "different valid visual kinds": [
+     2.25,
+     1.55,
+     3.0
+    ],
+    "valid": [
+     0.7625,
+     0.6031,
+     0.9031
+    ],
+    "letter G": [
+     0.0094,
+     0.0,
+     0.025
+    ],
+    "letter C": [
+     0.1187,
+     0.0187,
+     0.25
+    ],
+    "letter W": [
+     0.0375,
+     0.0031,
+     0.0938
+    ],
+    "letter U": [
+     0.0125,
+     0.0,
+     0.0281
+    ],
+    "unfinished": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "repeats the default": [
+     0.5656,
+     0.4031,
+     0.7281
+    ],
+    "leading visual kind, share of all seeds": [
+     0.5531,
+     0.4,
+     0.7063
+    ],
+    "two seeds, two different valid visual kinds": [
+     0.2487,
+     0.1279,
+     0.3754
+    ],
+    "rare kinds, share of all seeds": [
+     0.0187,
+     0.0,
+     0.0563
+    ],
+    "different valid visual kinds from first tokens of rank 4 and lower": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "valid visual kinds after 1 seeds": [
+     0.7625,
+     0.6031,
+     0.9031
+    ],
+    "valid visual kinds after 2 seeds": [
+     1.0737,
+     0.8466,
+     1.2892
+    ],
+    "valid visual kinds after 4 seeds": [
+     1.4644,
+     1.1167,
+     1.8287
+    ],
+    "valid visual kinds after 8 seeds": [
+     1.8846,
+     1.3713,
+     2.4122
+    ],
+    "valid visual kinds after 16 seeds": [
+     2.25,
+     1.55,
+     3.0
+    ],
+    "prompt kept": [
+     0.0594,
+     0.0,
+     0.1656
+    ],
+    "invalid": [
+     0.1781,
+     0.0625,
+     0.3187
+    ],
+    "longer than four tokens": [
+     0.025,
+     0.0,
+     0.0688
+    ]
+   }
+  }
+ },
+ "again, each category alone": {
+  "first token, T 2": 0.9635,
+  "every token, T 1.5": 0.9609,
+  "every token, T 2": 0.9401,
+  "falling, T 2 to 1": 0.9531
+ },
+ "first token groups": {
+  "tokens inside the gate at the first step, median": 5.0,
+  "at the second step": 3.36
+ },
+ "by category": {
+  "465": {
+   "first token, T 2": {
+    "effective valid visual kinds": 4.888,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 5.592,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 6.916,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 5.853,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 3.909,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 7.1,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 7.1,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 4.888,
+    "valid": 0.938,
+    "invalid": 0.062
+   }
+  },
+  "682": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.755,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.365,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.826,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.745,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.73,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.826,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.826,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.755,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "112": {
+   "first token, T 2": {
+    "effective valid visual kinds": 6.107,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 6.089,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 6.743,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 6.743,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 3.287,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 6.42,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 6.42,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 5.853,
+    "valid": 0.938,
+    "invalid": 0.062
+   }
+  },
+  "515": {
+   "first token, T 2": {
+    "effective valid visual kinds": 4.503,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 4.745,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 4.553,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 4.553,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.992,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.417,
+    "valid": 0.562,
+    "invalid": 0.125
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.417,
+    "valid": 0.562,
+    "invalid": 0.125
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.5,
+    "invalid": 0.25
+   }
+  },
+  "35": {
+   "first token, T 2": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.062,
+    "invalid": 0.938
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.062,
+    "invalid": 0.938
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.062,
+    "invalid": 0.938
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.062,
+    "invalid": 0.938
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.062,
+    "invalid": 0.938
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   }
+  },
+  "725": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.374,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.295,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.374,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.374,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.415,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.938,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.938,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.938,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "122": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.861,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.755,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.861,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.861,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.448,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.861,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.861,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "39": {
+   "first token, T 2": {
+    "effective valid visual kinds": 4.114,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 3.364,
+    "valid": 0.5,
+    "invalid": 0.5
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 4.353,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 4.353,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.926,
+    "valid": 0.5,
+    "invalid": 0.5
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 6.586,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 4.663,
+    "valid": 0.75,
+    "invalid": 0.188
+   }
+  },
+  "135": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "390": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.263,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.589,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.375,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.375,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   }
+  },
+  "262": {
+   "first token, T 2": {
+    "effective valid visual kinds": 5.877,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 4.649,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 5.64,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 4.427,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 4.304,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 6.409,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 5.877,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "557": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.938,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.861,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.938,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.263,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 2.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.938,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "542": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.278,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "1047": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.295,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.889,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.889,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.374,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.989,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 2.889,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 2.295,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "1175": {
+   "first token, T 2": {
+    "effective valid visual kinds": 4.341,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 4.154,
+    "valid": 0.75,
+    "invalid": 0.25
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 4.166,
+    "valid": 0.562,
+    "invalid": 0.438
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 4.341,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.43,
+    "valid": 0.75,
+    "invalid": 0.25
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 4.129,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 4.216,
+    "valid": 0.812,
+    "invalid": 0.188
+   }
+  },
+  "196": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.875,
+    "invalid": 0.125
+   }
+  },
+  "584": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.417,
+    "valid": 0.562,
+    "invalid": 0.438
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.755,
+    "valid": 0.25,
+    "invalid": 0.75
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.755,
+    "valid": 0.25,
+    "invalid": 0.75
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.755,
+    "valid": 0.25,
+    "invalid": 0.75
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.0,
+    "valid": 0.25,
+    "invalid": 0.75
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.755,
+    "valid": 0.25,
+    "invalid": 0.75
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.417,
+    "valid": 0.562,
+    "invalid": 0.438
+   }
+  },
+  "998": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.971,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.673,
+    "valid": 0.75,
+    "invalid": 0.25
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 3.189,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 3.413,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 3.78,
+    "valid": 0.375,
+    "invalid": 0.625
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 3.864,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 3.864,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 2.811,
+    "valid": 0.688,
+    "invalid": 0.25
+   }
+  },
+  "1133": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.263,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.263,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.263,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.263,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "624": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.417,
+    "valid": 0.562,
+    "invalid": 0.438
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.981,
+    "valid": 0.562,
+    "invalid": 0.438
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.981,
+    "valid": 0.562,
+    "invalid": 0.438
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.981,
+    "valid": 0.562,
+    "invalid": 0.438
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.818,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.895,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.384,
+    "valid": 0.625,
+    "invalid": 0.375
+   }
+  },
+  "1005": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.755,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.755,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.755,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.755,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.276,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.755,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.755,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.755,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "547": {
+   "first token, T 2": {
+    "effective valid visual kinds": 4.389,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 4.389,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 4.389,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 4.389,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 3.061,
+    "valid": 0.75,
+    "invalid": 0.25
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 4.156,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 4.156,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "656": {
+   "first token, T 2": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   }
+  },
+  "521": {
+   "first token, T 2": {
+    "effective valid visual kinds": 3.78,
+    "valid": 0.375,
+    "invalid": 0.625
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.828,
+    "valid": 0.25,
+    "invalid": 0.75
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.0,
+    "valid": 0.25,
+    "invalid": 0.75
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.828,
+    "valid": 0.25,
+    "invalid": 0.75
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 3.596,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 2.872,
+    "valid": 0.312,
+    "invalid": 0.688
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 2.872,
+    "valid": 0.312,
+    "invalid": 0.688
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 3.864,
+    "valid": 0.438,
+    "invalid": 0.562
+   }
+  },
+  "534": {
+   "first token, T 2": {
+    "effective valid visual kinds": 3.225,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.415,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 3.225,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 3.225,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.43,
+    "valid": 0.75,
+    "invalid": 0.25
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 3.199,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 3.199,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 3.199,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "524": {
+   "first token, T 2": {
+    "effective valid visual kinds": 4.148,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.822,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 4.148,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 4.148,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 4.022,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 4.148,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 4.148,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "78": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.569,
+    "valid": 0.75,
+    "invalid": 0.25
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.625,
+    "invalid": 0.375
+   }
+  },
+  "932": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.293,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.589,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.293,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.875,
+    "invalid": 0.125
+   }
+  },
+  "595": {
+   "first token, T 2": {
+    "effective valid visual kinds": 5.187,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.984,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 3.311,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.84,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 4.803,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 3.906,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 3.906,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 5.187,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "945": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.217,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.755,
+    "valid": 0.5,
+    "invalid": 0.5
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.698,
+    "valid": 0.562,
+    "invalid": 0.438
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.698,
+    "valid": 0.562,
+    "invalid": 0.438
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.649,
+    "valid": 0.5,
+    "invalid": 0.5
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 2.23,
+    "valid": 0.625,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 2.23,
+    "valid": 0.625,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 2.136,
+    "valid": 0.875,
+    "invalid": 0.0
+   }
+  },
+  "572": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.536,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.278,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.536,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.536,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.812,
+    "invalid": 0.188
+   }
+  },
+  "1135": {
+   "first token, T 2": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   }
+  },
+  "149": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.589,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.589,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.589,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.589,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.991,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.589,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.589,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.263,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "1120": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.784,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.784,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.784,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.536,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 2.784,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "486": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.664,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "898": {
+   "first token, T 2": {
+    "effective valid visual kinds": 3.419,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 3.784,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 3.972,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 4.113,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.507,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 3.47,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 3.47,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 3.585,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "446": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.62,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.826,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.02,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.02,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.057,
+    "valid": 0.75,
+    "invalid": 0.25
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 2.02,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.62,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "1": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.745,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.6,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.6,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.6,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.697,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 2.6,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 2.745,
+    "valid": 0.938,
+    "invalid": 0.062
+   }
+  },
+  "523": {
+   "first token, T 2": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.062,
+    "invalid": 0.938
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.062,
+    "invalid": 0.938
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.062,
+    "invalid": 0.938
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 1.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.625
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.875
+   }
+  },
+  "526": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.649,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.415,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.649,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.649,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.822,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 2.649,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 2.649,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "77": {
+   "first token, T 2": {
+    "effective valid visual kinds": 4.979,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 4.107,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 4.883,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 4.883,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 4.677,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 4.883,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 5.742,
+    "valid": 0.875,
+    "invalid": 0.125
+   }
+  },
+  "797": {
+   "first token, T 2": {
+    "effective valid visual kinds": 4.353,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 3.681,
+    "valid": 0.562,
+    "invalid": 0.438
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 4.166,
+    "valid": 0.562,
+    "invalid": 0.438
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 4.166,
+    "valid": 0.562,
+    "invalid": 0.438
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.806,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 2.797,
+    "valid": 0.875,
+    "invalid": 0.062
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 2.746,
+    "valid": 0.812,
+    "invalid": 0.125
+   }
+  },
+  "370": {
+   "first token, T 2": {
+    "effective valid visual kinds": 4.211,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 3.93,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 5.361,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 5.361,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.705,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 4.649,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 4.211,
+    "valid": 0.875,
+    "invalid": 0.125
+   }
+  },
+  "824": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.263,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.263,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.263,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.263,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.25,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.25,
+    "invalid": 0.0
+   }
+  },
+  "856": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.176,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.263,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.594,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.176,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.988,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 2.594,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 2.176,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "1147": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.607,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.895,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.384,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.312,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.624,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.681,
+    "valid": 0.875,
+    "invalid": 0.125
+   }
+  },
+  "567": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.75,
+    "invalid": 0.25
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.875,
+    "invalid": 0.125
+   }
+  },
+  "978": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.926,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.276,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 3.191,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 3.191,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.832,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 3.191,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 2.926,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "299": {
+   "first token, T 2": {
+    "effective valid visual kinds": 7.56,
+    "valid": 0.75,
+    "invalid": 0.25
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 6.464,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 7.445,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 7.445,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 4.107,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 6.743,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 7.998,
+    "valid": 0.938,
+    "invalid": 0.062
+   }
+  },
+  "1057": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.263,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "581": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.607,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.356,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.607,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.607,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.332,
+    "valid": 0.75,
+    "invalid": 0.25
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.607,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.607,
+    "valid": 0.688,
+    "invalid": 0.312
+   }
+  },
+  "14": {
+   "first token, T 2": {
+    "effective valid visual kinds": 4.859,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 4.859,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 4.859,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 4.859,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 5.299,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 4.859,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 4.859,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "1051": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.25,
+    "invalid": 0.75
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.125,
+    "invalid": 0.875
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.25,
+    "invalid": 0.75
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.25,
+    "invalid": 0.75
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.188,
+    "invalid": 0.812
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.25,
+    "invalid": 0.75
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.25,
+    "invalid": 0.75
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.25,
+    "invalid": 0.75
+   }
+  },
+  "261": {
+   "first token, T 2": {
+    "effective valid visual kinds": 5.326,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 6.644,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 6.598,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 6.598,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 5.326,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 6.598,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 5.326,
+    "valid": 0.688,
+    "invalid": 0.312
+   }
+  },
+  "516": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "372": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.624,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "776": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.569,
+    "valid": 0.375,
+    "invalid": 0.625
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.6,
+    "valid": 0.438,
+    "invalid": 0.562
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.6,
+    "valid": 0.438,
+    "invalid": 0.562
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.6,
+    "valid": 0.438,
+    "invalid": 0.562
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.062,
+    "invalid": 0.938
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 2.552,
+    "valid": 0.562,
+    "invalid": 0.312
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.569,
+    "valid": 0.375,
+    "invalid": 0.625
+   }
+  },
+  "803": {
+   "first token, T 2": {
+    "effective valid visual kinds": 3.585,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.589,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 3.585,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 3.585,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.176,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 3.585,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 3.585,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "782": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.919,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.649,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.919,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.919,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.481,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.919,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.919,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.919,
+    "valid": 0.875,
+    "invalid": 0.125
+   }
+  },
+  "721": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.458,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.263,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.458,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.458,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.417,
+    "valid": 0.562,
+    "invalid": 0.438
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.458,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.458,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.458,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "544": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.96,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.96,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.528,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.96,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.458,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 2.528,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.96,
+    "valid": 0.938,
+    "invalid": 0.062
+   }
+  },
+  "553": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.507,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "573": {
+   "first token, T 2": {
+    "effective valid visual kinds": 4.312,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 4.188,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 5.329,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 5.154,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.989,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 5.329,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 4.312,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "948": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.755,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.938,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.755,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.415,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 2.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 2.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.755,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "574": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.745,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.46,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.745,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.745,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.293,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.875,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.293,
+    "valid": 0.875,
+    "invalid": 0.0
+   }
+  },
+  "532": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.263,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "570": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.984,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 3.199,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 3.199,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.839,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 4.022,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 3.199,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.984,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "514": {
+   "first token, T 2": {
+    "effective valid visual kinds": 3.596,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 3.216,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 3.596,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 3.596,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.374,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 2.455,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 2.455,
+    "valid": 0.625,
+    "invalid": 0.375
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 2.455,
+    "valid": 0.625,
+    "invalid": 0.375
+   }
+  },
+  "562": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.755,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 4.222,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 5.753,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 3.668,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.176,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 5.753,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.755,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "552": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.293,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.75,
+    "invalid": 0.25
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.332,
+    "valid": 0.75,
+    "invalid": 0.25
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.312,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.536,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.536,
+    "valid": 0.812,
+    "invalid": 0.188
+   }
+  },
+  "594": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.624,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 3.336,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 4.883,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 4.113,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.683,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 5.361,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.589,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "537": {
+   "first token, T 2": {
+    "effective valid visual kinds": 5.877,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 5.64,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 5.656,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 5.64,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 3.871,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 4.826,
+    "valid": 0.875,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 5.106,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "511": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "575": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.784,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.675,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.745,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.784,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.832,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 2.586,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 2.784,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "777": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.889,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.811,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.889,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.889,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.822,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 2.889,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 2.889,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 2.889,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "579": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.295,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.649,
+    "valid": 0.5,
+    "invalid": 0.5
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.73,
+    "valid": 0.438,
+    "invalid": 0.562
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.649,
+    "valid": 0.5,
+    "invalid": 0.5
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.649,
+    "valid": 0.312,
+    "invalid": 0.688
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.649,
+    "valid": 0.938,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.649,
+    "valid": 0.938,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.263,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "597": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.586,
+    "valid": 0.312,
+    "invalid": 0.688
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 5.299,
+    "valid": 0.5,
+    "invalid": 0.5
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 4.166,
+    "valid": 0.562,
+    "invalid": 0.438
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 4.456,
+    "valid": 0.5,
+    "invalid": 0.5
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.0,
+    "valid": 0.125,
+    "invalid": 0.875
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 4.559,
+    "valid": 0.75,
+    "invalid": 0.188
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 4.559,
+    "valid": 0.75,
+    "invalid": 0.188
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 3.586,
+    "valid": 0.438,
+    "invalid": 0.562
+   }
+  },
+  "588": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "794": {
+   "first token, T 2": {
+    "effective valid visual kinds": 4.663,
+    "valid": 0.75,
+    "invalid": 0.25
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 3.722,
+    "valid": 0.75,
+    "invalid": 0.25
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 5.467,
+    "valid": 0.75,
+    "invalid": 0.25
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 4.663,
+    "valid": 0.75,
+    "invalid": 0.25
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 3.747,
+    "valid": 0.5,
+    "invalid": 0.5
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 4.666,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 4.666,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 3.922,
+    "valid": 0.688,
+    "invalid": 0.312
+   }
+  },
+  "539": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.649,
+    "valid": 0.5,
+    "invalid": 0.5
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.73,
+    "valid": 0.438,
+    "invalid": 0.562
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.0,
+    "valid": 0.375,
+    "invalid": 0.625
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.0,
+    "valid": 0.375,
+    "invalid": 0.625
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 3.586,
+    "valid": 0.438,
+    "invalid": 0.562
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 3.596,
+    "valid": 0.625,
+    "invalid": 0.312
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 3.596,
+    "valid": 0.625,
+    "invalid": 0.312
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 2.974,
+    "valid": 0.688,
+    "invalid": 0.312
+   }
+  },
+  "569": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.675,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 3.117,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 4.118,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 4.063,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 4.674,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 4.138,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 2.675,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "563": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.649,
+    "valid": 0.5,
+    "invalid": 0.5
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.98,
+    "valid": 0.438,
+    "invalid": 0.562
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.98,
+    "valid": 0.438,
+    "invalid": 0.562
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 2.649,
+    "valid": 0.5,
+    "invalid": 0.5
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.6,
+    "valid": 0.438,
+    "invalid": 0.562
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 2.0,
+    "valid": 0.125,
+    "invalid": 0.188
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 0.062,
+    "invalid": 0.312
+   }
+  },
+  "536": {
+   "first token, T 2": {
+    "effective valid visual kinds": 8.136,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 6.679,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 7.137,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 8.136,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 3.424,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 4.413,
+    "valid": 0.812,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 3.419,
+    "valid": 0.938,
+    "invalid": 0.0
+   }
+  },
+  "210": {
+   "first token, T 2": {
+    "effective valid visual kinds": 4.436,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 4.207,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 4.826,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 5.201,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.401,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 4.826,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 4.436,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "772": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.926,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.926,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 2.363,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.926,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.926,
+    "valid": 0.688,
+    "invalid": 0.312
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.96,
+    "valid": 0.938,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.984,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "520": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.832,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 2.553,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 3.966,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 3.18,
+    "valid": 0.812,
+    "invalid": 0.188
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 3.225,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 0.0,
+    "valid": 0.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 4.532,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 2.832,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "140": {
+   "first token, T 2": {
+    "effective valid visual kinds": 5.187,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 3.494,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 4.511,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 4.511,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 4.963,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 3.397,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 3.397,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 4.022,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "513": {
+   "first token, T 2": {
+    "effective valid visual kinds": 4.674,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 6.301,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 6.301,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 6.301,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 1.919,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 6.301,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 6.301,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 4.674,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  },
+  "512": {
+   "first token, T 2": {
+    "effective valid visual kinds": 1.861,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 1.507,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 1.681,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 1.681,
+    "valid": 0.875,
+    "invalid": 0.125
+   },
+   "push x1, saved": {
+    "effective valid visual kinds": 2.773,
+    "valid": 0.938,
+    "invalid": 0.062
+   },
+   "every token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "every token, T 2, checked, always expanded": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   },
+   "first token, T 2, checked": {
+    "effective valid visual kinds": 1.0,
+    "valid": 1.0,
+    "invalid": 0.0
+   }
+  }
+ }
+}

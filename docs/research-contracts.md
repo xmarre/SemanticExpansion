@@ -29,13 +29,13 @@ Rules that the schema cannot express:
 
 ## Contract version
 
-The shared rules have a version, now 2.4. It covers the evaluation protocol, the visual label rules, these contracts, the concept lists, the schemas, the seed registry and the donor families. `semantic_expansion/contracts/manifest.json` holds their hashes.
+The shared rules have a version, now 2.11. It covers the evaluation protocol, the visual label rules, these contracts, the concept lists, the schemas, the seed registry and the donor families. `semantic_expansion/contracts/manifest.json` holds their hashes.
 
 Every new experiment plan has an `evaluation` block:
 
 ```json
 {
-  "contract": "2.4",
+  "contract": "2.11",
   "experiment": "krea2-stage-0",
   "purpose": "calibration",
   "hierarchies": ["tropical-plants"],
@@ -48,7 +48,7 @@ Every new experiment plan has an `evaluation` block:
 - The runner calls `contract.check_files()` and `contract.check_plan(plan["evaluation"])` before it loads a model. The command `python -m semantic_expansion.contract plan <file>` does the same.
 - The check stops when the plan is newer than the contract of the branch or has another major version, a shared file differs from the manifest, a seed is not registered for this purpose, a donor has no family, or a fitted name belongs to a withheld, validation or held-out concept.
 - A runner that does not call the check is not protected. A branch without `semantic_expansion/contract.py` holds an older contract and must take the current one from its base before it runs or labels anything new.
-- Change shared files only on the branch that owns them. Each change gets a new version number and a new manifest (`python -m semantic_expansion.contract write-manifest`). Other branches take the files unchanged. The minor number rises when the change only adds seeds, families or checks, or clears up a text, and older plans of the same major version stay valid. The major number rises when a rule changes the meaning of a plan or a count.
+- Change shared files only on the branch that owns them. Each change gets a new version number and a new manifest (`python -m semantic_expansion.contract write-manifest`). Other branches take the files unchanged. The minor number rises when the change only adds seeds, updates their state, adds families or checks, or clears up a text, and older plans of the same major version stay valid. The major number rises when a rule changes the meaning of a plan or a count.
 - A new experiment id in the seed registry or a new family is such a change too.
 
 ## Code layout

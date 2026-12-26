@@ -1,0 +1,5864 @@
+{
+ "code": [
+  "dde0c187c47dbe6bedb06a00f3b8ad1b519f728d",
+  false
+ ],
+ "limit in seconds, from the start of the process": 275.0,
+ "stopped": "the time limit, after 1 runs of each arm",
+ "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+ "seconds": {
+  "rows assembled": 2.0,
+  "inputs on the device": 2.5,
+  "learned memory, rate 0.0003, dropout 0.2": 25.9,
+  "linear map, rate 0.0003, dropout 0.2": 42.9,
+  "learned memory and first token, rate 0.0003, dropout 0.2": 64.2,
+  "learned memory, rate 0.0003, dropout 0.6": 87.1,
+  "linear map, rate 0.0003, dropout 0.6": 100.7,
+  "learned memory and first token, rate 0.0003, dropout 0.6": 123.6,
+  "learned memory, rate 0.001, dropout 0.2": 143.9,
+  "linear map, rate 0.001, dropout 0.2": 161.0,
+  "learned memory and first token, rate 0.001, dropout 0.2": 184.2,
+  "learned memory, rate 0.001, dropout 0.6": 204.8,
+  "linear map, rate 0.001, dropout 0.6": 222.0,
+  "learned memory and first token, rate 0.001, dropout 0.6": 242.6,
+  "networks and codes saved": 244.8,
+  "end": 246.0
+ },
+ "trainings": [
+  {
+   "arm": "learned memory",
+   "learning rate": 0.0003,
+   "dropout": 0.2,
+   "seed": 20251238,
+   "parameters": 12845576,
+   "steps": 2500,
+   "examples": 1844094,
+   "best step": 1700,
+   "best score": 0.0795,
+   "final score": 0.0786,
+   "best is the last check": false,
+   "seconds": 23.43,
+   "curve": [
+    {
+     "step": 100,
+     "right": 0.1454,
+     "right and clear": 0.0,
+     "cosine": 0.2949,
+     "length": 2.0639,
+     "score": 0.0727,
+     "loss": {
+      "own, all kinds": 2.2108,
+      "own, siblings": 1.2724,
+      "own, distance": 4.5127,
+      "own, change": 0.7569,
+      "names, all kinds": 2.1901,
+      "names, siblings": 0.8129,
+      "names, distance": 10.4363,
+      "names, change": 0.6125
+     }
+    },
+    {
+     "step": 200,
+     "right": 0.1248,
+     "right and clear": 0.0,
+     "cosine": 0.2912,
+     "length": 2.1191,
+     "score": 0.0624,
+     "loss": {
+      "own, all kinds": 2.1276,
+      "own, siblings": 1.1658,
+      "own, distance": 4.8633,
+      "own, change": 0.7286,
+      "names, all kinds": 1.9161,
+      "names, siblings": 0.654,
+      "names, distance": 11.5947,
+      "names, change": 0.5985
+     }
+    },
+    {
+     "step": 300,
+     "right": 0.1318,
+     "right and clear": 0.0,
+     "cosine": 0.3028,
+     "length": 2.0931,
+     "score": 0.0659,
+     "loss": {
+      "own, all kinds": 1.8005,
+      "own, siblings": 0.9692,
+      "own, distance": 4.7407,
+      "own, change": 0.692,
+      "names, all kinds": 1.9366,
+      "names, siblings": 0.5898,
+      "names, distance": 10.7814,
+      "names, change": 0.5835
+     }
+    },
+    {
+     "step": 400,
+     "right": 0.1373,
+     "right and clear": 0.0,
+     "cosine": 0.3017,
+     "length": 2.0074,
+     "score": 0.0687,
+     "loss": {
+      "own, all kinds": 1.6019,
+      "own, siblings": 0.8139,
+      "own, distance": 4.3357,
+      "own, change": 0.6417,
+      "names, all kinds": 2.0648,
+      "names, siblings": 0.6173,
+      "names, distance": 9.9191,
+      "names, change": 0.5836
+     }
+    },
+    {
+     "step": 500,
+     "right": 0.1379,
+     "right and clear": 0.0,
+     "cosine": 0.3066,
+     "length": 1.9787,
+     "score": 0.069,
+     "loss": {
+      "own, all kinds": 1.4529,
+      "own, siblings": 0.7252,
+      "own, distance": 4.2471,
+      "own, change": 0.6189,
+      "names, all kinds": 1.814,
+      "names, siblings": 0.5257,
+      "names, distance": 9.9768,
+      "names, change": 0.5618
+     }
+    },
+    {
+     "step": 600,
+     "right": 0.1304,
+     "right and clear": 0.0,
+     "cosine": 0.2894,
+     "length": 1.9243,
+     "score": 0.0652,
+     "loss": {
+      "own, all kinds": 1.1978,
+      "own, siblings": 0.5695,
+      "own, distance": 3.7408,
+      "own, change": 0.5816,
+      "names, all kinds": 1.7228,
+      "names, siblings": 0.5533,
+      "names, distance": 9.7151,
+      "names, change": 0.557
+     }
+    },
+    {
+     "step": 700,
+     "right": 0.1335,
+     "right and clear": 0.0,
+     "cosine": 0.3135,
+     "length": 1.8355,
+     "score": 0.0667,
+     "loss": {
+      "own, all kinds": 1.0938,
+      "own, siblings": 0.5183,
+      "own, distance": 3.6425,
+      "own, change": 0.5584,
+      "names, all kinds": 1.5544,
+      "names, siblings": 0.5474,
+      "names, distance": 8.4281,
+      "names, change": 0.5423
+     }
+    },
+    {
+     "step": 800,
+     "right": 0.1544,
+     "right and clear": 0.0,
+     "cosine": 0.3077,
+     "length": 1.7188,
+     "score": 0.0772,
+     "loss": {
+      "own, all kinds": 0.8801,
+      "own, siblings": 0.3984,
+      "own, distance": 3.0396,
+      "own, change": 0.5329,
+      "names, all kinds": 1.4439,
+      "names, siblings": 0.4582,
+      "names, distance": 7.3032,
+      "names, change": 0.5249
+     }
+    },
+    {
+     "step": 900,
+     "right": 0.1294,
+     "right and clear": 0.0,
+     "cosine": 0.3076,
+     "length": 1.677,
+     "score": 0.0647,
+     "loss": {
+      "own, all kinds": 0.8146,
+      "own, siblings": 0.3948,
+      "own, distance": 2.8245,
+      "own, change": 0.5095,
+      "names, all kinds": 1.3116,
+      "names, siblings": 0.4551,
+      "names, distance": 6.2457,
+      "names, change": 0.5241
+     }
+    },
+    {
+     "step": 1000,
+     "right": 0.1455,
+     "right and clear": 0.0,
+     "cosine": 0.3226,
+     "length": 1.6118,
+     "score": 0.0728,
+     "loss": {
+      "own, all kinds": 0.7557,
+      "own, siblings": 0.338,
+      "own, distance": 2.6301,
+      "own, change": 0.4938,
+      "names, all kinds": 1.1647,
+      "names, siblings": 0.335,
+      "names, distance": 5.9076,
+      "names, change": 0.4976
+     }
+    },
+    {
+     "step": 1100,
+     "right": 0.1274,
+     "right and clear": 0.0,
+     "cosine": 0.3249,
+     "length": 1.5093,
+     "score": 0.0637,
+     "loss": {
+      "own, all kinds": 0.6184,
+      "own, siblings": 0.3299,
+      "own, distance": 2.2302,
+      "own, change": 0.4768,
+      "names, all kinds": 0.9915,
+      "names, siblings": 0.3571,
+      "names, distance": 4.7481,
+      "names, change": 0.4923
+     }
+    },
+    {
+     "step": 1200,
+     "right": 0.1392,
+     "right and clear": 0.0,
+     "cosine": 0.3317,
+     "length": 1.4217,
+     "score": 0.0696,
+     "loss": {
+      "own, all kinds": 0.5134,
+      "own, siblings": 0.2362,
+      "own, distance": 2.0108,
+      "own, change": 0.4581,
+      "names, all kinds": 0.8235,
+      "names, siblings": 0.301,
+      "names, distance": 4.282,
+      "names, change": 0.4795
+     }
+    },
+    {
+     "step": 1300,
+     "right": 0.1391,
+     "right and clear": 0.0,
+     "cosine": 0.3395,
+     "length": 1.3317,
+     "score": 0.0695,
+     "loss": {
+      "own, all kinds": 0.4088,
+      "own, siblings": 0.2063,
+      "own, distance": 1.6593,
+      "own, change": 0.4412,
+      "names, all kinds": 0.9014,
+      "names, siblings": 0.3499,
+      "names, distance": 3.6895,
+      "names, change": 0.466
+     }
+    },
+    {
+     "step": 1400,
+     "right": 0.1344,
+     "right and clear": 0.0,
+     "cosine": 0.3467,
+     "length": 1.2207,
+     "score": 0.0672,
+     "loss": {
+      "own, all kinds": 0.4039,
+      "own, siblings": 0.2107,
+      "own, distance": 1.389,
+      "own, change": 0.4259,
+      "names, all kinds": 0.6498,
+      "names, siblings": 0.2291,
+      "names, distance": 3.1343,
+      "names, change": 0.4405
+     }
+    },
+    {
+     "step": 1500,
+     "right": 0.1389,
+     "right and clear": 0.0,
+     "cosine": 0.358,
+     "length": 1.1403,
+     "score": 0.0694,
+     "loss": {
+      "own, all kinds": 0.2768,
+      "own, siblings": 0.1308,
+      "own, distance": 1.127,
+      "own, change": 0.4167,
+      "names, all kinds": 0.4739,
+      "names, siblings": 0.2142,
+      "names, distance": 2.395,
+      "names, change": 0.4258
+     }
+    },
+    {
+     "step": 1600,
+     "right": 0.1362,
+     "right and clear": 0.0,
+     "cosine": 0.3598,
+     "length": 1.0451,
+     "score": 0.0681,
+     "loss": {
+      "own, all kinds": 0.2441,
+      "own, siblings": 0.1333,
+      "own, distance": 0.9436,
+      "own, change": 0.4034,
+      "names, all kinds": 0.4196,
+      "names, siblings": 0.1699,
+      "names, distance": 1.9633,
+      "names, change": 0.4183
+     }
+    },
+    {
+     "step": 1700,
+     "right": 0.1586,
+     "right and clear": 0.0004,
+     "cosine": 0.3714,
+     "length": 0.9637,
+     "score": 0.0795,
+     "loss": {
+      "own, all kinds": 0.2097,
+      "own, siblings": 0.1232,
+      "own, distance": 0.789,
+      "own, change": 0.3964,
+      "names, all kinds": 0.2976,
+      "names, siblings": 0.1037,
+      "names, distance": 1.4292,
+      "names, change": 0.3967
+     }
+    },
+    {
+     "step": 1800,
+     "right": 0.1449,
+     "right and clear": 0.0012,
+     "cosine": 0.3841,
+     "length": 0.8916,
+     "score": 0.0731,
+     "loss": {
+      "own, all kinds": 0.1632,
+      "own, siblings": 0.0891,
+      "own, distance": 0.6349,
+      "own, change": 0.377,
+      "names, all kinds": 0.2388,
+      "names, siblings": 0.1071,
+      "names, distance": 1.1506,
+      "names, change": 0.3893
+     }
+    },
+    {
+     "step": 1900,
+     "right": 0.155,
+     "right and clear": 0.0012,
+     "cosine": 0.398,
+     "length": 0.8239,
+     "score": 0.0781,
+     "loss": {
+      "own, all kinds": 0.1399,
+      "own, siblings": 0.0775,
+      "own, distance": 0.5399,
+      "own, change": 0.3665,
+      "names, all kinds": 0.1888,
+      "names, siblings": 0.0889,
+      "names, distance": 0.8689,
+      "names, change": 0.3724
+     }
+    },
+    {
+     "step": 2000,
+     "right": 0.1386,
+     "right and clear": 0.0025,
+     "cosine": 0.4143,
+     "length": 0.7627,
+     "score": 0.0705,
+     "loss": {
+      "own, all kinds": 0.1256,
+      "own, siblings": 0.0792,
+      "own, distance": 0.4552,
+      "own, change": 0.3488,
+      "names, all kinds": 0.1122,
+      "names, siblings": 0.0515,
+      "names, distance": 0.6483,
+      "names, change": 0.3629
+     }
+    },
+    {
+     "step": 2100,
+     "right": 0.1392,
+     "right and clear": 0.0038,
+     "cosine": 0.427,
+     "length": 0.7232,
+     "score": 0.0715,
+     "loss": {
+      "own, all kinds": 0.0997,
+      "own, siblings": 0.0612,
+      "own, distance": 0.4046,
+      "own, change": 0.3428,
+      "names, all kinds": 0.0984,
+      "names, siblings": 0.0514,
+      "names, distance": 0.5317,
+      "names, change": 0.3501
+     }
+    },
+    {
+     "step": 2200,
+     "right": 0.1496,
+     "right and clear": 0.0039,
+     "cosine": 0.4388,
+     "length": 0.693,
+     "score": 0.0768,
+     "loss": {
+      "own, all kinds": 0.0925,
+      "own, siblings": 0.0589,
+      "own, distance": 0.3701,
+      "own, change": 0.3377,
+      "names, all kinds": 0.095,
+      "names, siblings": 0.0638,
+      "names, distance": 0.4514,
+      "names, change": 0.336
+     }
+    },
+    {
+     "step": 2300,
+     "right": 0.1512,
+     "right and clear": 0.0041,
+     "cosine": 0.447,
+     "length": 0.6736,
+     "score": 0.0777,
+     "loss": {
+      "own, all kinds": 0.0816,
+      "own, siblings": 0.047,
+      "own, distance": 0.3517,
+      "own, change": 0.3276,
+      "names, all kinds": 0.0693,
+      "names, siblings": 0.0417,
+      "names, distance": 0.391,
+      "names, change": 0.3227
+     }
+    },
+    {
+     "step": 2400,
+     "right": 0.1527,
+     "right and clear": 0.0044,
+     "cosine": 0.451,
+     "length": 0.6671,
+     "score": 0.0786,
+     "loss": {
+      "own, all kinds": 0.0896,
+      "own, siblings": 0.0593,
+      "own, distance": 0.3402,
+      "own, change": 0.3317,
+      "names, all kinds": 0.0569,
+      "names, siblings": 0.0366,
+      "names, distance": 0.3682,
+      "names, change": 0.3167
+     }
+    },
+    {
+     "step": 2500,
+     "right": 0.1528,
+     "right and clear": 0.0044,
+     "cosine": 0.4517,
+     "length": 0.665,
+     "score": 0.0786,
+     "loss": {
+      "own, all kinds": 0.0773,
+      "own, siblings": 0.048,
+      "own, distance": 0.3403,
+      "own, change": 0.3202,
+      "names, all kinds": 0.0614,
+      "names, siblings": 0.0412,
+      "names, distance": 0.3641,
+      "names, change": 0.3219
+     }
+    }
+   ]
+  },
+  {
+   "arm": "linear map",
+   "learning rate": 0.0003,
+   "dropout": 0.2,
+   "seed": 20251238,
+   "parameters": 5243392,
+   "steps": 2500,
+   "examples": 1844094,
+   "best step": 1700,
+   "best score": 0.0834,
+   "final score": 0.0817,
+   "best is the last check": false,
+   "seconds": 17.03,
+   "curve": [
+    {
+     "step": 100,
+     "right": 0.1452,
+     "right and clear": 0.0,
+     "cosine": 0.2941,
+     "length": 2.062,
+     "score": 0.0726,
+     "loss": {
+      "own, all kinds": 2.2317,
+      "own, siblings": 1.2878,
+      "own, distance": 4.5082,
+      "own, change": 0.7605,
+      "names, all kinds": 2.1933,
+      "names, siblings": 0.8146,
+      "names, distance": 10.4249,
+      "names, change": 0.6138
+     }
+    },
+    {
+     "step": 200,
+     "right": 0.1246,
+     "right and clear": 0.0,
+     "cosine": 0.2914,
+     "length": 2.1231,
+     "score": 0.0623,
+     "loss": {
+      "own, all kinds": 2.2083,
+      "own, siblings": 1.2249,
+      "own, distance": 4.8782,
+      "own, change": 0.7427,
+      "names, all kinds": 1.9269,
+      "names, siblings": 0.6585,
+      "names, distance": 11.6434,
+      "names, change": 0.6012
+     }
+    },
+    {
+     "step": 300,
+     "right": 0.1325,
+     "right and clear": 0.0,
+     "cosine": 0.3038,
+     "length": 2.1128,
+     "score": 0.0662,
+     "loss": {
+      "own, all kinds": 1.9976,
+      "own, siblings": 1.1057,
+      "own, distance": 4.7881,
+      "own, change": 0.728,
+      "names, all kinds": 1.9812,
+      "names, siblings": 0.6034,
+      "names, distance": 10.9364,
+      "names, change": 0.5896
+     }
+    },
+    {
+     "step": 400,
+     "right": 0.1365,
+     "right and clear": 0.0,
+     "cosine": 0.3024,
+     "length": 2.0456,
+     "score": 0.0682,
+     "loss": {
+      "own, all kinds": 2.0278,
+      "own, siblings": 1.1255,
+      "own, distance": 4.4234,
+      "own, change": 0.7161,
+      "names, all kinds": 2.1349,
+      "names, siblings": 0.6471,
+      "names, distance": 10.2108,
+      "names, change": 0.5948
+     }
+    },
+    {
+     "step": 500,
+     "right": 0.1328,
+     "right and clear": 0.0,
+     "cosine": 0.3103,
+     "length": 2.0253,
+     "score": 0.0664,
+     "loss": {
+      "own, all kinds": 1.9504,
+      "own, siblings": 1.0989,
+      "own, distance": 4.3553,
+      "own, change": 0.7181,
+      "names, all kinds": 1.9112,
+      "names, siblings": 0.559,
+      "names, distance": 10.4142,
+      "names, change": 0.5791
+     }
+    },
+    {
+     "step": 600,
+     "right": 0.1395,
+     "right and clear": 0.0,
+     "cosine": 0.2911,
+     "length": 1.9919,
+     "score": 0.0697,
+     "loss": {
+      "own, all kinds": 1.8133,
+      "own, siblings": 1.0183,
+      "own, distance": 3.8788,
+      "own, change": 0.715,
+      "names, all kinds": 1.8637,
+      "names, siblings": 0.616,
+      "names, distance": 10.1426,
+      "names, change": 0.5801
+     }
+    },
+    {
+     "step": 700,
+     "right": 0.1433,
+     "right and clear": 0.0,
+     "cosine": 0.3137,
+     "length": 1.9121,
+     "score": 0.0717,
+     "loss": {
+      "own, all kinds": 1.8634,
+      "own, siblings": 1.0445,
+      "own, distance": 3.8342,
+      "own, change": 0.7114,
+      "names, all kinds": 1.7813,
+      "names, siblings": 0.6327,
+      "names, distance": 9.0082,
+      "names, change": 0.5724
+     }
+    },
+    {
+     "step": 800,
+     "right": 0.1391,
+     "right and clear": 0.0,
+     "cosine": 0.3124,
+     "length": 1.8234,
+     "score": 0.0695,
+     "loss": {
+      "own, all kinds": 1.715,
+      "own, siblings": 0.9914,
+      "own, distance": 3.2282,
+      "own, change": 0.7112,
+      "names, all kinds": 1.6133,
+      "names, siblings": 0.5099,
+      "names, distance": 7.9469,
+      "names, change": 0.5637
+     }
+    },
+    {
+     "step": 900,
+     "right": 0.1463,
+     "right and clear": 0.0,
+     "cosine": 0.3133,
+     "length": 1.789,
+     "score": 0.0731,
+     "loss": {
+      "own, all kinds": 1.6588,
+      "own, siblings": 1.0164,
+      "own, distance": 3.0701,
+      "own, change": 0.7063,
+      "names, all kinds": 1.5132,
+      "names, siblings": 0.5424,
+      "names, distance": 6.8462,
+      "names, change": 0.565
+     }
+    },
+    {
+     "step": 1000,
+     "right": 0.1495,
+     "right and clear": 0.0,
+     "cosine": 0.329,
+     "length": 1.7193,
+     "score": 0.0747,
+     "loss": {
+      "own, all kinds": 1.6669,
+      "own, siblings": 0.9894,
+      "own, distance": 2.8776,
+      "own, change": 0.6946,
+      "names, all kinds": 1.3897,
+      "names, siblings": 0.4061,
+      "names, distance": 6.5645,
+      "names, change": 0.5431
+     }
+    },
+    {
+     "step": 1100,
+     "right": 0.1351,
+     "right and clear": 0.0,
+     "cosine": 0.3283,
+     "length": 1.6482,
+     "score": 0.0676,
+     "loss": {
+      "own, all kinds": 1.4513,
+      "own, siblings": 0.9254,
+      "own, distance": 2.5033,
+      "own, change": 0.6816,
+      "names, all kinds": 1.2761,
+      "names, siblings": 0.4477,
+      "names, distance": 5.6407,
+      "names, change": 0.5488
+     }
+    },
+    {
+     "step": 1200,
+     "right": 0.1492,
+     "right and clear": 0.0,
+     "cosine": 0.3317,
+     "length": 1.557,
+     "score": 0.0746,
+     "loss": {
+      "own, all kinds": 1.3451,
+      "own, siblings": 0.8079,
+      "own, distance": 2.2937,
+      "own, change": 0.6676,
+      "names, all kinds": 1.1311,
+      "names, siblings": 0.4318,
+      "names, distance": 5.0839,
+      "names, change": 0.5448
+     }
+    },
+    {
+     "step": 1300,
+     "right": 0.139,
+     "right and clear": 0.0,
+     "cosine": 0.3386,
+     "length": 1.4678,
+     "score": 0.0695,
+     "loss": {
+      "own, all kinds": 1.2715,
+      "own, siblings": 0.8293,
+      "own, distance": 1.9849,
+      "own, change": 0.6596,
+      "names, all kinds": 1.1651,
+      "names, siblings": 0.4616,
+      "names, distance": 4.4815,
+      "names, change": 0.5377
+     }
+    },
+    {
+     "step": 1400,
+     "right": 0.1402,
+     "right and clear": 0.0,
+     "cosine": 0.3386,
+     "length": 1.3755,
+     "score": 0.0701,
+     "loss": {
+      "own, all kinds": 1.2665,
+      "own, siblings": 0.819,
+      "own, distance": 1.648,
+      "own, change": 0.6613,
+      "names, all kinds": 0.8791,
+      "names, siblings": 0.2828,
+      "names, distance": 3.8262,
+      "names, change": 0.5148
+     }
+    },
+    {
+     "step": 1500,
+     "right": 0.1545,
+     "right and clear": 0.0,
+     "cosine": 0.3494,
+     "length": 1.2957,
+     "score": 0.0772,
+     "loss": {
+      "own, all kinds": 1.0617,
+      "own, siblings": 0.6716,
+      "own, distance": 1.4479,
+      "own, change": 0.6525,
+      "names, all kinds": 0.7217,
+      "names, siblings": 0.3008,
+      "names, distance": 3.1275,
+      "names, change": 0.5103
+     }
+    },
+    {
+     "step": 1600,
+     "right": 0.1489,
+     "right and clear": 0.0,
+     "cosine": 0.3435,
+     "length": 1.207,
+     "score": 0.0744,
+     "loss": {
+      "own, all kinds": 1.001,
+      "own, siblings": 0.6923,
+      "own, distance": 1.2141,
+      "own, change": 0.6479,
+      "names, all kinds": 0.6645,
+      "names, siblings": 0.2667,
+      "names, distance": 2.6982,
+      "names, change": 0.5079
+     }
+    },
+    {
+     "step": 1700,
+     "right": 0.1668,
+     "right and clear": 0.0,
+     "cosine": 0.3559,
+     "length": 1.126,
+     "score": 0.0834,
+     "loss": {
+      "own, all kinds": 0.8633,
+      "own, siblings": 0.5913,
+      "own, distance": 1.0441,
+      "own, change": 0.6309,
+      "names, all kinds": 0.5374,
+      "names, siblings": 0.1858,
+      "names, distance": 2.103,
+      "names, change": 0.4955
+     }
+    },
+    {
+     "step": 1800,
+     "right": 0.1646,
+     "right and clear": 0.0,
+     "cosine": 0.3603,
+     "length": 1.0435,
+     "score": 0.0823,
+     "loss": {
+      "own, all kinds": 0.811,
+      "own, siblings": 0.5351,
+      "own, distance": 0.9129,
+      "own, change": 0.6241,
+      "names, all kinds": 0.4411,
+      "names, siblings": 0.1579,
+      "names, distance": 1.8416,
+      "names, change": 0.4935
+     }
+    },
+    {
+     "step": 1900,
+     "right": 0.153,
+     "right and clear": 0.0,
+     "cosine": 0.3671,
+     "length": 0.9569,
+     "score": 0.0765,
+     "loss": {
+      "own, all kinds": 0.695,
+      "own, siblings": 0.4696,
+      "own, distance": 0.7728,
+      "own, change": 0.6097,
+      "names, all kinds": 0.4009,
+      "names, siblings": 0.1608,
+      "names, distance": 1.4293,
+      "names, change": 0.4843
+     }
+    },
+    {
+     "step": 2000,
+     "right": 0.1624,
+     "right and clear": 0.0,
+     "cosine": 0.3667,
+     "length": 0.8786,
+     "score": 0.0812,
+     "loss": {
+      "own, all kinds": 0.594,
+      "own, siblings": 0.4158,
+      "own, distance": 0.6712,
+      "own, change": 0.5998,
+      "names, all kinds": 0.3045,
+      "names, siblings": 0.118,
+      "names, distance": 1.1507,
+      "names, change": 0.4867
+     }
+    },
+    {
+     "step": 2100,
+     "right": 0.1516,
+     "right and clear": 0.0006,
+     "cosine": 0.3694,
+     "length": 0.8115,
+     "score": 0.0761,
+     "loss": {
+      "own, all kinds": 0.5462,
+      "own, siblings": 0.3851,
+      "own, distance": 0.6224,
+      "own, change": 0.5971,
+      "names, all kinds": 0.2647,
+      "names, siblings": 0.1109,
+      "names, distance": 1.0086,
+      "names, change": 0.4847
+     }
+    },
+    {
+     "step": 2200,
+     "right": 0.1586,
+     "right and clear": 0.0,
+     "cosine": 0.3754,
+     "length": 0.7599,
+     "score": 0.0793,
+     "loss": {
+      "own, all kinds": 0.4663,
+      "own, siblings": 0.3206,
+      "own, distance": 0.5817,
+      "own, change": 0.5929,
+      "names, all kinds": 0.2299,
+      "names, siblings": 0.1178,
+      "names, distance": 0.8845,
+      "names, change": 0.478
+     }
+    },
+    {
+     "step": 2300,
+     "right": 0.1637,
+     "right and clear": 0.0003,
+     "cosine": 0.3769,
+     "length": 0.7226,
+     "score": 0.082,
+     "loss": {
+      "own, all kinds": 0.4098,
+      "own, siblings": 0.2687,
+      "own, distance": 0.5638,
+      "own, change": 0.5791,
+      "names, all kinds": 0.2014,
+      "names, siblings": 0.0979,
+      "names, distance": 0.7826,
+      "names, change": 0.4697
+     }
+    },
+    {
+     "step": 2400,
+     "right": 0.1647,
+     "right and clear": 0.0002,
+     "cosine": 0.3774,
+     "length": 0.7063,
+     "score": 0.0824,
+     "loss": {
+      "own, all kinds": 0.3898,
+      "own, siblings": 0.2681,
+      "own, distance": 0.548,
+      "own, change": 0.5881,
+      "names, all kinds": 0.1669,
+      "names, siblings": 0.0792,
+      "names, distance": 0.7374,
+      "names, change": 0.465
+     }
+    },
+    {
+     "step": 2500,
+     "right": 0.1631,
+     "right and clear": 0.0003,
+     "cosine": 0.3773,
+     "length": 0.7023,
+     "score": 0.0817,
+     "loss": {
+      "own, all kinds": 0.3636,
+      "own, siblings": 0.2444,
+      "own, distance": 0.5519,
+      "own, change": 0.5719,
+      "names, all kinds": 0.1761,
+      "names, siblings": 0.0863,
+      "names, distance": 0.7329,
+      "names, change": 0.468
+     }
+    }
+   ]
+  },
+  {
+   "arm": "learned memory and first token",
+   "learning rate": 0.0003,
+   "dropout": 0.2,
+   "seed": 20251238,
+   "parameters": 15467016,
+   "steps": 2500,
+   "examples": 1844094,
+   "best step": 2500,
+   "best score": 0.2481,
+   "final score": 0.2481,
+   "best is the last check": true,
+   "seconds": 21.23,
+   "curve": [
+    {
+     "step": 100,
+     "right": 0.3835,
+     "right and clear": 0.0,
+     "cosine": 0.3339,
+     "length": 2.2674,
+     "score": 0.1917,
+     "loss": {
+      "own, all kinds": 1.602,
+      "own, siblings": 0.7159,
+      "own, distance": 5.1506,
+      "own, change": 0.644,
+      "names, all kinds": 1.9617,
+      "names, siblings": 0.6343,
+      "names, distance": 10.9176,
+      "names, change": 0.5883
+     }
+    },
+    {
+     "step": 200,
+     "right": 0.3481,
+     "right and clear": 0.0,
+     "cosine": 0.3178,
+     "length": 2.3561,
+     "score": 0.1741,
+     "loss": {
+      "own, all kinds": 1.5841,
+      "own, siblings": 0.6855,
+      "own, distance": 5.9791,
+      "own, change": 0.631,
+      "names, all kinds": 1.8426,
+      "names, siblings": 0.5458,
+      "names, distance": 12.4487,
+      "names, change": 0.5948
+     }
+    },
+    {
+     "step": 300,
+     "right": 0.3418,
+     "right and clear": 0.0,
+     "cosine": 0.3193,
+     "length": 2.3428,
+     "score": 0.1709,
+     "loss": {
+      "own, all kinds": 1.3456,
+      "own, siblings": 0.5765,
+      "own, distance": 5.5361,
+      "own, change": 0.6084,
+      "names, all kinds": 1.8029,
+      "names, siblings": 0.4441,
+      "names, distance": 11.7993,
+      "names, change": 0.5769
+     }
+    },
+    {
+     "step": 400,
+     "right": 0.3405,
+     "right and clear": 0.0023,
+     "cosine": 0.3351,
+     "length": 2.2783,
+     "score": 0.1714,
+     "loss": {
+      "own, all kinds": 1.2828,
+      "own, siblings": 0.5113,
+      "own, distance": 5.2877,
+      "own, change": 0.5825,
+      "names, all kinds": 1.928,
+      "names, siblings": 0.5024,
+      "names, distance": 10.7019,
+      "names, change": 0.5687
+     }
+    },
+    {
+     "step": 500,
+     "right": 0.3575,
+     "right and clear": 0.0,
+     "cosine": 0.3301,
+     "length": 2.2471,
+     "score": 0.1788,
+     "loss": {
+      "own, all kinds": 1.0837,
+      "own, siblings": 0.3789,
+      "own, distance": 5.1005,
+      "own, change": 0.5521,
+      "names, all kinds": 1.7317,
+      "names, siblings": 0.4378,
+      "names, distance": 10.842,
+      "names, change": 0.5557
+     }
+    },
+    {
+     "step": 600,
+     "right": 0.3414,
+     "right and clear": 0.0,
+     "cosine": 0.3259,
+     "length": 2.151,
+     "score": 0.1707,
+     "loss": {
+      "own, all kinds": 0.8647,
+      "own, siblings": 0.3296,
+      "own, distance": 4.3651,
+      "own, change": 0.5239,
+      "names, all kinds": 1.6737,
+      "names, siblings": 0.4866,
+      "names, distance": 10.4042,
+      "names, change": 0.5488
+     }
+    },
+    {
+     "step": 700,
+     "right": 0.3645,
+     "right and clear": 0.0046,
+     "cosine": 0.3428,
+     "length": 2.0299,
+     "score": 0.1846,
+     "loss": {
+      "own, all kinds": 0.8447,
+      "own, siblings": 0.2829,
+      "own, distance": 4.2747,
+      "own, change": 0.5078,
+      "names, all kinds": 1.4652,
+      "names, siblings": 0.4353,
+      "names, distance": 9.4071,
+      "names, change": 0.5342
+     }
+    },
+    {
+     "step": 800,
+     "right": 0.3358,
+     "right and clear": 0.0012,
+     "cosine": 0.3354,
+     "length": 1.9211,
+     "score": 0.1685,
+     "loss": {
+      "own, all kinds": 0.6999,
+      "own, siblings": 0.2507,
+      "own, distance": 3.4914,
+      "own, change": 0.4971,
+      "names, all kinds": 1.383,
+      "names, siblings": 0.3612,
+      "names, distance": 8.1176,
+      "names, change": 0.5176
+     }
+    },
+    {
+     "step": 900,
+     "right": 0.3402,
+     "right and clear": 0.0012,
+     "cosine": 0.3423,
+     "length": 1.8928,
+     "score": 0.1707,
+     "loss": {
+      "own, all kinds": 0.6451,
+      "own, siblings": 0.264,
+      "own, distance": 3.2896,
+      "own, change": 0.4811,
+      "names, all kinds": 1.1918,
+      "names, siblings": 0.3761,
+      "names, distance": 6.6407,
+      "names, change": 0.5107
+     }
+    },
+    {
+     "step": 1000,
+     "right": 0.373,
+     "right and clear": 0.0023,
+     "cosine": 0.3562,
+     "length": 1.7908,
+     "score": 0.1876,
+     "loss": {
+      "own, all kinds": 0.5508,
+      "own, siblings": 0.1977,
+      "own, distance": 2.9897,
+      "own, change": 0.4606,
+      "names, all kinds": 0.9977,
+      "names, siblings": 0.276,
+      "names, distance": 6.3869,
+      "names, change": 0.4857
+     }
+    },
+    {
+     "step": 1100,
+     "right": 0.366,
+     "right and clear": 0.0012,
+     "cosine": 0.3609,
+     "length": 1.6871,
+     "score": 0.1836,
+     "loss": {
+      "own, all kinds": 0.4513,
+      "own, siblings": 0.1848,
+      "own, distance": 2.5324,
+      "own, change": 0.4426,
+      "names, all kinds": 0.9554,
+      "names, siblings": 0.2632,
+      "names, distance": 5.1602,
+      "names, change": 0.4907
+     }
+    },
+    {
+     "step": 1200,
+     "right": 0.3777,
+     "right and clear": 0.0074,
+     "cosine": 0.3732,
+     "length": 1.5716,
+     "score": 0.1926,
+     "loss": {
+      "own, all kinds": 0.3752,
+      "own, siblings": 0.1504,
+      "own, distance": 2.2161,
+      "own, change": 0.4243,
+      "names, all kinds": 0.7585,
+      "names, siblings": 0.2298,
+      "names, distance": 4.6157,
+      "names, change": 0.4754
+     }
+    },
+    {
+     "step": 1300,
+     "right": 0.374,
+     "right and clear": 0.0065,
+     "cosine": 0.3765,
+     "length": 1.4615,
+     "score": 0.1902,
+     "loss": {
+      "own, all kinds": 0.2831,
+      "own, siblings": 0.1157,
+      "own, distance": 1.8121,
+      "own, change": 0.4009,
+      "names, all kinds": 0.7063,
+      "names, siblings": 0.2404,
+      "names, distance": 3.867,
+      "names, change": 0.449
+     }
+    },
+    {
+     "step": 1400,
+     "right": 0.3913,
+     "right and clear": 0.0109,
+     "cosine": 0.387,
+     "length": 1.347,
+     "score": 0.2011,
+     "loss": {
+      "own, all kinds": 0.2991,
+      "own, siblings": 0.1256,
+      "own, distance": 1.522,
+      "own, change": 0.3967,
+      "names, all kinds": 0.52,
+      "names, siblings": 0.1558,
+      "names, distance": 3.1805,
+      "names, change": 0.4206
+     }
+    },
+    {
+     "step": 1500,
+     "right": 0.3898,
+     "right and clear": 0.0121,
+     "cosine": 0.3993,
+     "length": 1.2344,
+     "score": 0.201,
+     "loss": {
+      "own, all kinds": 0.1951,
+      "own, siblings": 0.0796,
+      "own, distance": 1.1915,
+      "own, change": 0.3739,
+      "names, all kinds": 0.3726,
+      "names, siblings": 0.1475,
+      "names, distance": 2.4079,
+      "names, change": 0.4082
+     }
+    },
+    {
+     "step": 1600,
+     "right": 0.3863,
+     "right and clear": 0.018,
+     "cosine": 0.411,
+     "length": 1.1408,
+     "score": 0.2021,
+     "loss": {
+      "own, all kinds": 0.1778,
+      "own, siblings": 0.1008,
+      "own, distance": 0.9533,
+      "own, change": 0.3609,
+      "names, all kinds": 0.3102,
+      "names, siblings": 0.1,
+      "names, distance": 1.9387,
+      "names, change": 0.3914
+     }
+    },
+    {
+     "step": 1700,
+     "right": 0.4047,
+     "right and clear": 0.0172,
+     "cosine": 0.4254,
+     "length": 1.0404,
+     "score": 0.211,
+     "loss": {
+      "own, all kinds": 0.1358,
+      "own, siblings": 0.0732,
+      "own, distance": 0.7764,
+      "own, change": 0.3461,
+      "names, all kinds": 0.2367,
+      "names, siblings": 0.0754,
+      "names, distance": 1.3909,
+      "names, change": 0.37
+     }
+    },
+    {
+     "step": 1800,
+     "right": 0.4108,
+     "right and clear": 0.0254,
+     "cosine": 0.4448,
+     "length": 0.9659,
+     "score": 0.2181,
+     "loss": {
+      "own, all kinds": 0.1269,
+      "own, siblings": 0.0783,
+      "own, distance": 0.6126,
+      "own, change": 0.322,
+      "names, all kinds": 0.1765,
+      "names, siblings": 0.0688,
+      "names, distance": 1.0907,
+      "names, change": 0.3597
+     }
+    },
+    {
+     "step": 1900,
+     "right": 0.4457,
+     "right and clear": 0.0286,
+     "cosine": 0.4628,
+     "length": 0.88,
+     "score": 0.2371,
+     "loss": {
+      "own, all kinds": 0.0878,
+      "own, siblings": 0.0479,
+      "own, distance": 0.4857,
+      "own, change": 0.306,
+      "names, all kinds": 0.1237,
+      "names, siblings": 0.0454,
+      "names, distance": 0.8055,
+      "names, change": 0.341
+     }
+    },
+    {
+     "step": 2000,
+     "right": 0.4244,
+     "right and clear": 0.0386,
+     "cosine": 0.4831,
+     "length": 0.8273,
+     "score": 0.2315,
+     "loss": {
+      "own, all kinds": 0.0768,
+      "own, siblings": 0.0468,
+      "own, distance": 0.3971,
+      "own, change": 0.2845,
+      "names, all kinds": 0.0851,
+      "names, siblings": 0.0351,
+      "names, distance": 0.5923,
+      "names, change": 0.3209
+     }
+    },
+    {
+     "step": 2100,
+     "right": 0.4276,
+     "right and clear": 0.0438,
+     "cosine": 0.5018,
+     "length": 0.7719,
+     "score": 0.2357,
+     "loss": {
+      "own, all kinds": 0.0633,
+      "own, siblings": 0.0402,
+      "own, distance": 0.3232,
+      "own, change": 0.2637,
+      "names, all kinds": 0.0635,
+      "names, siblings": 0.0341,
+      "names, distance": 0.4537,
+      "names, change": 0.2988
+     }
+    },
+    {
+     "step": 2200,
+     "right": 0.4329,
+     "right and clear": 0.0494,
+     "cosine": 0.5144,
+     "length": 0.7428,
+     "score": 0.2412,
+     "loss": {
+      "own, all kinds": 0.0547,
+      "own, siblings": 0.0345,
+      "own, distance": 0.2881,
+      "own, change": 0.253,
+      "names, all kinds": 0.0624,
+      "names, siblings": 0.0403,
+      "names, distance": 0.3746,
+      "names, change": 0.2798
+     }
+    },
+    {
+     "step": 2300,
+     "right": 0.4357,
+     "right and clear": 0.0553,
+     "cosine": 0.5238,
+     "length": 0.7243,
+     "score": 0.2455,
+     "loss": {
+      "own, all kinds": 0.0514,
+      "own, siblings": 0.0306,
+      "own, distance": 0.2714,
+      "own, change": 0.2476,
+      "names, all kinds": 0.0494,
+      "names, siblings": 0.0308,
+      "names, distance": 0.3255,
+      "names, change": 0.2715
+     }
+    },
+    {
+     "step": 2400,
+     "right": 0.4329,
+     "right and clear": 0.0593,
+     "cosine": 0.5281,
+     "length": 0.7178,
+     "score": 0.2461,
+     "loss": {
+      "own, all kinds": 0.0595,
+      "own, siblings": 0.0396,
+      "own, distance": 0.2627,
+      "own, change": 0.2498,
+      "names, all kinds": 0.0369,
+      "names, siblings": 0.0236,
+      "names, distance": 0.3052,
+      "names, change": 0.2629
+     }
+    },
+    {
+     "step": 2500,
+     "right": 0.4366,
+     "right and clear": 0.0595,
+     "cosine": 0.5292,
+     "length": 0.716,
+     "score": 0.2481,
+     "loss": {
+      "own, all kinds": 0.0517,
+      "own, siblings": 0.0342,
+      "own, distance": 0.2562,
+      "own, change": 0.2403,
+      "names, all kinds": 0.0412,
+      "names, siblings": 0.0281,
+      "names, distance": 0.299,
+      "names, change": 0.263
+     }
+    }
+   ]
+  },
+  {
+   "arm": "learned memory",
+   "learning rate": 0.0003,
+   "dropout": 0.6,
+   "seed": 20251238,
+   "parameters": 12845576,
+   "steps": 2500,
+   "examples": 1844094,
+   "best step": 100,
+   "best score": 0.0788,
+   "final score": 0.0657,
+   "best is the last check": false,
+   "seconds": 22.95,
+   "curve": [
+    {
+     "step": 100,
+     "right": 0.1576,
+     "right and clear": 0.0,
+     "cosine": 0.337,
+     "length": 1.9591,
+     "score": 0.0788,
+     "loss": {
+      "own, all kinds": 3.52,
+      "own, siblings": 1.9755,
+      "own, distance": 6.6366,
+      "own, change": 0.9021,
+      "names, all kinds": 3.445,
+      "names, siblings": 1.2977,
+      "names, distance": 13.8338,
+      "names, change": 0.7901
+     }
+    },
+    {
+     "step": 200,
+     "right": 0.1218,
+     "right and clear": 0.0,
+     "cosine": 0.3288,
+     "length": 2.0709,
+     "score": 0.0609,
+     "loss": {
+      "own, all kinds": 3.6022,
+      "own, siblings": 1.9698,
+      "own, distance": 7.9294,
+      "own, change": 0.9089,
+      "names, all kinds": 3.7179,
+      "names, siblings": 1.3778,
+      "names, distance": 17.0166,
+      "names, change": 0.8109
+     }
+    },
+    {
+     "step": 300,
+     "right": 0.1507,
+     "right and clear": 0.0,
+     "cosine": 0.3336,
+     "length": 2.0659,
+     "score": 0.0754,
+     "loss": {
+      "own, all kinds": 3.5687,
+      "own, siblings": 1.8811,
+      "own, distance": 7.7923,
+      "own, change": 0.9111,
+      "names, all kinds": 3.7444,
+      "names, siblings": 1.2305,
+      "names, distance": 16.2134,
+      "names, change": 0.7994
+     }
+    },
+    {
+     "step": 400,
+     "right": 0.139,
+     "right and clear": 0.0,
+     "cosine": 0.3417,
+     "length": 2.0335,
+     "score": 0.0695,
+     "loss": {
+      "own, all kinds": 3.3579,
+      "own, siblings": 1.8013,
+      "own, distance": 7.4578,
+      "own, change": 0.8865,
+      "names, all kinds": 3.8551,
+      "names, siblings": 1.4659,
+      "names, distance": 15.4293,
+      "names, change": 0.8042
+     }
+    },
+    {
+     "step": 500,
+     "right": 0.1432,
+     "right and clear": 0.0,
+     "cosine": 0.3466,
+     "length": 1.9738,
+     "score": 0.0716,
+     "loss": {
+      "own, all kinds": 3.0685,
+      "own, siblings": 1.548,
+      "own, distance": 7.1792,
+      "own, change": 0.8637,
+      "names, all kinds": 3.6367,
+      "names, siblings": 1.2178,
+      "names, distance": 15.3982,
+      "names, change": 0.7845
+     }
+    },
+    {
+     "step": 600,
+     "right": 0.1406,
+     "right and clear": 0.0,
+     "cosine": 0.3366,
+     "length": 1.9439,
+     "score": 0.0703,
+     "loss": {
+      "own, all kinds": 2.5655,
+      "own, siblings": 1.2737,
+      "own, distance": 6.3244,
+      "own, change": 0.8201,
+      "names, all kinds": 3.3836,
+      "names, siblings": 1.2774,
+      "names, distance": 14.259,
+      "names, change": 0.7922
+     }
+    },
+    {
+     "step": 700,
+     "right": 0.135,
+     "right and clear": 0.0,
+     "cosine": 0.3383,
+     "length": 1.8615,
+     "score": 0.0675,
+     "loss": {
+      "own, all kinds": 2.5023,
+      "own, siblings": 1.2104,
+      "own, distance": 6.2646,
+      "own, change": 0.7998,
+      "names, all kinds": 3.1153,
+      "names, siblings": 1.0486,
+      "names, distance": 12.7685,
+      "names, change": 0.7663
+     }
+    },
+    {
+     "step": 800,
+     "right": 0.1285,
+     "right and clear": 0.0,
+     "cosine": 0.3365,
+     "length": 1.8111,
+     "score": 0.0643,
+     "loss": {
+      "own, all kinds": 2.238,
+      "own, siblings": 1.0705,
+      "own, distance": 5.4068,
+      "own, change": 0.7842,
+      "names, all kinds": 2.9193,
+      "names, siblings": 0.9683,
+      "names, distance": 11.6297,
+      "names, change": 0.7533
+     }
+    },
+    {
+     "step": 900,
+     "right": 0.1304,
+     "right and clear": 0.0,
+     "cosine": 0.3485,
+     "length": 1.727,
+     "score": 0.0652,
+     "loss": {
+      "own, all kinds": 1.9716,
+      "own, siblings": 0.9891,
+      "own, distance": 4.972,
+      "own, change": 0.7544,
+      "names, all kinds": 2.7898,
+      "names, siblings": 1.0925,
+      "names, distance": 9.9945,
+      "names, change": 0.7547
+     }
+    },
+    {
+     "step": 1000,
+     "right": 0.1348,
+     "right and clear": 0.0,
+     "cosine": 0.3593,
+     "length": 1.6767,
+     "score": 0.0674,
+     "loss": {
+      "own, all kinds": 1.8104,
+      "own, siblings": 0.8945,
+      "own, distance": 4.7002,
+      "own, change": 0.7375,
+      "names, all kinds": 2.5166,
+      "names, siblings": 0.8323,
+      "names, distance": 9.5652,
+      "names, change": 0.7215
+     }
+    },
+    {
+     "step": 1100,
+     "right": 0.1193,
+     "right and clear": 0.0002,
+     "cosine": 0.3531,
+     "length": 1.6022,
+     "score": 0.0597,
+     "loss": {
+      "own, all kinds": 1.605,
+      "own, siblings": 0.8224,
+      "own, distance": 4.2121,
+      "own, change": 0.7114,
+      "names, all kinds": 2.4337,
+      "names, siblings": 0.9064,
+      "names, distance": 8.3714,
+      "names, change": 0.7302
+     }
+    },
+    {
+     "step": 1200,
+     "right": 0.1323,
+     "right and clear": 0.0,
+     "cosine": 0.3678,
+     "length": 1.5289,
+     "score": 0.0661,
+     "loss": {
+      "own, all kinds": 1.4062,
+      "own, siblings": 0.6702,
+      "own, distance": 3.7765,
+      "own, change": 0.6894,
+      "names, all kinds": 2.1461,
+      "names, siblings": 0.79,
+      "names, distance": 7.3269,
+      "names, change": 0.7187
+     }
+    },
+    {
+     "step": 1300,
+     "right": 0.1246,
+     "right and clear": 0.0,
+     "cosine": 0.3742,
+     "length": 1.4324,
+     "score": 0.0623,
+     "loss": {
+      "own, all kinds": 1.258,
+      "own, siblings": 0.6158,
+      "own, distance": 3.2243,
+      "own, change": 0.6679,
+      "names, all kinds": 2.1128,
+      "names, siblings": 0.8038,
+      "names, distance": 6.441,
+      "names, change": 0.7099
+     }
+    },
+    {
+     "step": 1400,
+     "right": 0.1393,
+     "right and clear": 0.0,
+     "cosine": 0.3767,
+     "length": 1.3442,
+     "score": 0.0697,
+     "loss": {
+      "own, all kinds": 1.1111,
+      "own, siblings": 0.5702,
+      "own, distance": 2.663,
+      "own, change": 0.647,
+      "names, all kinds": 1.6324,
+      "names, siblings": 0.5443,
+      "names, distance": 5.4245,
+      "names, change": 0.6697
+     }
+    },
+    {
+     "step": 1500,
+     "right": 0.1269,
+     "right and clear": 0.0005,
+     "cosine": 0.3816,
+     "length": 1.2612,
+     "score": 0.0637,
+     "loss": {
+      "own, all kinds": 0.9761,
+      "own, siblings": 0.475,
+      "own, distance": 2.3143,
+      "own, change": 0.6372,
+      "names, all kinds": 1.4809,
+      "names, siblings": 0.5974,
+      "names, distance": 4.5061,
+      "names, change": 0.671
+     }
+    },
+    {
+     "step": 1600,
+     "right": 0.1403,
+     "right and clear": 0.0,
+     "cosine": 0.3896,
+     "length": 1.1716,
+     "score": 0.0701,
+     "loss": {
+      "own, all kinds": 0.8661,
+      "own, siblings": 0.4713,
+      "own, distance": 1.9397,
+      "own, change": 0.6246,
+      "names, all kinds": 1.2408,
+      "names, siblings": 0.4966,
+      "names, distance": 3.7451,
+      "names, change": 0.645
+     }
+    },
+    {
+     "step": 1700,
+     "right": 0.1417,
+     "right and clear": 0.0,
+     "cosine": 0.3985,
+     "length": 1.0892,
+     "score": 0.0708,
+     "loss": {
+      "own, all kinds": 0.7656,
+      "own, siblings": 0.4372,
+      "own, distance": 1.6451,
+      "own, change": 0.6125,
+      "names, all kinds": 1.0138,
+      "names, siblings": 0.372,
+      "names, distance": 2.9959,
+      "names, change": 0.6203
+     }
+    },
+    {
+     "step": 1800,
+     "right": 0.1235,
+     "right and clear": 0.0,
+     "cosine": 0.4045,
+     "length": 0.9943,
+     "score": 0.0617,
+     "loss": {
+      "own, all kinds": 0.6692,
+      "own, siblings": 0.349,
+      "own, distance": 1.3789,
+      "own, change": 0.5813,
+      "names, all kinds": 0.9175,
+      "names, siblings": 0.3324,
+      "names, distance": 2.439,
+      "names, change": 0.6091
+     }
+    },
+    {
+     "step": 1900,
+     "right": 0.1409,
+     "right and clear": 0.0009,
+     "cosine": 0.4112,
+     "length": 0.921,
+     "score": 0.0709,
+     "loss": {
+      "own, all kinds": 0.5399,
+      "own, siblings": 0.3013,
+      "own, distance": 1.1296,
+      "own, change": 0.5561,
+      "names, all kinds": 0.7795,
+      "names, siblings": 0.3057,
+      "names, distance": 1.8228,
+      "names, change": 0.5859
+     }
+    },
+    {
+     "step": 2000,
+     "right": 0.1358,
+     "right and clear": 0.0009,
+     "cosine": 0.4166,
+     "length": 0.8376,
+     "score": 0.0683,
+     "loss": {
+      "own, all kinds": 0.5015,
+      "own, siblings": 0.3082,
+      "own, distance": 0.9247,
+      "own, change": 0.5395,
+      "names, all kinds": 0.566,
+      "names, siblings": 0.2217,
+      "names, distance": 1.369,
+      "names, change": 0.5616
+     }
+    },
+    {
+     "step": 2100,
+     "right": 0.142,
+     "right and clear": 0.0005,
+     "cosine": 0.4235,
+     "length": 0.7707,
+     "score": 0.0712,
+     "loss": {
+      "own, all kinds": 0.4284,
+      "own, siblings": 0.2534,
+      "own, distance": 0.8004,
+      "own, change": 0.53,
+      "names, all kinds": 0.47,
+      "names, siblings": 0.1967,
+      "names, distance": 1.1253,
+      "names, change": 0.5508
+     }
+    },
+    {
+     "step": 2200,
+     "right": 0.1339,
+     "right and clear": 0.0009,
+     "cosine": 0.4289,
+     "length": 0.7172,
+     "score": 0.0674,
+     "loss": {
+      "own, all kinds": 0.3812,
+      "own, siblings": 0.2333,
+      "own, distance": 0.7086,
+      "own, change": 0.5215,
+      "names, all kinds": 0.3968,
+      "names, siblings": 0.1954,
+      "names, distance": 0.9212,
+      "names, change": 0.5431
+     }
+    },
+    {
+     "step": 2300,
+     "right": 0.138,
+     "right and clear": 0.0012,
+     "cosine": 0.4341,
+     "length": 0.6794,
+     "score": 0.0696,
+     "loss": {
+      "own, all kinds": 0.3424,
+      "own, siblings": 0.1973,
+      "own, distance": 0.6595,
+      "own, change": 0.5049,
+      "names, all kinds": 0.3154,
+      "names, siblings": 0.1549,
+      "names, distance": 0.7722,
+      "names, change": 0.5183
+     }
+    },
+    {
+     "step": 2400,
+     "right": 0.1267,
+     "right and clear": 0.0012,
+     "cosine": 0.435,
+     "length": 0.6622,
+     "score": 0.064,
+     "loss": {
+      "own, all kinds": 0.3438,
+      "own, siblings": 0.2152,
+      "own, distance": 0.6222,
+      "own, change": 0.5083,
+      "names, all kinds": 0.2591,
+      "names, siblings": 0.1255,
+      "names, distance": 0.7207,
+      "names, change": 0.5018
+     }
+    },
+    {
+     "step": 2500,
+     "right": 0.1302,
+     "right and clear": 0.0012,
+     "cosine": 0.4354,
+     "length": 0.6596,
+     "score": 0.0657,
+     "loss": {
+      "own, all kinds": 0.3415,
+      "own, siblings": 0.2129,
+      "own, distance": 0.6278,
+      "own, change": 0.494,
+      "names, all kinds": 0.2632,
+      "names, siblings": 0.1399,
+      "names, distance": 0.6959,
+      "names, change": 0.5059
+     }
+    }
+   ]
+  },
+  {
+   "arm": "linear map",
+   "learning rate": 0.0003,
+   "dropout": 0.6,
+   "seed": 20251238,
+   "parameters": 5243392,
+   "steps": 2500,
+   "examples": 1844094,
+   "best step": 2500,
+   "best score": 0.1062,
+   "final score": 0.1062,
+   "best is the last check": true,
+   "seconds": 13.57,
+   "curve": [
+    {
+     "step": 100,
+     "right": 0.1589,
+     "right and clear": 0.0,
+     "cosine": 0.3354,
+     "length": 1.9529,
+     "score": 0.0794,
+     "loss": {
+      "own, all kinds": 3.5321,
+      "own, siblings": 1.9861,
+      "own, distance": 6.6263,
+      "own, change": 0.9027,
+      "names, all kinds": 3.4427,
+      "names, siblings": 1.296,
+      "names, distance": 13.8199,
+      "names, change": 0.7905
+     }
+    },
+    {
+     "step": 200,
+     "right": 0.1196,
+     "right and clear": 0.0,
+     "cosine": 0.3285,
+     "length": 2.0671,
+     "score": 0.0598,
+     "loss": {
+      "own, all kinds": 3.6201,
+      "own, siblings": 1.986,
+      "own, distance": 7.9319,
+      "own, change": 0.9104,
+      "names, all kinds": 3.7223,
+      "names, siblings": 1.3828,
+      "names, distance": 17.036,
+      "names, change": 0.8115
+     }
+    },
+    {
+     "step": 300,
+     "right": 0.1501,
+     "right and clear": 0.0,
+     "cosine": 0.3339,
+     "length": 2.0676,
+     "score": 0.0751,
+     "loss": {
+      "own, all kinds": 3.6325,
+      "own, siblings": 1.9286,
+      "own, distance": 7.815,
+      "own, change": 0.9161,
+      "names, all kinds": 3.7641,
+      "names, siblings": 1.2408,
+      "names, distance": 16.2739,
+      "names, change": 0.8006
+     }
+    },
+    {
+     "step": 400,
+     "right": 0.1356,
+     "right and clear": 0.0,
+     "cosine": 0.3428,
+     "length": 2.0354,
+     "score": 0.0678,
+     "loss": {
+      "own, all kinds": 3.6012,
+      "own, siblings": 1.9916,
+      "own, distance": 7.5389,
+      "own, change": 0.9072,
+      "names, all kinds": 3.9085,
+      "names, siblings": 1.4994,
+      "names, distance": 15.6025,
+      "names, change": 0.8071
+     }
+    },
+    {
+     "step": 500,
+     "right": 0.1461,
+     "right and clear": 0.0,
+     "cosine": 0.3493,
+     "length": 1.9888,
+     "score": 0.0731,
+     "loss": {
+      "own, all kinds": 3.453,
+      "own, siblings": 1.8411,
+      "own, distance": 7.3177,
+      "own, change": 0.9059,
+      "names, all kinds": 3.7374,
+      "names, siblings": 1.2789,
+      "names, distance": 15.7397,
+      "names, change": 0.7896
+     }
+    },
+    {
+     "step": 600,
+     "right": 0.149,
+     "right and clear": 0.0,
+     "cosine": 0.3409,
+     "length": 1.9637,
+     "score": 0.0745,
+     "loss": {
+      "own, all kinds": 3.2649,
+      "own, siblings": 1.805,
+      "own, distance": 6.4982,
+      "own, change": 0.8974,
+      "names, all kinds": 3.5118,
+      "names, siblings": 1.3335,
+      "names, distance": 14.7624,
+      "names, change": 0.7996
+     }
+    },
+    {
+     "step": 700,
+     "right": 0.1361,
+     "right and clear": 0.0,
+     "cosine": 0.3471,
+     "length": 1.8785,
+     "score": 0.068,
+     "loss": {
+      "own, all kinds": 3.3337,
+      "own, siblings": 1.8126,
+      "own, distance": 6.485,
+      "own, change": 0.8998,
+      "names, all kinds": 3.2856,
+      "names, siblings": 1.1173,
+      "names, distance": 13.4666,
+      "names, change": 0.7749
+     }
+    },
+    {
+     "step": 800,
+     "right": 0.1336,
+     "right and clear": 0.0,
+     "cosine": 0.3482,
+     "length": 1.8434,
+     "score": 0.0668,
+     "loss": {
+      "own, all kinds": 3.2884,
+      "own, siblings": 1.8629,
+      "own, distance": 5.6911,
+      "own, change": 0.9053,
+      "names, all kinds": 3.0942,
+      "names, siblings": 1.0546,
+      "names, distance": 12.4008,
+      "names, change": 0.7678
+     }
+    },
+    {
+     "step": 900,
+     "right": 0.1424,
+     "right and clear": 0.0,
+     "cosine": 0.3616,
+     "length": 1.7666,
+     "score": 0.0712,
+     "loss": {
+      "own, all kinds": 3.093,
+      "own, siblings": 1.8185,
+      "own, distance": 5.2709,
+      "own, change": 0.8966,
+      "names, all kinds": 3.0291,
+      "names, siblings": 1.2302,
+      "names, distance": 10.7547,
+      "names, change": 0.7729
+     }
+    },
+    {
+     "step": 1000,
+     "right": 0.1502,
+     "right and clear": 0.0,
+     "cosine": 0.3759,
+     "length": 1.7105,
+     "score": 0.0751,
+     "loss": {
+      "own, all kinds": 3.0902,
+      "own, siblings": 1.874,
+      "own, distance": 5.0549,
+      "own, change": 0.8955,
+      "names, all kinds": 2.8271,
+      "names, siblings": 0.9887,
+      "names, distance": 10.5406,
+      "names, change": 0.7422
+     }
+    },
+    {
+     "step": 1100,
+     "right": 0.145,
+     "right and clear": 0.0,
+     "cosine": 0.3699,
+     "length": 1.6632,
+     "score": 0.0725,
+     "loss": {
+      "own, all kinds": 2.7739,
+      "own, siblings": 1.666,
+      "own, distance": 4.5617,
+      "own, change": 0.876,
+      "names, all kinds": 2.6742,
+      "names, siblings": 1.0311,
+      "names, distance": 9.3861,
+      "names, change": 0.7496
+     }
+    },
+    {
+     "step": 1200,
+     "right": 0.1467,
+     "right and clear": 0.0,
+     "cosine": 0.3841,
+     "length": 1.5793,
+     "score": 0.0733,
+     "loss": {
+      "own, all kinds": 2.7143,
+      "own, siblings": 1.6182,
+      "own, distance": 4.1215,
+      "own, change": 0.8745,
+      "names, all kinds": 2.4589,
+      "names, siblings": 0.9134,
+      "names, distance": 8.2729,
+      "names, change": 0.7442
+     }
+    },
+    {
+     "step": 1300,
+     "right": 0.1723,
+     "right and clear": 0.0,
+     "cosine": 0.3947,
+     "length": 1.4825,
+     "score": 0.0861,
+     "loss": {
+      "own, all kinds": 2.6401,
+      "own, siblings": 1.5828,
+      "own, distance": 3.5911,
+      "own, change": 0.8693,
+      "names, all kinds": 2.5212,
+      "names, siblings": 1.0193,
+      "names, distance": 7.4226,
+      "names, change": 0.7448
+     }
+    },
+    {
+     "step": 1400,
+     "right": 0.17,
+     "right and clear": 0.0,
+     "cosine": 0.3965,
+     "length": 1.4099,
+     "score": 0.085,
+     "loss": {
+      "own, all kinds": 2.5259,
+      "own, siblings": 1.5481,
+      "own, distance": 3.0173,
+      "own, change": 0.8668,
+      "names, all kinds": 2.1313,
+      "names, siblings": 0.7414,
+      "names, distance": 6.3982,
+      "names, change": 0.7116
+     }
+    },
+    {
+     "step": 1500,
+     "right": 0.1695,
+     "right and clear": 0.0,
+     "cosine": 0.4064,
+     "length": 1.3324,
+     "score": 0.0847,
+     "loss": {
+      "own, all kinds": 2.3541,
+      "own, siblings": 1.4452,
+      "own, distance": 2.6803,
+      "own, change": 0.8568,
+      "names, all kinds": 1.9068,
+      "names, siblings": 0.7783,
+      "names, distance": 5.4427,
+      "names, change": 0.7111
+     }
+    },
+    {
+     "step": 1600,
+     "right": 0.1828,
+     "right and clear": 0.0,
+     "cosine": 0.4114,
+     "length": 1.247,
+     "score": 0.0914,
+     "loss": {
+      "own, all kinds": 2.2185,
+      "own, siblings": 1.4671,
+      "own, distance": 2.2518,
+      "own, change": 0.8542,
+      "names, all kinds": 1.6775,
+      "names, siblings": 0.6733,
+      "names, distance": 4.6657,
+      "names, change": 0.6909
+     }
+    },
+    {
+     "step": 1700,
+     "right": 0.1875,
+     "right and clear": 0.0,
+     "cosine": 0.422,
+     "length": 1.1633,
+     "score": 0.0938,
+     "loss": {
+      "own, all kinds": 2.0378,
+      "own, siblings": 1.3372,
+      "own, distance": 1.9645,
+      "own, change": 0.8437,
+      "names, all kinds": 1.45,
+      "names, siblings": 0.5458,
+      "names, distance": 3.8376,
+      "names, change": 0.6732
+     }
+    },
+    {
+     "step": 1800,
+     "right": 0.1695,
+     "right and clear": 0.0,
+     "cosine": 0.4272,
+     "length": 1.069,
+     "score": 0.0847,
+     "loss": {
+      "own, all kinds": 1.9005,
+      "own, siblings": 1.1838,
+      "own, distance": 1.6749,
+      "own, change": 0.8258,
+      "names, all kinds": 1.3255,
+      "names, siblings": 0.4807,
+      "names, distance": 3.3197,
+      "names, change": 0.6653
+     }
+    },
+    {
+     "step": 1900,
+     "right": 0.1863,
+     "right and clear": 0.0,
+     "cosine": 0.4331,
+     "length": 0.9936,
+     "score": 0.0932,
+     "loss": {
+      "own, all kinds": 1.704,
+      "own, siblings": 1.0907,
+      "own, distance": 1.3661,
+      "own, change": 0.8079,
+      "names, all kinds": 1.1838,
+      "names, siblings": 0.4654,
+      "names, distance": 2.5627,
+      "names, change": 0.6489
+     }
+    },
+    {
+     "step": 2000,
+     "right": 0.1711,
+     "right and clear": 0.0,
+     "cosine": 0.4364,
+     "length": 0.9038,
+     "score": 0.0856,
+     "loss": {
+      "own, all kinds": 1.6155,
+      "own, siblings": 1.0858,
+      "own, distance": 1.1426,
+      "own, change": 0.8045,
+      "names, all kinds": 1.0023,
+      "names, siblings": 0.3794,
+      "names, distance": 2.0106,
+      "names, change": 0.6352
+     }
+    },
+    {
+     "step": 2100,
+     "right": 0.1936,
+     "right and clear": 0.0,
+     "cosine": 0.4427,
+     "length": 0.8292,
+     "score": 0.0968,
+     "loss": {
+      "own, all kinds": 1.4375,
+      "own, siblings": 0.9634,
+      "own, distance": 1.0085,
+      "own, change": 0.7958,
+      "names, all kinds": 0.8605,
+      "names, siblings": 0.346,
+      "names, distance": 1.7376,
+      "names, change": 0.6268
+     }
+    },
+    {
+     "step": 2200,
+     "right": 0.2014,
+     "right and clear": 0.0,
+     "cosine": 0.4465,
+     "length": 0.7596,
+     "score": 0.1007,
+     "loss": {
+      "own, all kinds": 1.3168,
+      "own, siblings": 0.8753,
+      "own, distance": 0.8845,
+      "own, change": 0.7825,
+      "names, all kinds": 0.7693,
+      "names, siblings": 0.3337,
+      "names, distance": 1.5044,
+      "names, change": 0.6232
+     }
+    },
+    {
+     "step": 2300,
+     "right": 0.2026,
+     "right and clear": 0.0,
+     "cosine": 0.4494,
+     "length": 0.7147,
+     "score": 0.1013,
+     "loss": {
+      "own, all kinds": 1.2496,
+      "own, siblings": 0.8213,
+      "own, distance": 0.8269,
+      "own, change": 0.7705,
+      "names, all kinds": 0.6709,
+      "names, siblings": 0.2829,
+      "names, distance": 1.2678,
+      "names, change": 0.6066
+     }
+    },
+    {
+     "step": 2400,
+     "right": 0.2072,
+     "right and clear": 0.0,
+     "cosine": 0.4507,
+     "length": 0.6929,
+     "score": 0.1036,
+     "loss": {
+      "own, all kinds": 1.2101,
+      "own, siblings": 0.8198,
+      "own, distance": 0.7766,
+      "own, change": 0.7788,
+      "names, all kinds": 0.6373,
+      "names, siblings": 0.265,
+      "names, distance": 1.1846,
+      "names, change": 0.6043
+     }
+    },
+    {
+     "step": 2500,
+     "right": 0.2124,
+     "right and clear": 0.0,
+     "cosine": 0.451,
+     "length": 0.6896,
+     "score": 0.1062,
+     "loss": {
+      "own, all kinds": 1.1966,
+      "own, siblings": 0.7991,
+      "own, distance": 0.7904,
+      "own, change": 0.7681,
+      "names, all kinds": 0.6205,
+      "names, siblings": 0.2673,
+      "names, distance": 1.1715,
+      "names, change": 0.6052
+     }
+    }
+   ]
+  },
+  {
+   "arm": "learned memory and first token",
+   "learning rate": 0.0003,
+   "dropout": 0.6,
+   "seed": 20251238,
+   "parameters": 15467016,
+   "steps": 2500,
+   "examples": 1844094,
+   "best step": 2400,
+   "best score": 0.2494,
+   "final score": 0.2492,
+   "best is the last check": false,
+   "seconds": 22.97,
+   "curve": [
+    {
+     "step": 100,
+     "right": 0.3788,
+     "right and clear": 0.0046,
+     "cosine": 0.3687,
+     "length": 2.2155,
+     "score": 0.1917,
+     "loss": {
+      "own, all kinds": 2.857,
+      "own, siblings": 1.2426,
+      "own, distance": 8.1352,
+      "own, change": 0.8108,
+      "names, all kinds": 3.2362,
+      "names, siblings": 1.0665,
+      "names, distance": 15.2457,
+      "names, change": 0.7623
+     }
+    },
+    {
+     "step": 200,
+     "right": 0.3663,
+     "right and clear": 0.0023,
+     "cosine": 0.3461,
+     "length": 2.3663,
+     "score": 0.1843,
+     "loss": {
+      "own, all kinds": 3.0693,
+      "own, siblings": 1.274,
+      "own, distance": 10.268,
+      "own, change": 0.8203,
+      "names, all kinds": 3.6385,
+      "names, siblings": 1.1276,
+      "names, distance": 19.343,
+      "names, change": 0.7905
+     }
+    },
+    {
+     "step": 300,
+     "right": 0.3759,
+     "right and clear": 0.0,
+     "cosine": 0.3594,
+     "length": 2.3552,
+     "score": 0.1879,
+     "loss": {
+      "own, all kinds": 2.9788,
+      "own, siblings": 1.2386,
+      "own, distance": 9.9763,
+      "own, change": 0.8214,
+      "names, all kinds": 3.8177,
+      "names, siblings": 1.0867,
+      "names, distance": 18.5927,
+      "names, change": 0.7901
+     }
+    },
+    {
+     "step": 400,
+     "right": 0.392,
+     "right and clear": 0.0,
+     "cosine": 0.3658,
+     "length": 2.3153,
+     "score": 0.196,
+     "loss": {
+      "own, all kinds": 2.8153,
+      "own, siblings": 1.1302,
+      "own, distance": 9.5921,
+      "own, change": 0.796,
+      "names, all kinds": 3.5426,
+      "names, siblings": 1.0826,
+      "names, distance": 17.951,
+      "names, change": 0.7782
+     }
+    },
+    {
+     "step": 500,
+     "right": 0.3726,
+     "right and clear": 0.0023,
+     "cosine": 0.3661,
+     "length": 2.2731,
+     "score": 0.1875,
+     "loss": {
+      "own, all kinds": 2.4803,
+      "own, siblings": 0.909,
+      "own, distance": 8.9475,
+      "own, change": 0.767,
+      "names, all kinds": 3.5719,
+      "names, siblings": 1.0843,
+      "names, distance": 17.2674,
+      "names, change": 0.772
+     }
+    },
+    {
+     "step": 600,
+     "right": 0.3619,
+     "right and clear": 0.0029,
+     "cosine": 0.3657,
+     "length": 2.2106,
+     "score": 0.1824,
+     "loss": {
+      "own, all kinds": 2.0777,
+      "own, siblings": 0.7321,
+      "own, distance": 8.0311,
+      "own, change": 0.7301,
+      "names, all kinds": 3.3639,
+      "names, siblings": 1.078,
+      "names, distance": 16.2864,
+      "names, change": 0.7643
+     }
+    },
+    {
+     "step": 700,
+     "right": 0.3788,
+     "right and clear": 0.003,
+     "cosine": 0.3771,
+     "length": 2.1491,
+     "score": 0.1909,
+     "loss": {
+      "own, all kinds": 2.0514,
+      "own, siblings": 0.7321,
+      "own, distance": 7.8837,
+      "own, change": 0.7229,
+      "names, all kinds": 3.0429,
+      "names, siblings": 0.9052,
+      "names, distance": 14.9399,
+      "names, change": 0.7513
+     }
+    },
+    {
+     "step": 800,
+     "right": 0.3589,
+     "right and clear": 0.0035,
+     "cosine": 0.3721,
+     "length": 2.0539,
+     "score": 0.1812,
+     "loss": {
+      "own, all kinds": 1.8058,
+      "own, siblings": 0.639,
+      "own, distance": 6.8813,
+      "own, change": 0.7027,
+      "names, all kinds": 2.8018,
+      "names, siblings": 0.8276,
+      "names, distance": 13.3045,
+      "names, change": 0.7295
+     }
+    },
+    {
+     "step": 900,
+     "right": 0.3734,
+     "right and clear": 0.0023,
+     "cosine": 0.3849,
+     "length": 1.9698,
+     "score": 0.1879,
+     "loss": {
+      "own, all kinds": 1.6683,
+      "own, siblings": 0.6522,
+      "own, distance": 6.2343,
+      "own, change": 0.6943,
+      "names, all kinds": 2.6938,
+      "names, siblings": 0.8881,
+      "names, distance": 11.3373,
+      "names, change": 0.7288
+     }
+    },
+    {
+     "step": 1000,
+     "right": 0.3947,
+     "right and clear": 0.0062,
+     "cosine": 0.3917,
+     "length": 1.8875,
+     "score": 0.2005,
+     "loss": {
+      "own, all kinds": 1.4377,
+      "own, siblings": 0.5308,
+      "own, distance": 5.7597,
+      "own, change": 0.6697,
+      "names, all kinds": 2.3799,
+      "names, siblings": 0.6638,
+      "names, distance": 10.6047,
+      "names, change": 0.6996
+     }
+    },
+    {
+     "step": 1100,
+     "right": 0.3699,
+     "right and clear": 0.0063,
+     "cosine": 0.3938,
+     "length": 1.8156,
+     "score": 0.1881,
+     "loss": {
+      "own, all kinds": 1.2562,
+      "own, siblings": 0.4693,
+      "own, distance": 5.0735,
+      "own, change": 0.6545,
+      "names, all kinds": 2.1662,
+      "names, siblings": 0.6566,
+      "names, distance": 9.2863,
+      "names, change": 0.7019
+     }
+    },
+    {
+     "step": 1200,
+     "right": 0.3987,
+     "right and clear": 0.0098,
+     "cosine": 0.4085,
+     "length": 1.7078,
+     "score": 0.2043,
+     "loss": {
+      "own, all kinds": 1.0476,
+      "own, siblings": 0.3713,
+      "own, distance": 4.4151,
+      "own, change": 0.6303,
+      "names, all kinds": 1.9845,
+      "names, siblings": 0.6195,
+      "names, distance": 8.0782,
+      "names, change": 0.6926
+     }
+    },
+    {
+     "step": 1300,
+     "right": 0.3987,
+     "right and clear": 0.0136,
+     "cosine": 0.4181,
+     "length": 1.5848,
+     "score": 0.2061,
+     "loss": {
+      "own, all kinds": 0.9347,
+      "own, siblings": 0.3393,
+      "own, distance": 3.8072,
+      "own, change": 0.6035,
+      "names, all kinds": 1.882,
+      "names, siblings": 0.6151,
+      "names, distance": 6.9241,
+      "names, change": 0.6711
+     }
+    },
+    {
+     "step": 1400,
+     "right": 0.3979,
+     "right and clear": 0.0142,
+     "cosine": 0.4243,
+     "length": 1.4641,
+     "score": 0.2061,
+     "loss": {
+      "own, all kinds": 0.8411,
+      "own, siblings": 0.3462,
+      "own, distance": 3.0637,
+      "own, change": 0.5954,
+      "names, all kinds": 1.4884,
+      "names, siblings": 0.4229,
+      "names, distance": 5.8131,
+      "names, change": 0.6395
+     }
+    },
+    {
+     "step": 1500,
+     "right": 0.4038,
+     "right and clear": 0.0223,
+     "cosine": 0.4359,
+     "length": 1.3762,
+     "score": 0.213,
+     "loss": {
+      "own, all kinds": 0.6626,
+      "own, siblings": 0.2472,
+      "own, distance": 2.5933,
+      "own, change": 0.5697,
+      "names, all kinds": 1.2462,
+      "names, siblings": 0.4369,
+      "names, distance": 4.7279,
+      "names, change": 0.6413
+     }
+    },
+    {
+     "step": 1600,
+     "right": 0.4147,
+     "right and clear": 0.0196,
+     "cosine": 0.4446,
+     "length": 1.2838,
+     "score": 0.2172,
+     "loss": {
+      "own, all kinds": 0.617,
+      "own, siblings": 0.2886,
+      "own, distance": 2.1147,
+      "own, change": 0.5676,
+      "names, all kinds": 1.0277,
+      "names, siblings": 0.3557,
+      "names, distance": 3.849,
+      "names, change": 0.6059
+     }
+    },
+    {
+     "step": 1700,
+     "right": 0.4041,
+     "right and clear": 0.0233,
+     "cosine": 0.4528,
+     "length": 1.1682,
+     "score": 0.2137,
+     "loss": {
+      "own, all kinds": 0.4978,
+      "own, siblings": 0.2429,
+      "own, distance": 1.7273,
+      "own, change": 0.5474,
+      "names, all kinds": 0.8554,
+      "names, siblings": 0.2673,
+      "names, distance": 2.9912,
+      "names, change": 0.5841
+     }
+    },
+    {
+     "step": 1800,
+     "right": 0.4299,
+     "right and clear": 0.0352,
+     "cosine": 0.4624,
+     "length": 1.0618,
+     "score": 0.2326,
+     "loss": {
+      "own, all kinds": 0.437,
+      "own, siblings": 0.2164,
+      "own, distance": 1.3986,
+      "own, change": 0.5202,
+      "names, all kinds": 0.7805,
+      "names, siblings": 0.2343,
+      "names, distance": 2.4117,
+      "names, change": 0.5796
+     }
+    },
+    {
+     "step": 1900,
+     "right": 0.447,
+     "right and clear": 0.0375,
+     "cosine": 0.4769,
+     "length": 0.9624,
+     "score": 0.2422,
+     "loss": {
+      "own, all kinds": 0.3394,
+      "own, siblings": 0.1629,
+      "own, distance": 1.0794,
+      "own, change": 0.4953,
+      "names, all kinds": 0.5807,
+      "names, siblings": 0.1824,
+      "names, distance": 1.7221,
+      "names, change": 0.5508
+     }
+    },
+    {
+     "step": 2000,
+     "right": 0.4432,
+     "right and clear": 0.0361,
+     "cosine": 0.4873,
+     "length": 0.8777,
+     "score": 0.2396,
+     "loss": {
+      "own, all kinds": 0.2841,
+      "own, siblings": 0.1555,
+      "own, distance": 0.8598,
+      "own, change": 0.4676,
+      "names, all kinds": 0.4033,
+      "names, siblings": 0.1349,
+      "names, distance": 1.2786,
+      "names, change": 0.5158
+     }
+    },
+    {
+     "step": 2100,
+     "right": 0.4437,
+     "right and clear": 0.0492,
+     "cosine": 0.4997,
+     "length": 0.7948,
+     "score": 0.2464,
+     "loss": {
+      "own, all kinds": 0.2279,
+      "own, siblings": 0.1251,
+      "own, distance": 0.7093,
+      "own, change": 0.4436,
+      "names, all kinds": 0.2962,
+      "names, siblings": 0.114,
+      "names, distance": 0.9915,
+      "names, change": 0.4992
+     }
+    },
+    {
+     "step": 2200,
+     "right": 0.4281,
+     "right and clear": 0.0577,
+     "cosine": 0.5091,
+     "length": 0.7366,
+     "score": 0.2429,
+     "loss": {
+      "own, all kinds": 0.1903,
+      "own, siblings": 0.1064,
+      "own, distance": 0.5935,
+      "own, change": 0.4325,
+      "names, all kinds": 0.2273,
+      "names, siblings": 0.1099,
+      "names, distance": 0.7708,
+      "names, change": 0.4734
+     }
+    },
+    {
+     "step": 2300,
+     "right": 0.4372,
+     "right and clear": 0.0587,
+     "cosine": 0.5161,
+     "length": 0.6938,
+     "score": 0.2479,
+     "loss": {
+      "own, all kinds": 0.1723,
+      "own, siblings": 0.0967,
+      "own, distance": 0.5391,
+      "own, change": 0.4158,
+      "names, all kinds": 0.1831,
+      "names, siblings": 0.0906,
+      "names, distance": 0.6372,
+      "names, change": 0.4524
+     }
+    },
+    {
+     "step": 2400,
+     "right": 0.4384,
+     "right and clear": 0.0604,
+     "cosine": 0.5198,
+     "length": 0.6756,
+     "score": 0.2494,
+     "loss": {
+      "own, all kinds": 0.1852,
+      "own, siblings": 0.112,
+      "own, distance": 0.5071,
+      "own, change": 0.4163,
+      "names, all kinds": 0.1376,
+      "names, siblings": 0.0668,
+      "names, distance": 0.5887,
+      "names, change": 0.4365
+     }
+    },
+    {
+     "step": 2500,
+     "right": 0.4377,
+     "right and clear": 0.0607,
+     "cosine": 0.521,
+     "length": 0.6728,
+     "score": 0.2492,
+     "loss": {
+      "own, all kinds": 0.1649,
+      "own, siblings": 0.1011,
+      "own, distance": 0.4997,
+      "own, change": 0.401,
+      "names, all kinds": 0.1464,
+      "names, siblings": 0.0795,
+      "names, distance": 0.5734,
+      "names, change": 0.437
+     }
+    }
+   ]
+  },
+  {
+   "arm": "learned memory",
+   "learning rate": 0.001,
+   "dropout": 0.2,
+   "seed": 20251238,
+   "parameters": 12845576,
+   "steps": 2500,
+   "examples": 1844094,
+   "best step": 2300,
+   "best score": 0.0776,
+   "final score": 0.0728,
+   "best is the last check": false,
+   "seconds": 20.24,
+   "curve": [
+    {
+     "step": 100,
+     "right": 0.0677,
+     "right and clear": 0.0,
+     "cosine": 0.1702,
+     "length": 4.4385,
+     "score": 0.0339,
+     "loss": {
+      "own, all kinds": 4.8153,
+      "own, siblings": 1.84,
+      "own, distance": 26.9252,
+      "own, change": 0.8605,
+      "names, all kinds": 5.7665,
+      "names, siblings": 1.6925,
+      "names, distance": 71.3781,
+      "names, change": 0.8005
+     }
+    },
+    {
+     "step": 200,
+     "right": 0.0652,
+     "right and clear": 0.0,
+     "cosine": 0.1502,
+     "length": 4.9604,
+     "score": 0.0326,
+     "loss": {
+      "own, all kinds": 5.3862,
+      "own, siblings": 1.9832,
+      "own, distance": 36.3623,
+      "own, change": 0.8862,
+      "names, all kinds": 6.1909,
+      "names, siblings": 1.6604,
+      "names, distance": 87.5775,
+      "names, change": 0.8287
+     }
+    },
+    {
+     "step": 300,
+     "right": 0.0543,
+     "right and clear": 0.0,
+     "cosine": 0.1621,
+     "length": 5.0314,
+     "score": 0.0271,
+     "loss": {
+      "own, all kinds": 5.2901,
+      "own, siblings": 1.9396,
+      "own, distance": 36.5831,
+      "own, change": 0.8827,
+      "names, all kinds": 6.1314,
+      "names, siblings": 1.5827,
+      "names, distance": 88.3114,
+      "names, change": 0.8147
+     }
+    },
+    {
+     "step": 400,
+     "right": 0.067,
+     "right and clear": 0.0,
+     "cosine": 0.1668,
+     "length": 4.6929,
+     "score": 0.0335,
+     "loss": {
+      "own, all kinds": 5.0382,
+      "own, siblings": 1.8836,
+      "own, distance": 30.6278,
+      "own, change": 0.8703,
+      "names, all kinds": 6.0338,
+      "names, siblings": 1.7101,
+      "names, distance": 74.9152,
+      "names, change": 0.822
+     }
+    },
+    {
+     "step": 500,
+     "right": 0.0694,
+     "right and clear": 0.0,
+     "cosine": 0.1751,
+     "length": 4.5612,
+     "score": 0.0347,
+     "loss": {
+      "own, all kinds": 4.8914,
+      "own, siblings": 1.7041,
+      "own, distance": 31.9421,
+      "own, change": 0.8527,
+      "names, all kinds": 6.1015,
+      "names, siblings": 1.5609,
+      "names, distance": 86.0546,
+      "names, change": 0.8032
+     }
+    },
+    {
+     "step": 600,
+     "right": 0.0837,
+     "right and clear": 0.0,
+     "cosine": 0.1632,
+     "length": 4.558,
+     "score": 0.0418,
+     "loss": {
+      "own, all kinds": 4.4464,
+      "own, siblings": 1.5471,
+      "own, distance": 29.9762,
+      "own, change": 0.8239,
+      "names, all kinds": 6.1177,
+      "names, siblings": 1.6788,
+      "names, distance": 91.7861,
+      "names, change": 0.8107
+     }
+    },
+    {
+     "step": 700,
+     "right": 0.0655,
+     "right and clear": 0.0,
+     "cosine": 0.1759,
+     "length": 4.247,
+     "score": 0.0327,
+     "loss": {
+      "own, all kinds": 4.3492,
+      "own, siblings": 1.521,
+      "own, distance": 26.4575,
+      "own, change": 0.8086,
+      "names, all kinds": 5.6159,
+      "names, siblings": 1.5369,
+      "names, distance": 70.4402,
+      "names, change": 0.7866
+     }
+    },
+    {
+     "step": 800,
+     "right": 0.0862,
+     "right and clear": 0.0,
+     "cosine": 0.1927,
+     "length": 3.7975,
+     "score": 0.0431,
+     "loss": {
+      "own, all kinds": 3.7772,
+      "own, siblings": 1.3578,
+      "own, distance": 21.0514,
+      "own, change": 0.7766,
+      "names, all kinds": 5.1399,
+      "names, siblings": 1.3374,
+      "names, distance": 56.8218,
+      "names, change": 0.7579
+     }
+    },
+    {
+     "step": 900,
+     "right": 0.0872,
+     "right and clear": 0.0,
+     "cosine": 0.1924,
+     "length": 3.9022,
+     "score": 0.0436,
+     "loss": {
+      "own, all kinds": 3.5684,
+      "own, siblings": 1.2675,
+      "own, distance": 20.0229,
+      "own, change": 0.7425,
+      "names, all kinds": 4.9537,
+      "names, siblings": 1.3942,
+      "names, distance": 49.4428,
+      "names, change": 0.7568
+     }
+    },
+    {
+     "step": 1000,
+     "right": 0.0935,
+     "right and clear": 0.0,
+     "cosine": 0.2119,
+     "length": 3.6462,
+     "score": 0.0467,
+     "loss": {
+      "own, all kinds": 3.2634,
+      "own, siblings": 1.1474,
+      "own, distance": 17.9445,
+      "own, change": 0.7148,
+      "names, all kinds": 4.6248,
+      "names, siblings": 1.1568,
+      "names, distance": 45.7645,
+      "names, change": 0.7307
+     }
+    },
+    {
+     "step": 1100,
+     "right": 0.106,
+     "right and clear": 0.0,
+     "cosine": 0.2193,
+     "length": 3.3247,
+     "score": 0.053,
+     "loss": {
+      "own, all kinds": 2.6669,
+      "own, siblings": 0.9722,
+      "own, distance": 14.3589,
+      "own, change": 0.6717,
+      "names, all kinds": 4.0807,
+      "names, siblings": 1.0931,
+      "names, distance": 34.2486,
+      "names, change": 0.7038
+     }
+    },
+    {
+     "step": 1200,
+     "right": 0.1113,
+     "right and clear": 0.0,
+     "cosine": 0.2419,
+     "length": 3.0356,
+     "score": 0.0557,
+     "loss": {
+      "own, all kinds": 2.3837,
+      "own, siblings": 0.8285,
+      "own, distance": 12.1756,
+      "own, change": 0.6364,
+      "names, all kinds": 3.7807,
+      "names, siblings": 0.9967,
+      "names, distance": 27.0038,
+      "names, change": 0.6902
+     }
+    },
+    {
+     "step": 1300,
+     "right": 0.1193,
+     "right and clear": 0.0,
+     "cosine": 0.2474,
+     "length": 2.7853,
+     "score": 0.0597,
+     "loss": {
+      "own, all kinds": 1.9558,
+      "own, siblings": 0.7024,
+      "own, distance": 10.119,
+      "own, change": 0.5839,
+      "names, all kinds": 3.5539,
+      "names, siblings": 0.9824,
+      "names, distance": 23.3979,
+      "names, change": 0.6664
+     }
+    },
+    {
+     "step": 1400,
+     "right": 0.1136,
+     "right and clear": 0.0,
+     "cosine": 0.2548,
+     "length": 2.5381,
+     "score": 0.0568,
+     "loss": {
+      "own, all kinds": 1.6366,
+      "own, siblings": 0.626,
+      "own, distance": 7.9594,
+      "own, change": 0.5595,
+      "names, all kinds": 2.8706,
+      "names, siblings": 0.6978,
+      "names, distance": 19.4916,
+      "names, change": 0.6161
+     }
+    },
+    {
+     "step": 1500,
+     "right": 0.1146,
+     "right and clear": 0.0,
+     "cosine": 0.278,
+     "length": 2.2736,
+     "score": 0.0573,
+     "loss": {
+      "own, all kinds": 1.2,
+      "own, siblings": 0.465,
+      "own, distance": 5.6834,
+      "own, change": 0.5389,
+      "names, all kinds": 2.2094,
+      "names, siblings": 0.6375,
+      "names, distance": 14.0271,
+      "names, change": 0.5876
+     }
+    },
+    {
+     "step": 1600,
+     "right": 0.1041,
+     "right and clear": 0.0,
+     "cosine": 0.2771,
+     "length": 2.0419,
+     "score": 0.052,
+     "loss": {
+      "own, all kinds": 1.015,
+      "own, siblings": 0.4366,
+      "own, distance": 4.5676,
+      "own, change": 0.5039,
+      "names, all kinds": 1.8464,
+      "names, siblings": 0.5483,
+      "names, distance": 11.4333,
+      "names, change": 0.5566
+     }
+    },
+    {
+     "step": 1700,
+     "right": 0.1479,
+     "right and clear": 0.0,
+     "cosine": 0.2954,
+     "length": 1.7804,
+     "score": 0.074,
+     "loss": {
+      "own, all kinds": 0.8035,
+      "own, siblings": 0.3497,
+      "own, distance": 3.3271,
+      "own, change": 0.48,
+      "names, all kinds": 1.4073,
+      "names, siblings": 0.3725,
+      "names, distance": 7.4767,
+      "names, change": 0.515
+     }
+    },
+    {
+     "step": 1800,
+     "right": 0.1309,
+     "right and clear": 0.0,
+     "cosine": 0.3193,
+     "length": 1.5807,
+     "score": 0.0655,
+     "loss": {
+      "own, all kinds": 0.5937,
+      "own, siblings": 0.2646,
+      "own, distance": 2.3654,
+      "own, change": 0.4497,
+      "names, all kinds": 1.0388,
+      "names, siblings": 0.296,
+      "names, distance": 5.5387,
+      "names, change": 0.4919
+     }
+    },
+    {
+     "step": 1900,
+     "right": 0.1123,
+     "right and clear": 0.0,
+     "cosine": 0.3247,
+     "length": 1.3598,
+     "score": 0.0561,
+     "loss": {
+      "own, all kinds": 0.3961,
+      "own, siblings": 0.1851,
+      "own, distance": 1.6035,
+      "own, change": 0.4154,
+      "names, all kinds": 0.7619,
+      "names, siblings": 0.2431,
+      "names, distance": 3.4916,
+      "names, change": 0.4619
+     }
+    },
+    {
+     "step": 2000,
+     "right": 0.1334,
+     "right and clear": 0.0004,
+     "cosine": 0.3427,
+     "length": 1.1666,
+     "score": 0.0669,
+     "loss": {
+      "own, all kinds": 0.3052,
+      "own, siblings": 0.1738,
+      "own, distance": 1.0555,
+      "own, change": 0.3993,
+      "names, all kinds": 0.5007,
+      "names, siblings": 0.1964,
+      "names, distance": 2.1668,
+      "names, change": 0.4333
+     }
+    },
+    {
+     "step": 2100,
+     "right": 0.1351,
+     "right and clear": 0.0002,
+     "cosine": 0.3581,
+     "length": 1.0047,
+     "score": 0.0676,
+     "loss": {
+      "own, all kinds": 0.226,
+      "own, siblings": 0.1345,
+      "own, distance": 0.7648,
+      "own, change": 0.3835,
+      "names, all kinds": 0.3361,
+      "names, siblings": 0.1741,
+      "names, distance": 1.4653,
+      "names, change": 0.4094
+     }
+    },
+    {
+     "step": 2200,
+     "right": 0.1417,
+     "right and clear": 0.0019,
+     "cosine": 0.3828,
+     "length": 0.8849,
+     "score": 0.0718,
+     "loss": {
+      "own, all kinds": 0.1668,
+      "own, siblings": 0.102,
+      "own, distance": 0.5585,
+      "own, change": 0.3693,
+      "names, all kinds": 0.2447,
+      "names, siblings": 0.1626,
+      "names, distance": 0.9188,
+      "names, change": 0.3856
+     }
+    },
+    {
+     "step": 2300,
+     "right": 0.1525,
+     "right and clear": 0.0027,
+     "cosine": 0.3995,
+     "length": 0.8012,
+     "score": 0.0776,
+     "loss": {
+      "own, all kinds": 0.1176,
+      "own, siblings": 0.0684,
+      "own, distance": 0.4378,
+      "own, change": 0.3397,
+      "names, all kinds": 0.1248,
+      "names, siblings": 0.0745,
+      "names, distance": 0.5779,
+      "names, change": 0.3637
+     }
+    },
+    {
+     "step": 2400,
+     "right": 0.1455,
+     "right and clear": 0.0042,
+     "cosine": 0.4109,
+     "length": 0.7584,
+     "score": 0.0748,
+     "loss": {
+      "own, all kinds": 0.1206,
+      "own, siblings": 0.0809,
+      "own, distance": 0.3849,
+      "own, change": 0.3447,
+      "names, all kinds": 0.073,
+      "names, siblings": 0.0453,
+      "names, distance": 0.465,
+      "names, change": 0.3451
+     }
+    },
+    {
+     "step": 2500,
+     "right": 0.1414,
+     "right and clear": 0.0042,
+     "cosine": 0.4134,
+     "length": 0.751,
+     "score": 0.0728,
+     "loss": {
+      "own, all kinds": 0.1,
+      "own, siblings": 0.0631,
+      "own, distance": 0.3743,
+      "own, change": 0.3323,
+      "names, all kinds": 0.0724,
+      "names, siblings": 0.0467,
+      "names, distance": 0.4422,
+      "names, change": 0.3485
+     }
+    }
+   ]
+  },
+  {
+   "arm": "linear map",
+   "learning rate": 0.001,
+   "dropout": 0.2,
+   "seed": 20251238,
+   "parameters": 5243392,
+   "steps": 2500,
+   "examples": 1844094,
+   "best step": 2200,
+   "best score": 0.085,
+   "final score": 0.084,
+   "best is the last check": false,
+   "seconds": 17.1,
+   "curve": [
+    {
+     "step": 100,
+     "right": 0.0667,
+     "right and clear": 0.0,
+     "cosine": 0.1704,
+     "length": 4.4357,
+     "score": 0.0334,
+     "loss": {
+      "own, all kinds": 4.8192,
+      "own, siblings": 1.8443,
+      "own, distance": 26.8928,
+      "own, change": 0.8616,
+      "names, all kinds": 5.7643,
+      "names, siblings": 1.6917,
+      "names, distance": 71.3424,
+      "names, change": 0.8008
+     }
+    },
+    {
+     "step": 200,
+     "right": 0.0662,
+     "right and clear": 0.0,
+     "cosine": 0.1507,
+     "length": 4.9598,
+     "score": 0.0331,
+     "loss": {
+      "own, all kinds": 5.3979,
+      "own, siblings": 1.9921,
+      "own, distance": 36.3385,
+      "own, change": 0.8881,
+      "names, all kinds": 6.1902,
+      "names, siblings": 1.663,
+      "names, distance": 87.6614,
+      "names, change": 0.829
+     }
+    },
+    {
+     "step": 300,
+     "right": 0.0545,
+     "right and clear": 0.0,
+     "cosine": 0.1628,
+     "length": 5.0358,
+     "score": 0.0273,
+     "loss": {
+      "own, all kinds": 5.326,
+      "own, siblings": 1.9662,
+      "own, distance": 36.6425,
+      "own, change": 0.8876,
+      "names, all kinds": 6.1325,
+      "names, siblings": 1.5869,
+      "names, distance": 88.3972,
+      "names, change": 0.8153
+     }
+    },
+    {
+     "step": 400,
+     "right": 0.0653,
+     "right and clear": 0.0,
+     "cosine": 0.1667,
+     "length": 4.6951,
+     "score": 0.0326,
+     "loss": {
+      "own, all kinds": 5.1341,
+      "own, siblings": 1.9602,
+      "own, distance": 30.6218,
+      "own, change": 0.8818,
+      "names, all kinds": 6.0567,
+      "names, siblings": 1.7192,
+      "names, distance": 75.0772,
+      "names, change": 0.8233
+     }
+    },
+    {
+     "step": 500,
+     "right": 0.0658,
+     "right and clear": 0.0,
+     "cosine": 0.175,
+     "length": 4.5598,
+     "score": 0.0329,
+     "loss": {
+      "own, all kinds": 5.0524,
+      "own, siblings": 1.8183,
+      "own, distance": 31.9336,
+      "own, change": 0.8738,
+      "names, all kinds": 6.1349,
+      "names, siblings": 1.5769,
+      "names, distance": 86.2954,
+      "names, change": 0.8045
+     }
+    },
+    {
+     "step": 600,
+     "right": 0.0843,
+     "right and clear": 0.0,
+     "cosine": 0.1646,
+     "length": 4.5735,
+     "score": 0.0421,
+     "loss": {
+      "own, all kinds": 4.7566,
+      "own, siblings": 1.7645,
+      "own, distance": 29.9998,
+      "own, change": 0.8708,
+      "names, all kinds": 6.1196,
+      "names, siblings": 1.6926,
+      "names, distance": 91.8538,
+      "names, change": 0.8126
+     }
+    },
+    {
+     "step": 700,
+     "right": 0.0678,
+     "right and clear": 0.0,
+     "cosine": 0.1758,
+     "length": 4.2675,
+     "score": 0.0339,
+     "loss": {
+      "own, all kinds": 4.7713,
+      "own, siblings": 1.7925,
+      "own, distance": 26.5772,
+      "own, change": 0.8684,
+      "names, all kinds": 5.682,
+      "names, siblings": 1.5661,
+      "names, distance": 70.4878,
+      "names, change": 0.7904
+     }
+    },
+    {
+     "step": 800,
+     "right": 0.0873,
+     "right and clear": 0.0,
+     "cosine": 0.197,
+     "length": 3.8305,
+     "score": 0.0436,
+     "loss": {
+      "own, all kinds": 4.3101,
+      "own, siblings": 1.7369,
+      "own, distance": 21.0283,
+      "own, change": 0.8603,
+      "names, all kinds": 5.208,
+      "names, siblings": 1.3754,
+      "names, distance": 57.0446,
+      "names, change": 0.7641
+     }
+    },
+    {
+     "step": 900,
+     "right": 0.0809,
+     "right and clear": 0.0,
+     "cosine": 0.1936,
+     "length": 3.9231,
+     "score": 0.0405,
+     "loss": {
+      "own, all kinds": 4.254,
+      "own, siblings": 1.7531,
+      "own, distance": 20.1401,
+      "own, change": 0.8503,
+      "names, all kinds": 5.074,
+      "names, siblings": 1.4909,
+      "names, distance": 50.2031,
+      "names, change": 0.7654
+     }
+    },
+    {
+     "step": 1000,
+     "right": 0.0907,
+     "right and clear": 0.0,
+     "cosine": 0.2192,
+     "length": 3.7005,
+     "score": 0.0454,
+     "loss": {
+      "own, all kinds": 4.0123,
+      "own, siblings": 1.6639,
+      "own, distance": 17.9594,
+      "own, change": 0.8324,
+      "names, all kinds": 4.7229,
+      "names, siblings": 1.21,
+      "names, distance": 46.4055,
+      "names, change": 0.7405
+     }
+    },
+    {
+     "step": 1100,
+     "right": 0.1081,
+     "right and clear": 0.0,
+     "cosine": 0.2252,
+     "length": 3.3799,
+     "score": 0.054,
+     "loss": {
+      "own, all kinds": 3.5251,
+      "own, siblings": 1.5507,
+      "own, distance": 14.4463,
+      "own, change": 0.8185,
+      "names, all kinds": 4.2727,
+      "names, siblings": 1.1721,
+      "names, distance": 35.149,
+      "names, change": 0.7194
+     }
+    },
+    {
+     "step": 1200,
+     "right": 0.1058,
+     "right and clear": 0.0,
+     "cosine": 0.2502,
+     "length": 3.0795,
+     "score": 0.0529,
+     "loss": {
+      "own, all kinds": 3.3506,
+      "own, siblings": 1.4522,
+      "own, distance": 12.1929,
+      "own, change": 0.7998,
+      "names, all kinds": 3.9598,
+      "names, siblings": 1.0943,
+      "names, distance": 27.7751,
+      "names, change": 0.7071
+     }
+    },
+    {
+     "step": 1300,
+     "right": 0.1294,
+     "right and clear": 0.0,
+     "cosine": 0.2579,
+     "length": 2.8449,
+     "score": 0.0647,
+     "loss": {
+      "own, all kinds": 3.0525,
+      "own, siblings": 1.4438,
+      "own, distance": 10.3058,
+      "own, change": 0.783,
+      "names, all kinds": 3.7218,
+      "names, siblings": 1.1063,
+      "names, distance": 24.4016,
+      "names, change": 0.6867
+     }
+    },
+    {
+     "step": 1400,
+     "right": 0.1073,
+     "right and clear": 0.0,
+     "cosine": 0.2672,
+     "length": 2.6105,
+     "score": 0.0537,
+     "loss": {
+      "own, all kinds": 2.7839,
+      "own, siblings": 1.3983,
+      "own, distance": 8.1043,
+      "own, change": 0.7733,
+      "names, all kinds": 3.1222,
+      "names, siblings": 0.802,
+      "names, distance": 19.9449,
+      "names, change": 0.6459
+     }
+    },
+    {
+     "step": 1500,
+     "right": 0.1314,
+     "right and clear": 0.0,
+     "cosine": 0.2865,
+     "length": 2.3444,
+     "score": 0.0657,
+     "loss": {
+      "own, all kinds": 2.2899,
+      "own, siblings": 1.1579,
+      "own, distance": 5.9674,
+      "own, change": 0.7593,
+      "names, all kinds": 2.4392,
+      "names, siblings": 0.737,
+      "names, distance": 14.8472,
+      "names, change": 0.6235
+     }
+    },
+    {
+     "step": 1600,
+     "right": 0.1102,
+     "right and clear": 0.0,
+     "cosine": 0.2865,
+     "length": 2.1301,
+     "score": 0.0551,
+     "loss": {
+      "own, all kinds": 2.0612,
+      "own, siblings": 1.1777,
+      "own, distance": 4.7803,
+      "own, change": 0.7391,
+      "names, all kinds": 2.1013,
+      "names, siblings": 0.6488,
+      "names, distance": 12.0656,
+      "names, change": 0.6028
+     }
+    },
+    {
+     "step": 1700,
+     "right": 0.1453,
+     "right and clear": 0.0,
+     "cosine": 0.3097,
+     "length": 1.8859,
+     "score": 0.0727,
+     "loss": {
+      "own, all kinds": 1.7994,
+      "own, siblings": 1.0351,
+      "own, distance": 3.6442,
+      "own, change": 0.7175,
+      "names, all kinds": 1.6661,
+      "names, siblings": 0.4835,
+      "names, distance": 8.3518,
+      "names, change": 0.5645
+     }
+    },
+    {
+     "step": 1800,
+     "right": 0.1254,
+     "right and clear": 0.0,
+     "cosine": 0.3252,
+     "length": 1.7015,
+     "score": 0.0627,
+     "loss": {
+      "own, all kinds": 1.5543,
+      "own, siblings": 0.8785,
+      "own, distance": 2.6681,
+      "own, change": 0.6973,
+      "names, all kinds": 1.3266,
+      "names, siblings": 0.3982,
+      "names, distance": 6.4029,
+      "names, change": 0.5518
+     }
+    },
+    {
+     "step": 1900,
+     "right": 0.1419,
+     "right and clear": 0.0,
+     "cosine": 0.3375,
+     "length": 1.4927,
+     "score": 0.071,
+     "loss": {
+      "own, all kinds": 1.285,
+      "own, siblings": 0.7946,
+      "own, distance": 1.9248,
+      "own, change": 0.6708,
+      "names, all kinds": 1.1073,
+      "names, siblings": 0.3801,
+      "names, distance": 4.3428,
+      "names, change": 0.5354
+     }
+    },
+    {
+     "step": 2000,
+     "right": 0.154,
+     "right and clear": 0.0,
+     "cosine": 0.3412,
+     "length": 1.2872,
+     "score": 0.077,
+     "loss": {
+      "own, all kinds": 1.0872,
+      "own, siblings": 0.7391,
+      "own, distance": 1.3623,
+      "own, change": 0.655,
+      "names, all kinds": 0.7593,
+      "names, siblings": 0.2611,
+      "names, distance": 2.9207,
+      "names, change": 0.5209
+     }
+    },
+    {
+     "step": 2100,
+     "right": 0.1568,
+     "right and clear": 0.0002,
+     "cosine": 0.3552,
+     "length": 1.1239,
+     "score": 0.0785,
+     "loss": {
+      "own, all kinds": 0.8631,
+      "own, siblings": 0.5907,
+      "own, distance": 1.0373,
+      "own, change": 0.6374,
+      "names, all kinds": 0.5416,
+      "names, siblings": 0.2129,
+      "names, distance": 2.1161,
+      "names, change": 0.5059
+     }
+    },
+    {
+     "step": 2200,
+     "right": 0.17,
+     "right and clear": 0.0,
+     "cosine": 0.3624,
+     "length": 0.9782,
+     "score": 0.085,
+     "loss": {
+      "own, all kinds": 0.6866,
+      "own, siblings": 0.476,
+      "own, distance": 0.7971,
+      "own, change": 0.6238,
+      "names, all kinds": 0.3913,
+      "names, siblings": 0.199,
+      "names, distance": 1.502,
+      "names, change": 0.4954
+     }
+    },
+    {
+     "step": 2300,
+     "right": 0.1644,
+     "right and clear": 0.0006,
+     "cosine": 0.369,
+     "length": 0.8677,
+     "score": 0.0825,
+     "loss": {
+      "own, all kinds": 0.5339,
+      "own, siblings": 0.3533,
+      "own, distance": 0.668,
+      "own, change": 0.6013,
+      "names, all kinds": 0.2652,
+      "names, siblings": 0.1237,
+      "names, distance": 1.0772,
+      "names, change": 0.4822
+     }
+    },
+    {
+     "step": 2400,
+     "right": 0.169,
+     "right and clear": 0.0002,
+     "cosine": 0.3724,
+     "length": 0.8083,
+     "score": 0.0846,
+     "loss": {
+      "own, all kinds": 0.467,
+      "own, siblings": 0.3228,
+      "own, distance": 0.6008,
+      "own, change": 0.6087,
+      "names, all kinds": 0.2005,
+      "names, siblings": 0.0922,
+      "names, distance": 0.9007,
+      "names, change": 0.4762
+     }
+    },
+    {
+     "step": 2500,
+     "right": 0.1678,
+     "right and clear": 0.0002,
+     "cosine": 0.3728,
+     "length": 0.7959,
+     "score": 0.084,
+     "loss": {
+      "own, all kinds": 0.4193,
+      "own, siblings": 0.2806,
+      "own, distance": 0.5967,
+      "own, change": 0.5898,
+      "names, all kinds": 0.1942,
+      "names, siblings": 0.0933,
+      "names, distance": 0.8715,
+      "names, change": 0.4772
+     }
+    }
+   ]
+  },
+  {
+   "arm": "learned memory and first token",
+   "learning rate": 0.001,
+   "dropout": 0.2,
+   "seed": 20251238,
+   "parameters": 15467016,
+   "steps": 2500,
+   "examples": 1844094,
+   "best step": 2500,
+   "best score": 0.2379,
+   "final score": 0.2379,
+   "best is the last check": true,
+   "seconds": 23.16,
+   "curve": [
+    {
+     "step": 100,
+     "right": 0.1631,
+     "right and clear": 0.0,
+     "cosine": 0.1791,
+     "length": 5.1141,
+     "score": 0.0815,
+     "loss": {
+      "own, all kinds": 4.6553,
+      "own, siblings": 1.37,
+      "own, distance": 34.1814,
+      "own, change": 0.7993,
+      "names, all kinds": 5.8262,
+      "names, siblings": 1.5268,
+      "names, distance": 81.5259,
+      "names, change": 0.7984
+     }
+    },
+    {
+     "step": 200,
+     "right": 0.1344,
+     "right and clear": 0.0,
+     "cosine": 0.1545,
+     "length": 5.611,
+     "score": 0.0672,
+     "loss": {
+      "own, all kinds": 5.3097,
+      "own, siblings": 1.6175,
+      "own, distance": 46.6957,
+      "own, change": 0.8399,
+      "names, all kinds": 6.2969,
+      "names, siblings": 1.624,
+      "names, distance": 101.8146,
+      "names, change": 0.8341
+     }
+    },
+    {
+     "step": 300,
+     "right": 0.0996,
+     "right and clear": 0.0,
+     "cosine": 0.1529,
+     "length": 5.8352,
+     "score": 0.0498,
+     "loss": {
+      "own, all kinds": 5.2745,
+      "own, siblings": 1.5758,
+      "own, distance": 42.5665,
+      "own, change": 0.8366,
+      "names, all kinds": 6.463,
+      "names, siblings": 1.5514,
+      "names, distance": 101.0638,
+      "names, change": 0.8282
+     }
+    },
+    {
+     "step": 400,
+     "right": 0.1485,
+     "right and clear": 0.0,
+     "cosine": 0.1731,
+     "length": 5.356,
+     "score": 0.0742,
+     "loss": {
+      "own, all kinds": 5.1473,
+      "own, siblings": 1.5261,
+      "own, distance": 41.3075,
+      "own, change": 0.8303,
+      "names, all kinds": 6.1543,
+      "names, siblings": 1.5863,
+      "names, distance": 87.474,
+      "names, change": 0.8209
+     }
+    },
+    {
+     "step": 500,
+     "right": 0.1354,
+     "right and clear": 0.0,
+     "cosine": 0.171,
+     "length": 5.477,
+     "score": 0.0677,
+     "loss": {
+      "own, all kinds": 5.0387,
+      "own, siblings": 1.4317,
+      "own, distance": 42.75,
+      "own, change": 0.8172,
+      "names, all kinds": 6.2446,
+      "names, siblings": 1.5305,
+      "names, distance": 92.9907,
+      "names, change": 0.8219
+     }
+    },
+    {
+     "step": 600,
+     "right": 0.1695,
+     "right and clear": 0.0,
+     "cosine": 0.1773,
+     "length": 5.289,
+     "score": 0.0847,
+     "loss": {
+      "own, all kinds": 4.3802,
+      "own, siblings": 1.1934,
+      "own, distance": 35.1191,
+      "own, change": 0.7863,
+      "names, all kinds": 6.1078,
+      "names, siblings": 1.6286,
+      "names, distance": 92.5891,
+      "names, change": 0.8215
+     }
+    },
+    {
+     "step": 700,
+     "right": 0.1982,
+     "right and clear": 0.0,
+     "cosine": 0.1942,
+     "length": 4.9268,
+     "score": 0.0991,
+     "loss": {
+      "own, all kinds": 4.4022,
+      "own, siblings": 1.2129,
+      "own, distance": 34.7813,
+      "own, change": 0.7746,
+      "names, all kinds": 6.0391,
+      "names, siblings": 1.4535,
+      "names, distance": 86.8698,
+      "names, change": 0.7979
+     }
+    },
+    {
+     "step": 800,
+     "right": 0.2069,
+     "right and clear": 0.0,
+     "cosine": 0.1933,
+     "length": 4.6745,
+     "score": 0.1034,
+     "loss": {
+      "own, all kinds": 3.7628,
+      "own, siblings": 1.0624,
+      "own, distance": 26.9437,
+      "own, change": 0.752,
+      "names, all kinds": 5.6144,
+      "names, siblings": 1.3654,
+      "names, distance": 67.6727,
+      "names, change": 0.783
+     }
+    },
+    {
+     "step": 900,
+     "right": 0.1996,
+     "right and clear": 0.0,
+     "cosine": 0.2068,
+     "length": 4.6001,
+     "score": 0.0998,
+     "loss": {
+      "own, all kinds": 3.6062,
+      "own, siblings": 1.0277,
+      "own, distance": 25.1764,
+      "own, change": 0.7344,
+      "names, all kinds": 5.1058,
+      "names, siblings": 1.2625,
+      "names, distance": 52.9597,
+      "names, change": 0.7598
+     }
+    },
+    {
+     "step": 1000,
+     "right": 0.2366,
+     "right and clear": 0.0,
+     "cosine": 0.2268,
+     "length": 4.1085,
+     "score": 0.1183,
+     "loss": {
+      "own, all kinds": 3.1707,
+      "own, siblings": 0.844,
+      "own, distance": 22.3046,
+      "own, change": 0.6894,
+      "names, all kinds": 4.7263,
+      "names, siblings": 1.0839,
+      "names, distance": 53.6631,
+      "names, change": 0.7381
+     }
+    },
+    {
+     "step": 1100,
+     "right": 0.2351,
+     "right and clear": 0.0,
+     "cosine": 0.2352,
+     "length": 3.8927,
+     "score": 0.1176,
+     "loss": {
+      "own, all kinds": 2.7241,
+      "own, siblings": 0.7653,
+      "own, distance": 17.9349,
+      "own, change": 0.6723,
+      "names, all kinds": 4.2582,
+      "names, siblings": 0.9978,
+      "names, distance": 38.5433,
+      "names, change": 0.7215
+     }
+    },
+    {
+     "step": 1200,
+     "right": 0.2512,
+     "right and clear": 0.0,
+     "cosine": 0.2565,
+     "length": 3.4824,
+     "score": 0.1256,
+     "loss": {
+      "own, all kinds": 2.2117,
+      "own, siblings": 0.6029,
+      "own, distance": 14.7703,
+      "own, change": 0.6335,
+      "names, all kinds": 3.9351,
+      "names, siblings": 0.9233,
+      "names, distance": 31.7293,
+      "names, change": 0.7039
+     }
+    },
+    {
+     "step": 1300,
+     "right": 0.2598,
+     "right and clear": 0.0,
+     "cosine": 0.2661,
+     "length": 3.2057,
+     "score": 0.1299,
+     "loss": {
+      "own, all kinds": 1.9184,
+      "own, siblings": 0.5165,
+      "own, distance": 13.1429,
+      "own, change": 0.5846,
+      "names, all kinds": 3.6068,
+      "names, siblings": 0.8954,
+      "names, distance": 27.7102,
+      "names, change": 0.678
+     }
+    },
+    {
+     "step": 1400,
+     "right": 0.2879,
+     "right and clear": 0.0,
+     "cosine": 0.2844,
+     "length": 2.8672,
+     "score": 0.144,
+     "loss": {
+      "own, all kinds": 1.6013,
+      "own, siblings": 0.4759,
+      "own, distance": 9.5556,
+      "own, change": 0.5593,
+      "names, all kinds": 2.7405,
+      "names, siblings": 0.6113,
+      "names, distance": 21.1088,
+      "names, change": 0.6269
+     }
+    },
+    {
+     "step": 1500,
+     "right": 0.3304,
+     "right and clear": 0.0,
+     "cosine": 0.3004,
+     "length": 2.5881,
+     "score": 0.1652,
+     "loss": {
+      "own, all kinds": 1.1197,
+      "own, siblings": 0.305,
+      "own, distance": 7.087,
+      "own, change": 0.5286,
+      "names, all kinds": 2.2748,
+      "names, siblings": 0.5579,
+      "names, distance": 15.6304,
+      "names, change": 0.6047
+     }
+    },
+    {
+     "step": 1600,
+     "right": 0.3541,
+     "right and clear": 0.0,
+     "cosine": 0.312,
+     "length": 2.3022,
+     "score": 0.1771,
+     "loss": {
+      "own, all kinds": 0.8592,
+      "own, siblings": 0.3021,
+      "own, distance": 5.4083,
+      "own, change": 0.5032,
+      "names, all kinds": 1.855,
+      "names, siblings": 0.4478,
+      "names, distance": 13.3001,
+      "names, change": 0.5636
+     }
+    },
+    {
+     "step": 1700,
+     "right": 0.3528,
+     "right and clear": 0.0028,
+     "cosine": 0.3335,
+     "length": 1.9943,
+     "score": 0.1778,
+     "loss": {
+      "own, all kinds": 0.7085,
+      "own, siblings": 0.2467,
+      "own, distance": 4.0514,
+      "own, change": 0.4774,
+      "names, all kinds": 1.3385,
+      "names, siblings": 0.3062,
+      "names, distance": 8.1288,
+      "names, change": 0.5181
+     }
+    },
+    {
+     "step": 1800,
+     "right": 0.3667,
+     "right and clear": 0.0038,
+     "cosine": 0.3593,
+     "length": 1.7565,
+     "score": 0.1853,
+     "loss": {
+      "own, all kinds": 0.5037,
+      "own, siblings": 0.2128,
+      "own, distance": 2.7694,
+      "own, change": 0.4401,
+      "names, all kinds": 0.9836,
+      "names, siblings": 0.2428,
+      "names, distance": 6.0723,
+      "names, change": 0.4908
+     }
+    },
+    {
+     "step": 1900,
+     "right": 0.3906,
+     "right and clear": 0.0073,
+     "cosine": 0.3709,
+     "length": 1.4894,
+     "score": 0.1989,
+     "loss": {
+      "own, all kinds": 0.3331,
+      "own, siblings": 0.1371,
+      "own, distance": 1.8218,
+      "own, change": 0.4081,
+      "names, all kinds": 0.6819,
+      "names, siblings": 0.1745,
+      "names, distance": 3.8269,
+      "names, change": 0.4563
+     }
+    },
+    {
+     "step": 2000,
+     "right": 0.3586,
+     "right and clear": 0.0123,
+     "cosine": 0.3867,
+     "length": 1.2589,
+     "score": 0.1854,
+     "loss": {
+      "own, all kinds": 0.2178,
+      "own, siblings": 0.1173,
+      "own, distance": 1.1492,
+      "own, change": 0.3718,
+      "names, all kinds": 0.4355,
+      "names, siblings": 0.1557,
+      "names, distance": 2.2737,
+      "names, change": 0.4185
+     }
+    },
+    {
+     "step": 2100,
+     "right": 0.4033,
+     "right and clear": 0.0252,
+     "cosine": 0.4153,
+     "length": 1.0787,
+     "score": 0.2142,
+     "loss": {
+      "own, all kinds": 0.1704,
+      "own, siblings": 0.1011,
+      "own, distance": 0.7708,
+      "own, change": 0.3375,
+      "names, all kinds": 0.2269,
+      "names, siblings": 0.0873,
+      "names, distance": 1.4291,
+      "names, change": 0.3806
+     }
+    },
+    {
+     "step": 2200,
+     "right": 0.4052,
+     "right and clear": 0.0357,
+     "cosine": 0.4485,
+     "length": 0.9401,
+     "score": 0.2205,
+     "loss": {
+      "own, all kinds": 0.1016,
+      "own, siblings": 0.0632,
+      "own, distance": 0.5103,
+      "own, change": 0.3079,
+      "names, all kinds": 0.178,
+      "names, siblings": 0.1108,
+      "names, distance": 0.8611,
+      "names, change": 0.3473
+     }
+    },
+    {
+     "step": 2300,
+     "right": 0.4209,
+     "right and clear": 0.0481,
+     "cosine": 0.4749,
+     "length": 0.8396,
+     "score": 0.2345,
+     "loss": {
+      "own, all kinds": 0.0789,
+      "own, siblings": 0.0478,
+      "own, distance": 0.3693,
+      "own, change": 0.286,
+      "names, all kinds": 0.0779,
+      "names, siblings": 0.0429,
+      "names, distance": 0.5142,
+      "names, change": 0.325
+     }
+    },
+    {
+     "step": 2400,
+     "right": 0.4138,
+     "right and clear": 0.0593,
+     "cosine": 0.4928,
+     "length": 0.7962,
+     "score": 0.2365,
+     "loss": {
+      "own, all kinds": 0.0807,
+      "own, siblings": 0.0562,
+      "own, distance": 0.3131,
+      "own, change": 0.2754,
+      "names, all kinds": 0.0467,
+      "names, siblings": 0.0285,
+      "names, distance": 0.3981,
+      "names, change": 0.297
+     }
+    },
+    {
+     "step": 2500,
+     "right": 0.4172,
+     "right and clear": 0.0587,
+     "cosine": 0.497,
+     "length": 0.7875,
+     "score": 0.2379,
+     "loss": {
+      "own, all kinds": 0.0641,
+      "own, siblings": 0.0429,
+      "own, distance": 0.2973,
+      "own, change": 0.258,
+      "names, all kinds": 0.0505,
+      "names, siblings": 0.033,
+      "names, distance": 0.3769,
+      "names, change": 0.2974
+     }
+    }
+   ]
+  },
+  {
+   "arm": "learned memory",
+   "learning rate": 0.001,
+   "dropout": 0.6,
+   "seed": 20251238,
+   "parameters": 12845576,
+   "steps": 2500,
+   "examples": 1844094,
+   "best step": 2400,
+   "best score": 0.0705,
+   "final score": 0.0692,
+   "best is the last check": false,
+   "seconds": 20.66,
+   "curve": [
+    {
+     "step": 100,
+     "right": 0.0743,
+     "right and clear": 0.0,
+     "cosine": 0.1635,
+     "length": 4.3425,
+     "score": 0.0371,
+     "loss": {
+      "own, all kinds": 6.5886,
+      "own, siblings": 2.4918,
+      "own, distance": 39.8768,
+      "own, change": 0.969,
+      "names, all kinds": 7.3835,
+      "names, siblings": 2.3194,
+      "names, distance": 94.777,
+      "names, change": 0.9279
+     }
+    },
+    {
+     "step": 200,
+     "right": 0.0445,
+     "right and clear": 0.0,
+     "cosine": 0.1403,
+     "length": 4.9471,
+     "score": 0.0222,
+     "loss": {
+      "own, all kinds": 7.0014,
+      "own, siblings": 2.4956,
+      "own, distance": 55.3963,
+      "own, change": 0.9722,
+      "names, all kinds": 7.6097,
+      "names, siblings": 2.3152,
+      "names, distance": 131.8479,
+      "names, change": 0.9417
+     }
+    },
+    {
+     "step": 300,
+     "right": 0.0565,
+     "right and clear": 0.0,
+     "cosine": 0.1461,
+     "length": 4.6591,
+     "score": 0.0282,
+     "loss": {
+      "own, all kinds": 7.1233,
+      "own, siblings": 2.5159,
+      "own, distance": 54.6709,
+      "own, change": 0.9746,
+      "names, all kinds": 7.8877,
+      "names, siblings": 2.3804,
+      "names, distance": 123.4079,
+      "names, change": 0.9446
+     }
+    },
+    {
+     "step": 400,
+     "right": 0.0408,
+     "right and clear": 0.0,
+     "cosine": 0.1568,
+     "length": 4.5106,
+     "score": 0.0204,
+     "loss": {
+      "own, all kinds": 7.0593,
+      "own, siblings": 2.599,
+      "own, distance": 50.3818,
+      "own, change": 0.9758,
+      "names, all kinds": 7.756,
+      "names, siblings": 2.487,
+      "names, distance": 108.5926,
+      "names, change": 0.9403
+     }
+    },
+    {
+     "step": 500,
+     "right": 0.0589,
+     "right and clear": 0.0,
+     "cosine": 0.1569,
+     "length": 4.4849,
+     "score": 0.0294,
+     "loss": {
+      "own, all kinds": 6.9181,
+      "own, siblings": 2.466,
+      "own, distance": 48.9042,
+      "own, change": 0.9676,
+      "names, all kinds": 7.7287,
+      "names, siblings": 2.3271,
+      "names, distance": 121.0944,
+      "names, change": 0.9389
+     }
+    },
+    {
+     "step": 600,
+     "right": 0.0415,
+     "right and clear": 0.0,
+     "cosine": 0.1517,
+     "length": 4.3806,
+     "score": 0.0207,
+     "loss": {
+      "own, all kinds": 6.5143,
+      "own, siblings": 2.2899,
+      "own, distance": 44.2498,
+      "own, change": 0.9601,
+      "names, all kinds": 7.5185,
+      "names, siblings": 2.3785,
+      "names, distance": 111.4319,
+      "names, change": 0.9353
+     }
+    },
+    {
+     "step": 700,
+     "right": 0.0651,
+     "right and clear": 0.0,
+     "cosine": 0.1703,
+     "length": 4.0125,
+     "score": 0.0325,
+     "loss": {
+      "own, all kinds": 6.4071,
+      "own, siblings": 2.3234,
+      "own, distance": 40.3351,
+      "own, change": 0.9514,
+      "names, all kinds": 7.1022,
+      "names, siblings": 2.095,
+      "names, distance": 90.8154,
+      "names, change": 0.9185
+     }
+    },
+    {
+     "step": 800,
+     "right": 0.0554,
+     "right and clear": 0.0,
+     "cosine": 0.1894,
+     "length": 3.7794,
+     "score": 0.0277,
+     "loss": {
+      "own, all kinds": 5.9091,
+      "own, siblings": 2.2475,
+      "own, distance": 32.5701,
+      "own, change": 0.9479,
+      "names, all kinds": 6.9855,
+      "names, siblings": 2.0756,
+      "names, distance": 80.5848,
+      "names, change": 0.9093
+     }
+    },
+    {
+     "step": 900,
+     "right": 0.0661,
+     "right and clear": 0.0,
+     "cosine": 0.2007,
+     "length": 3.6877,
+     "score": 0.033,
+     "loss": {
+      "own, all kinds": 5.6516,
+      "own, siblings": 2.1363,
+      "own, distance": 31.3972,
+      "own, change": 0.9311,
+      "names, all kinds": 6.7179,
+      "names, siblings": 2.1359,
+      "names, distance": 65.5941,
+      "names, change": 0.9096
+     }
+    },
+    {
+     "step": 1000,
+     "right": 0.0691,
+     "right and clear": 0.0,
+     "cosine": 0.2111,
+     "length": 3.468,
+     "score": 0.0346,
+     "loss": {
+      "own, all kinds": 5.2093,
+      "own, siblings": 1.958,
+      "own, distance": 26.8126,
+      "own, change": 0.9088,
+      "names, all kinds": 6.5909,
+      "names, siblings": 1.9765,
+      "names, distance": 58.664,
+      "names, change": 0.8981
+     }
+    },
+    {
+     "step": 1100,
+     "right": 0.0892,
+     "right and clear": 0.0,
+     "cosine": 0.2271,
+     "length": 3.2167,
+     "score": 0.0446,
+     "loss": {
+      "own, all kinds": 4.5803,
+      "own, siblings": 1.7772,
+      "own, distance": 22.4825,
+      "own, change": 0.8836,
+      "names, all kinds": 6.1524,
+      "names, siblings": 1.9649,
+      "names, distance": 49.432,
+      "names, change": 0.8994
+     }
+    },
+    {
+     "step": 1200,
+     "right": 0.0891,
+     "right and clear": 0.0,
+     "cosine": 0.2401,
+     "length": 3.0036,
+     "score": 0.0446,
+     "loss": {
+      "own, all kinds": 4.2895,
+      "own, siblings": 1.6292,
+      "own, distance": 19.4037,
+      "own, change": 0.8623,
+      "names, all kinds": 5.8107,
+      "names, siblings": 1.7854,
+      "names, distance": 40.7102,
+      "names, change": 0.8765
+     }
+    },
+    {
+     "step": 1300,
+     "right": 0.0851,
+     "right and clear": 0.0,
+     "cosine": 0.2575,
+     "length": 2.7568,
+     "score": 0.0425,
+     "loss": {
+      "own, all kinds": 3.7756,
+      "own, siblings": 1.4761,
+      "own, distance": 15.3581,
+      "own, change": 0.835,
+      "names, all kinds": 5.3878,
+      "names, siblings": 1.7819,
+      "names, distance": 33.9898,
+      "names, change": 0.8711
+     }
+    },
+    {
+     "step": 1400,
+     "right": 0.107,
+     "right and clear": 0.0,
+     "cosine": 0.2843,
+     "length": 2.4824,
+     "score": 0.0535,
+     "loss": {
+      "own, all kinds": 3.1641,
+      "own, siblings": 1.2905,
+      "own, distance": 11.9845,
+      "own, change": 0.8005,
+      "names, all kinds": 4.9647,
+      "names, siblings": 1.4824,
+      "names, distance": 27.3187,
+      "names, change": 0.8413
+     }
+    },
+    {
+     "step": 1500,
+     "right": 0.1264,
+     "right and clear": 0.0,
+     "cosine": 0.3044,
+     "length": 2.2444,
+     "score": 0.0632,
+     "loss": {
+      "own, all kinds": 2.7566,
+      "own, siblings": 1.1175,
+      "own, distance": 9.5958,
+      "own, change": 0.7795,
+      "names, all kinds": 4.2232,
+      "names, siblings": 1.3684,
+      "names, distance": 21.0982,
+      "names, change": 0.8169
+     }
+    },
+    {
+     "step": 1600,
+     "right": 0.1126,
+     "right and clear": 0.0,
+     "cosine": 0.3167,
+     "length": 2.0469,
+     "score": 0.0563,
+     "loss": {
+      "own, all kinds": 2.1939,
+      "own, siblings": 1.0325,
+      "own, distance": 7.4012,
+      "own, change": 0.7509,
+      "names, all kinds": 3.4618,
+      "names, siblings": 1.2481,
+      "names, distance": 16.6246,
+      "names, change": 0.7884
+     }
+    },
+    {
+     "step": 1700,
+     "right": 0.1346,
+     "right and clear": 0.0,
+     "cosine": 0.3326,
+     "length": 1.8333,
+     "score": 0.0673,
+     "loss": {
+      "own, all kinds": 1.8205,
+      "own, siblings": 0.8345,
+      "own, distance": 5.8143,
+      "own, change": 0.7196,
+      "names, all kinds": 2.8129,
+      "names, siblings": 0.9277,
+      "names, distance": 12.0584,
+      "names, change": 0.7477
+     }
+    },
+    {
+     "step": 1800,
+     "right": 0.1174,
+     "right and clear": 0.0,
+     "cosine": 0.3483,
+     "length": 1.6395,
+     "score": 0.0587,
+     "loss": {
+      "own, all kinds": 1.4992,
+      "own, siblings": 0.6934,
+      "own, distance": 4.3841,
+      "own, change": 0.6778,
+      "names, all kinds": 2.4336,
+      "names, siblings": 0.7975,
+      "names, distance": 9.0288,
+      "names, change": 0.7267
+     }
+    },
+    {
+     "step": 1900,
+     "right": 0.1407,
+     "right and clear": 0.0,
+     "cosine": 0.3671,
+     "length": 1.4627,
+     "score": 0.0704,
+     "loss": {
+      "own, all kinds": 1.1298,
+      "own, siblings": 0.557,
+      "own, distance": 3.1594,
+      "own, change": 0.6388,
+      "names, all kinds": 2.0867,
+      "names, siblings": 0.6995,
+      "names, distance": 6.1009,
+      "names, change": 0.6976
+     }
+    },
+    {
+     "step": 2000,
+     "right": 0.1292,
+     "right and clear": 0.0,
+     "cosine": 0.3775,
+     "length": 1.2569,
+     "score": 0.0646,
+     "loss": {
+      "own, all kinds": 0.9618,
+      "own, siblings": 0.5507,
+      "own, distance": 2.2312,
+      "own, change": 0.6159,
+      "names, all kinds": 1.5297,
+      "names, siblings": 0.5343,
+      "names, distance": 4.1766,
+      "names, change": 0.6553
+     }
+    },
+    {
+     "step": 2100,
+     "right": 0.1336,
+     "right and clear": 0.0,
+     "cosine": 0.3925,
+     "length": 1.0915,
+     "score": 0.0668,
+     "loss": {
+      "own, all kinds": 0.8269,
+      "own, siblings": 0.4792,
+      "own, distance": 1.6622,
+      "own, change": 0.5963,
+      "names, all kinds": 1.154,
+      "names, siblings": 0.4076,
+      "names, distance": 2.9498,
+      "names, change": 0.6311
+     }
+    },
+    {
+     "step": 2200,
+     "right": 0.1299,
+     "right and clear": 0.0,
+     "cosine": 0.4045,
+     "length": 0.9495,
+     "score": 0.065,
+     "loss": {
+      "own, all kinds": 0.6629,
+      "own, siblings": 0.4026,
+      "own, distance": 1.1896,
+      "own, change": 0.5784,
+      "names, all kinds": 0.8105,
+      "names, siblings": 0.3604,
+      "names, distance": 1.9549,
+      "names, change": 0.6032
+     }
+    },
+    {
+     "step": 2300,
+     "right": 0.1326,
+     "right and clear": 0.0001,
+     "cosine": 0.4134,
+     "length": 0.8309,
+     "score": 0.0664,
+     "loss": {
+      "own, all kinds": 0.5414,
+      "own, siblings": 0.3268,
+      "own, distance": 0.9251,
+      "own, change": 0.5402,
+      "names, all kinds": 0.5052,
+      "names, siblings": 0.2256,
+      "names, distance": 1.2533,
+      "names, change": 0.5609
+     }
+    },
+    {
+     "step": 2400,
+     "right": 0.1407,
+     "right and clear": 0.0003,
+     "cosine": 0.418,
+     "length": 0.7732,
+     "score": 0.0705,
+     "loss": {
+      "own, all kinds": 0.477,
+      "own, siblings": 0.3052,
+      "own, distance": 0.781,
+      "own, change": 0.5403,
+      "names, all kinds": 0.3793,
+      "names, siblings": 0.1799,
+      "names, distance": 0.9676,
+      "names, change": 0.5389
+     }
+    },
+    {
+     "step": 2500,
+     "right": 0.138,
+     "right and clear": 0.0003,
+     "cosine": 0.4196,
+     "length": 0.7586,
+     "score": 0.0692,
+     "loss": {
+      "own, all kinds": 0.4437,
+      "own, siblings": 0.2823,
+      "own, distance": 0.7612,
+      "own, change": 0.5118,
+      "names, all kinds": 0.3631,
+      "names, siblings": 0.1785,
+      "names, distance": 0.9224,
+      "names, change": 0.5426
+     }
+    }
+   ]
+  },
+  {
+   "arm": "linear map",
+   "learning rate": 0.001,
+   "dropout": 0.6,
+   "seed": 20251238,
+   "parameters": 5243392,
+   "steps": 2500,
+   "examples": 1844094,
+   "best step": 2500,
+   "best score": 0.1064,
+   "final score": 0.1064,
+   "best is the last check": true,
+   "seconds": 17.22,
+   "curve": [
+    {
+     "step": 100,
+     "right": 0.0732,
+     "right and clear": 0.0,
+     "cosine": 0.1635,
+     "length": 4.3376,
+     "score": 0.0366,
+     "loss": {
+      "own, all kinds": 6.5951,
+      "own, siblings": 2.4952,
+      "own, distance": 39.8683,
+      "own, change": 0.9694,
+      "names, all kinds": 7.384,
+      "names, siblings": 2.3214,
+      "names, distance": 94.7046,
+      "names, change": 0.9282
+     }
+    },
+    {
+     "step": 200,
+     "right": 0.045,
+     "right and clear": 0.0,
+     "cosine": 0.1403,
+     "length": 4.9422,
+     "score": 0.0225,
+     "loss": {
+      "own, all kinds": 7.0053,
+      "own, siblings": 2.4981,
+      "own, distance": 55.3913,
+      "own, change": 0.9725,
+      "names, all kinds": 7.6129,
+      "names, siblings": 2.3153,
+      "names, distance": 131.799,
+      "names, change": 0.9418
+     }
+    },
+    {
+     "step": 300,
+     "right": 0.0563,
+     "right and clear": 0.0,
+     "cosine": 0.1461,
+     "length": 4.6532,
+     "score": 0.0281,
+     "loss": {
+      "own, all kinds": 7.1294,
+      "own, siblings": 2.5193,
+      "own, distance": 54.6642,
+      "own, change": 0.975,
+      "names, all kinds": 7.8877,
+      "names, siblings": 2.3847,
+      "names, distance": 123.3901,
+      "names, change": 0.9447
+     }
+    },
+    {
+     "step": 400,
+     "right": 0.0429,
+     "right and clear": 0.0,
+     "cosine": 0.1563,
+     "length": 4.5124,
+     "score": 0.0214,
+     "loss": {
+      "own, all kinds": 7.0817,
+      "own, siblings": 2.613,
+      "own, distance": 50.4015,
+      "own, change": 0.9766,
+      "names, all kinds": 7.7579,
+      "names, siblings": 2.4915,
+      "names, distance": 108.7033,
+      "names, change": 0.9404
+     }
+    },
+    {
+     "step": 500,
+     "right": 0.0532,
+     "right and clear": 0.0,
+     "cosine": 0.1565,
+     "length": 4.4762,
+     "score": 0.0266,
+     "loss": {
+      "own, all kinds": 6.9692,
+      "own, siblings": 2.4942,
+      "own, distance": 48.9302,
+      "own, change": 0.9702,
+      "names, all kinds": 7.7355,
+      "names, siblings": 2.3379,
+      "names, distance": 121.1737,
+      "names, change": 0.9391
+     }
+    },
+    {
+     "step": 600,
+     "right": 0.0372,
+     "right and clear": 0.0,
+     "cosine": 0.1525,
+     "length": 4.3804,
+     "score": 0.0186,
+     "loss": {
+      "own, all kinds": 6.6411,
+      "own, siblings": 2.3594,
+      "own, distance": 44.3215,
+      "own, change": 0.9665,
+      "names, all kinds": 7.5158,
+      "names, siblings": 2.3867,
+      "names, distance": 111.594,
+      "names, change": 0.9356
+     }
+    },
+    {
+     "step": 700,
+     "right": 0.0659,
+     "right and clear": 0.0,
+     "cosine": 0.1694,
+     "length": 4.0023,
+     "score": 0.0329,
+     "loss": {
+      "own, all kinds": 6.6274,
+      "own, siblings": 2.4594,
+      "own, distance": 40.3916,
+      "own, change": 0.9643,
+      "names, all kinds": 7.1091,
+      "names, siblings": 2.1221,
+      "names, distance": 91.0799,
+      "names, change": 0.9196
+     }
+    },
+    {
+     "step": 800,
+     "right": 0.0625,
+     "right and clear": 0.0,
+     "cosine": 0.1909,
+     "length": 3.7858,
+     "score": 0.0313,
+     "loss": {
+      "own, all kinds": 6.2611,
+      "own, siblings": 2.468,
+      "own, distance": 32.6069,
+      "own, change": 0.9703,
+      "names, all kinds": 7.0058,
+      "names, siblings": 2.094,
+      "names, distance": 80.8826,
+      "names, change": 0.9105
+     }
+    },
+    {
+     "step": 900,
+     "right": 0.0658,
+     "right and clear": 0.0,
+     "cosine": 0.2034,
+     "length": 3.6926,
+     "score": 0.0329,
+     "loss": {
+      "own, all kinds": 6.1586,
+      "own, siblings": 2.4643,
+      "own, distance": 31.4342,
+      "own, change": 0.9679,
+      "names, all kinds": 6.7546,
+      "names, siblings": 2.2101,
+      "names, distance": 65.9278,
+      "names, change": 0.9134
+     }
+    },
+    {
+     "step": 1000,
+     "right": 0.0627,
+     "right and clear": 0.0,
+     "cosine": 0.2141,
+     "length": 3.4697,
+     "score": 0.0313,
+     "loss": {
+      "own, all kinds": 5.8258,
+      "own, siblings": 2.3939,
+      "own, distance": 27.0396,
+      "own, change": 0.9558,
+      "names, all kinds": 6.6485,
+      "names, siblings": 2.0632,
+      "names, distance": 59.2288,
+      "names, change": 0.8996
+     }
+    },
+    {
+     "step": 1100,
+     "right": 0.0929,
+     "right and clear": 0.0,
+     "cosine": 0.228,
+     "length": 3.2011,
+     "score": 0.0464,
+     "loss": {
+      "own, all kinds": 5.3677,
+      "own, siblings": 2.2831,
+      "own, distance": 22.5272,
+      "own, change": 0.9491,
+      "names, all kinds": 6.2059,
+      "names, siblings": 2.031,
+      "names, distance": 50.3335,
+      "names, change": 0.9013
+     }
+    },
+    {
+     "step": 1200,
+     "right": 0.0757,
+     "right and clear": 0.0,
+     "cosine": 0.2493,
+     "length": 2.987,
+     "score": 0.0379,
+     "loss": {
+      "own, all kinds": 5.2471,
+      "own, siblings": 2.2902,
+      "own, distance": 19.5687,
+      "own, change": 0.9488,
+      "names, all kinds": 5.8782,
+      "names, siblings": 1.8679,
+      "names, distance": 41.6595,
+      "names, change": 0.8816
+     }
+    },
+    {
+     "step": 1300,
+     "right": 0.0827,
+     "right and clear": 0.0,
+     "cosine": 0.264,
+     "length": 2.7734,
+     "score": 0.0414,
+     "loss": {
+      "own, all kinds": 4.8779,
+      "own, siblings": 2.2513,
+      "own, distance": 15.5493,
+      "own, change": 0.9404,
+      "names, all kinds": 5.4699,
+      "names, siblings": 1.9032,
+      "names, distance": 34.8363,
+      "names, change": 0.8782
+     }
+    },
+    {
+     "step": 1400,
+     "right": 0.1096,
+     "right and clear": 0.0,
+     "cosine": 0.2903,
+     "length": 2.4857,
+     "score": 0.0548,
+     "loss": {
+      "own, all kinds": 4.4811,
+      "own, siblings": 2.1841,
+      "own, distance": 12.1418,
+      "own, change": 0.9356,
+      "names, all kinds": 5.1643,
+      "names, siblings": 1.6533,
+      "names, distance": 28.1122,
+      "names, change": 0.8507
+     }
+    },
+    {
+     "step": 1500,
+     "right": 0.1172,
+     "right and clear": 0.0,
+     "cosine": 0.3176,
+     "length": 2.2685,
+     "score": 0.0586,
+     "loss": {
+      "own, all kinds": 4.1479,
+      "own, siblings": 2.0726,
+      "own, distance": 9.9054,
+      "own, change": 0.9284,
+      "names, all kinds": 4.4559,
+      "names, siblings": 1.519,
+      "names, distance": 22.0095,
+      "names, change": 0.8325
+     }
+    },
+    {
+     "step": 1600,
+     "right": 0.1394,
+     "right and clear": 0.0,
+     "cosine": 0.338,
+     "length": 2.0707,
+     "score": 0.0697,
+     "loss": {
+      "own, all kinds": 3.5988,
+      "own, siblings": 2.0389,
+      "own, distance": 7.6778,
+      "own, change": 0.9152,
+      "names, all kinds": 3.7321,
+      "names, siblings": 1.4239,
+      "names, distance": 17.6317,
+      "names, change": 0.8075
+     }
+    },
+    {
+     "step": 1700,
+     "right": 0.1448,
+     "right and clear": 0.0,
+     "cosine": 0.3527,
+     "length": 1.8637,
+     "score": 0.0724,
+     "loss": {
+      "own, all kinds": 3.27,
+      "own, siblings": 1.8329,
+      "own, distance": 6.17,
+      "own, change": 0.9035,
+      "names, all kinds": 3.1416,
+      "names, siblings": 1.1024,
+      "names, distance": 13.0206,
+      "names, change": 0.771
+     }
+    },
+    {
+     "step": 1800,
+     "right": 0.1539,
+     "right and clear": 0.0,
+     "cosine": 0.3718,
+     "length": 1.6866,
+     "score": 0.0769,
+     "loss": {
+      "own, all kinds": 2.9974,
+      "own, siblings": 1.6913,
+      "own, distance": 4.7421,
+      "own, change": 0.8861,
+      "names, all kinds": 2.7855,
+      "names, siblings": 0.9737,
+      "names, distance": 10.1499,
+      "names, change": 0.7526
+     }
+    },
+    {
+     "step": 1900,
+     "right": 0.1634,
+     "right and clear": 0.0,
+     "cosine": 0.3944,
+     "length": 1.5234,
+     "score": 0.0817,
+     "loss": {
+      "own, all kinds": 2.5966,
+      "own, siblings": 1.5797,
+      "own, distance": 3.4804,
+      "own, change": 0.8686,
+      "names, all kinds": 2.4585,
+      "names, siblings": 0.9242,
+      "names, distance": 7.1496,
+      "names, change": 0.7283
+     }
+    },
+    {
+     "step": 2000,
+     "right": 0.1568,
+     "right and clear": 0.0,
+     "cosine": 0.4054,
+     "length": 1.3155,
+     "score": 0.0784,
+     "loss": {
+      "own, all kinds": 2.3372,
+      "own, siblings": 1.5023,
+      "own, distance": 2.5512,
+      "own, change": 0.8552,
+      "names, all kinds": 1.9271,
+      "names, siblings": 0.699,
+      "names, distance": 5.0101,
+      "names, change": 0.6982
+     }
+    },
+    {
+     "step": 2100,
+     "right": 0.1865,
+     "right and clear": 0.0,
+     "cosine": 0.4218,
+     "length": 1.1514,
+     "score": 0.0932,
+     "loss": {
+      "own, all kinds": 2.0109,
+      "own, siblings": 1.3141,
+      "own, distance": 1.9481,
+      "own, change": 0.8417,
+      "names, all kinds": 1.526,
+      "names, siblings": 0.5725,
+      "names, distance": 3.7491,
+      "names, change": 0.682
+     }
+    },
+    {
+     "step": 2200,
+     "right": 0.1981,
+     "right and clear": 0.0,
+     "cosine": 0.4359,
+     "length": 0.9989,
+     "score": 0.0991,
+     "loss": {
+      "own, all kinds": 1.7243,
+      "own, siblings": 1.1262,
+      "own, distance": 1.4124,
+      "own, change": 0.8189,
+      "names, all kinds": 1.1644,
+      "names, siblings": 0.504,
+      "names, distance": 2.696,
+      "names, change": 0.66
+     }
+    },
+    {
+     "step": 2300,
+     "right": 0.1963,
+     "right and clear": 0.0,
+     "cosine": 0.4444,
+     "length": 0.8653,
+     "score": 0.0981,
+     "loss": {
+      "own, all kinds": 1.5198,
+      "own, siblings": 0.9939,
+      "own, distance": 1.1126,
+      "own, change": 0.7999,
+      "names, all kinds": 0.8935,
+      "names, siblings": 0.3644,
+      "names, distance": 1.865,
+      "names, change": 0.6304
+     }
+    },
+    {
+     "step": 2400,
+     "right": 0.2091,
+     "right and clear": 0.0,
+     "cosine": 0.4508,
+     "length": 0.7958,
+     "score": 0.1046,
+     "loss": {
+      "own, all kinds": 1.396,
+      "own, siblings": 0.9415,
+      "own, distance": 0.9356,
+      "own, change": 0.8025,
+      "names, all kinds": 0.761,
+      "names, siblings": 0.3186,
+      "names, distance": 1.5164,
+      "names, change": 0.6216
+     }
+    },
+    {
+     "step": 2500,
+     "right": 0.2128,
+     "right and clear": 0.0,
+     "cosine": 0.4522,
+     "length": 0.7814,
+     "score": 0.1064,
+     "loss": {
+      "own, all kinds": 1.3472,
+      "own, siblings": 0.8972,
+      "own, distance": 0.9291,
+      "own, change": 0.7871,
+      "names, all kinds": 0.7146,
+      "names, siblings": 0.3032,
+      "names, distance": 1.4586,
+      "names, change": 0.6192
+     }
+    }
+   ]
+  },
+  {
+   "arm": "learned memory and first token",
+   "learning rate": 0.001,
+   "dropout": 0.6,
+   "seed": 20251238,
+   "parameters": 15467016,
+   "steps": 2500,
+   "examples": 1844094,
+   "best step": 2400,
+   "best score": 0.2488,
+   "final score": 0.2446,
+   "best is the last check": false,
+   "seconds": 20.59,
+   "curve": [
+    {
+     "step": 100,
+     "right": 0.1226,
+     "right and clear": 0.0,
+     "cosine": 0.1548,
+     "length": 5.0542,
+     "score": 0.0613,
+     "loss": {
+      "own, all kinds": 6.6643,
+      "own, siblings": 2.113,
+      "own, distance": 53.7554,
+      "own, change": 0.9309,
+      "names, all kinds": 7.37,
+      "names, siblings": 2.1438,
+      "names, distance": 112.9496,
+      "names, change": 0.9221
+     }
+    },
+    {
+     "step": 200,
+     "right": 0.0609,
+     "right and clear": 0.0,
+     "cosine": 0.124,
+     "length": 5.773,
+     "score": 0.0304,
+     "loss": {
+      "own, all kinds": 7.3038,
+      "own, siblings": 2.2974,
+      "own, distance": 79.5957,
+      "own, change": 0.9516,
+      "names, all kinds": 7.8696,
+      "names, siblings": 2.2279,
+      "names, distance": 160.8891,
+      "names, change": 0.9425
+     }
+    },
+    {
+     "step": 300,
+     "right": 0.058,
+     "right and clear": 0.0,
+     "cosine": 0.1293,
+     "length": 5.6722,
+     "score": 0.029,
+     "loss": {
+      "own, all kinds": 7.3094,
+      "own, siblings": 2.2429,
+      "own, distance": 78.6584,
+      "own, change": 0.9515,
+      "names, all kinds": 8.0509,
+      "names, siblings": 2.2911,
+      "names, distance": 157.4428,
+      "names, change": 0.9415
+     }
+    },
+    {
+     "step": 400,
+     "right": 0.0895,
+     "right and clear": 0.0,
+     "cosine": 0.1435,
+     "length": 5.3816,
+     "score": 0.0447,
+     "loss": {
+      "own, all kinds": 7.328,
+      "own, siblings": 2.2617,
+      "own, distance": 72.2515,
+      "own, change": 0.9454,
+      "names, all kinds": 7.9812,
+      "names, siblings": 2.3528,
+      "names, distance": 143.552,
+      "names, change": 0.9351
+     }
+    },
+    {
+     "step": 500,
+     "right": 0.0916,
+     "right and clear": 0.0,
+     "cosine": 0.1464,
+     "length": 5.2182,
+     "score": 0.0458,
+     "loss": {
+      "own, all kinds": 7.0852,
+      "own, siblings": 2.1415,
+      "own, distance": 67.3881,
+      "own, change": 0.9371,
+      "names, all kinds": 7.8955,
+      "names, siblings": 2.2717,
+      "names, distance": 141.1611,
+      "names, change": 0.9357
+     }
+    },
+    {
+     "step": 600,
+     "right": 0.1019,
+     "right and clear": 0.0,
+     "cosine": 0.1552,
+     "length": 5.1198,
+     "score": 0.051,
+     "loss": {
+      "own, all kinds": 6.7609,
+      "own, siblings": 2.0094,
+      "own, distance": 59.9327,
+      "own, change": 0.9255,
+      "names, all kinds": 7.7325,
+      "names, siblings": 2.3325,
+      "names, distance": 133.3386,
+      "names, change": 0.9345
+     }
+    },
+    {
+     "step": 700,
+     "right": 0.1386,
+     "right and clear": 0.0,
+     "cosine": 0.1715,
+     "length": 4.8569,
+     "score": 0.0693,
+     "loss": {
+      "own, all kinds": 6.5236,
+      "own, siblings": 2.0193,
+      "own, distance": 56.1045,
+      "own, change": 0.9282,
+      "names, all kinds": 7.3163,
+      "names, siblings": 2.0897,
+      "names, distance": 112.1007,
+      "names, change": 0.9235
+     }
+    },
+    {
+     "step": 800,
+     "right": 0.1224,
+     "right and clear": 0.0,
+     "cosine": 0.1719,
+     "length": 4.5887,
+     "score": 0.0612,
+     "loss": {
+      "own, all kinds": 6.3456,
+      "own, siblings": 1.9373,
+      "own, distance": 48.547,
+      "own, change": 0.9206,
+      "names, all kinds": 7.3023,
+      "names, siblings": 1.9994,
+      "names, distance": 99.7507,
+      "names, change": 0.9119
+     }
+    },
+    {
+     "step": 900,
+     "right": 0.1606,
+     "right and clear": 0.0,
+     "cosine": 0.196,
+     "length": 4.2958,
+     "score": 0.0803,
+     "loss": {
+      "own, all kinds": 5.9087,
+      "own, siblings": 1.8738,
+      "own, distance": 42.8604,
+      "own, change": 0.9092,
+      "names, all kinds": 6.9351,
+      "names, siblings": 1.9858,
+      "names, distance": 80.7721,
+      "names, change": 0.9081
+     }
+    },
+    {
+     "step": 1000,
+     "right": 0.1848,
+     "right and clear": 0.0,
+     "cosine": 0.2072,
+     "length": 4.055,
+     "score": 0.0924,
+     "loss": {
+      "own, all kinds": 5.5983,
+      "own, siblings": 1.7367,
+      "own, distance": 37.5978,
+      "own, change": 0.8905,
+      "names, all kinds": 6.6664,
+      "names, siblings": 1.8085,
+      "names, distance": 77.3158,
+      "names, change": 0.8874
+     }
+    },
+    {
+     "step": 1100,
+     "right": 0.2184,
+     "right and clear": 0.0,
+     "cosine": 0.2281,
+     "length": 3.7828,
+     "score": 0.1092,
+     "loss": {
+      "own, all kinds": 4.9588,
+      "own, siblings": 1.5175,
+      "own, distance": 31.4682,
+      "own, change": 0.8684,
+      "names, all kinds": 6.4043,
+      "names, siblings": 1.8592,
+      "names, distance": 63.8725,
+      "names, change": 0.8904
+     }
+    },
+    {
+     "step": 1200,
+     "right": 0.2103,
+     "right and clear": 0.0,
+     "cosine": 0.2459,
+     "length": 3.4919,
+     "score": 0.1051,
+     "loss": {
+      "own, all kinds": 4.4466,
+      "own, siblings": 1.3247,
+      "own, distance": 26.6753,
+      "own, change": 0.8373,
+      "names, all kinds": 6.0463,
+      "names, siblings": 1.7681,
+      "names, distance": 51.1374,
+      "names, change": 0.8782
+     }
+    },
+    {
+     "step": 1300,
+     "right": 0.2838,
+     "right and clear": 0.0,
+     "cosine": 0.2698,
+     "length": 3.1829,
+     "score": 0.1419,
+     "loss": {
+      "own, all kinds": 3.8803,
+      "own, siblings": 1.1029,
+      "own, distance": 21.1053,
+      "own, change": 0.8003,
+      "names, all kinds": 5.6304,
+      "names, siblings": 1.6556,
+      "names, distance": 41.3338,
+      "names, change": 0.8589
+     }
+    },
+    {
+     "step": 1400,
+     "right": 0.2923,
+     "right and clear": 0.0023,
+     "cosine": 0.3,
+     "length": 2.9017,
+     "score": 0.1473,
+     "loss": {
+      "own, all kinds": 3.4093,
+      "own, siblings": 1.1049,
+      "own, distance": 16.6422,
+      "own, change": 0.7829,
+      "names, all kinds": 4.9597,
+      "names, siblings": 1.3415,
+      "names, distance": 32.7731,
+      "names, change": 0.8286
+     }
+    },
+    {
+     "step": 1500,
+     "right": 0.3165,
+     "right and clear": 0.0,
+     "cosine": 0.33,
+     "length": 2.6054,
+     "score": 0.1582,
+     "loss": {
+      "own, all kinds": 2.6188,
+      "own, siblings": 0.783,
+      "own, distance": 12.848,
+      "own, change": 0.7403,
+      "names, all kinds": 4.452,
+      "names, siblings": 1.3477,
+      "names, distance": 24.7393,
+      "names, change": 0.8236
+     }
+    },
+    {
+     "step": 1600,
+     "right": 0.3505,
+     "right and clear": 0.0023,
+     "cosine": 0.3539,
+     "length": 2.4135,
+     "score": 0.1764,
+     "loss": {
+      "own, all kinds": 2.1235,
+      "own, siblings": 0.7642,
+      "own, distance": 9.741,
+      "own, change": 0.7215,
+      "names, all kinds": 3.5169,
+      "names, siblings": 1.0483,
+      "names, distance": 19.781,
+      "names, change": 0.7753
+     }
+    },
+    {
+     "step": 1700,
+     "right": 0.3729,
+     "right and clear": 0.0029,
+     "cosine": 0.3746,
+     "length": 2.1027,
+     "score": 0.1879,
+     "loss": {
+      "own, all kinds": 1.7201,
+      "own, siblings": 0.6139,
+      "own, distance": 7.4515,
+      "own, change": 0.6906,
+      "names, all kinds": 2.9584,
+      "names, siblings": 0.8567,
+      "names, distance": 13.7791,
+      "names, change": 0.7434
+     }
+    },
+    {
+     "step": 1800,
+     "right": 0.3718,
+     "right and clear": 0.0077,
+     "cosine": 0.3955,
+     "length": 1.8496,
+     "score": 0.1898,
+     "loss": {
+      "own, all kinds": 1.3307,
+      "own, siblings": 0.5059,
+      "own, distance": 5.3886,
+      "own, change": 0.6494,
+      "names, all kinds": 2.4601,
+      "names, siblings": 0.7301,
+      "names, distance": 10.3058,
+      "names, change": 0.719
+     }
+    },
+    {
+     "step": 1900,
+     "right": 0.4098,
+     "right and clear": 0.0105,
+     "cosine": 0.417,
+     "length": 1.6147,
+     "score": 0.2102,
+     "loss": {
+      "own, all kinds": 1.0035,
+      "own, siblings": 0.3921,
+      "own, distance": 3.722,
+      "own, change": 0.6128,
+      "names, all kinds": 2.0274,
+      "names, siblings": 0.5768,
+      "names, distance": 6.776,
+      "names, change": 0.6835
+     }
+    },
+    {
+     "step": 2000,
+     "right": 0.4113,
+     "right and clear": 0.0182,
+     "cosine": 0.4329,
+     "length": 1.3849,
+     "score": 0.2148,
+     "loss": {
+      "own, all kinds": 0.7454,
+      "own, siblings": 0.347,
+      "own, distance": 2.5868,
+      "own, change": 0.5757,
+      "names, all kinds": 1.4039,
+      "names, siblings": 0.4186,
+      "names, distance": 4.4499,
+      "names, change": 0.6323
+     }
+    },
+    {
+     "step": 2100,
+     "right": 0.4132,
+     "right and clear": 0.0324,
+     "cosine": 0.4579,
+     "length": 1.1814,
+     "score": 0.2228,
+     "loss": {
+      "own, all kinds": 0.543,
+      "own, siblings": 0.2712,
+      "own, distance": 1.7768,
+      "own, change": 0.5374,
+      "names, all kinds": 0.9323,
+      "names, siblings": 0.2832,
+      "names, distance": 2.9944,
+      "names, change": 0.5998
+     }
+    },
+    {
+     "step": 2200,
+     "right": 0.4369,
+     "right and clear": 0.0383,
+     "cosine": 0.4742,
+     "length": 1.0074,
+     "score": 0.2376,
+     "loss": {
+      "own, all kinds": 0.3943,
+      "own, siblings": 0.2042,
+      "own, distance": 1.1775,
+      "own, change": 0.504,
+      "names, all kinds": 0.6326,
+      "names, siblings": 0.2645,
+      "names, distance": 1.8653,
+      "names, change": 0.559
+     }
+    },
+    {
+     "step": 2300,
+     "right": 0.4449,
+     "right and clear": 0.0482,
+     "cosine": 0.4908,
+     "length": 0.8632,
+     "score": 0.2465,
+     "loss": {
+      "own, all kinds": 0.3159,
+      "own, siblings": 0.1804,
+      "own, distance": 0.8326,
+      "own, change": 0.4759,
+      "names, all kinds": 0.3698,
+      "names, siblings": 0.1666,
+      "names, distance": 1.1314,
+      "names, change": 0.5175
+     }
+    },
+    {
+     "step": 2400,
+     "right": 0.445,
+     "right and clear": 0.0526,
+     "cosine": 0.5009,
+     "length": 0.7899,
+     "score": 0.2488,
+     "loss": {
+      "own, all kinds": 0.2808,
+      "own, siblings": 0.1771,
+      "own, distance": 0.6714,
+      "own, change": 0.4551,
+      "names, all kinds": 0.228,
+      "names, siblings": 0.1028,
+      "names, distance": 0.8441,
+      "names, change": 0.4841
+     }
+    },
+    {
+     "step": 2500,
+     "right": 0.4361,
+     "right and clear": 0.0531,
+     "cosine": 0.5042,
+     "length": 0.7714,
+     "score": 0.2446,
+     "loss": {
+      "own, all kinds": 0.2356,
+      "own, siblings": 0.1424,
+      "own, distance": 0.6461,
+      "own, change": 0.4301,
+      "names, all kinds": 0.218,
+      "names, siblings": 0.1062,
+      "names, distance": 0.7897,
+      "names, change": 0.4856
+     }
+    }
+   ]
+  }
+ ],
+ "data": {
+  "training categories": 864,
+  "development categories": 96,
+  "own rows in training": 14647,
+  "different own answers of a category in training": 4295,
+  "different own answers in training": 3731,
+  "named rows in training": 7487,
+  "kinds in training, own and named": 9600,
+  "kinds only in development": 847,
+  "bank for training": 11782,
+  "judged categories": 196
+ },
+ "peak allocated gb": 4.65,
+ "chosen settings": {
+  "learned memory": {
+   "learning rate": 0.0003,
+   "dropout": 0.2
+  },
+  "linear map": {
+   "learning rate": 0.001,
+   "dropout": 0.6
+  },
+  "learned memory and first token": {
+   "learning rate": 0.0003,
+   "dropout": 0.6
+  }
+ },
+ "chosen run": {
+  "learned memory": 1,
+  "linear map": 1,
+  "learned memory and first token": 1
+ },
+ "memory": {
+  "learned memory": {
+   "slots": 2048,
+   "sharpness of each head": [
+    14.16,
+    14.12,
+    14.2,
+    14.24,
+    14.21,
+    14.23,
+    14.18,
+    14.06
+   ],
+   "effective number of slots over all training answers, each head": [
+    1721.8,
+    1795.6,
+    1760.9,
+    1818.7,
+    1763.8,
+    1756.4,
+    1784.5,
+    1754.4
+   ],
+   "slots that are the highest for no training answer, share": 0.3393,
+   "slots with less than a tenth of an even share": 0.0,
+   "effective number of slots for one row, each head": [
+    218.71,
+    218.8,
+    211.15,
+    223.68,
+    216.73,
+    215.54,
+    208.12,
+    226.96
+   ],
+   "the same, judged rows": [
+    431.54,
+    442.91,
+    433.79,
+    439.17,
+    430.43,
+    429.37,
+    440.15,
+    445.99
+   ],
+   "highest weight, median of each head": [
+    0.1509,
+    0.1499,
+    0.1613,
+    0.1497,
+    0.1523,
+    0.1544,
+    0.1585,
+    0.1532
+   ],
+   "slots highest for several training answers": 7241,
+   "their answers, categories, kinds, mean": [
+    4.25,
+    3.13,
+    4.15
+   ],
+   "of these in more than one category": 0.8741,
+   "heads in common with the most similar training answer, of all heads": {
+    "judged, kind trained": 1.8952,
+    "judged, kind not trained": 1.5642,
+    "training answer, other categories": 1.5525
+   },
+   "whole combination also in training": {
+    "judged, kind trained": 0.0,
+    "judged, kind not trained": 0.0002
+   },
+   "heads whose highest slot differs from the unchanged request": {
+    "answer changed": 0.8407,
+    "answer kept": 0.8264
+   },
+   "different combinations of a category over the seeds, mean": 31.98
+  },
+  "learned memory and first token": {
+   "slots": 2048,
+   "sharpness of each head": [
+    13.9,
+    13.73,
+    13.95,
+    13.99,
+    13.98,
+    13.94,
+    13.73,
+    13.55
+   ],
+   "effective number of slots over all training answers, each head": [
+    1558.1,
+    1475.4,
+    1532.2,
+    1519.8,
+    1532.0,
+    1498.4,
+    1543.1,
+    1469.5
+   ],
+   "slots that are the highest for no training answer, share": 0.5306,
+   "slots with less than a tenth of an even share": 0.0,
+   "effective number of slots for one row, each head": [
+    235.64,
+    249.92,
+    232.75,
+    225.88,
+    239.13,
+    225.63,
+    252.84,
+    263.36
+   ],
+   "the same, judged rows": [
+    382.3,
+    391.08,
+    382.76,
+    374.15,
+    364.36,
+    375.57,
+    405.27,
+    413.27
+   ],
+   "highest weight, median of each head": [
+    0.1405,
+    0.137,
+    0.137,
+    0.1414,
+    0.1334,
+    0.1478,
+    0.1292,
+    0.1289
+   ],
+   "slots highest for several training answers": 4956,
+   "their answers, categories, kinds, mean": [
+    6.38,
+    4.7,
+    5.94
+   ],
+   "of these in more than one category": 0.8652,
+   "heads in common with the most similar training answer, of all heads": {
+    "judged, kind trained": 3.7871,
+    "judged, kind not trained": 2.7674,
+    "training answer, other categories": 2.7816
+   },
+   "whole combination also in training": {
+    "judged, kind trained": 0.0128,
+    "judged, kind not trained": 0.0
+   },
+   "heads whose highest slot differs from the unchanged request": {
+    "answer changed": 0.8516,
+    "answer kept": 0.4574
+   },
+   "different combinations of a category over the seeds, mean": 29.62
+  }
+ },
+ "answers of the training": {
+  "learned memory": {
+   "training": {
+    "rows with a reference": 1618,
+    "exact": 0.9391,
+    "exact and clear": 0.1926,
+    "exact code finds it": 0.9477,
+    "cosine to the target": 0.7531,
+    "median length": 1.178
+   },
+   "development": {
+    "rows with a reference": 820,
+    "exact": 0.1703,
+    "exact and clear": 0.0,
+    "exact code finds it": 0.9512,
+    "cosine to the target": 0.4119,
+    "median length": 0.964
+   }
+  },
+  "linear map": {
+   "training": {
+    "rows with a reference": 1618,
+    "exact": 0.7829,
+    "exact and clear": 0.0125,
+    "exact code finds it": 0.9477,
+    "cosine to the target": 0.7305,
+    "median length": 0.81
+   },
+   "development": {
+    "rows with a reference": 820,
+    "exact": 0.2486,
+    "exact and clear": 0.0,
+    "exact code finds it": 0.9512,
+    "cosine to the target": 0.4857,
+    "median length": 0.781
+   }
+  },
+  "learned memory and first token": {
+   "training": {
+    "rows with a reference": 1618,
+    "exact": 0.9597,
+    "exact and clear": 0.3976,
+    "exact code finds it": 0.9477,
+    "cosine to the target": 0.8118,
+    "median length": 1.016
+   },
+   "development": {
+    "rows with a reference": 820,
+    "exact": 0.5527,
+    "exact and clear": 0.0203,
+    "exact code finds it": 0.9512,
+    "cosine to the target": 0.5674,
+    "median length": 0.676
+   }
+  }
+ },
+ "wall time in seconds, process start to exit": 246.5
+}

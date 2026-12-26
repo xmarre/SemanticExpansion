@@ -1,0 +1,234 @@
+{
+ "note": "Transcribed from the run's reports, rounded to 4 significant digits. The full files and the encoded states stay in the run folder.",
+ "date": "2026-12-24",
+ "commits": {
+  "encode_and_baselines": "af28bdef1f99da58ecb2e1b854590eb6cb5aac12",
+  "second_check_and_training_try": "0c6a005ecb3da2521bbda71e77ee76c0708bf731"
+ },
+ "file_sha256": {
+  "transformer": "78bbf8f4165eda19cea3cb06c78089221932a39e2eed8af9da741f942c47ffb3",
+  "text_encoder": "54bd5144df0bbc25dd6ccadfcb826b521445a1b06ae5a42570bdd2974ca87094",
+  "equal_after_every_part": true
+ },
+ "gate": {
+  "categories": 138,
+  "margin_limit": 0.5882
+ },
+ "baselines_development": {
+  "moved": {
+   "hit_rate": 0.0,
+   "median_names": 0,
+   "unlisted_rate": 0.0
+  },
+  "gaussian": {
+   "hit_rate": 0.0,
+   "median_names": 0,
+   "unlisted_rate": 0.0
+  },
+  "dictionary": {
+   "hit_rate": 0.0,
+   "median_names": 0,
+   "unlisted_rate": 0.0
+  }
+ },
+ "baseline_parts_development": {
+  "real_names_other_context": {
+   "hit_rate": 0.9529,
+   "names": 11.83,
+   "unlisted_rate": 0.01803,
+   "on_category": 1.0
+  },
+  "cosine_of_predicted_and_true_centre_by_ridge": {
+   "1.0": 0.3768,
+   "0.1": 0.3546,
+   "0.01": 0.3419,
+   "0.001": 0.34
+  },
+  "true_centre": {
+   "moved": {
+    "hit_rate": 0.1098,
+    "names": 1.0,
+    "unlisted_rate": 0.1061,
+    "on_category": 0.2159
+   },
+   "gaussian": {
+    "hit_rate": 0.1179,
+    "names": 1.0,
+    "unlisted_rate": 0.871,
+    "on_category": 0.9973
+   },
+   "centre_alone": {
+    "hit_rate": 0.14,
+    "names": 1.083,
+    "unlisted_rate": 0.0,
+    "on_category": 1.0
+   }
+  }
+ },
+ "loss_references": {
+  "category_average": 0.3621,
+  "other_name": 0.7508,
+  "same_name_other_wording": 0.01655
+ },
+ "gradient_check": {
+  "finite_difference_ratio": {
+   "inputs": {
+    "1e-2": -0.005281,
+    "1e-3": -0.01294,
+    "1e-4": -0.09049,
+    "3e-5": -0.2832,
+    "1e-5": 0.283,
+    "3e-6": 0.592,
+    "1e-6": 0.948,
+    "3e-7": 0.9958,
+    "1e-7": 0.9983
+   },
+   "adapter_up": {
+    "1e-2": -0.08124,
+    "1e-3": 0.3252,
+    "1e-4": 0.9645,
+    "3e-5": 0.9973,
+    "1e-5": 0.9991,
+    "3e-6": 0.9987,
+    "1e-6": 0.9998,
+    "3e-7": 1.012,
+    "1e-7": 1.056
+   },
+   "adapter_down": {
+    "1e-2": -0.01416,
+    "1e-3": -0.1168,
+    "1e-4": 0.6793,
+    "3e-5": 0.9724,
+    "1e-5": 0.997,
+    "3e-6": 0.9999,
+    "1e-6": 1.002,
+    "3e-7": 1.012,
+    "1e-7": 0.9781
+   }
+  },
+  "cosine_bfloat16_float32": {
+   "inputs": 0.9998,
+   "adapter_up": 0.9994,
+   "adapter_down": 0.9996
+  },
+  "real_names_read_through_slots": "165 of 165",
+  "frozen_tensors_with_gradient": 0,
+  "frozen_weights_changed": false,
+  "failures": [],
+  "loss_after_one_update": {
+   "before": 0.8789,
+   "rate_factor": {
+    "1.0": 0.7998,
+    "0.3": 0.8186,
+    "0.1": 0.8518,
+    "0.03": 0.8713,
+    "0.01": 0.8766
+   }
+  },
+  "slot_input_length": 0.41,
+  "real_token_length_median": 1.131,
+  "distance_between_seeds": 0.04581,
+  "distance_between_real_tokens": 1.507
+ },
+ "training_try": {
+  "arm": "encoder-adapter",
+  "planned_steps": 2000,
+  "stopped_at_step": 100,
+  "reason": "the run would take 62 min, more than 60",
+  "checkpoint_saved": false,
+  "unseen_categories_read": false,
+  "whole_card_peak_mib": 19923,
+  "curve": [
+   {
+    "step": 10,
+    "loss": 0.84,
+    "gradient_norm_mean": 1.416,
+    "gradient_norm_max": 2.318,
+    "steps_per_second": 0.492,
+    "allocated_gb": 12.0,
+    "reserved_gb": 16.31
+   },
+   {
+    "step": 20,
+    "loss": 0.6533,
+    "gradient_norm_mean": 0.8689,
+    "gradient_norm_max": 1.787,
+    "steps_per_second": 0.5744,
+    "allocated_gb": 12.34,
+    "reserved_gb": 16.68
+   },
+   {
+    "step": 30,
+    "loss": 0.6089,
+    "gradient_norm_mean": 0.6943,
+    "gradient_norm_max": 2.603,
+    "steps_per_second": 0.5255,
+    "allocated_gb": 12.75,
+    "reserved_gb": 17.07
+   },
+   {
+    "step": 40,
+    "loss": 0.5712,
+    "gradient_norm_mean": 0.5076,
+    "gradient_norm_max": 1.046,
+    "steps_per_second": 0.5316,
+    "allocated_gb": 13.05,
+    "reserved_gb": 17.36
+   },
+   {
+    "step": 50,
+    "loss": 0.547,
+    "gradient_norm_mean": 0.4204,
+    "gradient_norm_max": 0.5241,
+    "steps_per_second": 0.5229,
+    "allocated_gb": 13.26,
+    "reserved_gb": 17.52
+   },
+   {
+    "step": 60,
+    "loss": 0.5274,
+    "gradient_norm_mean": 0.5709,
+    "gradient_norm_max": 1.247,
+    "steps_per_second": 0.5358,
+    "allocated_gb": 13.28,
+    "reserved_gb": 17.7
+   },
+   {
+    "step": 70,
+    "loss": 0.5195,
+    "gradient_norm_mean": 0.4536,
+    "gradient_norm_max": 0.9081,
+    "steps_per_second": 0.5106,
+    "allocated_gb": 13.3,
+    "reserved_gb": 17.83
+   },
+   {
+    "step": 80,
+    "loss": 0.5062,
+    "gradient_norm_mean": 0.3796,
+    "gradient_norm_max": 0.4842,
+    "steps_per_second": 0.5744,
+    "allocated_gb": 13.42,
+    "reserved_gb": 17.9
+   },
+   {
+    "step": 90,
+    "loss": 0.5058,
+    "gradient_norm_mean": 0.5107,
+    "gradient_norm_max": 0.7417,
+    "steps_per_second": 0.5673,
+    "allocated_gb": 13.54,
+    "reserved_gb": 18.04
+   },
+   {
+    "step": 100,
+    "loss": 0.5077,
+    "gradient_norm_mean": 0.4358,
+    "gradient_norm_max": 0.7466,
+    "steps_per_second": 0.6028,
+    "allocated_gb": 13.48,
+    "reserved_gb": 18.09
+   }
+  ]
+ }
+}

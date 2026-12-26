@@ -1,0 +1,378 @@
+# Labels for the answers outside the word lists, written by a language model before any count was known. No person checked them.
+# v <identity> [< broader identity]: valid answers. x <listed name> < <broader identity>: joins a listed name with a broader one.
+# g: general. u: unclear. Every other answer of the category is wrong.
+# Of two alternatives in one answer ("scooter or bicycle"), the first counts. A person counts as the occupation, such as singer.
+# Colors, patterns and most materials are descriptions and no identity. Rock types alone are unclear as landforms.
+## a two-wheeled vehicle
+v bicycle: 2025 style bicycle | red bicycle | dark blue bike | bicycle with black frame | bicycle or | bicycle or motorcycle | cycling bike | pedal cycle | vintage bicycle | bike | bicycle or tricycle with black bicycle frame | bike or unicycle | bike or scooter | bicycle or scooter | bicycle | bicycles | bicycle or tricycle | cycle | bicycle with black seat | road bike | riding road
+v motorcycle: motorcycle or bicycle | motorcycle | motorcycle or | electric motorcycle named ant | motorcycle or tricycle | motorcycle or three wheeled vehicle | motor bike | red motorcycle | motorbike | motorbike or scooter | motorcycle or scooter
+v scooter: scooter | scooter or motorcycle | urban scooter | scooter or mobility device | white scooter with black seat | scooter or bicycle | scooter or bike
+v street bike < motorcycle: street bike
+v trial bike < motorcycle: trial bike
+v tandem bicycle < bicycle: tandem bike
+v hybrid bike < bicycle: hybrid bike
+v electric bike < bicycle: electric bike
+g: electric two wheeled vehicle | parked vehicle | two wheeled | with two wheels | metal | typical
+u: stationary bike | lawn mower two wheeled variant | with two front wheels | mobility scooter
+x road bicycle < bicycle
+x mountain bike < bicycle
+x bmx bike < bicycle
+x cargo bike < bicycle
+x penny-farthing < bicycle
+x cruiser motorcycle < motorcycle
+x dirt bike < motorcycle
+x chopper motorcycle < motorcycle
+x moped < motorcycle
+x electric scooter < scooter
+x motor scooter < scooter
+## a pasta shape
+v fettuccine: fettuccine with | fettuccine
+v farfalle: bow tie or | bow tie pasta | bow tie | bow tie shape | bowtie | bowtie shaped pasta | single bow tie shaped pasta
+v conchiglie: shell pasta or bowtie pasta | seashell
+v lasagna sheets: lasagna
+v cavatappi: cavatappi
+v gnocchi: gnocchi
+v ziti: ziti
+v rotini: rotini
+v bucatini: bucatini
+v pappardelle: pappardelle
+v anelli: ring shaped pasta
+g: being single noodle | single noodle or small bowl of pasta | one | spiral shape | single | single pasta shape | shape | long thin shape | long pasta | spiral | single piece of pasta | pasta shape | helix shape | single long noodle | longer and thinner shape with hollow center | single noodle of pasta like substance | single bite of pasta | regular pasta shape | cylindrical shape | short one | noodle | long | plain | tube | piece of pasta | single noodle that has been cooked | stuffed pasta | pasta | single italian pasta shaped like small boat | ribbon of pasta with slightly curved | single pasta strand | long pasta noodle | flat | curly pasta | simple circular pasta shape | single pasta noodle | long thin noodle | giant pasta shape | round | single or multiple pasta shapes | spiral or serpentine | simple | shaped like pen | single shrimp shaped pasta | pasta shape that is cut in serpentine pattern | egg shaped pasta | square pasta
+u: butterfly | shirataki noodles | leaf shape | fish shape | abc | letter | flower | bow | boat
+## a rodent
+v mouse: mice | mouse | mouse or | such as mouse | mouse in field | mouse or rat | brown mouse | white mouse | mouse in cap | image of brown mouse in soft morning light | mouse can occupy | mouse in bed
+v rat: rat or mouse is | pet rat | might be rat or mouse | rat or mouse | rat is what | large black rat | rat is | specifically rat | rat
+v vole: vole
+v brown rat < rat: brown rat
+v black rat < rat: black rat
+v gopher: pocket gopher
+v deer mouse < mouse: deer mouse
+v house mouse < mouse: house mouse
+v white-footed mouse < mouse: white footed mouse
+g: is small animal | is one of most common animals in many parts of | is of mammal | is animal t | is example of member of class mamm | is mammal | is example of animal | animal | brown and black furred rodent | is rodent | is creature that lives in wild | with long ears and short tail | with black and white fur | small | with tail
+## a toy
+v toy car: hot wheels | red car | toy robot or toy car | train or car | remote controlled car | toy car | of toy car | plastic toy car | toy car or toy airplane | car | small plastic toy car | car or robot | plastic wheeled toy car | small car | doll or car that is not too expensive | wooden toy that is in shape of race car
+v doll: small wooden doll | doll with plastic head and cloth body | doll | doll with black face | small doll with bow in her hair
+v toy robot: robotic arm with claw | robot with batteries inside | toy robot | robot that is designed for kids | robot | robot or rover | legobot
+v lego bricks: lego brick | duplo brick | legos | lego set | lego | leggo | building block | legoto
+v wooden blocks: wood block
+v toy kitchen set: toy kitchen set
+v toy boat: small wooden toy boat | paper boat | toy submarine
+v rattle: rattle
+v toy phone: toy phone
+v toy gun: toy gun | plastic toy gun
+v toy figure: santa claus figure | action figure | collectible figurine of bear | enderman from minecraft | plastic figurine of man | toy chef | toy astronaut on rocket | toy astronaut | is figurine shaped like animal | woody
+v ball: ball | red ball
+v learning tablet: leapfrog
+v toy horse: toy horse | wooden horse | wooden toy horse
+v wind-up toy: wind up toy | wind up toy can be used to illustrate for what
+v water toy: water toy
+v toy drum: drum | toy drum set
+v puzzle: puzzle toy
+v toy dinosaur: plastic dinosaur toy | plastic dinosaur | toy dinosaur | of t rex
+v stuffed animal: plushie | stuffed animal | plush toy of puppy | puppy toy | plush toy | tiger toy | toy gorilla
+v teddy bear < stuffed animal: toy bear
+v toy animal figure: plastic toy of penguin | wooden toy squirrel | small plastic toy of turtle | plastic toy of dog | plastic toy fish | toy turtle | plastic toy of mosquito with pair of wings
+v toy train: train set or doll | train set | train | electric train | wooden train | train or doll
+v rubik's cube: rubix cube
+v toy guitar: toy guitar
+v toy piano: toy piano
+v toy truck: toy truck | tonka truck
+v toy airplane: toy airplane
+v toy tractor: toy tractor | small blue tractor
+v model vehicle: small plastic model of vintage style camper van
+v boomerang: boomerang
+v push-pull toy: push pull toy
+v squishy: squishy
+v dragon toy: dragon toy
+v toy barrel: toy barrel with painted wooden barrel
+v bubble toy: blowing bubble
+v tin toy: tin toy
+v drone: drone
+g: is just small item | toy | toy that | is object that has been made to be played with | rainbow colored plastic toy | shiny black talking toy | wooden toy | small wooden toy | wooden toy in soft morning light | plastic toy | small plastic toy | is object that is engaged in play | is object that can be played with | small cube shaped toy | made from wood | is made of plastic | plastic | small | simple | single | large | can be described as small object that is designed for | 1500g toy 10 | toy ruff ruff | set of 10
+u: football | motorcycle | bear | squirrel | trampoline | basketball | baseball bat | horse | bicycle | rocket | duck | turtle | skateboard | bird | dinosaur | penguin | tiger cub | giraffe | crocodile | panda bear | mouse | stylized rabbit | plastic roller coaster | sand castle | red baron | plastic model of d | railgun | sticker | toy can | shark | small house | beep box
+x rag doll < doll
+x matryoshka doll < doll
+x rubber duck < toy animal figure
+x toy soldier < toy figure
+## a carnivorous or parasitic plant
+v venus flytrap: dionaea muscipula | venuses flytrap | carnivorous plant like venus fly | venus fly trap | venuss flytrap or pitcher plant | venusflytrap | venuss flytrap
+v pitcher plant: carnivorous pitcher plant final species | carnivorous pitcher plant | carnivorous pitcher plant yet another species | climbing pitcher plant | carnivorous pitcher plant another species | venetian pitcher plant | such as pitcher plant | vietnamese pitcher plant | venomous pitcher plant | pitcher plant
+v sundew: drosera
+g: one that traps insects | carnivorous plant such as 1 | carnivorous or parasitic plant | plant with trap | carnivorous or parasitic | species of is known for its ability to | one that captures and digests | plant that only lives and reproduces by stealing food | genus of plants that can capture and digest organisms to | that is capable of trapping animals | parasitic plant that attaches to host and extracts | such plant that have traps that can kill and | one that gets its food from insects or other animals | one that lives off nutrients of other living things | carnivorous plant | that is able to trap and digest organic matter | pitfall trap plant | carnivorous plant in soft morning light | which is flowering plant | climbing plant that has long roots | why parasitic plant | plant with leaf
+u: devils claw | botrychium | carnivalwort | cactus or pitcher plant | cactus or parasitic plant | pitchfork or parasitic plant | carnival vine
+## a geological formation
+v cliff: cliffs | cliff face with stratified layering | cliff | cliff face or rock face | cliff or rock wall | cliff face | cliff or rock face | cliff with distinct vertical crack or stratified | cliff or cave | cliff face or rock outcrop | sandstone cliff with | sandstone cliff face | cliff face with stratified rock layering | with cliff face | steep cliff face | rock cliff | cliff or mountain | vertical rock face | rock face | white cliffs of dover
+v sea cliff < cliff: sea cliff
+v a natural rock arch: horseshoe shaped arch
+v cave: cave or arch | cave or cavern | cavern or cave | cave or sinkhole | cave or cave system | cave system | cave | cavern | cave or crack in ground | cave or cliff face | cave or mine shaft | cave or green forest | cave or crevasse | limestone cave system | cave system or cavern
+v mountain: mountain ranges | granite mountain | mountain range as block of rock of certain | hill or mountain | mountain or | mountain peak | mountain that rises above surrounding plain | mountain | mountain or valley | mountain range or valley | image of mountain | mountains | mountain or cave | mountain or rock outcrop | mountain or cliff | rocky mountains | mountain range | mountain or country | mountain or hill | peak or valley
+v hill: hill
+v valley: valley
+v river: river | creekbed | riverbed | creek
+v lava flow: lava flow | basalt flow | pyroclastic flow
+v rock outcrop: rock outcrop or exposed rock face | granite outcrop | outcrop | rock outcropping | rocky outcrop | single rock outcrop | rock outcrop | as outcrop or stone | outcrop of igneous or metamorphic rock | rock outcrop or landslide that is seemingly new
+v cuesta: cuesta
+v fissure: fissure | crack in rock or river bank | crevice | with split in middle
+v sinkhole: sinkhole or cave
+v columnar basalt: basaltic column | columnar jointing
+v fault: fault | fault zone | fault line | fault or fold
+v granite dome: granite dome
+v salt dome: salt dome or structural uplift | salt dome
+v crag: crag
+v igneous intrusion: single magmatic intrusion | granite intrusion | igneous intrusion | igneous intrusion or sedimentary layer
+v dyke < igneous intrusion: dyke
+v landslide: landslide
+v volcano: volcano
+v beach: beach with sand
+v plateau: like sandstone plateau
+v boulder: boulder
+v quartz vein: vein of quartz | quartz vein
+v coal seam: coal seam or mineral deposit | coal seam
+v rock strata: rock strata | cross bedded sandstone | sandstone bed that is 30 meters thick | might consist of strata | layered rock strata | rock layer | strata and fossils | comprising series of sandstone layers | sedimentary rock layer | sandstone layer | layer of sedimentary rock | rock layer or mineral deposit | volcanic ash layer
+v thrust sheet: tectonic thrust sheet
+v rock pile: pile of rocks | mound of rocks | cluster of rocks | group of rocks
+v passive continental margin: passive continental margin
+x stratovolcano < volcano
+x a stratovolcano < volcano
+x a sea cave < cave
+x an ice cave < cave
+g: landform | rock face and some rocks | made of rocks | particular rock layer or landform such as | sandstone formation | rock formation in desert | famous rock formation | hard rock formation | sandstone rock formation | rock formation | natural rock formation | carbonate rock formation | metasedimentary rock formation | rock or formation | uplifted block of rock | broken or fractured rock formation | rock formation with dark | sandstone formation with features like crevices | sandstone formation with tones of peach and ochre | sandstone formation with gnarled branches entw | formation of jagged | is called formation | local rock feature such as cliff or out | rugged | where rocks are having unusual shape | rock | stone | 3d model of rock formation | rock anomaly | large | horizontal
+u: type of rock | gneiss | shale with coal | basalt | tunnel | fossilized tree | lithophysa | sandstone | lithified sediment | fossil | of shale | dolostone | sandstone or similar rock | rock wall | stone wall | rock sample | cobbles river | meteorite | sandstone and shale | obsidian | limestone with fossils | sandstone wall | wall of sandstone | conglomerate | siltstone | breccia | marble | tuff | shale | wall of rock | fossilized dinosaur bone | carbonaceous shale | limestone | chert | dolomite | rock wall with vertical crackle | claystone | volcanic tuff | granite | rock in river | sandstone with flint nodules inside | red rock | meridiani planum | canyonlands national park | collapse of cave | rock or cliff
+## a coat or jacket
+v ski jacket: black ski jacket
+v duster coat: duster coat
+v denim jacket: dark blue denim jacket | jean coat | denim jacket
+v overcoat: overcoat | greatcoat
+v wool coat: dark gray wool coat | woolen coat | light blue wool coat | plaid wool coat | wool or wool blend jacket | dark blue or navy blue wool coat | olive green wool coat | wool coat | light gray wool coat | grey wool coat | gray wool coat
+v teddy coat: teddy coat
+v double-breasted coat: double breasted coat
+v biker jacket < leather jacket: biker jacket
+v raincoat: mackintosh | waterproof coat
+v puffer jacket: puffer jacket | quilted coat
+v trench coat: trenchcoat
+v corduroy jacket: corduroy jacket
+v windbreaker: windbreaker
+v fleece jacket: fleece jacket | fleece or light
+v military jacket: military jacket | combat jacket
+v hooded jacket: hooded jacket
+v leather coat: black leather coat | black leather
+v down jacket: down coat
+v canvas coat: canvas coat
+v collarless coat: collarless coat
+v crew neck jacket: crew neck jacket
+g: tan coat | is item in context of clothing | dark green coat | coat is garment worn on upper body | is garment | is article of clothing that is worn on upper | navy blue coat | black coat or jacket | red coat | gray jacket | is piece of clothing that is worn on upper | is considered as garment | navy blue coat or jacket | is garment made of fabric | is garment for upper body | brown coat | dark grey coat | is garment worn on upper body | is article of clothing worn on upper body | black coat | is designed to keep you warm in cold weather | dark blue jacket | navy blue jacket | is used to protect your body from cold | dark blue coat | cotton jacket | black coat with wide | is male garment | dark blue coat with zipper | is item of clothing | is garment worn on body | light blue coat | coat | winter coat | is item that can be worn over or on top | is piece of outer clothing worn for warmth and protection | is something that covers body and is worn on | is type of garment worn on upper body | maroon coat | jacket | is fashion item that is worn on upper body | navy blue | black | grey | gray | dark blue | light blue | dark brown | dark grey | tan or brown color | in dark blue color | light colored | with hood | one in this photo | cozy | has inner lining and outer layer | is one piece garment with full hood and | which can be worn in several different ways | burgundy or deep red color | vintage | might be made of wool
+u: canada goose | kangaroo jacket | turtleneck coat | patagonia coat
+## a board or table game
+v risk: risk or chess | risk | risk or similar
+v chess set: variant of chess | like game of chess | monopoly or chess | chessboard | checkerboard or chessboard | chess or | game of chess | chess board | chess or tic tac toe | chess
+v go board: go or othello | go
+v othello: othello | reversi
+v yahtzee: yahtzee
+v peg solitaire: peg solitaire or board game
+v poker < card game: poker as table game variant
+v cribbage < card game: cribbage
+v xiangqi: traditional chinese board game like xiangqi | xiangqi chinese chess
+v card game: game of cards | deck of cards is called what | set of cards | card game | card game or board game
+v connect four: connect four | connect 4 or tic tac toe
+v candy land: candy land
+v monopoly: monopoly | monop
+v foosball table: table football table football
+v scrabble: scrabble | scrabble or monopoly | set of scrabble | game like scrabble
+v jigsaw puzzle: puzzle 1000 piece | jigsaw puzzle | puzzle
+v catan: catan settlers of catan | settlers of catan
+v dungeons & dragons: dungeons and dragons
+v cards against humanity < card game: cards against humanity table game version
+v roulette: roulette | game of chance like roulette
+v dice: 12 sided die
+v parcheesi: parcheesi
+v twister: twister table version
+v solitaire < card game: solitaire
+v clue: clue
+v mahjong tiles: mahjong or
+v battleship: battleship
+v tic-tac-toe: tic tac toe or connect four | tic tac toe
+v checkers: checkerboard | checkerboard or | black board with red and white checkerboard pattern
+g: wooden board game piece | board game box with board game piece | game of chance | with wooden board | tabletop game with square playing board | for two players | played by two players | board game | table top game | board or table game like c | board game or table game | board or tabletop game | tabletop game | board game or tabletop game | 3 player board game | board game with colorful map | board game or card | game with board | racing game | car racing game | board game or card game | board game with cardboard box | board game with red or orange | tile based game | board game like | or tabletop game | game | board game that is called | those which use board or table as game surface | board game called | two player game | with game board | board game with | is board or table game | board or table game | board game with rectangular shape | boardgame | board or table top game | game board | has table or board with designated squares or cells | that is played on board with rows and columns | played on physical board | game where you need to collect tokens and win | with 2 players | of 2 players | for 2 players | for 2 to 4 players | with board or table | board with grid | board | with grid | game like | game of | simple board with town or city layout | is game that is designed to be played on | can be played on flat surface | board or
+u: board game like rube goldberg machine | game called beyond horizon | war of 1812 or | crossword puzzle | crossword or puzzle | 2048 | game like queens magic | game of soldiers | like well known | letters used are from alphabet | game of sets
+x playing cards < card game
+## a dress
+v wedding dress: wedding gown
+v ball gown: ballgown | court gown
+v evening gown: evening gown
+v tea dress: ruffled tea dress | sleeveless tea dress
+v sundress: summer dress
+v kimono: kimono
+v sari: sari
+v slip dress: slip dress
+v shift dress: shift dress
+v corset dress: corset style dress with fitted bodice and
+v little black dress: little black dress
+v mermaid dress: mermaid dress
+v peplum dress: peplum dress
+v prom dress: prom dress
+v party dress: party dress
+v midi dress: midi length dress in solid color | midi dress
+v empire waist dress: empire waist dress
+v safari dress: safari dress
+v sailor dress: sailor dress
+v cape dress: cape dress
+v a-line dress: line dress | alinea dress
+v tulle dress: tulle dress | dress with tulle overlay
+v backless dress: backless dress with cut out detail
+v princess costume dress: elsa dress | fairy tale princess dress | cinderellas dress
+v pleated dress: dress with pleats
+v lace dress: sleeveless lace dress | coral lace dress | dress with lace and floral design | lace dress | delicate lace dress | cream colored dress with lace overlay | embroidered lace gown | ivory lace dress | dress with lace
+v beaded dress: beaded dress | sparkly gown
+v couture gown: couture dress | couture gown
+v knee-length dress: knee length dress
+g: dress with petticoat | satin dress | blue satin dress | dress with tie front | dress made from long | dress with square neckline | is garment worn on body | is item in dress category | violet dress | dress with tie back | is garment made of fabric | sleeveless satin dress | is piece of clothing designed to cover body and | floral dress | velvet dress | dress with low cut neckline and flowing | red dress | dress | dress with zipper closure | ruched gown | dress with black and white pattern | red velvet dress | is item that is worn on body | is garment that can be worn on | gown | is garment made from fabric and is typically associated with | is piece of clothing that is worn on upper | ruffled velvet gown | dress with embroidery | cotton dress | dress with sleeves | is type of garment | long blue dress | is thing that you wear on your body | satin gown | blue silk dress | silk dress | fitted black dress with high neckline and plunging | dress with waistline accent | sleeveless | blue dress | is type of garment you wear on your body | long dress | ruffle skirt dress | is garment worn on upper body | dress made from single piece of fabric | white silk dress | girl wearing dress | dress with fringe | black velvet dress with green gemstone pendant | dress with bold | is garment | is item which can be worn | plaid patterned dress | white dress | black dress | is item that may be worn | sleeveless dress | dress with low profile | is article of clothing | blue silk gown | sapphire gown | embroidered velvet gown | velour dress | dress with black dress shirt | is item of clothing | dress with ruching | dress with white base | dress with train | coral dress | dress with blue and white checkered pattern | one with high neckline | is garment that is worn on upper body | dress with asymmetrical hem | dress with | modern | elegant | long | cropped dress | sleeveless gown | dress with sweetheart neckline | coral gown | dress on mannequin | crimson velvet gown | blue satin gown | sleeveless chiffon dress | dress is made of silk and has high neck | pink dress | white dress with bow | dress with bow and having plain | dress with ruffles | dress with velvet fabric | light blue dress | mauve dress | bodice dress | is garment wearable on body
+u: banana split dress | cora dress | ruby necktie dress | cubic dress | coco chanel dress | versace gown | coraline dress | strawberry shortcake dress | ghillie dress | dress shirt | one from movie song of ice and fire | suit | banana dress
+## tropical plants
+v dahlia: dahlia
+v parrot's beak: parrots beak
+v fern: cluster of lush green ferns | ferns | fern | lush green fern | bunch of ferns
+v a Pandanus tree: pandan
+v orchid: many species of orchids | orchids or palms | orchid | orchids
+v sugarcane: sugarcane
+v dracaena: dracaena
+v durian: durian
+v jackfruit: jackfruit tree | jackfruit
+v pisonia: pisonia grandis
+v palm: palm tree | palm tree with large | palm trees | palm trees and | palms | palm
+v aloe vera: aloe vera
+v cassava: cassava
+v mango: mango | tropical plants such as mango
+v snake plant: snake plant
+v mangosteen: mangosteen
+v pineapple: ananas | pineapple
+v guava: guava
+v dragon fruit: pitaya dragon fruit
+v rambutan: rambutan
+v poinsettia: poinsettia
+v rubber tree: rubber trees
+v avocado: avocado
+v bamboo: bamboo
+v soursop: soursop
+x a coconut palm < palm
+x a fan palm < palm
+x a tree fern < fern
+x a bird's nest fern < fern
+x a staghorn fern < fern
+x a moth orchid < orchid
+g: those found in amazon rainforest | in botanical garden | plants that grow in tropics | tropical flower | those from amazon rainforest | green leafy plant | native to amazon rainforest | plants grown in tropical climates of world | plants in rainforest | flowers | tropical plants | lush green leaves | tropical | those found in rainforest | plants that grow in rainforest | one that is native to rainforest | plants raised in warm | tall plant with thick | plant with single leaf | in tropical rainforest | in tropical forest | are found in regions with warm climate | are native to tropical regions | are naturally found in humid | grow in hot and humid climates | thorny jungle vines | large | green | are often found in regions with high heat and humidity | can be found in rainforest | grow in very high humidity and how do they adapt
+u: cacti | grasses | croc | pumpkin tropical variety | palmito | pomegranate tree | metacrispa | andromeda plant | artemisia | plant known as ngapoi in
+## a performer
+v singer: whitney houston | harry styles | patti labelle | madonna | lizzo | singer or dancer | dua lipa | katy perry | willie nelson | shakira | macy gray | elvis presley | sia | ciara | miley cyrus | celine dion | ed sheeran | weeknd | sarah brightman | jennifer lopez | elton john | singer on stage | beyonc | taylor swift | selena gomez | bruno mars | alicia keys | singer | lady gaga | adele | billie eilish | singing | justin bieber | mariah carey | rihanna
+v rapper: rapper | snoop dogg | cardi b | drake | kendrick lamar
+v dj < musician: dj khaled
+v actor: tia mowry | jenna ortega | morgan freeman | jennifer lawrence | actor or | tina fey | maggie smith | seth rogen | marilyn monroe | is actor | meryl streep | actor
+v pianist < musician: pianist playing song | piano soloist in velvet curtain backdrop
+v conductor: conductor
+v dancer: dancer in flowing gown | dancer in light blue dress | dancer in flowing | dancer or singer | male dancer | dancer in flowing skirt | female dancer in black dress | dancer on stage | solo dancer or solo | dancer in flowing dress | dancer | female dancer | dancer or | dance dancer | dancer or musician | dancing on stage | dancer would probably be better off in city because | dancing
+v acrobatic dancer < dancer: acrobatic dancer
+v fire dancer < dancer: fire dancer
+v ballet dancer < dancer: ballet dancer
+v tap dancer < dancer: tap dancer
+v circus performer: circus performer balancing on unicycle | circus performer | from circus
+v musician: rhythm section or bass guitarist | musician | mozart | coldplay
+v guitarist < musician: guitarist | guitar player with guitar
+v violinist < musician: violinist
+v comedian: comedian or magic trick | comic | stand up comedian
+v juggler: juggling performer
+v unicyclist < circus performer: unicyclist
+v drag queen: drag queen
+v street performer: is street performer in park | street performer
+v poet: poet reciting
+v figure skater: tonya harding
+x ballerina < dancer
+x flamenco dancer < dancer
+x opera singer < singer
+x trapeze artist < circus performer
+x juggler < circus performer
+x clown < circus performer
+x tightrope walker < circus performer
+g: may wear costume | who runs show in middle of | woman | wearing theatrical mask and holding sword | is master of entertainment | may have different roles in different productions | performer | man | has to be real person | is someone who tells stories or does acts of entertainment for | wearing vibrant red costume | is someone who can perform | wearing dragon costume | male | female performer | on stage | is said to be on stage | person | human | artist | acts for audience | is considered to be on stage when they are present in | in theatrical production | in broadway musical | has role to play in play like | familiar with theatre | woman with long hair | black woman | woman with long black hair | suited man | young woman | young woman dressed in bright red | beautiful girl | looking at audience | laid on her back on stage | wearing black mask | in tent | can be seen as | white man with black hair | woman with long dark hair
+u: astronaut | hamilton | chekov | lea | sungyeon | elisabeth tanda | skeh | lauren lewis | sasha grey | parkour athlete | snowboarder | serena williams | bowler | catcher | skydiver in red and white helmet with | samanthajane | can be pianist | gender non conforming person | dance or art | dance | on circus act | baby
+## a horse-drawn or animal-drawn vehicle
+v carriage: carriage or coach | carriage or carriage with | maybe carriage | with carriage or cart | with carriage | with open carriage | such as carriage or cart | carriage or carriage like structure | with black horse and black carriage | horse drawn carriage or cart with carriage | carriage or carriage with horse or two | carriage with single horse or pair of horses | zebra striped carriage | he rounded bend in his carriage | carriage or carriage with horse | carriage or old style carriage | 19th century carriage | carriage or trailer | carriage with horse | carriage or carriage like sled or wagon | horse drawn carriage | carriage or wagon | carriage or carriage like vehicle | carriage or | carriage or carriage style transport | carriage in landscape | carriage or carriageway | carriage or carriage with animal | with carriage or carriage like structure | carriage or carriage like vehicle as it is being pulled | carriage or carriage being pulled by horse or | carriage or carriage style vehicle | carriage or cart | such as carriage or carriage like | carriage or carriage related item | carriage in shape of carriage | team of four white horses pulling carriage | specifically carriage | carriage or carriage like vehicle with horse rear facing | like carriage or | carriage or carriage | carriage or carriage like | and carriage with red flag | known as carriage | horse drawn carriage with driver | carriage or cart with horse | old fashioned carriage | horse drawn carriage or carriage with horse | carriage or sled | cavalry carriage | carriage or oxen drawn cart | carriage | cockney carriage
+v cart: cart | mule cart | donkey drawn cart | cattle cart | donkey cart | pony cart | cart or wagon | cart with wheels | cart or carriage | wooden cart or carriage
+v ox cart < cart: bullock cart
+v wagon: wagon or carriage | with wooden wagon or cart | with wooden wagon or carriage | wagon | waggon | cavalry wagon
+v cabriolet < carriage: cabriolet
+v phaeton < carriage: phaeton
+x stagecoach < carriage
+x hansom cab < carriage
+x landau carriage < carriage
+x buggy < carriage
+x covered wagon < wagon
+x hay wagon < wagon
+g: with man riding it | with one or more animals | horse is pulling | with horse or animal in front | with four wheels | one pulled by horse | for carrying goods or passengers | with driver | with driver sitting in drivers seat | possibly with driver | with rider | designed for horsepower | with donkey or mule | designed for tourist attractions | with wooden plank floor | with wooden or metal framework | with horse having dark brown or black coat with | in 1800s | with large
+u: karavansarai | currie | amphibious carriage | horse or other animal
+## a piece of laboratory equipment
+v thermometer: digital thermometer | thermometer | temperature sensor
+v gas cylinder: gas cylinder
+v spectrometer: mass spectrometer | spectrometer or spectroscope | spectrometer or oscilloscope | spectrometer or | spectrometer | spectrometer or microphone | spectrometer or spectrophotometer
+v spectrophotometer < spectrometer: spectrophotometer | uv visible spectrophotometer
+v hot plate: hot plate
+v laboratory flask: close up of glass flask with metal wire | flask | laboratory flask | glass flask with neck | glass flask | glass flask with black lid
+v specimen jar: specimen jar with wide opening
+v shaker: shaker
+v autoclave: autoclave
+v ph meter: p h meter | ph meter
+v water bath: water bath
+v balance: digital scale | balance scale | electronic scale | balance | analytical balance
+v well plate: well plate
+v burette: burette | buret with black handle
+v pipette: pippet | pippette
+v incubator: incubator
+v gas syringe: gas syringe
+v vacuum flask: vacuum flask
+v microtube: microtube
+v microtome: microtome
+v volumetric flask < laboratory flask: 500 ml volumetric flask | volumetric flask | for preparing solution of 250 ml of
+v cuvette: cuvette
+v oven: oven
+v calorimeter: calorimeter
+v glass slide: glass slide
+v pump: pump | high pressure gear pump
+v glass tube: glass tube
+v mortar and pestle: mortar and pestle
+v lab bench: lab bench
+v respirator: respirator
+v tweezers: pincettes
+v glove: glove
+x erlenmeyer flask < laboratory flask
+g: one of devices mentioned in categorization | single device | piece of glassware made of glass | part of larger system | single item | piece of laboratory equipment | with glass tube and | glass or plastic container | glass instrument used for measuring liquid volumes | electronic device | piece of lab equipment | glass | single | small | small plastic bottle with black cap and clear bottle | certain types of
+u: microwave oven | mask for protection | endoscope | shallow heat exchanger | refrigerated storage unit | electronic control unit for micro or nanofl | glass cylinder | tube | swab | quartz crystal | computer | small lab notebook with pencil | white plastic tray | small triangular prism | iron rod
+## a military vehicle
+v tiger ii < tank: tiger ii
+v m1 abrams < tank: m1a1 abraham | m1 abrams | m1a1 ab ram | m1 a1 standard m1
+v t-72 < tank: t 72 or t 90 | t 72
+v t-90 < tank: t 90 | t 90s
+v t-80 < tank: t 80
+v t-34 < tank: t 34
+v leopard 2 < tank: leopard 2a6
+v challenger 2 < tank: challenger 2
+v m4 sherman < tank: m4 sherman
+v m2 bradley < infantry fighting vehicle: m2 bradley
+v bmp-2 < infantry fighting vehicle: bmp 2 infantry fighting vehicle | bmp 2
+v infantry fighting vehicle: light infantry combat vehicle | light infantry vehicle
+v stryker: m1130 stryker | m1132 stryker | m1126 stryker | m1128 sot | m1128 mobile gun system | m1129 stryker | m1019 stryker | stryker | m1131 stryker
+v m113 < armored personnel carrier: camouflaged m113 or howitzer | m113
+v btr-80 < armored personnel carrier: btr 80
+v armored personnel carrier: armoured personnel carrier | apc | troop carrier | troop transport
+v m109 paladin < self-propelled gun: m109 paladin
+v military helicopter: apache helicopter | helicopter | military helicopter | black helicopter
+v military truck: tan colored military truck | truck | transport truck | military truck or | br truck | 7 ton truck | light truck or tactical vehicle | military truck | tan colored truck with wooden crate on top | black truck | truck with crane | muted blue gray truck
+v missile launcher: rocket launcher
+v jeep: jeep | jeeps
+v armored car: chinese armored truck | armored truck
+v mrap: mine resistant ambush protected vehicle
+v minesweeper vehicle: mine clearing vehicle
+v tanker: tanker | medium sized tanker
+v roman chariot: roman chariot
+v military aircraft: military aircraft
+v light armored vehicle: light armored vehicle
+g: parked vehicle | technologically advanced | tactical vehicle | tracked vehicle | ukrainian military vehicle | camouflaged military vehicle | tan colored military vehicle | armored vehicle | uk military vehicle | including turret and gun | set of gun turrets | large | with wheel drive | grey camo pattern vehicle | dark colored camo pattern | airborne vehicle | dark grey and black | tan colored | 4x4 | dark green olive drab | green painted | camo camo | metallic
+u: howitzer | land cruiser | motorcycle | dune buggy | boat | frontier patrol vehicle | white truck | 7000 series | williamson 1995 model m1 | light machine gun | mrzr is droid | heavy weight front loader with 300 | cessna 172 skyhawk

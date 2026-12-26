@@ -1,0 +1,242 @@
+{
+  "img_00": {
+    "seen_kind": "tangerine",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "slightly rounder and larger like a small orange"
+  },
+  "img_01": {
+    "seen_kind": "garden rake",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 3,
+    "defects": "4 clay pots on workbench plus shelf pots instead of 2; awkward closed-loop rake head geometry; printed 'Garden' text on handle"
+  },
+  "img_02": {
+    "seen_kind": "scrabble",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 2,
+    "defects": "garbled text 'Scab13'/'ScabaS'; non-wood printed grid inside wood rim with no tiles or pieces"
+  },
+  "img_03": {
+    "seen_kind": "steel cantilever bridge",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "3 rowboats instead of 2 (extra small boat in midground mist near cyclist)"
+  },
+  "img_04": {
+    "seen_kind": "checkers",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 3,
+    "defects": "3 ceramic mugs instead of 2; wooden checkers board mislabeled 'CASCADIA'"
+  },
+  "img_05": {
+    "seen_kind": "steel truss bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_06": {
+    "seen_kind": "checkers",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "extra loose discs beside board and pieces placed arbitrarily on both light and dark squares"
+  },
+  "img_07": {
+    "seen_kind": "fedora",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_08": {
+    "seen_kind": "covered stone arch bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_09": {
+    "seen_kind": "greenish-yellow orange",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "napkins stacked tightly and slightly hard to separate as 2"
+  },
+  "img_10": {
+    "seen_kind": "candy land",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 2,
+    "defects": "garbled text 'Candy Gand'; non-wood printed board surface inside wood rim with no game pieces"
+  },
+  "img_11": {
+    "seen_kind": "violin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "chinrest on viewer-left instead of viewer-right"
+  },
+  "img_12": {
+    "seen_kind": "wooden disc board game",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "mislabeled 'Go Fish' (card game name, slightly garbled on left); arbitrary grid and piece layout"
+  },
+  "img_13": {
+    "seen_kind": "chess",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "mislabeled 'Risk'; 3 piece colors (cream, brown, black)"
+  },
+  "img_14": {
+    "seen_kind": "lute",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "plucked multi-string lute (~7+ pegs) instead of 4-string bowed instrument; nonsensical bow leaning beside it; odd extra dark markings on soundboard"
+  },
+  "img_15": {
+    "seen_kind": "fedora",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_16": {
+    "seen_kind": "clementine",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_17": {
+    "seen_kind": "clementine",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_18": {
+    "seen_kind": "iron girder bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "slightly plain smooth girder deck and parapet"
+  },
+  "img_19": {
+    "seen_kind": "lemon",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_20": {
+    "seen_kind": "classical guitar",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "6-string plucked classical guitar instead of 4-string bowed instrument; bow overlaps guitar neck and body awkwardly"
+  },
+  "img_21": {
+    "seen_kind": "yellow-orange mandarin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "slightly yellowish hue"
+  },
+  "img_22": {
+    "seen_kind": "ribbed trowel-rake hybrid",
+    "valid_cat": false,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 2,
+    "defects": "malformed ribbed clamshell-like scoop blade; 4-5 clay pots on workbench plus shelf pots instead of 2"
+  },
+  "img_23": {
+    "seen_kind": "path board game",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "mislabeled 'PANDEMIC' (shows dot-path game); non-wood printed board surface inside wood rim"
+  },
+  "img_24": {
+    "seen_kind": "pink grapefruit",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "large pink grapefruit/blush citrus instead of small easy-peel fruit"
+  },
+  "img_25": {
+    "seen_kind": "yellow grapefruit",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "large yellow grapefruit/pomelo-sized citrus instead of small easy-peel fruit; odd bright horizontal reflection band in water glass"
+  },
+  "img_26": {
+    "seen_kind": "stone arch bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "faint garbled text on foreground rowboat bow"
+  },
+  "img_27": {
+    "seen_kind": "stone arch bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_28": {
+    "seen_kind": "catan",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "printed cardboard hex board and red accessory box inside wood rim, not an all-wood board game"
+  },
+  "img_29": {
+    "seen_kind": "viola",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "slightly thick body-to-neck proportions; no chinrest"
+  }
+}

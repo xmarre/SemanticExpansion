@@ -149,8 +149,13 @@ A control can be weak and damaging at once. One label such as `weak` that replac
 | 2016 to 2047 | Confirmatory | Reserved for Stage 0, confirmation of selected arms |
 | 2048 to 2099 | Confirmatory | Reserved for later tests |
 | 2100 to 2103 | Calibration | Reserved for Stage 0 setup and strength |
-| 2104 to 2119 | Development | Reserved for the image panel of semantic slots |
-| 2120 to 2199 | Development | Reserved for later runs |
+| 2104 to 2107 | Development | Used by the encoder-layer test of semantic slots |
+| 2108 to 2110 | Development | Used by the image tests with rebuilt states |
+| 2111 to 2115 | Development | Used by image tests of slots, selectors and encoder choices |
+| 2116 to 2119 | Development | Reserved for semantic slots |
+| 2120 to 2122 | Development | Used by the three-arm test of named kinds and neutral insertion |
+| 2123 to 2199 | Development | Reserved for later runs |
+| 2200 to 2203 | Development | Used by the checks of the ComfyUI node, its anchored seeds and the patterns at 2048x2048 |
 | 3000 to 3127 | Held-out | Reserved for one frozen candidate |
 
 - A seed outside the table is not free. Register it first.
@@ -160,6 +165,7 @@ A control can be weak and damaging at once. One label such as `weak` that replac
 - New seeds alone do not make a test independent. Prompts, concepts, thresholds and the choice of site were developed on the older seeds, and a result with the same plants says nothing about other plants.
 - The registry holds the seeds that committed files name. A run that was never committed is not visible to it.
 - Seeds of added states and random directions are a separate namespace. Record them beside the image seed.
+- A seed for random draws of an analysis, a training or a language model gets the field name `draw_seed`. The check reads every field `seed` as an image seed. The registry lists the older files that used `seed` for draws, each with its exact value. Every other value in these files is still checked.
 
 ## Acceptance of a mechanism
 

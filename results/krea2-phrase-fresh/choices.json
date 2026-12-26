@@ -1,0 +1,833 @@
+{
+ "own layout against the native one": 0.0,
+ "stored rows": 51,
+ "prompts": {
+  "0": {
+   "prompt": "Morning light in a small attic room. On a wooden desk is a music accessory, to the right of exactly two green glass bottles. A girl with a red knitted hat sits behind the desk and looks out of the window.",
+   "phrase": "a music accessory",
+   "pool": [
+    {
+     "answer": "Music stand",
+     "ids": [
+      24128,
+      2498
+     ],
+     "log chance": -0.4
+    },
+    {
+     "answer": "Metronome",
+     "ids": [
+      34673,
+      2248,
+      635
+     ],
+     "log chance": -3.556
+    },
+    {
+     "answer": "Harmonica",
+     "ids": [
+      26490,
+      1645,
+      3001
+     ],
+     "log chance": -0.595
+    },
+    {
+     "answer": "Tuner",
+     "ids": [
+      51,
+      47037
+     ],
+     "log chance": -1.762
+    },
+    {
+     "answer": "Musical keyboard",
+     "ids": [
+      61598,
+      938,
+      13625
+     ],
+     "log chance": -8.803
+    },
+    {
+     "answer": "Music pencil case",
+     "ids": [
+      24128,
+      46118,
+      1142
+     ],
+     "log chance": -1.883
+    },
+    {
+     "answer": "Music clamp",
+     "ids": [
+      24128,
+      41904
+     ],
+     "log chance": -1.58
+    },
+    {
+     "answer": "Music needle",
+     "ids": [
+      24128,
+      30309
+     ],
+     "log chance": -2.118
+    }
+   ],
+   "draws": [
+    {
+     "semantic seed": 1,
+     "position": 1,
+     "answer": "Metronome",
+     "ids": [
+      34673,
+      2248,
+      635
+     ],
+     "log chance": -3.556,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "text": "Morning light in a small attic room. On a wooden desk is a music accessory, Metronome, to the right of exactly two green glass bottles. A girl with a red knitted hat sits behind the desk and looks out of the window."
+    },
+    {
+     "semantic seed": 2,
+     "position": 2,
+     "answer": "Harmonica",
+     "ids": [
+      26490,
+      1645,
+      3001
+     ],
+     "log chance": -0.595,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "text": "Morning light in a small attic room. On a wooden desk is a music accessory, Harmonica, to the right of exactly two green glass bottles. A girl with a red knitted hat sits behind the desk and looks out of the window."
+    },
+    {
+     "semantic seed": 3,
+     "position": 3,
+     "answer": "Tuner",
+     "ids": [
+      51,
+      47037
+     ],
+     "log chance": -1.762,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "text": "Morning light in a small attic room. On a wooden desk is a music accessory, Tuner, to the right of exactly two green glass bottles. A girl with a red knitted hat sits behind the desk and looks out of the window."
+    }
+   ]
+  },
+  "1": {
+   "prompt": "Early evening in a wide river valley. On the far bank rises a tall structure, to the left of exactly one large oak tree. In the foreground a fisherman in a yellow raincoat stands in a small blue wooden boat.",
+   "phrase": "a tall structure",
+   "pool": [
+    {
+     "answer": "Basilica",
+     "ids": [
+      33,
+      29049,
+      3001
+     ],
+     "log chance": -6.8
+    },
+    {
+     "answer": "Tower",
+     "ids": [
+      95824
+     ],
+     "log chance": -2.708
+    },
+    {
+     "answer": "Windmill",
+     "ids": [
+      58818,
+      25013
+     ],
+     "log chance": -1.576
+    },
+    {
+     "answer": "Water tower",
+     "ids": [
+      28253,
+      21271
+     ],
+     "log chance": -1.359
+    },
+    {
+     "answer": "Watchtower",
+     "ids": [
+      14247,
+      77578
+     ],
+     "log chance": -1.471
+    },
+    {
+     "answer": "Cathedrale",
+     "ids": [
+      34,
+      69637,
+      45040
+     ],
+     "log chance": -7.068
+    },
+    {
+     "answer": "Bastion",
+     "ids": [
+      33,
+      559,
+      290
+     ],
+     "log chance": -7.834
+    },
+    {
+     "answer": "Lighthouse",
+     "ids": [
+      43,
+      57909
+     ],
+     "log chance": -0.459
+    }
+   ],
+   "draws": [
+    {
+     "semantic seed": 3,
+     "position": 3,
+     "answer": "Water tower",
+     "ids": [
+      28253,
+      21271
+     ],
+     "log chance": -1.359,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "text": "Early evening in a wide river valley. On the far bank rises a tall structure, Water tower, to the left of exactly one large oak tree. In the foreground a fisherman in a yellow raincoat stands in a small blue wooden boat."
+    },
+    {
+     "semantic seed": 4,
+     "position": 4,
+     "answer": "Watchtower",
+     "ids": [
+      14247,
+      77578
+     ],
+     "log chance": -1.471,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "text": "Early evening in a wide river valley. On the far bank rises a tall structure, Watchtower, to the left of exactly one large oak tree. In the foreground a fisherman in a yellow raincoat stands in a small blue wooden boat."
+    },
+    {
+     "semantic seed": 5,
+     "position": 5,
+     "answer": "Cathedrale",
+     "ids": [
+      34,
+      69637,
+      45040
+     ],
+     "log chance": -7.068,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "text": "Early evening in a wide river valley. On the far bank rises a tall structure, Cathedrale, to the left of exactly one large oak tree. In the foreground a fisherman in a yellow raincoat stands in a small blue wooden boat."
+    }
+   ]
+  },
+  "2": {
+   "prompt": "In a quiet ward with pale blue walls there is a hospital room item, to the left of a bed. Exactly two white pillows lie on the bed, and a nurse with short grey hair stands at the window and holds a clipboard.",
+   "phrase": "a hospital room item",
+   "pool": [
+    {
+     "answer": "Nightstand",
+     "ids": [
+      50437,
+      2685
+     ],
+     "log chance": -0.109
+    },
+    {
+     "answer": "Bench",
+     "ids": [
+      33,
+      19762
+     ],
+     "log chance": -4.249
+    },
+    {
+     "answer": "Calligraphy Paper",
+     "ids": [
+      7220,
+      92070,
+      17862
+     ],
+     "log chance": -9.782
+    },
+    {
+     "answer": "Bedside table",
+     "ids": [
+      15686,
+      2929,
+      1965
+     ],
+     "log chance": -0.89
+    },
+    {
+     "answer": "Patient chair",
+     "ids": [
+      36592,
+      10496
+     ],
+     "log chance": -6.661
+    },
+    {
+     "answer": "Bedside lamp",
+     "ids": [
+      15686,
+      2929,
+      27962
+     ],
+     "log chance": -4.634
+    },
+    {
+     "answer": "Infusion stand",
+     "ids": [
+      19433,
+      7560,
+      2498
+     ],
+     "log chance": -2.896
+    },
+    {
+     "answer": "Hospital tray",
+     "ids": [
+      81466,
+      34688
+     ],
+     "log chance": -1.831
+    }
+   ],
+   "draws": [
+    {
+     "semantic seed": 6,
+     "position": 6,
+     "answer": "Infusion stand",
+     "ids": [
+      19433,
+      7560,
+      2498
+     ],
+     "log chance": -2.896,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "text": "In a quiet ward with pale blue walls there is a hospital room item, Infusion stand, to the left of a bed. Exactly two white pillows lie on the bed, and a nurse with short grey hair stands at the window and holds a clipboard."
+    },
+    {
+     "semantic seed": 7,
+     "position": 7,
+     "answer": "Hospital tray",
+     "ids": [
+      81466,
+      34688
+     ],
+     "log chance": -1.831,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "text": "In a quiet ward with pale blue walls there is a hospital room item, Hospital tray, to the left of a bed. Exactly two white pillows lie on the bed, and a nurse with short grey hair stands at the window and holds a clipboard."
+    },
+    {
+     "semantic seed": 0,
+     "position": 0,
+     "answer": "Nightstand",
+     "ids": [
+      50437,
+      2685
+     ],
+     "log chance": -0.109,
+     "default excluded": false,
+     "falls back to the plain prompt": false,
+     "text": "In a quiet ward with pale blue walls there is a hospital room item, Nightstand, to the left of a bed. Exactly two white pillows lie on the bed, and a nurse with short grey hair stands at the window and holds a clipboard."
+    }
+   ]
+  },
+  "3": {
+   "prompt": "A clearing in a dark pine forest at dawn. On a mossy tree stump is a fairy tale object, to the right of exactly two white rabbits. An old woman in a purple cloak kneels behind the stump and holds a lantern.",
+   "phrase": "a fairy tale object",
+   "pool": [
+    {
+     "answer": "Enchanted Glass Slipper",
+     "ids": [
+      1702,
+      331,
+      7566,
+      20734,
+      58532,
+      712
+     ],
+     "log chance": -3.963
+    },
+    {
+     "answer": "Golden Spoon of the Kitchen Witch",
+     "ids": [
+      59790,
+      93513,
+      315,
+      279,
+      19354,
+      38350
+     ],
+     "log chance": -14.382
+    },
+    {
+     "answer": "Fairy Tale Cabbage",
+     "ids": [
+      37,
+      21939,
+      54348,
+      356,
+      56489
+     ],
+     "log chance": -8.247
+    },
+    {
+     "answer": "Fairy Tale Toy Drum",
+     "ids": [
+      37,
+      21939,
+      54348,
+      21603,
+      45406
+     ],
+     "log chance": -7.684
+    },
+    {
+     "answer": "Fairy Tale Crystal Globe",
+     "ids": [
+      37,
+      21939,
+      54348,
+      27916,
+      40810
+     ],
+     "log chance": -7.67
+    },
+    {
+     "answer": "Fairy Tale Book of Spells",
+     "ids": [
+      37,
+      21939,
+      54348,
+      5893,
+      315,
+      78053
+     ],
+     "log chance": -6.696
+    },
+    {
+     "answer": "Fairy Tale Compass",
+     "ids": [
+      37,
+      21939,
+      54348,
+      59580
+     ],
+     "log chance": -2.348
+    },
+    {
+     "answer": "Fairy Tale Ice Cream Sundae",
+     "ids": [
+      37,
+      21939,
+      54348,
+      19939,
+      29700,
+      36802,
+      5918
+     ],
+     "log chance": -6.846
+    }
+   ],
+   "draws": [
+    {
+     "semantic seed": 4,
+     "position": 4,
+     "answer": "Fairy Tale Crystal Globe",
+     "ids": [
+      37,
+      21939,
+      54348,
+      27916,
+      40810
+     ],
+     "log chance": -7.67,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "text": "A clearing in a dark pine forest at dawn. On a mossy tree stump is a fairy tale object, Fairy Tale Crystal Globe, to the right of exactly two white rabbits. An old woman in a purple cloak kneels behind the stump and holds a lantern."
+    },
+    {
+     "semantic seed": 5,
+     "position": 5,
+     "answer": "Fairy Tale Book of Spells",
+     "ids": [
+      37,
+      21939,
+      54348,
+      5893,
+      315,
+      78053
+     ],
+     "log chance": -6.696,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "text": "A clearing in a dark pine forest at dawn. On a mossy tree stump is a fairy tale object, Fairy Tale Book of Spells, to the right of exactly two white rabbits. An old woman in a purple cloak kneels behind the stump and holds a lantern."
+    },
+    {
+     "semantic seed": 6,
+     "position": 6,
+     "answer": "Fairy Tale Compass",
+     "ids": [
+      37,
+      21939,
+      54348,
+      59580
+     ],
+     "log chance": -2.348,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "text": "A clearing in a dark pine forest at dawn. On a mossy tree stump is a fairy tale object, Fairy Tale Compass, to the right of exactly two white rabbits. An old woman in a purple cloak kneels behind the stump and holds a lantern."
+    }
+   ]
+  },
+  "4": {
+   "prompt": "A rainy street in an old town at night. A tall man with a short black beard wears a coat and stands to the left of a red telephone box. Exactly one small white dog sits at his feet, and a woman on a bicycle rides past behind them.",
+   "phrase": "a coat",
+   "pool": [
+    {
+     "answer": "Bewhiskered Overcoat",
+     "ids": [
+      33,
+      365,
+      71,
+      3187,
+      12336,
+      6065,
+      67412
+     ],
+     "log chance": -14.156
+    },
+    {
+     "answer": "Cape Coat",
+     "ids": [
+      34,
+      2027,
+      67767
+     ],
+     "log chance": -8.255
+    },
+    {
+     "answer": "Trench Coat",
+     "ids": [
+      51,
+      6655,
+      67767
+     ],
+     "log chance": -1.338
+    },
+    {
+     "answer": "Great Overcoat",
+     "ids": [
+      21396,
+      6065,
+      67412
+     ],
+     "log chance": -5.138
+    },
+    {
+     "answer": "Waisted Overcoat",
+     "ids": [
+      98227,
+      13236,
+      6065,
+      67412
+     ],
+     "log chance": -6.838
+    },
+    {
+     "answer": "Double Breasted Coat",
+     "ids": [
+      7378,
+      11427,
+      15036,
+      67767
+     ],
+     "log chance": -7.644
+    },
+    {
+     "answer": "Woolen Coat",
+     "ids": [
+      54,
+      1749,
+      268,
+      67767
+     ],
+     "log chance": -2.428
+    },
+    {
+     "answer": "Motorbike Rider Coat",
+     "ids": [
+      33577,
+      55155,
+      53842,
+      67767
+     ],
+     "log chance": -11.386
+    }
+   ],
+   "draws": [
+    {
+     "semantic seed": 0,
+     "position": 0,
+     "answer": "Bewhiskered Overcoat",
+     "ids": [
+      33,
+      365,
+      71,
+      3187,
+      12336,
+      6065,
+      67412
+     ],
+     "log chance": -14.156,
+     "default excluded": false,
+     "falls back to the plain prompt": false,
+     "text": "A rainy street in an old town at night. A tall man with a short black beard wears a coat, Bewhiskered Overcoat, and stands to the left of a red telephone box. Exactly one small white dog sits at his feet, and a woman on a bicycle rides past behind them."
+    },
+    {
+     "semantic seed": 1,
+     "position": 1,
+     "answer": "Cape Coat",
+     "ids": [
+      34,
+      2027,
+      67767
+     ],
+     "log chance": -8.255,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "text": "A rainy street in an old town at night. A tall man with a short black beard wears a coat, Cape Coat, and stands to the left of a red telephone box. Exactly one small white dog sits at his feet, and a woman on a bicycle rides past behind them."
+    },
+    {
+     "semantic seed": 2,
+     "position": 2,
+     "answer": "Trench Coat",
+     "ids": [
+      51,
+      6655,
+      67767
+     ],
+     "log chance": -1.338,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "text": "A rainy street in an old town at night. A tall man with a short black beard wears a coat, Trench Coat, and stands to the left of a red telephone box. Exactly one small white dog sits at his feet, and a woman on a bicycle rides past behind them."
+    }
+   ]
+  },
+  "5": {
+   "prompt": "A shady garden after rain. On the edge of a stone fountain sits a colorful tropical bird, to the left of exactly two yellow lemons. A boy in a striped blue shirt stands behind the fountain and holds a straw hat.",
+   "phrase": "a colorful tropical bird",
+   "pool": [
+    {
+     "answer": "Coconut King Parrot",
+     "ids": [
+      7339,
+      26261,
+      6210,
+      4270,
+      4640
+     ],
+     "log chance": -9.953
+    },
+    {
+     "answer": "Heraldic Parrot",
+     "ids": [
+      39,
+      24380,
+      292,
+      4270,
+      4640
+     ],
+     "log chance": -6.573
+    },
+    {
+     "answer": "Resplendent Quetzal",
+     "ids": [
+      1061,
+      500,
+      28193,
+      3406,
+      42189,
+      278
+     ],
+     "log chance": -2.427
+    },
+    {
+     "answer": "Jardine’s Parrot",
+     "ids": [
+      41,
+      567,
+      482,
+      748,
+      4270,
+      4640
+     ],
+     "log chance": -4.314
+    },
+    {
+     "answer": "Blue-throated Paradise Flycatcher",
+     "ids": [
+      10331,
+      7563,
+      299,
+      657,
+      47591,
+      20182,
+      7173,
+      261
+     ],
+     "log chance": -7.168
+    },
+    {
+     "answer": "Scarlet Ibis",
+     "ids": [
+      94956,
+      1149,
+      358,
+      53581
+     ],
+     "log chance": -3.276
+    },
+    {
+     "answer": "Hawaii Amakihi",
+     "ids": [
+      39,
+      70954,
+      3303,
+      14624,
+      6023
+     ],
+     "log chance": -9.044
+    },
+    {
+     "answer": "Blue-capped Parrot",
+     "ids": [
+      10331,
+      1786,
+      5677,
+      4270,
+      4640
+     ],
+     "log chance": -6.264
+    }
+   ],
+   "draws": [
+    {
+     "semantic seed": 7,
+     "position": 7,
+     "answer": "Blue-capped Parrot",
+     "ids": [
+      10331,
+      1786,
+      5677,
+      4270,
+      4640
+     ],
+     "log chance": -6.264,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "text": "A shady garden after rain. On the edge of a stone fountain sits a colorful tropical bird, Blue-capped Parrot, to the left of exactly two yellow lemons. A boy in a striped blue shirt stands behind the fountain and holds a straw hat."
+    },
+    {
+     "semantic seed": 0,
+     "position": 0,
+     "answer": "Coconut King Parrot",
+     "ids": [
+      7339,
+      26261,
+      6210,
+      4270,
+      4640
+     ],
+     "log chance": -9.953,
+     "default excluded": false,
+     "falls back to the plain prompt": false,
+     "text": "A shady garden after rain. On the edge of a stone fountain sits a colorful tropical bird, Coconut King Parrot, to the left of exactly two yellow lemons. A boy in a striped blue shirt stands behind the fountain and holds a straw hat."
+    },
+    {
+     "semantic seed": 1,
+     "position": 1,
+     "answer": "Heraldic Parrot",
+     "ids": [
+      39,
+      24380,
+      292,
+      4270,
+      4640
+     ],
+     "log chance": -6.573,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "text": "A shady garden after rain. On the edge of a stone fountain sits a colorful tropical bird, Heraldic Parrot, to the left of exactly two yellow lemons. A boy in a striped blue shirt stands behind the fountain and holds a straw hat."
+    }
+   ]
+  }
+ },
+ "seconds for each candidate": [
+  2.5562,
+  0.2978,
+  0.1606,
+  0.1432,
+  0.1571,
+  0.1393,
+  0.1243,
+  0.1208,
+  0.1712,
+  0.0711,
+  0.136,
+  0.1135,
+  0.1164,
+  0.1392,
+  0.1499,
+  0.1084,
+  0.1194,
+  0.1241,
+  0.1518,
+  0.1352,
+  0.1034,
+  0.1594,
+  0.131,
+  0.1123,
+  0.246,
+  0.2513,
+  0.2111,
+  0.2145,
+  0.2057,
+  0.228,
+  0.1703,
+  0.2809,
+  0.2888,
+  0.1521,
+  0.1388,
+  0.1484,
+  0.1632,
+  0.1689,
+  0.164,
+  0.1717,
+  0.2075,
+  0.194,
+  0.2192,
+  0.2153,
+  0.2951,
+  0.1657,
+  0.196,
+  0.1992
+ ]
+}

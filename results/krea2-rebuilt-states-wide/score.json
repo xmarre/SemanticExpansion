@@ -1,0 +1,1709 @@
+{
+ "confirmed": {
+  "names": [
+   {
+    "id": "twisted-column",
+    "category": 1005,
+    "domain": "culture and buildings",
+    "band": 0,
+    "nearest": "twisted column",
+    "nearest is right": true,
+    "ratio": 0.4674,
+    "distance": 0.2764,
+    "relative error": 0.1708,
+    "error in main directions": 0.5571,
+    "tokens": 2,
+    "exact": true,
+    "rule-512": true,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "caryatid",
+    "category": 1005,
+    "domain": "culture and buildings",
+    "band": 1,
+    "nearest": "caryatid",
+    "nearest is right": true,
+    "ratio": 0.6833,
+    "distance": 0.4955,
+    "relative error": 0.2744,
+    "error in main directions": 0.8683,
+    "tokens": 4,
+    "exact": true,
+    "rule-512": true,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "corinthian-column",
+    "category": 1005,
+    "domain": "culture and buildings",
+    "band": 2,
+    "nearest": "corinthian column",
+    "nearest is right": true,
+    "ratio": 0.8133,
+    "distance": 0.5046,
+    "relative error": 0.2884,
+    "error in main directions": 0.9095,
+    "tokens": 4,
+    "exact": true,
+    "rule-512": false,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "ionic-column",
+    "category": 1005,
+    "domain": "culture and buildings",
+    "band": 3,
+    "nearest": "ionic column",
+    "nearest is right": true,
+    "ratio": 0.9275,
+    "distance": 0.4685,
+    "relative error": 0.2127,
+    "error in main directions": 0.7373,
+    "tokens": 3,
+    "exact": true,
+    "rule-512": false,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "leotard",
+    "category": 516,
+    "domain": "clothing",
+    "band": 0,
+    "nearest": "leotard",
+    "nearest is right": true,
+    "ratio": 0.4061,
+    "distance": 0.2667,
+    "relative error": 0.1813,
+    "error in main directions": 0.5893,
+    "tokens": 3,
+    "exact": true,
+    "rule-512": true,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "pointe-shoe",
+    "category": 516,
+    "domain": "clothing",
+    "band": 1,
+    "nearest": "pointe shoe",
+    "nearest is right": true,
+    "ratio": 0.7026,
+    "distance": 0.4044,
+    "relative error": 0.2402,
+    "error in main directions": 0.6938,
+    "tokens": 3,
+    "exact": true,
+    "rule-512": true,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "ballet-slipper",
+    "category": 516,
+    "domain": "clothing",
+    "band": 2,
+    "nearest": "ballet slipper",
+    "nearest is right": true,
+    "ratio": 0.7678,
+    "distance": 0.4244,
+    "relative error": 0.1997,
+    "error in main directions": 0.7567,
+    "tokens": 3,
+    "exact": false,
+    "rule-512": false,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "dance-sneaker",
+    "category": 516,
+    "domain": "clothing",
+    "band": 3,
+    "nearest": "dance sneaker",
+    "nearest is right": true,
+    "ratio": 0.8648,
+    "distance": 0.4011,
+    "relative error": 0.193,
+    "error in main directions": 0.715,
+    "tokens": 3,
+    "exact": false,
+    "rule-512": false,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "leather-coral",
+    "category": 679,
+    "domain": "living things",
+    "band": 0,
+    "nearest": "leather coral",
+    "nearest is right": true,
+    "ratio": 0.532,
+    "distance": 0.2912,
+    "relative error": 0.1996,
+    "error in main directions": 0.5733,
+    "tokens": 2,
+    "exact": false,
+    "rule-512": false,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "sea-whip",
+    "category": 679,
+    "domain": "living things",
+    "band": 1,
+    "nearest": "sea whip",
+    "nearest is right": true,
+    "ratio": 0.5823,
+    "distance": 0.1968,
+    "relative error": 0.164,
+    "error in main directions": 0.4798,
+    "tokens": 2,
+    "exact": false,
+    "rule-512": false,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "organ-pipe-coral",
+    "category": 679,
+    "domain": "living things",
+    "band": 2,
+    "nearest": "organ pipe coral",
+    "nearest is right": true,
+    "ratio": 0.7903,
+    "distance": 0.4488,
+    "relative error": 0.2234,
+    "error in main directions": 0.7481,
+    "tokens": 3,
+    "exact": false,
+    "rule-512": false,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "elkhorn-coral",
+    "category": 679,
+    "domain": "living things",
+    "band": 3,
+    "nearest": "elkhorn coral",
+    "nearest is right": true,
+    "ratio": 0.8734,
+    "distance": 0.5338,
+    "relative error": 0.2631,
+    "error in main directions": 0.8802,
+    "tokens": 4,
+    "exact": true,
+    "rule-512": false,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "pull-station",
+    "category": 570,
+    "domain": "tools and machines",
+    "band": 0,
+    "nearest": "pull station",
+    "nearest is right": true,
+    "ratio": 0.5407,
+    "distance": 0.3017,
+    "relative error": 0.1946,
+    "error in main directions": 0.5575,
+    "tokens": 2,
+    "exact": false,
+    "rule-512": false,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "strobe-light",
+    "category": 570,
+    "domain": "tools and machines",
+    "band": 1,
+    "nearest": "strobe light",
+    "nearest is right": true,
+    "ratio": 0.5663,
+    "distance": 0.4089,
+    "relative error": 0.2034,
+    "error in main directions": 0.7414,
+    "tokens": 3,
+    "exact": false,
+    "rule-512": false,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "sprinkler-system",
+    "category": 570,
+    "domain": "tools and machines",
+    "band": 2,
+    "nearest": "sprinkler system",
+    "nearest is right": true,
+    "ratio": 0.7672,
+    "distance": 0.4271,
+    "relative error": 0.2166,
+    "error in main directions": 0.7656,
+    "tokens": 3,
+    "exact": false,
+    "rule-512": false,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "foam-extinguisher",
+    "category": 570,
+    "domain": "tools and machines",
+    "band": 3,
+    "nearest": "foam extinguisher",
+    "nearest is right": true,
+    "ratio": 0.9521,
+    "distance": 0.4378,
+    "relative error": 0.2336,
+    "error in main directions": 0.7103,
+    "tokens": 3,
+    "exact": false,
+    "rule-512": false,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "milk-jug",
+    "category": 210,
+    "domain": "household objects",
+    "band": 0,
+    "nearest": "milk jug",
+    "nearest is right": true,
+    "ratio": 0.4859,
+    "distance": 0.1893,
+    "relative error": 0.1395,
+    "error in main directions": 0.4965,
+    "tokens": 2,
+    "exact": true,
+    "rule-512": true,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "ketchup-bottle",
+    "category": 210,
+    "domain": "household objects",
+    "band": 1,
+    "nearest": "ketchup bottle",
+    "nearest is right": true,
+    "ratio": 0.6249,
+    "distance": 0.3028,
+    "relative error": 0.1735,
+    "error in main directions": 0.6696,
+    "tokens": 3,
+    "exact": true,
+    "rule-512": false,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "sardine-tin",
+    "category": 210,
+    "domain": "household objects",
+    "band": 2,
+    "nearest": "sardine tin",
+    "nearest is right": true,
+    "ratio": 0.837,
+    "distance": 0.5522,
+    "relative error": 0.2623,
+    "error in main directions": 0.986,
+    "tokens": 4,
+    "exact": true,
+    "rule-512": true,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "butter-crock",
+    "category": 210,
+    "domain": "household objects",
+    "band": 3,
+    "nearest": "butter crock",
+    "nearest is right": true,
+    "ratio": 0.8804,
+    "distance": 0.4174,
+    "relative error": 0.2299,
+    "error in main directions": 0.7455,
+    "tokens": 3,
+    "exact": true,
+    "rule-512": false,
+    "generic": false,
+    "below": false
+   }
+  ],
+  "exact": {
+   "right": 11,
+   "of": 20,
+   "share": 0.55,
+   "interval": [
+    0.342,
+    0.742
+   ]
+  },
+  "rule, unconditional": {
+   "right": 6,
+   "of": 20,
+   "share": 0.3,
+   "interval": [
+    0.145,
+    0.519
+   ]
+  },
+  "rule, where exact works": {
+   "right": 6,
+   "of": 11,
+   "share": 0.545,
+   "interval": [
+    0.28,
+    0.787
+   ]
+  },
+  "rule, where exact works and generic does not": {
+   "right": 6,
+   "of": 11,
+   "share": 0.545,
+   "interval": [
+    0.28,
+    0.787
+   ]
+  },
+  "generic": {
+   "right": 0,
+   "of": 20,
+   "share": 0.0,
+   "interval": [
+    -0.0,
+    0.161
+   ]
+  },
+  "pairs": {
+   "exact yes, rule yes": 6,
+   "exact yes, rule no": 5,
+   "exact no, rule no": 9
+  },
+  "by band": {
+   "0": {
+    "rule": {
+     "right": 3,
+     "of": 5,
+     "share": 0.6,
+     "interval": [
+      0.231,
+      0.882
+     ]
+    },
+    "rule, where exact works": {
+     "right": 3,
+     "of": 3,
+     "share": 1.0,
+     "interval": [
+      0.438,
+      1.0
+     ]
+    }
+   },
+   "1": {
+    "rule": {
+     "right": 2,
+     "of": 5,
+     "share": 0.4,
+     "interval": [
+      0.118,
+      0.769
+     ]
+    },
+    "rule, where exact works": {
+     "right": 2,
+     "of": 3,
+     "share": 0.667,
+     "interval": [
+      0.208,
+      0.939
+     ]
+    }
+   },
+   "2": {
+    "rule": {
+     "right": 1,
+     "of": 5,
+     "share": 0.2,
+     "interval": [
+      0.036,
+      0.624
+     ]
+    },
+    "rule, where exact works": {
+     "right": 1,
+     "of": 2,
+     "share": 0.5,
+     "interval": [
+      0.095,
+      0.905
+     ]
+    }
+   },
+   "3": {
+    "rule": {
+     "right": 0,
+     "of": 5,
+     "share": 0.0,
+     "interval": [
+      -0.0,
+      0.434
+     ]
+    },
+    "rule, where exact works": {
+     "right": 0,
+     "of": 3,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.562
+     ]
+    }
+   }
+  },
+  "weighted": {
+   "all unseen names": {
+    "exact": {
+     "share": 0.575,
+     "interval": [
+      0.315,
+      0.817
+     ]
+    },
+    "rule": {
+     "share": 0.41,
+     "interval": [
+      0.159,
+      0.661
+     ]
+    },
+    "rule, where exact works": {
+     "share": 0.704,
+     "interval": [
+      0.458,
+      0.92
+     ]
+    }
+   },
+   "usable categories": {
+    "exact": {
+     "share": 0.569,
+     "interval": [
+      0.321,
+      0.799
+     ]
+    },
+    "rule": {
+     "share": 0.388,
+     "interval": [
+      0.15,
+      0.626
+     ]
+    },
+    "rule, where exact works": {
+     "share": 0.672,
+     "interval": [
+      0.446,
+      0.897
+     ]
+    }
+   }
+  },
+  "forecasts": {
+   "ratio": {
+    "area": 0.867,
+    "p": 0.0535
+   },
+   "distance": {
+    "area": 0.7,
+    "p": 0.3343
+   },
+   "relative error": {
+    "area": 0.633,
+    "p": 0.5368
+   },
+   "error in main directions": {
+    "area": 0.7,
+    "p": 0.3331
+   },
+   "tokens": {
+    "area": 0.633,
+    "p": 0.6216
+   },
+   "nearest is right": {
+    "area": 0.5,
+    "p": 1.0
+   }
+  },
+  "limit": {
+   "below": {
+    "right": 5,
+    "of": 6,
+    "share": 0.833,
+    "interval": [
+     0.436,
+     0.97
+    ]
+   },
+   "above": {
+    "right": 1,
+    "of": 5,
+    "share": 0.2,
+    "interval": [
+     0.036,
+     0.624
+    ]
+   },
+   "p, one-sided": 0.0671
+  },
+  "limit by category": {
+   "1005": {
+    "below": {
+     "right": 2,
+     "of": 2,
+     "share": 1.0,
+     "interval": [
+      0.342,
+      1.0
+     ]
+    },
+    "above": {
+     "right": 0,
+     "of": 2,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.658
+     ]
+    }
+   },
+   "516": {
+    "below": {
+     "right": 2,
+     "of": 2,
+     "share": 1.0,
+     "interval": [
+      0.342,
+      1.0
+     ]
+    },
+    "above": {
+     "right": 0,
+     "of": 0,
+     "share": null,
+     "interval": null
+    }
+   },
+   "679": {
+    "below": {
+     "right": 0,
+     "of": 0,
+     "share": null,
+     "interval": null
+    },
+    "above": {
+     "right": 0,
+     "of": 1,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.793
+     ]
+    }
+   },
+   "570": {
+    "below": {
+     "right": 0,
+     "of": 0,
+     "share": null,
+     "interval": null
+    },
+    "above": {
+     "right": 0,
+     "of": 0,
+     "share": null,
+     "interval": null
+    }
+   },
+   "210": {
+    "below": {
+     "right": 1,
+     "of": 2,
+     "share": 0.5,
+     "interval": [
+      0.095,
+      0.905
+     ]
+    },
+    "above": {
+     "right": 1,
+     "of": 2,
+     "share": 0.5,
+     "interval": [
+      0.095,
+      0.905
+     ]
+    }
+   }
+  },
+  "by domain": {
+   "culture and buildings": {
+    "exact": {
+     "right": 4,
+     "of": 4,
+     "share": 1.0,
+     "interval": [
+      0.51,
+      1.0
+     ]
+    },
+    "rule-512": {
+     "right": 2,
+     "of": 4,
+     "share": 0.5,
+     "interval": [
+      0.15,
+      0.85
+     ]
+    }
+   },
+   "clothing": {
+    "exact": {
+     "right": 2,
+     "of": 4,
+     "share": 0.5,
+     "interval": [
+      0.15,
+      0.85
+     ]
+    },
+    "rule-512": {
+     "right": 2,
+     "of": 4,
+     "share": 0.5,
+     "interval": [
+      0.15,
+      0.85
+     ]
+    }
+   },
+   "living things": {
+    "exact": {
+     "right": 1,
+     "of": 4,
+     "share": 0.25,
+     "interval": [
+      0.046,
+      0.699
+     ]
+    },
+    "rule-512": {
+     "right": 0,
+     "of": 4,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.49
+     ]
+    }
+   },
+   "tools and machines": {
+    "exact": {
+     "right": 0,
+     "of": 4,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.49
+     ]
+    },
+    "rule-512": {
+     "right": 0,
+     "of": 4,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.49
+     ]
+    }
+   },
+   "household objects": {
+    "exact": {
+     "right": 4,
+     "of": 4,
+     "share": 1.0,
+     "interval": [
+      0.51,
+      1.0
+     ]
+    },
+    "rule-512": {
+     "right": 2,
+     "of": 4,
+     "share": 0.5,
+     "interval": [
+      0.15,
+      0.85
+     ]
+    }
+   }
+  },
+  "controls": {
+   "constructor-closing": {
+    "coneflower": [
+     false,
+     false
+    ],
+    "clover": [
+     false,
+     false
+    ],
+    "robin": [
+     false,
+     false
+    ]
+   },
+   "exact-doubled": {
+    "clover": [
+     true,
+     true
+    ],
+    "robin": [
+     true,
+     true
+    ]
+   }
+  }
+ },
+ "with probable": {
+  "names": [
+   {
+    "id": "twisted-column",
+    "category": 1005,
+    "domain": "culture and buildings",
+    "band": 0,
+    "nearest": "twisted column",
+    "nearest is right": true,
+    "ratio": 0.4674,
+    "distance": 0.2764,
+    "relative error": 0.1708,
+    "error in main directions": 0.5571,
+    "tokens": 2,
+    "exact": true,
+    "rule-512": true,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "caryatid",
+    "category": 1005,
+    "domain": "culture and buildings",
+    "band": 1,
+    "nearest": "caryatid",
+    "nearest is right": true,
+    "ratio": 0.6833,
+    "distance": 0.4955,
+    "relative error": 0.2744,
+    "error in main directions": 0.8683,
+    "tokens": 4,
+    "exact": true,
+    "rule-512": true,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "corinthian-column",
+    "category": 1005,
+    "domain": "culture and buildings",
+    "band": 2,
+    "nearest": "corinthian column",
+    "nearest is right": true,
+    "ratio": 0.8133,
+    "distance": 0.5046,
+    "relative error": 0.2884,
+    "error in main directions": 0.9095,
+    "tokens": 4,
+    "exact": true,
+    "rule-512": false,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "ionic-column",
+    "category": 1005,
+    "domain": "culture and buildings",
+    "band": 3,
+    "nearest": "ionic column",
+    "nearest is right": true,
+    "ratio": 0.9275,
+    "distance": 0.4685,
+    "relative error": 0.2127,
+    "error in main directions": 0.7373,
+    "tokens": 3,
+    "exact": true,
+    "rule-512": false,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "leotard",
+    "category": 516,
+    "domain": "clothing",
+    "band": 0,
+    "nearest": "leotard",
+    "nearest is right": true,
+    "ratio": 0.4061,
+    "distance": 0.2667,
+    "relative error": 0.1813,
+    "error in main directions": 0.5893,
+    "tokens": 3,
+    "exact": true,
+    "rule-512": true,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "pointe-shoe",
+    "category": 516,
+    "domain": "clothing",
+    "band": 1,
+    "nearest": "pointe shoe",
+    "nearest is right": true,
+    "ratio": 0.7026,
+    "distance": 0.4044,
+    "relative error": 0.2402,
+    "error in main directions": 0.6938,
+    "tokens": 3,
+    "exact": true,
+    "rule-512": true,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "ballet-slipper",
+    "category": 516,
+    "domain": "clothing",
+    "band": 2,
+    "nearest": "ballet slipper",
+    "nearest is right": true,
+    "ratio": 0.7678,
+    "distance": 0.4244,
+    "relative error": 0.1997,
+    "error in main directions": 0.7567,
+    "tokens": 3,
+    "exact": false,
+    "rule-512": false,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "dance-sneaker",
+    "category": 516,
+    "domain": "clothing",
+    "band": 3,
+    "nearest": "dance sneaker",
+    "nearest is right": true,
+    "ratio": 0.8648,
+    "distance": 0.4011,
+    "relative error": 0.193,
+    "error in main directions": 0.715,
+    "tokens": 3,
+    "exact": false,
+    "rule-512": true,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "leather-coral",
+    "category": 679,
+    "domain": "living things",
+    "band": 0,
+    "nearest": "leather coral",
+    "nearest is right": true,
+    "ratio": 0.532,
+    "distance": 0.2912,
+    "relative error": 0.1996,
+    "error in main directions": 0.5733,
+    "tokens": 2,
+    "exact": true,
+    "rule-512": false,
+    "generic": true,
+    "below": true
+   },
+   {
+    "id": "sea-whip",
+    "category": 679,
+    "domain": "living things",
+    "band": 1,
+    "nearest": "sea whip",
+    "nearest is right": true,
+    "ratio": 0.5823,
+    "distance": 0.1968,
+    "relative error": 0.164,
+    "error in main directions": 0.4798,
+    "tokens": 2,
+    "exact": false,
+    "rule-512": false,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "organ-pipe-coral",
+    "category": 679,
+    "domain": "living things",
+    "band": 2,
+    "nearest": "organ pipe coral",
+    "nearest is right": true,
+    "ratio": 0.7903,
+    "distance": 0.4488,
+    "relative error": 0.2234,
+    "error in main directions": 0.7481,
+    "tokens": 3,
+    "exact": false,
+    "rule-512": false,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "elkhorn-coral",
+    "category": 679,
+    "domain": "living things",
+    "band": 3,
+    "nearest": "elkhorn coral",
+    "nearest is right": true,
+    "ratio": 0.8734,
+    "distance": 0.5338,
+    "relative error": 0.2631,
+    "error in main directions": 0.8802,
+    "tokens": 4,
+    "exact": true,
+    "rule-512": false,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "pull-station",
+    "category": 570,
+    "domain": "tools and machines",
+    "band": 0,
+    "nearest": "pull station",
+    "nearest is right": true,
+    "ratio": 0.5407,
+    "distance": 0.3017,
+    "relative error": 0.1946,
+    "error in main directions": 0.5575,
+    "tokens": 2,
+    "exact": true,
+    "rule-512": false,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "strobe-light",
+    "category": 570,
+    "domain": "tools and machines",
+    "band": 1,
+    "nearest": "strobe light",
+    "nearest is right": true,
+    "ratio": 0.5663,
+    "distance": 0.4089,
+    "relative error": 0.2034,
+    "error in main directions": 0.7414,
+    "tokens": 3,
+    "exact": true,
+    "rule-512": true,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "sprinkler-system",
+    "category": 570,
+    "domain": "tools and machines",
+    "band": 2,
+    "nearest": "sprinkler system",
+    "nearest is right": true,
+    "ratio": 0.7672,
+    "distance": 0.4271,
+    "relative error": 0.2166,
+    "error in main directions": 0.7656,
+    "tokens": 3,
+    "exact": false,
+    "rule-512": false,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "foam-extinguisher",
+    "category": 570,
+    "domain": "tools and machines",
+    "band": 3,
+    "nearest": "foam extinguisher",
+    "nearest is right": true,
+    "ratio": 0.9521,
+    "distance": 0.4378,
+    "relative error": 0.2336,
+    "error in main directions": 0.7103,
+    "tokens": 3,
+    "exact": true,
+    "rule-512": true,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "milk-jug",
+    "category": 210,
+    "domain": "household objects",
+    "band": 0,
+    "nearest": "milk jug",
+    "nearest is right": true,
+    "ratio": 0.4859,
+    "distance": 0.1893,
+    "relative error": 0.1395,
+    "error in main directions": 0.4965,
+    "tokens": 2,
+    "exact": true,
+    "rule-512": true,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "ketchup-bottle",
+    "category": 210,
+    "domain": "household objects",
+    "band": 1,
+    "nearest": "ketchup bottle",
+    "nearest is right": true,
+    "ratio": 0.6249,
+    "distance": 0.3028,
+    "relative error": 0.1735,
+    "error in main directions": 0.6696,
+    "tokens": 3,
+    "exact": true,
+    "rule-512": true,
+    "generic": false,
+    "below": true
+   },
+   {
+    "id": "sardine-tin",
+    "category": 210,
+    "domain": "household objects",
+    "band": 2,
+    "nearest": "sardine tin",
+    "nearest is right": true,
+    "ratio": 0.837,
+    "distance": 0.5522,
+    "relative error": 0.2623,
+    "error in main directions": 0.986,
+    "tokens": 4,
+    "exact": true,
+    "rule-512": true,
+    "generic": false,
+    "below": false
+   },
+   {
+    "id": "butter-crock",
+    "category": 210,
+    "domain": "household objects",
+    "band": 3,
+    "nearest": "butter crock",
+    "nearest is right": true,
+    "ratio": 0.8804,
+    "distance": 0.4174,
+    "relative error": 0.2299,
+    "error in main directions": 0.7455,
+    "tokens": 3,
+    "exact": true,
+    "rule-512": true,
+    "generic": false,
+    "below": false
+   }
+  ],
+  "exact": {
+   "right": 15,
+   "of": 20,
+   "share": 0.75,
+   "interval": [
+    0.531,
+    0.888
+   ]
+  },
+  "rule, unconditional": {
+   "right": 11,
+   "of": 20,
+   "share": 0.55,
+   "interval": [
+    0.342,
+    0.742
+   ]
+  },
+  "rule, where exact works": {
+   "right": 10,
+   "of": 15,
+   "share": 0.667,
+   "interval": [
+    0.417,
+    0.848
+   ]
+  },
+  "rule, where exact works and generic does not": {
+   "right": 10,
+   "of": 14,
+   "share": 0.714,
+   "interval": [
+    0.454,
+    0.883
+   ]
+  },
+  "generic": {
+   "right": 1,
+   "of": 20,
+   "share": 0.05,
+   "interval": [
+    0.009,
+    0.236
+   ]
+  },
+  "pairs": {
+   "exact yes, rule yes": 10,
+   "exact yes, rule no": 5,
+   "exact no, rule no": 4,
+   "exact no, rule yes": 1
+  },
+  "by band": {
+   "0": {
+    "rule": {
+     "right": 3,
+     "of": 5,
+     "share": 0.6,
+     "interval": [
+      0.231,
+      0.882
+     ]
+    },
+    "rule, where exact works": {
+     "right": 3,
+     "of": 5,
+     "share": 0.6,
+     "interval": [
+      0.231,
+      0.882
+     ]
+    }
+   },
+   "1": {
+    "rule": {
+     "right": 4,
+     "of": 5,
+     "share": 0.8,
+     "interval": [
+      0.376,
+      0.964
+     ]
+    },
+    "rule, where exact works": {
+     "right": 4,
+     "of": 4,
+     "share": 1.0,
+     "interval": [
+      0.51,
+      1.0
+     ]
+    }
+   },
+   "2": {
+    "rule": {
+     "right": 1,
+     "of": 5,
+     "share": 0.2,
+     "interval": [
+      0.036,
+      0.624
+     ]
+    },
+    "rule, where exact works": {
+     "right": 1,
+     "of": 2,
+     "share": 0.5,
+     "interval": [
+      0.095,
+      0.905
+     ]
+    }
+   },
+   "3": {
+    "rule": {
+     "right": 3,
+     "of": 5,
+     "share": 0.6,
+     "interval": [
+      0.231,
+      0.882
+     ]
+    },
+    "rule, where exact works": {
+     "right": 2,
+     "of": 4,
+     "share": 0.5,
+     "interval": [
+      0.15,
+      0.85
+     ]
+    }
+   }
+  },
+  "weighted": {
+   "all unseen names": {
+    "exact": {
+     "share": 0.817,
+     "interval": [
+      0.624,
+      0.95
+     ]
+    },
+    "rule": {
+     "share": 0.643,
+     "interval": [
+      0.408,
+      0.844
+     ]
+    },
+    "rule, where exact works": {
+     "share": 0.764,
+     "interval": [
+      0.589,
+      0.918
+     ]
+    }
+   },
+   "usable categories": {
+    "exact": {
+     "share": 0.798,
+     "interval": [
+      0.609,
+      0.938
+     ]
+    },
+    "rule": {
+     "share": 0.628,
+     "interval": [
+      0.407,
+      0.828
+     ]
+    },
+    "rule, where exact works": {
+     "share": 0.753,
+     "interval": [
+      0.583,
+      0.915
+     ]
+    }
+   }
+  },
+  "forecasts": {
+   "ratio": {
+    "area": 0.6,
+    "p": 0.5953
+   },
+   "distance": {
+    "area": 0.64,
+    "p": 0.4382
+   },
+   "relative error": {
+    "area": 0.64,
+    "p": 0.441
+   },
+   "error in main directions": {
+    "area": 0.56,
+    "p": 0.7651
+   },
+   "tokens": {
+    "area": 0.5,
+    "p": 1.0
+   },
+   "nearest is right": {
+    "area": 0.5,
+    "p": 1.0
+   }
+  },
+  "limit": {
+   "below": {
+    "right": 7,
+    "of": 9,
+    "share": 0.778,
+    "interval": [
+     0.453,
+     0.937
+    ]
+   },
+   "above": {
+    "right": 3,
+    "of": 6,
+    "share": 0.5,
+    "interval": [
+     0.188,
+     0.812
+    ]
+   },
+   "p, one-sided": 0.2867
+  },
+  "limit by category": {
+   "1005": {
+    "below": {
+     "right": 2,
+     "of": 2,
+     "share": 1.0,
+     "interval": [
+      0.342,
+      1.0
+     ]
+    },
+    "above": {
+     "right": 0,
+     "of": 2,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.658
+     ]
+    }
+   },
+   "516": {
+    "below": {
+     "right": 2,
+     "of": 2,
+     "share": 1.0,
+     "interval": [
+      0.342,
+      1.0
+     ]
+    },
+    "above": {
+     "right": 0,
+     "of": 0,
+     "share": null,
+     "interval": null
+    }
+   },
+   "679": {
+    "below": {
+     "right": 0,
+     "of": 1,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.793
+     ]
+    },
+    "above": {
+     "right": 0,
+     "of": 1,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.793
+     ]
+    }
+   },
+   "570": {
+    "below": {
+     "right": 1,
+     "of": 2,
+     "share": 0.5,
+     "interval": [
+      0.095,
+      0.905
+     ]
+    },
+    "above": {
+     "right": 1,
+     "of": 1,
+     "share": 1.0,
+     "interval": [
+      0.207,
+      1.0
+     ]
+    }
+   },
+   "210": {
+    "below": {
+     "right": 2,
+     "of": 2,
+     "share": 1.0,
+     "interval": [
+      0.342,
+      1.0
+     ]
+    },
+    "above": {
+     "right": 2,
+     "of": 2,
+     "share": 1.0,
+     "interval": [
+      0.342,
+      1.0
+     ]
+    }
+   }
+  },
+  "by domain": {
+   "culture and buildings": {
+    "exact": {
+     "right": 4,
+     "of": 4,
+     "share": 1.0,
+     "interval": [
+      0.51,
+      1.0
+     ]
+    },
+    "rule-512": {
+     "right": 2,
+     "of": 4,
+     "share": 0.5,
+     "interval": [
+      0.15,
+      0.85
+     ]
+    }
+   },
+   "clothing": {
+    "exact": {
+     "right": 2,
+     "of": 4,
+     "share": 0.5,
+     "interval": [
+      0.15,
+      0.85
+     ]
+    },
+    "rule-512": {
+     "right": 3,
+     "of": 4,
+     "share": 0.75,
+     "interval": [
+      0.301,
+      0.954
+     ]
+    }
+   },
+   "living things": {
+    "exact": {
+     "right": 2,
+     "of": 4,
+     "share": 0.5,
+     "interval": [
+      0.15,
+      0.85
+     ]
+    },
+    "rule-512": {
+     "right": 0,
+     "of": 4,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.49
+     ]
+    }
+   },
+   "tools and machines": {
+    "exact": {
+     "right": 3,
+     "of": 4,
+     "share": 0.75,
+     "interval": [
+      0.301,
+      0.954
+     ]
+    },
+    "rule-512": {
+     "right": 2,
+     "of": 4,
+     "share": 0.5,
+     "interval": [
+      0.15,
+      0.85
+     ]
+    }
+   },
+   "household objects": {
+    "exact": {
+     "right": 4,
+     "of": 4,
+     "share": 1.0,
+     "interval": [
+      0.51,
+      1.0
+     ]
+    },
+    "rule-512": {
+     "right": 4,
+     "of": 4,
+     "share": 1.0,
+     "interval": [
+      0.51,
+      1.0
+     ]
+    }
+   }
+  },
+  "controls": {
+   "constructor-closing": {
+    "coneflower": [
+     false,
+     false
+    ],
+    "clover": [
+     false,
+     false
+    ],
+    "robin": [
+     false,
+     false
+    ]
+   },
+   "exact-doubled": {
+    "clover": [
+     true,
+     true
+    ],
+    "robin": [
+     true,
+     true
+    ]
+   }
+  }
+ },
+ "other values": {
+  "identity": {
+   "exact": {
+    "target": 15,
+    "category": 5
+   },
+   "rule-512": {
+    "category": 5,
+    "target": 11,
+    "sibling": 4
+   },
+   "exact-doubled": {
+    "target": 4
+   },
+   "generic": {
+    "sibling": 2,
+    "target": 1,
+    "category": 2
+   },
+   "constructor-closing": {
+    "other": 4,
+    "sibling": 2
+   }
+  },
+  "morphology": {
+   "exact": {
+    "correct": 15,
+    "partly_wrong": 4,
+    "not_judgeable": 1
+   },
+   "rule-512": {
+    "partly_wrong": 3,
+    "correct": 16,
+    "not_judgeable": 1
+   },
+   "exact-doubled": {
+    "correct": 4
+   },
+   "generic": {
+    "correct": 2,
+    "not_judgeable": 2,
+    "partly_wrong": 1
+   },
+   "constructor-closing": {
+    "not_judgeable": 1,
+    "partly_wrong": 3,
+    "correct": 2
+   }
+  },
+  "hybrid": {
+   "exact": {
+    "False": 18,
+    "True": 2
+   },
+   "rule-512": {
+    "False": 19,
+    "True": 1
+   },
+   "exact-doubled": {
+    "False": 4
+   },
+   "generic": {
+    "False": 5
+   },
+   "constructor-closing": {
+    "False": 4,
+    "True": 2
+   }
+  },
+  "invented": {
+   "exact": {
+    "False": 18,
+    "True": 2
+   },
+   "rule-512": {
+    "True": 3,
+    "False": 17
+   },
+   "exact-doubled": {
+    "False": 4
+   },
+   "generic": {
+    "False": 4,
+    "True": 1
+   },
+   "constructor-closing": {
+    "True": 2,
+    "False": 4
+   }
+  },
+  "quality": {
+   "exact": {
+    "good": 20
+   },
+   "rule-512": {
+    "good": 20
+   },
+   "exact-doubled": {
+    "good": 4
+   },
+   "generic": {
+    "good": 5
+   },
+   "constructor-closing": {
+    "good": 6
+   }
+  },
+  "scene_kept": {
+   "exact": {
+    "partly": 10,
+    "kept": 9,
+    "replaced": 1
+   },
+   "rule-512": {
+    "kept": 10,
+    "partly": 10
+   }
+  }
+ }
+}

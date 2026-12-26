@@ -1,0 +1,784 @@
+{
+ "note": "Transcribed from the run's reports, rounded to 3 significant digits. Vector cells are [right nearest token, cosine, centered cosine].",
+ "run": {
+  "commit": "bff8731e4d5510f6da6f461fc8c6f3dc1a3d6c73",
+  "exploratory_commit": "380577fe8f623d22d26e05b551eca78333e78111",
+  "date": "2026-12-24",
+  "gpu_process_seconds": 172,
+  "limit_seconds": 600,
+  "whole_card_peak_mib": 58704,
+  "stopped_by_limit": false,
+  "offline_cpu_seconds": 2280,
+  "explore_cpu_seconds": 1926,
+  "transformer_sha256": "78bbf8f4165eda19cea3cb06c78089221932a39e2eed8af9da741f942c47ffb3",
+  "text_encoder_sha256": "54bd5144df0bbc25dd6ccadfcb826b521445a1b06ae5a42570bdd2974ca87094",
+  "function_json_sha256": "bc23ad8563ed2c5db518c4f08e2a18ed07c60a540f2bd957158f8564d80939e3",
+  "fit_json_sha256": "c1997c03ba882f80892e0ec7b10e62afd97efcdeeff5eebc049fd33ce8d523c8",
+  "reader_json_sha256": "3e1d76e77e6e264304521939bb0595b3a111c3f2d54d87de7c078e6cd9060b86",
+  "pairs_pt_sha256": "06e5a25e2b2c0a07f02eab7c53e4edc9e4a242d37ad5f2f5bd129f0ca4ede0f9",
+  "geometry_json_sha256": "e891f6bdc6731d405137b2d1f79c38639e9b04e49ba9697f1e956181ec201682",
+  "explored_json_sha256": "4f1ab9aa50dadda7945f809b54a4afdb461ce3a2f845bc8459fb9832ac684412"
+ },
+ "data": {
+  "single_token_words": 24206,
+  "fit_words": 20000,
+  "validation_words": 1000,
+  "test_words": 1000,
+  "fit_names": 654,
+  "held_names": 691,
+  "development_names": 152,
+  "fit_pairs": 69101,
+  "fit_tokens": 29620,
+  "names_changing_earlier_tokens": 0,
+  "separate_output_matrix": false,
+  "held_names_of_fitted_tokens": {
+   "place": 287,
+   "ask": 163
+  }
+ },
+ "reader": {
+  "place": {
+   "chosen": null,
+   "names_target": {
+    "member": {
+     "real": 0.958,
+     "empty": 0,
+     "random": 0,
+     "other": 0,
+     "average": 0.244,
+     "wrong_category": 0
+    },
+    "after": {
+     "real": 0.979,
+     "empty": 0,
+     "random": 0,
+     "other": 0,
+     "average": 0.22,
+     "wrong_category": 0
+    },
+    "ends": {
+     "real": 0.896,
+     "empty": 0,
+     "random": 0,
+     "other": 0,
+     "average": 0.146,
+     "wrong_category": 0
+    }
+   },
+   "average_names_a_member": {
+    "member": 0.512,
+    "after": 0.463,
+    "ends": 0.317
+   }
+  },
+  "ask": {
+   "chosen": null,
+   "names_target": {
+    "member": {
+     "real": 1,
+     "empty": 0,
+     "random": 0,
+     "other": 0,
+     "average": 0.194,
+     "wrong_category": 0
+    },
+    "said": {
+     "real": 1,
+     "empty": 0,
+     "random": 0,
+     "other": 0,
+     "average": 0.167,
+     "wrong_category": 0
+    },
+    "ends": {
+     "real": 1,
+     "empty": 0.0417,
+     "random": 0,
+     "other": 0,
+     "average": 0.278,
+     "wrong_category": 0
+    }
+   },
+   "average_names_a_member": {
+    "member": 0.444,
+    "said": 0.361,
+    "ends": 0.639
+   },
+   "empty_names_a_member": {
+    "ends": 0.25
+   }
+  },
+  "plain": {
+   "chosen": "after",
+   "names_target": {
+    "after": {
+     "real": 0.979,
+     "empty": 0,
+     "random": 0,
+     "other": 0,
+     "average": 0
+    },
+    "last": {
+     "real": 0.188
+    },
+    "again": {
+     "real": 0.208
+    }
+   }
+  }
+ },
+ "function": {
+  "columns": [
+   "rows",
+   "tokens_right",
+   "centered",
+   "identified",
+   "named",
+   "rebuilt"
+  ],
+  "names, place": {
+   "real": [
+    149,
+    1,
+    1,
+    1,
+    null,
+    null
+   ],
+   "linear": [
+    149,
+    0.0135,
+    0.157,
+    0.0723,
+    null,
+    null
+   ],
+   "nonlinear": [
+    149,
+    0.00641,
+    0.121,
+    0.0159,
+    null,
+    null
+   ],
+   "predicted": [
+    149,
+    0.397,
+    0.747,
+    0.44,
+    null,
+    null
+   ],
+   "random": [
+    149,
+    0,
+    -0.00225,
+    0,
+    null,
+    null
+   ]
+  },
+  "names, ask": {
+   "real": [
+    144,
+    1,
+    1,
+    1,
+    null,
+    null
+   ],
+   "linear": [
+    144,
+    0.028,
+    0.178,
+    0.0737,
+    null,
+    null
+   ],
+   "nonlinear": [
+    144,
+    0,
+    0.125,
+    0.0235,
+    null,
+    null
+   ],
+   "predicted": [
+    144,
+    0.671,
+    0.874,
+    0.728,
+    null,
+    null
+   ],
+   "random": [
+    144,
+    0,
+    0.00115,
+    0,
+    null,
+    null
+   ]
+  },
+  "seen tokens, place": {
+   "linear": [
+    199,
+    0.0287,
+    0.222,
+    0.222,
+    null,
+    null
+   ],
+   "nonlinear": [
+    199,
+    0.159,
+    0.188,
+    0.174,
+    null,
+    null
+   ],
+   "predicted": [
+    199,
+    0.45,
+    0.67,
+    0.511,
+    null,
+    null
+   ]
+  },
+  "words, plain": {
+   "real": [
+    200,
+    1,
+    1,
+    1,
+    0.975,
+    0.975
+   ],
+   "linear": [
+    200,
+    0,
+    0.232,
+    0.47,
+    0.465,
+    0.355
+   ],
+   "nonlinear": [
+    200,
+    0.21,
+    0.349,
+    0.785,
+    0.75,
+    0.675
+   ],
+   "predicted": [
+    200,
+    0.06,
+    0.0713,
+    0.08,
+    0.06,
+    0.06
+   ],
+   "random": [
+    200,
+    0,
+    -0.000246,
+    0,
+    0,
+    0
+   ],
+   "other": [
+    200,
+    0,
+    0.00643,
+    0,
+    0,
+    0
+   ]
+  },
+  "dose, place": {
+   "0.9": [
+    149,
+    1,
+    0.9,
+    1,
+    null,
+    null
+   ],
+   "0.8": [
+    149,
+    1,
+    0.8,
+    0.985,
+    null,
+    null
+   ],
+   "0.7": [
+    149,
+    1,
+    0.7,
+    0.854,
+    null,
+    null
+   ],
+   "0.5": [
+    149,
+    0.991,
+    0.501,
+    0.134,
+    null,
+    null
+   ],
+   "0.3": [
+    149,
+    0.817,
+    0.301,
+    0.00641,
+    null,
+    null
+   ]
+  },
+  "dose, plain (exploratory)": {
+   "0.5": [
+    200,
+    0.995,
+    0.5,
+    0.09,
+    null,
+    null
+   ],
+   "0.35": [
+    200,
+    0.965,
+    0.35,
+    0.005,
+    null,
+    null
+   ],
+   "0.23": [
+    200,
+    0.8,
+    0.23,
+    0,
+    null,
+    null
+   ]
+  },
+  "taps, words plain": {
+   "nonlinear": [
+    0.624,
+    0.671,
+    0.732,
+    0.774,
+    0.811,
+    0.831,
+    0.836,
+    0.836,
+    0.839,
+    0.836,
+    0.828,
+    0.8
+   ],
+   "linear": [
+    0.467,
+    0.473,
+    0.553,
+    0.618,
+    0.677,
+    0.709,
+    0.714,
+    0.702,
+    0.694,
+    0.686,
+    0.674,
+    0.635
+   ],
+   "random error, cosine 0.35": [
+    0.363,
+    0.312,
+    0.317,
+    0.36,
+    0.412,
+    0.452,
+    0.455,
+    0.408,
+    0.354,
+    0.32,
+    0.305,
+    0.266
+   ]
+  },
+  "rebuilt_with_related_form_in_fit": {
+   "linear": [
+    150,
+    0.353
+   ],
+   "nonlinear": [
+    150,
+    0.673
+   ]
+  },
+  "rebuilt_without_related_form": {
+   "linear": [
+    50,
+    0.36
+   ],
+   "nonlinear": [
+    50,
+    0.68
+   ]
+  }
+ },
+ "mixed_fit": {
+  "linear": {
+   "chosen": "plain/0.001",
+   "unseen words": {
+    "place": [
+     0.0,
+     0.329,
+     0.15
+    ],
+    "ask": [
+     0.0352,
+     0.179,
+     0.129
+    ],
+    "plain": [
+     0.008,
+     0.395,
+     0.246
+    ],
+    "new": [
+     0.048,
+     0.242,
+     0.159
+    ]
+   },
+   "seen words": {
+    "plain": [
+     0.028,
+     0.421,
+     0.278
+    ],
+    "new": [
+     0.05,
+     0.251,
+     0.167
+    ]
+   },
+   "names of seen tokens": {
+    "place": [
+     0.176,
+     0.291,
+     0.22
+    ],
+    "ask": [
+     0.453,
+     0.33,
+     0.286
+    ]
+   },
+   "names of unseen tokens": {
+    "place": [
+     0.089,
+     0.197,
+     0.154
+    ],
+    "ask": [
+     0.161,
+     0.199,
+     0.178
+    ],
+    "new": [
+     0.0864,
+     0.213,
+     0.172
+    ]
+   }
+  },
+  "nonlinear": {
+   "chosen": "cos-2.0/0.0001",
+   "unseen words": {
+    "place": [
+     0.007,
+     0.309,
+     0.165
+    ],
+    "ask": [
+     0.0259,
+     0.127,
+     0.106
+    ],
+    "plain": [
+     0.234,
+     0.456,
+     0.358
+    ],
+    "new": [
+     0.128,
+     0.214,
+     0.145
+    ]
+   },
+   "seen words": {
+    "plain": [
+     0.511,
+     0.542,
+     0.459
+    ],
+    "new": [
+     0.155,
+     0.226,
+     0.158
+    ]
+   },
+   "names of seen tokens": {
+    "place": [
+     0.294,
+     0.218,
+     0.183
+    ],
+    "ask": [
+     0.408,
+     0.235,
+     0.207
+    ]
+   },
+   "names of unseen tokens": {
+    "place": [
+     0.0785,
+     0.133,
+     0.12
+    ],
+    "ask": [
+     0.102,
+     0.134,
+     0.129
+    ],
+    "new": [
+     0.0942,
+     0.155,
+     0.134
+    ]
+   }
+  }
+ },
+ "fits_on_parts (exploratory), right nearest token": {
+  "columns": [
+   "unseen words place",
+   "ask",
+   "plain",
+   "new",
+   "unseen name tokens place",
+   "ask",
+   "new"
+  ],
+  "place": {
+   "linear": [
+    0.129,
+    0.001,
+    0.445,
+    0.562,
+    0.12,
+    0.0882,
+    0.236
+   ],
+   "nonlinear": [
+    0.249,
+    0.001,
+    0.298,
+    0.28,
+    0.055,
+    0.0158,
+    0.0681
+   ]
+  },
+  "ask": {
+   "linear": [
+    0,
+    0.0176,
+    0,
+    0,
+    0.034,
+    0.0769,
+    0.0654
+   ],
+   "nonlinear": [
+    0,
+    0.0176,
+    0,
+    0,
+    0.0183,
+    0.052,
+    0.0262
+   ]
+  },
+  "plain": {
+   "linear": [
+    0.013,
+    0,
+    0.658,
+    0.229,
+    0.0733,
+    0.0701,
+    0.089
+   ],
+   "nonlinear": [
+    0.008,
+    0.001,
+    0.682,
+    0.402,
+    0.0366,
+    0.0679,
+    0.105
+   ]
+  },
+  "expected tokens": {
+   "linear": [
+    0,
+    0.0114,
+    0,
+    0.002,
+    0.034,
+    0.0724,
+    0.0497
+   ],
+   "nonlinear": [
+    0.001,
+    0.0062,
+    0.044,
+    0.012,
+    0.0079,
+    0.0158,
+    0.0052
+   ]
+  },
+  "own first choice": {
+   "linear": [
+    0,
+    0.0104,
+    0.001,
+    0,
+    0.0262,
+    0.0362,
+    0.0497
+   ],
+   "nonlinear": [
+    0,
+    0.0135,
+    0,
+    0,
+    0.0236,
+    0.0362,
+    0.0262
+   ]
+  }
+ },
+ "geometry": {
+  "participation_ratio": {
+   "states": 3.89,
+   "targets": 757,
+   "input_matrix": 1690
+  },
+  "condition_of_states": 79300000.0,
+  "effective_rank": 2530,
+  "variance_share": {
+   "context": 0.691,
+   "word": 0.166,
+   "neither": 0.144
+  },
+  "energy_in_64_directions": {
+   "fit": 0.778,
+   "words": 0.825,
+   "names": 0.499
+  },
+  "cosine_of_map_and_input_covariance": 0.262
+ },
+ "samples, right nearest token [words, names]": {
+  "tokens": [
+   1835,
+   3699,
+   7375,
+   14725,
+   29620
+  ],
+  "linear": [
+   [
+    0.004,
+    0
+   ],
+   [
+    0.0044,
+    0.0061
+   ],
+   [
+    0.0067,
+    0.0182
+   ],
+   [
+    0.0067,
+    0.0619
+   ],
+   [
+    0.0142,
+    0.127
+   ]
+  ],
+  "nonlinear": [
+   [
+    0.0078,
+    0
+   ],
+   [
+    0.0577,
+    0
+   ],
+   [
+    0.106,
+    0.0012
+   ],
+   [
+    0.0927,
+    0.0255
+   ],
+   [
+    0.0897,
+    0.0898
+   ]
+  ]
+ },
+ "embedding_rules, right nearest token [words, names]": {
+  "raw": [
+   0,
+   0.0061
+  ],
+  "uniform gram^1.0": [
+   0,
+   0
+  ],
+  "uniform diagonal": [
+   0,
+   0
+  ],
+  "frequent gram^1.0": [
+   0.001,
+   0.0012
+  ],
+  "prior/0.001": [
+   0.0145,
+   0.127
+  ],
+  "expected, full vocabulary": [
+   0.168,
+   0.803
+  ],
+  "32768 entries": [
+   0.0378,
+   0.182
+  ],
+  "32768 entries, target out": [
+   0,
+   0
+  ]
+ }
+}
