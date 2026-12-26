@@ -1,0 +1,41 @@
+{
+ "s0": [
+  "Camping headlamp",
+  "Camping lantern",
+  "Lantern",
+  "Lantern stove",
+  "Portable candle lantern",
+  "Rechargeable flashlight"
+ ],
+ "s1": [
+  "Cannnon",
+  "Cannon",
+  "Canon",
+  "Gatling Gun",
+  "Howitzer",
+  "Mortar"
+ ],
+ "s2": [
+  "Brown leather laptop carry bag",
+  "Brown leather tote",
+  "Leather laptop bag",
+  "Leather satchel",
+  "Shoulder bag",
+  "Tote bag"
+ ],
+ "s3": [
+  "Amaurobius ferox",
+  "Argiope aurantia",
+  "Ctenidae",
+  "Lycosa sp.",
+  "Schizocosa ocularis"
+ ],
+ "s4": [
+  "Barreleye fish",
+  "Blackfish",
+  "Deep-sea hatchetfish",
+  "Giant Deep-Sea Lanternfish",
+  "Glowing eelpout",
+  "Goblin shark"
+ ]
+}
