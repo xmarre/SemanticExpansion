@@ -1,31 +1,39 @@
 # Research status
 
-What is known about generic prompts in Krea 2, which routes are closed, and what comes next. State: 26 December 2026, up to the [control of the marked phrase test](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-phrase-control.md). The linked reports hold data, protocols and limits. Verdicts are quoted as published. **Exploratory** marks readings that no rule fixed before the run. Rankings are judgments.
+What is known about generic prompts in Krea 2, which routes are closed, and what comes next. State: 26 December 2026, up to the [ladder test in images](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-phrase-ladder.md). The linked reports hold data, protocols and limits. Verdicts are quoted as published. **Exploratory** marks readings that no rule fixed before the run. Rankings are judgments.
 
 ## Current question
 
 **Can the frozen text encoder choose several valid kinds for a marked phrase, so that Krea 2 Turbo draws them and keeps the rest of the prompt?**
 
-- **Kinds are lost in the choice and in the drawing.** The encoder knows many kinds and mostly answers with one default. In longer prompts, new valid choices are also mostly not recognizable in the image.
-- **The long prompt and the place of the choice are not the main cause of the second loss.** Fixed verdicts of the [control with six new choices](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-phrase-control.md): *no clear help* from replacing the phrase, *no clear suppression* by the scene. Recognizable: 1 of 6 behind the phrase, 2 in place of it, 2 alone in a short prompt. Four names fail in both new forms. This is no evidence that Krea 2 lacks these kinds, because other wordings were not tested.
-- **The best candidate tested in images needs no training.** It has three parts: a stored, name-free wish for variety, sampling at T = 2, and the encoder's own default excluded in half of the semantic seeds. It gives 3.87 effective valid kinds at 83% valid answers, against 2.65 at 76% for the ordinary request ([report](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-stored-rows.md)).
-- **In images it does not reach the goal yet.** Fixed verdict of the [test with five longer prompts](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-phrase-images.md): *partly*. Distinct valid kinds with all conditions kept: 5 against 3 for the plain prompt (second rater 4 against 2). Without the conditions, both show 5. Of 15 choices, 6 were valid and new against the paired plain image, and 2 of these are recognizable. Clean valid kinds fall from 12 to 8 of 15 images.
-- **The rest of the prompt stays intact:** 64 of 75 single conditions kept, against 61. A new choice costs about 0.2 s, against 5.4 s of diffusion.
-- **Values from text overstate the use.** The 3.87 kinds are names in 100 open categories. They do not count what the plain image already shows.
-- **A ladder of exclusions widens the choice further, in text only and exploratory.** Depending on the semantic seed, it excludes up to three of the strongest answers for the prompt. In the five longer prompts it gives 4.8 different valid visual kinds in 16 seeds, against 2.6 for the present rule, without lower mean validity ([control](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-phrase-control.md#3-exclusions-text-only)). Validity can fall in single prompts.
-- **Conditions narrow the choice.** In the text test, prompts with a condition give 3.02 kinds at 55% valid, against 2.42 at 62%. This misses the limit of 5 points for lost validity.
+No path has clearly passed the plain prompt in images. The candidate needs no training: a stored, name-free wish for variety, sampling at T = 2, and exclusion of the encoder's own strongest answers. All image values below come from five longer prompts, which test feasibility only.
+
+| Path in images, three seeds for each prompt | Distinct valid kinds, all conditions kept | Conditions ignored | Single conditions kept, of 75 |
+|---|---:|---:|---:|
+| Plain prompt | 3 | 5 | 62 |
+| [First path](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-phrase-images.md): own default excluded in odd seeds | 5 | 6 | 64 |
+| [Ladder](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-phrase-ladder.md): up to three own answers excluded, rows of the phrase masked | 4 | 8 (second rater 9) | 55 (second rater 53) |
+
+The values are from one joint labeling of all 45 images. The first path was labeled 5 against 3 in its own test, too. Both paths have the fixed verdict *partly* against the plain prompt. Between the two paths there is *no clear difference*.
+
+- **The ladder brings new kinds into the images.** Whether they also appear with the unmasked phrase is not tested.
+- **The mask loses whole subjects.** In 4 of 15 images nothing belongs to the category: all three spiders and one gun are gone. In five pairs with the same choice and diffusion seed, two lose the subject only through the mask, and none gains (**exploratory**). A scientific or misspelled name does not carry its category alone.
+- **Rare names are often not drawn.** In the [control with six new choices](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-phrase-control.md), four names fail even alone in a short prompt. Fixed verdicts: *no clear help* from replacing the phrase, *no clear suppression* by the scene. This is no evidence that Krea 2 lacks these kinds, because other wordings were not tested.
+- **Recommended for later: a bounded pool.** The encoder writes eight different answers once for a prompt, and the semantic seed picks one. Expected different valid kinds in three draws: 1.8, against 1.5 for the ladder and 1.1 without exclusion. This rests **on saved text answers only**, from the same five prompts that led to the idea. No image exists for it.
+- **Values from text overstate the use.** In 100 open categories, the first path gives 3.87 effective valid kinds at 83% valid, against 2.65 at 76% ([report](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-stored-rows.md)). This does not count what the plain image already shows. With a condition it is 3.02 at 55%, against 2.42 at 62%.
+- **The choice is cheap:** 0.2 to 0.4 s, against 5.4 s of diffusion.
 
 ## Open decision
 
-**Does the improved training-free path show more valid kinds than the plain prompt?** The [proposed run](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-phrase-control.md#7-one-recommendation) has 15 Turbo images and at most 2.5 GPU minutes, without training. It is **not approved** and has not run. It uses the ladder for the choice, keeps the choice behind the marked phrase and masks the rows of the phrase. The five prompts and diffusion seeds stay the same, so the saved plain images serve as comparison. Primary endpoint: distinct valid kinds with all conditions kept (plain 3, present path 5).
+**Do the new kinds of the ladder stay, with all conditions kept, when the phrase is not masked?** The [proposed run](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-phrase-ladder.md#6-one-recommendation) has 10 Turbo images and at most 2.5 GPU minutes, without training. It is **not approved** and has not run. It uses the same ladder choices. Five of the 15 images exist already.
 
 | Outcome | Consequence |
 |---|---|
-| Clearly more than the plain prompt | Design of the ComfyUI integration |
-| New valid choices, but not drawn | A preference for kinds that Krea 2 draws |
-| No new valid choices | The ladder fails in longer prompts. The work returns to the choice |
+| More kinds with all conditions in at least three prompts | Fresh prompts with a pool of 8, then the design of the ComfyUI integration |
+| Kinds appear, but conditions fail | Prompts and conditions limit the value, not the choice |
+| The new kinds vanish | The category words suppress them. A partly lowered weight of the phrase is next |
 
-The ladder and the mask are tested together, so a gain will not show which one caused it. The design of the ComfyUI integration has not started.
+A gain on these prompts is no confirmation, because their choices are known. The design of the ComfyUI integration has not started.
 
 ## Strongest evidence
 
@@ -39,7 +47,7 @@ The ladder and the mask are tested together, so a gain will not show which one c
 | Stored rows of the wish beat the ordinary request (+0.39 kinds [+0.08, +0.69]) and add to half exclusion (+0.58 [+0.26, +0.89]) | [Stored rows](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-stored-rows.md), fixed verdicts | Rows against higher temperature: *inconclusive*, −0.35 [−0.73, +0.02] |
 | Rows with half exclusion beat higher temperature: +0.49 kinds [+0.06, +0.86], +14 points of validity | Same report, **exploratory** | Not among the fixed verdicts |
 | Widening harms fixed identities: 78% valid falls to 66% with the rows and to 47% with half exclusion | Same report | The user must therefore mark what may vary |
-| Separate category rows compete with a name: with these rows masked, 5 of 8 kinds are recognizable, against 2 of 8 | [Mask](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-mask-images.md), [conditions](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-constraint-images.md), [partial strength](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-attenuation-images.md) | Eight prompts for each test. No single strength does everything |
+| Separate category rows compete with a name: with these rows masked, 5 of 8 kinds are recognizable, against 2 of 8 | [Mask](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-mask-images.md), [conditions](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-constraint-images.md), [partial strength](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-attenuation-images.md) | Eight prompts for each test, with common names supplied by hand. For the encoder's own choices in longer prompts, the mask [loses subjects](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-phrase-ladder.md) |
 
 ## Rejected routes
 
@@ -57,6 +65,7 @@ A rejection covers the tested form. It does not show that the wider idea is impo
 | Push inside the encoder | [Random directions do as well](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-encoder-choice.md), and [plain sampling is cheaper](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-first-choice.md) | A direction that beats a random one of equal effect |
 | One added preference vector as main route | [The change transfers](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-preference-shift.md) (+0.32 kinds [+0.05, +0.60]). A category's own change gives little more there | A place, or several states, that carry most of the effect of the full request |
 | Choice in place of the marked phrase | [No clear help](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-phrase-control.md). It needs grammar repair, and one weak name lost its category: a spider became an insect | An automatic repair of the sentence and names that carry their category |
+| Full mask of the marked phrase behind the encoder's own choice | [Subjects disappear](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-phrase-ladder.md), and conditions fall to 55 of 75 | Names that carry their category themselves |
 | Sampling alone | [Every token at T = 2](https://github.com/xmarre/SemanticExpansion/blob/xmarre/project-thread-d7aij7/docs/results/krea2-every-token.md) gives 1.24 times the kinds of the push. The goal was 1.5 | None as sole mechanism. It is a part of the candidate |
 
 ## Unresolved alternatives
@@ -64,7 +73,7 @@ A rejection covers the tested form. It does not show that the wider idea is impo
 - **Trained prefix.** It must beat the training-free candidate, first on prompts with conditions. There the rows show no certain gain, and about a fifth of the answers break the condition.
 - **Internal list.** It is the widest source so far, but it breaks conditions and sometimes stops after one name. It is not accepted as the final design.
 - **Discrete choice inside the encoder.** The candidate uses one. Whether the final mechanism may do so is not decided.
-- **Masked or weakened category rows.** Competition between phrase and name explains one clear case of the six new choices, a candle lantern. A partial strength for each prompt is open.
+- **Partly weakened category rows.** This is the next step only if the unmasked phrase suppresses the new kinds. The strength for each prompt is open.
 - **Copied text rows with split attention weight, and variation of secondary objects.** Both are kept as separate uses.
 - **Comparison with existing methods.** [Stage 0][stage0] (Raw hand-over, a public diversity adapter, noise) has not run. No claim to be better than these methods is possible.
 - **Not tested for the candidate:** Raw, INT8 weights, LoRAs, ComfyUI and multi-stage workflows.
