@@ -1,0 +1,3 @@
+{"kind": "loaded_models", "host_s": 46.984, "images": 0, "seconds": 41.41, "alloc_mb": 5271.4, "res_mb": 5496.6, "peak_mb": 5415.7}
+{"kind": "stopped_early", "host_s": 362.066, "images": 13, "job": "sP_d3302_indep_44"}
+{"kind": "stage3_done", "host_s": 362.066, "images": 13, "n_images": 13, "alloc_mb": 31171.4, "res_mb": 41752.2, "peak_mb": 36411.1}
