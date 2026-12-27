@@ -180,11 +180,11 @@
       "first": 2123,
       "last": 2124,
       "purpose": "development",
-      "status": "reserved",
+      "status": "used",
       "experiments": [
         "krea2-marked-phrases"
       ],
-      "note": "Prompts with many marked phrases, 24 images planned."
+      "note": "Prompts with 24 to 28 marked phrases, 24 images."
     },
     {
       "first": 2125,

@@ -1,5 +1,5 @@
 {
-  "version": "2.12",
+  "version": "2.13",
   "files": {
     "concepts/birds.json": "31e3dde673632fd5325c93b60ba6dbb91c3ca63abc49814c161ef15233cc126b",
     "concepts/buildings.json": "255fa929e9dd9625d3b4b2b7f8eed5f99ffb770b250a655a2dd62ea735346de3",
@@ -10,12 +10,12 @@
     "concepts/landforms.json": "b9ecd5393c00699ed0c307e5731335e96c50d4e3a34982f87c3ef97dee98acc1",
     "concepts/tropical-plants.json": "e58243449aa9190e7b043d14c2f0fabf5d9a9912391d089662fbafca91e138c0",
     "concepts/wild-mushrooms.json": "cd721e12dccd66bb005c5ea5299ac17eafac228c93d1b10b8ea665bb30411549",
-    "docs/evaluation-protocol.md": "31ea908e7547ded12be435c0fea73a9c29aa241a73788c297f4da81560a8dfeb",
-    "docs/research-contracts.md": "760ee5ee46d57295b863697e6af949c93d1358d3711613d8a70aee9e1c6f413d",
+    "docs/evaluation-protocol.md": "6999540be8b0fbf533b032a47fea1d447023cf26c296329a1d586c73a39c8a7f",
+    "docs/research-contracts.md": "e5e6b5d8fd4e3986d21c253e1f4a77ebd6d97ba1911908da0ae2e42892823729",
     "docs/visual-labeling.md": "2d35bb7d0a285ac56fe9ea77a3276c635a6c6e5078ef6e51a41a90e51720a671",
-    "semantic_expansion/contract.py": "f002c808ad3dc1533015bfd489c149d371eab7ebff9cdebfc5528ba6aab24cf4",
+    "semantic_expansion/contract.py": "9a24a5a3aabe8a6d7d8ba844da82275cc0b0f46cdd0870aec22c0e238493500d",
     "semantic_expansion/contracts/families.tropical-plants.json": "02d43abf7e9eb51259cb7b9718090629aa4546fde27c7eb1a3430a43b41873e5",
-    "semantic_expansion/contracts/seeds.json": "7169aa740ea19f10acf24d88c66b10876afd347bb72782adc8c25a0cc29ea14b",
+    "semantic_expansion/contracts/seeds.json": "6bc7c78d45c9020731444f7a22c208fdf991aad567a4518b4b37e241d5f3370a",
     "semantic_expansion/records.py": "3d7ab84a5bca215386cf0a5168ca35c081df7e13858234b5e3a8b058e501c5bb",
     "semantic_expansion/schemas/calibration.schema.json": "064e99a41fc5a5ce670cce8696b0b40956b0ff2cf5df55ba5a2b056700e2e4f1",
     "semantic_expansion/schemas/concept_hierarchy.schema.json": "5e0a321348d420a1b2df0f5b7029852153d48e0d65400c4daba351de1686b6a4",
