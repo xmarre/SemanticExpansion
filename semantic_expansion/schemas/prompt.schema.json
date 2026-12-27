@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xmarre/SemanticExpansion/schemas/prompt.schema.json",
+  "title": "prompt",
+  "description": "One prompt. Stored as JSON Lines.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "prompt_id",
+    "text",
+    "condition",
+    "hierarchy_id",
+    "concept_id",
+    "context_id",
+    "constraints",
+    "named_concepts"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "prompt_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "condition": {
+      "enum": [
+        "generic",
+        "generic_paraphrase",
+        "explicit",
+        "expanded",
+        "unrelated"
+      ],
+      "description": "expanded: a baseline that names concepts in the text. unrelated: a prompt outside the category, for collateral-change checks."
+    },
+    "hierarchy_id": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "concept_id": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Required for explicit prompts, otherwise null"
+    },
+    "context_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$",
+      "description": "'bare' when the prompt adds no context"
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "constraint_id",
+          "question",
+          "expected"
+        ],
+        "properties": {
+          "constraint_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Yes/no question about the image"
+          },
+          "expected": {
+            "enum": [
+              "yes",
+              "no"
+            ]
+          }
+        }
+      },
+      "description": "Every non-category requirement of the prompt, exclusions included"
+    },
+    "extra": {
+      "type": "object",
+      "description": "Free-form additions. Fields used by more than one thread must be promoted into the schema."
+    },
+    "named_concepts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+      },
+      "description": "Every listed concept that the text names, aliases included. Empty for generic prompts."
+    },
+    "seeds": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "description": "Seeds that use this prompt. Null: all seeds of the run. Lets a frozen expansion differ per seed."
+    },
+    "expansion_source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Expanded prompts only: model, version and instruction, or the sampling rule, that produced the text"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "condition": {
+            "const": "explicit"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "concept_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "hierarchy_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "condition": {
+            "const": "expanded"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "expansion_source"
+        ],
+        "properties": {
+          "expansion_source": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

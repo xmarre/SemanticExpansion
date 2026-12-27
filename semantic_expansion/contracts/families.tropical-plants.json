@@ -1,0 +1,228 @@
+{
+  "hierarchy_id": "tropical-plants",
+  "rank": "botanical family",
+  "concepts": {
+    "tropical-plants.monstera": [
+      "Araceae"
+    ],
+    "tropical-plants.philodendron": [
+      "Araceae"
+    ],
+    "tropical-plants.alocasia": [
+      "Araceae"
+    ],
+    "tropical-plants.anthurium": [
+      "Araceae"
+    ],
+    "tropical-plants.caladium": [
+      "Araceae"
+    ],
+    "tropical-plants.heliconia": [
+      "Heliconiaceae"
+    ],
+    "tropical-plants.banana": [
+      "Musaceae"
+    ],
+    "tropical-plants.calathea": [
+      "Marantaceae"
+    ],
+    "tropical-plants.pandanus": [
+      "Pandanaceae"
+    ],
+    "tropical-plants.bougainvillea": [
+      "Nyctaginaceae"
+    ],
+    "tropical-plants.frangipani": [
+      "Apocynaceae"
+    ],
+    "tropical-plants.hibiscus": [
+      "Malvaceae"
+    ],
+    "tropical-plants.lantana": [
+      "Verbenaceae"
+    ],
+    "tropical-plants.croton": [
+      "Euphorbiaceae"
+    ],
+    "tropical-plants.bromeliad": [
+      "Bromeliaceae"
+    ],
+    "tropical-plants.papaya": [
+      "Caricaceae"
+    ],
+    "tropical-plants.cacao": [
+      "Malvaceae"
+    ],
+    "tropical-plants.bird-of-paradise": [
+      "Strelitziaceae"
+    ],
+    "tropical-plants.travellers-palm": [
+      "Strelitziaceae"
+    ],
+    "tropical-plants.torch-ginger": [
+      "Zingiberaceae"
+    ],
+    "tropical-plants.coconut-palm": [
+      "Arecaceae"
+    ],
+    "tropical-plants.fan-palm": [
+      "Arecaceae"
+    ],
+    "tropical-plants.tree-fern": [
+      "Cyatheaceae",
+      "Dicksoniaceae"
+    ],
+    "tropical-plants.birds-nest-fern": [
+      "Aspleniaceae"
+    ],
+    "tropical-plants.staghorn-fern": [
+      "Polypodiaceae"
+    ],
+    "tropical-plants.ti-plant": [
+      "Asparagaceae"
+    ],
+    "tropical-plants.moth-orchid": [
+      "Orchidaceae"
+    ],
+    "tropical-plants.pitcher-plant": [
+      "Nepenthaceae"
+    ]
+  },
+  "names": {
+    "allamanda": [
+      "Apocynaceae"
+    ],
+    "avocado": [
+      "Lauraceae"
+    ],
+    "bamboo": [
+      "Poaceae"
+    ],
+    "coffee": [
+      "Rubiaceae"
+    ],
+    "coleus": [
+      "Lamiaceae"
+    ],
+    "durian": [
+      "Malvaceae"
+    ],
+    "guava": [
+      "Myrtaceae"
+    ],
+    "jackfruit": [
+      "Moraceae"
+    ],
+    "mango": [
+      "Anacardiaceae"
+    ],
+    "passionflower": [
+      "Passifloraceae"
+    ],
+    "pineapple": [
+      "Bromeliaceae"
+    ],
+    "plumbago": [
+      "Plumbaginaceae"
+    ],
+    "rambutan": [
+      "Sapindaceae"
+    ],
+    "starfruit": [
+      "Oxalidaceae"
+    ],
+    "sugarcane": [
+      "Poaceae"
+    ],
+    "tamarind": [
+      "Fabaceae"
+    ],
+    "tulip": [
+      "Liliaceae"
+    ],
+    "pine": [
+      "Pinaceae"
+    ]
+  },
+  "label_names": {
+    "Aglaonema": [
+      "Araceae"
+    ],
+    "Alocasia": [
+      "Araceae"
+    ],
+    "Ananas": [
+      "Bromeliaceae"
+    ],
+    "Araceae": [
+      "Araceae"
+    ],
+    "Arecaceae": [
+      "Arecaceae"
+    ],
+    "Bromeliaceae": [
+      "Bromeliaceae"
+    ],
+    "Calathea": [
+      "Marantaceae"
+    ],
+    "Carica": [
+      "Caricaceae"
+    ],
+    "Codiaeum": [
+      "Euphorbiaceae"
+    ],
+    "Cordyline": [
+      "Asparagaceae"
+    ],
+    "Dieffenbachia": [
+      "Araceae"
+    ],
+    "Dracaena": [
+      "Asparagaceae"
+    ],
+    "Echinacea": [
+      "Asteraceae"
+    ],
+    "Heliconia": [
+      "Heliconiaceae"
+    ],
+    "Lantana": [
+      "Verbenaceae"
+    ],
+    "Licuala or Livistona type": [
+      "Arecaceae"
+    ],
+    "Monstera": [
+      "Araceae"
+    ],
+    "Musa": [
+      "Musaceae"
+    ],
+    "Orchidaceae": [
+      "Orchidaceae"
+    ],
+    "Phalaenopsis": [
+      "Orchidaceae"
+    ],
+    "Philodendron": [
+      "Araceae"
+    ],
+    "Strelitzia": [
+      "Strelitziaceae"
+    ],
+    "Theobroma": [
+      "Malvaceae"
+    ],
+    "Musaceae or Strelitziaceae": [
+      "Musaceae",
+      "Strelitziaceae"
+    ],
+    "Polypodiopsida": [
+      "Aspleniaceae",
+      "Cyatheaceae",
+      "Dicksoniaceae",
+      "Polypodiaceae"
+    ]
+  }
+}

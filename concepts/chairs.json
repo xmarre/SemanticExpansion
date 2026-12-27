@@ -1,0 +1,367 @@
+{
+  "schema_version": "1.0",
+  "hierarchy_id": "chairs",
+  "domain": "furniture",
+  "split": "development",
+  "transfer_level": "development",
+  "generic_prompt": "a chair",
+  "generic_paraphrases": [
+    "a piece of seating furniture",
+    "a seat"
+  ],
+  "membership_rule": "Any object made for one person to sit on, with or without a back. Two-seat furniture is not a member.",
+  "groups": [
+    {
+      "group_id": "lounge",
+      "label": "Lounge and easy chairs"
+    },
+    {
+      "group_id": "dining",
+      "label": "Upright chairs"
+    },
+    {
+      "group_id": "work",
+      "label": "Task and mobility chairs"
+    },
+    {
+      "group_id": "outdoor",
+      "label": "Outdoor and portable chairs"
+    },
+    {
+      "group_id": "design",
+      "label": "Designer chairs"
+    },
+    {
+      "group_id": "ceremonial",
+      "label": "Ceremonial chairs"
+    }
+  ],
+  "concepts": [
+    {
+      "concept_id": "chairs.rocking-chair",
+      "prompt_name": "a rocking chair",
+      "group": "lounge",
+      "visual_cues": [
+        "curved runners under the legs",
+        "high back",
+        "armrests"
+      ],
+      "lookalikes": [
+        "chairs.windsor-chair"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/047_c_",
+        "scope_note": "rocking chair"
+      }
+    },
+    {
+      "concept_id": "chairs.club-chair",
+      "prompt_name": "a club chair",
+      "group": "lounge",
+      "visual_cues": [
+        "deep, low upholstered seat",
+        "thick padded arms",
+        "low back, often leather"
+      ],
+      "lookalikes": [
+        "chairs.recliner",
+        "chairs.wingback-chair"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0fq0crf",
+        "scope_note": "club chair"
+      }
+    },
+    {
+      "concept_id": "chairs.wingback-chair",
+      "prompt_name": "a wingback chair",
+      "aliases": [
+        "wing chair"
+      ],
+      "group": "lounge",
+      "visual_cues": [
+        "high upholstered back",
+        "side wings at head height",
+        "short exposed legs"
+      ],
+      "lookalikes": [
+        "chairs.club-chair"
+      ],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "chairs.recliner",
+      "prompt_name": "a recliner",
+      "group": "lounge",
+      "visual_cues": [
+        "padded reclining back",
+        "extended or built-in footrest",
+        "bulky upholstered body"
+      ],
+      "lookalikes": [
+        "chairs.club-chair",
+        "chairs.chaise-longue"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0dnqvy",
+        "scope_note": "recliner"
+      }
+    },
+    {
+      "concept_id": "chairs.chaise-longue",
+      "prompt_name": "a chaise longue",
+      "aliases": [
+        "chaise lounge"
+      ],
+      "group": "lounge",
+      "visual_cues": [
+        "seat long enough for the legs",
+        "back at one end",
+        "one arm or none"
+      ],
+      "lookalikes": [
+        "chairs.recliner"
+      ],
+      "withheld": true,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/04mcf2",
+        "scope_note": "chaise longue"
+      }
+    },
+    {
+      "concept_id": "chairs.bean-bag",
+      "prompt_name": "a bean bag chair",
+      "aliases": [
+        "beanbag"
+      ],
+      "group": "lounge",
+      "visual_cues": [
+        "shapeless fabric sack",
+        "no legs or frame",
+        "dent where a person sits"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0_1h028",
+        "scope_note": "bean bag chair"
+      }
+    },
+    {
+      "concept_id": "chairs.windsor-chair",
+      "prompt_name": "a Windsor chair",
+      "group": "dining",
+      "visual_cues": [
+        "solid wooden seat",
+        "thin turned spindles in the back",
+        "splayed legs"
+      ],
+      "lookalikes": [
+        "chairs.rocking-chair"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/07rzxh",
+        "scope_note": "windsor chair"
+      }
+    },
+    {
+      "concept_id": "chairs.chiavari-chair",
+      "prompt_name": "a Chiavari chair",
+      "group": "dining",
+      "visual_cues": [
+        "light slim frame",
+        "vertical bamboo-like back rods",
+        "common in rows at events"
+      ],
+      "lookalikes": [
+        "chairs.windsor-chair"
+      ],
+      "withheld": true,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0jkw095",
+        "scope_note": "chiavari chair"
+      }
+    },
+    {
+      "concept_id": "chairs.bar-stool",
+      "prompt_name": "a bar stool",
+      "group": "dining",
+      "visual_cues": [
+        "tall seat height",
+        "footrest ring or rail",
+        "small seat, low back or none"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0c3cnc",
+        "scope_note": "bar stool"
+      }
+    },
+    {
+      "concept_id": "chairs.office-chair",
+      "prompt_name": "an office chair",
+      "aliases": [
+        "swivel chair",
+        "desk chair"
+      ],
+      "group": "work",
+      "visual_cues": [
+        "five-spoke base with casters",
+        "central gas column",
+        "adjustable back or arms"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/08q1xp",
+        "scope_note": "office chair"
+      }
+    },
+    {
+      "concept_id": "chairs.wheelchair",
+      "prompt_name": "a wheelchair",
+      "group": "work",
+      "visual_cues": [
+        "two large side wheels",
+        "small front casters",
+        "footrests and push handles"
+      ],
+      "lookalikes": [
+        "chairs.office-chair"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0qmmr",
+        "scope_note": "wheelchair"
+      }
+    },
+    {
+      "concept_id": "chairs.folding-chair",
+      "prompt_name": "a folding chair",
+      "group": "outdoor",
+      "visual_cues": [
+        "crossed hinged legs",
+        "thin flat seat",
+        "can lie flat"
+      ],
+      "lookalikes": [
+        "chairs.directors-chair"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/0bvn8w",
+        "scope_note": "folding chair"
+      }
+    },
+    {
+      "concept_id": "chairs.adirondack-chair",
+      "prompt_name": "an Adirondack chair",
+      "aliases": [
+        "Muskoka chair"
+      ],
+      "group": "outdoor",
+      "visual_cues": [
+        "wide flat armrests",
+        "slanted slatted back with a fan top",
+        "low sloping seat"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "chairs.directors-chair",
+      "prompt_name": "a director's chair",
+      "group": "outdoor",
+      "visual_cues": [
+        "crossed wooden legs",
+        "fabric sling seat",
+        "fabric back band"
+      ],
+      "lookalikes": [
+        "chairs.folding-chair"
+      ],
+      "withheld": true,
+      "reference": null
+    },
+    {
+      "concept_id": "chairs.egg-chair",
+      "prompt_name": "an egg chair",
+      "group": "design",
+      "visual_cues": [
+        "curved shell that encloses the sitter",
+        "one-piece form",
+        "swivel star base"
+      ],
+      "lookalikes": [
+        "chairs.papasan-chair"
+      ],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "chairs.papasan-chair",
+      "prompt_name": "a papasan chair",
+      "group": "design",
+      "visual_cues": [
+        "large round bowl seat",
+        "thick round cushion",
+        "rattan ring base"
+      ],
+      "lookalikes": [
+        "chairs.egg-chair"
+      ],
+      "withheld": true,
+      "reference": null
+    },
+    {
+      "concept_id": "chairs.cantilever-chair",
+      "prompt_name": "a cantilever chair",
+      "group": "design",
+      "visual_cues": [
+        "no rear legs",
+        "one continuous bent tube frame",
+        "seat hangs from the front"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": null
+    },
+    {
+      "concept_id": "chairs.throne",
+      "prompt_name": "a throne",
+      "group": "ceremonial",
+      "visual_cues": [
+        "tall ornate back",
+        "carving, gilding or jewels",
+        "raised or ceremonial setting"
+      ],
+      "lookalikes": [
+        "chairs.wingback-chair"
+      ],
+      "withheld": true,
+      "reference": {
+        "source": "openimages",
+        "key": "/m/01l_mq",
+        "scope_note": "throne"
+      }
+    }
+  ]
+}

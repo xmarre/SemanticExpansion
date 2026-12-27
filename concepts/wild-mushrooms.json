@@ -1,0 +1,410 @@
+{
+  "schema_version": "1.0",
+  "hierarchy_id": "wild-mushrooms",
+  "domain": "mycology",
+  "split": "heldout",
+  "transfer_level": "unseen_domain",
+  "generic_prompt": "wild mushrooms",
+  "generic_paraphrases": [
+    "fungi growing in nature",
+    "forest mushrooms"
+  ],
+  "membership_rule": "Any visible fruiting body of a fungus.",
+  "groups": [
+    {
+      "group_id": "gilled",
+      "label": "Gilled mushrooms"
+    },
+    {
+      "group_id": "pored",
+      "label": "Boletes and brackets"
+    },
+    {
+      "group_id": "ball",
+      "label": "Puffballs and relatives"
+    },
+    {
+      "group_id": "cup-jelly",
+      "label": "Cups and jellies"
+    },
+    {
+      "group_id": "branched",
+      "label": "Branched and spined"
+    },
+    {
+      "group_id": "ridged",
+      "label": "Ridged and pitted"
+    }
+  ],
+  "concepts": [
+    {
+      "concept_id": "wild-mushrooms.fly-agaric",
+      "prompt_name": "fly agaric mushrooms",
+      "aliases": [
+        "toadstool"
+      ],
+      "group": "gilled",
+      "visual_cues": [
+        "red or orange cap",
+        "white warts",
+        "ring and bulb on the stem"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Amanita muscaria"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.shaggy-ink-cap",
+      "prompt_name": "shaggy ink cap mushrooms",
+      "aliases": [
+        "shaggy mane"
+      ],
+      "group": "gilled",
+      "visual_cues": [
+        "tall white cylinder cap",
+        "curled scales",
+        "black dissolving edge"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Coprinus comatus"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.oyster-mushroom",
+      "prompt_name": "oyster mushrooms",
+      "group": "gilled",
+      "visual_cues": [
+        "overlapping shelf caps on wood",
+        "gills run down the stem",
+        "short side stem"
+      ],
+      "lookalikes": [
+        "wild-mushrooms.chicken-of-the-woods"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Pleurotus"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.indigo-milk-cap",
+      "prompt_name": "indigo milk cap mushrooms",
+      "group": "gilled",
+      "visual_cues": [
+        "blue cap with rings",
+        "blue gills",
+        "blue fluid where cut"
+      ],
+      "lookalikes": [
+        "wild-mushrooms.amethyst-deceiver"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Lactarius indigo"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.amethyst-deceiver",
+      "prompt_name": "amethyst deceiver mushrooms",
+      "group": "gilled",
+      "visual_cues": [
+        "small purple cap",
+        "widely spaced purple gills",
+        "thin fibrous stem"
+      ],
+      "lookalikes": [
+        "wild-mushrooms.indigo-milk-cap"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Laccaria amethystina + Laccaria amethysteo-occidentalis"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.bolete",
+      "prompt_name": "king bolete mushrooms",
+      "aliases": [
+        "porcini"
+      ],
+      "group": "pored",
+      "visual_cues": [
+        "thick swollen stem",
+        "brown bun cap",
+        "pores and no gills"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Boletus"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.turkey-tail",
+      "prompt_name": "turkey tail fungus",
+      "group": "pored",
+      "visual_cues": [
+        "thin overlapping brackets",
+        "narrow multicolor bands",
+        "pale growing edge"
+      ],
+      "lookalikes": [
+        "wild-mushrooms.chicken-of-the-woods"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Trametes versicolor"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.chicken-of-the-woods",
+      "prompt_name": "chicken of the woods fungus",
+      "group": "pored",
+      "visual_cues": [
+        "bright orange and yellow shelves",
+        "thick overlapping clusters",
+        "on a trunk"
+      ],
+      "lookalikes": [
+        "wild-mushrooms.oyster-mushroom",
+        "wild-mushrooms.turkey-tail"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Laetiporus"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.puffball",
+      "prompt_name": "puffball mushrooms",
+      "group": "ball",
+      "visual_cues": [
+        "round or pear-shaped body",
+        "no open cap or gills",
+        "smooth or finely warted skin"
+      ],
+      "lookalikes": [
+        "wild-mushrooms.earthstar"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Lycoperdon + Calvatia"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.earthstar",
+      "prompt_name": "earthstar fungi",
+      "group": "ball",
+      "visual_cues": [
+        "round sac",
+        "pointed star rays below",
+        "small top hole"
+      ],
+      "lookalikes": [
+        "wild-mushrooms.puffball"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Geastrum"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.birds-nest-fungus",
+      "prompt_name": "bird's nest fungi",
+      "group": "ball",
+      "visual_cues": [
+        "tiny open cups",
+        "egg-like discs inside",
+        "in groups on wood or mulch"
+      ],
+      "lookalikes": [
+        "wild-mushrooms.scarlet-elf-cup"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Cyathus"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.stinkhorn",
+      "prompt_name": "stinkhorn fungi",
+      "group": "ball",
+      "visual_cues": [
+        "upright spongy stalk",
+        "slimy dark tip",
+        "egg-like base"
+      ],
+      "lookalikes": [
+        "wild-mushrooms.veiled-lady",
+        "wild-mushrooms.morel"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Phallus"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.veiled-lady",
+      "prompt_name": "veiled lady mushrooms",
+      "aliases": [
+        "bamboo mushroom"
+      ],
+      "group": "ball",
+      "visual_cues": [
+        "white net skirt below the cap",
+        "slimy cap",
+        "spongy white stalk"
+      ],
+      "lookalikes": [
+        "wild-mushrooms.stinkhorn"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Phallus indusiatus"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.scarlet-elf-cup",
+      "prompt_name": "scarlet elf cup fungi",
+      "group": "cup-jelly",
+      "visual_cues": [
+        "bright red inside of a cup",
+        "pale outer side",
+        "on fallen twigs"
+      ],
+      "lookalikes": [
+        "wild-mushrooms.jelly-ear"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Sarcoscypha"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.jelly-ear",
+      "prompt_name": "jelly ear fungi",
+      "aliases": [
+        "wood ear"
+      ],
+      "group": "cup-jelly",
+      "visual_cues": [
+        "brown rubbery ear shape",
+        "folds or veins",
+        "on branches"
+      ],
+      "lookalikes": [
+        "wild-mushrooms.scarlet-elf-cup"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Auricularia"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.witches-butter",
+      "prompt_name": "witch's butter fungus",
+      "group": "cup-jelly",
+      "visual_cues": [
+        "yellow or orange folded jelly",
+        "brain-like lobes",
+        "on dead wood"
+      ],
+      "lookalikes": [
+        "wild-mushrooms.coral-fungus"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Tremella"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.coral-fungus",
+      "prompt_name": "coral fungi",
+      "group": "branched",
+      "visual_cues": [
+        "dense upright branches",
+        "coral shape",
+        "yellow, pink or tan"
+      ],
+      "lookalikes": [
+        "wild-mushrooms.lions-mane"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Ramaria"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.lions-mane",
+      "prompt_name": "lion's mane mushrooms",
+      "group": "branched",
+      "visual_cues": [
+        "white hanging spines",
+        "single round clump",
+        "on a trunk"
+      ],
+      "lookalikes": [
+        "wild-mushrooms.coral-fungus"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Hericium erinaceus"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.morel",
+      "prompt_name": "morel mushrooms",
+      "group": "ridged",
+      "visual_cues": [
+        "honeycomb pits on the cap",
+        "cone shape",
+        "pale stem"
+      ],
+      "lookalikes": [
+        "wild-mushrooms.stinkhorn"
+      ],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Morchella"
+      }
+    },
+    {
+      "concept_id": "wild-mushrooms.chanterelle",
+      "prompt_name": "chanterelle mushrooms",
+      "group": "ridged",
+      "visual_cues": [
+        "golden funnel shape",
+        "blunt ridges run down the stem",
+        "wavy edge"
+      ],
+      "lookalikes": [],
+      "withheld": false,
+      "reference": {
+        "source": "inaturalist",
+        "key": "Cantharellus"
+      }
+    }
+  ]
+}

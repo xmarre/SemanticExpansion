@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xmarre/SemanticExpansion/schemas/judgment.schema.json",
+  "title": "judgment",
+  "description": "One judge's verdict on one image. Stored as JSON Lines. Each dimension is separate and may be null.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "image_id",
+    "judge_id",
+    "judge_version",
+    "hierarchy_id",
+    "blinded",
+    "abstained",
+    "identity",
+    "fidelity",
+    "context",
+    "hybrid",
+    "quality"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "image_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "judge_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "judge_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hierarchy_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "blinded": {
+      "type": "boolean",
+      "description": "True when the judge could not see the prompt, condition, intervention or file name"
+    },
+    "abstained": {
+      "type": "boolean"
+    },
+    "identity": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "entities"
+          ],
+          "properties": {
+            "entities": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "resolution",
+                  "concept_id",
+                  "group_id",
+                  "label",
+                  "confidence",
+                  "prominence"
+                ],
+                "properties": {
+                  "resolution": {
+                    "enum": [
+                      "concept",
+                      "ambiguous",
+                      "group",
+                      "category_only",
+                      "unlisted_member",
+                      "non_member"
+                    ],
+                    "description": "Finest level the judge can support. category_only: a member of the category with no identifiable kind. ambiguous: the judge cannot decide between the concepts in candidates."
+                  },
+                  "concept_id": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "group_id": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "label": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Free text for unlisted members"
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "prominence": {
+                    "enum": [
+                      "primary",
+                      "secondary"
+                    ]
+                  },
+                  "candidates": {
+                    "type": "array",
+                    "minItems": 2,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                    },
+                    "description": "Concepts that an ambiguous verdict cannot tell apart, most probable first"
+                  }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "resolution": {
+                          "const": "concept"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "concept_id": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "resolution": {
+                          "const": "group"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "group_id": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "resolution": {
+                          "const": "ambiguous"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "candidates"
+                      ],
+                      "properties": {
+                        "concept_id": {
+                          "type": "null"
+                        }
+                      }
+                    },
+                    "else": {
+                      "not": {
+                        "required": [
+                          "candidates"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "scores": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "Raw score per concept, kept for recalibration"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null: not measured by this judge"
+    },
+    "fidelity": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "concept_id",
+            "cues"
+          ],
+          "properties": {
+            "concept_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            },
+            "cues": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "cue",
+                  "verdict"
+                ],
+                "properties": {
+                  "cue": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "verdict": {
+                    "enum": [
+                      "present",
+                      "contradicted",
+                      "not_visible"
+                    ]
+                  }
+                }
+              },
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null: not measured by this judge"
+    },
+    "context": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "constraints"
+          ],
+          "properties": {
+            "constraints": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "constraint_id",
+                  "answer"
+                ],
+                "properties": {
+                  "constraint_id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                  },
+                  "answer": {
+                    "enum": [
+                      "yes",
+                      "no",
+                      "unclear"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null: not measured by this judge"
+    },
+    "hybrid": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "verdict",
+            "parents"
+          ],
+          "properties": {
+            "verdict": {
+              "enum": [
+                "none",
+                "suspected",
+                "clear"
+              ]
+            },
+            "parents": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]*$"
+              }
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null: not measured by this judge"
+    },
+    "quality": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "artifact_severity"
+          ],
+          "properties": {
+            "artifact_severity": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3,
+              "description": "0 none, 1 minor, 2 obvious, 3 subject unreadable"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null: not measured by this judge"
+    },
+    "extra": {
+      "type": "object",
+      "description": "Free-form additions. Fields used by more than one thread must be promoted into the schema."
+    }
+  }
+}

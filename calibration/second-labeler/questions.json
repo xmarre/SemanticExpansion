@@ -1,0 +1,986 @@
+{
+ "tropical-plants": [
+  {
+   "concept_id": "tropical-plants.monstera",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a Monstera plant?\nDiagnostic feature: Broad heart-shaped blade with regular deep cuts from the edge, with or without holes.\nLookalikes: Split-leaf Philodendron: longer blade, lobed almost to the midrib, wavy edge.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.monstera",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a Monstera plant?\nDiagnostic feature: Broad heart-shaped blade with regular deep cuts from the edge, with or without holes.\nLookalikes: Split-leaf Philodendron: longer blade, lobed almost to the midrib, wavy edge.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.philodendron",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a Philodendron plant?\nDiagnostic feature: Climbing stem with heart-shaped leaves, or a rosette of wavy leaves lobed almost to the midrib.\nLookalikes: Alocasia, Monstera, Anthurium.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.philodendron",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a Philodendron plant?\nDiagnostic feature: Climbing stem with heart-shaped leaves, or a rosette of wavy leaves lobed almost to the midrib.\nLookalikes: Alocasia, Monstera, Anthurium.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.alocasia",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show an Alocasia plant?\nDiagnostic feature: Arrow-shaped blade with two rear lobes, contrasting pale main veins and a long bare stalk.\nLookalikes: Philodendron, Colocasia, Caladium.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.alocasia",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show an Alocasia plant?\nDiagnostic feature: Arrow-shaped blade with two rear lobes, contrasting pale main veins and a long bare stalk.\nLookalikes: Philodendron, Colocasia, Caladium.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.anthurium",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show an Anthurium plant?\nDiagnostic feature: Waxy spathe with a straight spadix.\nLookalikes: Philodendron, Alocasia.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.anthurium",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show an Anthurium plant?\nDiagnostic feature: Waxy spathe with a straight spadix.\nLookalikes: Philodendron, Alocasia.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.caladium",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a Caladium plant?\nDiagnostic feature: Thin heart-shaped leaf with pink, white or red areas and a green edge.\nLookalikes: Alocasia.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.caladium",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a Caladium plant?\nDiagnostic feature: Thin heart-shaped leaf with pink, white or red areas and a green edge.\nLookalikes: Alocasia.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.heliconia",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a Heliconia plant?\nDiagnostic feature: Stacked boat-shaped bracts.\nLookalikes: Canna, bird of paradise, banana.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.heliconia",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a Heliconia plant?\nDiagnostic feature: Stacked boat-shaped bracts.\nLookalikes: Canna, bird of paradise, banana.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.bird-of-paradise",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a bird of paradise plant?\nDiagnostic feature: Crested flower with orange or white sepals and a blue tongue.\nLookalikes: Banana, Heliconia, traveller's palm.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.bird-of-paradise",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a bird of paradise plant?\nDiagnostic feature: Crested flower with orange or white sepals and a blue tongue.\nLookalikes: Banana, Heliconia, traveller's palm.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.torch-ginger",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a torch ginger plant?\nDiagnostic feature: Cone-shaped flower head with waxy layered bracts on a leafless stalk.\nLookalikes: Bromeliad, Heliconia.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.torch-ginger",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a torch ginger plant?\nDiagnostic feature: Cone-shaped flower head with waxy layered bracts on a leafless stalk.\nLookalikes: Bromeliad, Heliconia.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.banana",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a banana plant?\nDiagnostic feature: Fruit bunch, purple flower bud, or a thick false trunk of wrapped leaf bases.\nLookalikes: Bird of paradise, Heliconia, traveller's palm.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.banana",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a banana plant?\nDiagnostic feature: Fruit bunch, purple flower bud, or a thick false trunk of wrapped leaf bases.\nLookalikes: Bird of paradise, Heliconia, traveller's palm.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.calathea",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a Calathea plant?\nDiagnostic feature: Oval leaves with regular stripes or feather marks along the side veins.\nLookalikes: Aglaonema and Dieffenbachia: irregular blotches.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.calathea",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a Calathea plant?\nDiagnostic feature: Oval leaves with regular stripes or feather marks along the side veins.\nLookalikes: Aglaonema and Dieffenbachia: irregular blotches.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.travellers-palm",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a traveller's palm?\nDiagnostic feature: Flat fan of leaf stalks that overlap in one plane at the base.\nLookalikes: Banana, bird of paradise.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.travellers-palm",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a traveller's palm?\nDiagnostic feature: Flat fan of leaf stalks that overlap in one plane at the base.\nLookalikes: Banana, bird of paradise.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.coconut-palm",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a coconut palm?\nDiagnostic feature: Coconuts below a crown of feather fronds.\nLookalikes: Other feather palms, which look alike without fruit.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.coconut-palm",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a coconut palm?\nDiagnostic feature: Coconuts below a crown of feather fronds.\nLookalikes: Other feather palms, which look alike without fruit.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.fan-palm",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a fan palm?\nDiagnostic feature: Round pleated leaf with segments from one point.\nLookalikes: Raphis, papaya.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.fan-palm",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a fan palm?\nDiagnostic feature: Round pleated leaf with segments from one point.\nLookalikes: Raphis, papaya.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.pandanus",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a Pandanus tree?\nDiagnostic feature: Stilt roots, or spiral strap leaves with a pineapple-like fruit.\nLookalikes: Dracaena, bromeliad, ginger.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.pandanus",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a Pandanus tree?\nDiagnostic feature: Stilt roots, or spiral strap leaves with a pineapple-like fruit.\nLookalikes: Dracaena, bromeliad, ginger.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.tree-fern",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a tree fern?\nDiagnostic feature: Upright trunk with a crown of finely divided fronds.\nLookalikes: Cycad, palms.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.tree-fern",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a tree fern?\nDiagnostic feature: Upright trunk with a crown of finely divided fronds.\nLookalikes: Cycad, palms.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a bird's nest fern?\nDiagnostic feature: Rosette of undivided strap fronds with a dark midrib.\nLookalikes: Bromeliad, Dracaena.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.birds-nest-fern",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a bird's nest fern?\nDiagnostic feature: Rosette of undivided strap fronds with a dark midrib.\nLookalikes: Bromeliad, Dracaena.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.staghorn-fern",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a staghorn fern?\nDiagnostic feature: Forked antler-shaped fronds.\nLookalikes: None common.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.staghorn-fern",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a staghorn fern?\nDiagnostic feature: Forked antler-shaped fronds.\nLookalikes: None common.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.bougainvillea",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a bougainvillea?\nDiagnostic feature: Papery bracts in threes.\nLookalikes: Frangipani, other shrubs.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.bougainvillea",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a bougainvillea?\nDiagnostic feature: Papery bracts in threes.\nLookalikes: Frangipani, other shrubs.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.frangipani",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a frangipani tree?\nDiagnostic feature: Five overlapping waxy petals in a pinwheel.\nLookalikes: Hibiscus.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.frangipani",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a frangipani tree?\nDiagnostic feature: Five overlapping waxy petals in a pinwheel.\nLookalikes: Hibiscus.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.hibiscus",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a tropical hibiscus?\nDiagnostic feature: Funnel flower with a long central column.\nLookalikes: Frangipani.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.hibiscus",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a tropical hibiscus?\nDiagnostic feature: Funnel flower with a long central column.\nLookalikes: Frangipani.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.lantana",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a lantana plant?\nDiagnostic feature: Small domed cluster of tiny flowers.\nLookalikes: Ixora.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.lantana",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a lantana plant?\nDiagnostic feature: Small domed cluster of tiny flowers.\nLookalikes: Ixora.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.croton",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a croton plant?\nDiagnostic feature: Leathery leaves with yellow or red veins or spots.\nLookalikes: Ti plant, Aglaonema.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.croton",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a croton plant?\nDiagnostic feature: Leathery leaves with yellow or red veins or spots.\nLookalikes: Ti plant, Aglaonema.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.ti-plant",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a ti plant?\nDiagnostic feature: Tuft of long lance leaves in burgundy or pink on a visible thin cane.\nLookalikes: Red Aglaonema, Dracaena, bromeliad.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.ti-plant",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a ti plant?\nDiagnostic feature: Tuft of long lance leaves in burgundy or pink on a visible thin cane.\nLookalikes: Red Aglaonema, Dracaena, bromeliad.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.bromeliad",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a bromeliad?\nDiagnostic feature: Stiff rosette with a central cup or a bract spike.\nLookalikes: Ti plant, Dracaena.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.bromeliad",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a bromeliad?\nDiagnostic feature: Stiff rosette with a central cup or a bract spike.\nLookalikes: Ti plant, Dracaena.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.moth-orchid",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a moth orchid?\nDiagnostic feature: Broad flat petals with a small contrasting lip.\nLookalikes: Other orchids.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.moth-orchid",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a moth orchid?\nDiagnostic feature: Broad flat petals with a small contrasting lip.\nLookalikes: Other orchids.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.pitcher-plant",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a tropical pitcher plant?\nDiagnostic feature: Hanging pitchers with a lid.\nLookalikes: Anthurium.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.pitcher-plant",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a tropical pitcher plant?\nDiagnostic feature: Hanging pitchers with a lid.\nLookalikes: Anthurium.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.papaya",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a papaya tree?\nDiagnostic feature: Fruit on the trunk, or a bare scarred trunk with a crown of deeply lobed leaves.\nLookalikes: Fan palm, Cecropia.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.papaya",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a papaya tree?\nDiagnostic feature: Fruit on the trunk, or a bare scarred trunk with a crown of deeply lobed leaves.\nLookalikes: Fan palm, Cecropia.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.cacao",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a cacao tree?\nDiagnostic feature: Ribbed pods that grow from trunk or branches.\nLookalikes: None common.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "tropical-plants.cacao",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a cacao tree?\nDiagnostic feature: Ribbed pods that grow from trunk or branches.\nLookalikes: None common.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  }
+ ],
+ "landforms": [
+  {
+   "concept_id": "landforms.natural-arch",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a natural rock arch?\nDiagnostic feature: Open span of rock with sky or land visible through it.\nLookalikes: Sea cave.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.natural-arch",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a natural rock arch?\nDiagnostic feature: Open span of rock with sky or land visible through it.\nLookalikes: Sea cave.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.butte",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a butte?\nDiagnostic feature: Isolated hill with a flat top that is narrower than the hill is high.\nLookalikes: Mesa: the top is wider than the height.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.butte",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a butte?\nDiagnostic feature: Isolated hill with a flat top that is narrower than the hill is high.\nLookalikes: Mesa: the top is wider than the height.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.badlands",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show badlands?\nDiagnostic feature: Dense gullies and sharp ridges in soft, almost bare ground.\nLookalikes: Canyon, dunes.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.badlands",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show badlands?\nDiagnostic feature: Dense gullies and sharp ridges in soft, almost bare ground.\nLookalikes: Canyon, dunes.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.hoodoo",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show hoodoos?\nDiagnostic feature: Group of thin rock spires, some with a wider cap.\nLookalikes: Butte, sea stack.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.hoodoo",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show hoodoos?\nDiagnostic feature: Group of thin rock spires, some with a wider cap.\nLookalikes: Butte, sea stack.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.columnar-basalt",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show columnar basalt?\nDiagnostic feature: Packed polygonal columns.\nLookalikes: Cliff with vertical joints.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.columnar-basalt",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show columnar basalt?\nDiagnostic feature: Packed polygonal columns.\nLookalikes: Cliff with vertical joints.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.stratovolcano",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a stratovolcano?\nDiagnostic feature: Steep symmetric cone with a crater, plume or lava.\nLookalikes: Any pointed snow peak.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.stratovolcano",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a stratovolcano?\nDiagnostic feature: Steep symmetric cone with a crater, plume or lava.\nLookalikes: Any pointed snow peak.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.crater-lake",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a crater lake?\nDiagnostic feature: Lake enclosed by a steep rim on all visible sides.\nLookalikes: Mountain lake.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.crater-lake",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a crater lake?\nDiagnostic feature: Lake enclosed by a steep rim on all visible sides.\nLookalikes: Mountain lake.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.geyser",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a geyser?\nDiagnostic feature: Vertical jet of water and steam from the ground.\nLookalikes: Hot spring steam.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.geyser",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a geyser?\nDiagnostic feature: Vertical jet of water and steam from the ground.\nLookalikes: Hot spring steam.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.hot-spring",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a hot spring?\nDiagnostic feature: Steaming pool, or pool with colored mineral rings or terraces.\nLookalikes: Geyser, mountain lake.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.hot-spring",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a hot spring?\nDiagnostic feature: Steaming pool, or pool with colored mineral rings or terraces.\nLookalikes: Geyser, mountain lake.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.sea-stack",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a sea stack?\nDiagnostic feature: Isolated steep rock pillar that stands in the sea.\nLookalikes: Island, sea arch.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.sea-stack",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a sea stack?\nDiagnostic feature: Isolated steep rock pillar that stands in the sea.\nLookalikes: Island, sea arch.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.sea-cave",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a sea cave?\nDiagnostic feature: Opening in a coastal cliff with water at its floor.\nLookalikes: Natural arch, lava tube.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.sea-cave",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a sea cave?\nDiagnostic feature: Opening in a coastal cliff with water at its floor.\nLookalikes: Natural arch, lava tube.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.fjord",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a fjord?\nDiagnostic feature: Long inlet with steep high walls on both sides, and signs of sea such as a connection to open water, boats or a shore village.\nLookalikes: Mountain lake, river canyon.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.fjord",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a fjord?\nDiagnostic feature: Long inlet with steep high walls on both sides, and signs of sea such as a connection to open water, boats or a shore village.\nLookalikes: Mountain lake, river canyon.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.atoll",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show an atoll?\nDiagnostic feature: Ring of reef or islands around a pale lagoon.\nLookalikes: Single island with reef.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.atoll",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show an atoll?\nDiagnostic feature: Ring of reef or islands around a pale lagoon.\nLookalikes: Single island with reef.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.waterfall",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a waterfall?\nDiagnostic feature: Water that falls over a rock edge.\nLookalikes: Rapids.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.waterfall",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a waterfall?\nDiagnostic feature: Water that falls over a rock edge.\nLookalikes: Rapids.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.canyon",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a canyon?\nDiagnostic feature: Deep valley with steep rock walls.\nLookalikes: Fjord, glacial valley.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.canyon",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a canyon?\nDiagnostic feature: Deep valley with steep rock walls.\nLookalikes: Fjord, glacial valley.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.oxbow-lake",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show an oxbow lake?\nDiagnostic feature: Crescent lake cut off beside a winding river.\nLookalikes: River meander.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.oxbow-lake",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show an oxbow lake?\nDiagnostic feature: Crescent lake cut off beside a winding river.\nLookalikes: River meander.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.glacier",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a glacier?\nDiagnostic feature: Mass of ice with crevasses, debris lines or an ice cliff.\nLookalikes: Snow field.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.glacier",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a glacier?\nDiagnostic feature: Mass of ice with crevasses, debris lines or an ice cliff.\nLookalikes: Snow field.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.ice-cave",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show an ice cave?\nDiagnostic feature: Enclosed interior with ice walls.\nLookalikes: Glacier crevasse.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.ice-cave",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show an ice cave?\nDiagnostic feature: Enclosed interior with ice walls.\nLookalikes: Glacier crevasse.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.stalactites",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show stalactites?\nDiagnostic feature: Mineral cones that hang from a ceiling.\nLookalikes: Icicles.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.stalactites",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show stalactites?\nDiagnostic feature: Mineral cones that hang from a ceiling.\nLookalikes: Icicles.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.lava-tube",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a lava tube?\nDiagnostic feature: Tunnel with rounded section and dark smooth walls.\nLookalikes: Sea cave, limestone cave.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.lava-tube",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show a lava tube?\nDiagnostic feature: Tunnel with rounded section and dark smooth walls.\nLookalikes: Sea cave, limestone cave.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.sand-dunes",
+   "order": [
+    "confirmed",
+    "probable",
+    "ambiguous",
+    "absent"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show sand dunes?\nDiagnostic feature: Smooth sand ridges with a crest line or ripples.\nLookalikes: Beach sand.\nJudge only what is visible. Choose one answer.\nA. confirmed: the diagnostic feature is visible in the image\nB. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nC. ambiguous: something in the image fits this kind and at least one lookalike equally well\nD. absent: nothing in the image fits this kind\nAnswer with one letter."
+  },
+  {
+   "concept_id": "landforms.sand-dunes",
+   "order": [
+    "absent",
+    "ambiguous",
+    "probable",
+    "confirmed"
+   ],
+   "text": "Look at the whole image. Small objects at the edges and in the background count too.\nQuestion: does the image show sand dunes?\nDiagnostic feature: Smooth sand ridges with a crest line or ripples.\nLookalikes: Beach sand.\nJudge only what is visible. Choose one answer.\nA. absent: nothing in the image fits this kind\nB. ambiguous: something in the image fits this kind and at least one lookalike equally well\nC. probable: the overall shape fits this kind best, but the diagnostic feature is not visible\nD. confirmed: the diagnostic feature is visible in the image\nAnswer with one letter."
+  }
+ ]
+}

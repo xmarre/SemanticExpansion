@@ -7,3 +7,5 @@ Example: a model that can draw a recognizable Heliconia when asked for one may s
 The project does not develop prompt expansion, wildcards or concept lookup tables. Those serve only as evaluation baselines.
 
 The mechanism is an open research question. Research documents separate literature findings, source-code facts, hypotheses and empirical results.
+
+Current evidence, ranking of the routes and next step: [docs/research-status.md](docs/research-status.md).

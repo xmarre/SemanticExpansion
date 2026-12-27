@@ -1,0 +1,274 @@
+{
+ "schema_version": "1.0",
+ "judge_id": "siglip2-so400m14-384",
+ "judge_version": "1",
+ "hierarchy_id": "chairs",
+ "image_domain": "real_photo",
+ "reference_set": {
+  "path": "reference_photos.jsonl",
+  "sha256": "88bcd5877622cb39590814ab7abc3365393d3337e2164b8ca018018f6e647679"
+ },
+ "labels": [
+  "chairs.rocking-chair",
+  "chairs.club-chair",
+  "chairs.recliner",
+  "chairs.chaise-longue",
+  "chairs.bean-bag",
+  "chairs.windsor-chair",
+  "chairs.chiavari-chair",
+  "chairs.bar-stool",
+  "chairs.office-chair",
+  "chairs.wheelchair",
+  "chairs.folding-chair",
+  "chairs.throne",
+  "other"
+ ],
+ "counts": [
+  [
+   8,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   0,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2
+  ],
+  [
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   6
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   5,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   5,
+   0,
+   0,
+   0,
+   0,
+   2
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   4,
+   0,
+   0,
+   0,
+   3
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   0,
+   0,
+   3
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   0,
+   2
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   6,
+   2
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   66
+  ]
+ ],
+ "n_images": 66,
+ "decision_rule": {
+  "temperature": 0.6564063622045458,
+  "min_probability": 0.975,
+  "min_logit": -3.38
+ },
+ "extra": {
+  "split": "development",
+  "named_correctly": {
+   "rate": 0.6061,
+   "interval": [
+    0.4855,
+    0.715
+   ]
+  },
+  "named_wrongly": {
+   "rate": 0.0,
+   "interval": [
+    0.0,
+    0.055
+   ]
+  },
+  "not_named": 0.3939,
+  "ambiguous": {
+   "rate": 0.0455,
+   "contains_true_concept": 1.0
+  },
+  "precision_when_named": 1.0,
+  "unlisted_named_as_listed": {
+   "rate": 0.0,
+   "interval": [
+    0.0,
+    0.055
+   ]
+  },
+  "forced_choice_accuracy": 0.9848,
+  "forced_choice_group_accuracy": 0.9848,
+  "rarely_named": [
+   "chairs.chaise-longue"
+  ],
+  "unclear_photos": null,
+  "other_row": "leave-one-out: the true concept is removed from the list",
+  "without_reference_photos": [
+   "chairs.wingback-chair",
+   "chairs.adirondack-chair",
+   "chairs.directors-chair",
+   "chairs.egg-chair",
+   "chairs.papasan-chair",
+   "chairs.cantilever-chair"
+  ]
+ }
+}

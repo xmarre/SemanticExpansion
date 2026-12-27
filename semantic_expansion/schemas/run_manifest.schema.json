@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xmarre/SemanticExpansion/schemas/run_manifest.schema.json",
+  "title": "run_manifest",
+  "description": "Everything needed to repeat one generation run. One JSON file per run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "experiment_id",
+    "created_at",
+    "code_commit",
+    "model",
+    "sampling",
+    "runtime",
+    "seeds",
+    "intervention_id"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "experiment_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "code_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "code_dirty": {
+      "type": "boolean"
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family",
+        "variant",
+        "transformer",
+        "text_encoder",
+        "vae",
+        "adapters"
+      ],
+      "properties": {
+        "family": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "variant": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$",
+          "description": "For Krea 2: raw or turbo"
+        },
+        "transformer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "source",
+            "sha256",
+            "precision",
+            "compute_dtype"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "precision": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stored dtype or quantization, e.g. bf16, fp8_scaled"
+            },
+            "compute_dtype": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "text_encoder": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "source",
+            "sha256",
+            "precision",
+            "compute_dtype"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "precision": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stored dtype or quantization, e.g. bf16, fp8_scaled"
+            },
+            "compute_dtype": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "vae": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "source",
+            "sha256",
+            "precision",
+            "compute_dtype"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "precision": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stored dtype or quantization, e.g. bf16, fp8_scaled"
+            },
+            "compute_dtype": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "adapters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "sha256",
+              "strength"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "strength": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sampling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sampler",
+        "scheduler",
+        "steps",
+        "guidance",
+        "width",
+        "height",
+        "native_config",
+        "justification"
+      ],
+      "properties": {
+        "sampler": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scheduler": {
+          "type": "string",
+          "minLength": 1
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "negative_prompt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shift": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "native_config": {
+          "type": "boolean",
+          "description": "True when all settings match the documented configuration of this model variant"
+        },
+        "justification": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Source of the settings, or the reason for a deviation"
+        },
+        "extra": {
+          "type": "object",
+          "description": "Free-form additions. Fields used by more than one thread must be promoted into the schema."
+        },
+        "guidance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "convention",
+            "standard_cfg_scale"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "Value passed to the runtime"
+            },
+            "convention": {
+              "enum": [
+                "cond_plus_g_diff",
+                "uncond_plus_s_diff",
+                "embedded"
+              ],
+              "description": "cond_plus_g_diff: cond + g*(cond-uncond). uncond_plus_s_diff: uncond + s*(cond-uncond), used by ComfyUI. embedded: guidance is a model input."
+            },
+            "standard_cfg_scale": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Equivalent s of uncond + s*(cond-uncond), so 1+g for cond_plus_g_diff. 1 means no guidance. Null for embedded."
+            }
+          }
+        },
+        "mu": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Timestep shift parameter as used by the schedule"
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine",
+        "engine_version",
+        "torch",
+        "device",
+        "noise_device",
+        "noise_dtype"
+      ],
+      "properties": {
+        "engine": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engine_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "torch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "device": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attention_backend": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extra": {
+          "type": "object",
+          "description": "Free-form additions. Fields used by more than one thread must be promoted into the schema."
+        },
+        "libraries": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Package name to version"
+        },
+        "noise_device": {
+          "type": "string",
+          "minLength": 1
+        },
+        "noise_dtype": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "seeds": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "intervention_id": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null: unchanged model"
+    },
+    "extra": {
+      "type": "object",
+      "description": "Free-form additions. Fields used by more than one thread must be promoted into the schema."
+    }
+  }
+}
