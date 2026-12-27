@@ -1,0 +1,16 @@
+{
+  "run_id": "krea2-baseline.gap-check.turbo-native",
+  "images": 66,
+  "by_condition": {
+    "generic/bare": {
+      "ok": 24,
+      "failed": 0
+    },
+    "explicit/in-category": {
+      "ok": 42,
+      "failed": 0
+    }
+  },
+  "median_seconds_per_image": 5.848,
+  "total_generation_seconds": 392.7
+}

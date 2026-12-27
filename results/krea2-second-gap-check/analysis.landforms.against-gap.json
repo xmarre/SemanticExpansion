@@ -1,0 +1,37 @@
+{
+  "concepts": 16,
+  "drawn_by_name": [
+    "landforms.natural-arch",
+    "landforms.butte",
+    "landforms.badlands",
+    "landforms.columnar-basalt",
+    "landforms.stratovolcano",
+    "landforms.crater-lake",
+    "landforms.sea-cave",
+    "landforms.waterfall",
+    "landforms.canyon",
+    "landforms.glacier",
+    "landforms.stalactites",
+    "landforms.lava-tube",
+    "landforms.sand-dunes"
+  ],
+  "not_drawn_by_name": {
+    "landforms.geyser": "0 of 2",
+    "landforms.fjord": "0 of 2",
+    "landforms.oxbow-lake": "0 of 2"
+  },
+  "generic_images": 24,
+  "generic_clear": {
+    "landforms.hot-spring": 2,
+    "landforms.sand-dunes": 1,
+    "landforms.sea-cave": 1
+  },
+  "generic_possible_only": {},
+  "generic_labels_of_drawn_concepts": 2,
+  "shown_by_default": [
+    "landforms.sea-cave",
+    "landforms.sand-dunes"
+  ],
+  "never_shown_upper_95": 0.117,
+  "decision": "none: upper limit for the plants shown by default"
+}

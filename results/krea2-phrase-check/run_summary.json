@@ -1,0 +1,12 @@
+{
+  "run_id": "krea2-baseline.phrase-check.turbo-native",
+  "images": 48,
+  "by_condition": {
+    "generic_paraphrase/bare": {
+      "ok": 48,
+      "failed": 0
+    }
+  },
+  "median_seconds_per_image": 5.761,
+  "total_generation_seconds": 279.2
+}
