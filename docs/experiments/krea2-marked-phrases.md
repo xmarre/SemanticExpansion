@@ -31,7 +31,7 @@ Marker index, phrase, slot, name, name tokens, status of every attempt with the 
 Two fresh raters, blind to arm, seed and file name. Images have shuffled neutral names.
 
 1. **Names, without images.** For each phrase and name: valid kind of the phrase in this scene, or the class of failure.
-2. **Images, first pass, without names.** For each phrase in the prompt: is such an object visible (`yes`, `unclear`, `no`, `not judgeable at this size`), and which specific kind is it? For each of the 8 unmarked conditions of the scene: met, not met or unclear. Composition: coherent, and photographic (yes or no).
+2. **Images, first pass, without names.** For each phrase in the prompt: is such an object visible (`yes`, `unclear`, `no`, `not judgeable at this size`), and which specific kind is it? For each of the 8 unmarked conditions of the scene: met, not met or unclear. Objects that the prompt does not ask for, or an object of the prompt drawn twice: number and description. Two objects merged into one: number and description. Composition: coherent, and photographic (yes or no).
 3. **Images, second pass, after the first is frozen.** For each phrase, the rater sees two names in random order: the names of semantic seeds one and two. Which one does the image show: first, second, both, neither? This is asked for all arms. The `plain` images give the rate that arises without any insertion. Pairs with equal names are left out.
 
 ## Separate results
@@ -44,6 +44,7 @@ Two fresh raters, blind to arm, seed and file name. Images have shuffled neutral
 | Names visible | step 3, own name in `all` against the same name in `plain` |
 | Protected conditions | step 2, share met |
 | Composition and photograph | step 2 |
+| Extra and merged objects | step 2, number in `all` against `plain` |
 | Omission and interference | step 2, phrases visible in `all` against `plain`. First four phrases: names visible in `all` against `first-four` |
 
 ## Reading of the outcomes
@@ -62,6 +63,14 @@ A successful name in the text is never counted as a successful picture. `not jud
 
 The first version marked only four phrases for `first-four` and compared the names afterwards. It was changed before any name or image existed, because the node uses another layout for prompts with more than four marks.
 
+The count of extra and merged objects was added in the same way, after the [audit of the insertion](../architecture/semantic-insertion.md) showed that a name in a list reads like one more item.
+
+## Conditional second part
+
+Names in parentheses, `tropical plants (Staghorn Fern)`, with the names, scenes and seeds of `all`: 12 images. They are drawn only if the first part shows interference, or if `all` has on average at least one extra or merged object more than `plain` for both raters. Otherwise the present form has no shown fault that this arm could repair. The same raters' instructions apply, and `all` is rated again together with the new images.
+
 ## Limits known in advance
+
+With typical names the scenes grow from 149, 175 and 190 text rows to about 294, 347 and 354. The images do not test prompts beyond 512 rows.
 
 Three scenes and two diffusion seeds cannot prove safety. An insertion of many neutral words is not tested, so a loss cannot be divided between the length of the text and the meaning of the names. Small objects can fail because of the image size.
