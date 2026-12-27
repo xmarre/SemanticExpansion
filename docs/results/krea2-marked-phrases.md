@@ -4,6 +4,8 @@
 
 Protocol, fixed before any name or image: [krea2-marked-phrases](../experiments/krea2-marked-phrases.md). Node `e845f03`, 1536x1024, 8 steps, `anchored`, both optional checks off. Two fresh blind raters for the images, two others for the names. The scoring was committed before the key was opened.
 
+Sheets: [garden](../../results/krea2-many-markers/sheets/garden.jpg), [study](../../results/krea2-many-markers/sheets/study.jpg), [market](../../results/krea2-many-markers/sheets/market.jpg).
+
 ## Fixed verdicts, equal for both raters
 
 | Rule | Result |
