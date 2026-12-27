@@ -17,13 +17,14 @@ from collections.abc import Collection, Iterable, Mapping, Sequence
 from functools import lru_cache
 from pathlib import Path
 
-VERSION = "2.11"
+VERSION = "2.12"
 ROOT = Path(__file__).resolve().parents[1]
 DATA = Path(__file__).resolve().parent / "contracts"
 PURPOSES = ("development", "calibration", "confirmatory", "heldout")
 LEVELS = {"confirmed": ("confirmed",), "confirmed_or_probable": ("confirmed", "probable")}
 PLAN_FIELDS = {"contract", "experiment", "purpose", "hierarchies", "image_seeds", "paired_with", "donors", "fit_names", "name_free_texts"}
 # A record with one of these fields describes an image or its prompt.
+IMAGE_SEED_KEYS = {"seed", "diffusion_seed", "diff_seed"}
 IMAGE_FIELDS = {"image_id", "prompt_id", "prompt", "file", "path", "sha256"}
 # Files that must be equal on every branch that plans, labels or analyzes an experiment.
 SHARED = (
@@ -96,7 +97,7 @@ def check_seeds(experiment: str, purpose: str, seeds: Iterable[int], paired_with
 def used_seeds(root: Path) -> dict[int, set[str]]:
     """Image seeds in the committed plans and results below ``root``, with the files that name them.
 
-    A field ``seed`` counts as an image seed. The only exceptions are the exact pairs of value and file in
+    The fields ``seed``, ``diffusion_seed`` and ``diff_seed`` count as image seeds. The only exceptions are the exact pairs of value and file in
     ``draw_seeds`` of the registry. They set random draws, and they do not cover a record that belongs to an image.
     New files name such a value ``draw_seed``, which this scan does not read.
     """
@@ -122,7 +123,7 @@ def used_seeds(root: Path) -> dict[int, set[str]]:
             else:
                 for v in node:
                     walk(v, key, where)
-        elif key == "seed" and type(node) is int:
+        elif key in IMAGE_SEED_KEYS and type(node) is int:
             add([node], where)
 
     for folder in ("experiments", "results"):
