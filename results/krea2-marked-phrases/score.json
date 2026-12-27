@@ -1,0 +1,341 @@
+{
+ "names": {
+  "a": {
+   "names": 158,
+   "labels": {
+    "V": 129,
+    "G": 7,
+    "U": 12,
+    "W": 7,
+    "C": 3
+   },
+   "valid": 0.816
+  },
+  "b": {
+   "names": 158,
+   "labels": {
+    "V": 129,
+    "G": 7,
+    "U": 12,
+    "W": 7,
+    "F": 2,
+    "C": 1
+   },
+   "valid": 0.816
+  }
+ },
+ "images": {
+  "a": {
+   "total": {
+    "visible": {
+     "plain": 0.97,
+     "all": 0.941,
+     "first-four": 0.945
+    },
+    "conditions": {
+     "plain": 1.0,
+     "all": 1.0,
+     "first-four": 1.0
+    },
+    "extra": {
+     "plain": 1.5,
+     "all": 2.0,
+     "first-four": 2.0
+    },
+    "merged": {
+     "plain": 0.5,
+     "all": 0.0,
+     "first-four": 0.5
+    },
+    "names shown": {
+     "all": 0.693,
+     "plain": 0.125,
+     "names of the other seed in all": 0.098
+    },
+    "valid names shown": {
+     "all": 0.759,
+     "plain": 0.126
+    },
+    "first four names shown": {
+     "plain": 0.167,
+     "first-four": 0.792,
+     "all": 0.792
+    }
+   },
+   "scenes": {
+    "garden": {
+     "visible": {
+      "plain": 1.0,
+      "all": 0.917,
+      "first-four": 1.0
+     },
+     "conditions": {
+      "plain": 1.0,
+      "all": 1.0,
+      "first-four": 1.0
+     },
+     "extra": {
+      "plain": 0.0,
+      "all": 0.75,
+      "first-four": 0.5
+     },
+     "merged": {
+      "plain": 0.5,
+      "all": 0.0,
+      "first-four": 0.5
+     },
+     "names shown": {
+      "all": 0.609,
+      "plain": 0.087,
+      "names of the other seed in all": 0.076
+     },
+     "valid names shown": {
+      "all": 0.691,
+      "plain": 0.059
+     },
+     "first four names shown": {
+      "plain": 0.25,
+      "first-four": 0.75,
+      "all": 0.625
+     }
+    },
+    "study": {
+     "visible": {
+      "plain": 0.964,
+      "all": 0.982,
+      "first-four": 0.946
+     },
+     "conditions": {
+      "plain": 1.0,
+      "all": 1.0,
+      "first-four": 1.0
+     },
+     "extra": {
+      "plain": 2.0,
+      "all": 2.5,
+      "first-four": 4.0
+     },
+     "merged": {
+      "plain": 1.0,
+      "all": 0.0,
+      "first-four": 1.0
+     },
+     "names shown": {
+      "all": 0.788,
+      "plain": 0.157,
+      "names of the other seed in all": 0.058
+     },
+     "valid names shown": {
+      "all": 0.837,
+      "plain": 0.167
+     },
+     "first four names shown": {
+      "plain": 0.25,
+      "first-four": 0.875,
+      "all": 1.0
+     }
+    },
+    "market": {
+     "visible": {
+      "plain": 0.944,
+      "all": 0.925,
+      "first-four": 0.889
+     },
+     "conditions": {
+      "plain": 1.0,
+      "all": 1.0,
+      "first-four": 1.0
+     },
+     "extra": {
+      "plain": 2.5,
+      "all": 2.75,
+      "first-four": 1.5
+     },
+     "merged": {
+      "plain": 0.0,
+      "all": 0.0,
+      "first-four": 0.0
+     },
+     "names shown": {
+      "all": 0.682,
+      "plain": 0.13,
+      "names of the other seed in all": 0.159
+     },
+     "valid names shown": {
+      "all": 0.75,
+      "plain": 0.152
+     },
+     "first four names shown": {
+      "plain": 0.0,
+      "first-four": 0.75,
+      "all": 0.75
+     }
+    }
+   },
+   "coherent photographs": 24,
+   "verdicts": {
+    "marking everything is acceptable": true,
+    "interference": false,
+    "names work": true,
+    "dilution": false,
+    "second part": false
+   }
+  },
+  "b": {
+   "total": {
+    "visible": {
+     "plain": 0.963,
+     "all": 0.942,
+     "first-four": 0.956
+    },
+    "conditions": {
+     "plain": 1.0,
+     "all": 1.0,
+     "first-four": 1.0
+    },
+    "extra": {
+     "plain": 1.333,
+     "all": 1.667,
+     "first-four": 2.167
+    },
+    "merged": {
+     "plain": 0.5,
+     "all": 0.083,
+     "first-four": 0.5
+    },
+    "names shown": {
+     "all": 0.677,
+     "plain": 0.115,
+     "names of the other seed in all": 0.097
+    },
+    "valid names shown": {
+     "all": 0.764,
+     "plain": 0.116
+    },
+    "first four names shown": {
+     "plain": 0.083,
+     "first-four": 0.75,
+     "all": 0.708
+    }
+   },
+   "scenes": {
+    "garden": {
+     "visible": {
+      "plain": 1.0,
+      "all": 0.917,
+      "first-four": 0.979
+     },
+     "conditions": {
+      "plain": 1.0,
+      "all": 1.0,
+      "first-four": 1.0
+     },
+     "extra": {
+      "plain": 0.0,
+      "all": 0.25,
+      "first-four": 0.5
+     },
+     "merged": {
+      "plain": 0.0,
+      "all": 0.0,
+      "first-four": 0.0
+     },
+     "names shown": {
+      "all": 0.565,
+      "plain": 0.076,
+      "names of the other seed in all": 0.054
+     },
+     "valid names shown": {
+      "all": 0.706,
+      "plain": 0.074
+     },
+     "first four names shown": {
+      "plain": 0.0,
+      "first-four": 0.5,
+      "all": 0.375
+     }
+    },
+    "study": {
+     "visible": {
+      "plain": 0.964,
+      "all": 0.982,
+      "first-four": 0.964
+     },
+     "conditions": {
+      "plain": 1.0,
+      "all": 1.0,
+      "first-four": 1.0
+     },
+     "extra": {
+      "plain": 2.5,
+      "all": 2.5,
+      "first-four": 4.5
+     },
+     "merged": {
+      "plain": 1.0,
+      "all": 0.0,
+      "first-four": 1.0
+     },
+     "names shown": {
+      "all": 0.791,
+      "plain": 0.148,
+      "names of the other seed in all": 0.076
+     },
+     "valid names shown": {
+      "all": 0.835,
+      "plain": 0.136
+     },
+     "first four names shown": {
+      "plain": 0.25,
+      "first-four": 1.0,
+      "all": 1.0
+     }
+    },
+    "market": {
+     "visible": {
+      "plain": 0.926,
+      "all": 0.926,
+      "first-four": 0.926
+     },
+     "conditions": {
+      "plain": 1.0,
+      "all": 1.0,
+      "first-four": 1.0
+     },
+     "extra": {
+      "plain": 1.5,
+      "all": 2.25,
+      "first-four": 1.5
+     },
+     "merged": {
+      "plain": 0.5,
+      "all": 0.25,
+      "first-four": 0.5
+     },
+     "names shown": {
+      "all": 0.676,
+      "plain": 0.12,
+      "names of the other seed in all": 0.162
+     },
+     "valid names shown": {
+      "all": 0.75,
+      "plain": 0.138
+     },
+     "first four names shown": {
+      "plain": 0.0,
+      "first-four": 0.75,
+      "all": 0.75
+     }
+    }
+   },
+   "coherent photographs": 24,
+   "verdicts": {
+    "marking everything is acceptable": true,
+    "interference": false,
+    "names work": true,
+    "dilution": false,
+    "second part": false
+   }
+  }
+ }
+}
