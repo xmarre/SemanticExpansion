@@ -1,0 +1,196 @@
+{
+ "greenhouse": {
+  "expanded_text": "A greenhouse filled with tropical plants, Staghorn Fern,",
+  "rows": [
+   "A",
+   " greenhouse",
+   " filled",
+   " with",
+   " tropical",
+   " plants",
+   ",",
+   " ",
+   "St",
+   "agh",
+   "orn",
+   " Fern",
+   ",",
+   "<|im_end|>",
+   "\n",
+   "<|im_start|>",
+   "assistant",
+   "\n"
+  ],
+  "phrase_rows": [
+   4,
+   5
+  ],
+  "name_rows": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "rows_without_expansion": 11,
+  "rows_before_first_difference": 6,
+  "request_behind_the_stored_instruction": " Picture: A greenhouse filled with tropical plants Subject: tropical plants. Which specific kind is it? Answer with the name only.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "garden": {
+  "markers": 24,
+  "expanded_text": "A cinematic photograph of a young woman wearing a summer dress, Sundress, and a piece of jewelry, Pearl Necklace, carrying a handbag, Tote Bag, while walking through a tropical garden, Bali Garden, filled with tropical plants, Staghorn Fern, flowering shrubs, Hibiscus, palm trees, Coconut Palm, climbing plants, Bougainvillea, and exotic flowers, Bird of Paradise. A small tropical bird, Toucan, sits on a garden ornament, Stone Lantern, beside a water feature, Koi Pond. Behind her stands a traditional building, Balinese Temple, with a roofing material, Thatch, an architectural feature, Carved Archway, and a decorative window, Stained Glass Window. A nearby outdoor table, Teak Bistro Table, holds a tropical fruit, Rambutan, a local beverage, Coconut Water, a ceramic vessel, Celadon Vase, and a flower arrangement, Ikebana. In the distance, a mountain formation, Karst Tower, rises above a coastal settlement, Fishing Village, with a small boat, Jukung, visible on the water.",
+  "rows_plain": 126,
+  "rows_expanded": 267,
+  "name_rows": 81,
+  "separator_rows": 60,
+  "phrase_rows": 68,
+  "rows_before_first_difference": 11
+ },
+ "punctuation": {
+  "[[tropical plants]]": "tropical plants, Staghorn Fern,",
+  "[[tropical plants]]\nnext": "tropical plants, Staghorn Fern,\nnext",
+  "(with [[tropical plants]])": "(with tropical plants, Staghorn Fern,)",
+  "[[small tropical bird]]'s nest": "small tropical bird, Toucan,'s nest",
+  "\"[[tropical plants]]\" sign": "\"tropical plants, Staghorn Fern,\" sign",
+  "[[tropical plants]]-filled room": "tropical plants, Staghorn Fern,-filled room",
+  "[[tropical plants]] and a pot": "tropical plants, Staghorn Fern, and a pot"
+ },
+ "alignment": [
+  {
+   "markers": 1,
+   "rows": 20,
+   "wrong_rows": 0,
+   "ids_rebuild_text": true
+  },
+  {
+   "markers": 4,
+   "rows": 69,
+   "wrong_rows": 0,
+   "ids_rebuild_text": true
+  },
+  {
+   "markers": 5,
+   "rows": 85,
+   "wrong_rows": 0,
+   "ids_rebuild_text": true
+  },
+  {
+   "markers": 8,
+   "rows": 134,
+   "wrong_rows": 0,
+   "ids_rebuild_text": true
+  },
+  {
+   "markers": 16,
+   "rows": 267,
+   "wrong_rows": 0,
+   "ids_rebuild_text": true
+  },
+  {
+   "markers": 32,
+   "rows": 545,
+   "wrong_rows": 0,
+   "ids_rebuild_text": true
+  },
+  {
+   "markers": 64,
+   "rows": 1093,
+   "wrong_rows": 0,
+   "ids_rebuild_text": true
+  },
+  {
+   "markers": 128,
+   "rows": 2225,
+   "wrong_rows": 0,
+   "ids_rebuild_text": true
+  },
+  {
+   "markers": 256,
+   "rows": 4553,
+   "wrong_rows": 0,
+   "ids_rebuild_text": true
+  }
+ ],
+ "weights": {
+  "([[tropical plants]]:1.4) by a pot": {
+   "text": "tropical plants, Staghorn Fern, by a pot",
+   "groups": {
+    "tropical_plants": [
+     "t",
+     "ropical",
+     " plants",
+     ",",
+     " ",
+     "St",
+     "agh",
+     "orn",
+     " Fern",
+     ","
+    ]
+   },
+   "warnings": []
+  },
+  "a [[tropical plants]](pot:1.3) end": {
+   "text": "a tropical plants, Staghorn Fern,pot end",
+   "groups": {
+    "pot": [
+     ",",
+     " ",
+     "St",
+     "agh",
+     "orn",
+     " Fern",
+     ",p",
+     "ot"
+    ]
+   },
+   "warnings": []
+  },
+  "(red pot:1.2), [[tropical plants]], (blue pot:1.3), [[palm trees]]": {
+   "text": "red pot, tropical plants, Staghorn Fern, blue pot, palm trees, Coconut Palm,",
+   "groups": {
+    "red_pot": [
+     "red",
+     " pot"
+    ],
+    "blue_pot": [
+     " blue",
+     " pot"
+    ]
+   },
+   "warnings": []
+  }
+ },
+ "targets": {
+  "Staghorn Fern, [[tropical plants]], tropical plants": {
+   "text": "Staghorn Fern, tropical plants, Staghorn Fern, tropical plants",
+   "groups": {
+    "a": [
+     " tropical",
+     " plants",
+     " tropical",
+     " plants"
+    ]
+   },
+   "warnings": []
+  },
+  "red [[flowers]] in a pot": {
+   "error": "Krea 2 Semantic Text Encode: target 'red flowers in a pot' (group 'a') does not occur in the prompt as a whole word"
+  },
+  "red [[flowers]] in a pot ": {
+   "error": "Krea 2 Semantic Text Encode: target '[[flowers]]' (group 'a') does not occur in the prompt as a whole word"
+  }
+ },
+ "wildcard_inside_marker": {
+  "text": "a [[red dress]] and palm trees, Coconut Palm,",
+  "groups": {},
+  "warnings": [
+   "marker at offset 2 overlaps protected wildcard span; passed through"
+  ]
+ },
+ "structure": {
+  "encoder_max_change_before_insertion": 0.0,
+  "encoder_relative_change_behind_insertion": 0.3073267340660095,
+  "image_relative_change_after_shuffling_text_rows": 7.265511499099375e-07,
+  "image_relative_change_after_removing_one_row": 0.043480101972818375
+ }
+}
