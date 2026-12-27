@@ -5,3 +5,4 @@
 results/krea2-node-campaign-visual/* -text
 results/krea2-candidate-instructions/labels-* -text
 results/krea2-marked-phrases/pass*.jsonl -text
+results/krea2-marked-phrases/names-*.jsonl -text
