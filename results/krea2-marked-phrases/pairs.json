@@ -1,0 +1,711 @@
+{
+ "pairs": {
+  "garden": {
+   "0": {
+    "phrase": "a summer dress",
+    "A": "Bamboo silk dress",
+    "B": "Organza sundress"
+   },
+   "1": {
+    "phrase": "a piece of jewelry",
+    "A": "Tropical butterfly pin",
+    "B": "Tropical leaf necklace"
+   },
+   "2": {
+    "phrase": "a handbag",
+    "A": "Strawberry handbag",
+    "B": "Microfiber crossbody bag"
+   },
+   "3": {
+    "phrase": "a tropical garden",
+    "A": "Lush Tropical Garden",
+    "B": "Lush Exotic Grove Garden"
+   },
+   "4": {
+    "phrase": "tropical plants",
+    "A": "Heliconia",
+    "B": "Banana plant"
+   },
+   "5": {
+    "phrase": "flowering shrubs",
+    "A": "Mimulus",
+    "B": "Hibiscus"
+   },
+   "6": {
+    "phrase": "palm trees",
+    "A": "Giant Palm Tree",
+    "B": "Raffia palm"
+   },
+   "7": {
+    "phrase": "climbing plants",
+    "A": "Tylosema",
+    "B": "Ixora"
+   },
+   "8": {
+    "phrase": "exotic flowers",
+    "A": "Vanda",
+    "B": "Heliconia"
+   },
+   "9": {
+    "phrase": "small tropical bird",
+    "A": "Cocoa-leafed bird",
+    "B": "Chestnut-backed Manakin"
+   },
+   "10": {
+    "phrase": "a garden ornament",
+    "A": "Garden Statuette",
+    "B": "Ceramic Bird Bath"
+   },
+   "11": {
+    "phrase": "a water feature",
+    "A": "Metallic Water Feature",
+    "B": "Cascading fountain"
+   },
+   "12": {
+    "phrase": "a traditional building",
+    "A": "Pagoda",
+    "B": "Tropical tile-roofed pagoda"
+   },
+   "13": {
+    "phrase": "a roofing material",
+    "A": "Thatch roof with woven reed detailing",
+    "B": "Tiled Roofing"
+   },
+   "14": {
+    "phrase": "an architectural feature",
+    "A": "Ironwork balcony railing",
+    "B": "Stucco frieze"
+   },
+   "15": {
+    "phrase": "a decorative window",
+    "A": "Wooden Lattice Window with Floral Carvings",
+    "B": "Gesso-Paneled Decorative Window"
+   },
+   "17": {
+    "phrase": "a tropical fruit",
+    "A": "Soursop",
+    "B": "Papaya"
+   },
+   "18": {
+    "phrase": "a local beverage",
+    "A": "Pandan Palm Syrup Drink",
+    "B": "Palm wine"
+   },
+   "19": {
+    "phrase": "a ceramic vessel",
+    "A": "Tropical motif ceramic bowl",
+    "B": "Tropical ceramic incense holder"
+   },
+   "20": {
+    "phrase": "a flower arrangement",
+    "A": "Orchid arrangement",
+    "B": "Daylily arrangement"
+   },
+   "21": {
+    "phrase": "a mountain formation",
+    "A": "Dorsal mountain",
+    "B": "Sikkim Massif"
+   },
+   "22": {
+    "phrase": "a coastal settlement",
+    "A": "Tropical Cove Wharf",
+    "B": "Tropical Harborcrest Haven"
+   },
+   "23": {
+    "phrase": "a small boat",
+    "A": "Dinghy",
+    "B": "Longtail Boat"
+   }
+  },
+  "study": {
+   "0": {
+    "phrase": "a knitted garment",
+    "A": "Knitted woolen pullover",
+    "B": "Cashmere cardigan"
+   },
+   "1": {
+    "phrase": "a pair of glasses",
+    "A": "Tempered lens glasses",
+    "B": "Tempered-lens wire-framed glasses"
+   },
+   "2": {
+    "phrase": "an armchair",
+    "A": "Damask-armchair",
+    "B": "Teakwood armchair"
+   },
+   "3": {
+    "phrase": "A dog",
+    "A": "Dachshund",
+    "B": "Poodle"
+   },
+   "4": {
+    "phrase": "a patterned rug",
+    "A": "Woven Area Rug",
+    "B": "Oriental rug"
+   },
+   "5": {
+    "phrase": "a fireplace",
+    "A": "Mantelpiece fireplace",
+    "B": "Freestanding Fireplace"
+   },
+   "6": {
+    "phrase": "an antique clock",
+    "A": "Regency Silver-Plated Mantle Clock",
+    "B": "Regency Silver-Plated Pocket Watch Display Case Clock"
+   },
+   "7": {
+    "phrase": "a small sculpture",
+    "A": "Marble pelican figurine",
+    "B": "Bronze fox figurine"
+   },
+   "8": {
+    "phrase": "a painting",
+    "A": "Romantic-era sentimental portrait",
+    "B": "Surrealist painting"
+   },
+   "9": {
+    "phrase": "an ornate frame",
+    "A": "Gold-gilded ornate frame",
+    "B": "Ivory-gilded ornate frame"
+   },
+   "10": {
+    "phrase": "a writing desk",
+    "A": "Victorian oak writing desk",
+    "B": "Continental birch writing desk"
+   },
+   "11": {
+    "phrase": "a desk lamp",
+    "A": "Brass Desktop Lamp",
+    "B": "Desk Lamp with Adjustable Arm and Knurled Base"
+   },
+   "12": {
+    "phrase": "a scientific instrument",
+    "A": "Astronomical telescope",
+    "B": "Analytical balance"
+   },
+   "13": {
+    "phrase": "a writing tool",
+    "A": "Steel nib pen",
+    "B": "Calligraphy brush"
+   },
+   "14": {
+    "phrase": "a hot drink",
+    "A": "Turmeric Spiced Latte",
+    "B": "Spiced Earl Grey Tea"
+   },
+   "15": {
+    "phrase": "a baked snack",
+    "A": "Apple Fritter",
+    "B": "Cinnamon Bun"
+   },
+   "16": {
+    "phrase": "A houseplant",
+    "A": "Philodendron",
+    "B": "Pothos"
+   },
+   "17": {
+    "phrase": "a decorative pot",
+    "A": "Terracotta",
+    "B": "Ceramic"
+   },
+   "18": {
+    "phrase": "a tall cabinet",
+    "A": "Oak tall cabinet",
+    "B": "Maple tall cabinet"
+   },
+   "19": {
+    "phrase": "a houseplant",
+    "A": "Ficus lyrata",
+    "B": "Peace Lily"
+   },
+   "21": {
+    "phrase": "a wall covering",
+    "A": "Textured wool upholstery",
+    "B": "Velvet wallpaper"
+   },
+   "22": {
+    "phrase": "a window",
+    "A": "Casement window",
+    "B": "Fixed glass window"
+   },
+   "23": {
+    "phrase": "a curtain fabric",
+    "A": "Silk faille",
+    "B": "Rayon voile"
+   },
+   "24": {
+    "phrase": "a garden tree",
+    "A": "Maple tree",
+    "B": "Plane tree"
+   },
+   "25": {
+    "phrase": "A ceiling light",
+    "A": "Pendant ceiling light",
+    "B": "Flush mount ceiling light"
+   },
+   "26": {
+    "phrase": "a side table",
+    "A": "Walnut side table",
+    "B": "Marble side table"
+   },
+   "27": {
+    "phrase": "a bowl of fruit",
+    "A": "A bowl of figs",
+    "B": "A bowl of apples"
+   }
+  },
+  "market": {
+   "0": {
+    "phrase": "a root vegetable",
+    "A": "Radicchio",
+    "B": "Swede"
+   },
+   "1": {
+    "phrase": "a leafy vegetable",
+    "A": "Chard",
+    "B": "Swiss chard"
+   },
+   "2": {
+    "phrase": "an edible mushroom",
+    "A": "Chanterelle",
+    "B": "Chicken of the Woods"
+   },
+   "3": {
+    "phrase": "a regional cheese",
+    "A": "Schwarzwälder Käse",
+    "B": "Rennbuche"
+   },
+   "4": {
+    "phrase": "a wooden cart",
+    "A": "Vending Cart",
+    "B": "Garden Cart"
+   },
+   "5": {
+    "phrase": "a work jacket",
+    "A": "Barricade Jacket",
+    "B": "Toolworker’s Jacket"
+   },
+   "6": {
+    "phrase": "a hat",
+    "A": "Astrakhan Hat",
+    "B": "Trilby hat"
+   },
+   "7": {
+    "phrase": "a bicycle",
+    "A": "Recumbent bicycle",
+    "B": "Fixie"
+   },
+   "8": {
+    "phrase": "a hand tool",
+    "A": "Adjuster",
+    "B": "Screwdriver"
+   },
+   "9": {
+    "phrase": "a toy",
+    "A": "Squirrel toy",
+    "B": "Plastic dinosaur figurine"
+   },
+   "10": {
+    "phrase": "a street snack",
+    "A": "Sourdough Bun",
+    "B": "Gofio"
+   },
+   "11": {
+    "phrase": "A farm animal",
+    "A": "Llama",
+    "B": "Lamb"
+   },
+   "12": {
+    "phrase": "a woven basket",
+    "A": "Wicker basket",
+    "B": "Adirondack basket"
+   },
+   "13": {
+    "phrase": "a wind instrument",
+    "A": "Trombone",
+    "B": "Shawm"
+   },
+   "14": {
+    "phrase": "a street lamp",
+    "A": "Street lamp with weathered cast-iron base and stained-glass lens",
+    "B": "Modern LED street lamp"
+   },
+   "15": {
+    "phrase": "a handmade textile",
+    "A": "Bandana",
+    "B": "Handwoven placemat"
+   },
+   "16": {
+    "phrase": "a piece of pottery",
+    "A": "Pottery jar",
+    "B": "Ceramic vase"
+   },
+   "17": {
+    "phrase": "a kitchen utensil",
+    "A": "Wooden spoon",
+    "B": "Spatula"
+   },
+   "18": {
+    "phrase": "a bunch of flowers",
+    "A": "Sunflowers",
+    "B": "Dahlia bunch"
+   },
+   "19": {
+    "phrase": "A delivery vehicle",
+    "A": "Box truck",
+    "B": "Truck"
+   },
+   "20": {
+    "phrase": "a historic facade",
+    "A": "Brick facade",
+    "B": "Stone facade with ornate carvings and aged iron balcony"
+   },
+   "21": {
+    "phrase": "a shop sign",
+    "A": "Stone sign",
+    "B": "Metallic alloy sign"
+   },
+   "22": {
+    "phrase": "A deciduous tree",
+    "A": "Oak",
+    "B": "Poplar"
+   },
+   "23": {
+    "phrase": "a public monument",
+    "A": "Clocktower",
+    "B": "Obelisk"
+   },
+   "24": {
+    "phrase": "a bird",
+    "A": "Rock thrush",
+    "B": "Mute Swan"
+   },
+   "25": {
+    "phrase": "a stone wall",
+    "A": "Ashlar wall",
+    "B": "Rhyolite wall"
+   },
+   "26": {
+    "phrase": "a church tower",
+    "A": "Wooden church tower",
+    "B": "St. Hedwig's Church Tower"
+   }
+  }
+ },
+ "choice": {
+  "garden": {
+   "0": {
+    "A": 0,
+    "B": 1
+   },
+   "1": {
+    "A": 1,
+    "B": 0
+   },
+   "2": {
+    "A": 0,
+    "B": 1
+   },
+   "3": {
+    "A": 1,
+    "B": 0
+   },
+   "4": {
+    "A": 1,
+    "B": 0
+   },
+   "5": {
+    "A": 1,
+    "B": 0
+   },
+   "6": {
+    "A": 1,
+    "B": 0
+   },
+   "7": {
+    "A": 0,
+    "B": 1
+   },
+   "8": {
+    "A": 0,
+    "B": 1
+   },
+   "9": {
+    "A": 0,
+    "B": 1
+   },
+   "10": {
+    "A": 0,
+    "B": 1
+   },
+   "11": {
+    "A": 0,
+    "B": 1
+   },
+   "12": {
+    "A": 1,
+    "B": 0
+   },
+   "13": {
+    "A": 1,
+    "B": 0
+   },
+   "14": {
+    "A": 0,
+    "B": 1
+   },
+   "15": {
+    "A": 0,
+    "B": 1
+   },
+   "17": {
+    "A": 1,
+    "B": 0
+   },
+   "18": {
+    "A": 0,
+    "B": 1
+   },
+   "19": {
+    "A": 1,
+    "B": 0
+   },
+   "20": {
+    "A": 0,
+    "B": 1
+   },
+   "21": {
+    "A": 0,
+    "B": 1
+   },
+   "22": {
+    "A": 1,
+    "B": 0
+   },
+   "23": {
+    "A": 1,
+    "B": 0
+   }
+  },
+  "study": {
+   "0": {
+    "A": 0,
+    "B": 1
+   },
+   "1": {
+    "A": 1,
+    "B": 0
+   },
+   "2": {
+    "A": 0,
+    "B": 1
+   },
+   "3": {
+    "A": 1,
+    "B": 0
+   },
+   "4": {
+    "A": 1,
+    "B": 0
+   },
+   "5": {
+    "A": 1,
+    "B": 0
+   },
+   "6": {
+    "A": 1,
+    "B": 0
+   },
+   "7": {
+    "A": 0,
+    "B": 1
+   },
+   "8": {
+    "A": 0,
+    "B": 1
+   },
+   "9": {
+    "A": 0,
+    "B": 1
+   },
+   "10": {
+    "A": 1,
+    "B": 0
+   },
+   "11": {
+    "A": 0,
+    "B": 1
+   },
+   "12": {
+    "A": 1,
+    "B": 0
+   },
+   "13": {
+    "A": 0,
+    "B": 1
+   },
+   "14": {
+    "A": 0,
+    "B": 1
+   },
+   "15": {
+    "A": 1,
+    "B": 0
+   },
+   "16": {
+    "A": 1,
+    "B": 0
+   },
+   "17": {
+    "A": 1,
+    "B": 0
+   },
+   "18": {
+    "A": 0,
+    "B": 1
+   },
+   "19": {
+    "A": 0,
+    "B": 1
+   },
+   "21": {
+    "A": 0,
+    "B": 1
+   },
+   "22": {
+    "A": 1,
+    "B": 0
+   },
+   "23": {
+    "A": 1,
+    "B": 0
+   },
+   "24": {
+    "A": 1,
+    "B": 0
+   },
+   "25": {
+    "A": 1,
+    "B": 0
+   },
+   "26": {
+    "A": 1,
+    "B": 0
+   },
+   "27": {
+    "A": 1,
+    "B": 0
+   }
+  },
+  "market": {
+   "0": {
+    "A": 0,
+    "B": 1
+   },
+   "1": {
+    "A": 0,
+    "B": 1
+   },
+   "2": {
+    "A": 1,
+    "B": 0
+   },
+   "3": {
+    "A": 0,
+    "B": 1
+   },
+   "4": {
+    "A": 0,
+    "B": 1
+   },
+   "5": {
+    "A": 0,
+    "B": 1
+   },
+   "6": {
+    "A": 0,
+    "B": 1
+   },
+   "7": {
+    "A": 0,
+    "B": 1
+   },
+   "8": {
+    "A": 1,
+    "B": 0
+   },
+   "9": {
+    "A": 0,
+    "B": 1
+   },
+   "10": {
+    "A": 0,
+    "B": 1
+   },
+   "11": {
+    "A": 1,
+    "B": 0
+   },
+   "12": {
+    "A": 0,
+    "B": 1
+   },
+   "13": {
+    "A": 1,
+    "B": 0
+   },
+   "14": {
+    "A": 1,
+    "B": 0
+   },
+   "15": {
+    "A": 1,
+    "B": 0
+   },
+   "16": {
+    "A": 1,
+    "B": 0
+   },
+   "17": {
+    "A": 0,
+    "B": 1
+   },
+   "18": {
+    "A": 0,
+    "B": 1
+   },
+   "19": {
+    "A": 1,
+    "B": 0
+   },
+   "20": {
+    "A": 0,
+    "B": 1
+   },
+   "21": {
+    "A": 0,
+    "B": 1
+   },
+   "22": {
+    "A": 1,
+    "B": 0
+   },
+   "23": {
+    "A": 0,
+    "B": 1
+   },
+   "24": {
+    "A": 0,
+    "B": 1
+   },
+   "25": {
+    "A": 1,
+    "B": 0
+   },
+   "26": {
+    "A": 1,
+    "B": 0
+   }
+  }
+ }
+}
