@@ -83,7 +83,7 @@ Sheets: [overview](../../results/scale-locked-2048/sheet.jpg), [details](../../r
 
 ## 6. What this opens
 
-1. **State the style in the prompt**, for example *a photograph of*. If the style change comes from the name, this may repair it without code. A small paired test on the four drawn images would decide it. It has not been run.
+1. **State the style in the prompt**, for example *a photograph of*. If the style change comes from the name, this may repair it without code. A small paired test on the four drawn images would decide it. It was run later and confirms this for all four images, see [cycles 3 to 6](cycles-3-to-6.md).
 2. **Independent restart noise in Scale-Locked.** It may allow lock 0.60 without the grid. Before any new default: 2, 3 and 4 steps, several seeds, ghosting as second endpoint.
 3. **Phrase choice** is the user's strongest lever: *a string instrument* gives 96% valid names, *a cake decoration* 18%. No rule that predicts this for a new phrase was tested.
 
