@@ -3,8 +3,8 @@
 `run.py` measures `krea2_semantic_expand.py` of ComfyUI-ScaleLockedResidualDiffusion PR 35 on the real encoder and draws the
 pictures of `experiments/marked-phrases.json`.
 
-State: all parts are done. `failures` took 84.3 s and `all` 590.9 s on the host clock, with 24 pictures. The pictures are
-rated blind before any result about them is written here.
+State: all parts are done. `failures` took 84.3 s and `all` 590.9 s on the host clock, with 24 pictures. The blind
+rating of the pictures is in `docs/results/krea2-marked-phrases.md`.
 
 ## Why answers stay unfinished
 
@@ -81,3 +81,6 @@ run and are not in this repository.
 
 24 Turbo pictures of 1536x1024 with eight steps. The first took 91 s because the model was still warming up, the others 6.8 to 7.3 s.
 The archive with neutral names has the sha256 `570c99aeaf3a9d437bfd329389d0f602b58e7de2018b8db4a53bc011afe6071e`.
+
+`sheets/` holds one overview for each scene. A row has one diffusion seed. The columns are: no names, names for the first four
+phrases, names for all phrases with the first semantic seed, and with the second.
