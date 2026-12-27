@@ -13,10 +13,11 @@ Three scenes: a tropical garden (24 marked phrases), a study (28, *a houseplant*
 | Arm | Names inserted | Images for each scene | Purpose |
 |---|---|---:|---|
 | `plain` | none, same text without marks | 2 | what the prompt gives alone |
-| `first-four` | first four phrases, first semantic seed | 2 | few names |
+| `first-four` | first four names of `all`, first semantic seed | 2 | few names |
 | `all` | every phrase, two semantic seeds | 4 | many names |
 
-- The prompt text is the same in all arms. Only the marks differ. The encoder is asked about the prompt without marks, so the first four phrases must receive the same names in `first-four` and in `all` with the first semantic seed. The runner checks this before it draws. If the names differ, the comparison of the two arms is reported as not matched.
+- The prompt text is the same in all arms. Only the inserted names differ.
+- `first-four` takes the names of the first four phrases from `all` with the first semantic seed and inserts only these. The names are therefore equal by construction. The arm tests how many names the image model receives. It does not show what the node chooses when only four phrases are marked, because the node computes prompts with up to four marks in another layout.
 - Semantic seeds come from a fixed hash rule in the plan. No seed is replaced because of its names.
 - All names are computed and saved before the first image. A phrase without a usable name keeps its original text and stays in every count.
 - If time runs out, complete the first diffusion seed in all scenes first, in the order `plain`, `all` (first seed), `first-four`, `all` (second seed).
@@ -56,6 +57,10 @@ The unit is the pair of images with the same scene and diffusion seed. For `all`
 - **Dilution by many names:** for the first four phrases, own names are visible 15 points or more less often in `all` than in `first-four`.
 
 A successful name in the text is never counted as a successful picture. `not judgeable at this size` is left out of the shares and its number is reported.
+
+## Change before the run
+
+The first version marked only four phrases for `first-four` and compared the names afterwards. It was changed before any name or image existed, because the node uses another layout for prompts with more than four marks.
 
 ## Limits known in advance
 

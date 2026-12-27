@@ -18,6 +18,7 @@
   {
    "id": "first-four",
    "markers": 4,
+   "names_from": "all",
    "semantic_seeds": [
     0
    ]
