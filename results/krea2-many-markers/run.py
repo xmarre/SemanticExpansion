@@ -99,6 +99,107 @@ def failures(exp, clip, save, timed):
                                        "other place": same(got, moved), "five rows": same(got, small)})
 
 
+def speed(exp, clip, save, timed):
+    """Latency, memory, passes and answers at several marker counts, with the finished node functions."""
+    import torch
+
+    def resolve(text, seed, mode="anchored", **kw):
+        torch.cuda.reset_peak_memory_stats()
+        held = torch.cuda.memory_allocated()
+        cfg = exp.ExpandConfig(enabled=True, semantic_seed=seed, pool_mode=mode, **kw)
+        (tokens, _, rep), sec = timed(lambda: exp.resolve_and_tokenize(clip, text, cfg))
+        return tokens, rep.to_dict(), {"seconds": sec, "peak": torch.cuda.max_memory_allocated() - held,
+                                       "retained": torch.cuda.memory_allocated() - held}
+
+    def short(report):
+        return {k: report[k] for k in ("markers", "encoder_passes", "cache_hits", "initially_unusable", "recovered", "unexpanded",
+                                       "text_rows", "warnings")}
+
+    def answers(report):
+        return [[e["phrase"], e["slot"], e["answer"], len(e["answer_ids"]), e["recovery_method"], e["attempts"],
+                 [x["answer"] for x in e["attempt_log"] if x["result"] in ("unfinished", "unsafe", "empty")]] for e in report["entries"]]
+
+    text = SCENES["garden"]["prompt"] + " " + SCENES["market"]["prompt"]
+    resolve(first_marks(text, 1), 1)
+    for count in (1, 4, 5, 8, 16, 32, 51):
+        prompt = first_marks(text, count)
+        seeds = random_seeds("speed", 4)
+        for mode in ("anchored", "fixed_8"):
+            exp.clear_caches()
+            for use, seed in (("cold", seeds[0]), ("same seed", seeds[0]), *(("new seed", s) for s in seeds[1:])):
+                tokens, rep, cost = resolve(prompt, seed, mode)
+                save("speed", count=count, mode=mode, use=use, semantic_seed=seed, **cost, **short(rep))
+        _, s = timed(lambda: clip.encode_from_tokens_scheduled(tokens))
+        save("encode", count=count, seconds=s)
+    # The same answers after an empty cache, other seeds first, and an evicted pool.
+    prompt = SCENES["study"]["prompt"]
+    first = {seed: answers(resolve(prompt, seed)[1]) for seed in random_seeds("study", 4)}
+    exp.clear_caches()
+    small = exp.PoolCache(max_entries=1)
+    for seed in reversed(first):
+        got = answers(resolve(prompt, seed)[1])
+        cfg = exp.ExpandConfig(enabled=True, semantic_seed=seed, pool_mode="anchored")
+        evicted = answers(exp.resolve_and_tokenize(clip, prompt, cfg, pool_cache=small)[2].to_dict())
+        save("repeat", semantic_seed=seed, same=got == first[seed], same_evicted=evicted == first[seed])
+    # Names over many seeds for each scene.
+    for name, scene in SCENES.items():
+        for mode, seeds in (("anchored", [*scene["semantic_seeds"], *random_seeds(name, 10)]), ("fixed_8", range(8))):
+            for seed in seeds:
+                _, rep, cost = resolve(scene["prompt"], seed, mode)
+                save("names", scene=name, mode=mode, semantic_seed=seed, **cost, **short(rep), answers=answers(rep))
+
+
+def images(a, exp, nodes, clip, save, timed, clock, out):
+    """The pictures of the plan. All names are computed and stored before the first picture."""
+    import numpy as np
+    import torch
+    import comfy.sample
+    import comfy.sd
+    import comfy.utils
+    from PIL import Image
+
+    pictures = out / "images"
+    pictures.mkdir(exist_ok=True)
+    hf = exp._qwen_wrapper(clip.tokenizer)
+    prefix, suffix = exp.effective_template(clip.tokenizer)
+    encode = lambda ids: clip.encode_from_tokens_scheduled({exp.TOKENIZER_KEY: [[(int(t), 1.0) for t in ids]]})
+    conds = {}
+    for name, scene in SCENES.items():
+        text = scene["prompt"]
+        plain = first_marks(text, 0)
+        conds[name, "plain", None] = clip.encode_from_tokens_scheduled(clip.tokenize(plain))
+        for k, seed in enumerate(scene["semantic_seeds"]):
+            cfg = exp.ExpandConfig(enabled=True, semantic_seed=seed, pool_mode=PLAN["pool_mode"])
+            tokens, expanded, rep = exp.resolve_and_tokenize(clip, text, cfg)
+            conds[name, "all", k] = clip.encode_from_tokens_scheduled(tokens)
+            save("names", scene=name, arm="all", semantic_seed=seed, text=expanded, report=rep.to_dict())
+            if k == 0:
+                markers = exp.parse_markers(text).markers
+                chosen = [(e.raw_answer, e.answer_ids) if e.index < 4 and not e.falls_back else None for e in rep.entries]
+                ids, expanded, *_ = exp._splice_tokens_direct(hf, prefix, suffix, plain, markers, chosen)
+                conds[name, "first-four", 0] = encode(ids)
+                save("names", scene=name, arm="first-four", semantic_seed=seed, text=expanded, names=[c and c[0] for c in chosen])
+    (vae, turbo), s = timed(lambda: (
+        comfy.sd.VAE(sd=comfy.utils.load_torch_file(a.vae)), comfy.sd.load_diffusion_model(a.turbo)))
+    save("load", what="transformer and VAE", seconds=s)
+    width, height = PLAN["width"], PLAN["height"]
+    for d in PLAN["evaluation"]["image_seeds"]:
+        for arm, k in (("plain", None), ("all", 0), ("first-four", 0), ("all", 1)):
+            for name in SCENES:
+                c = conds[name, arm, k]
+                negative = [[torch.zeros_like(c[0][0]), {x: y for x, y in c[0][1].items() if x != "pooled_output"}]]
+                latent = comfy.sample.fix_empty_latent_channels(turbo, torch.zeros(1, 16, height // 8, width // 8))
+                noise = comfy.sample.prepare_noise(latent, d)
+                x, s = timed(lambda: comfy.sample.sample(turbo, noise, PLAN["steps"], 1.0, "euler", "simple", c, negative, latent,
+                                                         seed=d, disable_pbar=True))
+                pixels = vae.decode(x)
+                pixels = pixels.reshape(-1, *pixels.shape[-3:])[0]
+                file = f"{name}-{d}-{arm}{'' if k is None else k}.png"
+                Image.fromarray((pixels.float().cpu().numpy() * 255).clip(0, 255).round().astype(np.uint8)).save(pictures / file)
+                clock.images += 1
+                save("image", file=file, size=list(pixels.shape[:2]), scene=name, arm=arm, choice=k, diffusion_seed=d, seconds=s)
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("part", choices=("failures", "speed", "images"))
@@ -136,6 +237,10 @@ def main():
         save("load", what="encoder", seconds=[s, w], torch=torch.__version__)
         if a.part == "failures":
             failures(exp, clip, save, timed)
+        elif a.part == "speed":
+            speed(exp, clip, save, timed)
+        else:
+            images(a, exp, nodes, clip, save, timed, clock, out)
     save("done")
     clock.close("complete")
     print("complete", clock.seconds(), "s on the host clock,", clock.images, "images")

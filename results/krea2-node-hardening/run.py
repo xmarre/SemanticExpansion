@@ -47,8 +47,12 @@ class HostClock:
         self.first = self.last = None
         self.seen = time.monotonic()
         self.images = 0
-        self.proc = subprocess.Popen(["powershell.exe", "-NoProfile", "-Command", TICK], stdout=subprocess.PIPE,
-                                     stdin=subprocess.DEVNULL, text=True)
+        pipes = {"stdout": subprocess.PIPE, "stdin": subprocess.DEVNULL, "text": True}
+        ticker = ["-NoProfile", "-Command", TICK]
+        try:
+            self.proc = subprocess.Popen(["powershell.exe", *ticker], **pipes)
+        except OSError:  # WSL without its registration for Windows programs: name the loader and the full path
+            self.proc = subprocess.Popen(["/init", "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe", *ticker], **pipes)
         atexit.register(self.proc.kill)
         threading.Thread(target=self._read, daemon=True).start()
         start = time.monotonic()
