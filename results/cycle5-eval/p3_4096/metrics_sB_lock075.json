@@ -4,7 +4,7 @@
     "scene": "sB",
     "seed": 5501,
     "lock": 0.75,
-    "file": "/home/toor/semantic-expansion-runs/cycle5-eval/p3_4096_sP/sB4k_d5501_C_sa2048_lock075.png",
+    "file": "~/semantic-expansion-runs/cycle5-eval/p3_4096_sP/sB4k_d5501_C_sa2048_lock075.png",
     "stage_aware": "min_area_drop_stage",
     "restart_noise": "coupled",
     "planner_shape": [

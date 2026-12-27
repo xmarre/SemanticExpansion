@@ -1,9 +1,10 @@
 """Frozen leak-free evaluation of Stage A (encoder-only candidate validity signals)."""
+import os
 import json, math, pathlib, re
 from collections import Counter, defaultdict
 import numpy as np
 
-RUNS = pathlib.Path('/home/toor/semantic-expansion-runs')
+RUNS = pathlib.Path(os.path.expanduser('~/semantic-expansion-runs'))
 SE = RUNS / 'se-pr5' / 'results'
 SC = RUNS / 'cycle3-eval' / 'stage_a_scores.jsonl'
 

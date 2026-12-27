@@ -16,10 +16,10 @@ ComfyUI integration reference: `semantic_expansion/comfyui_ref/` (`tests/test_co
 
 - `key.sha256`: `24e475592ab0579ee83fbd565f2574e70de6892d4b03050c5f6fe40b96cf6e86`
 - Blind export zip (`export/krea2-phrase-isolation-blind.zip`, sha256): `874917e4f912accb9c04acdadb4d6469f0629995ef9ddf1ae257dff81ffa649b`
-- WSL run dir (54 original PNGs + logs): `/home/toor/semantic-expansion-runs/phrase-isolation/runs/krea2-phrase-isolation.turbo`
-- WSL clean checkout used for exact `code_commit`: `/home/toor/semantic-expansion-runs/phrase-isolation/checkout`
+- WSL run dir (54 original PNGs + logs): `~/semantic-expansion-runs/phrase-isolation/runs/krea2-phrase-isolation.turbo`
+- WSL clean checkout used for exact `code_commit`: `~/semantic-expansion-runs/phrase-isolation/checkout`
 - Attempt 1 (PowerShell locale comma in `--started`, `argparse` exit 2 before `torch` import): `0.0 s` GPU (`3.6 s` host wall)
-- Attempt 2 (`gitdir:` Windows path inside WSL failed `manifest()` after model load; archived at `/home/toor/semantic-expansion-runs/phrase-isolation/attempt1-gitdir-error`): `25.4 s` WSL wall (`25.2 s` Windows wall)
+- Attempt 2 (`gitdir:` Windows path inside WSL failed `manifest()` after model load; archived at `~/semantic-expansion-runs/phrase-isolation/attempt1-gitdir-error`): `25.4 s` WSL wall (`25.2 s` Windows wall)
 - Attempt 3 (completed `54/54` images): `395.6 s` WSL wall (`395.5 s` Windows wall)
 - **Cumulative GPU wall-clock:** **`421.0 s` / `600 s` authorized** (`179.0 s` remaining unused; no Raw GPU work executed).
 

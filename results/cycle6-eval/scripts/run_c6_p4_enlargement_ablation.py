@@ -12,6 +12,7 @@ the vertical triple-bar 'HARBOR' ghosting & gt8=0.261 ringing WITHOUT raising lo
 """
 from __future__ import annotations
 
+import os
 import importlib
 import json
 import sys
@@ -25,15 +26,15 @@ import torch
 import torch.nn.functional as F
 from PIL import Image
 
-COMFY_ROOT = Path("/home/toor/ComfyUI")
-NODE_ROOT = Path("/home/toor/semantic-expansion-runs/slrd-planner-worktree")
-OUT_DIR = Path("/home/toor/semantic-expansion-runs/cycle6-eval/p1_enlargement")
-CACHE_PATH = Path("/home/toor/semantic-expansion-runs/cycle6-eval/cache/sB_d5501_euler_planner.pt")
-TICK_FILE = Path("/mnt/c/Users/marre/.gemini/antigravity/brain/3b41a441-36f9-4898-9617-be946cabab3a/scratch/host_tick.txt")
+COMFY_ROOT = Path(os.path.expanduser("~/ComfyUI"))
+NODE_ROOT = Path(os.path.expanduser("~/semantic-expansion-runs/slrd-planner-worktree"))
+OUT_DIR = Path(os.path.expanduser("~/semantic-expansion-runs/cycle6-eval/p1_enlargement"))
+CACHE_PATH = Path(os.path.expanduser("~/semantic-expansion-runs/cycle6-eval/cache/sB_d5501_euler_planner.pt"))
+TICK_FILE = Path(os.environ.get("SE_ARTIFACTS", "artifacts") + "/scratch/host_tick.txt")
 
-ENCODER_PATH = "/home/toor/ComfyUI/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors"
-TURBO_PATH = "/home/toor/ComfyUI/models/unet/krea2_turbo_bf16.safetensors"
-VAE_PATH = "/home/toor/ComfyUI/models/vae/qwen_image_vae.safetensors"
+ENCODER_PATH = os.path.expanduser("~/ComfyUI/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors")
+TURBO_PATH = os.path.expanduser("~/ComfyUI/models/unet/krea2_turbo_bf16.safetensors")
+VAE_PATH = os.path.expanduser("~/ComfyUI/models/vae/qwen_image_vae.safetensors")
 
 HOST_LIMIT_S = 290.0
 

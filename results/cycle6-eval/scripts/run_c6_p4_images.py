@@ -6,6 +6,7 @@ Also builds a blind shuffled archive (u_00..u_17) with key kept strictly in WSL 
 """
 from __future__ import annotations
 
+import os
 import atexit
 import importlib
 import json
@@ -22,20 +23,20 @@ import numpy as np
 import torch
 from PIL import Image, ImageDraw
 
-COMFY_ROOT = Path("/home/toor/ComfyUI")
-NODE_ROOT = Path("/home/toor/semantic-expansion-runs/slrd-stack-test")
-C5_P1 = Path("/home/toor/semantic-expansion-runs/cycle5-eval/p1_encoder/p1_comparison.jsonl")
-OUT_DIR = Path("/home/toor/semantic-expansion-runs/cycle6-eval/p4_unchanged")
-WIN_BLIND = Path("/mnt/c/Users/marre/.gemini/antigravity/brain/3b41a441-36f9-4898-9617-be946cabab3a/scratch/c6_p4_blind")
+COMFY_ROOT = Path(os.path.expanduser("~/ComfyUI"))
+NODE_ROOT = Path(os.path.expanduser("~/semantic-expansion-runs/slrd-stack-test"))
+C5_P1 = Path(os.path.expanduser("~/semantic-expansion-runs/cycle5-eval/p1_encoder/p1_comparison.jsonl"))
+OUT_DIR = Path(os.path.expanduser("~/semantic-expansion-runs/cycle6-eval/p4_unchanged"))
+WIN_BLIND = Path(os.environ.get("SE_ARTIFACTS", "artifacts") + "/scratch/c6_p4_blind")
 
-ENCODER_PATH = "/home/toor/ComfyUI/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors"
-TURBO_PATH = "/home/toor/ComfyUI/models/unet/krea2_turbo_bf16.safetensors"
-VAE_PATH = "/home/toor/ComfyUI/models/vae/qwen_image_vae.safetensors"
+ENCODER_PATH = os.path.expanduser("~/ComfyUI/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors")
+TURBO_PATH = os.path.expanduser("~/ComfyUI/models/unet/krea2_turbo_bf16.safetensors")
+VAE_PATH = os.path.expanduser("~/ComfyUI/models/vae/qwen_image_vae.safetensors")
 
 NEED_PIDS = {3, 5, 7, 8}
 HOST_LIMIT_S = 210.0
 MAX_IMAGES = 18
-TICK_FILE = Path("/mnt/c/Users/marre/.gemini/antigravity/brain/3b41a441-36f9-4898-9617-be946cabab3a/scratch/host_tick.txt")
+TICK_FILE = Path(os.environ.get("SE_ARTIFACTS", "artifacts") + "/scratch/host_tick.txt")
 
 
 class HostClock:

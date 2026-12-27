@@ -11,6 +11,7 @@ Measures:
 """
 from __future__ import annotations
 
+import os
 import json
 import sys
 from pathlib import Path
@@ -18,7 +19,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-SE_2048 = Path("/home/toor/semantic-expansion-runs/se-pr5/results/scale-locked-2048")
+SE_2048 = Path(os.path.expanduser("~/semantic-expansion-runs/se-pr5/results/scale-locked-2048"))
 sys.path.insert(0, str(SE_2048))
 import grid_measure as gm
 
@@ -102,8 +103,8 @@ def halo_ring_energy(img_path: Path, planner_path: Path, resize_planner: tuple[i
 
 
 def validate_on_c5():
-    P3P = Path("/home/toor/semantic-expansion-runs/cycle5-eval/p3_4096_probe")
-    P3S = Path("/home/toor/semantic-expansion-runs/cycle5-eval/p3_4096_sP")
+    P3P = Path(os.path.expanduser("~/semantic-expansion-runs/cycle5-eval/p3_4096_probe"))
+    P3S = Path(os.path.expanduser("~/semantic-expansion-runs/cycle5-eval/p3_4096_sP"))
     sign_box = (563, 2012, 1075, 2524)
     tower_box = (1700, 750, 2212, 1262)
     pl = P3P / "planner_sB4k_d5501_C_sa2048.png"

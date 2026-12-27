@@ -1,8 +1,8 @@
 [
   {
     "id": "sB4k_d5501_A_coup",
-    "file": "/home/toor/semantic-expansion-runs/cycle5-eval/p3_4096_probe/sB4k_d5501_A_coup.png",
-    "planner_file": "/home/toor/semantic-expansion-runs/cycle5-eval/p3_4096_probe/planner_sB4k_d5501_A_coup.png",
+    "file": "~/semantic-expansion-runs/cycle5-eval/p3_4096_probe/sB4k_d5501_A_coup.png",
+    "planner_file": "~/semantic-expansion-runs/cycle5-eval/p3_4096_probe/planner_sB4k_d5501_A_coup.png",
     "stage_aware": "off",
     "restart_noise": "coupled",
     "planner_shape": [
@@ -38,8 +38,8 @@
   },
   {
     "id": "sB4k_d5501_B_indep",
-    "file": "/home/toor/semantic-expansion-runs/cycle5-eval/p3_4096_probe/sB4k_d5501_B_indep.png",
-    "planner_file": "/home/toor/semantic-expansion-runs/cycle5-eval/p3_4096_probe/planner_sB4k_d5501_B_indep.png",
+    "file": "~/semantic-expansion-runs/cycle5-eval/p3_4096_probe/sB4k_d5501_B_indep.png",
+    "planner_file": "~/semantic-expansion-runs/cycle5-eval/p3_4096_probe/planner_sB4k_d5501_B_indep.png",
     "stage_aware": "off",
     "restart_noise": "independent",
     "planner_shape": [
@@ -75,8 +75,8 @@
   },
   {
     "id": "sB4k_d5501_C_sa2048",
-    "file": "/home/toor/semantic-expansion-runs/cycle5-eval/p3_4096_probe/sB4k_d5501_C_sa2048.png",
-    "planner_file": "/home/toor/semantic-expansion-runs/cycle5-eval/p3_4096_probe/planner_sB4k_d5501_C_sa2048.png",
+    "file": "~/semantic-expansion-runs/cycle5-eval/p3_4096_probe/sB4k_d5501_C_sa2048.png",
+    "planner_file": "~/semantic-expansion-runs/cycle5-eval/p3_4096_probe/planner_sB4k_d5501_C_sa2048.png",
     "stage_aware": "min_area_drop_stage",
     "restart_noise": "coupled",
     "planner_shape": [

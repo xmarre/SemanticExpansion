@@ -1,11 +1,12 @@
 """Cycle-6 Priority 4 exact 80-draw joint-kind difference & baseline-relative per-condition breakdown."""
+import os
 import json
 from collections import Counter
 from pathlib import Path
 
-P1I = Path("/home/toor/semantic-expansion-runs/cycle5-eval/p1_images")
-P4U = Path("/home/toor/semantic-expansion-runs/cycle6-eval/p4_unchanged")
-WIN = Path("/mnt/c/Users/marre/.gemini/antigravity/brain/3b41a441-36f9-4898-9617-be946cabab3a/scratch")
+P1I = Path(os.path.expanduser("~/semantic-expansion-runs/cycle5-eval/p1_images"))
+P4U = Path(os.path.expanduser("~/semantic-expansion-runs/cycle6-eval/p4_unchanged"))
+WIN = Path(os.environ.get("SE_ARTIFACTS", "artifacts") + "/scratch")
 
 c5_key = json.loads((P1I / "blind_key.json").read_text("utf-8"))
 c5_la = json.loads((P1I / "pass1_labels_a.json").read_text("utf-8"))

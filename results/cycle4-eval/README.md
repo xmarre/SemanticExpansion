@@ -83,7 +83,7 @@ Fixed on SLRD PR #35 in **`451fe5b`** with targeted regression tests (`test_repe
 
 Corrected `results/cycle3-eval/README.md` with exact aspect-preserving aligned planners (`2048²`: `992² -> 1024²`; `2496x1664`: `1216x816 -> 1248x832`; `1664x2496`: `816x1216 -> 832x1248`; `4096²`: `992²` 3 stg -> `1024²` 2 stg).
 
-Audit of all 27 Krea 2 workflows in `/home/toor/ComfyUI/user/default/workflows/` (18 unique `(target, pmp, max_stage_upscale, lock)` configs; real outputs are `14–30 MP`, `steps=12`, `pmp ∈ {1.3, 2.0, 3.0, 3.5, 4.0}`, `U ∈ {3, 4, 5}`):
+Audit of all 27 Krea 2 workflows in `~/ComfyUI/user/default/workflows/` (18 unique `(target, pmp, max_stage_upscale, lock)` configs; real outputs are `14–30 MP`, `steps=12`, `pmp ∈ {1.3, 2.0, 3.0, 3.5, 4.0}`, `U ∈ {3, 4, 5}`):
 - 2 already 1 stage; 9 need `>+50%` planner area to drop a stage.
 - **6 of 16 multi-stage configs (38%) drop an entire refinement stage within `+20%` planner area** (est. `−12.7%` to `−16.9%` compute):
   - `ComfyUI_42311` (`3552x5328`, `pmp=2.0`, `U=3`, 3 stg) -> `1184x1776` (`+5.6%`, 2 stg, est. `−16.9%`).

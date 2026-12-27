@@ -12,6 +12,7 @@ Does NOT touch any of the 25 reserved research categories.
 """
 from __future__ import annotations
 
+import os
 import atexit
 import importlib
 import json
@@ -26,11 +27,11 @@ from pathlib import Path
 import numpy as np
 import torch
 
-COMFY_ROOT = Path("/home/toor/ComfyUI")
-NODE_ROOT = Path("/home/toor/semantic-expansion-runs/slrd-stack-test")
-S4_RAW = Path("/home/toor/semantic-expansion-runs/se-pr5/results/cycle4-eval/stage1_raw.jsonl")
-OUT_DIR = Path("/home/toor/semantic-expansion-runs/cycle5-eval/p1_encoder")
-ENCODER_PATH = "/home/toor/ComfyUI/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors"
+COMFY_ROOT = Path(os.path.expanduser("~/ComfyUI"))
+NODE_ROOT = Path(os.path.expanduser("~/semantic-expansion-runs/slrd-stack-test"))
+S4_RAW = Path(os.path.expanduser("~/semantic-expansion-runs/se-pr5/results/cycle4-eval/stage1_raw.jsonl"))
+OUT_DIR = Path(os.path.expanduser("~/semantic-expansion-runs/cycle5-eval/p1_encoder"))
+ENCODER_PATH = os.path.expanduser("~/ComfyUI/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors")
 
 HOST_LIMIT_S = 540.0
 TICK = (

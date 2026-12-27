@@ -1,13 +1,14 @@
 """Evaluate Cycle-6 Batch 4 enlargement ablation and build 1:1 HARBOR + tower crop sheet."""
+import os
 import json, sys
 from pathlib import Path
 from PIL import Image, ImageDraw
-sys.path.insert(0, "/mnt/c/Users/marre/.gemini/antigravity/brain/3b41a441-36f9-4898-9617-be946cabab3a/scratch")
+sys.path.insert(0, os.environ.get("SE_ARTIFACTS", "artifacts") + "/scratch")
 import eval_c6_4k as e
 
-OUT = Path("/home/toor/semantic-expansion-runs/cycle6-eval/p1_enlargement")
-P1 = Path("/home/toor/semantic-expansion-runs/cycle6-eval/p1_isolation")
-ART = Path("/mnt/c/Users/marre/.gemini/antigravity/brain/3b41a441-36f9-4898-9617-be946cabab3a")
+OUT = Path(os.path.expanduser("~/semantic-expansion-runs/cycle6-eval/p1_enlargement"))
+P1 = Path(os.path.expanduser("~/semantic-expansion-runs/cycle6-eval/p1_isolation"))
+ART = Path(os.environ.get("SE_ARTIFACTS", "artifacts"))
 
 rows = [json.loads(l) for l in (OUT / "results.jsonl").read_text("utf-8").splitlines() if l.strip()]
 # Add clean060_pre and A_060_3 for direct comparison

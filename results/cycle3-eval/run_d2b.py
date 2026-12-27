@@ -1,15 +1,16 @@
 """D2b (4 Turbo images, hard host limit 180 s): 1.05 MP single-stage (1024->2048) with steps=12, lock=0.60 (release 0.513)."""
+import os
 import atexit, importlib, json, subprocess, sys, threading, time, types
 from pathlib import Path
 import numpy as np, torch
 from PIL import Image
 
-COMFY_ROOT = Path("/home/toor/ComfyUI")
-NODE_ROOT = Path("/home/toor/semantic-expansion-runs/slrd-stack-test")
-OUT_DIR = Path("/home/toor/semantic-expansion-runs/cycle3-eval/stage_d2b")
-ENCODER_PATH = "/home/toor/ComfyUI/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors"
-TURBO_PATH = "/home/toor/ComfyUI/models/unet/krea2_turbo_bf16.safetensors"
-VAE_PATH = "/home/toor/ComfyUI/models/vae/qwen_image_vae.safetensors"
+COMFY_ROOT = Path(os.path.expanduser("~/ComfyUI"))
+NODE_ROOT = Path(os.path.expanduser("~/semantic-expansion-runs/slrd-stack-test"))
+OUT_DIR = Path(os.path.expanduser("~/semantic-expansion-runs/cycle3-eval/stage_d2b"))
+ENCODER_PATH = os.path.expanduser("~/ComfyUI/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors")
+TURBO_PATH = os.path.expanduser("~/ComfyUI/models/unet/krea2_turbo_bf16.safetensors")
+VAE_PATH = os.path.expanduser("~/ComfyUI/models/vae/qwen_image_vae.safetensors")
 TICK = "$ErrorActionPreference='Stop'; for($i=0;$i -lt 600;$i++){[Console]::Out.WriteLine([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()); [Console]::Out.Flush(); Start-Sleep -Milliseconds 500}"
 
 class HostClock:

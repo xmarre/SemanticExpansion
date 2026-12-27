@@ -1,13 +1,14 @@
 """Metrics + native 1:1 crop sheets for Cycle-5 4096x4096 images (sB probe + lock=0.75 + sP)."""
+import os
 import json, pathlib, sys
 import numpy as np
 from PIL import Image, ImageDraw
 
-SE_2048 = pathlib.Path('/home/toor/semantic-expansion-runs/se-pr5/results/scale-locked-2048')
+SE_2048 = pathlib.Path(os.path.expanduser('~/semantic-expansion-runs/se-pr5/results/scale-locked-2048'))
 sys.path.insert(0, str(SE_2048))
 import grid_measure as gm
 
-ART = pathlib.Path('/mnt/c/Users/marre/.gemini/antigravity/brain/3b41a441-36f9-4898-9617-be946cabab3a')
+ART = pathlib.Path(os.environ.get('SE_ARTIFACTS', 'artifacts'))
 
 
 def edge_map(arr_gray: np.ndarray) -> np.ndarray:
@@ -72,8 +73,8 @@ def save_sheet(out: list[dict], out_path: pathlib.Path, out_jpg: str, crops: lis
     print("Saved", out_path)
 
 
-probe_dir = pathlib.Path('/home/toor/semantic-expansion-runs/cycle5-eval/p3_4096_probe')
-sp_dir = pathlib.Path('/home/toor/semantic-expansion-runs/cycle5-eval/p3_4096_sP')
+probe_dir = pathlib.Path(os.path.expanduser('~/semantic-expansion-runs/cycle5-eval/p3_4096_probe'))
+sp_dir = pathlib.Path(os.path.expanduser('~/semantic-expansion-runs/cycle5-eval/p3_4096_sP'))
 
 sb_rows = []
 if (probe_dir / 'probe.jsonl').exists():

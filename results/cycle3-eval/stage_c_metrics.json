@@ -1,7 +1,7 @@
 [
   {
     "id": "s0_d2201_coup_22_old",
-    "file": "/home/toor/semantic-expansion-runs/pr35-hardening/out/images/s0-d1-plain-2048.png",
+    "file": "~/semantic-expansion-runs/pr35-hardening/out/images/s0-d1-plain-2048.png",
     "scene": "s0",
     "seed": 2201,
     "planner_mp": 1.0,
@@ -20,7 +20,7 @@
   },
   {
     "id": "s0_d2201_coup_33_old",
-    "file": "/home/toor/semantic-expansion-runs/pr35-hardening/out/anchored/images/large1.png",
+    "file": "~/semantic-expansion-runs/pr35-hardening/out/anchored/images/large1.png",
     "scene": "s0",
     "seed": 2201,
     "planner_mp": 1.0,
@@ -39,7 +39,7 @@
   },
   {
     "id": "s0_d2201_coup_44_old",
-    "file": "/home/toor/semantic-expansion-runs/pr35-hardening/out/anchored/images/large2.png",
+    "file": "~/semantic-expansion-runs/pr35-hardening/out/anchored/images/large2.png",
     "scene": "s0",
     "seed": 2201,
     "planner_mp": 1.0,
@@ -58,7 +58,7 @@
   },
   {
     "id": "s0_d2201_indep_22_old",
-    "file": "/home/toor/semantic-expansion-runs/pr35-hardening/out/anchored/images/large4.png",
+    "file": "~/semantic-expansion-runs/pr35-hardening/out/anchored/images/large4.png",
     "scene": "s0",
     "seed": 2201,
     "planner_mp": 1.0,
@@ -77,7 +77,7 @@
   },
   {
     "id": "s0_d2201_066_33_old",
-    "file": "/home/toor/semantic-expansion-runs/pr35-hardening/out/anchored/images/large3.png",
+    "file": "~/semantic-expansion-runs/pr35-hardening/out/anchored/images/large3.png",
     "scene": "s0",
     "seed": 2201,
     "planner_mp": 1.0,
@@ -96,7 +96,7 @@
   },
   {
     "id": "s0_d2201_105mp_2_old",
-    "file": "/home/toor/semantic-expansion-runs/pr35-hardening/out/anchored/images/large6.png",
+    "file": "~/semantic-expansion-runs/pr35-hardening/out/anchored/images/large6.png",
     "scene": "s0",
     "seed": 2201,
     "planner_mp": 1.05,
@@ -115,7 +115,7 @@
   },
   {
     "id": "s0_d2201_indep_33",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2201_indep_33.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2201_indep_33.png",
     "scene": "s0",
     "seed": 2201,
     "planner_mp": 1.0,
@@ -146,7 +146,7 @@
   },
   {
     "id": "s0_d2201_indep_44",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2201_indep_44.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2201_indep_44.png",
     "scene": "s0",
     "seed": 2201,
     "planner_mp": 1.0,
@@ -177,7 +177,7 @@
   },
   {
     "id": "s0_d2201_white_22",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2201_white_22.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2201_white_22.png",
     "scene": "s0",
     "seed": 2201,
     "planner_mp": 1.0,
@@ -208,7 +208,7 @@
   },
   {
     "id": "s0_d2201_white_44",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2201_white_44.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2201_white_44.png",
     "scene": "s0",
     "seed": 2201,
     "planner_mp": 1.0,
@@ -239,7 +239,7 @@
   },
   {
     "id": "s0_d2202_coup_22",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2202_coup_22.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2202_coup_22.png",
     "scene": "s0",
     "seed": 2202,
     "planner_mp": 1.0,
@@ -270,7 +270,7 @@
   },
   {
     "id": "s0_d2202_coup_44",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2202_coup_44.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2202_coup_44.png",
     "scene": "s0",
     "seed": 2202,
     "planner_mp": 1.0,
@@ -301,7 +301,7 @@
   },
   {
     "id": "s0_d2202_indep_22",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2202_indep_22.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2202_indep_22.png",
     "scene": "s0",
     "seed": 2202,
     "planner_mp": 1.0,
@@ -332,7 +332,7 @@
   },
   {
     "id": "s0_d2202_indep_33",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2202_indep_33.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2202_indep_33.png",
     "scene": "s0",
     "seed": 2202,
     "planner_mp": 1.0,
@@ -363,7 +363,7 @@
   },
   {
     "id": "s0_d2202_indep_44",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2202_indep_44.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2202_indep_44.png",
     "scene": "s0",
     "seed": 2202,
     "planner_mp": 1.0,
@@ -394,7 +394,7 @@
   },
   {
     "id": "s0_d2202_105mp_2",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2202_105mp_2.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2202_105mp_2.png",
     "scene": "s0",
     "seed": 2202,
     "planner_mp": 1.05,
@@ -425,7 +425,7 @@
   },
   {
     "id": "s0_d2202_066_33",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2202_066_33.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/s0_d2202_066_33.png",
     "scene": "s0",
     "seed": 2202,
     "planner_mp": 1.0,
@@ -456,7 +456,7 @@
   },
   {
     "id": "sG_d2201_coup_22",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2201_coup_22.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2201_coup_22.png",
     "scene": "sG",
     "seed": 2201,
     "planner_mp": 1.0,
@@ -487,7 +487,7 @@
   },
   {
     "id": "sG_d2201_coup_44",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2201_coup_44.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2201_coup_44.png",
     "scene": "sG",
     "seed": 2201,
     "planner_mp": 1.0,
@@ -518,7 +518,7 @@
   },
   {
     "id": "sG_d2201_indep_22",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2201_indep_22.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2201_indep_22.png",
     "scene": "sG",
     "seed": 2201,
     "planner_mp": 1.0,
@@ -549,7 +549,7 @@
   },
   {
     "id": "sG_d2201_indep_33",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2201_indep_33.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2201_indep_33.png",
     "scene": "sG",
     "seed": 2201,
     "planner_mp": 1.0,
@@ -580,7 +580,7 @@
   },
   {
     "id": "sG_d2201_indep_44",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2201_indep_44.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2201_indep_44.png",
     "scene": "sG",
     "seed": 2201,
     "planner_mp": 1.0,
@@ -611,7 +611,7 @@
   },
   {
     "id": "sG_d2201_white_44",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2201_white_44.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2201_white_44.png",
     "scene": "sG",
     "seed": 2201,
     "planner_mp": 1.0,
@@ -642,7 +642,7 @@
   },
   {
     "id": "sG_d2201_105mp_2",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2201_105mp_2.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2201_105mp_2.png",
     "scene": "sG",
     "seed": 2201,
     "planner_mp": 1.05,
@@ -673,7 +673,7 @@
   },
   {
     "id": "sG_d2201_066_33",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2201_066_33.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2201_066_33.png",
     "scene": "sG",
     "seed": 2201,
     "planner_mp": 1.0,
@@ -704,7 +704,7 @@
   },
   {
     "id": "sG_d2202_coup_44",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2202_coup_44.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2202_coup_44.png",
     "scene": "sG",
     "seed": 2202,
     "planner_mp": 1.0,
@@ -735,7 +735,7 @@
   },
   {
     "id": "sG_d2202_indep_22",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2202_indep_22.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2202_indep_22.png",
     "scene": "sG",
     "seed": 2202,
     "planner_mp": 1.0,
@@ -766,7 +766,7 @@
   },
   {
     "id": "sG_d2202_indep_44",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2202_indep_44.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2202_indep_44.png",
     "scene": "sG",
     "seed": 2202,
     "planner_mp": 1.0,
@@ -797,7 +797,7 @@
   },
   {
     "id": "sG_d2202_105mp_2",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2202_105mp_2.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2202_105mp_2.png",
     "scene": "sG",
     "seed": 2202,
     "planner_mp": 1.05,
@@ -828,7 +828,7 @@
   },
   {
     "id": "sG_d2202_066_33",
-    "file": "/home/toor/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2202_066_33.png",
+    "file": "~/semantic-expansion-runs/cycle3-eval/stage_c/sG_d2202_066_33.png",
     "scene": "sG",
     "seed": 2202,
     "planner_mp": 1.0,

@@ -1,13 +1,14 @@
+import os
 import json, pathlib, sys
 import numpy as np
 from PIL import Image, ImageDraw
-SE_2048 = pathlib.Path('/home/toor/semantic-expansion-runs/se-pr5/results/scale-locked-2048')
+SE_2048 = pathlib.Path(os.path.expanduser('~/semantic-expansion-runs/se-pr5/results/scale-locked-2048'))
 sys.path.insert(0, str(SE_2048))
 import grid_measure as gm
-C_DIR = pathlib.Path('/home/toor/semantic-expansion-runs/cycle3-eval/stage_c')
-D2B = pathlib.Path('/home/toor/semantic-expansion-runs/cycle3-eval/stage_d2b')
-OLD_ANCH = pathlib.Path('/home/toor/semantic-expansion-runs/pr35-hardening/out/anchored/images')
-ART = pathlib.Path('/mnt/c/Users/marre/.gemini/antigravity/brain/3b41a441-36f9-4898-9617-be946cabab3a')
+C_DIR = pathlib.Path(os.path.expanduser('~/semantic-expansion-runs/cycle3-eval/stage_c'))
+D2B = pathlib.Path(os.path.expanduser('~/semantic-expansion-runs/cycle3-eval/stage_d2b'))
+OLD_ANCH = pathlib.Path(os.path.expanduser('~/semantic-expansion-runs/pr35-hardening/out/anchored/images'))
+ART = pathlib.Path(os.environ.get('SE_ARTIFACTS', 'artifacts'))
 
 def edge_map(a):
     gx = np.zeros_like(a); gy = np.zeros_like(a)

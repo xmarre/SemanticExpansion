@@ -2,13 +2,14 @@
 across 10 original prompts (p0..p9) + 10 fresh prompts (p10..p19: 6 open, 2 restrictive, 2 multi-marker)
 using TWO independent blind raters per part.
 """
+import os
 import json, math, re
 from collections import Counter
 from pathlib import Path
 import numpy as np
 
-P1 = Path("/home/toor/semantic-expansion-runs/cycle5-eval/p1_encoder")
-WIN = Path("/mnt/c/Users/marre/.gemini/antigravity/brain/3b41a441-36f9-4898-9617-be946cabab3a/scratch")
+P1 = Path(os.path.expanduser("~/semantic-expansion-runs/cycle5-eval/p1_encoder"))
+WIN = Path(os.environ.get("SE_ARTIFACTS", "artifacts") + "/scratch")
 
 def norm(t):
     t = re.sub("['\u2019]", "", t.lower())

@@ -1,9 +1,10 @@
+import os
 import json, pathlib
 from collections import Counter
 import numpy as np
 
-D_DIR = pathlib.Path('/home/toor/semantic-expansion-runs/cycle3-eval/stage_d')
-WIN = pathlib.Path('/mnt/c/Users/marre/.gemini/antigravity/brain/3b41a441-36f9-4898-9617-be946cabab3a/scratch')
+D_DIR = pathlib.Path(os.path.expanduser('~/semantic-expansion-runs/cycle3-eval/stage_d'))
+WIN = pathlib.Path(os.environ.get('SE_ARTIFACTS', 'artifacts') + '/scratch')
 la = json.loads((WIN / 'd1_labels_a.json').read_text())
 lb = json.loads((WIN / 'd1_labels_b.json').read_text())
 # Freeze copies into run dir

@@ -1,15 +1,16 @@
 """Score Cycle-4 Stage 2 Pass-1 (+ optional Pass-2) blind image labels vs blind_key.json
 and build a paired raw_anc vs rej_cm0 comparison sheet.
 """
+import os
 import json
 from collections import Counter
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-S2 = Path("/home/toor/semantic-expansion-runs/cycle4-eval/stage2")
-WIN = Path("/mnt/c/Users/marre/.gemini/antigravity/brain/3b41a441-36f9-4898-9617-be946cabab3a/scratch")
-ART = Path("/mnt/c/Users/marre/.gemini/antigravity/brain/3b41a441-36f9-4898-9617-be946cabab3a")
+S2 = Path(os.path.expanduser("~/semantic-expansion-runs/cycle4-eval/stage2"))
+WIN = Path(os.environ.get("SE_ARTIFACTS", "artifacts") + "/scratch")
+ART = Path(os.environ.get("SE_ARTIFACTS", "artifacts"))
 
 key = json.loads((S2 / "blind_key.json").read_text("utf-8"))
 by_bid = {r["blind_id"]: r for r in key}

@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import os
 import json
 import sys
 from pathlib import Path
@@ -13,11 +14,11 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-SE_2048 = Path("/home/toor/semantic-expansion-runs/se-pr5/results/scale-locked-2048")
+SE_2048 = Path(os.path.expanduser("~/semantic-expansion-runs/se-pr5/results/scale-locked-2048"))
 sys.path.insert(0, str(SE_2048))
 import grid_measure as gm
 
-ART = Path("/mnt/c/Users/marre/.gemini/antigravity/brain/3b41a441-36f9-4898-9617-be946cabab3a")
+ART = Path(os.environ.get("SE_ARTIFACTS", "artifacts"))
 SIGN_BOX = (563, 2012, 1075, 2524)
 TOWER_BOX = (1700, 750, 2212, 1262)
 
@@ -108,9 +109,9 @@ def make_sheet(items: list[tuple[str, Path, tuple[int, int] | None, str]], out_p
 
 
 def run_eval(which: str = "all"):
-    C5P = Path("/home/toor/semantic-expansion-runs/cycle5-eval/p3_4096_probe")
-    C6P1 = Path("/home/toor/semantic-expansion-runs/cycle6-eval/p1_isolation")
-    C6P2 = Path("/home/toor/semantic-expansion-runs/cycle6-eval/p2_pece")
+    C5P = Path(os.path.expanduser("~/semantic-expansion-runs/cycle5-eval/p3_4096_probe"))
+    C6P1 = Path(os.path.expanduser("~/semantic-expansion-runs/cycle6-eval/p1_isolation"))
+    C6P2 = Path(os.path.expanduser("~/semantic-expansion-runs/cycle6-eval/p2_pece"))
 
     entries = []
     if which in ("p1", "all") and (C6P1 / "results.jsonl").exists():

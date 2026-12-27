@@ -2,16 +2,17 @@
 AND compute FULL 80-draw production Arm A (off) vs Arm C (member_check=True) endpoint
 (remember: the 48/80 draws where A==C are pixel-identical!).
 """
+import os
 import json
 from collections import Counter
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-P1I = Path("/home/toor/semantic-expansion-runs/cycle5-eval/p1_images")
-P1E = Path("/home/toor/semantic-expansion-runs/cycle5-eval/p1_encoder/p1_comparison.jsonl")
-WIN = Path("/mnt/c/Users/marre/.gemini/antigravity/brain/3b41a441-36f9-4898-9617-be946cabab3a/scratch")
-ART = Path("/mnt/c/Users/marre/.gemini/antigravity/brain/3b41a441-36f9-4898-9617-be946cabab3a")
+P1I = Path(os.path.expanduser("~/semantic-expansion-runs/cycle5-eval/p1_images"))
+P1E = Path(os.path.expanduser("~/semantic-expansion-runs/cycle5-eval/p1_encoder/p1_comparison.jsonl"))
+WIN = Path(os.environ.get("SE_ARTIFACTS", "artifacts") + "/scratch")
+ART = Path(os.environ.get("SE_ARTIFACTS", "artifacts"))
 
 key = json.loads((P1I / "blind_key.json").read_text("utf-8"))
 la = json.loads((WIN / "c5_p1_img_pass1_a.json").read_text("utf-8"))

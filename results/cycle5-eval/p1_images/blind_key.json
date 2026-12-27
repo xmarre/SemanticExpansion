@@ -36,7 +36,7 @@
       62037
     ],
     "score": -11.0,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_11.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_11.png",
     "blind_id": "img_01",
     "reused": true,
     "seconds": 0.0
@@ -101,7 +101,7 @@
       14164
     ],
     "score": -1.0,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_03.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_03.png",
     "blind_id": "img_04",
     "reused": true,
     "seconds": 0.0
@@ -188,7 +188,7 @@
       52831
     ],
     "score": null,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_04.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_04.png",
     "blind_id": "img_08",
     "reused": true,
     "seconds": 0.0
@@ -256,7 +256,7 @@
       16608
     ],
     "score": null,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_12.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_12.png",
     "blind_id": "img_11",
     "reused": true,
     "seconds": 0.0
@@ -275,7 +275,7 @@
       7291
     ],
     "score": 18.5,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_21.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_21.png",
     "blind_id": "img_12",
     "reused": true,
     "seconds": 0.0
@@ -295,7 +295,7 @@
       20172
     ],
     "score": null,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_25.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_25.png",
     "blind_id": "img_13",
     "reused": true,
     "seconds": 0.0
@@ -315,7 +315,7 @@
       8111
     ],
     "score": -1.25,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_23.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_23.png",
     "blind_id": "img_14",
     "reused": true,
     "seconds": 0.0
@@ -443,7 +443,7 @@
       14164
     ],
     "score": null,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_08.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_08.png",
     "blind_id": "img_20",
     "reused": true,
     "seconds": 0.0
@@ -462,7 +462,7 @@
       7291
     ],
     "score": 17.875,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_19.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_19.png",
     "blind_id": "img_21",
     "reused": true,
     "seconds": 0.0
@@ -504,7 +504,7 @@
       16225
     ],
     "score": 16.75,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_28.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_28.png",
     "blind_id": "img_23",
     "reused": true,
     "seconds": 0.0
@@ -547,7 +547,7 @@
       14164
     ],
     "score": null,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_18.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_18.png",
     "blind_id": "img_25",
     "reused": true,
     "seconds": 0.0
@@ -565,7 +565,7 @@
       85307
     ],
     "score": null,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_13.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_13.png",
     "blind_id": "img_26",
     "reused": true,
     "seconds": 0.0
@@ -674,7 +674,7 @@
       21384
     ],
     "score": null,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_22.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_22.png",
     "blind_id": "img_31",
     "reused": true,
     "seconds": 0.0
@@ -764,7 +764,7 @@
       14164
     ],
     "score": null,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_26.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_26.png",
     "blind_id": "img_35",
     "reused": true,
     "seconds": 0.0
@@ -784,7 +784,7 @@
       11426
     ],
     "score": 10.5,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_10.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_10.png",
     "blind_id": "img_36",
     "reused": true,
     "seconds": 0.0
@@ -891,7 +891,7 @@
     "answer": "<unfinished>",
     "ids": [],
     "score": null,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_29.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_29.png",
     "blind_id": "img_41",
     "reused": true,
     "seconds": 0.0
@@ -910,7 +910,7 @@
       18575
     ],
     "score": null,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_00.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_00.png",
     "blind_id": "img_42",
     "reused": true,
     "seconds": 0.0
@@ -953,7 +953,7 @@
       75418
     ],
     "score": 17.25,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_01.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_01.png",
     "blind_id": "img_44",
     "reused": true,
     "seconds": 0.0
@@ -996,7 +996,7 @@
       8896
     ],
     "score": 11.25,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_15.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_15.png",
     "blind_id": "img_46",
     "reused": true,
     "seconds": 0.0
@@ -1036,7 +1036,7 @@
       34746
     ],
     "score": null,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_20.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_20.png",
     "blind_id": "img_48",
     "reused": true,
     "seconds": 0.0
@@ -1096,7 +1096,7 @@
     "answer": "<unfinished>",
     "ids": [],
     "score": null,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_07.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_07.png",
     "blind_id": "img_51",
     "reused": true,
     "seconds": 0.0
@@ -1138,7 +1138,7 @@
       35598
     ],
     "score": null,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_24.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_24.png",
     "blind_id": "img_53",
     "reused": true,
     "seconds": 0.0
@@ -1158,7 +1158,7 @@
       891
     ],
     "score": null,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_02.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_02.png",
     "blind_id": "img_54",
     "reused": true,
     "seconds": 0.0
@@ -1310,7 +1310,7 @@
       41719
     ],
     "score": null,
-    "reuse_src": "/home/toor/semantic-expansion-runs/cycle4-eval/stage2/blind/img_09.png",
+    "reuse_src": "~/semantic-expansion-runs/cycle4-eval/stage2/blind/img_09.png",
     "blind_id": "img_61",
     "reused": true,
     "seconds": 0.0

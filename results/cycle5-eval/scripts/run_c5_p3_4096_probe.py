@@ -9,6 +9,7 @@ Records exact Windows host time, stage_profiling per-stage times + peak VRAM, gr
 """
 from __future__ import annotations
 
+import os
 import atexit
 import importlib
 import json
@@ -24,13 +25,13 @@ import numpy as np
 import torch
 from PIL import Image
 
-COMFY_ROOT = Path("/home/toor/ComfyUI")
-NODE_ROOT = Path("/home/toor/semantic-expansion-runs/slrd-planner-worktree")
-OUT_DIR = Path("/home/toor/semantic-expansion-runs/cycle5-eval/p3_4096_probe")
+COMFY_ROOT = Path(os.path.expanduser("~/ComfyUI"))
+NODE_ROOT = Path(os.path.expanduser("~/semantic-expansion-runs/slrd-planner-worktree"))
+OUT_DIR = Path(os.path.expanduser("~/semantic-expansion-runs/cycle5-eval/p3_4096_probe"))
 
-ENCODER_PATH = "/home/toor/ComfyUI/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors"
-TURBO_PATH = "/home/toor/ComfyUI/models/unet/krea2_turbo_bf16.safetensors"
-VAE_PATH = "/home/toor/ComfyUI/models/vae/qwen_image_vae.safetensors"
+ENCODER_PATH = os.path.expanduser("~/ComfyUI/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors")
+TURBO_PATH = os.path.expanduser("~/ComfyUI/models/unet/krea2_turbo_bf16.safetensors")
+VAE_PATH = os.path.expanduser("~/ComfyUI/models/vae/qwen_image_vae.safetensors")
 
 HOST_LIMIT_S = 330.0
 TICK = (

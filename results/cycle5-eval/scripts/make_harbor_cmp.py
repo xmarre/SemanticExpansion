@@ -1,12 +1,13 @@
 """1:1 matched HARBOR sign + tower top crop comparing C_sa2048 (lock=0.60) vs C_sa2048_lock075 (lock=0.75)
 and C_sa2048 vs B_indep on sP face/hair/mullions."""
+import os
 from pathlib import Path
 from PIL import Image, ImageDraw
 import numpy as np
 
-ART = Path("/mnt/c/Users/marre/.gemini/antigravity/brain/3b41a441-36f9-4898-9617-be946cabab3a")
-P3P = Path("/home/toor/semantic-expansion-runs/cycle5-eval/p3_4096_probe")
-P3S = Path("/home/toor/semantic-expansion-runs/cycle5-eval/p3_4096_sP")
+ART = Path(os.environ.get("SE_ARTIFACTS", "artifacts"))
+P3P = Path(os.path.expanduser("~/semantic-expansion-runs/cycle5-eval/p3_4096_probe"))
+P3S = Path(os.path.expanduser("~/semantic-expansion-runs/cycle5-eval/p3_4096_sP"))
 
 # Locate HARBOR sign in C_sa2048 (same planner geometry for lock=0.60 and lock=0.75)
 c60 = Image.open(P3P / "sB4k_d5501_C_sa2048.png").convert("RGB")

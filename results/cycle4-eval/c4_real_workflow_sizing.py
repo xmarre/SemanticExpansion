@@ -1,7 +1,8 @@
 """Exact stage-aware planner-sizing analysis across ALL 27 real user workflows!"""
+import os
 import json, math, pathlib
 
-wf_dir = pathlib.Path('/home/toor/ComfyUI/user/default/workflows')
+wf_dir = pathlib.Path(os.path.expanduser('~/ComfyUI/user/default/workflows'))
 AR_MAP = {
     '1:1 (Square)': (1, 1),
     '3:2 (Photo)': (3, 2),

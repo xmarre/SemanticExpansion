@@ -5,14 +5,15 @@ on slrd-stack-test (with 451fe5b + opt-in member_check cherry-picked), checking:
 2) Disabled member_check=False vs enabled member_check=True cache isolation and latency.
 3) End-to-end member_check retry behavior on a real FP8 Qwen3-VL load under torch.inference_mode().
 """
+import os
 import atexit, importlib, json, subprocess, sys, threading, time, types
 from pathlib import Path
 import torch
 
-COMFY_ROOT = Path("/home/toor/ComfyUI")
-NODE_ROOT = Path("/home/toor/semantic-expansion-runs/slrd-stack-test")
-ENCODER_PATH = "/home/toor/ComfyUI/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors"
-OUT = Path("/home/toor/semantic-expansion-runs/cycle4-eval/pr35_member_check_smoke.json")
+COMFY_ROOT = Path(os.path.expanduser("~/ComfyUI"))
+NODE_ROOT = Path(os.path.expanduser("~/semantic-expansion-runs/slrd-stack-test"))
+ENCODER_PATH = os.path.expanduser("~/ComfyUI/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors")
+OUT = Path(os.path.expanduser("~/semantic-expansion-runs/cycle4-eval/pr35_member_check_smoke.json"))
 
 TICK = "$ErrorActionPreference='Stop'; for($i=0;$i -lt 300;$i++){[Console]::Out.WriteLine([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()); [Console]::Out.Flush(); Start-Sleep -Milliseconds 500}"
 first = last = None

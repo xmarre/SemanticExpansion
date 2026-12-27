@@ -11,6 +11,7 @@ so Batch 2 (SA-PECE final-only, noise/enlargement ablations) avoids re-running t
 """
 from __future__ import annotations
 
+import os
 import atexit
 import importlib
 import json
@@ -26,19 +27,19 @@ import numpy as np
 import torch
 from PIL import Image
 
-COMFY_ROOT = Path("/home/toor/ComfyUI")
-NODE_ROOT = Path("/home/toor/semantic-expansion-runs/slrd-planner-worktree")
-OUT_DIR = Path("/home/toor/semantic-expansion-runs/cycle6-eval/p1_isolation")
-CACHE_DIR = Path("/home/toor/semantic-expansion-runs/cycle6-eval/cache")
-C5_A = Path("/home/toor/semantic-expansion-runs/cycle5-eval/p3_4096_probe/sB4k_d5501_C_sa2048.png")
-C5_D = Path("/home/toor/semantic-expansion-runs/cycle5-eval/p3_4096_sP/sB4k_d5501_C_sa2048_lock075.png")
+COMFY_ROOT = Path(os.path.expanduser("~/ComfyUI"))
+NODE_ROOT = Path(os.path.expanduser("~/semantic-expansion-runs/slrd-planner-worktree"))
+OUT_DIR = Path(os.path.expanduser("~/semantic-expansion-runs/cycle6-eval/p1_isolation"))
+CACHE_DIR = Path(os.path.expanduser("~/semantic-expansion-runs/cycle6-eval/cache"))
+C5_A = Path(os.path.expanduser("~/semantic-expansion-runs/cycle5-eval/p3_4096_probe/sB4k_d5501_C_sa2048.png"))
+C5_D = Path(os.path.expanduser("~/semantic-expansion-runs/cycle5-eval/p3_4096_sP/sB4k_d5501_C_sa2048_lock075.png"))
 
-ENCODER_PATH = "/home/toor/ComfyUI/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors"
-TURBO_PATH = "/home/toor/ComfyUI/models/unet/krea2_turbo_bf16.safetensors"
-VAE_PATH = "/home/toor/ComfyUI/models/vae/qwen_image_vae.safetensors"
+ENCODER_PATH = os.path.expanduser("~/ComfyUI/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors")
+TURBO_PATH = os.path.expanduser("~/ComfyUI/models/unet/krea2_turbo_bf16.safetensors")
+VAE_PATH = os.path.expanduser("~/ComfyUI/models/vae/qwen_image_vae.safetensors")
 
 HOST_LIMIT_S = 560.0
-TICK_FILE = Path("/mnt/c/Users/marre/.gemini/antigravity/brain/3b41a441-36f9-4898-9617-be946cabab3a/scratch/host_tick.txt")
+TICK_FILE = Path(os.environ.get("SE_ARTIFACTS", "artifacts") + "/scratch/host_tick.txt")
 
 PROMPT_SB = (
     "Wide daylight photograph of a steel suspension bridge over a calm river estuary. "

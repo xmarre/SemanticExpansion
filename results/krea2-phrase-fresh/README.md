@@ -15,7 +15,7 @@ Next proposed experiment (not run): [`docs/experiments/krea2-phrase-isolation.md
 
 ## Continuation notes
 
-- Local WSL run dir (35 original PNGs + logs): `/home/toor/semantic-expansion-runs/phrase-fresh/runs/krea2-phrase-fresh.turbo`
+- Local WSL run dir (35 original PNGs + logs): `~/semantic-expansion-runs/phrase-fresh/runs/krea2-phrase-fresh.turbo`
 - Local Windows blind export zip (`sha256: 120b9de1acd031f00b40241770d35827bb372ee9efe2dedc17585d47f69040c3`): `export/krea2-phrase-fresh-blind.zip`
 - No missing image was generated (GPU approval exhausted); `p5.pool3` is verified as a genuine timeout stop (`0/18` fallbacks).
 - Frozen `experiments/phrase-fresh.json` and `semantic_expansion/slots/phrase_fresh.py` are unmodified.
