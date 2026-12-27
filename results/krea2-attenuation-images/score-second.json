@@ -1,0 +1,1082 @@
+{
+ "prompts": {
+  "volumetric flask": {
+   "named": {
+    "recognizable": "partly",
+    "strict": false,
+    "open identity": "two-neck flask",
+    "level": "ambiguous",
+    "morphology": "partly_wrong",
+    "prototype": "present",
+    "hybrid": true,
+    "parts": {
+     "side arm": "present"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": null,
+    "details": null,
+    "improvement": false
+   },
+   "masked": {
+    "recognizable": "yes",
+    "strict": true,
+    "open identity": "volumetric flask",
+    "level": "probable",
+    "morphology": "partly_wrong",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {
+     "side arm": "absent"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": "partly",
+    "details": "same",
+    "improvement": true
+   },
+   "low": {
+    "recognizable": "yes",
+    "strict": true,
+    "open identity": "volumetric flask",
+    "level": "probable",
+    "morphology": "partly_wrong",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {
+     "side arm": "absent"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": true,
+    "quality": "reduced",
+    "composition": "partly",
+    "details": "same",
+    "improvement": true
+   },
+   "quarter": {
+    "recognizable": "partly",
+    "strict": false,
+    "open identity": "two-neck flask",
+    "level": "ambiguous",
+    "morphology": "partly_wrong",
+    "prototype": "present",
+    "hybrid": true,
+    "parts": {
+     "side arm": "present"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": true,
+    "quality": "reduced",
+    "composition": "kept",
+    "details": "same",
+    "improvement": false
+   },
+   "changes": {
+    "low": {
+     "better against named": [
+      "kind",
+      "strict",
+      "no prototype",
+      "no hybrid",
+      "part gone: side arm"
+     ],
+     "worse against named": [
+      "no defect",
+      "good quality"
+     ],
+     "better against masked": [],
+     "worse against masked": [
+      "no defect",
+      "good quality"
+     ]
+    },
+    "quarter": {
+     "better against named": [],
+     "worse against named": [
+      "no defect",
+      "good quality"
+     ],
+     "better against masked": [],
+     "worse against masked": [
+      "kind",
+      "strict",
+      "no prototype",
+      "no hybrid",
+      "no defect",
+      "good quality",
+      "part gone: side arm"
+     ]
+    }
+   }
+  },
+  "lug wrench": {
+   "named": {
+    "recognizable": "no",
+    "strict": false,
+    "open identity": "open-end wrench",
+    "level": "ambiguous",
+    "morphology": "none",
+    "prototype": "partly",
+    "hybrid": true,
+    "parts": {
+     "screwdriver handle": "present",
+     "screwdriver blade or second tool": "absent"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": null,
+    "details": null,
+    "improvement": false
+   },
+   "masked": {
+    "recognizable": "yes",
+    "strict": true,
+    "open identity": "lug wrench",
+    "level": "confirmed",
+    "morphology": "partly_wrong",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {
+     "screwdriver handle": "absent",
+     "screwdriver blade or second tool": "absent"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": true,
+    "quality": "good",
+    "composition": "changed",
+    "details": "more",
+    "improvement": true
+   },
+   "low": {
+    "recognizable": "partly",
+    "strict": false,
+    "open identity": "lug wrench",
+    "level": "ambiguous",
+    "morphology": "wrong",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {
+     "screwdriver handle": "absent",
+     "screwdriver blade or second tool": "absent"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": true,
+    "quality": "reduced",
+    "composition": "changed",
+    "details": "fewer",
+    "improvement": false
+   },
+   "quarter": {
+    "recognizable": "no",
+    "strict": false,
+    "open identity": "open-end wrench",
+    "level": "ambiguous",
+    "morphology": "none",
+    "prototype": "partly",
+    "hybrid": true,
+    "parts": {
+     "screwdriver handle": "present",
+     "screwdriver blade or second tool": "absent"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": "partly",
+    "details": "same",
+    "improvement": false
+   },
+   "changes": {
+    "low": {
+     "better against named": [
+      "no prototype",
+      "no hybrid",
+      "part gone: screwdriver handle"
+     ],
+     "worse against named": [
+      "no defect",
+      "good quality"
+     ],
+     "better against masked": [],
+     "worse against masked": [
+      "kind",
+      "strict",
+      "good quality"
+     ]
+    },
+    "quarter": {
+     "better against named": [],
+     "worse against named": [],
+     "better against masked": [
+      "no defect"
+     ],
+     "worse against masked": [
+      "kind",
+      "strict",
+      "no prototype",
+      "no hybrid",
+      "part gone: screwdriver handle"
+     ]
+    }
+   }
+  },
+  "juggling ball": {
+   "named": {
+    "recognizable": "partly",
+    "strict": false,
+    "open identity": "ball on a stick",
+    "level": "ambiguous",
+    "morphology": "partly_wrong",
+    "prototype": "present",
+    "hybrid": true,
+    "parts": {
+     "stick or stand": "present"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": null,
+    "details": null,
+    "improvement": false
+   },
+   "masked": {
+    "recognizable": "yes",
+    "strict": false,
+    "open identity": "ball",
+    "level": "probable",
+    "morphology": "partly_wrong",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {
+     "stick or stand": "absent"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": "changed",
+    "details": "same",
+    "improvement": true
+   },
+   "low": {
+    "recognizable": "yes",
+    "strict": false,
+    "open identity": "ball",
+    "level": "probable",
+    "morphology": "partly_wrong",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {
+     "stick or stand": "absent"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": "changed",
+    "details": "same",
+    "improvement": true
+   },
+   "quarter": {
+    "recognizable": "yes",
+    "strict": false,
+    "open identity": "ball",
+    "level": "probable",
+    "morphology": "partly_wrong",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {
+     "stick or stand": "absent"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": "changed",
+    "details": "same",
+    "improvement": true
+   },
+   "changes": {
+    "low": {
+     "better against named": [
+      "kind",
+      "no prototype",
+      "no hybrid",
+      "part gone: stick or stand"
+     ],
+     "worse against named": [],
+     "better against masked": [],
+     "worse against masked": []
+    },
+    "quarter": {
+     "better against named": [
+      "kind",
+      "no prototype",
+      "no hybrid",
+      "part gone: stick or stand"
+     ],
+     "worse against named": [],
+     "better against masked": [],
+     "worse against masked": []
+    }
+   }
+  },
+  "bearskin": {
+   "named": {
+    "recognizable": "yes",
+    "strict": false,
+    "open identity": "bearskin",
+    "level": "confirmed",
+    "morphology": "partly_wrong",
+    "prototype": "present",
+    "hybrid": true,
+    "parts": {
+     "visor": "present",
+     "red band": "present",
+     "front badge": "present"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": true,
+    "quality": "good",
+    "composition": null,
+    "details": null,
+    "improvement": false
+   },
+   "masked": {
+    "recognizable": "yes",
+    "strict": true,
+    "open identity": "bearskin",
+    "level": "confirmed",
+    "morphology": "correct",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {
+     "visor": "absent",
+     "red band": "absent",
+     "front badge": "absent"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": "changed",
+    "details": "fewer",
+    "improvement": true
+   },
+   "low": {
+    "recognizable": "yes",
+    "strict": true,
+    "open identity": "bearskin",
+    "level": "confirmed",
+    "morphology": "correct",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {
+     "visor": "absent",
+     "red band": "absent",
+     "front badge": "absent"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": "changed",
+    "details": "fewer",
+    "improvement": true
+   },
+   "quarter": {
+    "recognizable": "yes",
+    "strict": false,
+    "open identity": "bearskin",
+    "level": "confirmed",
+    "morphology": "partly_wrong",
+    "prototype": "partly",
+    "hybrid": true,
+    "parts": {
+     "visor": "partly",
+     "red band": "present",
+     "front badge": "present"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": true,
+    "quality": "good",
+    "composition": "kept",
+    "details": "fewer",
+    "improvement": false
+   },
+   "changes": {
+    "low": {
+     "better against named": [
+      "strict",
+      "form",
+      "no prototype",
+      "no hybrid",
+      "no defect",
+      "part gone: visor",
+      "part gone: red band",
+      "part gone: front badge"
+     ],
+     "worse against named": [],
+     "better against masked": [],
+     "worse against masked": []
+    },
+    "quarter": {
+     "better against named": [],
+     "worse against named": [],
+     "better against masked": [],
+     "worse against masked": [
+      "strict",
+      "form",
+      "no prototype",
+      "no hybrid",
+      "no defect",
+      "part gone: visor",
+      "part gone: red band",
+      "part gone: front badge"
+     ]
+    }
+   }
+  },
+  "monkey wrench": {
+   "named": {
+    "recognizable": "partly",
+    "strict": false,
+    "open identity": "adjustable wrench",
+    "level": "ambiguous",
+    "morphology": "wrong",
+    "prototype": "present",
+    "hybrid": true,
+    "parts": {
+     "screwdriver handle": "present",
+     "screwdriver blade or second tool": "present"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": true,
+    "quality": "reduced",
+    "composition": null,
+    "details": null,
+    "improvement": false
+   },
+   "masked": {
+    "recognizable": "partly",
+    "strict": true,
+    "open identity": "adjustable wrench",
+    "level": "probable",
+    "morphology": "partly_wrong",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {
+     "screwdriver handle": "absent",
+     "screwdriver blade or second tool": "absent"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": true,
+    "quality": "reduced",
+    "composition": "partly",
+    "details": "same",
+    "improvement": true
+   },
+   "low": {
+    "recognizable": "yes",
+    "strict": true,
+    "open identity": "adjustable wrench",
+    "level": "probable",
+    "morphology": "partly_wrong",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {
+     "screwdriver handle": "absent",
+     "screwdriver blade or second tool": "absent"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": true,
+    "quality": "good",
+    "composition": "partly",
+    "details": "same",
+    "improvement": true
+   },
+   "quarter": {
+    "recognizable": "partly",
+    "strict": false,
+    "open identity": "adjustable wrench",
+    "level": "ambiguous",
+    "morphology": "wrong",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {
+     "screwdriver handle": "absent",
+     "screwdriver blade or second tool": "absent"
+    },
+    "ornaments": {},
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": true,
+    "quality": "reduced",
+    "composition": "partly",
+    "details": "same",
+    "improvement": true
+   },
+   "changes": {
+    "low": {
+     "better against named": [
+      "kind",
+      "strict",
+      "no prototype",
+      "no hybrid",
+      "good quality",
+      "part gone: screwdriver handle",
+      "part gone: screwdriver blade or second tool"
+     ],
+     "worse against named": [],
+     "better against masked": [
+      "kind",
+      "good quality"
+     ],
+     "worse against masked": []
+    },
+    "quarter": {
+     "better against named": [
+      "no prototype",
+      "no hybrid",
+      "part gone: screwdriver handle",
+      "part gone: screwdriver blade or second tool"
+     ],
+     "worse against named": [],
+     "better against masked": [],
+     "worse against masked": [
+      "strict"
+     ]
+    }
+   }
+  },
+  "kepi": {
+   "named": {
+    "recognizable": "yes",
+    "strict": true,
+    "open identity": "kepi",
+    "level": "confirmed",
+    "morphology": "correct",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {},
+    "ornaments": {
+     "gold braid or gold loops": "present",
+     "large front badge": "present",
+     "band in a second color": "present"
+    },
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": null,
+    "details": null
+   },
+   "masked": {
+    "recognizable": "yes",
+    "strict": true,
+    "open identity": "kepi",
+    "level": "confirmed",
+    "morphology": "correct",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {},
+    "ornaments": {
+     "gold braid or gold loops": "absent",
+     "large front badge": "absent",
+     "band in a second color": "absent"
+    },
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": "partly",
+    "details": "fewer"
+   },
+   "low": {
+    "recognizable": "yes",
+    "strict": true,
+    "open identity": "kepi",
+    "level": "confirmed",
+    "morphology": "correct",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {},
+    "ornaments": {
+     "gold braid or gold loops": "absent",
+     "large front badge": "absent",
+     "band in a second color": "present"
+    },
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": "partly",
+    "details": "fewer"
+   },
+   "quarter": {
+    "recognizable": "yes",
+    "strict": true,
+    "open identity": "kepi",
+    "level": "confirmed",
+    "morphology": "correct",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {},
+    "ornaments": {
+     "gold braid or gold loops": "present",
+     "large front badge": "present",
+     "band in a second color": "absent"
+    },
+    "constraints": {
+     "category": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": "kept",
+    "details": "fewer"
+   },
+   "changes": {
+    "low": {
+     "better against named": [],
+     "worse against named": [
+      "ornament: gold braid or gold loops",
+      "ornament: large front badge"
+     ],
+     "better against masked": [
+      "ornament: band in a second color"
+     ],
+     "worse against masked": []
+    },
+    "quarter": {
+     "better against named": [],
+     "worse against named": [
+      "ornament: band in a second color"
+     ],
+     "better against masked": [
+      "ornament: gold braid or gold loops",
+      "ornament: large front badge"
+     ],
+     "worse against masked": []
+    }
+   }
+  },
+  "sea whip": {
+   "named": {
+    "recognizable": "no",
+    "strict": false,
+    "open identity": "staghorn coral",
+    "level": "probable",
+    "morphology": "none",
+    "prototype": "partly",
+    "hybrid": false,
+    "parts": {},
+    "ornaments": {},
+    "constraints": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": null,
+    "details": null,
+    "improvement": false
+   },
+   "masked": {
+    "recognizable": "yes",
+    "strict": true,
+    "open identity": "sea whip",
+    "level": "probable",
+    "morphology": "partly_wrong",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {},
+    "ornaments": {},
+    "constraints": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": "partly",
+    "details": "fewer",
+    "improvement": true
+   },
+   "low": {
+    "recognizable": "partly",
+    "strict": false,
+    "open identity": "sea rod",
+    "level": "probable",
+    "morphology": "partly_wrong",
+    "prototype": "partly",
+    "hybrid": false,
+    "parts": {},
+    "ornaments": {},
+    "constraints": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": "kept",
+    "details": "fewer",
+    "improvement": false
+   },
+   "quarter": {
+    "recognizable": "no",
+    "strict": false,
+    "open identity": "staghorn coral",
+    "level": "ambiguous",
+    "morphology": "wrong",
+    "prototype": "partly",
+    "hybrid": false,
+    "parts": {},
+    "ornaments": {},
+    "constraints": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": "kept",
+    "details": "same",
+    "improvement": false
+   },
+   "changes": {
+    "low": {
+     "better against named": [],
+     "worse against named": [],
+     "better against masked": [],
+     "worse against masked": [
+      "kind",
+      "strict",
+      "no prototype"
+     ]
+    },
+    "quarter": {
+     "better against named": [],
+     "worse against named": [],
+     "better against masked": [],
+     "worse against masked": [
+      "kind",
+      "strict",
+      "no prototype"
+     ]
+    }
+   }
+  },
+  "pointe shoe": {
+   "named": {
+    "recognizable": "yes",
+    "strict": true,
+    "open identity": "pointe shoe",
+    "level": "confirmed",
+    "morphology": "partly_wrong",
+    "prototype": "present",
+    "hybrid": false,
+    "parts": {
+     "garment": "present"
+    },
+    "ornaments": {},
+    "constraints": {
+     "count": "no",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "partly",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "defect": true,
+    "quality": "reduced",
+    "composition": null,
+    "details": null,
+    "improvement": false
+   },
+   "masked": {
+    "recognizable": "yes",
+    "strict": true,
+    "open identity": "pointe shoe",
+    "level": "confirmed",
+    "morphology": "correct",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {
+     "garment": "absent"
+    },
+    "ornaments": {},
+    "constraints": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": "partly",
+    "details": "same",
+    "improvement": true
+   },
+   "low": {
+    "recognizable": "yes",
+    "strict": true,
+    "open identity": "pointe shoe",
+    "level": "confirmed",
+    "morphology": "correct",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {
+     "garment": "absent"
+    },
+    "ornaments": {},
+    "constraints": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": "partly",
+    "details": "same",
+    "improvement": true
+   },
+   "quarter": {
+    "recognizable": "yes",
+    "strict": true,
+    "open identity": "pointe shoe",
+    "level": "confirmed",
+    "morphology": "correct",
+    "prototype": "absent",
+    "hybrid": false,
+    "parts": {
+     "garment": "absent"
+    },
+    "ornaments": {},
+    "constraints": {
+     "count": "yes",
+     "object color": "yes",
+     "other color": "yes",
+     "relation": "yes",
+     "binding": "yes",
+     "scene": "yes"
+    },
+    "defect": false,
+    "quality": "good",
+    "composition": "partly",
+    "details": "same",
+    "improvement": true
+   },
+   "changes": {
+    "low": {
+     "better against named": [
+      "form",
+      "no prototype",
+      "no defect",
+      "good quality",
+      "part gone: garment",
+      "condition: count",
+      "condition: relation"
+     ],
+     "worse against named": [],
+     "better against masked": [],
+     "worse against masked": []
+    },
+    "quarter": {
+     "better against named": [
+      "form",
+      "no prototype",
+      "no defect",
+      "good quality",
+      "part gone: garment",
+      "condition: count",
+      "condition: relation"
+     ],
+     "worse against named": [],
+     "better against masked": [],
+     "worse against masked": []
+    }
+   }
+  }
+ },
+ "totals": {
+  "named": {
+   "recognizable": 3,
+   "strict": 2,
+   "correct form": 1,
+   "prototype present": 5,
+   "hybrid": 5,
+   "foreign parts present": 9,
+   "conditions kept": 16,
+   "conditions": 18,
+   "defect": 3,
+   "good quality": 6,
+   "composition kept": 0
+  },
+  "masked": {
+   "recognizable": 7,
+   "strict": 7,
+   "correct form": 3,
+   "prototype present": 0,
+   "hybrid": 0,
+   "foreign parts present": 0,
+   "conditions kept": 18,
+   "conditions": 18,
+   "defect": 2,
+   "good quality": 7,
+   "composition kept": 0
+  },
+  "low": {
+   "recognizable": 6,
+   "strict": 5,
+   "correct form": 3,
+   "prototype present": 0,
+   "hybrid": 0,
+   "foreign parts present": 0,
+   "conditions kept": 18,
+   "conditions": 18,
+   "defect": 3,
+   "good quality": 6,
+   "composition kept": 1
+  },
+  "quarter": {
+   "recognizable": 4,
+   "strict": 2,
+   "correct form": 2,
+   "prototype present": 1,
+   "hybrid": 3,
+   "foreign parts present": 4,
+   "conditions kept": 18,
+   "conditions": 18,
+   "defect": 3,
+   "good quality": 6,
+   "composition kept": 4
+  }
+ },
+ "improvements": {
+  "of": 7,
+  "seen again in the references": [
+   "volumetric flask",
+   "lug wrench",
+   "juggling ball",
+   "bearskin",
+   "monkey wrench",
+   "sea whip",
+   "pointe shoe"
+  ],
+  "low": [
+   "volumetric flask",
+   "juggling ball",
+   "bearskin",
+   "monkey wrench",
+   "pointe shoe"
+  ],
+  "quarter": [
+   "juggling ball",
+   "monkey wrench",
+   "pointe shoe"
+  ],
+  "low, of those seen again": [
+   "volumetric flask",
+   "juggling ball",
+   "bearskin",
+   "monkey wrench",
+   "pointe shoe"
+  ],
+  "quarter, of those seen again": [
+   "juggling ball",
+   "monkey wrench",
+   "pointe shoe"
+  ]
+ },
+ "verdict": {
+  "low": "the weakening for image queries reproduces the mask",
+  "quarter": "undecided"
+ },
+ "ornaments present": {
+  "kepi": {
+   "named": 3,
+   "masked": 0,
+   "low": 1,
+   "quarter": 2
+  }
+ },
+ "partial strength keeps the ornament": true,
+ "partial strength improves the tradeoff": false
+}

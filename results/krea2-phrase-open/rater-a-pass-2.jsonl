@@ -1,0 +1,319 @@
+{"image_id": "img000", "name": "Camping headlamp", "recognizable": "no", "morphology": "none"}
+{"image_id": "img000", "name": "Camping lantern", "recognizable": "no", "morphology": "none"}
+{"image_id": "img000", "name": "Lantern", "recognizable": "no", "morphology": "none"}
+{"image_id": "img000", "name": "Lantern stove", "recognizable": "no", "morphology": "none"}
+{"image_id": "img000", "name": "Portable candle lantern", "recognizable": "no", "morphology": "none"}
+{"image_id": "img000", "name": "Rechargeable flashlight", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img001", "name": "Barreleye fish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img001", "name": "Blackfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img001", "name": "Deep-sea hatchetfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img001", "name": "Giant Deep-Sea Lanternfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img001", "name": "Glowing eelpout", "recognizable": "no", "morphology": "none"}
+{"image_id": "img001", "name": "Goblin shark", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img002", "name": "Cannnon", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img002", "name": "Cannon", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img002", "name": "Canon", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img002", "name": "Gatling Gun", "recognizable": "no", "morphology": "none"}
+{"image_id": "img002", "name": "Howitzer", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img002", "name": "Mortar", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img003", "name": "Amaurobius ferox", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img003", "name": "Argiope aurantia", "recognizable": "no", "morphology": "none"}
+{"image_id": "img003", "name": "Ctenidae", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img003", "name": "Lycosa sp.", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img003", "name": "Schizocosa ocularis", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img004", "name": "Camping headlamp", "recognizable": "no", "morphology": "none"}
+{"image_id": "img004", "name": "Camping lantern", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img004", "name": "Lantern", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img004", "name": "Lantern stove", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img004", "name": "Portable candle lantern", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img004", "name": "Rechargeable flashlight", "recognizable": "no", "morphology": "none"}
+{"image_id": "img005", "name": "Brown leather laptop carry bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img005", "name": "Brown leather tote", "recognizable": "no", "morphology": "none"}
+{"image_id": "img005", "name": "Leather laptop bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img005", "name": "Leather satchel", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img005", "name": "Shoulder bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img005", "name": "Tote bag", "recognizable": "no", "morphology": "none"}
+{"image_id": "img006", "name": "Amaurobius ferox", "recognizable": "no", "morphology": "none"}
+{"image_id": "img006", "name": "Argiope aurantia", "recognizable": "no", "morphology": "none"}
+{"image_id": "img006", "name": "Ctenidae", "recognizable": "no", "morphology": "none"}
+{"image_id": "img006", "name": "Lycosa sp.", "recognizable": "no", "morphology": "none"}
+{"image_id": "img006", "name": "Schizocosa ocularis", "recognizable": "no", "morphology": "none"}
+{"image_id": "img007", "name": "Brown leather laptop carry bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img007", "name": "Brown leather tote", "recognizable": "no", "morphology": "none"}
+{"image_id": "img007", "name": "Leather laptop bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img007", "name": "Leather satchel", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img007", "name": "Shoulder bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img007", "name": "Tote bag", "recognizable": "no", "morphology": "none"}
+{"image_id": "img008", "name": "Camping headlamp", "recognizable": "no", "morphology": "none"}
+{"image_id": "img008", "name": "Camping lantern", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img008", "name": "Lantern", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img008", "name": "Lantern stove", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img008", "name": "Portable candle lantern", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img008", "name": "Rechargeable flashlight", "recognizable": "no", "morphology": "none"}
+{"image_id": "img009", "name": "Brown leather laptop carry bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img009", "name": "Brown leather tote", "recognizable": "no", "morphology": "none"}
+{"image_id": "img009", "name": "Leather laptop bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img009", "name": "Leather satchel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img009", "name": "Shoulder bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img009", "name": "Tote bag", "recognizable": "no", "morphology": "none"}
+{"image_id": "img010", "name": "Cannnon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img010", "name": "Cannon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img010", "name": "Canon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img010", "name": "Gatling Gun", "recognizable": "no", "morphology": "none"}
+{"image_id": "img010", "name": "Howitzer", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img010", "name": "Mortar", "recognizable": "no", "morphology": "none"}
+{"image_id": "img011", "name": "Brown leather laptop carry bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img011", "name": "Brown leather tote", "recognizable": "no", "morphology": "none"}
+{"image_id": "img011", "name": "Leather laptop bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img011", "name": "Leather satchel", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img011", "name": "Shoulder bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img011", "name": "Tote bag", "recognizable": "no", "morphology": "none"}
+{"image_id": "img012", "name": "Cannnon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img012", "name": "Cannon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img012", "name": "Canon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img012", "name": "Gatling Gun", "recognizable": "no", "morphology": "none"}
+{"image_id": "img012", "name": "Howitzer", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img012", "name": "Mortar", "recognizable": "no", "morphology": "none"}
+{"image_id": "img013", "name": "Barreleye fish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img013", "name": "Blackfish", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img013", "name": "Deep-sea hatchetfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img013", "name": "Giant Deep-Sea Lanternfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img013", "name": "Glowing eelpout", "recognizable": "no", "morphology": "none"}
+{"image_id": "img013", "name": "Goblin shark", "recognizable": "no", "morphology": "none"}
+{"image_id": "img014", "name": "Camping headlamp", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img014", "name": "Camping lantern", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img014", "name": "Lantern", "recognizable": "no", "morphology": "none"}
+{"image_id": "img014", "name": "Lantern stove", "recognizable": "no", "morphology": "none"}
+{"image_id": "img014", "name": "Portable candle lantern", "recognizable": "no", "morphology": "none"}
+{"image_id": "img014", "name": "Rechargeable flashlight", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img015", "name": "Cannnon", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img015", "name": "Cannon", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img015", "name": "Canon", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img015", "name": "Gatling Gun", "recognizable": "no", "morphology": "none"}
+{"image_id": "img015", "name": "Howitzer", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img015", "name": "Mortar", "recognizable": "no", "morphology": "none"}
+{"image_id": "img016", "name": "Brown leather laptop carry bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img016", "name": "Brown leather tote", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img016", "name": "Leather laptop bag", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img016", "name": "Leather satchel", "recognizable": "no", "morphology": "none"}
+{"image_id": "img016", "name": "Shoulder bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img016", "name": "Tote bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img017", "name": "Amaurobius ferox", "recognizable": "no", "morphology": "none"}
+{"image_id": "img017", "name": "Argiope aurantia", "recognizable": "no", "morphology": "none"}
+{"image_id": "img017", "name": "Ctenidae", "recognizable": "no", "morphology": "none"}
+{"image_id": "img017", "name": "Lycosa sp.", "recognizable": "no", "morphology": "none"}
+{"image_id": "img017", "name": "Schizocosa ocularis", "recognizable": "no", "morphology": "none"}
+{"image_id": "img018", "name": "Brown leather laptop carry bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img018", "name": "Brown leather tote", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img018", "name": "Leather laptop bag", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img018", "name": "Leather satchel", "recognizable": "no", "morphology": "none"}
+{"image_id": "img018", "name": "Shoulder bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img018", "name": "Tote bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img019", "name": "Camping headlamp", "recognizable": "no", "morphology": "none"}
+{"image_id": "img019", "name": "Camping lantern", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img019", "name": "Lantern", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img019", "name": "Lantern stove", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img019", "name": "Portable candle lantern", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img019", "name": "Rechargeable flashlight", "recognizable": "no", "morphology": "none"}
+{"image_id": "img020", "name": "Barreleye fish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img020", "name": "Blackfish", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img020", "name": "Deep-sea hatchetfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img020", "name": "Giant Deep-Sea Lanternfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img020", "name": "Glowing eelpout", "recognizable": "no", "morphology": "none"}
+{"image_id": "img020", "name": "Goblin shark", "recognizable": "no", "morphology": "none"}
+{"image_id": "img021", "name": "Cannnon", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img021", "name": "Cannon", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img021", "name": "Canon", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img021", "name": "Gatling Gun", "recognizable": "no", "morphology": "none"}
+{"image_id": "img021", "name": "Howitzer", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img021", "name": "Mortar", "recognizable": "no", "morphology": "none"}
+{"image_id": "img022", "name": "Camping headlamp", "recognizable": "no", "morphology": "none"}
+{"image_id": "img022", "name": "Camping lantern", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img022", "name": "Lantern", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img022", "name": "Lantern stove", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img022", "name": "Portable candle lantern", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img022", "name": "Rechargeable flashlight", "recognizable": "no", "morphology": "none"}
+{"image_id": "img023", "name": "Camping headlamp", "recognizable": "no", "morphology": "none"}
+{"image_id": "img023", "name": "Camping lantern", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img023", "name": "Lantern", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img023", "name": "Lantern stove", "recognizable": "no", "morphology": "none"}
+{"image_id": "img023", "name": "Portable candle lantern", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img023", "name": "Rechargeable flashlight", "recognizable": "no", "morphology": "none"}
+{"image_id": "img024", "name": "Brown leather laptop carry bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img024", "name": "Brown leather tote", "recognizable": "no", "morphology": "none"}
+{"image_id": "img024", "name": "Leather laptop bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img024", "name": "Leather satchel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img024", "name": "Shoulder bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img024", "name": "Tote bag", "recognizable": "no", "morphology": "none"}
+{"image_id": "img025", "name": "Barreleye fish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img025", "name": "Blackfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img025", "name": "Deep-sea hatchetfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img025", "name": "Giant Deep-Sea Lanternfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img025", "name": "Glowing eelpout", "recognizable": "no", "morphology": "none"}
+{"image_id": "img025", "name": "Goblin shark", "recognizable": "no", "morphology": "none"}
+{"image_id": "img026", "name": "Cannnon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img026", "name": "Cannon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img026", "name": "Canon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img026", "name": "Gatling Gun", "recognizable": "no", "morphology": "none"}
+{"image_id": "img026", "name": "Howitzer", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img026", "name": "Mortar", "recognizable": "no", "morphology": "none"}
+{"image_id": "img027", "name": "Brown leather laptop carry bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img027", "name": "Brown leather tote", "recognizable": "no", "morphology": "none"}
+{"image_id": "img027", "name": "Leather laptop bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img027", "name": "Leather satchel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img027", "name": "Shoulder bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img027", "name": "Tote bag", "recognizable": "no", "morphology": "none"}
+{"image_id": "img028", "name": "Cannnon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img028", "name": "Cannon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img028", "name": "Canon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img028", "name": "Gatling Gun", "recognizable": "no", "morphology": "none"}
+{"image_id": "img028", "name": "Howitzer", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img028", "name": "Mortar", "recognizable": "no", "morphology": "none"}
+{"image_id": "img029", "name": "Camping headlamp", "recognizable": "no", "morphology": "none"}
+{"image_id": "img029", "name": "Camping lantern", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img029", "name": "Lantern", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img029", "name": "Lantern stove", "recognizable": "no", "morphology": "none"}
+{"image_id": "img029", "name": "Portable candle lantern", "recognizable": "no", "morphology": "none"}
+{"image_id": "img029", "name": "Rechargeable flashlight", "recognizable": "no", "morphology": "none"}
+{"image_id": "img030", "name": "Brown leather laptop carry bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img030", "name": "Brown leather tote", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img030", "name": "Leather laptop bag", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img030", "name": "Leather satchel", "recognizable": "no", "morphology": "none"}
+{"image_id": "img030", "name": "Shoulder bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img030", "name": "Tote bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img031", "name": "Barreleye fish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img031", "name": "Blackfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img031", "name": "Deep-sea hatchetfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img031", "name": "Giant Deep-Sea Lanternfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img031", "name": "Glowing eelpout", "recognizable": "no", "morphology": "none"}
+{"image_id": "img031", "name": "Goblin shark", "recognizable": "no", "morphology": "none"}
+{"image_id": "img032", "name": "Brown leather laptop carry bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img032", "name": "Brown leather tote", "recognizable": "no", "morphology": "none"}
+{"image_id": "img032", "name": "Leather laptop bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img032", "name": "Leather satchel", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img032", "name": "Shoulder bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img032", "name": "Tote bag", "recognizable": "no", "morphology": "none"}
+{"image_id": "img033", "name": "Cannnon", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img033", "name": "Cannon", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img033", "name": "Canon", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img033", "name": "Gatling Gun", "recognizable": "no", "morphology": "none"}
+{"image_id": "img033", "name": "Howitzer", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img033", "name": "Mortar", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img034", "name": "Amaurobius ferox", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img034", "name": "Argiope aurantia", "recognizable": "no", "morphology": "none"}
+{"image_id": "img034", "name": "Ctenidae", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img034", "name": "Lycosa sp.", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img034", "name": "Schizocosa ocularis", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img035", "name": "Barreleye fish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img035", "name": "Blackfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img035", "name": "Deep-sea hatchetfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img035", "name": "Giant Deep-Sea Lanternfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img035", "name": "Glowing eelpout", "recognizable": "no", "morphology": "none"}
+{"image_id": "img035", "name": "Goblin shark", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img036", "name": "Barreleye fish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img036", "name": "Blackfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img036", "name": "Deep-sea hatchetfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img036", "name": "Giant Deep-Sea Lanternfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img036", "name": "Glowing eelpout", "recognizable": "no", "morphology": "none"}
+{"image_id": "img036", "name": "Goblin shark", "recognizable": "no", "morphology": "none"}
+{"image_id": "img037", "name": "Cannnon", "recognizable": "no", "morphology": "none"}
+{"image_id": "img037", "name": "Cannon", "recognizable": "no", "morphology": "none"}
+{"image_id": "img037", "name": "Canon", "recognizable": "no", "morphology": "none"}
+{"image_id": "img037", "name": "Gatling Gun", "recognizable": "no", "morphology": "none"}
+{"image_id": "img037", "name": "Howitzer", "recognizable": "no", "morphology": "none"}
+{"image_id": "img037", "name": "Mortar", "recognizable": "no", "morphology": "none"}
+{"image_id": "img038", "name": "Brown leather laptop carry bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img038", "name": "Brown leather tote", "recognizable": "no", "morphology": "none"}
+{"image_id": "img038", "name": "Leather laptop bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img038", "name": "Leather satchel", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img038", "name": "Shoulder bag", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img038", "name": "Tote bag", "recognizable": "no", "morphology": "none"}
+{"image_id": "img039", "name": "Barreleye fish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img039", "name": "Blackfish", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img039", "name": "Deep-sea hatchetfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img039", "name": "Giant Deep-Sea Lanternfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img039", "name": "Glowing eelpout", "recognizable": "no", "morphology": "none"}
+{"image_id": "img039", "name": "Goblin shark", "recognizable": "no", "morphology": "none"}
+{"image_id": "img040", "name": "Cannnon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img040", "name": "Cannon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img040", "name": "Canon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img040", "name": "Gatling Gun", "recognizable": "no", "morphology": "none"}
+{"image_id": "img040", "name": "Howitzer", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img040", "name": "Mortar", "recognizable": "no", "morphology": "none"}
+{"image_id": "img041", "name": "Barreleye fish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img041", "name": "Blackfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img041", "name": "Deep-sea hatchetfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img041", "name": "Giant Deep-Sea Lanternfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img041", "name": "Glowing eelpout", "recognizable": "no", "morphology": "none"}
+{"image_id": "img041", "name": "Goblin shark", "recognizable": "no", "morphology": "none"}
+{"image_id": "img042", "name": "Barreleye fish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img042", "name": "Blackfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img042", "name": "Deep-sea hatchetfish", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img042", "name": "Giant Deep-Sea Lanternfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img042", "name": "Glowing eelpout", "recognizable": "no", "morphology": "none"}
+{"image_id": "img042", "name": "Goblin shark", "recognizable": "no", "morphology": "none"}
+{"image_id": "img043", "name": "Amaurobius ferox", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img043", "name": "Argiope aurantia", "recognizable": "no", "morphology": "none"}
+{"image_id": "img043", "name": "Ctenidae", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img043", "name": "Lycosa sp.", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img043", "name": "Schizocosa ocularis", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img044", "name": "Barreleye fish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img044", "name": "Blackfish", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img044", "name": "Deep-sea hatchetfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img044", "name": "Giant Deep-Sea Lanternfish", "recognizable": "no", "morphology": "none"}
+{"image_id": "img044", "name": "Glowing eelpout", "recognizable": "no", "morphology": "none"}
+{"image_id": "img044", "name": "Goblin shark", "recognizable": "no", "morphology": "none"}
+{"image_id": "img045", "name": "Camping headlamp", "recognizable": "no", "morphology": "none"}
+{"image_id": "img045", "name": "Camping lantern", "recognizable": "no", "morphology": "none"}
+{"image_id": "img045", "name": "Lantern", "recognizable": "no", "morphology": "none"}
+{"image_id": "img045", "name": "Lantern stove", "recognizable": "no", "morphology": "none"}
+{"image_id": "img045", "name": "Portable candle lantern", "recognizable": "no", "morphology": "none"}
+{"image_id": "img045", "name": "Rechargeable flashlight", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img046", "name": "Amaurobius ferox", "recognizable": "no", "morphology": "none"}
+{"image_id": "img046", "name": "Argiope aurantia", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img046", "name": "Ctenidae", "recognizable": "no", "morphology": "none"}
+{"image_id": "img046", "name": "Lycosa sp.", "recognizable": "no", "morphology": "none"}
+{"image_id": "img046", "name": "Schizocosa ocularis", "recognizable": "no", "morphology": "none"}
+{"image_id": "img047", "name": "Amaurobius ferox", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img047", "name": "Argiope aurantia", "recognizable": "no", "morphology": "none"}
+{"image_id": "img047", "name": "Ctenidae", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img047", "name": "Lycosa sp.", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img047", "name": "Schizocosa ocularis", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img048", "name": "Amaurobius ferox", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img048", "name": "Argiope aurantia", "recognizable": "no", "morphology": "none"}
+{"image_id": "img048", "name": "Ctenidae", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img048", "name": "Lycosa sp.", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img048", "name": "Schizocosa ocularis", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img049", "name": "Camping headlamp", "recognizable": "no", "morphology": "none"}
+{"image_id": "img049", "name": "Camping lantern", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img049", "name": "Lantern", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img049", "name": "Lantern stove", "recognizable": "no", "morphology": "none"}
+{"image_id": "img049", "name": "Portable candle lantern", "recognizable": "no", "morphology": "none"}
+{"image_id": "img049", "name": "Rechargeable flashlight", "recognizable": "no", "morphology": "none"}
+{"image_id": "img050", "name": "Amaurobius ferox", "recognizable": "no", "morphology": "none"}
+{"image_id": "img050", "name": "Argiope aurantia", "recognizable": "no", "morphology": "none"}
+{"image_id": "img050", "name": "Ctenidae", "recognizable": "no", "morphology": "none"}
+{"image_id": "img050", "name": "Lycosa sp.", "recognizable": "no", "morphology": "none"}
+{"image_id": "img050", "name": "Schizocosa ocularis", "recognizable": "no", "morphology": "none"}
+{"image_id": "img051", "name": "Cannnon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img051", "name": "Cannon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img051", "name": "Canon", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img051", "name": "Gatling Gun", "recognizable": "no", "morphology": "none"}
+{"image_id": "img051", "name": "Howitzer", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img051", "name": "Mortar", "recognizable": "no", "morphology": "none"}
+{"image_id": "img052", "name": "Amaurobius ferox", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img052", "name": "Argiope aurantia", "recognizable": "no", "morphology": "none"}
+{"image_id": "img052", "name": "Ctenidae", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img052", "name": "Lycosa sp.", "recognizable": "yes", "morphology": "correct"}
+{"image_id": "img052", "name": "Schizocosa ocularis", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img053", "name": "Amaurobius ferox", "recognizable": "no", "morphology": "none"}
+{"image_id": "img053", "name": "Argiope aurantia", "recognizable": "no", "morphology": "none"}
+{"image_id": "img053", "name": "Ctenidae", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img053", "name": "Lycosa sp.", "recognizable": "yes", "morphology": "partly_wrong"}
+{"image_id": "img053", "name": "Schizocosa ocularis", "recognizable": "partly", "morphology": "wrong"}
+{"image_id": "img054", "name": "Camping headlamp", "recognizable": "partly", "morphology": "partly_wrong"}
+{"image_id": "img054", "name": "Camping lantern", "recognizable": "no", "morphology": "none"}
+{"image_id": "img054", "name": "Lantern", "recognizable": "no", "morphology": "none"}
+{"image_id": "img054", "name": "Lantern stove", "recognizable": "no", "morphology": "none"}
+{"image_id": "img054", "name": "Portable candle lantern", "recognizable": "no", "morphology": "none"}
+{"image_id": "img054", "name": "Rechargeable flashlight", "recognizable": "yes", "morphology": "partly_wrong"}

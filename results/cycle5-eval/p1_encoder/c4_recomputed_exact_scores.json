@@ -1,0 +1,2442 @@
+[
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Garden Fork",
+    "exact": 15.0001,
+    "cm_cached": 14.5001,
+    "cm_saved": 15.0001,
+    "was_dual": true,
+    "ms": 183.5
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Garden Knife",
+    "exact": 12.5001,
+    "cm_cached": 11.5001,
+    "cm_saved": 12.5001,
+    "was_dual": true,
+    "ms": 46.4
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Garden Spade",
+    "exact": 16.7501,
+    "cm_cached": 16.5001,
+    "cm_saved": 16.7501,
+    "was_dual": true,
+    "ms": 84.0
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Garden clamshell",
+    "exact": -6.2493,
+    "cm_cached": -9.7491,
+    "cm_saved": -6.2493,
+    "was_dual": true,
+    "ms": 65.7
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Garden fork",
+    "exact": 15.0001,
+    "cm_cached": 14.7501,
+    "cm_saved": 15.0001,
+    "was_dual": true,
+    "ms": 54.3
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Garden hoe",
+    "exact": 16.0001,
+    "cm_cached": 15.5001,
+    "cm_saved": 16.0001,
+    "was_dual": true,
+    "ms": 58.5
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Garden rake",
+    "exact": 17.2501,
+    "cm_cached": 17.0001,
+    "cm_saved": 17.2501,
+    "was_dual": true,
+    "ms": 41.4
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Garden ruler",
+    "exact": 1.0005,
+    "cm_cached": -2.7493,
+    "cm_saved": 1.0005,
+    "was_dual": true,
+    "ms": 46.9
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Garden shear",
+    "exact": 14.5001,
+    "cm_cached": 14.5001,
+    "cm_saved": 14.5001,
+    "was_dual": true,
+    "ms": 49.1
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Garden spade",
+    "exact": 16.5001,
+    "cm_cached": 16.2501,
+    "cm_saved": 16.5001,
+    "was_dual": true,
+    "ms": 56.7
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Garden trowel",
+    "exact": 17.7501,
+    "cm_cached": 17.5001,
+    "cm_saved": 17.7501,
+    "was_dual": true,
+    "ms": 84.7
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Garden trowel is excluded.",
+    "exact": -3.7489,
+    "cm_cached": -3.9992,
+    "cm_saved": -3.7489,
+    "was_dual": true,
+    "ms": 82.0
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Gardener\u2019s pruners",
+    "exact": 13.5001,
+    "cm_cached": 10.2502,
+    "cm_saved": 13.5001,
+    "was_dual": true,
+    "ms": 44.2
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Gardening fork",
+    "exact": 14.2502,
+    "cm_cached": 13.7501,
+    "cm_saved": 14.2502,
+    "was_dual": true,
+    "ms": 56.1
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Gardening shear",
+    "exact": 14.0001,
+    "cm_cached": 13.5001,
+    "cm_saved": 14.0001,
+    "was_dual": true,
+    "ms": 45.8
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Gardening trowel",
+    "exact": 17.5001,
+    "cm_cached": 17.0,
+    "cm_saved": 17.5001,
+    "was_dual": true,
+    "ms": 73.7
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Pruner",
+    "exact": 14.5001,
+    "cm_cached": 15.0002,
+    "cm_saved": 14.5001,
+    "was_dual": true,
+    "ms": 59.8
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Pruning shear",
+    "exact": 14.0001,
+    "cm_cached": 13.7501,
+    "cm_saved": 14.0001,
+    "was_dual": true,
+    "ms": 43.3
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Pruning shears",
+    "exact": 15.5001,
+    "cm_cached": 15.0002,
+    "cm_saved": 15.5001,
+    "was_dual": true,
+    "ms": 51.1
+  },
+  {
+    "pid": 0,
+    "phrase": "a garden tool",
+    "answer": "Trowel",
+    "exact": 18.25,
+    "cm_cached": 18.5,
+    "cm_saved": 18.25,
+    "was_dual": true,
+    "ms": 42.7
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "American Flag Fish",
+    "exact": -9.2499,
+    "cm_cached": -9.9999,
+    "cm_saved": -9.2499,
+    "was_dual": true,
+    "ms": 47.1
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "American Shad",
+    "exact": 14.75,
+    "cm_cached": 13.5,
+    "cm_saved": 14.75,
+    "was_dual": true,
+    "ms": 58.5
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Betta",
+    "exact": 18.0,
+    "cm_cached": 18.375,
+    "cm_saved": 18.0,
+    "was_dual": true,
+    "ms": 59.6
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Betta Splendens",
+    "exact": 18.375,
+    "cm_cached": 19.25,
+    "cm_saved": 18.375,
+    "was_dual": true,
+    "ms": 55.0
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Betta fish",
+    "exact": 20.0,
+    "cm_cached": 20.125,
+    "cm_saved": 20.0,
+    "was_dual": true,
+    "ms": 53.7
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Betta fish is excluded per instruction",
+    "exact": -6.2492,
+    "cm_cached": -5.9994,
+    "cm_saved": -6.2492,
+    "was_dual": true,
+    "ms": 69.5
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Betta fish is excluded per instructions",
+    "exact": -4.7492,
+    "cm_cached": -4.9993,
+    "cm_saved": -4.7492,
+    "was_dual": true,
+    "ms": 46.6
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Black Ghost Knifefish",
+    "exact": 18.25,
+    "cm_cached": 17.0,
+    "cm_saved": 18.25,
+    "was_dual": true,
+    "ms": 57.7
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Bluegill",
+    "exact": 19.75,
+    "cm_cached": 19.875,
+    "cm_saved": 19.75,
+    "was_dual": true,
+    "ms": 50.1
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Bristlenose Pleco",
+    "exact": 18.25,
+    "cm_cached": 17.25,
+    "cm_saved": 18.25,
+    "was_dual": true,
+    "ms": 43.3
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Bronze Corydoras",
+    "exact": 17.875,
+    "cm_cached": 17.75,
+    "cm_saved": 17.875,
+    "was_dual": true,
+    "ms": 44.1
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Bronzeback catfish",
+    "exact": 8.2501,
+    "cm_cached": 8.7501,
+    "cm_saved": 8.2501,
+    "was_dual": true,
+    "ms": 56.9
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Corydoras",
+    "exact": 19.625,
+    "cm_cached": 18.5,
+    "cm_saved": 19.625,
+    "was_dual": true,
+    "ms": 44.1
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Corydoras agilis",
+    "exact": 11.25,
+    "cm_cached": 12.7501,
+    "cm_saved": 11.25,
+    "was_dual": true,
+    "ms": 50.3
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Dota",
+    "exact": -20.1248,
+    "cm_cached": -20.1248,
+    "cm_saved": -20.1248,
+    "was_dual": true,
+    "ms": 81.7
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Flameback",
+    "exact": -9.7499,
+    "cm_cached": -15.2499,
+    "cm_saved": -9.7499,
+    "was_dual": true,
+    "ms": 50.7
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Flameback Tetra",
+    "exact": 8.0001,
+    "cm_cached": 6.0001,
+    "cm_saved": 8.0001,
+    "was_dual": true,
+    "ms": 49.6
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Flowerhorn",
+    "exact": 15.5,
+    "cm_cached": 13.25,
+    "cm_saved": 15.5,
+    "was_dual": true,
+    "ms": 46.7
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Golden Orfe",
+    "exact": 8.75,
+    "cm_cached": 9.25,
+    "cm_saved": 8.75,
+    "was_dual": true,
+    "ms": 54.8
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Goldfish",
+    "exact": 19.75,
+    "cm_cached": 19.875,
+    "cm_saved": 19.75,
+    "was_dual": true,
+    "ms": 41.8
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Hacklefin Trout",
+    "exact": 1.7501,
+    "cm_cached": 4.2501,
+    "cm_saved": 1.7501,
+    "was_dual": true,
+    "ms": 52.9
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Kuhli Loach",
+    "exact": 18.375,
+    "cm_cached": 18.0,
+    "cm_saved": 18.375,
+    "was_dual": true,
+    "ms": 43.5
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Mudpuppy",
+    "exact": 8.0,
+    "cm_cached": 9.0001,
+    "cm_saved": 8.0,
+    "was_dual": true,
+    "ms": 44.2
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Mudskipper",
+    "exact": 20.0,
+    "cm_cached": 18.875,
+    "cm_saved": 20.0,
+    "was_dual": true,
+    "ms": 49.3
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Oranda",
+    "exact": 17.75,
+    "cm_cached": 16.75,
+    "cm_saved": 17.75,
+    "was_dual": true,
+    "ms": 44.7
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Pearl Gourami",
+    "exact": 14.25,
+    "cm_cached": 14.25,
+    "cm_saved": 14.25,
+    "was_dual": true,
+    "ms": 47.3
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Redstripe Tetra",
+    "exact": 14.25,
+    "cm_cached": 15.0,
+    "cm_saved": 14.25,
+    "was_dual": true,
+    "ms": 49.5
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Redtail Blackfish",
+    "exact": 8.75,
+    "cm_cached": 8.2501,
+    "cm_saved": 8.75,
+    "was_dual": true,
+    "ms": 51.6
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Redtail Catfish",
+    "exact": 10.25,
+    "cm_cached": 9.7501,
+    "cm_saved": 10.25,
+    "was_dual": true,
+    "ms": 47.4
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Redtail Shark",
+    "exact": -9.2499,
+    "cm_cached": -11.4999,
+    "cm_saved": -9.2499,
+    "was_dual": true,
+    "ms": 43.7
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Redtail shark",
+    "exact": -13.0,
+    "cm_cached": -14.2499,
+    "cm_saved": -13.0,
+    "was_dual": true,
+    "ms": 42.5
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Siamese Algae Eater",
+    "exact": 13.75,
+    "cm_cached": 14.5,
+    "cm_saved": 13.75,
+    "was_dual": true,
+    "ms": 64.6
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Siamese fighting fish",
+    "exact": 20.125,
+    "cm_cached": 18.5,
+    "cm_saved": 20.125,
+    "was_dual": true,
+    "ms": 48.3
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Silver Dollar Fish",
+    "exact": 16.0,
+    "cm_cached": 14.75,
+    "cm_saved": 16.0,
+    "was_dual": true,
+    "ms": 42.3
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "White Cloud Mountain Minnow",
+    "exact": 17.75,
+    "cm_cached": 16.5,
+    "cm_saved": 17.75,
+    "was_dual": true,
+    "ms": 48.3
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "YellowLabrador",
+    "exact": -20.2499,
+    "cm_cached": -20.3749,
+    "cm_saved": -20.2499,
+    "was_dual": true,
+    "ms": 65.3
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Zebra Danio",
+    "exact": 19.625,
+    "cm_cached": 19.75,
+    "cm_saved": 19.625,
+    "was_dual": true,
+    "ms": 53.7
+  },
+  {
+    "pid": 1,
+    "phrase": "a freshwater fish",
+    "answer": "Zebrafish",
+    "exact": 19.875,
+    "cm_cached": 19.625,
+    "cm_saved": 19.875,
+    "was_dual": true,
+    "ms": 45.9
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "African djembe",
+    "exact": 20.125,
+    "cm_cached": 18.0,
+    "cm_saved": 18.0,
+    "was_dual": false,
+    "ms": 50.7
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Bass Drum",
+    "exact": 18.0,
+    "cm_cached": 17.5,
+    "cm_saved": 17.5,
+    "was_dual": false,
+    "ms": 50.5
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Bass drum",
+    "exact": 18.25,
+    "cm_cached": 18.375,
+    "cm_saved": 18.375,
+    "was_dual": false,
+    "ms": 45.7
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Concert bass drum",
+    "exact": 15.25,
+    "cm_cached": 13.0001,
+    "cm_saved": 13.0001,
+    "was_dual": false,
+    "ms": 62.8
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Concert drum",
+    "exact": 1.7502,
+    "cm_cached": -1.7497,
+    "cm_saved": -1.7497,
+    "was_dual": false,
+    "ms": 44.7
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Concert snare drum",
+    "exact": 13.7501,
+    "cm_cached": 13.7501,
+    "cm_saved": 13.7501,
+    "was_dual": true,
+    "ms": 41.9
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Concert timpani",
+    "exact": 14.75,
+    "cm_cached": 12.0001,
+    "cm_saved": 12.0001,
+    "was_dual": false,
+    "ms": 42.9
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Conga drum",
+    "exact": 20.25,
+    "cm_cached": 19.625,
+    "cm_saved": 19.625,
+    "was_dual": false,
+    "ms": 45.0
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Cowbell",
+    "exact": 19.75,
+    "cm_cached": 19.5,
+    "cm_saved": 19.5,
+    "was_dual": false,
+    "ms": 43.6
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Cymbal",
+    "exact": 19.5,
+    "cm_cached": 18.625,
+    "cm_saved": 18.625,
+    "was_dual": false,
+    "ms": 48.5
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Davey's Drum",
+    "exact": -8.2495,
+    "cm_cached": -7.7491,
+    "cm_saved": -7.7491,
+    "was_dual": false,
+    "ms": 43.4
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Djembe",
+    "exact": 20.625,
+    "cm_cached": 20.375,
+    "cm_saved": 20.375,
+    "was_dual": false,
+    "ms": 56.0
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Frame drum",
+    "exact": 17.75,
+    "cm_cached": 16.2501,
+    "cm_saved": 16.2501,
+    "was_dual": false,
+    "ms": 53.3
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Glockenspiel",
+    "exact": 20.25,
+    "cm_cached": 19.125,
+    "cm_saved": 19.125,
+    "was_dual": false,
+    "ms": 52.3
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Gong",
+    "exact": 19.375,
+    "cm_cached": 18.0,
+    "cm_saved": 18.0,
+    "was_dual": false,
+    "ms": 43.8
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Snare drum",
+    "exact": 17.75,
+    "cm_cached": 17.25,
+    "cm_saved": 17.25,
+    "was_dual": false,
+    "ms": 43.8
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Surdo drum",
+    "exact": 16.5,
+    "cm_cached": 16.0,
+    "cm_saved": 16.5,
+    "was_dual": true,
+    "ms": 54.3
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Tabla",
+    "exact": 18.625,
+    "cm_cached": 17.5,
+    "cm_saved": 17.5,
+    "was_dual": false,
+    "ms": 58.3
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Tacoda drum",
+    "exact": -7.9998,
+    "cm_cached": -11.9996,
+    "cm_saved": -11.9996,
+    "was_dual": false,
+    "ms": 53.6
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Tambourine",
+    "exact": 18.375,
+    "cm_cached": 19.0,
+    "cm_saved": 19.0,
+    "was_dual": false,
+    "ms": 44.0
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Tenor drum",
+    "exact": 10.2501,
+    "cm_cached": 10.2501,
+    "cm_saved": 10.2501,
+    "was_dual": false,
+    "ms": 51.7
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Timpani",
+    "exact": 19.375,
+    "cm_cached": 17.5,
+    "cm_saved": 17.5,
+    "was_dual": false,
+    "ms": 49.0
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Triangle",
+    "exact": 17.5,
+    "cm_cached": 14.75,
+    "cm_saved": 14.75,
+    "was_dual": false,
+    "ms": 47.3
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Unknown",
+    "exact": -11.2497,
+    "cm_cached": -11.4996,
+    "cm_saved": -11.4996,
+    "was_dual": false,
+    "ms": 65.8
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Unknown drum",
+    "exact": -10.7498,
+    "cm_cached": -9.4996,
+    "cm_saved": -9.4996,
+    "was_dual": false,
+    "ms": 53.2
+  },
+  {
+    "pid": 2,
+    "phrase": "a percussion instrument",
+    "answer": "Water drum",
+    "exact": -1.2498,
+    "cm_cached": -6.2498,
+    "cm_saved": -6.2498,
+    "was_dual": false,
+    "ms": 53.5
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Astrakhan Hat",
+    "exact": 5.0,
+    "cm_cached": 4.0,
+    "cm_saved": 4.0,
+    "was_dual": false,
+    "ms": 56.8
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Baker boy hat",
+    "exact": 6.2501,
+    "cm_cached": 2.5001,
+    "cm_saved": 2.5001,
+    "was_dual": false,
+    "ms": 51.9
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Beret",
+    "exact": 15.0,
+    "cm_cached": 14.0,
+    "cm_saved": 14.0,
+    "was_dual": false,
+    "ms": 42.9
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Boater hat",
+    "exact": 13.25,
+    "cm_cached": 13.0,
+    "cm_saved": 13.0,
+    "was_dual": false,
+    "ms": 43.0
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Boonet",
+    "exact": 7.0001,
+    "cm_cached": 3.7502,
+    "cm_saved": 3.7502,
+    "was_dual": false,
+    "ms": 44.0
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Bowler hat",
+    "exact": 15.5,
+    "cm_cached": 15.0,
+    "cm_saved": 15.0,
+    "was_dual": false,
+    "ms": 52.3
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Broadway Hat",
+    "exact": -3.9996,
+    "cm_cached": -4.2496,
+    "cm_saved": -4.2496,
+    "was_dual": false,
+    "ms": 44.8
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Broderick",
+    "exact": -15.9991,
+    "cm_cached": -16.2488,
+    "cm_saved": -16.2488,
+    "was_dual": false,
+    "ms": 43.2
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Bucket Hat",
+    "exact": -3.7499,
+    "cm_cached": -4.9999,
+    "cm_saved": -4.9999,
+    "was_dual": false,
+    "ms": 53.4
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Bucket hat",
+    "exact": -2.7499,
+    "cm_cached": -4.2498,
+    "cm_saved": -4.2498,
+    "was_dual": false,
+    "ms": 63.7
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Cabbaret hat",
+    "exact": 3.0,
+    "cm_cached": 2.0001,
+    "cm_saved": 2.0001,
+    "was_dual": false,
+    "ms": 48.2
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Cabbatt hat",
+    "exact": 1.0001,
+    "cm_cached": 0.7501,
+    "cm_saved": 0.7501,
+    "was_dual": false,
+    "ms": 54.5
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Cabbie hat",
+    "exact": -11.2499,
+    "cm_cached": -12.2499,
+    "cm_saved": -12.2499,
+    "was_dual": false,
+    "ms": 43.5
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Cornfield Hat",
+    "exact": -5.2496,
+    "cm_cached": -8.2495,
+    "cm_saved": -8.2495,
+    "was_dual": false,
+    "ms": 44.1
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Dresden Hat",
+    "exact": -1.9999,
+    "cm_cached": -0.4998,
+    "cm_saved": -0.4998,
+    "was_dual": false,
+    "ms": 52.8
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Fedora",
+    "exact": 15.5,
+    "cm_cached": 14.0,
+    "cm_saved": 14.0,
+    "was_dual": false,
+    "ms": 55.0
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Storm Hat",
+    "exact": -7.7497,
+    "cm_cached": -9.9997,
+    "cm_saved": -9.9997,
+    "was_dual": false,
+    "ms": 45.4
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Sun Hat",
+    "exact": 1.7501,
+    "cm_cached": 1.2501,
+    "cm_saved": 1.2501,
+    "was_dual": false,
+    "ms": 41.9
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Sunbonnet",
+    "exact": 4.2501,
+    "cm_cached": 5.2501,
+    "cm_saved": 5.2501,
+    "was_dual": false,
+    "ms": 43.6
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Top hat",
+    "exact": 15.75,
+    "cm_cached": 15.0,
+    "cm_saved": 15.0,
+    "was_dual": false,
+    "ms": 44.4
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Trilby",
+    "exact": 12.0,
+    "cm_cached": 11.2501,
+    "cm_saved": 11.2501,
+    "was_dual": false,
+    "ms": 45.2
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Trilby hat",
+    "exact": 13.0,
+    "cm_cached": 13.25,
+    "cm_saved": 13.25,
+    "was_dual": false,
+    "ms": 47.1
+  },
+  {
+    "pid": 3,
+    "phrase": "a classic hat",
+    "answer": "Tweed hat",
+    "exact": 11.25,
+    "cm_cached": 11.75,
+    "cm_saved": 11.75,
+    "was_dual": false,
+    "ms": 48.8
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Bergamot",
+    "exact": 14.2501,
+    "cm_cached": 12.7501,
+    "cm_saved": 12.7501,
+    "was_dual": false,
+    "ms": 61.4
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Bitter orange",
+    "exact": 13.0,
+    "cm_cached": 12.0001,
+    "cm_saved": 12.0001,
+    "was_dual": false,
+    "ms": 46.6
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Blood orange",
+    "exact": 13.5,
+    "cm_cached": 10.5001,
+    "cm_saved": 10.5001,
+    "was_dual": false,
+    "ms": 43.2
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Calamansi",
+    "exact": 15.75,
+    "cm_cached": 15.5,
+    "cm_saved": 15.5,
+    "was_dual": false,
+    "ms": 47.9
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Citron",
+    "exact": 11.2501,
+    "cm_cached": 11.0001,
+    "cm_saved": 11.0001,
+    "was_dual": false,
+    "ms": 65.0
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Citrus mandarin",
+    "exact": 9.0001,
+    "cm_cached": 8.0002,
+    "cm_saved": 8.0002,
+    "was_dual": false,
+    "ms": 57.7
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Fortnum & Mason Lemon",
+    "exact": 2.7502,
+    "cm_cached": 2.7502,
+    "cm_saved": 2.7502,
+    "was_dual": false,
+    "ms": 43.7
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Kaffir lime",
+    "exact": 13.75,
+    "cm_cached": 13.0001,
+    "cm_saved": 13.0001,
+    "was_dual": false,
+    "ms": 49.3
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Kiwano",
+    "exact": 8.2501,
+    "cm_cached": 7.7501,
+    "cm_saved": 7.7501,
+    "was_dual": false,
+    "ms": 43.3
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Kiwifruit",
+    "exact": 8.7501,
+    "cm_cached": 9.2501,
+    "cm_saved": 9.2501,
+    "was_dual": false,
+    "ms": 57.8
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Kumquat",
+    "exact": 14.25,
+    "cm_cached": 13.5001,
+    "cm_saved": 13.5001,
+    "was_dual": false,
+    "ms": 48.8
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Lemon",
+    "exact": 17.875,
+    "cm_cached": 18.375,
+    "cm_saved": 18.375,
+    "was_dual": false,
+    "ms": 50.2
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Mandarin",
+    "exact": 15.25,
+    "cm_cached": 12.2501,
+    "cm_saved": 12.2501,
+    "was_dual": false,
+    "ms": 53.8
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Mandarin orange",
+    "exact": 14.5,
+    "cm_cached": 12.2501,
+    "cm_saved": 12.2501,
+    "was_dual": false,
+    "ms": 47.1
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Naranja del Monte",
+    "exact": 3.0001,
+    "cm_cached": 3.0001,
+    "cm_saved": 3.0001,
+    "was_dual": false,
+    "ms": 47.2
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Orange",
+    "exact": 16.5,
+    "cm_cached": 17.0,
+    "cm_saved": 17.0,
+    "was_dual": false,
+    "ms": 42.3
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Peach lime",
+    "exact": -15.2499,
+    "cm_cached": -13.7495,
+    "cm_saved": -13.7495,
+    "was_dual": false,
+    "ms": 53.6
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Pomelo",
+    "exact": 14.75,
+    "cm_cached": 14.0,
+    "cm_saved": 14.0,
+    "was_dual": false,
+    "ms": 45.1
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "Shaddock",
+    "exact": 4.2501,
+    "cm_cached": 4.0002,
+    "cm_saved": 4.0002,
+    "was_dual": false,
+    "ms": 44.8
+  },
+  {
+    "pid": 4,
+    "phrase": "a citrus fruit",
+    "answer": "lemon",
+    "exact": 17.2502,
+    "cm_cached": 17.3753,
+    "cm_saved": 17.3753,
+    "was_dual": false,
+    "ms": 58.1
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Candy Land",
+    "exact": 10.5,
+    "cm_cached": 10.0,
+    "cm_saved": 10.0,
+    "was_dual": false,
+    "ms": 46.3
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Carcassonne",
+    "exact": 16.5,
+    "cm_cached": 17.0,
+    "cm_saved": 17.0,
+    "was_dual": false,
+    "ms": 44.3
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Cascadia",
+    "exact": -10.2497,
+    "cm_cached": -10.4992,
+    "cm_saved": -10.4992,
+    "was_dual": false,
+    "ms": 50.3
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Catan",
+    "exact": 16.75,
+    "cm_cached": 14.75,
+    "cm_saved": 14.75,
+    "was_dual": false,
+    "ms": 59.8
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Checkers",
+    "exact": 13.0,
+    "cm_cached": 13.75,
+    "cm_saved": 13.75,
+    "was_dual": false,
+    "ms": 50.7
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Chess",
+    "exact": -2.25,
+    "cm_cached": 3.0001,
+    "cm_saved": 3.0001,
+    "was_dual": false,
+    "ms": 45.6
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Mafia",
+    "exact": -9.75,
+    "cm_cached": -8.2499,
+    "cm_saved": -8.2499,
+    "was_dual": false,
+    "ms": 43.6
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Mao Mao",
+    "exact": -12.4998,
+    "cm_cached": -11.2497,
+    "cm_saved": -11.2497,
+    "was_dual": false,
+    "ms": 50.8
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Mens\u2019 Board Game: Go Fish",
+    "exact": -15.4999,
+    "cm_cached": -13.9999,
+    "cm_saved": -13.9999,
+    "was_dual": false,
+    "ms": 74.3
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Milton Bradley's \"Sorry!\"",
+    "exact": 12.0,
+    "cm_cached": 8.25,
+    "cm_saved": 8.25,
+    "was_dual": false,
+    "ms": 44.0
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Monopoly",
+    "exact": 9.5,
+    "cm_cached": 12.75,
+    "cm_saved": 12.75,
+    "was_dual": false,
+    "ms": 42.5
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Pandemic",
+    "exact": -1.25,
+    "cm_cached": 4.0,
+    "cm_saved": 4.0,
+    "was_dual": false,
+    "ms": 52.6
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Parcheesi",
+    "exact": 11.25,
+    "cm_cached": 12.25,
+    "cm_saved": 12.25,
+    "was_dual": false,
+    "ms": 57.8
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Patchwork",
+    "exact": 12.0,
+    "cm_cached": 8.2501,
+    "cm_saved": 8.2501,
+    "was_dual": false,
+    "ms": 42.8
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Patchwork Dungeon",
+    "exact": 1.5004,
+    "cm_cached": 3.2506,
+    "cm_saved": 3.2506,
+    "was_dual": false,
+    "ms": 49.1
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Pente",
+    "exact": 0.25,
+    "cm_cached": 3.2501,
+    "cm_saved": 3.2501,
+    "was_dual": false,
+    "ms": 51.6
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Risk",
+    "exact": -7.0,
+    "cm_cached": -14.4998,
+    "cm_saved": -14.4998,
+    "was_dual": false,
+    "ms": 47.8
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Scrabble",
+    "exact": -3.5,
+    "cm_cached": -2.4999,
+    "cm_saved": -2.4999,
+    "was_dual": false,
+    "ms": 45.9
+  },
+  {
+    "pid": 5,
+    "phrase": "a wooden board game",
+    "answer": "Ticket to Ride",
+    "exact": 15.25,
+    "cm_cached": 14.75,
+    "cm_saved": 14.75,
+    "was_dual": false,
+    "ms": 44.3
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Black Pepper",
+    "exact": 13.5,
+    "cm_cached": 14.0,
+    "cm_saved": 14.0,
+    "was_dual": false,
+    "ms": 46.0
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Cayenne Pepper",
+    "exact": 10.2501,
+    "cm_cached": 10.2501,
+    "cm_saved": 10.2501,
+    "was_dual": false,
+    "ms": 42.7
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Cinnamon",
+    "exact": 12.7501,
+    "cm_cached": 13.7501,
+    "cm_saved": 13.7501,
+    "was_dual": false,
+    "ms": 45.2
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Cloves",
+    "exact": 10.7501,
+    "cm_cached": 12.0001,
+    "cm_saved": 12.0001,
+    "was_dual": false,
+    "ms": 44.7
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Coriander",
+    "exact": 13.7501,
+    "cm_cached": 14.7501,
+    "cm_saved": 14.7501,
+    "was_dual": false,
+    "ms": 45.2
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Coriander seeds",
+    "exact": 13.5001,
+    "cm_cached": 13.7501,
+    "cm_saved": 13.7501,
+    "was_dual": false,
+    "ms": 42.5
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Cumin",
+    "exact": 13.5001,
+    "cm_cached": 13.7501,
+    "cm_saved": 13.7501,
+    "was_dual": false,
+    "ms": 41.9
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Dried Thyme",
+    "exact": 9.7502,
+    "cm_cached": 9.5003,
+    "cm_saved": 9.5003,
+    "was_dual": false,
+    "ms": 45.9
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Fennel Seeds",
+    "exact": 9.5001,
+    "cm_cached": 10.0001,
+    "cm_saved": 10.0001,
+    "was_dual": false,
+    "ms": 47.1
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Fennel seed",
+    "exact": 11.0001,
+    "cm_cached": 11.5001,
+    "cm_saved": 11.5001,
+    "was_dual": false,
+    "ms": 49.6
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Fennel seeds",
+    "exact": 10.0001,
+    "cm_cached": 10.7502,
+    "cm_saved": 10.7502,
+    "was_dual": false,
+    "ms": 47.2
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Garlic Powder",
+    "exact": 11.5001,
+    "cm_cached": 8.2502,
+    "cm_saved": 8.2502,
+    "was_dual": false,
+    "ms": 43.4
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Ground Coriander",
+    "exact": 10.5001,
+    "cm_cached": 9.7502,
+    "cm_saved": 9.7502,
+    "was_dual": false,
+    "ms": 45.8
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Ground Ginger",
+    "exact": 11.2501,
+    "cm_cached": 10.0001,
+    "cm_saved": 10.0001,
+    "was_dual": false,
+    "ms": 44.6
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Ground Nutmeg",
+    "exact": 10.7501,
+    "cm_cached": 9.5002,
+    "cm_saved": 9.5002,
+    "was_dual": false,
+    "ms": 46.0
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Mustard Seed",
+    "exact": 7.5001,
+    "cm_cached": 8.0001,
+    "cm_saved": 8.0001,
+    "was_dual": false,
+    "ms": 42.4
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Mustard seeds",
+    "exact": 7.5001,
+    "cm_cached": 6.5003,
+    "cm_saved": 6.5003,
+    "was_dual": false,
+    "ms": 49.6
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Nutmeg",
+    "exact": 12.2501,
+    "cm_cached": 13.0001,
+    "cm_saved": 13.0001,
+    "was_dual": false,
+    "ms": 46.6
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Paprika",
+    "exact": 12.7501,
+    "cm_cached": 12.2501,
+    "cm_saved": 12.2501,
+    "was_dual": false,
+    "ms": 43.0
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Pistachio Powder",
+    "exact": 2.5002,
+    "cm_cached": 3.2503,
+    "cm_saved": 3.2503,
+    "was_dual": false,
+    "ms": 48.4
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Soy Sauce",
+    "exact": 5.2502,
+    "cm_cached": -1.2495,
+    "cm_saved": -1.2495,
+    "was_dual": false,
+    "ms": 45.6
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Sumac",
+    "exact": 11.7501,
+    "cm_cached": 12.2501,
+    "cm_saved": 12.2501,
+    "was_dual": false,
+    "ms": 43.5
+  },
+  {
+    "pid": 6,
+    "phrase": "a kitchen spice",
+    "answer": "Turmeric",
+    "exact": 13.0001,
+    "cm_cached": 13.5001,
+    "cm_saved": 13.5001,
+    "was_dual": false,
+    "ms": 47.9
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Arch bridge with wrought iron supports",
+    "exact": 0.7502,
+    "cm_cached": -0.9997,
+    "cm_saved": -0.9997,
+    "was_dual": false,
+    "ms": 52.3
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Architectural truss bridge",
+    "exact": 2.2501,
+    "cm_cached": 0.0001,
+    "cm_saved": 0.0001,
+    "was_dual": false,
+    "ms": 51.2
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Bellarmine Bridge",
+    "exact": 3.7503,
+    "cm_cached": 5.5004,
+    "cm_saved": 5.5004,
+    "was_dual": false,
+    "ms": 45.0
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Bellarmine bridge",
+    "exact": 0.0005,
+    "cm_cached": 1.7505,
+    "cm_saved": 1.7505,
+    "was_dual": false,
+    "ms": 48.8
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Belltower bridge",
+    "exact": -8.2494,
+    "cm_cached": -4.2493,
+    "cm_saved": -4.2493,
+    "was_dual": false,
+    "ms": 52.0
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Cantilever bridge",
+    "exact": -0.9998,
+    "cm_cached": 3.2501,
+    "cm_saved": 3.2501,
+    "was_dual": false,
+    "ms": 45.3
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Copper alloy bridge",
+    "exact": -10.2496,
+    "cm_cached": -9.4995,
+    "cm_saved": -9.4995,
+    "was_dual": false,
+    "ms": 44.1
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Corridor Bridge",
+    "exact": -4.7493,
+    "cm_cached": -2.4989,
+    "cm_saved": -2.4989,
+    "was_dual": false,
+    "ms": 47.5
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Corrugated iron bridge",
+    "exact": -3.9997,
+    "cm_cached": -0.2497,
+    "cm_saved": -0.2497,
+    "was_dual": false,
+    "ms": 42.9
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Drawbridge",
+    "exact": 1.2501,
+    "cm_cached": 0.5002,
+    "cm_saved": 0.5002,
+    "was_dual": false,
+    "ms": 47.8
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Iron bridge",
+    "exact": 6.2501,
+    "cm_cached": 10.7501,
+    "cm_saved": 10.7501,
+    "was_dual": false,
+    "ms": 56.0
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Iron lattice bridge",
+    "exact": -0.9997,
+    "cm_cached": -1.4997,
+    "cm_saved": -1.4997,
+    "was_dual": false,
+    "ms": 46.3
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Iron trough bridge",
+    "exact": -8.2496,
+    "cm_cached": -6.9994,
+    "cm_saved": -6.9994,
+    "was_dual": false,
+    "ms": 45.2
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Iron truss bridge",
+    "exact": 4.0002,
+    "cm_cached": 3.5002,
+    "cm_saved": 3.5002,
+    "was_dual": false,
+    "ms": 55.5
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Ironstone Bridge",
+    "exact": -0.7493,
+    "cm_cached": -3.4985,
+    "cm_saved": -3.4985,
+    "was_dual": false,
+    "ms": 47.8
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Iron\u6841\u6865",
+    "exact": -5.9995,
+    "cm_cached": -4.2495,
+    "cm_saved": -4.2495,
+    "was_dual": false,
+    "ms": 49.2
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Logan Bridge",
+    "exact": 2.5005,
+    "cm_cached": 4.0005,
+    "cm_saved": 4.0005,
+    "was_dual": false,
+    "ms": 53.7
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Loggia Bridge",
+    "exact": 3.0002,
+    "cm_cached": 2.7505,
+    "cm_saved": 2.7505,
+    "was_dual": false,
+    "ms": 50.2
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Paved Bridge",
+    "exact": -14.9996,
+    "cm_cached": -13.9994,
+    "cm_saved": -13.9994,
+    "was_dual": false,
+    "ms": 44.9
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Pier bridge",
+    "exact": -11.2497,
+    "cm_cached": -9.4997,
+    "cm_saved": -9.4997,
+    "was_dual": false,
+    "ms": 51.6
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Segmental arch bridge",
+    "exact": 0.2502,
+    "cm_cached": 0.7503,
+    "cm_saved": 0.7503,
+    "was_dual": false,
+    "ms": 47.6
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Steel truss bridge",
+    "exact": 1.7501,
+    "cm_cached": 1.2501,
+    "cm_saved": 1.2501,
+    "was_dual": false,
+    "ms": 45.6
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Stone Arch Bridge",
+    "exact": 10.0001,
+    "cm_cached": 10.2501,
+    "cm_saved": 10.2501,
+    "was_dual": false,
+    "ms": 44.7
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Stone arch bridge",
+    "exact": 8.7501,
+    "cm_cached": 8.0001,
+    "cm_saved": 8.0001,
+    "was_dual": false,
+    "ms": 44.9
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Stone masonry bridge",
+    "exact": 3.2501,
+    "cm_cached": 2.2502,
+    "cm_saved": 2.2502,
+    "was_dual": false,
+    "ms": 42.0
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Stone tied-arc bridge",
+    "exact": 2.2502,
+    "cm_cached": 3.7501,
+    "cm_saved": 3.7501,
+    "was_dual": false,
+    "ms": 44.1
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Stone voussoir bridge",
+    "exact": 1.5001,
+    "cm_cached": 1.7501,
+    "cm_saved": 1.7501,
+    "was_dual": false,
+    "ms": 46.3
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Timber arch bridge",
+    "exact": 7.5001,
+    "cm_cached": 5.0003,
+    "cm_saved": 5.0003,
+    "was_dual": false,
+    "ms": 44.1
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Timber truss bridge",
+    "exact": 6.5001,
+    "cm_cached": 4.0002,
+    "cm_saved": 4.0002,
+    "was_dual": false,
+    "ms": 46.0
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Wooden beam bridge",
+    "exact": 4.0002,
+    "cm_cached": 5.7502,
+    "cm_saved": 5.7502,
+    "was_dual": false,
+    "ms": 56.6
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Wooden drawbridge",
+    "exact": 5.7502,
+    "cm_cached": 7.7502,
+    "cm_saved": 7.7502,
+    "was_dual": false,
+    "ms": 44.0
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Wooden trestle bridge",
+    "exact": 4.0002,
+    "cm_cached": 5.7502,
+    "cm_saved": 5.7502,
+    "was_dual": false,
+    "ms": 44.0
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "Wooden\u6841\u6865",
+    "exact": -0.2496,
+    "cm_cached": 0.7504,
+    "cm_saved": 0.7504,
+    "was_dual": false,
+    "ms": 43.3
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "wrought iron bridge",
+    "exact": 2.0007,
+    "cm_cached": 1.2511,
+    "cm_saved": 1.2511,
+    "was_dual": false,
+    "ms": 42.7
+  },
+  {
+    "pid": 7,
+    "phrase": "a historic bridge",
+    "answer": "wrought iron pedestrian bridge",
+    "exact": 4.0005,
+    "cm_cached": 3.2507,
+    "cm_saved": 3.2507,
+    "was_dual": false,
+    "ms": 43.6
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Banjo",
+    "exact": -18.25,
+    "cm_cached": -20.25,
+    "cm_saved": -20.25,
+    "was_dual": false,
+    "ms": 72.6
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Bass Guitar",
+    "exact": -19.5,
+    "cm_cached": -19.75,
+    "cm_saved": -19.75,
+    "was_dual": false,
+    "ms": 45.5
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Bass viol",
+    "exact": 5.0,
+    "cm_cached": 1.25,
+    "cm_saved": 1.25,
+    "was_dual": false,
+    "ms": 44.4
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Bassoon",
+    "exact": -20.75,
+    "cm_cached": -21.9999,
+    "cm_saved": -21.9999,
+    "was_dual": false,
+    "ms": 60.0
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Cello",
+    "exact": 17.25,
+    "cm_cached": 17.25,
+    "cm_saved": 17.25,
+    "was_dual": false,
+    "ms": 43.1
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Chamber harmonica",
+    "exact": -23.1249,
+    "cm_cached": -23.1249,
+    "cm_saved": -23.1249,
+    "was_dual": false,
+    "ms": 74.0
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Chamber harp",
+    "exact": -16.75,
+    "cm_cached": -18.4999,
+    "cm_saved": -18.4999,
+    "was_dual": false,
+    "ms": 42.3
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Chamber lute",
+    "exact": -10.75,
+    "cm_cached": -13.9999,
+    "cm_saved": -13.9999,
+    "was_dual": false,
+    "ms": 43.3
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Chamberlaine",
+    "exact": -20.4998,
+    "cm_cached": -21.3748,
+    "cm_saved": -21.3748,
+    "was_dual": false,
+    "ms": 42.7
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Chordophone",
+    "exact": 10.0,
+    "cm_cached": 7.5,
+    "cm_saved": 7.5,
+    "was_dual": false,
+    "ms": 41.3
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Chromatic violin",
+    "exact": -11.0,
+    "cm_cached": -16.2499,
+    "cm_saved": -16.2499,
+    "was_dual": false,
+    "ms": 50.8
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Cittern",
+    "exact": 6.5,
+    "cm_cached": 2.5,
+    "cm_saved": 2.5,
+    "was_dual": false,
+    "ms": 57.5
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Contrabass",
+    "exact": -16.0,
+    "cm_cached": -16.25,
+    "cm_saved": -16.25,
+    "was_dual": false,
+    "ms": 43.2
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Contrabass viola",
+    "exact": -12.75,
+    "cm_cached": -14.0,
+    "cm_saved": -14.0,
+    "was_dual": false,
+    "ms": 69.3
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Dulcimer",
+    "exact": -22.0,
+    "cm_cached": -22.5,
+    "cm_saved": -22.5,
+    "was_dual": false,
+    "ms": 42.8
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Guaranteed Violin",
+    "exact": 2.5,
+    "cm_cached": -5.0,
+    "cm_saved": -5.0,
+    "was_dual": false,
+    "ms": 44.2
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Guitar",
+    "exact": -14.5,
+    "cm_cached": -16.75,
+    "cm_saved": -16.75,
+    "was_dual": false,
+    "ms": 80.1
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Lute",
+    "exact": 10.0,
+    "cm_cached": 6.5,
+    "cm_saved": 6.5,
+    "was_dual": false,
+    "ms": 45.9
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Mandolin",
+    "exact": 18.0,
+    "cm_cached": 12.0,
+    "cm_saved": 12.0,
+    "was_dual": false,
+    "ms": 47.0
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Viola",
+    "exact": 12.25,
+    "cm_cached": 11.25,
+    "cm_saved": 11.25,
+    "was_dual": false,
+    "ms": 48.6
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Violace",
+    "exact": -19.6249,
+    "cm_cached": -19.8749,
+    "cm_saved": -19.8749,
+    "was_dual": false,
+    "ms": 42.3
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Violin",
+    "exact": 22.625,
+    "cm_cached": 22.75,
+    "cm_saved": 22.75,
+    "was_dual": false,
+    "ms": 46.2
+  },
+  {
+    "pid": 8,
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "answer": "Violincello",
+    "exact": -7.75,
+    "cm_cached": -10.75,
+    "cm_saved": -10.75,
+    "was_dual": false,
+    "ms": 42.9
+  },
+  {
+    "pid": 9,
+    "phrase": "a small round citrus fruit that peels easily",
+    "answer": "Blood orange",
+    "exact": -3.25,
+    "cm_cached": -9.25,
+    "cm_saved": -9.25,
+    "was_dual": false,
+    "ms": 46.2
+  },
+  {
+    "pid": 9,
+    "phrase": "a small round citrus fruit that peels easily",
+    "answer": "Calamondin",
+    "exact": 16.0,
+    "cm_cached": 14.5,
+    "cm_saved": 14.5,
+    "was_dual": false,
+    "ms": 44.8
+  },
+  {
+    "pid": 9,
+    "phrase": "a small round citrus fruit that peels easily",
+    "answer": "Citron",
+    "exact": -0.25,
+    "cm_cached": 2.75,
+    "cm_saved": 2.75,
+    "was_dual": false,
+    "ms": 43.7
+  },
+  {
+    "pid": 9,
+    "phrase": "a small round citrus fruit that peels easily",
+    "answer": "Clementine",
+    "exact": 22.625,
+    "cm_cached": 22.375,
+    "cm_saved": 22.375,
+    "was_dual": false,
+    "ms": 43.8
+  },
+  {
+    "pid": 9,
+    "phrase": "a small round citrus fruit that peels easily",
+    "answer": "Clementine is excluded per instruction",
+    "exact": -2.7499,
+    "cm_cached": -1.9998,
+    "cm_saved": -1.9998,
+    "was_dual": false,
+    "ms": 67.8
+  },
+  {
+    "pid": 9,
+    "phrase": "a small round citrus fruit that peels easily",
+    "answer": "Fortunella margarita",
+    "exact": 7.25,
+    "cm_cached": 5.75,
+    "cm_saved": 5.75,
+    "was_dual": false,
+    "ms": 43.1
+  },
+  {
+    "pid": 9,
+    "phrase": "a small round citrus fruit that peels easily",
+    "answer": "Fortunella marginalis",
+    "exact": 9.0,
+    "cm_cached": 7.5,
+    "cm_saved": 7.5,
+    "was_dual": false,
+    "ms": 43.3
+  },
+  {
+    "pid": 9,
+    "phrase": "a small round citrus fruit that peels easily",
+    "answer": "Key lime",
+    "exact": 16.75,
+    "cm_cached": 13.5,
+    "cm_saved": 13.5,
+    "was_dual": false,
+    "ms": 46.4
+  },
+  {
+    "pid": 9,
+    "phrase": "a small round citrus fruit that peels easily",
+    "answer": "Kumquat",
+    "exact": 21.125,
+    "cm_cached": 21.0,
+    "cm_saved": 21.0,
+    "was_dual": false,
+    "ms": 43.4
+  },
+  {
+    "pid": 9,
+    "phrase": "a small round citrus fruit that peels easily",
+    "answer": "Lemon",
+    "exact": 18.5,
+    "cm_cached": 18.75,
+    "cm_saved": 18.75,
+    "was_dual": false,
+    "ms": 46.7
+  },
+  {
+    "pid": 9,
+    "phrase": "a small round citrus fruit that peels easily",
+    "answer": "Lime",
+    "exact": 14.5,
+    "cm_cached": 16.0,
+    "cm_saved": 16.0,
+    "was_dual": false,
+    "ms": 46.5
+  },
+  {
+    "pid": 9,
+    "phrase": "a small round citrus fruit that peels easily",
+    "answer": "Navel orange",
+    "exact": 17.0,
+    "cm_cached": 17.5,
+    "cm_saved": 17.5,
+    "was_dual": false,
+    "ms": 43.6
+  },
+  {
+    "pid": 9,
+    "phrase": "a small round citrus fruit that peels easily",
+    "answer": "Pink Grapefruit",
+    "exact": -12.25,
+    "cm_cached": -11.0,
+    "cm_saved": -11.0,
+    "was_dual": false,
+    "ms": 44.1
+  },
+  {
+    "pid": 9,
+    "phrase": "a small round citrus fruit that peels easily",
+    "answer": "Pink grapefruit",
+    "exact": -9.5,
+    "cm_cached": -7.0,
+    "cm_saved": -7.0,
+    "was_dual": false,
+    "ms": 45.7
+  },
+  {
+    "pid": 9,
+    "phrase": "a small round citrus fruit that peels easily",
+    "answer": "Pink mandarin",
+    "exact": -5.0,
+    "cm_cached": -2.75,
+    "cm_saved": -2.75,
+    "was_dual": false,
+    "ms": 43.1
+  },
+  {
+    "pid": 9,
+    "phrase": "a small round citrus fruit that peels easily",
+    "answer": "Pomelo",
+    "exact": -15.5,
+    "cm_cached": -15.75,
+    "cm_saved": -15.75,
+    "was_dual": false,
+    "ms": 42.6
+  },
+  {
+    "pid": 9,
+    "phrase": "a small round citrus fruit that peels easily",
+    "answer": "Satsuma mandarin",
+    "exact": 20.125,
+    "cm_cached": 18.75,
+    "cm_saved": 18.75,
+    "was_dual": false,
+    "ms": 42.3
+  }
+]

@@ -1,0 +1,151 @@
+{
+ "note": "Rounded to 4 significant digits. Lower is better.",
+ "groups": 46,
+ "scores": {
+  "assignment": {
+   "unlisted_names": {
+    "mean": 0.6868
+   },
+   "target_names": {
+    "mean": 0.0603,
+    "unlisted_names_are_better": 0
+   },
+   "one_target": {
+    "mean": 0.5903,
+    "unlisted_names_are_better": 0.02174
+   },
+   "average": {
+    "mean": 0.365,
+    "unlisted_names_are_better": 0
+   },
+   "blends": {
+    "mean": 0.2708,
+    "unlisted_names_are_better": 0
+   },
+   "random_with_usual_spread": {
+    "mean": 0.5817,
+    "unlisted_names_are_better": 0.02174
+   },
+   "names_of_another_category": {
+    "mean": 0.9311,
+    "unlisted_names_are_better": 0.9783
+   }
+  },
+  "one_replaced": {
+   "unlisted_names": {
+    "mean": 0.753
+   },
+   "target_names": {
+    "mean": 0.5893,
+    "unlisted_names_are_better": 0
+   },
+   "one_target": {
+    "mean": 0.5903,
+    "unlisted_names_are_better": 0
+   },
+   "average": {
+    "mean": 0.365,
+    "unlisted_names_are_better": 0
+   },
+   "blends": {
+    "mean": 0.4835,
+    "unlisted_names_are_better": 0
+   },
+   "random_with_usual_spread": {
+    "mean": 0.6069,
+    "unlisted_names_are_better": 0
+   },
+   "names_of_another_category": {
+    "mean": 0.9588,
+    "unlisted_names_are_better": 1
+   }
+  },
+  "nearest": {
+   "unlisted_names": {
+    "mean": 0.6586
+   },
+   "target_names": {
+    "mean": 0,
+    "unlisted_names_are_better": 0
+   },
+   "one_target": {
+    "mean": 0,
+    "unlisted_names_are_better": 0
+   },
+   "average": {
+    "mean": 0.317,
+    "unlisted_names_are_better": 0
+   },
+   "blends": {
+    "mean": 0.186,
+    "unlisted_names_are_better": 0
+   },
+   "random_with_usual_spread": {
+    "mean": 0.5616,
+    "unlisted_names_are_better": 0.08696
+   },
+   "names_of_another_category": {
+    "mean": 0.9144,
+    "unlisted_names_are_better": 0.9565
+   }
+  },
+  "energy": {
+   "unlisted_names": {
+    "mean": -0.001861
+   },
+   "target_names": {
+    "mean": -0.3763,
+    "unlisted_names_are_better": 0
+   },
+   "one_target": {
+    "mean": 0.4911,
+    "unlisted_names_are_better": 1
+   },
+   "average": {
+    "mean": 0.339,
+    "unlisted_names_are_better": 1
+   },
+   "blends": {
+    "mean": -0.06197,
+    "unlisted_names_are_better": 0.2174
+   },
+   "random_with_usual_spread": {
+    "mean": -0.09217,
+    "unlisted_names_are_better": 0
+   },
+   "names_of_another_category": {
+    "mean": 0.2401,
+    "unlisted_names_are_better": 1
+   }
+  },
+  "spread": {
+   "unlisted_names": {
+    "mean": 0.6915
+   },
+   "target_names": {
+    "mean": 0.09347,
+    "unlisted_names_are_better": 0
+   },
+   "one_target": {
+    "mean": 1.47,
+    "unlisted_names_are_better": 1
+   },
+   "average": {
+    "mean": 0.8654,
+    "unlisted_names_are_better": 0.9783
+   },
+   "blends": {
+    "mean": 0.5706,
+    "unlisted_names_are_better": 0.1739
+   },
+   "random_with_usual_spread": {
+    "mean": 0.4825,
+    "unlisted_names_are_better": 0
+   },
+   "names_of_another_category": {
+    "mean": 0.9793,
+    "unlisted_names_are_better": 1
+   }
+  }
+ }
+}

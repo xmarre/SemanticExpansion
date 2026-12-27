@@ -1,0 +1,111 @@
+{
+ "states from exact codes, closed-form rule, true number of tokens": {
+  "trained names": {
+   "names": 400,
+   "right": 0.9975,
+   "right and clear": 0.99,
+   "clear": 0.99,
+   "right and ratio at most 0.5": 0.8225,
+   "lean": 0.8651,
+   "clear and wrong": 0.0,
+   "nearest is a trained kind": 1.0,
+   "clear and a trained kind": 0.99,
+   "ratio": 0.4002,
+   "distance to the intended name": 0.203,
+   "distance to the nearest trained kind": 0.203
+  },
+  "withheld names": {
+   "names": 400,
+   "right": 0.945,
+   "right and clear": 0.775,
+   "clear": 0.7875,
+   "right and ratio at most 0.5": 0.275,
+   "lean": 0.7859,
+   "clear and wrong": 0.0125,
+   "nearest is a trained kind": 0.055,
+   "clear and a trained kind": 0.0125,
+   "ratio": 0.5913,
+   "distance to the intended name": 0.3084,
+   "distance to the nearest trained kind": 0.5429
+  },
+  "dev names": {
+   "names": 400,
+   "right": 0.9625,
+   "right and clear": 0.7975,
+   "clear": 0.8025,
+   "right and ratio at most 0.5": 0.27,
+   "lean": 0.8034,
+   "clear and wrong": 0.005,
+   "nearest is a trained kind": 0.0375,
+   "clear and a trained kind": 0.005,
+   "ratio": 0.5892,
+   "distance to the intended name": 0.328,
+   "distance to the nearest trained kind": 0.6027
+  },
+  "near names": {
+   "names": 400,
+   "right": 0.975,
+   "right and clear": 0.7925,
+   "clear": 0.7925,
+   "right and ratio at most 0.5": 0.225,
+   "lean": 0.8013,
+   "clear and wrong": 0.0,
+   "nearest is a trained kind": 0.025,
+   "clear and a trained kind": 0.0,
+   "ratio": 0.594,
+   "distance to the intended name": 0.3259,
+   "distance to the nearest trained kind": 0.5997
+  },
+  "far names": {
+   "names": 400,
+   "right": 0.9875,
+   "right and clear": 0.8075,
+   "clear": 0.8075,
+   "right and ratio at most 0.5": 0.1675,
+   "lean": 0.7982,
+   "clear and wrong": 0.0,
+   "nearest is a trained kind": 0.0125,
+   "clear and a trained kind": 0.0,
+   "ratio": 0.61,
+   "distance to the intended name": 0.34,
+   "distance to the nearest trained kind": 0.6318
+  }
+ },
+ "mixtures of equal length that are clear, by share of the first name": {
+  "0.5": 0.0,
+  "0.55": 1.0,
+  "0.65": 1.0,
+  "0.8": 1.0
+ },
+ "right number of tokens from the code": {
+  "trained names": 0.795,
+  "withheld names": 0.735,
+  "dev names": 0.72,
+  "near names": 0.695,
+  "far names": 0.7475
+ },
+ "passed": true,
+ "clean kinds": {
+  "train": {
+   "categories": 42,
+   "trained": 184,
+   "never trained": 32
+  },
+  "dev": {
+   "categories": 31,
+   "trained": 100,
+   "never trained": 22
+  },
+  "near": {
+   "categories": 60,
+   "trained": 139,
+   "never trained": 65
+  },
+  "far": {
+   "categories": 73,
+   "trained": 131,
+   "never trained": 109
+  }
+ },
+ "seconds": 20.2
+}

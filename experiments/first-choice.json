@@ -1,0 +1,26 @@
+{
+ "seed": 20251242,
+ "seeds": 16,
+ "development_categories": 24,
+ "repeated_categories": 16,
+ "gate": 0.01,
+ "answer_tokens": 8,
+ "rows_in_a_batch": 320,
+ "reference": "push x1",
+ "arms": {
+  "push x1": {"family": "reference", "push": 1},
+  "push x2": {"family": "stronger push", "push": 2},
+  "push x4": {"family": "stronger push", "push": 4},
+  "push x2, gate": {"family": "diagnosis", "push": 2, "gate": true},
+  "lowered 1/2": {"family": "default lowered", "push": 1, "lowered": 0.5, "gate": true},
+  "lowered 3/4": {"family": "default lowered", "push": 1, "lowered": 0.75, "gate": true},
+  "push x2, lowered 1/2": {"family": "both", "push": 2, "lowered": 0.5, "gate": true},
+  "sampled T 1": {"family": "sampling", "heat": 1.0},
+  "sampled T 1, gate": {"family": "sampling", "heat": 1.0, "gate": true},
+  "sampled T 1.5, gate": {"family": "sampling", "heat": 1.5, "gate": true},
+  "sampled T 2, gate": {"family": "sampling", "heat": 2.0, "gate": true}
+ },
+ "rule": {"gain": 1.5, "valid_loss": 0.05, "kept_loss": 0.05},
+ "fixed prompts": ["a monstera deliciosa", "a golden retriever", "a grand piano", "a hammerhead shark", "the eiffel tower", "a croissant", "a katana", "a sunflower", "a penny-farthing bicycle", "a violin", "a king penguin", "a london double-decker bus"],
+ "open prompts": ["a tropical plant with red flowers", "a dog with long white fur", "a musical instrument without strings", "a fruit with a single large stone", "a bird that cannot fly", "a hat worn for sun protection", "a vehicle with exactly two wheels", "a vegetable that is purple", "a wild cat with spots", "a cheese with blue mold", "a tree with needles instead of leaves", "a sea animal with tentacles"]
+}

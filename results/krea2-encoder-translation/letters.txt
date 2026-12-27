@@ -1,0 +1,124 @@
+372: 0V=pvc;1W;2G;3U;4V
+1064: 0V=canoe;1V=pedal boat;2W;3V;4V;5V;6G;7V=inflatable boat;8W;9G
+539: 0V;1W;2W;3W
+565: 0W;1U;2W;3W;4G;5G;6W;7W
+978: 0W;1W;2V;3W;4W
+516: 0W;1W;2W;3W;4W
+196: 0V=griddle;1V=skillet;2G;3V=skillet;4V=skillet;5V=skillet;6G
+210: 0V=takeout box;1V=yogurt tub;2G;3W;4G;5V;6V;7V;8V
+545: 0V;1U
+14: 0V;1G;2V;3V;4V;5G;6V
+1005: 0V=doric column;1V;2V=ionic column;3V=corinthian column
+824: 0V=incandescent bulb;1V
+587: 0V=paper-mache rock;1V;2V=prop tree;3V;4V=prop tree;5V;6V;7G;8V=paper-mache rock;9V;10V;11V;12V=fence
+520: 0V=acrobat;1V=clown;2W;3U
+514: 0V;1V=cha-cha;2V;3V;4W
+525: 0V;1V;2V;3V;4V
+112: 0V;1V=garden pea;2V;3V=pinto bean
+1120: 0U;1V;2W;3W;4G;5G;6W
+548: 0W;1W;2W;3U
+1149: 0V;1V;2V;3V;4V;5V;6V;7V;8W
+515: 0W;1W;2W;3G;4W
+624: 0W;1W;2W;3W;4W;5W;6V;7U;8W;9V=african buffalo
+353: 0W;1V=keep;2V=keep;3V=keep
+101: 0V;1V
+561: 0V=cardiologist;1V;2V;3V=dermatologist;4V=pediatrician
+540: 0G;1V;2G;3G
+522: 0W;1V;2U
+546: 0V;1V;2V;3V;4V
+557: 0V;1G;2G
+856: 0W;1V=flat-top griddle;2G;3W;4W;5V
+593: 0V;1V;2V;3U;4G;5W;6G;7W
+266: 0V;1V;2V;3V;4U;5V;6V;7V;8V;9V;10W;11V=floral pin;12U;13V=daisy pin;14V;15V=pearl pin;16V;17W;18U;19G;20V
+1133: 0V=crane;1V=crane;2G;3V
+517: 0G;1V;2V
+725: 0V=cayenne pepper
+521: 0W;1W;2U;3V;4V;5W;6V=juggling club;7U;8U;9V;10W;11V=cane
+794: 0W;1G;2G;3W;4V=stiletto heel;5G;6V;7W
+570: 0V;1V=smoke detector;2V
+554: 0V;1W;2V=elevator;3V=explorer probe;4V;5V=dental drill;6V=explorer probe;7U
+782: 0G
+998: 0V=minuet;1W;2U;3V;4W;5W
+370: 0V;1V;2V=bear hide;3G;4V
+460: 0V=jormungandr;1V=freya;2V
+564: 0W;1U;2W;3V;4U
+122: 0G;1U
+898: 0V;1G;2V;3V=plate crystal;4V=simple prism;5V=needle;6G
+777: 0G;1V
+299: 0G;1W;2G;3V;4W;5V;6W;7V;8W;9V;10G;11V;12W
+945: 0G;1G;2V;3V;4V;5W;6G;7U;8V;9V
+563: 0G;1V;2V;3V;4V=clover honey;5U;6V;7V=manuka honey;8U;9U
+573: 0V;1V=saddle stitch;2V=coptic stitch;3V=coptic stitch
+1082: 0V;1W;2W;3G;4V=forging hammer;5V;6W;7W
+529: 0V;1V;2G;3U;4V
+772: 0W
+513: 0V=plie;1G;2U;3G
+597: 0G;1G;2G;3G;4V;5G;6G;7G
+1180: 0V;1G;2V=rabbit hutch;3V=dog kennel;4G;5V;6V=rabbit hutch
+569: 0V=fire hose nozzle;1V;2V;3V=fire hose;4V;5V=fire helmet;6V;7V=fire hose reel;8G;9V
+656: 0G;1W
+77: 0V;1W;2V;3V;4V;5V;6W;7U;8G;9V
+486: 0V;1V;2V=parade float;3V;4W;5V=parade float;6V
+579: 0V;1G;2V
+595: 0V;1W;2V;3W;4V=leave-in cream;5V;6V;7V;8V=argan oil treatment
+39: 0W;1W;2V
+534: 0W;1W;2W;3W;4G;5W;6W;7W;8W;9V=sable
+1047: 0V;1V
+553: 0U;1V;2V;3V;4G;5W;6V;7V;8G
+592: 0V=french manicure;1V=french manicure;2V=square nails;3V=coffin nails;4V=acrylic nails
+942: 0U;1V
+536: 0G;1V;2G;3U;4V;5G;6V;7G
+523: 0U;1U;2G;3U;4G;5U;6U;7U;8U;9W;10U;11U;12U;13U;14U;15U;16G;17U;18U
+528: 0W;1W;2V;3W;4W;5W;6V
+584: 0U;1V;2V;3V;4U;5V=proscenium stage;6V=street stage;7U;8U;9V;10U
+679: 0V=acropora coral;1V=acropora coral;2V=acropora coral;3W;4V;5V
+559: 0V=cavity;1V=cavity;2V=cavity;3V=cavity;4V=cavity
+280: 0G;1V=phillips screwdriver;2G
+721: 0G;1G;2V=iceberg
+555: 0W;1V=implant;2V;3V;4V;5V;6V
+562: 0V=beehive;1V=beehive;2V;3V;4V;5V=beehive
+261: 0V=tool belt;1V;2V;3G;4G;5V;6G;7V=webbing belt;8V;9V
+526: 0U;1V;2V;3V;4V=forceps;5V;6V=crucible
+580: 0W;1W
+574: 0W;1W;2V
+585: 0G;1V
+591: 0V;1V=gothic makeup;2V=glamour look;3V;4U;5U;6V=gothic makeup;7W
+932: 0V=tripod;1V;2V
+572: 0V=dry powder;1V=dry powder;2V=dry powder;3G;4V=dry powder;5V=dry powder
+537: 0V;1V;2V;3V=lion;4W;5V
+583: 0V;1U;2U;3U;4U;5V;6V;7W;8V=stage curtain;9G
+187: 0V;1V;2V;3V=single malt scotch;4V=blended scotch;5V=macallan;6V;7V;8V
+594: 0V;1V;2V;3V;4V;5V;6V;7V;8V
+948: 0V=pumpkin;1V
+1: 0V
+78: 0G;1V=barn;2V;3W;4G;5W;6U;7V;8U
+542: 0U;1W
+547: 0U;1V=copper mine;2U;3U;4W;5U
+35: 0U;1W;2W;3W;4W;5W;6W;7W;8W;9W;10W
+596: 0V;1V=vanilla;2V=jasmine;3V;4W;5U;6V;7V;8U;9V;10G;11V;12W
+446: 0U;1V
+1147: 0U;1U;2V;3W;4W;5G
+1057: 0V;1V;2G;3V
+524: 0V
+581: 0V;1W;2W;3W;4V;5V;6V;7U;8G;9G;10G
+465: 0W;1W;2V
+531: 0W;1V;2V;3V;4V
+797: 0W;1W;2U;3G;4V=garrison cap;5U
+576: 0V;1G;2U;3V;4W;5G
+390: 0V;1V;2V;3V=impressionism
+459: 0V
+588: 0U;1G;2V;3V=stagehand;4W
+135: 0V;1W
+776: 0W
+512: 0V;1V;2U;3V;4V
+262: 0G;1V;2V;3G;4U;5V=pendant necklace;6V=pearl strand;7V;8V
+682: 0G;1V=jack pine;2W;3G;4W;5V;6V=scots pine
+803: 0V;1V=necktie;2W;3V=wristwatch
+1175: 0G;1V;2V;3U;4U;5V
+1058: 0G;1V;2V;3U;4V;5V
+590: 0V;1V;2G;3V;4W;5V;6V;7V
+567: 0G;1G;2V;3G;4G
+1135: 0W;1W;2G;3G
+577: 0V;1V;2W
+551: 0W;1W;2W;3W;4W;5W;6W;7V;8W;9W;10W;11V;12W
+140: 0V;1V;2V;3V;4V;5V

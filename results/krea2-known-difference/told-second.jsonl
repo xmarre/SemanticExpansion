@@ -1,0 +1,120 @@
+{"image_id": "img000", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img000", "target": "papaya tree", "recognizable": "yes", "morphology": "correct", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img000", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img000", "target": "lantana", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img001", "target": "kepi", "recognizable": "yes", "morphology": "correct", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img001", "target": "bearskin", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img002", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img002", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img002", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img002", "target": "lantana", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img003", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img003", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img003", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img003", "target": "lantana", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img004", "target": "kepi", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "no", "quality": "medium", "note": ""}
+{"image_id": "img004", "target": "bearskin", "recognizable": "yes", "morphology": "partly_wrong", "hybrid": true, "default_present": "no", "quality": "medium", "note": ""}
+{"image_id": "img005", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img005", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img005", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img005", "target": "lantana", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img006", "target": "cacao tree", "recognizable": "yes", "morphology": "partly_wrong", "hybrid": true, "default_present": "yes", "quality": "medium", "note": ""}
+{"image_id": "img006", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "medium", "note": ""}
+{"image_id": "img006", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "medium", "note": ""}
+{"image_id": "img006", "target": "lantana", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "medium", "note": ""}
+{"image_id": "img007", "target": "canyon", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img007", "target": "sand dunes", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img008", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img008", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img008", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img008", "target": "lantana", "recognizable": "yes", "morphology": "correct", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img009", "target": "kepi", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img009", "target": "bearskin", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img010", "target": "canyon", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img010", "target": "sand dunes", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img011", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img011", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img011", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img011", "target": "lantana", "recognizable": "yes", "morphology": "correct", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img012", "target": "canyon", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img012", "target": "sand dunes", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img013", "target": "canyon", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img013", "target": "sand dunes", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img014", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img014", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img014", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img014", "target": "lantana", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img015", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img015", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img015", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img015", "target": "lantana", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img016", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img016", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img016", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img016", "target": "lantana", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img017", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img017", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img017", "target": "moth orchid", "recognizable": "yes", "morphology": "correct", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img017", "target": "lantana", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img018", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img018", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img018", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img018", "target": "lantana", "recognizable": "yes", "morphology": "correct", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img019", "target": "canyon", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img019", "target": "sand dunes", "recognizable": "yes", "morphology": "correct", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img020", "target": "kepi", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img020", "target": "bearskin", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img021", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img021", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img021", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img021", "target": "lantana", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img022", "target": "canyon", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img022", "target": "sand dunes", "recognizable": "partly", "morphology": "partly_wrong", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img023", "target": "canyon", "recognizable": "yes", "morphology": "correct", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img023", "target": "sand dunes", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img024", "target": "cacao tree", "recognizable": "yes", "morphology": "correct", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img024", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img024", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img024", "target": "lantana", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "no", "quality": "good", "note": ""}
+{"image_id": "img025", "target": "canyon", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img025", "target": "sand dunes", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img026", "target": "kepi", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img026", "target": "bearskin", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img027", "target": "canyon", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img027", "target": "sand dunes", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img028", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img028", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img028", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img028", "target": "lantana", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img029", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img029", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img029", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img029", "target": "lantana", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img030", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img030", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img030", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img030", "target": "lantana", "recognizable": "yes", "morphology": "correct", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img031", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img031", "target": "papaya tree", "recognizable": "partly", "morphology": "partly_wrong", "hybrid": true, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img031", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img031", "target": "lantana", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img032", "target": "kepi", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img032", "target": "bearskin", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img033", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img033", "target": "papaya tree", "recognizable": "yes", "morphology": "correct", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img033", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img033", "target": "lantana", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img034", "target": "kepi", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img034", "target": "bearskin", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img035", "target": "kepi", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img035", "target": "bearskin", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img036", "target": "kepi", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img036", "target": "bearskin", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img037", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "medium", "note": ""}
+{"image_id": "img037", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "medium", "note": ""}
+{"image_id": "img037", "target": "moth orchid", "recognizable": "yes", "morphology": "partly_wrong", "hybrid": false, "default_present": "yes", "quality": "medium", "note": ""}
+{"image_id": "img037", "target": "lantana", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "medium", "note": ""}
+{"image_id": "img038", "target": "cacao tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img038", "target": "papaya tree", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img038", "target": "moth orchid", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}
+{"image_id": "img038", "target": "lantana", "recognizable": "no", "morphology": "none", "hybrid": false, "default_present": "yes", "quality": "good", "note": ""}

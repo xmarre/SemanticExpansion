@@ -1,0 +1,44 @@
+{
+ "fixed statistic: same valid kind": {
+  "same": 6,
+  "of": 12,
+  "expected": 3.0,
+  "p, one-sided": 0.0123
+ },
+ "category fully right": {
+  "same": 4,
+  "of": 12,
+  "expected": 1.667,
+  "p, one-sided": 0.037
+ },
+ "without the puppets": {
+  "same": 4,
+  "of": 9,
+  "expected": 2.333,
+  "p, one-sided": 0.0741
+ },
+ "confirmed kinds only": {
+  "same": 1,
+  "of": 12,
+  "expected": 0.333,
+  "p, one-sided": 0.3333
+ },
+ "coarse look": {
+  "same": 11,
+  "of": 12,
+  "expected": 5.667,
+  "p, one-sided": 0.0062
+ },
+ "valid or not": {
+  "same": 12,
+  "of": 12,
+  "expected": 6.667,
+  "p, one-sided": 0.0123
+ },
+ "kind, codes that are valid under both seeds": {
+  "same": 6,
+  "of": 7,
+  "expected": 5.0,
+  "p, one-sided": 0.5
+ }
+}

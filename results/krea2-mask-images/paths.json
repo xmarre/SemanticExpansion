@@ -1,0 +1,420 @@
+{
+ "kinds": {
+  "524.0": {
+   "name": "condenser",
+   "masked tokens": 7,
+   "name tokens": 2,
+   "the full text starts with the masked tokens": true,
+   "open text rows": {
+    "named": 14,
+    "masked": 7,
+    "bare": 8
+   },
+   "sequence length": {
+    "text": 512,
+    "image": 4096
+   },
+   "consumers with the closed mask": {
+    "refiner": "2 of 2",
+    "transformer": "28 of 28"
+   },
+   "every consumer has exactly the closed mask": {
+    "refiner": true,
+    "transformer": true
+   },
+   "masked against named": {
+    "name rows, encoder": 0.0,
+    "name rows, projector": 0.0,
+    "closing rows, projector": 0.0,
+    "name rows, refiner": 0.03693,
+    "closing rows, refiner": 0.01862,
+    "first velocity": 0.40547
+   },
+   "bare against named": {
+    "name rows, encoder": 0.41941,
+    "name rows, projector": 0.26678,
+    "name rows, refiner": 0.15725,
+    "closing rows, projector": 0.07968,
+    "closing rows, refiner": 0.07339,
+    "first velocity": 0.92705
+   },
+   "first velocity against the generic prompt": {
+    "named": 0.30082,
+    "masked": 0.40781,
+    "bare": 0.90657
+   },
+   "first velocity, bare against masked": 1.01757,
+   "checks, difference of the first velocity": {
+    "sham: the full text again": 0.0,
+    "noise in the closed rows": 0.0,
+    "closed rows cut out": 0.01458,
+    "rounding: unused rows cut out of the full text": 0.00883,
+    "zeros in open rows are not a mask": 0.51794
+   }
+  },
+  "524.1": {
+   "name": "volumetric flask",
+   "masked tokens": 7,
+   "name tokens": 3,
+   "the full text starts with the masked tokens": true,
+   "open text rows": {
+    "named": 15,
+    "masked": 8,
+    "bare": 9
+   },
+   "sequence length": {
+    "text": 512,
+    "image": 4096
+   },
+   "consumers with the closed mask": {
+    "refiner": "2 of 2",
+    "transformer": "28 of 28"
+   },
+   "every consumer has exactly the closed mask": {
+    "refiner": true,
+    "transformer": true
+   },
+   "masked against named": {
+    "name rows, encoder": 0.0,
+    "name rows, projector": 0.0,
+    "closing rows, projector": 0.0,
+    "name rows, refiner": 0.02587,
+    "closing rows, refiner": 0.01557,
+    "first velocity": 0.28393
+   },
+   "bare against named": {
+    "name rows, encoder": 0.482,
+    "name rows, projector": 0.22879,
+    "name rows, refiner": 0.25221,
+    "closing rows, projector": 0.06501,
+    "closing rows, refiner": 0.06103,
+    "first velocity": 0.37824
+   },
+   "first velocity against the generic prompt": {
+    "named": 0.35101,
+    "masked": 0.46847,
+    "bare": 0.48828
+   },
+   "first velocity, bare against masked": 0.28254,
+   "checks, difference of the first velocity": {
+    "sham: the full text again": 0.0,
+    "noise in the closed rows": 0.0,
+    "closed rows cut out": 0.00699,
+    "rounding: unused rows cut out of the full text": 0.00972,
+    "zeros in open rows are not a mask": 0.4816
+   }
+  },
+  "280.0": {
+   "name": "lug wrench",
+   "masked tokens": 6,
+   "name tokens": 2,
+   "the full text starts with the masked tokens": true,
+   "open text rows": {
+    "named": 13,
+    "masked": 7,
+    "bare": 8
+   },
+   "sequence length": {
+    "text": 512,
+    "image": 4096
+   },
+   "consumers with the closed mask": {
+    "refiner": "2 of 2",
+    "transformer": "28 of 28"
+   },
+   "every consumer has exactly the closed mask": {
+    "refiner": true,
+    "transformer": true
+   },
+   "masked against named": {
+    "name rows, encoder": 0.0,
+    "name rows, projector": 0.0,
+    "closing rows, projector": 0.0,
+    "name rows, refiner": 0.02061,
+    "closing rows, refiner": 0.02021,
+    "first velocity": 0.4602
+   },
+   "bare against named": {
+    "name rows, encoder": 0.42391,
+    "name rows, projector": 0.22446,
+    "name rows, refiner": 0.15945,
+    "closing rows, projector": 0.08561,
+    "closing rows, refiner": 0.0682,
+    "first velocity": 0.71274
+   },
+   "first velocity against the generic prompt": {
+    "named": 0.40649,
+    "masked": 0.59117,
+    "bare": 0.64115
+   },
+   "first velocity, bare against masked": 0.6976,
+   "checks, difference of the first velocity": {
+    "sham: the full text again": 0.0,
+    "noise in the closed rows": 0.0,
+    "closed rows cut out": 0.01059,
+    "rounding: unused rows cut out of the full text": 0.01171,
+    "zeros in open rows are not a mask": 0.4317
+   }
+  },
+  "280.1": {
+   "name": "monkey wrench",
+   "masked tokens": 6,
+   "name tokens": 2,
+   "the full text starts with the masked tokens": true,
+   "open text rows": {
+    "named": 13,
+    "masked": 7,
+    "bare": 8
+   },
+   "sequence length": {
+    "text": 512,
+    "image": 4096
+   },
+   "consumers with the closed mask": {
+    "refiner": "2 of 2",
+    "transformer": "28 of 28"
+   },
+   "every consumer has exactly the closed mask": {
+    "refiner": true,
+    "transformer": true
+   },
+   "masked against named": {
+    "name rows, encoder": 0.0,
+    "name rows, projector": 0.0,
+    "closing rows, projector": 0.0,
+    "name rows, refiner": 0.01391,
+    "closing rows, refiner": 0.01664,
+    "first velocity": 0.60059
+   },
+   "bare against named": {
+    "name rows, encoder": 0.28026,
+    "name rows, projector": 0.14517,
+    "name rows, refiner": 0.12985,
+    "closing rows, projector": 0.07962,
+    "closing rows, refiner": 0.06578,
+    "first velocity": 0.51761
+   },
+   "first velocity against the generic prompt": {
+    "named": 0.60333,
+    "masked": 0.80644,
+    "bare": 0.74
+   },
+   "first velocity, bare against masked": 0.39825,
+   "checks, difference of the first velocity": {
+    "sham: the full text again": 0.0,
+    "noise in the closed rows": 0.0,
+    "closed rows cut out": 0.01238,
+    "rounding: unused rows cut out of the full text": 0.01415,
+    "zeros in open rows are not a mask": 0.32254
+   }
+  },
+  "521.0": {
+   "name": "rola bola",
+   "masked tokens": 7,
+   "name tokens": 3,
+   "the full text starts with the masked tokens": true,
+   "open text rows": {
+    "named": 15,
+    "masked": 8,
+    "bare": 9
+   },
+   "sequence length": {
+    "text": 512,
+    "image": 4096
+   },
+   "consumers with the closed mask": {
+    "refiner": "2 of 2",
+    "transformer": "28 of 28"
+   },
+   "every consumer has exactly the closed mask": {
+    "refiner": true,
+    "transformer": true
+   },
+   "masked against named": {
+    "name rows, encoder": 0.0,
+    "name rows, projector": 0.0,
+    "closing rows, projector": 0.0,
+    "name rows, refiner": 0.03132,
+    "closing rows, refiner": 0.0148,
+    "first velocity": 0.47465
+   },
+   "bare against named": {
+    "name rows, encoder": 0.30755,
+    "name rows, projector": 0.17137,
+    "name rows, refiner": 0.13815,
+    "closing rows, projector": 0.07693,
+    "closing rows, refiner": 0.08355,
+    "first velocity": 0.64754
+   },
+   "first velocity against the generic prompt": {
+    "named": 0.66651,
+    "masked": 0.74751,
+    "bare": 0.85325
+   },
+   "first velocity, bare against masked": 0.45962,
+   "checks, difference of the first velocity": {
+    "sham: the full text again": 0.0,
+    "noise in the closed rows": 0.0,
+    "closed rows cut out": 0.01593,
+    "rounding: unused rows cut out of the full text": 0.01622,
+    "zeros in open rows are not a mask": 0.48804
+   }
+  },
+  "521.1": {
+   "name": "juggling ball",
+   "masked tokens": 7,
+   "name tokens": 3,
+   "the full text starts with the masked tokens": true,
+   "open text rows": {
+    "named": 15,
+    "masked": 8,
+    "bare": 9
+   },
+   "sequence length": {
+    "text": 512,
+    "image": 4096
+   },
+   "consumers with the closed mask": {
+    "refiner": "2 of 2",
+    "transformer": "28 of 28"
+   },
+   "every consumer has exactly the closed mask": {
+    "refiner": true,
+    "transformer": true
+   },
+   "masked against named": {
+    "name rows, encoder": 0.0,
+    "name rows, projector": 0.0,
+    "closing rows, projector": 0.0,
+    "name rows, refiner": 0.02639,
+    "closing rows, refiner": 0.01321,
+    "first velocity": 0.75835
+   },
+   "bare against named": {
+    "name rows, encoder": 0.36147,
+    "name rows, projector": 0.16815,
+    "name rows, refiner": 0.12625,
+    "closing rows, projector": 0.05652,
+    "closing rows, refiner": 0.05719,
+    "first velocity": 0.89849
+   },
+   "first velocity against the generic prompt": {
+    "named": 0.48334,
+    "masked": 0.80243,
+    "bare": 0.96543
+   },
+   "first velocity, bare against masked": 0.41973,
+   "checks, difference of the first velocity": {
+    "sham: the full text again": 0.0,
+    "noise in the closed rows": 0.0,
+    "closed rows cut out": 0.01024,
+    "rounding: unused rows cut out of the full text": 0.00805,
+    "zeros in open rows are not a mask": 0.54428
+   }
+  },
+  "797.0": {
+   "name": "kepi",
+   "masked tokens": 4,
+   "name tokens": 2,
+   "the full text starts with the masked tokens": true,
+   "open text rows": {
+    "named": 11,
+    "masked": 7,
+    "bare": 8
+   },
+   "sequence length": {
+    "text": 512,
+    "image": 4096
+   },
+   "consumers with the closed mask": {
+    "refiner": "2 of 2",
+    "transformer": "28 of 28"
+   },
+   "every consumer has exactly the closed mask": {
+    "refiner": true,
+    "transformer": true
+   },
+   "masked against named": {
+    "name rows, encoder": 0.0,
+    "name rows, projector": 0.0,
+    "closing rows, projector": 0.0,
+    "name rows, refiner": 0.02454,
+    "closing rows, refiner": 0.01671,
+    "first velocity": 0.35956
+   },
+   "bare against named": {
+    "name rows, encoder": 0.27333,
+    "name rows, projector": 0.13626,
+    "name rows, refiner": 0.09412,
+    "closing rows, projector": 0.05017,
+    "closing rows, refiner": 0.04432,
+    "first velocity": 0.4183
+   },
+   "first velocity against the generic prompt": {
+    "named": 0.58932,
+    "masked": 0.63245,
+    "bare": 0.64144
+   },
+   "first velocity, bare against masked": 0.31131,
+   "checks, difference of the first velocity": {
+    "sham: the full text again": 0.0,
+    "noise in the closed rows": 0.0,
+    "closed rows cut out": 0.01182,
+    "rounding: unused rows cut out of the full text": 0.00997,
+    "zeros in open rows are not a mask": 0.24373
+   }
+  },
+  "797.1": {
+   "name": "bearskin",
+   "masked tokens": 4,
+   "name tokens": 2,
+   "the full text starts with the masked tokens": true,
+   "open text rows": {
+    "named": 11,
+    "masked": 7,
+    "bare": 8
+   },
+   "sequence length": {
+    "text": 512,
+    "image": 4096
+   },
+   "consumers with the closed mask": {
+    "refiner": "2 of 2",
+    "transformer": "28 of 28"
+   },
+   "every consumer has exactly the closed mask": {
+    "refiner": true,
+    "transformer": true
+   },
+   "masked against named": {
+    "name rows, encoder": 0.0,
+    "name rows, projector": 0.0,
+    "closing rows, projector": 0.0,
+    "name rows, refiner": 0.03908,
+    "closing rows, refiner": 0.02706,
+    "first velocity": 0.49081
+   },
+   "bare against named": {
+    "name rows, encoder": 0.35251,
+    "name rows, projector": 0.22585,
+    "name rows, refiner": 0.18817,
+    "closing rows, projector": 0.0779,
+    "closing rows, refiner": 0.06432,
+    "first velocity": 0.48973
+   },
+   "first velocity against the generic prompt": {
+    "named": 0.81423,
+    "masked": 0.88506,
+    "bare": 0.7476
+   },
+   "first velocity, bare against masked": 0.51309,
+   "checks, difference of the first velocity": {
+    "sham: the full text again": 0.0,
+    "noise in the closed rows": 0.0,
+    "closed rows cut out": 0.0097,
+    "rounding: unused rows cut out of the full text": 0.011,
+    "zeros in open rows are not a mask": 0.7323
+   }
+  }
+ }
+}

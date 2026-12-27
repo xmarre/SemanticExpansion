@@ -1,0 +1,160 @@
+{
+ "statistics": {
+  "categories": {
+   "train": 1024,
+   "near": 70,
+   "dev": 41,
+   "far": 87
+  },
+  "different names": {
+   "train": 11803,
+   "dev": 562,
+   "near": 919,
+   "far": 1153
+  },
+  "different names that training draws": 10074,
+  "names for each category": {
+   "mean": 13.53,
+   "least": 8,
+   "lowest tenth": 11,
+   "median": 14,
+   "highest tenth": 15,
+   "most": 16
+  },
+  "narrower requests": 4328,
+  "contexts": 7400,
+  "requests for each category": {
+   "mean": 4.23,
+   "least": 0,
+   "lowest tenth": 2,
+   "median": 4,
+   "highest tenth": 6,
+   "most": 13
+  },
+  "categories with three requests or more": 0.8887,
+  "compatible names for each request": {
+   "mean": 3.41,
+   "least": 2,
+   "lowest tenth": 2,
+   "median": 3,
+   "highest tenth": 5,
+   "most": 11
+  },
+  "properties in requests": {
+   "structure": 1109,
+   "function": 997,
+   "biology or physics": 928,
+   "origin": 922,
+   "context of use": 546,
+   "habitat": 224,
+   "period": 94,
+   "style or class": 1
+  },
+  "requests by number of properties": {
+   "one": 3835,
+   "one of two": 420,
+   "both of two": 73
+  },
+  "different types of property for each category": {
+   "mean": 2.3,
+   "least": 1,
+   "lowest tenth": 1,
+   "median": 2,
+   "highest tenth": 3,
+   "most": 5
+  },
+  "contexts for each name": {
+   "mean": 2.64,
+   "least": 1,
+   "lowest tenth": 1,
+   "median": 2,
+   "highest tenth": 5,
+   "most": 15
+  },
+  "names in one context only": 1867,
+  "effective number of names in the draws": 8622,
+  "share of the 20 most drawn names": 0.0089,
+  "most drawn names": {
+   "fennec": 0.00057,
+   "satay skewer": 0.00056,
+   "hummus": 0.00053,
+   "pickled herring": 0.00053,
+   "jade plant": 0.00049,
+   "bat-eared fox": 0.00048,
+   "pumice": 0.00046,
+   "clam chowder": 0.00045,
+   "amphora": 0.00044,
+   "peanut": 0.00043,
+   "king cobra": 0.00042,
+   "reindeer": 0.00042,
+   "sable": 0.00041,
+   "slate": 0.0004,
+   "kimchi": 0.0004,
+   "lobster bisque": 0.00039,
+   "gargoyle": 0.00039,
+   "mistletoe": 0.00039,
+   "shepherd's pie": 0.00039,
+   "gaboon viper": 0.00039
+  },
+  "part of the requests of a category that hold its most frequent answer": {
+   "mean": 0.53,
+   "least": 0.2,
+   "lowest tenth": 0.333,
+   "median": 0.5,
+   "highest tenth": 0.667,
+   "most": 1.0
+  },
+  "pairs of requests with nearly the same answers": 79,
+  "different request texts after the category": 3802,
+  "request texts used in many categories": {
+   "from Asia": 41,
+   "from North America": 33,
+   "from Africa": 18,
+   "from East Asia": 18,
+   "from the Americas": 17,
+   "from Italy": 15,
+   "from South America": 14,
+   "from Japan": 14,
+   "from France": 12,
+   "with meat": 12,
+   "from Britain": 11,
+   "native to Europe": 11,
+   "from Europe": 11,
+   "from the United States": 9,
+   "from China": 8,
+   "worn on the body": 8,
+   "that is sweet": 8,
+   "found in North America": 7,
+   "that is flat": 7,
+   "made of wood": 7
+  }
+ },
+ "comparison": {
+  "this text": {
+   "contexts": 7400,
+   "kinds": 10074,
+   "contexts for each kind": 0.73,
+   "names for each request": 3.41,
+   "draws for each kind in the planned training": 1220
+  },
+  "artificial world, 2,048 contexts": {
+   "contexts": 2048,
+   "kinds": 3277,
+   "contexts for each kind": 0.62,
+   "valid answers in new categories": 0.36
+  },
+  "artificial world, 16,384 contexts": {
+   "contexts": 16384,
+   "kinds": 3277,
+   "contexts for each kind": 5.0,
+   "valid answers in new categories": 0.7
+  },
+  "artificial world, 49,152 contexts": {
+   "contexts": 49152,
+   "kinds": 3277,
+   "contexts for each kind": 15.0,
+   "valid answers in new categories": 0.58
+  },
+  "note": "The kinds of the artificial world are the four fifths of 4,096 that train. Its numbers of valid answers say nothing about real states. They only order the amounts of data."
+ }
+}

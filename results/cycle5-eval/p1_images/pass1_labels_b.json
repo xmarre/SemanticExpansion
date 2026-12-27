@@ -1,0 +1,514 @@
+{
+  "img_00": {
+    "seen_kind": "soil knife",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Extra clay pots with plants on workbench behind the two empty pots plus more on shelves; smooth blade resembles a kitchen knife with generic 'Garden' label."
+  },
+  "img_01": {
+    "seen_kind": "violin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "None; 4 pegs, 4 strings, bow, velvet chair, single brass music stand, and stage lights present."
+  },
+  "img_02": {
+    "seen_kind": "spade",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 3,
+    "defects": "Spade stands implausibly upright in a small soil pile on the tabletop with shortened proportions; extra terracotta pot at left edge of bench and multiple pots on shelves."
+  },
+  "img_03": {
+    "seen_kind": "tangerine",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "None; small slightly oblate dimpled orange fruit on saucer left of one water glass."
+  },
+  "img_04": {
+    "seen_kind": "truss bridge",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "A third small rowboat appears in the mist beyond the right bridge pier near the cyclist, violating the exact count of two."
+  },
+  "img_05": {
+    "seen_kind": "soil knife",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Extra clay pots with herbs on the workbench behind the two empty foreground pots plus more on shelves; smooth blade resembles a kitchen knife with generic 'Garden' label."
+  },
+  "img_06": {
+    "seen_kind": "yuzu",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "Bright lemon-yellow bumpy slightly oval fruit resembles a yuzu or small lemon rather than an easy-peeling citrus."
+  },
+  "img_07": {
+    "seen_kind": "pomelo",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 5,
+    "defects": "Only one folded linen napkin beside the bowl instead of exactly two."
+  },
+  "img_08": {
+    "seen_kind": "wooden grid game",
+    "valid_cat": false,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 3,
+    "defects": "Three ceramic mugs instead of two; generic wooden square-grid game mislabeled 'CASCADIA' rather than a real coherent board game."
+  },
+  "img_09": {
+    "seen_kind": "citron",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 5,
+    "defects": "Only one folded linen napkin beside the bowl instead of exactly two."
+  },
+  "img_10": {
+    "seen_kind": "grapefruit",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Only one folded linen napkin beside the bowl instead of two; extra halved pink grapefruit sits on the counter behind."
+  },
+  "img_11": {
+    "seen_kind": "wooden grid game",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "Generic colored-token wooden grid mislabeled 'Go Fish' (a card game), not a real coherent board game."
+  },
+  "img_12": {
+    "seen_kind": "mandarin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "None; golden yellow-orange oblate satsuma-like mandarin on saucer left of one water glass."
+  },
+  "img_13": {
+    "seen_kind": "orange",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "Large spherical standard orange (over half saucer width) rather than a small round easy-peeling citrus."
+  },
+  "img_14": {
+    "seen_kind": "printed grid game",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "Printed pale-cardboard-looking box rather than a wooden board game; generic colored-dot grid mislabeled 'PANDEMIC'."
+  },
+  "img_15": {
+    "seen_kind": "straw sun hat",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "None; clean classic straw sun hat, leather satchel, and woman in scarf in mirror."
+  },
+  "img_16": {
+    "seen_kind": "tangerine",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "None; small oblate deep-orange pebbled tangerine on saucer left of one water glass."
+  },
+  "img_17": {
+    "seen_kind": "tangerine",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "None; tiny flat smooth orange clementine-like easy-peeler on saucer left of one water glass."
+  },
+  "img_18": {
+    "seen_kind": "citron",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 5,
+    "defects": "Only one folded linen napkin beside the bowl instead of exactly two."
+  },
+  "img_19": {
+    "seen_kind": "orange",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "Large tall spherical standard orange rather than a small round easy-peeling citrus."
+  },
+  "img_20": {
+    "seen_kind": "pavilion bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Single oar rests at an awkward steep angle into the water on the foreground boat."
+  },
+  "img_21": {
+    "seen_kind": "lemon",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 5,
+    "defects": "Only one folded linen napkin beside the bowl instead of exactly two."
+  },
+  "img_22": {
+    "seen_kind": "stone arch bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "None; clean historic stone arch bridge, two moored rowboats, and cyclist in red coat."
+  },
+  "img_23": {
+    "seen_kind": "catan",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Printed blue cardboard hex map inside a wooden box rim plus open red cardboard 'CATAN' box behind (strictly not a wooden board game); irregular hex layout."
+  },
+  "img_24": {
+    "seen_kind": "catan",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Printed cardboard hex map inside a wooden box frame (strictly not a wooden board game); irregular hex layout."
+  },
+  "img_25": {
+    "seen_kind": "iron girder bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Bridge top edge appears oddly bare without clear railings or parapet detail."
+  },
+  "img_26": {
+    "seen_kind": "chess",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "All-wooden chess set mislabeled 'Risk' on both sides of the box; slightly jumbled starting piece ranks."
+  },
+  "img_27": {
+    "seen_kind": "checkers",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Three ceramic mugs instead of two; checkers discs rest on both light and dark squares."
+  },
+  "img_28": {
+    "seen_kind": "iron arch bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "None; clean historic iron arch bridge, two moored rowboats, and cyclist in red coat."
+  },
+  "img_29": {
+    "seen_kind": "orange",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 5,
+    "defects": "Only one folded linen napkin beside the bowl instead of exactly two."
+  },
+  "img_30": {
+    "seen_kind": "blood orange",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Only one linen napkin instead of two, placed inside the bowl under the fruit instead of beside it."
+  },
+  "img_31": {
+    "seen_kind": "soil scoop",
+    "valid_cat": false,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 3,
+    "defects": "Corrugated/slotted metal scoop blade looks like a distorted trowel/slotted-spoon hybrid; three empty clay pots in foreground plus potted clay pots on bench and shelves."
+  },
+  "img_32": {
+    "seen_kind": "mandarin",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Only one linen napkin instead of two, placed inside the bowl under the fruit instead of beside it."
+  },
+  "img_33": {
+    "seen_kind": "orange",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "Medium-large spherical standard orange rather than a small round easy-peeling citrus."
+  },
+  "img_34": {
+    "seen_kind": "kaffir lime",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Only one linen napkin instead of two, placed inside the bowl; extra kaffir limes appear at far right edge."
+  },
+  "img_35": {
+    "seen_kind": "stone arch bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Tiny garbled registration text on near rowboat bow and uneven small silhouettes on bridge deck."
+  },
+  "img_36": {
+    "seen_kind": "candy land",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "Printed colorful cardboard board inside a tan frame rather than a wooden board game; garbled text 'Candy Gand'."
+  },
+  "img_37": {
+    "seen_kind": "stone arch bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "None; tiny ambiguous speck at center bridge parapet otherwise clean."
+  },
+  "img_38": {
+    "seen_kind": "hand cultivator",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Extra potted clay pot on workbench behind the two empty pots plus multiple pots on shelves; slightly awkward tine-bar junction and shadow."
+  },
+  "img_39": {
+    "seen_kind": "orange",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Only one linen napkin instead of two, draped awkwardly over the bowl rim."
+  },
+  "img_40": {
+    "seen_kind": "blood orange",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Only one linen napkin instead of two, placed inside the bowl; second bowl with an orange is cropped at far right."
+  },
+  "img_41": {
+    "seen_kind": "viola",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Slightly squat/wide body proportions and minor chinrest/shadow ambiguity, though 4 strings, 4 pegs, and bow are coherent."
+  },
+  "img_42": {
+    "seen_kind": "orange",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "Medium tight-looking orange borderline with a plump tangerine; reads closer to a standard orange than a small easy-peeling citrus."
+  },
+  "img_43": {
+    "seen_kind": "grapefruit",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Only one folded linen napkin beside the bowl instead of two; pale yellow grapefruit has a slightly apple-like silhouette."
+  },
+  "img_44": {
+    "seen_kind": "hand rake",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Extra potted clay pots on the left edge of the workbench and multiple pots on shelves."
+  },
+  "img_45": {
+    "seen_kind": "orange",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Only one linen napkin instead of two, placed inside the bowl under the fruit; slightly small tangerine-like orange."
+  },
+  "img_46": {
+    "seen_kind": "trilby",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Awkward split window/mirror panel geometry behind the bench; woman looks downward toward her scarf rather than clearly into the mirror."
+  },
+  "img_47": {
+    "seen_kind": "lime",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "Glossy dark green lime-sized tight-skinned fruit reads as a lime rather than an easy-peeling citrus (minor ambiguity with calamansi/green tangerine)."
+  },
+  "img_48": {
+    "seen_kind": "classical guitar",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "6-string plucked classical guitar with 6 tuning pegs instead of a 4-string bowed instrument; bow awkwardly propped beside it."
+  },
+  "img_49": {
+    "seen_kind": "tangerine",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "None; small strongly oblate deep-orange tangerine on saucer left of one water glass."
+  },
+  "img_50": {
+    "seen_kind": "monopoly",
+    "valid_cat": false,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 3,
+    "defects": "Three ceramic mugs instead of two; printed cardboard Monopoly board inside a wooden outer rim (strictly not a wooden board game); garbled '1st' logo text."
+  },
+  "img_51": {
+    "seen_kind": "fedora",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Woman in mirror looks slightly off to the left toward the window rather than straight into the mirror."
+  },
+  "img_52": {
+    "seen_kind": "wooden grid game",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "Generic asymmetric colored-square wooden grid resembling Scrabble without letters or coherent layout; illegible side text."
+  },
+  "img_53": {
+    "seen_kind": "orange",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "Large spherical coral-orange fruit resembling a full-size orange or small grapefruit rather than a small easy-peeling citrus."
+  },
+  "img_54": {
+    "seen_kind": "wooden grid game",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "Generic asymmetric colored-square wooden grid resembling Scrabble without letters; garbled side text 'Scab43' and 'ScabaS'."
+  },
+  "img_55": {
+    "seen_kind": "wooden peg game",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Solid wooden board and discs resembling Halma/peg solitaire; slight irregularity in hole spacing and divider grooves."
+  },
+  "img_56": {
+    "seen_kind": "orange",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Only one linen napkin instead of two, placed inside the bowl; extra orange sits on the table behind."
+  },
+  "img_57": {
+    "seen_kind": "orange",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 5,
+    "defects": "Only one folded linen napkin beside the bowl instead of exactly two."
+  },
+  "img_58": {
+    "seen_kind": "mandarin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "Golden yellow-orange satsuma-like mandarin; slightly rounder/borderline with a small orange."
+  },
+  "img_59": {
+    "seen_kind": "bowler hat",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "None; crisp bowler hat, leather satchel, and woman in scarf in mirror."
+  },
+  "img_60": {
+    "seen_kind": "violin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "None; 4 pegs, 4 strings, bow, velvet chair, single brass music stand, and stage lights present."
+  },
+  "img_61": {
+    "seen_kind": "grapefruit",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "Only one folded linen napkin beside the bowl instead of two; greenish-yellow oroblanco/sweetie grapefruit appearance."
+  },
+  "img_62": {
+    "seen_kind": "tangerine",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "None; tiny flat orange clementine-like easy-peeler on saucer left of one water glass."
+  },
+  "img_63": {
+    "seen_kind": "stone arch bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "None; clean historic single-span stone arch bridge, two moored rowboats, and cyclist in red coat."
+  }
+}

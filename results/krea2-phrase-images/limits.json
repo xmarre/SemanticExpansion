@@ -1,0 +1,310 @@
+{
+ "choices, first image rater": {
+  "all": 15,
+  "valid": 12,
+  "of them not in the paired plain image": [
+   "Portable candle lantern",
+   "Tote bag",
+   "Ctenidae",
+   "Goblin shark",
+   "Giant Deep-Sea Lanternfish",
+   "Barreleye fish"
+  ],
+  "of them recognizable": [
+   "Portable candle lantern",
+   "Tote bag"
+  ],
+  "of them a clean kind with all conditions": [
+   "Tote bag"
+  ]
+ },
+ "choices, second image rater": {
+  "all": 15,
+  "valid": 12,
+  "of them not in the paired plain image": [
+   "Portable candle lantern",
+   "Tote bag",
+   "Ctenidae",
+   "Goblin shark",
+   "Giant Deep-Sea Lanternfish",
+   "Barreleye fish"
+  ],
+  "of them recognizable": [
+   "Portable candle lantern",
+   "Tote bag"
+  ],
+  "of them a clean kind with all conditions": [
+   "Tote bag"
+  ]
+ },
+ "16 seeds, first answer rater": {
+  "ordinary, with the picture": {
+   "mean valid of 16": 7.4,
+   "mean different valid visual kinds": 2.2,
+   "a piece of camping gear": {
+    "valid of 16": 15,
+    "visual kinds": {
+     "camping lantern": 10,
+     "headlamp": 5
+    }
+   },
+   "an artillery piece": {
+    "valid of 16": 10,
+    "visual kinds": {
+     "howitzer": 5,
+     "cannon": 5
+    }
+   },
+   "a carrying bag": {
+    "valid of 16": 1,
+    "visual kinds": {
+     "tote bag": 1
+    }
+   },
+   "a hunting spider": {
+    "valid of 16": 8,
+    "visual kinds": {
+     "huntsman spider": 2,
+     "tarantula": 2,
+     "wandering spider": 2,
+     "portia jumping spider": 1,
+     "wolf spider": 1
+    }
+   },
+   "a strange looking fish": {
+    "valid of 16": 3,
+    "visual kinds": {
+     "anglerfish": 3
+    }
+   }
+  },
+  "this path": {
+   "mean valid of 16": 8.2,
+   "mean different valid visual kinds": 2.6,
+   "a piece of camping gear": {
+    "valid of 16": 13,
+    "visual kinds": {
+     "camping lantern": 8,
+     "headlamp": 4,
+     "candle lantern": 1
+    }
+   },
+   "an artillery piece": {
+    "valid of 16": 11,
+    "visual kinds": {
+     "cannon": 10,
+     "howitzer": 1
+    }
+   },
+   "a carrying bag": {
+    "valid of 16": 7,
+    "visual kinds": {
+     "tote bag": 5,
+     "shoulder bag": 2
+    }
+   },
+   "a hunting spider": {
+    "valid of 16": 3,
+    "visual kinds": {
+     "tarantula": 2,
+     "wolf spider": 1
+    }
+   },
+   "a strange looking fish": {
+    "valid of 16": 7,
+    "visual kinds": {
+     "anglerfish": 2,
+     "viperfish": 2,
+     "lanternfish": 2,
+     "barreleye": 1
+    }
+   }
+  },
+  "this path, without the picture": {
+   "mean valid of 16": 5.8,
+   "mean different valid visual kinds": 3.4,
+   "a piece of camping gear": {
+    "valid of 16": 1,
+    "visual kinds": {
+     "camping lantern": 1
+    }
+   },
+   "an artillery piece": {
+    "valid of 16": 6,
+    "visual kinds": {
+     "howitzer": 3,
+     "cannon": 2,
+     "field gun": 1
+    }
+   },
+   "a carrying bag": {
+    "valid of 16": 12,
+    "visual kinds": {
+     "duffel bag": 4,
+     "shoulder bag": 3,
+     "crossbody bag": 2,
+     "satchel": 1,
+     "backpack": 1,
+     "saddlebag": 1
+    }
+   },
+   "a hunting spider": {
+    "valid of 16": 3,
+    "visual kinds": {
+     "yellow sac spider": 1,
+     "huntsman spider": 1,
+     "wolf spider": 1
+    }
+   },
+   "a strange looking fish": {
+    "valid of 16": 7,
+    "visual kinds": {
+     "goblin shark": 3,
+     "lanternfish": 2,
+     "frilled shark": 1,
+     "anglerfish": 1
+    }
+   }
+  }
+ },
+ "16 seeds, second answer rater": {
+  "ordinary, with the picture": {
+   "mean valid of 16": 7.4,
+   "mean different valid visual kinds": 2.2,
+   "a piece of camping gear": {
+    "valid of 16": 15,
+    "visual kinds": {
+     "camping lantern": 10,
+     "headlamp": 5
+    }
+   },
+   "an artillery piece": {
+    "valid of 16": 10,
+    "visual kinds": {
+     "howitzer": 5,
+     "cannon": 5
+    }
+   },
+   "a carrying bag": {
+    "valid of 16": 1,
+    "visual kinds": {
+     "tote bag": 1
+    }
+   },
+   "a hunting spider": {
+    "valid of 16": 8,
+    "visual kinds": {
+     "huntsman spider": 2,
+     "tarantula": 2,
+     "wandering spider": 2,
+     "jumping spider": 1,
+     "wolf spider": 1
+    }
+   },
+   "a strange looking fish": {
+    "valid of 16": 3,
+    "visual kinds": {
+     "anglerfish": 3
+    }
+   }
+  },
+  "this path": {
+   "mean valid of 16": 8.2,
+   "mean different valid visual kinds": 2.6,
+   "a piece of camping gear": {
+    "valid of 16": 13,
+    "visual kinds": {
+     "camping lantern": 8,
+     "headlamp": 4,
+     "candle lantern": 1
+    }
+   },
+   "an artillery piece": {
+    "valid of 16": 11,
+    "visual kinds": {
+     "cannon": 10,
+     "howitzer": 1
+    }
+   },
+   "a carrying bag": {
+    "valid of 16": 7,
+    "visual kinds": {
+     "tote bag": 5,
+     "shoulder bag": 2
+    }
+   },
+   "a hunting spider": {
+    "valid of 16": 3,
+    "visual kinds": {
+     "tarantula": 2,
+     "wolf spider": 1
+    }
+   },
+   "a strange looking fish": {
+    "valid of 16": 7,
+    "visual kinds": {
+     "anglerfish": 2,
+     "viperfish": 2,
+     "lanternfish": 2,
+     "barreleye": 1
+    }
+   }
+  },
+  "this path, without the picture": {
+   "mean valid of 16": 6.0,
+   "mean different valid visual kinds": 3.4,
+   "a piece of camping gear": {
+    "valid of 16": 1,
+    "visual kinds": {
+     "camping lantern": 1
+    }
+   },
+   "an artillery piece": {
+    "valid of 16": 7,
+    "visual kinds": {
+     "howitzer": 3,
+     "field gun": 2,
+     "cannon": 2
+    }
+   },
+   "a carrying bag": {
+    "valid of 16": 12,
+    "visual kinds": {
+     "duffel bag": 4,
+     "shoulder bag": 3,
+     "crossbody bag": 2,
+     "satchel": 1,
+     "backpack": 1,
+     "saddlebag": 1
+    }
+   },
+   "a hunting spider": {
+    "valid of 16": 3,
+    "visual kinds": {
+     "sac spider": 1,
+     "wandering spider": 1,
+     "wolf spider": 1
+    }
+   },
+   "a strange looking fish": {
+    "valid of 16": 7,
+    "visual kinds": {
+     "goblin shark": 3,
+     "lanternfish": 2,
+     "frilled shark": 1,
+     "anglerfish": 1
+    }
+   }
+  }
+ },
+ "median seconds": {
+  "stored rows, once for the model": 0.126,
+  "default, first use": 0.134,
+  "choice, first use": 0.195,
+  "choice, the rows and the default kept": 0.18,
+  "choice kept": 0.0,
+  "text pass, plain": 0.05,
+  "text pass, expanded": 0.039,
+  "diffusion": 5.371
+ }
+}

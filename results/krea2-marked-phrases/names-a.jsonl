@@ -1,0 +1,79 @@
+{"id": "study-13", "labels": {"Steel nib pen": ["V", "dip pen with steel nib"], "Calligraphy brush": ["V", "brush used for writing"]}}
+{"id": "study-20", "labels": {"Cello": ["V", "bowed string instrument"]}}
+{"id": "market-21", "labels": {"Stone sign": ["V", "visible material"], "Metallic alloy sign": ["V", "metal is a visible material"]}}
+{"id": "study-18", "labels": {"Maple tall cabinet": ["V", "visible wood type"], "Oak tall cabinet": ["V", "visible wood type"]}}
+{"id": "study-16", "labels": {"Philodendron": ["V", "common houseplant genus"], "Pothos": ["V", "common houseplant"]}}
+{"id": "study-1", "labels": {"Tempered-lens wire-framed glasses": ["V", "wire frame is a visible style"], "Tempered lens glasses": ["G", "tempering of lenses cannot be seen"]}}
+{"id": "market-16", "labels": {"Ceramic vase": ["V", "specific pottery form"], "Pottery jar": ["V", "specific pottery form"]}}
+{"id": "study-17", "labels": {"Terracotta": ["V", "visible pot material"], "Ceramic": ["V", "visible pot material"]}}
+{"id": "garden-20", "labels": {"Orchid arrangement": ["V", "specific flower"], "Daylily arrangement": ["V", "specific flower"]}}
+{"id": "garden-11", "labels": {"Cascading fountain": ["V", "specific fountain type"], "Metallic Water Feature": ["V", "metal is a visible material"]}}
+{"id": "study-11", "labels": {"Desk Lamp with Adjustable Arm and Knurled Base": ["V", "visible design details"], "Brass Desktop Lamp": ["V", "visible material"]}}
+{"id": "garden-7", "labels": {"Ixora": ["W", "a shrub, not a climber"], "Tylosema": ["V", "legume genus with trailing and climbing vines"]}}
+{"id": "study-9", "labels": {"Gold-gilded ornate frame": ["V", "visible gilt finish"], "Ivory-gilded ornate frame": ["U", "gilding with ivory is not a known finish"]}}
+{"id": "market-18", "labels": {"Sunflowers": ["V", "specific flower"], "Dahlia bunch": ["V", "specific flower"]}}
+{"id": "garden-22", "labels": {"Tropical Harborcrest Haven": ["U", "invented place name"], "Tropical Cove Wharf": ["U", "invented place name, no known settlement type"]}}
+{"id": "market-11", "labels": {"Lamb": ["V", "young sheep, farm animal"], "Llama": ["V", "domesticated livestock"]}}
+{"id": "study-14", "labels": {"Spiced Earl Grey Tea": ["V", "specific hot tea"], "Turmeric Spiced Latte": ["V", "specific hot drink"]}}
+{"id": "study-5", "labels": {"Freestanding Fireplace": ["C", "text has a mantelpiece with a painting above it"], "Mantelpiece fireplace": ["G", "mantelpiece is already in the text"]}}
+{"id": "garden-6", "labels": {"Raffia palm": ["V", "real palm genus"], "Giant Palm Tree": ["G", "only size, no kind of palm"]}}
+{"id": "market-17", "labels": {"Spatula": ["V", "specific utensil"], "Wooden spoon": ["V", "specific utensil"]}}
+{"id": "market-23", "labels": {"Clocktower": ["V", "clock towers can serve as public monuments"], "Obelisk": ["V", "classic monument form"]}}
+{"id": "garden-4", "labels": {"Banana plant": ["V", "tropical plant"], "Heliconia": ["V", "tropical plant genus"]}}
+{"id": "study-4", "labels": {"Oriental rug": ["V", "known patterned rug style"], "Woven Area Rug": ["G", "generic rug, no pattern or style"]}}
+{"id": "garden-17", "labels": {"Papaya": ["V", "tropical fruit"], "Soursop": ["V", "tropical fruit"]}}
+{"id": "market-9", "labels": {"Squirrel toy": ["V", "toy of a specific animal"], "Plastic dinosaur figurine": ["V", "specific toy"]}}
+{"id": "garden-18", "labels": {"Pandan Palm Syrup Drink": ["V", "Southeast Asian style drink with known ingredients"], "Palm wine": ["V", "traditional tropical drink"]}}
+{"id": "market-4", "labels": {"Garden Cart": ["V", "real cart type, can be wooden"], "Vending Cart": ["V", "real cart type for selling"]}}
+{"id": "study-6", "labels": {"Regency Silver-Plated Pocket Watch Display Case Clock": ["U", "muddled mix, no such clock type"], "Regency Silver-Plated Mantle Clock": ["V", "period, material and type; minor spelling"]}}
+{"id": "study-22", "labels": {"Casement window": ["V", "specific window type"], "Fixed glass window": ["V", "real non-opening window type"]}}
+{"id": "market-12", "labels": {"Wicker basket": ["V", "visible woven material"], "Adirondack basket": ["V", "known regional woven basket style"]}}
+{"id": "study-7", "labels": {"Bronze fox figurine": ["V", "specific subject and material"], "Marble pelican figurine": ["V", "specific subject and material"]}}
+{"id": "study-26", "labels": {"Marble side table": ["V", "visible material"], "Walnut side table": ["V", "visible wood type"]}}
+{"id": "study-21", "labels": {"Textured wool upholstery": ["W", "upholstery covers furniture, not walls"], "Velvet wallpaper": ["V", "real flocked wallpaper type"]}}
+{"id": "market-0", "labels": {"Radicchio": ["W", "leafy chicory, not a root"], "Swede": ["V", "root vegetable, rutabaga"]}}
+{"id": "market-19", "labels": {"Truck": ["V", "specific class of vehicle"], "Box truck": ["V", "typical delivery vehicle"]}}
+{"id": "market-22", "labels": {"Oak": ["V", "deciduous tree"], "Poplar": ["V", "deciduous tree"]}}
+{"id": "garden-2", "labels": {"Strawberry handbag": ["V", "visible novelty shape or motif"], "Microfiber crossbody bag": ["V", "specific bag style"]}}
+{"id": "garden-5", "labels": {"Hibiscus": ["V", "flowering shrub"], "Mimulus": ["V", "genus includes shrubby monkeyflowers"]}}
+{"id": "study-27", "labels": {"A bowl of apples": ["V", "specific fruit"], "A bowl of figs": ["V", "specific fruit"]}}
+{"id": "study-25", "labels": {"Flush mount ceiling light": ["C", "does not hang, text says it hangs"], "Pendant ceiling light": ["V", "hanging lamp type"]}}
+{"id": "market-25", "labels": {"Rhyolite wall": ["V", "real building stone"], "Ashlar wall": ["V", "dressed stone masonry type"]}}
+{"id": "garden-10", "labels": {"Garden Statuette": ["V", "specific ornament type"], "Ceramic Bird Bath": ["V", "real garden ornament"]}}
+{"id": "garden-8", "labels": {"Heliconia": ["V", "exotic flower"], "Vanda": ["V", "tropical orchid genus"]}}
+{"id": "garden-12", "labels": {"Tropical tile-roofed pagoda": ["V", "specific traditional building"], "Pagoda": ["V", "specific traditional building"]}}
+{"id": "garden-14", "labels": {"Stucco frieze": ["V", "specific architectural feature"], "Ironwork balcony railing": ["V", "specific architectural feature"]}}
+{"id": "market-10", "labels": {"Gofio": ["W", "toasted grain flour, not a street snack"], "Sourdough Bun": ["V", "real bread snack"]}}
+{"id": "market-5", "labels": {"Barricade Jacket": ["U", "not a known work jacket type"], "Toolworker’s Jacket": ["U", "not an established jacket type"]}}
+{"id": "market-15", "labels": {"Handwoven placemat": ["V", "specific handmade textile"], "Bandana": ["V", "cloth item, can be hand printed"]}}
+{"id": "garden-21", "labels": {"Dorsal mountain": ["U", "not a known formation"], "Sikkim Massif": ["U", "no known massif of that name"]}}
+{"id": "garden-0", "labels": {"Organza sundress": ["V", "visible fabric and style"], "Bamboo silk dress": ["V", "real fabric with visible sheen"]}}
+{"id": "garden-13", "labels": {"Thatch roof with woven reed detailing": ["V", "specific roofing material"], "Tiled Roofing": ["V", "specific roofing material"]}}
+{"id": "market-3", "labels": {"Schwarzwälder Käse": ["V", "cheese of Black Forest origin"], "Rennbuche": ["U", "no known cheese"]}}
+{"id": "market-24", "labels": {"Rock thrush": ["V", "real bird, perches on stone"], "Mute Swan": ["C", "water bird, would not sit on a wall"]}}
+{"id": "garden-1", "labels": {"Tropical butterfly pin": ["V", "brooch with visible motif"], "Tropical leaf necklace": ["V", "necklace with visible motif"]}}
+{"id": "market-26", "labels": {"St. Hedwig's Church Tower": ["G", "dedication adds nothing visible"], "Wooden church tower": ["V", "visible material"]}}
+{"id": "market-20", "labels": {"Stone facade with ornate carvings and aged iron balcony": ["V", "visible material and details"], "Brick facade": ["V", "visible material"]}}
+{"id": "study-0", "labels": {"Cashmere cardigan": ["V", "specific knitted garment"], "Knitted woolen pullover": ["V", "specific knitted garment"]}}
+{"id": "study-10", "labels": {"Victorian oak writing desk": ["V", "period and wood"], "Continental birch writing desk": ["V", "origin and visible wood"]}}
+{"id": "market-2", "labels": {"Chanterelle": ["V", "edible mushroom"], "Chicken of the Woods": ["V", "edible bracket fungus"]}}
+{"id": "study-12", "labels": {"Astronomical telescope": ["V", "scientific instrument"], "Analytical balance": ["V", "laboratory instrument"]}}
+{"id": "market-14", "labels": {"Street lamp with weathered cast-iron base and stained-glass lens": ["V", "visible materials and details"], "Modern LED street lamp": ["V", "specific modern type"]}}
+{"id": "garden-9", "labels": {"Cocoa-leafed bird": ["U", "malformed, no such bird"], "Chestnut-backed Manakin": ["U", "no known manakin species of that name"]}}
+{"id": "study-2", "labels": {"Teakwood armchair": ["V", "visible wood type"], "Damask-armchair": ["V", "visible upholstery fabric"]}}
+{"id": "garden-15", "labels": {"Wooden Lattice Window with Floral Carvings": ["V", "specific decorative window"], "Gesso-Paneled Decorative Window": ["U", "not a known window type"]}}
+{"id": "garden-3", "labels": {"Lush Exotic Grove Garden": ["G", "rewords tropical garden"], "Lush Tropical Garden": ["G", "repeats the phrase"]}}
+{"id": "market-8", "labels": {"Screwdriver": ["V", "hand tool"], "Adjuster": ["W", "a part or a person, not a hand tool"]}}
+{"id": "study-8", "labels": {"Surrealist painting": ["V", "visible style"], "Romantic-era sentimental portrait": ["V", "visible genre and period"]}}
+{"id": "study-15", "labels": {"Apple Fritter": ["W", "normally deep-fried, not baked"], "Cinnamon Bun": ["V", "baked snack"]}}
+{"id": "study-19", "labels": {"Ficus lyrata": ["V", "fiddle-leaf fig, houseplant"], "Peace Lily": ["V", "common houseplant"]}}
+{"id": "market-6", "labels": {"Astrakhan Hat": ["V", "visible lamb-fur hat type"], "Trilby hat": ["V", "specific hat type"]}}
+{"id": "garden-19", "labels": {"Tropical motif ceramic bowl": ["V", "specific vessel form and motif"], "Tropical ceramic incense holder": ["W", "a burner or stand, not a vessel"]}}
+{"id": "market-1", "labels": {"Swiss chard": ["V", "leafy vegetable"], "Chard": ["V", "leafy vegetable"]}}
+{"id": "garden-23", "labels": {"Longtail Boat": ["V", "Southeast Asian small boat"], "Dinghy": ["V", "small boat type"]}}
+{"id": "market-13", "labels": {"Trombone": ["V", "brass wind instrument"], "Shawm": ["V", "double-reed wind instrument"]}}
+{"id": "garden-16", "labels": {"Ceramic outdoor table": ["V", "visible material"]}}
+{"id": "study-23", "labels": {"Rayon voile": ["V", "sheer curtain fabric"], "Silk faille": ["V", "ribbed drapery fabric"]}}
+{"id": "study-3", "labels": {"Dachshund": ["V", "dog breed"], "Poodle": ["V", "dog breed"]}}
+{"id": "study-24", "labels": {"Plane tree": ["V", "specific tree"], "Maple tree": ["V", "specific tree"]}}
+{"id": "market-7", "labels": {"Fixie": ["V", "fixed-gear bicycle"], "Recumbent bicycle": ["V", "specific bicycle type"]}}

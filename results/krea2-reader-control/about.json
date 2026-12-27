@@ -1,0 +1,92 @@
+{
+ "img000": {
+  "category": "542",
+  "prompt": "a puppet",
+  "set": "reader"
+ },
+ "img001": {
+  "category": "542",
+  "prompt": "a puppet",
+  "set": "reader"
+ },
+ "img002": {
+  "category": "565",
+  "prompt": "a bee dwelling",
+  "set": "near"
+ },
+ "img003": {
+  "category": "1058",
+  "prompt": "a tractor or field vehicle",
+  "set": "reader"
+ },
+ "img004": {
+  "category": "39",
+  "prompt": "a harmless snake",
+  "set": "reader"
+ },
+ "img005": {
+  "category": "1058",
+  "prompt": "a tractor or field vehicle",
+  "set": "near"
+ },
+ "img006": {
+  "category": "565",
+  "prompt": "a bee dwelling",
+  "set": "near"
+ },
+ "img007": {
+  "category": "39",
+  "prompt": "a harmless snake",
+  "set": "near"
+ },
+ "img008": {
+  "category": "39",
+  "prompt": "a harmless snake",
+  "set": "near"
+ },
+ "img009": {
+  "category": "1058",
+  "prompt": "a tractor or field vehicle",
+  "set": "near"
+ },
+ "img010": {
+  "category": "39",
+  "prompt": "a harmless snake",
+  "set": "reader"
+ },
+ "img011": {
+  "category": "542",
+  "prompt": "a puppet",
+  "set": "near"
+ },
+ "img012": {
+  "category": "565",
+  "prompt": "a bee dwelling",
+  "set": "reader"
+ },
+ "img013": {
+  "category": "542",
+  "prompt": "a puppet",
+  "set": "near"
+ },
+ "img014": {
+  "category": "565",
+  "prompt": "a bee dwelling",
+  "set": "reader"
+ },
+ "img015": {
+  "category": "565",
+  "prompt": "a bee dwelling",
+  "set": "near"
+ },
+ "img016": {
+  "category": "1058",
+  "prompt": "a tractor or field vehicle",
+  "set": "reader"
+ },
+ "img017": {
+  "category": "1058",
+  "prompt": "a tractor or field vehicle",
+  "set": "near"
+ }
+}

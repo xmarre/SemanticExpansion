@@ -1,0 +1,57 @@
+{
+ "experiment": "krea2-restoration",
+ "code": "32bb6611a6daf8ca9bb4683cc25f31f21ffd62f0",
+ "torch": "2.16.0+cu132",
+ "python": "3.12.13",
+ "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+ "output": {
+  "role": "trained network, not published",
+  "file": "restorer.pt",
+  "bytes": 667930041,
+  "sha256": "926af98e867546b7a208b38cee6baa74d835e2eb364802ee873241391bf5a246"
+ },
+ "inputs": [
+  {
+   "role": "base: stored states",
+   "file": "states.pt",
+   "bytes": 1372246253,
+   "sha256": "199377262f28f64195f0844b8f9b7b910c03dfb86dfe75c12c6ff9965e4e87e5"
+  },
+  {
+   "role": "base: name bank",
+   "file": "bank.pt",
+   "bytes": 4725830,
+   "sha256": "8fd73200e51726e3e245e2802dc29d86657399151e4ec1a3d739d2e757222aaf"
+  },
+  {
+   "role": "base: relative states",
+   "file": "relative.pt",
+   "bytes": 55195690,
+   "sha256": "cb4c95152cf48a572ac67106e076e15fdd73d7e01ae10359f4754c72e747927a"
+  },
+  {
+   "role": "widths: stored codes",
+   "file": "inputs.pt",
+   "bytes": 190634840,
+   "sha256": "48d154cff6fd82014f799dadbc418111665f8911819141d0ced1dcb922b2e8d6"
+  },
+  {
+   "role": "flows: saved velocity flow",
+   "file": "flows.pt",
+   "bytes": 123012188,
+   "sha256": "124cd091900cbc51856147a4915e058cfd29c49f51b49ee06752059da65741f3"
+  },
+  {
+   "role": "clean: saved clean-code flows",
+   "file": "flows.pt",
+   "bytes": 123012252,
+   "sha256": "6a46f2bd01bc76593609f59da596526ba8a17c04a068b669e5d41b2e5cf0d6a9"
+  },
+  {
+   "role": "references: neutral codes",
+   "file": "references.pt",
+   "bytes": 173412473,
+   "sha256": "e89c84dc271a6ed80ffc38487c6234aaefe08e90c8790e8ce409afdd500f876b"
+  }
+ ]
+}

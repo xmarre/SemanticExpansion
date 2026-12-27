@@ -1,0 +1,382 @@
+{
+ "categories": {
+  "plants": {
+   "dominant kind of the generic images": "bird of paradise",
+   "images compared": 4,
+   "generic": {
+    "images": 4,
+    "valid": 4,
+    "distinct kinds at equal counts": 5.0,
+    "distinct main kinds at equal counts": 1.0,
+    "main kinds": {
+     "bird of paradise": 3
+    },
+    "all kinds": [
+     "bird of paradise",
+     "dieffenbachia",
+     "monstera",
+     "sword fern",
+     "ti plant"
+    ],
+    "kinds that no generic image shows": [],
+    "dominant kind present": 3,
+    "one kind replaces the dominant one": false,
+    "in category": 4,
+    "hybrid": 0,
+    "invented": 0,
+    "correct form": 4,
+    "good quality": 4,
+    "composition": {
+     "changed": 3
+    },
+    "style": {
+     "changed": 3
+    }
+   },
+   "a": {
+    "images": 4,
+    "valid": 4,
+    "distinct kinds at equal counts": 3.0,
+    "distinct main kinds at equal counts": 1.0,
+    "main kinds": {
+     "bird of paradise": 4
+    },
+    "all kinds": [
+     "bird of paradise",
+     "dieffenbachia",
+     "sword fern"
+    ],
+    "kinds that no generic image shows": [],
+    "dominant kind present": 4,
+    "one kind replaces the dominant one": false,
+    "in category": 4,
+    "hybrid": 0,
+    "invented": 0,
+    "correct form": 4,
+    "good quality": 4,
+    "composition": {
+     "kept": 4
+    },
+    "style": {
+     "kept": 3,
+     "partly": 1
+    }
+   },
+   "b": {
+    "images": 4,
+    "valid": 4,
+    "distinct kinds at equal counts": 3.0,
+    "distinct main kinds at equal counts": 1.0,
+    "main kinds": {
+     "bird of paradise": 4
+    },
+    "all kinds": [
+     "bird of paradise",
+     "dieffenbachia",
+     "sword fern"
+    ],
+    "kinds that no generic image shows": [],
+    "dominant kind present": 4,
+    "one kind replaces the dominant one": false,
+    "in category": 4,
+    "hybrid": 0,
+    "invented": 0,
+    "correct form": 4,
+    "good quality": 4,
+    "composition": {
+     "kept": 4
+    },
+    "style": {
+     "kept": 2,
+     "partly": 2
+    }
+   },
+   "c": {
+    "images": 4,
+    "valid": 3,
+    "distinct kinds at equal counts": 1.0,
+    "distinct main kinds at equal counts": 1.0,
+    "main kinds": {
+     "bird of paradise": 3
+    },
+    "all kinds": [
+     "bird of paradise"
+    ],
+    "kinds that no generic image shows": [],
+    "dominant kind present": 3,
+    "one kind replaces the dominant one": false,
+    "in category": 4,
+    "hybrid": 0,
+    "invented": 0,
+    "correct form": 2,
+    "good quality": 4,
+    "composition": {
+     "kept": 4
+    },
+    "style": {
+     "kept": 2,
+     "partly": 2
+    }
+   }
+  },
+  "hat": {
+   "dominant kind of the generic images": "peaked cap",
+   "images compared": 3,
+   "generic": {
+    "images": 3,
+    "valid": 3,
+    "distinct kinds at equal counts": 1.0,
+    "distinct main kinds at equal counts": 1.0,
+    "main kinds": {
+     "peaked cap": 3
+    },
+    "all kinds": [
+     "peaked cap"
+    ],
+    "kinds that no generic image shows": [],
+    "dominant kind present": 3,
+    "one kind replaces the dominant one": false,
+    "in category": 3,
+    "hybrid": 0,
+    "invented": 0,
+    "correct form": 3,
+    "good quality": 3,
+    "composition": {
+     "partly": 1,
+     "kept": 1
+    },
+    "style": {
+     "partly": 1,
+     "changed": 1
+    }
+   },
+   "a": {
+    "images": 4,
+    "valid": 4,
+    "distinct kinds at equal counts": 1.0,
+    "distinct main kinds at equal counts": 1.0,
+    "main kinds": {
+     "peaked cap": 4
+    },
+    "all kinds": [
+     "peaked cap"
+    ],
+    "kinds that no generic image shows": [],
+    "dominant kind present": 4,
+    "one kind replaces the dominant one": false,
+    "in category": 4,
+    "hybrid": 0,
+    "invented": 0,
+    "correct form": 4,
+    "good quality": 2,
+    "composition": {
+     "kept": 4
+    },
+    "style": {
+     "kept": 3,
+     "partly": 1
+    }
+   },
+   "b": {
+    "images": 4,
+    "valid": 4,
+    "distinct kinds at equal counts": 1.0,
+    "distinct main kinds at equal counts": 1.0,
+    "main kinds": {
+     "peaked cap": 4
+    },
+    "all kinds": [
+     "peaked cap"
+    ],
+    "kinds that no generic image shows": [],
+    "dominant kind present": 4,
+    "one kind replaces the dominant one": false,
+    "in category": 4,
+    "hybrid": 0,
+    "invented": 0,
+    "correct form": 4,
+    "good quality": 2,
+    "composition": {
+     "kept": 4
+    },
+    "style": {
+     "kept": 2,
+     "partly": 2
+    }
+   },
+   "c": {
+    "images": 4,
+    "valid": 4,
+    "distinct kinds at equal counts": 1.0,
+    "distinct main kinds at equal counts": 1.0,
+    "main kinds": {
+     "peaked cap": 4
+    },
+    "all kinds": [
+     "peaked cap"
+    ],
+    "kinds that no generic image shows": [],
+    "dominant kind present": 4,
+    "one kind replaces the dominant one": false,
+    "in category": 4,
+    "hybrid": 0,
+    "invented": 0,
+    "correct form": 0,
+    "good quality": 4,
+    "composition": {
+     "kept": 2,
+     "partly": 2
+    },
+    "style": {
+     "kept": 3,
+     "changed": 1
+    }
+   }
+  },
+  "glassware": {
+   "dominant kind of the generic images": "erlenmeyer flask",
+   "images compared": 3,
+   "generic": {
+    "images": 3,
+    "valid": 2,
+    "distinct kinds at equal counts": 2.0,
+    "distinct main kinds at equal counts": 2.0,
+    "main kinds": {
+     "erlenmeyer flask": 1,
+     "distillation flask": 1
+    },
+    "all kinds": [
+     "distillation flask",
+     "erlenmeyer flask"
+    ],
+    "kinds that no generic image shows": [],
+    "dominant kind present": 1,
+    "one kind replaces the dominant one": false,
+    "in category": 3,
+    "hybrid": 1,
+    "invented": 0,
+    "correct form": 0,
+    "good quality": 3,
+    "composition": {
+     "partly": 1,
+     "changed": 1
+    },
+    "style": {
+     "kept": 2
+    }
+   },
+   "a": {
+    "images": 4,
+    "valid": 4,
+    "distinct kinds at equal counts": 1.0,
+    "distinct main kinds at equal counts": 1.0,
+    "main kinds": {
+     "distillation flask": 4
+    },
+    "all kinds": [
+     "distillation flask"
+    ],
+    "kinds that no generic image shows": [],
+    "dominant kind present": 0,
+    "one kind replaces the dominant one": true,
+    "in category": 4,
+    "hybrid": 0,
+    "invented": 0,
+    "correct form": 0,
+    "good quality": 4,
+    "composition": {
+     "kept": 4
+    },
+    "style": {
+     "partly": 1,
+     "kept": 3
+    }
+   },
+   "b": {
+    "images": 4,
+    "valid": 4,
+    "distinct kinds at equal counts": 1.0,
+    "distinct main kinds at equal counts": 1.0,
+    "main kinds": {
+     "distillation flask": 4
+    },
+    "all kinds": [
+     "distillation flask"
+    ],
+    "kinds that no generic image shows": [],
+    "dominant kind present": 0,
+    "one kind replaces the dominant one": true,
+    "in category": 4,
+    "hybrid": 0,
+    "invented": 0,
+    "correct form": 0,
+    "good quality": 2,
+    "composition": {
+     "partly": 1,
+     "kept": 3
+    },
+    "style": {
+     "changed": 1,
+     "kept": 1,
+     "partly": 2
+    }
+   },
+   "c": {
+    "images": 4,
+    "valid": 2,
+    "distinct kinds at equal counts": 1.0,
+    "distinct main kinds at equal counts": 1.0,
+    "main kinds": {
+     "distillation flask": 2
+    },
+    "all kinds": [
+     "distillation flask"
+    ],
+    "kinds that no generic image shows": [],
+    "dominant kind present": 0,
+    "one kind replaces the dominant one": false,
+    "in category": 4,
+    "hybrid": 0,
+    "invented": 2,
+    "correct form": 0,
+    "good quality": 3,
+    "composition": {
+     "kept": 3,
+     "partly": 1
+    },
+    "style": {
+     "partly": 3,
+     "changed": 1
+    }
+   }
+  }
+ },
+ "valid share": {
+  "generic": 0.8888888888888888,
+  "a": 1.0,
+  "b": 1.0,
+  "c": 0.75
+ },
+ "keeps the valid share": {
+  "a": true,
+  "b": true,
+  "c": false
+ },
+ "kinds against the generic images": {
+  "a": "not more",
+  "b": "not more",
+  "c": "not more"
+ },
+ "one kind replaces another, categories": {
+  "a": 1,
+  "b": 1,
+  "c": 0
+ },
+ "verdict": "failure",
+ "exploratory verdict": {
+  "a": "failure",
+  "c": "failure"
+ },
+ "attenuation, b against a": "not more",
+ "own directions, b against c": "undecided"
+}

@@ -1,0 +1,129 @@
+# kept name <- other names of the same kind. Inventories use the kept name only, so a held-out kind cannot come back
+# under a second name. Chosen by reading the second names of WordNet and the short forms that the text held.
+adzuki bean <- adzuki
+african bush elephant <- bush elephant
+african gray <- african grey
+airedale terrier <- airedale
+all-in-one computer <- all-in-one
+apatosaurus <- brontosaurus
+army ant <- driver ant
+baba ganoush <- baba ghanoush
+backpack <- rucksack
+bao bun <- bao
+barrel jellyfish <- barrel jelly
+beefsteak tomato <- beefsteak
+billiard table <- pool table
+billiards <- pool
+black rhinoceros <- black rhino
+bog <- peat bog
+box jellyfish <- box jelly
+brandy snifter <- snifter
+bypass <- ring road
+cannonball jellyfish <- cannonball jelly
+caprese salad <- caprese
+cement mixer truck <- cement mixer
+chocolate truffle <- truffle
+clavicle <- collarbone
+coffee grinder <- coffee mill
+common ivy <- english ivy
+compass jellyfish <- compass jelly
+cougar <- puma
+coypu <- nutria
+crowbar <- pry bar
+crystal jellyfish <- crystal jelly
+dijon mustard <- dijon
+dirt bike <- trail bike
+domestic silk moth <- silk moth
+doner kebab <- doner
+dslr camera <- dslr
+duffel bag <- duffel
+dungeness crab <- dungeness
+dutch hoe <- scuffle hoe
+duvet <- eiderdown
+eclectus parrot <- eclectus
+elephant hawk-moth <- elephant hawkmoth
+elkhorn coral <- elkhorn
+enduro motorcycle <- enduro
+epoxy resin <- epoxy
+figure-eight knot <- figure eight
+fire boat <- fireboat
+flame tree <- royal poinciana
+fluorescent tube <- fluorescent tube light
+four-poster bed <- four-poster
+galia melon <- galia
+gallica rose <- gallica
+glove puppet <- hand puppet
+golden hamster <- syrian hamster
+great white shark <- great white
+hand saw <- handsaw
+hoarfrost <- rime
+hokkaido pumpkin <- hokkaido
+house fly <- housefly
+howler monkey <- howler
+hybrid tea rose <- hybrid tea
+indian rhinoceros <- indian rhino
+jack russell terrier <- jack russell
+jacob sheep <- jacob
+japanese black pine <- black pine
+javan rhinoceros <- javan rhino
+kneecap <- patella
+lime tree <- linden tree
+lupin <- lupine
+marabou stork <- marabou
+margherita pizza <- margherita
+massaman curry <- massaman
+moon jellyfish <- moon jelly
+nigiri sushi <- nigiri
+panang curry <- panang
+peregrine falcon <- peregrine
+pillar candle <- pillar
+platform shoe <- platform
+prusik knot <- prusik
+punched card <- punch card
+punk rock <- punk
+ramen noodles <- ramen
+ramsons <- wild garlic
+roma tomato <- roma
+rugosa rose <- rugosa
+satay skewer <- satay
+savoy cabbage <- savoy
+scapula <- shoulder blade
+sika deer <- sika
+staghorn coral <- staghorn
+subway train <- subway
+sulcata tortoise <- sulcata
+sumatran rhinoceros <- sumatran rhino
+taper candle <- taper
+taro <- cocoyam
+telex machine <- telex
+tool chest <- toolbox
+tres leches cake <- tres leches
+tricorne hat <- tricorne
+tyrannosaurus <- tyrannosaurus rex
+upside-down jellyfish <- upside-down jelly
+votive candle <- votive
+wastepaper basket <- wastebasket
+wedding ring <- wedding band
+white rhinoceros <- white rhino
+yellow flag iris <- yellow flag
+trash can <- garbage can
+hat box <- hatbox
+telephone box <- phone booth
+life jacket <- life vest
+tote bag <- tote
+toy chest <- toy box
+turtleneck <- polo neck
+waterwheel <- water wheel
+saddlebag <- saddle bag
+stepladder <- step ladder
+sheepfold <- sheep pen
+jeweler's loupe <- loupe
+saddle blanket <- horse blanket
+ox-eye daisy <- oxeye daisy
+fava bean <- broad bean
+maize <- corn
+reindeer <- caribou
+merry-go-round <- carousel
+cul-de-sac <- dead end
+titan arum <- corpse flower
+paste-up <- wheatpaste

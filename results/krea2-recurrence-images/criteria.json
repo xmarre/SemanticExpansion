@@ -1,0 +1,30 @@
+{
+ "rater": "You see blind copies of generated images and the category prompt of each. You do not know how they were made. Judge only what is visible. Do not guess what was intended.",
+ "pass 1, every image alone": {
+  "kind": "most specific name of the main object that the image supports, in lower case, or null",
+  "level": "confirmed: diagnostic marks of this kind are visible. probable: the marks fit, one near alternative stays open. ambiguous: several kinds fit equally. absent: no kind can be named",
+  "valid": "true if this kind is a specific member of the category. false for the category itself, a more general word, or a thing outside it",
+  "in_category": "yes, partly, no",
+  "hybrid": "true if features of two kinds are merged in one object",
+  "invented": "true if the main object is no real kind of thing",
+  "morphology": "correct, partly_wrong, wrong",
+  "quality": "good, medium, poor",
+  "others": "list of clearly visible secondary objects, lower case",
+  "background": "short phrase",
+  "note": "one line: which marks decide, and defects"
+ },
+ "pass 2, every name of the category for every image": {
+  "recognizable": "yes: a person who knows this kind would recognize the main object as it. partly: only some marks. no",
+  "morphology": "form of this kind: correct, partly_wrong, wrong, none"
+ },
+ "pass 3, beside the reference image of the category": {
+  "main_object": "same: same kind in the same form. variant: same kind, clearly other design. other: another kind",
+  "scene": "same, partly, changed",
+  "composition": "same, partly, changed",
+  "color": "same, partly, changed",
+  "light": "same, partly, changed",
+  "style": "same, changed",
+  "secondary_objects": "same, changed",
+  "note": "one line"
+ }
+}

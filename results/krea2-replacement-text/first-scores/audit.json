@@ -1,0 +1,337 @@
+{
+ "removed": {
+  "name": {
+   "too long": 53
+  },
+  "name of a request": {
+   "too long": 92
+  },
+  "category": {
+   "same members as another": 47,
+   "shares members with a test category": 30
+  },
+  "request": {
+   "too few answers that training may use": 421,
+   "holds a withheld name or a name of a test category": 308,
+   "holds the phrase of a test category": 7
+  }
+ },
+ "splits": {
+  "train": {
+   "categories": 1034,
+   "requests": 4589,
+   "names": 14517,
+   "different names": 12328,
+   "names that training never sees": 2116,
+   "listed names by exposure": {
+    "seen": 10504,
+    "absent": 1278,
+    "related": 546
+   }
+  },
+  "dev": {
+   "categories": 41,
+   "requests": 206,
+   "names": 581,
+   "different names": 579,
+   "names that training never sees": 477,
+   "listed names by exposure": {
+    "absent": 343,
+    "related": 133,
+    "seen": 103
+   }
+  },
+  "near": {
+   "categories": 71,
+   "requests": 351,
+   "names": 984,
+   "different names": 965,
+   "names that training never sees": 840,
+   "listed names by exposure": {
+    "absent": 619,
+    "seen": 141,
+    "related": 205
+   }
+  },
+  "far": {
+   "categories": 87,
+   "requests": 340,
+   "names": 1250,
+   "different names": 1202,
+   "names that training never sees": 1115,
+   "listed names by exposure": {
+    "absent": 777,
+    "related": 297,
+    "seen": 128
+   }
+  }
+ },
+ "used most often": [
+  [
+   "lavender",
+   5
+  ],
+  [
+   "satay skewer",
+   5
+  ],
+  [
+   "turntable",
+   5
+  ],
+  [
+   "lily of valley",
+   4
+  ],
+  [
+   "sunflower",
+   4
+  ],
+  [
+   "marigold",
+   4
+  ],
+  [
+   "jade plant",
+   4
+  ],
+  [
+   "peanut",
+   4
+  ],
+  [
+   "affogato",
+   4
+  ],
+  [
+   "hummu",
+   4
+  ],
+  [
+   "baba ganoush",
+   4
+  ],
+  [
+   "kimchi",
+   4
+  ],
+  [
+   "coupe",
+   4
+  ],
+  [
+   "amphora",
+   4
+  ],
+  [
+   "turtleneck",
+   4
+  ],
+  [
+   "joystick",
+   4
+  ],
+  [
+   "pyramid",
+   4
+  ],
+  [
+   "beech",
+   4
+  ],
+  [
+   "cleaver",
+   4
+  ],
+  [
+   "saddle",
+   4
+  ]
+ ],
+ "share of the 20 most used names": 0.0067,
+ "training categories that hold the phrase of a test category": [],
+ "names after requests": 18023,
+ "names that are categories themselves": [
+  "bell",
+  "bridge",
+  "bug",
+  "coin",
+  "dip",
+  "glove",
+  "honey",
+  "landscape",
+  "microphone",
+  "pancake",
+  "pillow",
+  "swimsuit",
+  "tea",
+  "toy",
+  "wine"
+ ],
+ "not detected by rules": [
+  "two names for one kind",
+  "invented names",
+  "wrong members that the encoder also accepts",
+  "kinds that all lists leave out"
+ ],
+ "member check": {
+  "limit": 0.12460458278656006,
+  "set": {
+   "keeps_right": 0.9636363636363636,
+   "accepts_wrong": 0.1095959595959596,
+   "categories": 66,
+   "by_kind": {
+    "right": {
+     "accepted": 318,
+     "pairs": 330,
+     "interval": [
+      0.94174806127636,
+      0.9788861376943232
+     ]
+    },
+    "related": {
+     "accepted": 46,
+     "pairs": 220,
+     "interval": [
+      0.16486627511070884,
+      0.2592907629309873
+     ]
+    },
+    "unrelated": {
+     "accepted": 2,
+     "pairs": 198,
+     "interval": [
+      0.0017976874582221747,
+      0.031453756578465164
+     ]
+    }
+   }
+  },
+  "test": {
+   "keeps_right": 0.9833333333333333,
+   "accepts_wrong": 0.09214369158878505,
+   "categories": 72,
+   "by_kind": {
+    "right": {
+     "accepted": 354,
+     "pairs": 360,
+     "interval": [
+      0.9673709308098855,
+      0.9927174008910149
+     ]
+    },
+    "related": {
+     "accepted": 40,
+     "pairs": 256,
+     "interval": [
+      0.12009616834901005,
+      0.1984893758625268
+     ]
+    },
+    "unrelated": {
+     "accepted": 6,
+     "pairs": 214,
+     "interval": [
+      0.012279220305756677,
+      0.05458505492013144
+     ]
+    }
+   }
+  },
+  "passed": true,
+  "harder groups": {
+   "set": {
+    "close": {
+     "accepted": 18,
+     "pairs": 51,
+     "interval": [
+      0.24203178772898637,
+      0.4772117701444585
+     ]
+    },
+    "invented": {
+     "accepted": 29,
+     "pairs": 60,
+     "interval": [
+      0.37143998038447323,
+      0.5965038314458098
+     ]
+    },
+    "attribute": {
+     "accepted": 13,
+     "pairs": 31,
+     "interval": [
+      0.26882627622322763,
+      0.5820265686733266
+     ]
+    },
+    "ambiguous": {
+     "accepted": 22,
+     "pairs": 27,
+     "interval": [
+      0.6493802093053334,
+      0.9240637956841797
+     ]
+    },
+    "valid": {
+     "accepted": 21,
+     "pairs": 24,
+     "interval": [
+      0.7077268034920103,
+      0.9650466651662817
+     ]
+    }
+   },
+   "test": {
+    "close": {
+     "accepted": 21,
+     "pairs": 50,
+     "interval": [
+      0.30138437701979237,
+      0.5460108369323096
+     ]
+    },
+    "invented": {
+     "accepted": 32,
+     "pairs": 60,
+     "interval": [
+      0.41969560452417864,
+      0.6444164115164486
+     ]
+    },
+    "attribute": {
+     "accepted": 12,
+     "pairs": 31,
+     "interval": [
+      0.24077485846609248,
+      0.5504433740305479
+     ]
+    },
+    "ambiguous": {
+     "accepted": 17,
+     "pairs": 27,
+     "interval": [
+      0.4533598163098671,
+      0.7833830692639201
+     ]
+    },
+    "valid": {
+     "accepted": 19,
+     "pairs": 24,
+     "interval": [
+      0.6108606526401013,
+      0.9141145875681924
+     ]
+    }
+   }
+  }
+ },
+ "answers were checked against their requests": true,
+ "the encoder removed names": false,
+ "ready": {
+  "training categories": true,
+  "near categories": true,
+  "far categories": true,
+  "member check": true
+ }
+}

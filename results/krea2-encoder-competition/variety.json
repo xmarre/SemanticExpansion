@@ -1,0 +1,128 @@
+{
+ "states, 0.125 of the categories, draw 1": {
+  "categories": 120,
+  "own rows": 2036,
+  "different own answers": 543,
+  "kinds, own and named": 1426,
+  "ridge": 1.0,
+  "own answers right in categories left out": 0.1088,
+  "seconds": 7.1
+ },
+ "first token and generic state, 0.125 of the categories, draw 1": {
+  "categories": 120,
+  "own rows": 2036,
+  "different own answers": 543,
+  "kinds, own and named": 1426,
+  "ridge": 0.1,
+  "own answers right in categories left out": 0.1093,
+  "seconds": 13.1
+ },
+ "states, 0.125 of the categories, draw 2": {
+  "categories": 120,
+  "own rows": 2036,
+  "different own answers": 616,
+  "kinds, own and named": 1551,
+  "ridge": 1.0,
+  "own answers right in categories left out": 0.122,
+  "seconds": 18.9
+ },
+ "first token and generic state, 0.125 of the categories, draw 2": {
+  "categories": 120,
+  "own rows": 2036,
+  "different own answers": 616,
+  "kinds, own and named": 1551,
+  "ridge": 1.0,
+  "own answers right in categories left out": 0.1285,
+  "seconds": 27.6
+ },
+ "states, 0.25 of the categories, draw 1": {
+  "categories": 240,
+  "own rows": 4069,
+  "different own answers": 1109,
+  "kinds, own and named": 2842,
+  "ridge": 1.0,
+  "own answers right in categories left out": 0.1783,
+  "seconds": 34.2
+ },
+ "first token and generic state, 0.25 of the categories, draw 1": {
+  "categories": 240,
+  "own rows": 4069,
+  "different own answers": 1109,
+  "kinds, own and named": 2842,
+  "ridge": 0.1,
+  "own answers right in categories left out": 0.2295,
+  "seconds": 41.1
+ },
+ "states, 0.25 of the categories, draw 2": {
+  "categories": 240,
+  "own rows": 4075,
+  "different own answers": 1170,
+  "kinds, own and named": 3011,
+  "ridge": 1.0,
+  "own answers right in categories left out": 0.1548,
+  "seconds": 47.5
+ },
+ "first token and generic state, 0.25 of the categories, draw 2": {
+  "categories": 240,
+  "own rows": 4075,
+  "different own answers": 1170,
+  "kinds, own and named": 3011,
+  "ridge": 1.0,
+  "own answers right in categories left out": 0.2311,
+  "seconds": 54.4
+ },
+ "states, 0.5 of the categories, draw 1": {
+  "categories": 480,
+  "own rows": 8144,
+  "different own answers": 2184,
+  "kinds, own and named": 5563,
+  "ridge": 1.0,
+  "own answers right in categories left out": 0.191,
+  "seconds": 65.5
+ },
+ "first token and generic state, 0.5 of the categories, draw 1": {
+  "categories": 480,
+  "own rows": 8144,
+  "different own answers": 2184,
+  "kinds, own and named": 5563,
+  "ridge": 1.0,
+  "own answers right in categories left out": 0.3386,
+  "seconds": 74.1
+ },
+ "states, 0.5 of the categories, draw 2": {
+  "categories": 480,
+  "own rows": 8130,
+  "different own answers": 2241,
+  "kinds, own and named": 5717,
+  "ridge": 1.0,
+  "own answers right in categories left out": 0.1825,
+  "seconds": 82.6
+ },
+ "first token and generic state, 0.5 of the categories, draw 2": {
+  "categories": 480,
+  "own rows": 8130,
+  "different own answers": 2241,
+  "kinds, own and named": 5717,
+  "ridge": 1.0,
+  "own answers right in categories left out": 0.3357,
+  "seconds": 93.9
+ },
+ "states, 1 of the categories, draw 1": {
+  "categories": 960,
+  "own rows": 16276,
+  "different own answers": 4074,
+  "kinds, own and named": 10447,
+  "ridge": 0.1,
+  "own answers right in categories left out": 0.194,
+  "seconds": 106.0
+ },
+ "first token and generic state, 1 of the categories, draw 1": {
+  "categories": 960,
+  "own rows": 16276,
+  "different own answers": 4074,
+  "kinds, own and named": 10447,
+  "ridge": 1.0,
+  "own answers right in categories left out": 0.3889,
+  "seconds": 117.8
+ }
+}

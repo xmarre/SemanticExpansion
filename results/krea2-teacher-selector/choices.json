@@ -1,0 +1,509 @@
+{
+"code": [
+"e18f969729844e32256d7de9d5785cdb8c87ce2f",
+false
+],
+"seconds": 9.4,
+"chosen": {
+"35": [
+"maggot",
+"swift fox",
+"migratory locust"
+],
+"39": [
+"gaboon viper",
+"rat tail cactus",
+"corned beef"
+],
+"78": [
+"livestock trailer",
+"pony car",
+"livestock ship"
+],
+"112": [
+"pea soup",
+"kidney dish",
+"leg-of-mutton"
+],
+"122": [
+"rotella",
+"focaccia",
+"noose"
+],
+"135": [
+"helping hands",
+"bouillabaisse",
+"grilled cheese"
+],
+"149": [
+"boilermaker",
+"frazil ice",
+"stuff sack"
+],
+"187": [
+"proofing basket",
+"malted milk",
+"sherwani"
+],
+"210": [
+"rectangular frame",
+"lunch box",
+"microraptor"
+],
+"262": [
+"friendship bracelet",
+"pendant light",
+"pendant light"
+],
+"280": [
+"slicker",
+"combination lock",
+"crescent and star"
+],
+"372": [
+"linear dune",
+"epoxy resin",
+"hydroelectric dam"
+],
+"446": [
+"crypt",
+"burying beetle",
+"cave painting"
+],
+"459": [
+"godwit",
+"mary jane",
+"nyckelharpa"
+],
+"460": [
+"felucca",
+"figure-eight knot",
+"ugly duckling"
+],
+"656": [
+"skip",
+"tuna salad",
+"skip"
+],
+"679": [
+"brainstem",
+"softshell jacket",
+"softshell jacket"
+],
+"721": [
+"butter pecan",
+"endler's livebearer",
+"butter pecan"
+],
+"725": [
+"habotai",
+"haboob",
+"red delicious"
+],
+"776": [
+"canadian eskimo dog",
+"delphinium",
+"saltbush"
+],
+"782": [
+"cider press",
+"product photography",
+"vatapa"
+],
+"797": [
+"wedge pillow",
+"beret",
+"bertha collar"
+],
+"803": [
+"cuff",
+"tie-dye",
+"sterling silver"
+],
+"932": [
+"weighted blanket",
+"ganymede",
+"retro runner"
+],
+"948": [
+"illuminated manuscript",
+"jack-in-the-pulpit",
+"fake mustache"
+],
+"1051": [
+"bicycle u-lock",
+"hubcap",
+"tire swing"
+],
+"1057": [
+"grease pencil",
+"steering wheel controller",
+"bumper sticker"
+],
+"1064": [
+"motor grader",
+"patrol boat",
+"dock"
+],
+"1082": [
+"forge",
+"hammerhead",
+"tack hammer"
+],
+"1180": [
+"grisaille",
+"fosteriana",
+"cage trap"
+],
+"511": [
+"foxtail millet",
+"salsa verde",
+"foal"
+],
+"512": [
+"bammy",
+"mexican redknee",
+"zapfino"
+],
+"521": [
+"uncial",
+"poi",
+"stunt performer"
+],
+"522": [
+"stuff sack",
+"tightrope",
+"loop station"
+],
+"523": [
+"mimeograph",
+"stand mixer",
+"superhero cape"
+],
+"524": [
+"evaporated milk",
+"belemnite",
+"burek"
+],
+"525": [
+"burek",
+"dial indicator",
+"pipa"
+],
+"526": [
+"pipistrelle",
+"piped border",
+"nitinol"
+],
+"528": [
+"noble pen shell",
+"homing pigeon",
+"coloratura"
+],
+"531": [
+"acid rain",
+"osmanthus jelly",
+"chemical peel"
+],
+"532": [
+"hindu priest",
+"lion's head",
+"phoenix"
+],
+"534": [
+"argentinosaurus",
+"azure dragon",
+"arrabbiata"
+],
+"536": [
+"herald",
+"shield bug",
+"state coach"
+],
+"544": [
+"surgical robot",
+"surgical robot",
+"asbestos sign"
+],
+"545": [
+"mudstone",
+"ngoni",
+"indy grab"
+],
+"548": [
+"cave bear skull",
+"pinnacle",
+"cave bear"
+],
+"558": [
+"organ pipe",
+"oviraptor",
+"heart monitor"
+],
+"559": [
+"decoupage",
+"absinthe spoon",
+"toothed chisel"
+],
+"561": [
+"kidney dish",
+"cardioid",
+"pod machine"
+],
+"564": [
+"digestive biscuit",
+"honey",
+"brandy snifter"
+],
+"569": [
+"rescue diver",
+"oxygen tank",
+"firefly"
+],
+"573": [
+"bindings",
+"trade wind",
+"uintatherium"
+],
+"574": [
+"bible",
+"bible",
+"cookbook"
+],
+"576": [
+"cipher disk",
+"cipher disk",
+"alphorn"
+],
+"577": [
+"upside-down jellyfish",
+"passage tomb",
+"dictionary"
+],
+"581": [
+"embden goose",
+"foil sheets",
+"cover-up dress"
+],
+"584": [
+"bossa nova",
+"stage curtain",
+"studio headphones"
+],
+"590": [
+"kabuto",
+"lip plate",
+"kabuto"
+],
+"591": [
+"charcoal drawing",
+"bridal bouquet",
+"coolibah"
+],
+"592": [
+"manicure",
+"manicure",
+"manicure"
+],
+"23": [
+"migratory locust",
+"snowy owl",
+"ptarmigan"
+],
+"41": [
+"painted fresco",
+"terrazzo",
+"loggerhead"
+],
+"79": [
+"congee",
+"conical roof",
+"conical roof"
+],
+"102": [
+"marine iguana",
+"tide pool",
+"algae scraper"
+],
+"131": [
+"partisan",
+"sukuma wiki",
+"senegal parrot"
+],
+"147": [
+"sou'wester",
+"cezve",
+"injera"
+],
+"203": [
+"rectangular frame",
+"oval frame",
+"square bale"
+],
+"241": [
+"sneer",
+"sneer",
+"sneer"
+],
+"301": [
+"unity candle",
+"pneumococcus",
+"centrifugal pump"
+],
+"329": [
+"laptop bag",
+"workstation",
+"workstation"
+],
+"346": [
+"axe kick",
+"butcher's block",
+"tom collins"
+],
+"366": [
+"bark",
+"douglas fir",
+"scaffolding"
+],
+"367": [
+"luxury resort",
+"plywood",
+"birch"
+],
+"388": [
+"pile driver",
+"streamer",
+"trail mix"
+],
+"412": [
+"mascot suit",
+"entrenching tool",
+"miner"
+],
+"450": [
+"reservoir",
+"houri",
+"aqueduct"
+],
+"606": [
+"kitten",
+"young girl old woman",
+"kitten heel"
+],
+"751": [
+"pakol",
+"mi quang",
+"coursing"
+],
+"766": [
+"brandy snifter",
+"chocolatier",
+"single-board computer"
+],
+"771": [
+"fraisier",
+"fraisier",
+"pretzel roll"
+],
+"804": [
+"high striker",
+"sole meuniere",
+"minimalist poster"
+],
+"816": [
+"felt",
+"swedish meatball",
+"wool felt"
+],
+"866": [
+"kelvin",
+"acne",
+"blister"
+],
+"868": [
+"mylonite",
+"bacchus",
+"streptococcus"
+],
+"881": [
+"slate board",
+"schist",
+"goulash soup"
+],
+"887": [
+"polynesian",
+"cirque",
+"tarnish"
+],
+"895": [
+"stroopwafel",
+"bolt-action rifle",
+"stroopwafel"
+],
+"903": [
+"stoa",
+"st john's wort",
+"hornbill"
+],
+"919": [
+"ellipsoid",
+"semicircle",
+"quotation mark"
+],
+"921": [
+"gps satellite",
+"tourist train",
+"satellite phone"
+],
+"984": [
+"cel animation",
+"violin mantis",
+"fenghuang"
+],
+"988": [
+"djembe",
+"sgian-dubh",
+"mbira"
+],
+"1001": [
+"canvas",
+"dropped ceiling",
+"emergency foil blanket"
+],
+"1008": [
+"wallaby",
+"hanging basket",
+"popcorn"
+],
+"1016": [
+"tunnel tent",
+"railroad switch",
+"station wagon"
+],
+"1101": [
+"the sickener",
+"torpedo bomber",
+"surveyor's wheel"
+],
+"1111": [
+"debris hut",
+"artilleryman",
+"explosive sign"
+],
+"1116": [
+"twelve-string guitar",
+"exchange student",
+"doubanjiang"
+],
+"1161": [
+"espresso cup",
+"affenpinscher",
+"biscuit joint"
+],
+"1220": [
+"ponzu",
+"ponzu",
+"swimsuit"
+]
+}
+}

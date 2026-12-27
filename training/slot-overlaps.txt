@@ -1,0 +1,25 @@
+# Categories whose valid members overlap. All of them are training categories. reason | generic prompts
+hoofed animals | a farm animal; a hoofed animal; a horse breed
+cats | a cat breed; a wild cat
+otters and seals | a small carnivore; a marine mammal
+insects | an insect; a beetle; a butterfly or moth; a caterpillar or larva
+fish | a tropical fish; a shark; a game fish; a deep-sea creature
+flowers, shrubs and trees | a garden flower; a wildflower; a flowering shrub; a water plant; a deciduous tree; a cereal or field crop
+fruit and vegetables | a fruit; a berry; a vegetable
+herbs, spices and seeds | a kitchen herb; a spice; a nut or seed
+sweet baked dishes | a dessert; a cake
+prepared dishes | a dish from the americas; an asian dish; a european dish; a breakfast
+minerals | a gemstone; a mineral or rock
+occupations and their clothes | a craftsperson at work; a professional at work; a uniform
+weapons and warriors | a historical warrior; a historical weapon; a piece of armor; a sword; a knife; a fishing or hunting item
+sound and radio | an audio device; a telephone or radio
+photography | a camera; a photograph type
+rides and swings | a piece of playground equipment; a fairground attraction
+time and measurement | a clock or watch; a measuring instrument
+saws and drills | a hand tool; a power tool
+pictures | a painting style; a graphic image
+shaped objects | a sculpture; a handicraft
+festive lights | a holiday decoration; fireworks and lights; a lamp
+road vehicles | a car; a working vehicle
+imaginary beings | a mythical creature; a fantasy or horror character
+sky | a weather event; a kind of cloud

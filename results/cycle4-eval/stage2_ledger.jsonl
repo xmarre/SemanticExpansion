@@ -1,0 +1,2 @@
+{"kind": "loaded_models", "host_s": 47.8, "images": 0, "seconds": 44.16, "alloc_mb": 5271.4, "res_mb": 5496.6, "peak_mb": 5415.7}
+{"kind": "stage2_done", "host_s": 255.352, "images": 30, "n_images": 30, "alloc_mb": 31172.9, "res_mb": 33495.7, "peak_mb": 32495.5}

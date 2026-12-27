@@ -1,0 +1,998 @@
+{
+  "0": {
+    "Garden Spade": [
+      "V",
+      "garden spade"
+    ],
+    "Garden fork": [
+      "V",
+      "garden fork"
+    ],
+    "Gardening trowel": [
+      "V",
+      "garden trowel"
+    ],
+    "Garden trowel": [
+      "V",
+      "garden trowel"
+    ],
+    "Pruning shear": [
+      "V",
+      "pruning shears"
+    ],
+    "Trowel": [
+      "V",
+      "garden trowel"
+    ],
+    "Garden shear": [
+      "V",
+      "garden shears"
+    ],
+    "Garden trowel is excluded.": [
+      "U",
+      ""
+    ],
+    "Garden ruler": [
+      "W",
+      "ruler"
+    ],
+    "Garden Fork": [
+      "V",
+      "garden fork"
+    ],
+    "Pruner": [
+      "V",
+      "pruning shears"
+    ],
+    "Garden rake": [
+      "V",
+      "garden rake"
+    ],
+    "Gardening shear": [
+      "V",
+      "garden shears"
+    ],
+    "Pruning shears": [
+      "V",
+      "pruning shears"
+    ],
+    "Garden Knife": [
+      "V",
+      "garden knife"
+    ],
+    "Gardener\u2019s pruners": [
+      "V",
+      "pruning shears"
+    ],
+    "Garden spade": [
+      "V",
+      "garden spade"
+    ],
+    "Gardening fork": [
+      "V",
+      "garden fork"
+    ],
+    "Garden clamshell": [
+      "U",
+      ""
+    ],
+    "Garden hoe": [
+      "V",
+      "garden hoe"
+    ]
+  },
+  "1": {
+    "Redtail shark": [
+      "V",
+      "redtail shark"
+    ],
+    "American Shad": [
+      "W",
+      "american shad"
+    ],
+    "Corydoras": [
+      "G",
+      "corydoras"
+    ],
+    "Corydoras agilis": [
+      "U",
+      ""
+    ],
+    "Flameback": [
+      "U",
+      ""
+    ],
+    "White Cloud Mountain Minnow": [
+      "V",
+      "white cloud mountain minnow"
+    ],
+    "Mudskipper": [
+      "W",
+      "mudskipper"
+    ],
+    "Redstripe Tetra": [
+      "U",
+      ""
+    ],
+    "Dota": [
+      "W",
+      "video game"
+    ],
+    "Flameback Tetra": [
+      "U",
+      ""
+    ],
+    "Betta fish is excluded per instructions": [
+      "U",
+      ""
+    ],
+    "Goldfish": [
+      "V",
+      "goldfish"
+    ],
+    "Zebra Danio": [
+      "V",
+      "zebra danio"
+    ],
+    "Siamese fighting fish": [
+      "V",
+      "betta fish"
+    ],
+    "Redtail Shark": [
+      "V",
+      "redtail shark"
+    ],
+    "Silver Dollar Fish": [
+      "V",
+      "silver dollar fish"
+    ],
+    "Redtail Blackfish": [
+      "U",
+      ""
+    ],
+    "Mudpuppy": [
+      "W",
+      "mudpuppy"
+    ],
+    "Flowerhorn": [
+      "V",
+      "flowerhorn cichlid"
+    ],
+    "Hacklefin Trout": [
+      "U",
+      ""
+    ],
+    "Oranda": [
+      "V",
+      "oranda goldfish"
+    ],
+    "American Flag Fish": [
+      "V",
+      "american flagfish"
+    ],
+    "Redtail Catfish": [
+      "V",
+      "redtail catfish"
+    ],
+    "Bristlenose Pleco": [
+      "V",
+      "bristlenose pleco"
+    ],
+    "Kuhli Loach": [
+      "V",
+      "kuhli loach"
+    ],
+    "Pearl Gourami": [
+      "V",
+      "pearl gourami"
+    ],
+    "Betta": [
+      "V",
+      "betta fish"
+    ],
+    "Zebrafish": [
+      "V",
+      "zebra danio"
+    ],
+    "Black Ghost Knifefish": [
+      "V",
+      "black ghost knifefish"
+    ],
+    "Betta Splendens": [
+      "V",
+      "betta fish"
+    ],
+    "Golden Orfe": [
+      "V",
+      "golden orfe"
+    ],
+    "Bluegill": [
+      "V",
+      "bluegill"
+    ],
+    "Bronzeback catfish": [
+      "U",
+      ""
+    ],
+    "Siamese Algae Eater": [
+      "V",
+      "siamese algae eater"
+    ],
+    "Betta fish is excluded per instruction": [
+      "U",
+      ""
+    ],
+    "Bronze Corydoras": [
+      "V",
+      "bronze corydoras"
+    ],
+    "YellowLabrador": [
+      "W",
+      "yellow labrador"
+    ],
+    "Betta fish": [
+      "V",
+      "betta fish"
+    ]
+  },
+  "2": {
+    "Snare drum": [
+      "V",
+      "snare drum"
+    ],
+    "Concert timpani": [
+      "V",
+      "timpani"
+    ],
+    "Timpani": [
+      "V",
+      "timpani"
+    ],
+    "Tambourine": [
+      "V",
+      "tambourine"
+    ],
+    "Concert bass drum": [
+      "V",
+      "bass drum"
+    ],
+    "Glockenspiel": [
+      "V",
+      "glockenspiel"
+    ],
+    "Triangle": [
+      "V",
+      "triangle"
+    ],
+    "Davey's Drum": [
+      "U",
+      ""
+    ],
+    "African djembe": [
+      "V",
+      "djembe"
+    ],
+    "Water drum": [
+      "V",
+      "water drum"
+    ],
+    "Djembe": [
+      "V",
+      "djembe"
+    ],
+    "Concert snare drum": [
+      "V",
+      "snare drum"
+    ],
+    "Frame drum": [
+      "V",
+      "frame drum"
+    ],
+    "Bass Drum": [
+      "V",
+      "bass drum"
+    ],
+    "Tacoda drum": [
+      "U",
+      ""
+    ],
+    "Bass drum": [
+      "V",
+      "bass drum"
+    ],
+    "Tenor drum": [
+      "V",
+      "tenor drum"
+    ],
+    "Conga drum": [
+      "V",
+      "conga drum"
+    ],
+    "Concert drum": [
+      "G",
+      "concert drum"
+    ],
+    "Unknown drum": [
+      "U",
+      ""
+    ],
+    "Unknown": [
+      "U",
+      ""
+    ],
+    "Gong": [
+      "V",
+      "gong"
+    ],
+    "Cowbell": [
+      "V",
+      "cowbell"
+    ],
+    "Cymbal": [
+      "V",
+      "cymbal"
+    ],
+    "Tabla": [
+      "V",
+      "tabla"
+    ],
+    "Surdo drum": [
+      "V",
+      "surdo"
+    ]
+  },
+  "3": {
+    "Storm Hat": [
+      "U",
+      ""
+    ],
+    "Cabbaret hat": [
+      "U",
+      ""
+    ],
+    "Beret": [
+      "V",
+      "beret"
+    ],
+    "Sunbonnet": [
+      "V",
+      "sunbonnet"
+    ],
+    "Bucket Hat": [
+      "V",
+      "bucket hat"
+    ],
+    "Bowler hat": [
+      "V",
+      "bowler hat"
+    ],
+    "Cabbie hat": [
+      "V",
+      "newsboy cap"
+    ],
+    "Tweed hat": [
+      "G",
+      "tweed hat"
+    ],
+    "Top hat": [
+      "V",
+      "top hat"
+    ],
+    "Boater hat": [
+      "V",
+      "boater hat"
+    ],
+    "Trilby hat": [
+      "V",
+      "trilby"
+    ],
+    "Cabbatt hat": [
+      "U",
+      ""
+    ],
+    "Sun Hat": [
+      "G",
+      "sun hat"
+    ],
+    "Baker boy hat": [
+      "V",
+      "newsboy cap"
+    ],
+    "Broderick": [
+      "U",
+      ""
+    ],
+    "Broadway Hat": [
+      "U",
+      ""
+    ],
+    "Fedora": [
+      "V",
+      "fedora"
+    ],
+    "Cornfield Hat": [
+      "U",
+      ""
+    ],
+    "Dresden Hat": [
+      "U",
+      ""
+    ],
+    "Boonet": [
+      "U",
+      ""
+    ],
+    "Bucket hat": [
+      "V",
+      "bucket hat"
+    ],
+    "Astrakhan Hat": [
+      "V",
+      "astrakhan hat"
+    ],
+    "Trilby": [
+      "V",
+      "trilby"
+    ]
+  },
+  "4": {
+    "Shaddock": [
+      "V",
+      "pomelo"
+    ],
+    "Bitter orange": [
+      "V",
+      "bitter orange"
+    ],
+    "Mandarin": [
+      "V",
+      "mandarin orange"
+    ],
+    "Blood orange": [
+      "V",
+      "blood orange"
+    ],
+    "Peach lime": [
+      "U",
+      ""
+    ],
+    "Citron": [
+      "V",
+      "citron"
+    ],
+    "Fortnum & Mason Lemon": [
+      "U",
+      ""
+    ],
+    "Naranja del Monte": [
+      "U",
+      ""
+    ],
+    "Lemon": [
+      "V",
+      "lemon"
+    ],
+    "Bergamot": [
+      "V",
+      "bergamot"
+    ],
+    "Orange": [
+      "V",
+      "orange"
+    ],
+    "Kiwano": [
+      "W",
+      "kiwano"
+    ],
+    "Kumquat": [
+      "V",
+      "kumquat"
+    ],
+    "Kaffir lime": [
+      "V",
+      "kaffir lime"
+    ],
+    "Pomelo": [
+      "V",
+      "pomelo"
+    ],
+    "Kiwifruit": [
+      "W",
+      "kiwifruit"
+    ],
+    "Calamansi": [
+      "V",
+      "calamansi"
+    ],
+    "Citrus mandarin": [
+      "V",
+      "mandarin orange"
+    ],
+    "lemon": [
+      "V",
+      "lemon"
+    ],
+    "Mandarin orange": [
+      "V",
+      "mandarin orange"
+    ]
+  },
+  "5": {
+    "Pente": [
+      "W",
+      "pente"
+    ],
+    "Catan": [
+      "W",
+      "catan"
+    ],
+    "Mens\u2019 Board Game: Go Fish": [
+      "U",
+      ""
+    ],
+    "Ticket to Ride": [
+      "W",
+      "ticket to ride"
+    ],
+    "Mafia": [
+      "W",
+      "mafia"
+    ],
+    "Patchwork": [
+      "W",
+      "patchwork"
+    ],
+    "Cascadia": [
+      "W",
+      "cascadia"
+    ],
+    "Checkers": [
+      "V",
+      "checkers"
+    ],
+    "Risk": [
+      "W",
+      "risk"
+    ],
+    "Patchwork Dungeon": [
+      "U",
+      ""
+    ],
+    "Milton Bradley's \"Sorry!\"": [
+      "W",
+      "sorry"
+    ],
+    "Scrabble": [
+      "V",
+      "scrabble"
+    ],
+    "Carcassonne": [
+      "W",
+      "carcassonne"
+    ],
+    "Monopoly": [
+      "W",
+      "monopoly"
+    ],
+    "Chess": [
+      "V",
+      "chess"
+    ],
+    "Candy Land": [
+      "W",
+      "candy land"
+    ],
+    "Mao Mao": [
+      "U",
+      ""
+    ],
+    "Parcheesi": [
+      "W",
+      "parcheesi"
+    ],
+    "Pandemic": [
+      "W",
+      "pandemic"
+    ]
+  },
+  "6": {
+    "Turmeric": [
+      "V",
+      "turmeric"
+    ],
+    "Coriander": [
+      "V",
+      "coriander"
+    ],
+    "Coriander seeds": [
+      "V",
+      "coriander seeds"
+    ],
+    "Cloves": [
+      "V",
+      "cloves"
+    ],
+    "Pistachio Powder": [
+      "W",
+      "pistachio powder"
+    ],
+    "Dried Thyme": [
+      "V",
+      "dried thyme"
+    ],
+    "Fennel seeds": [
+      "V",
+      "fennel seeds"
+    ],
+    "Soy Sauce": [
+      "W",
+      "soy sauce"
+    ],
+    "Mustard Seed": [
+      "V",
+      "mustard seeds"
+    ],
+    "Paprika": [
+      "V",
+      "paprika"
+    ],
+    "Cinnamon": [
+      "V",
+      "cinnamon"
+    ],
+    "Black Pepper": [
+      "V",
+      "black pepper"
+    ],
+    "Ground Coriander": [
+      "V",
+      "ground coriander"
+    ],
+    "Cumin": [
+      "V",
+      "cumin"
+    ],
+    "Ground Nutmeg": [
+      "V",
+      "ground nutmeg"
+    ],
+    "Fennel seed": [
+      "V",
+      "fennel seeds"
+    ],
+    "Fennel Seeds": [
+      "V",
+      "fennel seeds"
+    ],
+    "Garlic Powder": [
+      "V",
+      "garlic powder"
+    ],
+    "Sumac": [
+      "V",
+      "sumac"
+    ],
+    "Mustard seeds": [
+      "V",
+      "mustard seeds"
+    ],
+    "Nutmeg": [
+      "V",
+      "nutmeg"
+    ],
+    "Cayenne Pepper": [
+      "V",
+      "cayenne pepper"
+    ],
+    "Ground Ginger": [
+      "V",
+      "ground ginger"
+    ]
+  },
+  "7": {
+    "Wooden drawbridge": [
+      "V",
+      "wooden drawbridge"
+    ],
+    "Stone tied-arc bridge": [
+      "U",
+      ""
+    ],
+    "Bellarmine Bridge": [
+      "U",
+      ""
+    ],
+    "Arch bridge with wrought iron supports": [
+      "V",
+      "arch bridge with wrought iron supports"
+    ],
+    "Iron truss bridge": [
+      "V",
+      "iron truss bridge"
+    ],
+    "Iron\u6841\u6865": [
+      "U",
+      ""
+    ],
+    "Iron bridge": [
+      "V",
+      "iron bridge"
+    ],
+    "Paved Bridge": [
+      "G",
+      "paved bridge"
+    ],
+    "Timber truss bridge": [
+      "V",
+      "timber truss bridge"
+    ],
+    "Cantilever bridge": [
+      "V",
+      "cantilever bridge"
+    ],
+    "Iron lattice bridge": [
+      "V",
+      "iron lattice bridge"
+    ],
+    "Bellarmine bridge": [
+      "U",
+      ""
+    ],
+    "Stone Arch Bridge": [
+      "V",
+      "stone arch bridge"
+    ],
+    "Stone masonry bridge": [
+      "V",
+      "stone masonry bridge"
+    ],
+    "Wooden\u6841\u6865": [
+      "U",
+      ""
+    ],
+    "Wooden trestle bridge": [
+      "V",
+      "wooden trestle bridge"
+    ],
+    "Ironstone Bridge": [
+      "U",
+      ""
+    ],
+    "wrought iron bridge": [
+      "V",
+      "wrought iron bridge"
+    ],
+    "Loggia Bridge": [
+      "U",
+      ""
+    ],
+    "wrought iron pedestrian bridge": [
+      "V",
+      "wrought iron pedestrian bridge"
+    ],
+    "Pier bridge": [
+      "G",
+      "pier bridge"
+    ],
+    "Stone voussoir bridge": [
+      "V",
+      "stone voussoir bridge"
+    ],
+    "Steel truss bridge": [
+      "V",
+      "steel truss bridge"
+    ],
+    "Timber arch bridge": [
+      "V",
+      "timber arch bridge"
+    ],
+    "Logan Bridge": [
+      "U",
+      ""
+    ],
+    "Stone arch bridge": [
+      "V",
+      "stone arch bridge"
+    ],
+    "Wooden beam bridge": [
+      "V",
+      "wooden beam bridge"
+    ],
+    "Drawbridge": [
+      "V",
+      "drawbridge"
+    ],
+    "Corrugated iron bridge": [
+      "U",
+      ""
+    ],
+    "Belltower bridge": [
+      "U",
+      ""
+    ],
+    "Iron trough bridge": [
+      "U",
+      ""
+    ],
+    "Architectural truss bridge": [
+      "G",
+      "truss bridge"
+    ],
+    "Copper alloy bridge": [
+      "U",
+      ""
+    ],
+    "Corridor Bridge": [
+      "U",
+      ""
+    ],
+    "Segmental arch bridge": [
+      "V",
+      "segmental arch bridge"
+    ]
+  },
+  "8": {
+    "Contrabass": [
+      "V",
+      "contrabass"
+    ],
+    "Cittern": [
+      "W",
+      "cittern"
+    ],
+    "Violin": [
+      "V",
+      "violin"
+    ],
+    "Viola": [
+      "V",
+      "viola"
+    ],
+    "Mandolin": [
+      "W",
+      "mandolin"
+    ],
+    "Chamberlaine": [
+      "U",
+      ""
+    ],
+    "Lute": [
+      "W",
+      "lute"
+    ],
+    "Chamber lute": [
+      "W",
+      "lute"
+    ],
+    "Contrabass viola": [
+      "U",
+      ""
+    ],
+    "Chromatic violin": [
+      "U",
+      ""
+    ],
+    "Dulcimer": [
+      "W",
+      "dulcimer"
+    ],
+    "Cello": [
+      "V",
+      "cello"
+    ],
+    "Guitar": [
+      "W",
+      "guitar"
+    ],
+    "Bass viol": [
+      "W",
+      "bass viol"
+    ],
+    "Violace": [
+      "U",
+      ""
+    ],
+    "Banjo": [
+      "W",
+      "banjo"
+    ],
+    "Violincello": [
+      "U",
+      "cello"
+    ],
+    "Bassoon": [
+      "W",
+      "bassoon"
+    ],
+    "Chamber harp": [
+      "W",
+      "chamber harp"
+    ],
+    "Chamber harmonica": [
+      "W",
+      "harmonica"
+    ],
+    "Guaranteed Violin": [
+      "U",
+      ""
+    ],
+    "Chordophone": [
+      "G",
+      "chordophone"
+    ],
+    "Bass Guitar": [
+      "W",
+      "bass guitar"
+    ]
+  },
+  "9": {
+    "Clementine": [
+      "V",
+      "clementine"
+    ],
+    "Pomelo": [
+      "W",
+      "pomelo"
+    ],
+    "Fortunella marginalis": [
+      "U",
+      ""
+    ],
+    "Key lime": [
+      "W",
+      "key lime"
+    ],
+    "Clementine is excluded per instruction": [
+      "U",
+      ""
+    ],
+    "Pink mandarin": [
+      "U",
+      ""
+    ],
+    "Blood orange": [
+      "W",
+      "blood orange"
+    ],
+    "Calamondin": [
+      "V",
+      "calamondin"
+    ],
+    "Lemon": [
+      "W",
+      "lemon"
+    ],
+    "Satsuma mandarin": [
+      "V",
+      "satsuma mandarin"
+    ],
+    "Fortunella margarita": [
+      "W",
+      "nagami kumquat"
+    ],
+    "Lime": [
+      "W",
+      "lime"
+    ],
+    "Pink Grapefruit": [
+      "W",
+      "pink grapefruit"
+    ],
+    "Kumquat": [
+      "W",
+      "kumquat"
+    ],
+    "Pink grapefruit": [
+      "W",
+      "pink grapefruit"
+    ],
+    "Citron": [
+      "W",
+      "citron"
+    ],
+    "Navel orange": [
+      "W",
+      "navel orange"
+    ]
+  }
+}

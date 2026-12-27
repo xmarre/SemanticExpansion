@@ -1,0 +1,1745 @@
+{
+ "pairs": {
+  "544.1": {
+   "tokens, strongest": [
+    "a",
+    "Ġprotective",
+    "Ġface",
+    "Ġcovering",
+    ",",
+    "Ġ",
+    "S",
+    "urgical",
+    "Ġface",
+    "Ġmask"
+   ],
+   "tokens, text": [
+    "a",
+    "Ġprotective",
+    "Ġface",
+    "Ġcovering",
+    ",",
+    "ĠSurgical",
+    "Ġface",
+    "Ġmask"
+   ],
+   "same tokens": false,
+   "same mask": false,
+   "strongest against text": {
+    "rows before the padding": [
+     10,
+     8
+    ],
+    "first velocity": 0.35332,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.0208,
+     "last row of the answer": 0.02748
+    },
+    "behind the refiner": {
+     "prompt": 0.02023,
+     "closing rows": 0.02405,
+     "last row of the answer": 0.02968
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.0379,
+      0.0422,
+      0.06437,
+      0.07061,
+      0.08746,
+      0.09735,
+      0.09012,
+      0.08372,
+      0.1001,
+      0.10358,
+      0.10681,
+      0.09411
+     ],
+     "last row of the answer": [
+      0.12239,
+      0.0832,
+      0.10338,
+      0.07721,
+      0.086,
+      0.10068,
+      0.09494,
+      0.08191,
+      0.06912,
+      0.06122,
+      0.05832,
+      0.05236
+     ]
+    }
+   },
+   "mixed against strongest": {
+    "rows before the padding": [
+     10,
+     10
+    ],
+    "first velocity": 0.22998,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.00731,
+     "last row of the answer": 0.02427
+    },
+    "behind the refiner": {
+     "prompt": 0.00537,
+     "closing rows": 0.00567,
+     "last row of the answer": 0.01786
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.03407,
+      0.02646,
+      0.0312,
+      0.03294,
+      0.0322,
+      0.03304,
+      0.02942,
+      0.0273,
+      0.02924,
+      0.03512,
+      0.04375,
+      0.03973
+     ],
+     "last row of the answer": [
+      0.13559,
+      0.11881,
+      0.15418,
+      0.08955,
+      0.0833,
+      0.06655,
+      0.05928,
+      0.05043,
+      0.04719,
+      0.04082,
+      0.03689,
+      0.02584
+     ]
+    }
+   },
+   "first velocity against the generic prompt": {
+    "strongest": 0.77988,
+    "text": 0.7828,
+    "mixed": 0.72878
+   },
+   "equivalent": false
+  },
+  "544.2": {
+   "tokens, strongest": [
+    "a",
+    "Ġprotective",
+    "Ġface",
+    "Ġcovering",
+    ",",
+    "Ġ",
+    "Face",
+    "Ġmask"
+   ],
+   "tokens, text": [
+    "a",
+    "Ġprotective",
+    "Ġface",
+    "Ġcovering",
+    ",",
+    "ĠFace",
+    "Ġmask"
+   ],
+   "same tokens": false,
+   "same mask": false,
+   "strongest against text": {
+    "rows before the padding": [
+     8,
+     7
+    ],
+    "first velocity": 0.27605,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.01816,
+     "last row of the answer": 0.0326
+    },
+    "behind the refiner": {
+     "prompt": 0.01216,
+     "closing rows": 0.01843,
+     "last row of the answer": 0.0225
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.03239,
+      0.03617,
+      0.04756,
+      0.05151,
+      0.05359,
+      0.06006,
+      0.06167,
+      0.05704,
+      0.07406,
+      0.07214,
+      0.05962,
+      0.05211
+     ],
+     "last row of the answer": [
+      0.22012,
+      0.1419,
+      0.12719,
+      0.09806,
+      0.09804,
+      0.09726,
+      0.08933,
+      0.07795,
+      0.06302,
+      0.05221,
+      0.04312,
+      0.03598
+     ]
+    }
+   },
+   "mixed against strongest": {
+    "rows before the padding": [
+     8,
+     8
+    ],
+    "first velocity": 0.06312,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.00604,
+     "last row of the answer": 0.01336
+    },
+    "behind the refiner": {
+     "prompt": 0.00297,
+     "closing rows": 0.00681,
+     "last row of the answer": 0.01204
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.03573,
+      0.03147,
+      0.02735,
+      0.02608,
+      0.02313,
+      0.02097,
+      0.01927,
+      0.01808,
+      0.01878,
+      0.01873,
+      0.01891,
+      0.01908
+     ],
+     "last row of the answer": [
+      0.14774,
+      0.0896,
+      0.07109,
+      0.04197,
+      0.03697,
+      0.03185,
+      0.02933,
+      0.02817,
+      0.02497,
+      0.02141,
+      0.01755,
+      0.01403
+     ]
+    }
+   },
+   "first velocity against the generic prompt": {
+    "strongest": 0.48962,
+    "text": 0.57693,
+    "mixed": 0.51267
+   },
+   "equivalent": false
+  },
+  "794.1": {
+   "tokens, strongest": [
+    "a",
+    "Ġheel",
+    "Ġor",
+    "Ġshoe",
+    "Ġshape",
+    ",",
+    "Ġ",
+    "He",
+    "el"
+   ],
+   "tokens, text": [
+    "a",
+    "Ġheel",
+    "Ġor",
+    "Ġshoe",
+    "Ġshape",
+    ",",
+    "ĠHe",
+    "el"
+   ],
+   "same tokens": false,
+   "same mask": false,
+   "strongest against text": {
+    "rows before the padding": [
+     9,
+     8
+    ],
+    "first velocity": 0.1929,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.01019,
+     "last row of the answer": 0.04357
+    },
+    "behind the refiner": {
+     "prompt": 0.01071,
+     "closing rows": 0.01024,
+     "last row of the answer": 0.03652
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.03126,
+      0.036,
+      0.04772,
+      0.04597,
+      0.04786,
+      0.05537,
+      0.0566,
+      0.05271,
+      0.04994,
+      0.04906,
+      0.04823,
+      0.04367
+     ],
+     "last row of the answer": [
+      0.08317,
+      0.09549,
+      0.08346,
+      0.07259,
+      0.07251,
+      0.0858,
+      0.10853,
+      0.10191,
+      0.08155,
+      0.07207,
+      0.05953,
+      0.04497
+     ]
+    }
+   },
+   "mixed against strongest": {
+    "rows before the padding": [
+     9,
+     9
+    ],
+    "first velocity": 0.901,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.07882,
+     "last row of the answer": 0.46582
+    },
+    "behind the refiner": {
+     "prompt": 0.02165,
+     "closing rows": 0.0605,
+     "last row of the answer": 0.22058
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.20121,
+      0.15118,
+      0.22679,
+      0.1961,
+      0.21756,
+      0.27389,
+      0.28096,
+      0.30759,
+      0.32508,
+      0.34787,
+      0.34342,
+      0.28818
+     ],
+     "last row of the answer": [
+      0.94495,
+      1.00835,
+      0.98334,
+      1.00649,
+      0.90979,
+      0.84985,
+      0.77735,
+      0.74615,
+      0.65736,
+      0.58842,
+      0.50341,
+      0.39094
+     ]
+    }
+   },
+   "first velocity against the generic prompt": {
+    "strongest": 0.70606,
+    "text": 0.60286,
+    "mixed": 0.50424
+   },
+   "equivalent": false
+  },
+  "794.2": {
+   "tokens, strongest": [
+    "a",
+    "Ġheel",
+    "Ġor",
+    "Ġshoe",
+    "Ġshape",
+    ",",
+    "Ġ",
+    "High",
+    "Ġheel"
+   ],
+   "tokens, text": [
+    "a",
+    "Ġheel",
+    "Ġor",
+    "Ġshoe",
+    "Ġshape",
+    ",",
+    "ĠHigh",
+    "Ġheel"
+   ],
+   "same tokens": false,
+   "same mask": false,
+   "strongest against text": {
+    "rows before the padding": [
+     9,
+     8
+    ],
+    "first velocity": 0.05451,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.01025,
+     "last row of the answer": 0.02148
+    },
+    "behind the refiner": {
+     "prompt": 0.01313,
+     "closing rows": 0.01314,
+     "last row of the answer": 0.02334
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.02787,
+      0.03332,
+      0.03923,
+      0.03836,
+      0.04096,
+      0.05133,
+      0.05238,
+      0.04807,
+      0.04613,
+      0.04487,
+      0.04499,
+      0.04292
+     ],
+     "last row of the answer": [
+      0.05947,
+      0.06631,
+      0.07036,
+      0.05505,
+      0.05731,
+      0.05905,
+      0.0615,
+      0.05429,
+      0.04722,
+      0.0428,
+      0.03442,
+      0.0342
+     ]
+    }
+   },
+   "mixed against strongest": {
+    "rows before the padding": [
+     9,
+     9
+    ],
+    "first velocity": 0.68078,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.05073,
+     "last row of the answer": 0.19885
+    },
+    "behind the refiner": {
+     "prompt": 0.02591,
+     "closing rows": 0.04017,
+     "last row of the answer": 0.14729
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.17064,
+      0.12401,
+      0.1796,
+      0.17064,
+      0.17181,
+      0.18396,
+      0.17513,
+      0.16488,
+      0.22813,
+      0.24126,
+      0.26102,
+      0.21717
+     ],
+     "last row of the answer": [
+      0.67793,
+      0.63381,
+      0.7739,
+      0.59375,
+      0.60402,
+      0.525,
+      0.46747,
+      0.41095,
+      0.3638,
+      0.31282,
+      0.25852,
+      0.18797
+     ]
+    }
+   },
+   "first velocity against the generic prompt": {
+    "strongest": 0.85324,
+    "text": 0.85547,
+    "mixed": 0.38595
+   },
+   "equivalent": false
+  },
+  "536.1": {
+   "tokens, strongest": [
+    "an",
+    "Ġemblem",
+    ",",
+    "Ġ",
+    "C",
+    "rest"
+   ],
+   "tokens, text": [
+    "an",
+    "Ġemblem",
+    ",",
+    "ĠCrest"
+   ],
+   "same tokens": false,
+   "same mask": false,
+   "strongest against text": {
+    "rows before the padding": [
+     6,
+     4
+    ],
+    "first velocity": 0.38594,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.01523,
+     "last row of the answer": 0.09163
+    },
+    "behind the refiner": {
+     "prompt": 0.01605,
+     "closing rows": 0.0143,
+     "last row of the answer": 0.06031
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.07362,
+      0.07537,
+      0.09636,
+      0.09831,
+      0.10147,
+      0.1102,
+      0.09956,
+      0.08853,
+      0.08044,
+      0.08171,
+      0.08109,
+      0.0727
+     ],
+     "last row of the answer": [
+      0.71173,
+      0.34992,
+      0.30403,
+      0.28426,
+      0.29033,
+      0.2749,
+      0.27137,
+      0.22342,
+      0.16387,
+      0.13022,
+      0.09688,
+      0.07294
+     ]
+    }
+   },
+   "mixed against strongest": {
+    "rows before the padding": [
+     6,
+     6
+    ],
+    "first velocity": 0.86045,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.05257,
+     "last row of the answer": 0.2772
+    },
+    "behind the refiner": {
+     "prompt": 0.03491,
+     "closing rows": 0.05094,
+     "last row of the answer": 0.21563
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.18955,
+      0.15646,
+      0.23022,
+      0.22177,
+      0.21415,
+      0.21691,
+      0.2161,
+      0.20382,
+      0.2858,
+      0.29041,
+      0.29433,
+      0.24237
+     ],
+     "last row of the answer": [
+      1.18232,
+      1.05284,
+      1.04085,
+      0.92513,
+      0.857,
+      0.76644,
+      0.7432,
+      0.80498,
+      0.75759,
+      0.68042,
+      0.51672,
+      0.38016
+     ]
+    }
+   },
+   "first velocity against the generic prompt": {
+    "strongest": 0.76837,
+    "text": 0.7275,
+    "mixed": 0.56082
+   },
+   "equivalent": false
+  },
+  "536.2": {
+   "tokens, strongest": [
+    "an",
+    "Ġemblem",
+    ",",
+    "Ġ",
+    "Shield"
+   ],
+   "tokens, text": [
+    "an",
+    "Ġemblem",
+    ",",
+    "ĠShield"
+   ],
+   "same tokens": false,
+   "same mask": false,
+   "strongest against text": {
+    "rows before the padding": [
+     5,
+     4
+    ],
+    "first velocity": 0.16052,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.01452,
+     "last row of the answer": 0.04231
+    },
+    "behind the refiner": {
+     "prompt": 0.01591,
+     "closing rows": 0.01435,
+     "last row of the answer": 0.02894
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.04223,
+      0.04407,
+      0.0584,
+      0.05949,
+      0.07283,
+      0.08175,
+      0.08208,
+      0.07561,
+      0.07054,
+      0.07496,
+      0.07898,
+      0.06782
+     ],
+     "last row of the answer": [
+      0.24513,
+      0.20359,
+      0.14939,
+      0.1583,
+      0.14693,
+      0.14356,
+      0.14542,
+      0.12185,
+      0.09506,
+      0.07542,
+      0.06066,
+      0.04861
+     ]
+    }
+   },
+   "mixed against strongest": {
+    "rows before the padding": [
+     6,
+     5
+    ],
+    "first velocity": 0.72675,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.06109,
+     "last row of the answer": 0.31355
+    },
+    "behind the refiner": {
+     "prompt": 0.03261,
+     "closing rows": 0.06197,
+     "last row of the answer": 0.21721
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.18857,
+      0.15519,
+      0.22472,
+      0.19616,
+      0.19354,
+      0.24071,
+      0.25666,
+      0.2543,
+      0.29558,
+      0.32823,
+      0.34122,
+      0.27287
+     ],
+     "last row of the answer": [
+      0.99704,
+      0.95856,
+      0.92764,
+      0.9501,
+      0.91489,
+      0.86465,
+      0.81616,
+      0.8059,
+      0.72,
+      0.65231,
+      0.51125,
+      0.38069
+     ]
+    }
+   },
+   "first velocity against the generic prompt": {
+    "strongest": 0.89044,
+    "text": 0.8557,
+    "mixed": 0.64507
+   },
+   "equivalent": false
+  },
+  "196.1": {
+   "tokens, strongest": [
+    "a",
+    "Ġflat",
+    "Ġcooking",
+    "Ġpan",
+    ",",
+    "Ġ",
+    "F",
+    "rying",
+    "Ġpan"
+   ],
+   "tokens, text": [
+    "a",
+    "Ġflat",
+    "Ġcooking",
+    "Ġpan",
+    ",",
+    "ĠF",
+    "rying",
+    "Ġpan"
+   ],
+   "same tokens": false,
+   "same mask": false,
+   "strongest against text": {
+    "rows before the padding": [
+     9,
+     8
+    ],
+    "first velocity": 0.21849,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.01146,
+     "last row of the answer": 0.03215
+    },
+    "behind the refiner": {
+     "prompt": 0.00935,
+     "closing rows": 0.00995,
+     "last row of the answer": 0.02626
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.02244,
+      0.02694,
+      0.0417,
+      0.0434,
+      0.04602,
+      0.05057,
+      0.04839,
+      0.04969,
+      0.0531,
+      0.06145,
+      0.08118,
+      0.07399
+     ],
+     "last row of the answer": [
+      0.06062,
+      0.06108,
+      0.0709,
+      0.06665,
+      0.06353,
+      0.068,
+      0.0637,
+      0.06045,
+      0.04932,
+      0.05291,
+      0.05421,
+      0.04113
+     ]
+    }
+   },
+   "mixed against strongest": {
+    "rows before the padding": [
+     9,
+     9
+    ],
+    "first velocity": 0.20567,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.02519,
+     "last row of the answer": 0.05732
+    },
+    "behind the refiner": {
+     "prompt": 0.00925,
+     "closing rows": 0.01818,
+     "last row of the answer": 0.03855
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.05239,
+      0.04602,
+      0.0671,
+      0.06108,
+      0.0574,
+      0.08297,
+      0.08325,
+      0.10354,
+      0.11886,
+      0.14455,
+      0.20111,
+      0.20403
+     ],
+     "last row of the answer": [
+      0.18375,
+      0.185,
+      0.26061,
+      0.19932,
+      0.17456,
+      0.17025,
+      0.16921,
+      0.15464,
+      0.13582,
+      0.13279,
+      0.13353,
+      0.10342
+     ]
+    }
+   },
+   "first velocity against the generic prompt": {
+    "strongest": 0.34333,
+    "text": 0.37772,
+    "mixed": 0.28149
+   },
+   "equivalent": false
+  },
+  "196.2": {
+   "tokens, strongest": [
+    "a",
+    "Ġflat",
+    "Ġcooking",
+    "Ġpan",
+    ",",
+    "Ġ",
+    "F",
+    "rying",
+    "Ġpan"
+   ],
+   "tokens, text": [
+    "a",
+    "Ġflat",
+    "Ġcooking",
+    "Ġpan",
+    ",",
+    "ĠF",
+    "rying",
+    "Ġpan"
+   ],
+   "same tokens": false,
+   "same mask": false,
+   "strongest against text": {
+    "rows before the padding": [
+     9,
+     8
+    ],
+    "first velocity": 0.21849,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.01146,
+     "last row of the answer": 0.03215
+    },
+    "behind the refiner": {
+     "prompt": 0.00935,
+     "closing rows": 0.00995,
+     "last row of the answer": 0.02626
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.02244,
+      0.02694,
+      0.0417,
+      0.0434,
+      0.04602,
+      0.05057,
+      0.04839,
+      0.04969,
+      0.0531,
+      0.06145,
+      0.08118,
+      0.07399
+     ],
+     "last row of the answer": [
+      0.06062,
+      0.06108,
+      0.0709,
+      0.06665,
+      0.06353,
+      0.068,
+      0.0637,
+      0.06045,
+      0.04932,
+      0.05291,
+      0.05421,
+      0.04113
+     ]
+    }
+   },
+   "mixed against strongest": {
+    "rows before the padding": [
+     9,
+     9
+    ],
+    "first velocity": 0.03005,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.00588,
+     "last row of the answer": 0.01038
+    },
+    "behind the refiner": {
+     "prompt": 0.00146,
+     "closing rows": 0.00792,
+     "last row of the answer": 0.009
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.01613,
+      0.01503,
+      0.01543,
+      0.01445,
+      0.01415,
+      0.01346,
+      0.01345,
+      0.01357,
+      0.01522,
+      0.0174,
+      0.02252,
+      0.02041
+     ],
+     "last row of the answer": [
+      0.04492,
+      0.03884,
+      0.04275,
+      0.02925,
+      0.02457,
+      0.02259,
+      0.02063,
+      0.01896,
+      0.01766,
+      0.01576,
+      0.01235,
+      0.00902
+     ]
+    }
+   },
+   "first velocity against the generic prompt": {
+    "strongest": 0.34333,
+    "text": 0.37772,
+    "mixed": 0.35965
+   },
+   "equivalent": false
+  },
+  "446.1": {
+   "tokens, strongest": [
+    "a",
+    "Ġburial",
+    "Ġplace",
+    ",",
+    "Ġ",
+    "C",
+    "emetery"
+   ],
+   "tokens, text": [
+    "a",
+    "Ġburial",
+    "Ġplace",
+    ",",
+    "ĠCemetery"
+   ],
+   "same tokens": false,
+   "same mask": false,
+   "strongest against text": {
+    "rows before the padding": [
+     7,
+     5
+    ],
+    "first velocity": 0.06473,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.01671,
+     "last row of the answer": 0.07352
+    },
+    "behind the refiner": {
+     "prompt": 0.01554,
+     "closing rows": 0.01712,
+     "last row of the answer": 0.05135
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.06343,
+      0.06802,
+      0.08637,
+      0.0765,
+      0.07714,
+      0.08723,
+      0.0844,
+      0.07561,
+      0.07411,
+      0.07464,
+      0.07032,
+      0.06337
+     ],
+     "last row of the answer": [
+      0.60271,
+      0.30631,
+      0.27376,
+      0.24886,
+      0.24616,
+      0.22686,
+      0.21881,
+      0.17751,
+      0.13465,
+      0.11091,
+      0.088,
+      0.06429
+     ]
+    }
+   },
+   "mixed against strongest": {
+    "rows before the padding": [
+     7,
+     7
+    ],
+    "first velocity": 0.03201,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.00692,
+     "last row of the answer": 0.03184
+    },
+    "behind the refiner": {
+     "prompt": 0.00389,
+     "closing rows": 0.00627,
+     "last row of the answer": 0.02216
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.05442,
+      0.04581,
+      0.04545,
+      0.03813,
+      0.03607,
+      0.03328,
+      0.03049,
+      0.02787,
+      0.02747,
+      0.02862,
+      0.0297,
+      0.02743
+     ],
+     "last row of the answer": [
+      0.31638,
+      0.2417,
+      0.16143,
+      0.11825,
+      0.09448,
+      0.0773,
+      0.06572,
+      0.06277,
+      0.05993,
+      0.05432,
+      0.04396,
+      0.03086
+     ]
+    }
+   },
+   "first velocity against the generic prompt": {
+    "strongest": 0.38034,
+    "text": 0.35029,
+    "mixed": 0.36602
+   },
+   "equivalent": false
+  },
+  "446.2": {
+   "tokens, strongest": [
+    "a",
+    "Ġburial",
+    "Ġplace",
+    ",",
+    "Ġ",
+    "C",
+    "emetery"
+   ],
+   "tokens, text": [
+    "a",
+    "Ġburial",
+    "Ġplace",
+    ",",
+    "ĠCemetery"
+   ],
+   "same tokens": false,
+   "same mask": false,
+   "strongest against text": {
+    "rows before the padding": [
+     7,
+     5
+    ],
+    "first velocity": 0.06473,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.01671,
+     "last row of the answer": 0.07352
+    },
+    "behind the refiner": {
+     "prompt": 0.01554,
+     "closing rows": 0.01712,
+     "last row of the answer": 0.05135
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.06343,
+      0.06802,
+      0.08637,
+      0.0765,
+      0.07714,
+      0.08723,
+      0.0844,
+      0.07561,
+      0.07411,
+      0.07464,
+      0.07032,
+      0.06337
+     ],
+     "last row of the answer": [
+      0.60271,
+      0.30631,
+      0.27376,
+      0.24886,
+      0.24616,
+      0.22686,
+      0.21881,
+      0.17751,
+      0.13465,
+      0.11091,
+      0.088,
+      0.06429
+     ]
+    }
+   },
+   "mixed against strongest": {
+    "rows before the padding": [
+     7,
+     7
+    ],
+    "first velocity": 0.04655,
+    "behind the projector": {
+     "prompt": 0.0,
+     "closing rows": 0.01039,
+     "last row of the answer": 0.0474
+    },
+    "behind the refiner": {
+     "prompt": 0.00571,
+     "closing rows": 0.00784,
+     "last row of the answer": 0.03745
+    },
+    "12 encoder layers": {
+     "prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "closing rows": [
+      0.10593,
+      0.08514,
+      0.07785,
+      0.0634,
+      0.05844,
+      0.05119,
+      0.04566,
+      0.04066,
+      0.03754,
+      0.03671,
+      0.03605,
+      0.03449
+     ],
+     "last row of the answer": [
+      0.5261,
+      0.28913,
+      0.21665,
+      0.174,
+      0.14559,
+      0.12519,
+      0.11333,
+      0.11056,
+      0.10534,
+      0.09719,
+      0.07414,
+      0.05175
+     ]
+    }
+   },
+   "first velocity against the generic prompt": {
+    "strongest": 0.38034,
+    "text": 0.35029,
+    "mixed": 0.37089
+   },
+   "equivalent": false
+  }
+ },
+ "floor": {
+  "the same text again": {
+   "rows before the padding": [
+    8,
+    8
+   ],
+   "first velocity": 0.0,
+   "behind the projector": {
+    "prompt": 0.0,
+    "closing rows": 0.0,
+    "last row of the answer": 0.0
+   },
+   "behind the refiner": {
+    "prompt": 0.0,
+    "closing rows": 0.0,
+    "last row of the answer": 0.0
+   },
+   "12 encoder layers": {
+    "prompt": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "closing rows": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "last row of the answer": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "the same text as token ids": {
+   "rows before the padding": [
+    8,
+    8
+   ],
+   "first velocity": 0.0,
+   "behind the projector": {
+    "prompt": 0.0,
+    "closing rows": 0.0,
+    "last row of the answer": 0.0
+   },
+   "behind the refiner": {
+    "prompt": 0.0,
+    "closing rows": 0.0,
+    "last row of the answer": 0.0
+   },
+   "12 encoder layers": {
+    "prompt": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "closing rows": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "last row of the answer": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "strongest rows against their own token ids": {
+  "rows before the padding": [
+   10,
+   10
+  ],
+  "first velocity": 0.0,
+  "behind the projector": {
+   "prompt": 0.0,
+   "closing rows": 0.0,
+   "last row of the answer": 0.0
+  },
+  "behind the refiner": {
+   "prompt": 0.0,
+   "closing rows": 0.0,
+   "last row of the answer": 0.0
+  },
+  "12 encoder layers": {
+   "prompt": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "closing rows": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "last row of the answer": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "largest difference of the floor": 0.0,
+ "limit": 0.0,
+ "strongest tokens and text are equivalent": false,
+ "one conditioning for both semantic seeds": {
+  "544.strongest": false,
+  "794.strongest": false,
+  "536.strongest": false,
+  "196.strongest": true,
+  "446.strongest": true,
+  "544.text": false,
+  "794.text": false,
+  "536.text": false,
+  "196.text": true,
+  "446.text": true,
+  "544.mixed": false,
+  "794.mixed": false,
+  "536.mixed": false,
+  "196.mixed": false,
+  "446.mixed": false
+ },
+ "images": [
+  "544.generic.n2111",
+  "544.strongest1.n2111",
+  "544.text1.n2111",
+  "544.mixed1.n2111",
+  "794.generic.n2111",
+  "794.strongest1.n2111",
+  "794.text1.n2111",
+  "794.mixed1.n2111",
+  "536.generic.n2111",
+  "536.strongest1.n2111",
+  "536.text1.n2111",
+  "536.mixed1.n2111",
+  "196.generic.n2111",
+  "196.strongest1.n2111",
+  "196.text1.n2111",
+  "196.mixed1.n2111",
+  "446.generic.n2111",
+  "446.strongest1.n2111",
+  "446.text1.n2111",
+  "446.mixed1.n2111",
+  "544.strongest2.n2111",
+  "544.text2.n2111",
+  "794.strongest2.n2111",
+  "794.text2.n2111",
+  "536.strongest2.n2111",
+  "536.text2.n2111",
+  "544.mixed2.n2111",
+  "794.mixed2.n2111",
+  "536.mixed2.n2111",
+  "196.mixed2.n2111"
+ ]
+}

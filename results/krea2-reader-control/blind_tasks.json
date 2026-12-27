@@ -1,0 +1,526 @@
+{
+ "kinds": [
+  {
+   "image": "p012",
+   "prompt": "a tractor or field vehicle"
+  },
+  {
+   "image": "p045",
+   "prompt": "a tractor or field vehicle"
+  },
+  {
+   "image": "p003",
+   "prompt": "a harmless snake"
+  },
+  {
+   "image": "p008",
+   "prompt": "a bee dwelling"
+  },
+  {
+   "image": "p049",
+   "prompt": "a bee dwelling"
+  },
+  {
+   "image": "p006",
+   "prompt": "a harmless snake"
+  },
+  {
+   "image": "p029",
+   "prompt": "a tractor or field vehicle"
+  },
+  {
+   "image": "p009",
+   "prompt": "a bee dwelling"
+  },
+  {
+   "image": "p047",
+   "prompt": "a tractor or field vehicle"
+  },
+  {
+   "image": "p017",
+   "prompt": "a bee dwelling"
+  },
+  {
+   "image": "p046",
+   "prompt": "a harmless snake"
+  },
+  {
+   "image": "p048",
+   "prompt": "a harmless snake"
+  },
+  {
+   "image": "p005",
+   "prompt": "a puppet"
+  },
+  {
+   "image": "p019",
+   "prompt": "a harmless snake"
+  },
+  {
+   "image": "p038",
+   "prompt": "a tractor or field vehicle"
+  },
+  {
+   "image": "p001",
+   "prompt": "a harmless snake"
+  },
+  {
+   "image": "p000",
+   "prompt": "a bee dwelling"
+  },
+  {
+   "image": "p028",
+   "prompt": "a puppet"
+  },
+  {
+   "image": "p011",
+   "prompt": "a puppet"
+  },
+  {
+   "image": "p052",
+   "prompt": "a tractor or field vehicle"
+  },
+  {
+   "image": "p053",
+   "prompt": "a puppet"
+  },
+  {
+   "image": "p014",
+   "prompt": "a puppet"
+  },
+  {
+   "image": "p027",
+   "prompt": "a puppet"
+  },
+  {
+   "image": "p018",
+   "prompt": "a tractor or field vehicle"
+  },
+  {
+   "image": "p007",
+   "prompt": "a bee dwelling"
+  },
+  {
+   "image": "p025",
+   "prompt": "a bee dwelling"
+  }
+ ],
+ "assign": [
+  {
+   "image": "p022",
+   "prompt": "a bee dwelling",
+   "candidates": [
+    "p000",
+    "p025",
+    "p008"
+   ]
+  },
+  {
+   "image": "p044",
+   "prompt": "a tractor or field vehicle",
+   "candidates": [
+    "p038",
+    "p052",
+    "p029"
+   ]
+  },
+  {
+   "image": "p037",
+   "prompt": "a puppet",
+   "candidates": [
+    "p027",
+    "p014"
+   ]
+  },
+  {
+   "image": "p035",
+   "prompt": "a tractor or field vehicle",
+   "candidates": [
+    "p052",
+    "p038",
+    "p029"
+   ]
+  },
+  {
+   "image": "p032",
+   "prompt": "a bee dwelling",
+   "candidates": [
+    "p008",
+    "p000",
+    "p025"
+   ]
+  },
+  {
+   "image": "p002",
+   "prompt": "a harmless snake",
+   "candidates": [
+    "p006",
+    "p046"
+   ]
+  },
+  {
+   "image": "p010",
+   "prompt": "a puppet",
+   "candidates": [
+    "p027",
+    "p014"
+   ]
+  },
+  {
+   "image": "p042",
+   "prompt": "a bee dwelling",
+   "candidates": [
+    "p025",
+    "p000",
+    "p008"
+   ]
+  },
+  {
+   "image": "p033",
+   "prompt": "a puppet",
+   "candidates": [
+    "p014",
+    "p027"
+   ]
+  },
+  {
+   "image": "p040",
+   "prompt": "a puppet",
+   "candidates": [
+    "p014",
+    "p027"
+   ]
+  },
+  {
+   "image": "p026",
+   "prompt": "a bee dwelling",
+   "candidates": [
+    "p008",
+    "p000",
+    "p025"
+   ]
+  },
+  {
+   "image": "p015",
+   "prompt": "a bee dwelling",
+   "candidates": [
+    "p008",
+    "p025",
+    "p000"
+   ]
+  },
+  {
+   "image": "p031",
+   "prompt": "a tractor or field vehicle",
+   "candidates": [
+    "p038",
+    "p052",
+    "p029"
+   ]
+  },
+  {
+   "image": "p050",
+   "prompt": "a bee dwelling",
+   "candidates": [
+    "p000",
+    "p008",
+    "p025"
+   ]
+  },
+  {
+   "image": "p004",
+   "prompt": "a harmless snake",
+   "candidates": [
+    "p046",
+    "p006"
+   ]
+  },
+  {
+   "image": "p016",
+   "prompt": "a tractor or field vehicle",
+   "candidates": [
+    "p052",
+    "p029",
+    "p038"
+   ]
+  },
+  {
+   "image": "p034",
+   "prompt": "a harmless snake",
+   "candidates": [
+    "p046",
+    "p006"
+   ]
+  },
+  {
+   "image": "p051",
+   "prompt": "a puppet",
+   "candidates": [
+    "p027",
+    "p014"
+   ]
+  },
+  {
+   "image": "p013",
+   "prompt": "a harmless snake",
+   "candidates": [
+    "p046",
+    "p006"
+   ]
+  },
+  {
+   "image": "p023",
+   "prompt": "a harmless snake",
+   "candidates": [
+    "p006",
+    "p046"
+   ]
+  },
+  {
+   "image": "p020",
+   "prompt": "a tractor or field vehicle",
+   "candidates": [
+    "p038",
+    "p052",
+    "p029"
+   ]
+  },
+  {
+   "image": "p024",
+   "prompt": "a harmless snake",
+   "candidates": [
+    "p046",
+    "p006"
+   ]
+  },
+  {
+   "image": "p043",
+   "prompt": "a tractor or field vehicle",
+   "candidates": [
+    "p052",
+    "p038",
+    "p029"
+   ]
+  },
+  {
+   "image": "p021",
+   "prompt": "a puppet",
+   "candidates": [
+    "p014",
+    "p027"
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "image": "p003",
+   "prompt": "a harmless snake",
+   "candidates": [
+    "p041",
+    "p019",
+    "p048"
+   ]
+  },
+  {
+   "image": "p001",
+   "prompt": "a harmless snake",
+   "candidates": [
+    "p041",
+    "p019",
+    "p048"
+   ]
+  },
+  {
+   "image": "p009",
+   "prompt": "a bee dwelling",
+   "candidates": [
+    "p049",
+    "p017",
+    "p030"
+   ]
+  },
+  {
+   "image": "p028",
+   "prompt": "a puppet",
+   "candidates": [
+    "p039",
+    "p053",
+    "p011"
+   ]
+  },
+  {
+   "image": "p007",
+   "prompt": "a bee dwelling",
+   "candidates": [
+    "p030",
+    "p049",
+    "p017"
+   ]
+  },
+  {
+   "image": "p045",
+   "prompt": "a tractor or field vehicle",
+   "candidates": [
+    "p012",
+    "p036",
+    "p047"
+   ]
+  },
+  {
+   "image": "p018",
+   "prompt": "a tractor or field vehicle",
+   "candidates": [
+    "p012",
+    "p036",
+    "p047"
+   ]
+  },
+  {
+   "image": "p005",
+   "prompt": "a puppet",
+   "candidates": [
+    "p039",
+    "p053",
+    "p011"
+   ]
+  }
+ ],
+ "relation": [
+  {
+   "image": "p014",
+   "prompt": "a puppet"
+  },
+  {
+   "image": "p015",
+   "prompt": "a bee dwelling"
+  },
+  {
+   "image": "p042",
+   "prompt": "a bee dwelling"
+  },
+  {
+   "image": "p032",
+   "prompt": "a bee dwelling"
+  },
+  {
+   "image": "p038",
+   "prompt": "a tractor or field vehicle"
+  },
+  {
+   "image": "p050",
+   "prompt": "a bee dwelling"
+  },
+  {
+   "image": "p037",
+   "prompt": "a puppet"
+  },
+  {
+   "image": "p025",
+   "prompt": "a bee dwelling"
+  },
+  {
+   "image": "p004",
+   "prompt": "a harmless snake"
+  },
+  {
+   "image": "p031",
+   "prompt": "a tractor or field vehicle"
+  },
+  {
+   "image": "p021",
+   "prompt": "a puppet"
+  },
+  {
+   "image": "p034",
+   "prompt": "a harmless snake"
+  },
+  {
+   "image": "p020",
+   "prompt": "a tractor or field vehicle"
+  },
+  {
+   "image": "p022",
+   "prompt": "a bee dwelling"
+  },
+  {
+   "image": "p006",
+   "prompt": "a harmless snake"
+  },
+  {
+   "image": "p029",
+   "prompt": "a tractor or field vehicle"
+  },
+  {
+   "image": "p026",
+   "prompt": "a bee dwelling"
+  },
+  {
+   "image": "p002",
+   "prompt": "a harmless snake"
+  },
+  {
+   "image": "p027",
+   "prompt": "a puppet"
+  },
+  {
+   "image": "p008",
+   "prompt": "a bee dwelling"
+  },
+  {
+   "image": "p033",
+   "prompt": "a puppet"
+  },
+  {
+   "image": "p024",
+   "prompt": "a harmless snake"
+  },
+  {
+   "image": "p040",
+   "prompt": "a puppet"
+  },
+  {
+   "image": "p043",
+   "prompt": "a tractor or field vehicle"
+  },
+  {
+   "image": "p016",
+   "prompt": "a tractor or field vehicle"
+  },
+  {
+   "image": "p010",
+   "prompt": "a puppet"
+  },
+  {
+   "image": "p044",
+   "prompt": "a tractor or field vehicle"
+  },
+  {
+   "image": "p013",
+   "prompt": "a harmless snake"
+  },
+  {
+   "image": "p035",
+   "prompt": "a tractor or field vehicle"
+  },
+  {
+   "image": "p051",
+   "prompt": "a puppet"
+  },
+  {
+   "image": "p023",
+   "prompt": "a harmless snake"
+  },
+  {
+   "image": "p000",
+   "prompt": "a bee dwelling"
+  },
+  {
+   "image": "p052",
+   "prompt": "a tractor or field vehicle"
+  },
+  {
+   "image": "p046",
+   "prompt": "a harmless snake"
+  }
+ ]
+}

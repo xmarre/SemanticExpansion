@@ -1,0 +1,681 @@
+{
+ "commit": "f7f15d0f1a4989c42bae82bbdde19b05c90a2399",
+ "uncommitted changes": false,
+ "settings": {
+  "limit": 0.75,
+  "check": {
+   "trained": 0.7,
+   "dev": 0.6,
+   "even mixtures": 0.05
+  },
+  "score_steps": 2000,
+  "score_seeds": 3,
+  "score_batch": 256,
+  "steps": 16000,
+  "least_steps": 4000,
+  "batch": 128,
+  "targets": 8,
+  "names": 128,
+  "width": 1024,
+  "rate": 0.001,
+  "dropout": 0.3,
+  "flow_parts": 32,
+  "seeds": 32,
+  "judged": 48,
+  "part_of_ceiling": 0.25,
+  "against_other_prompt": 2.0,
+  "kinds": 2.0
+ },
+ "limit in minutes": 11.5,
+ "stopped": "not better than the nearest contexts",
+ "seconds": {
+  "start and imports": 0.0,
+  "loaded": 8.0,
+  "limits checked": 0.6,
+  "rank test": 50.3,
+  "end": 0.0
+ },
+ "verdict": {
+  "rank test": "not better than the nearest contexts"
+ },
+ "data": {
+  "kinds": 14001,
+  "trained kinds": 10067,
+  "contexts": 7397,
+  "categories": {
+   "train": 48,
+   "dev": 41,
+   "near": 70,
+   "far": 87
+  }
+ },
+ "total seconds": 59.0,
+ "peak allocated gb": 4.35,
+ "check": {
+  "states from exact codes, closed-form rule, true number of tokens": {
+   "trained names": {
+    "names": 400,
+    "right": 0.9975,
+    "right and clear": 0.99,
+    "clear": 0.99,
+    "right and ratio at most 0.5": 0.8225,
+    "lean": 0.8651,
+    "clear and wrong": 0.0,
+    "nearest is a trained kind": 1.0,
+    "clear and a trained kind": 0.99,
+    "ratio": 0.4002,
+    "distance to the intended name": 0.203,
+    "distance to the nearest trained kind": 0.203
+   },
+   "withheld names": {
+    "names": 400,
+    "right": 0.945,
+    "right and clear": 0.775,
+    "clear": 0.7875,
+    "right and ratio at most 0.5": 0.275,
+    "lean": 0.7859,
+    "clear and wrong": 0.0125,
+    "nearest is a trained kind": 0.055,
+    "clear and a trained kind": 0.0125,
+    "ratio": 0.5913,
+    "distance to the intended name": 0.3084,
+    "distance to the nearest trained kind": 0.5429
+   },
+   "dev names": {
+    "names": 400,
+    "right": 0.9625,
+    "right and clear": 0.7975,
+    "clear": 0.8025,
+    "right and ratio at most 0.5": 0.27,
+    "lean": 0.8034,
+    "clear and wrong": 0.005,
+    "nearest is a trained kind": 0.0375,
+    "clear and a trained kind": 0.005,
+    "ratio": 0.5892,
+    "distance to the intended name": 0.328,
+    "distance to the nearest trained kind": 0.6027
+   },
+   "near names": {
+    "names": 400,
+    "right": 0.975,
+    "right and clear": 0.7925,
+    "clear": 0.7925,
+    "right and ratio at most 0.5": 0.225,
+    "lean": 0.8013,
+    "clear and wrong": 0.0,
+    "nearest is a trained kind": 0.025,
+    "clear and a trained kind": 0.0,
+    "ratio": 0.594,
+    "distance to the intended name": 0.3259,
+    "distance to the nearest trained kind": 0.5997
+   },
+   "far names": {
+    "names": 400,
+    "right": 0.9875,
+    "right and clear": 0.8075,
+    "clear": 0.8075,
+    "right and ratio at most 0.5": 0.1675,
+    "lean": 0.7982,
+    "clear and wrong": 0.0,
+    "nearest is a trained kind": 0.0125,
+    "clear and a trained kind": 0.0,
+    "ratio": 0.61,
+    "distance to the intended name": 0.34,
+    "distance to the nearest trained kind": 0.6318
+   }
+  },
+  "mixtures of equal length that are clear, by share of the first name": {
+   "0.5": 0.0,
+   "0.55": 1.0,
+   "0.65": 1.0,
+   "0.8": 1.0
+  },
+  "right number of tokens from the code": {
+   "trained names": 0.795,
+   "withheld names": 0.735,
+   "dev names": 0.72,
+   "near names": 0.695,
+   "far names": 0.7475
+  },
+  "passed": true
+ },
+ "rank test": {
+  "view": "plain",
+  "controls": {
+   "nearest contexts": "nearest contexts, lists 4",
+   "linear map": "linear 0.01",
+   "other listed kinds, reference": "other listed kinds, reference"
+  },
+  "all": {
+   "train": {
+    "score plain 0": 0.8169,
+    "score plain 0 | other category": 0.0,
+    "score plain 1": 0.8196,
+    "score plain 1 | other category": 0.0,
+    "score plain 2": 0.8038,
+    "score plain 2 | other category": 0.0,
+    "score steady 0": 0.9198,
+    "score steady 0 | other category": 0.0,
+    "score steady 1": 0.9179,
+    "score steady 1 | other category": 0.0,
+    "score steady 2": 0.9356,
+    "score steady 2 | other category": 0.0,
+    "linear 0.01": 0.727,
+    "linear 0.01 | other category": 0.0,
+    "linear 0.1": 0.727,
+    "linear 0.1 | other category": 0.0,
+    "linear 1.0": 0.7186,
+    "linear 1.0 | other category": 0.0,
+    "linear 10.0": 0.708,
+    "linear 10.0 | other category": 0.0,
+    "nearest contexts, codes 1": 0.8794,
+    "nearest contexts, codes 1 | other category": 0.0,
+    "nearest contexts, lists 1": 1.0,
+    "nearest contexts, codes 4": 0.8648,
+    "nearest contexts, codes 4 | other category": 0.0,
+    "nearest contexts, lists 4": 1.0,
+    "nearest contexts, codes 16": 0.8648,
+    "nearest contexts, codes 16 | other category": 0.0,
+    "nearest contexts, lists 16": 1.0,
+    "nearest contexts, codes 64": 0.8648,
+    "nearest contexts, codes 64 | other category": 0.0,
+    "nearest contexts, lists 64": 1.0,
+    "other listed kinds, reference": 0.6747
+   },
+   "dev": {
+    "score plain 0": 0.3711,
+    "score plain 0 | other category": 0.0,
+    "score plain 1": 0.367,
+    "score plain 1 | other category": 0.0,
+    "score plain 2": 0.3491,
+    "score plain 2 | other category": 0.0,
+    "score steady 0": 0.3268,
+    "score steady 0 | other category": 0.0,
+    "score steady 1": 0.3065,
+    "score steady 1 | other category": 0.0,
+    "score steady 2": 0.3196,
+    "score steady 2 | other category": 0.0,
+    "linear 0.01": 0.3479,
+    "linear 0.01 | other category": 0.0,
+    "linear 0.1": 0.3479,
+    "linear 0.1 | other category": 0.0,
+    "linear 1.0": 0.3479,
+    "linear 1.0 | other category": 0.0,
+    "linear 10.0": 0.3479,
+    "linear 10.0 | other category": 0.0,
+    "nearest contexts, codes 1": 0.2467,
+    "nearest contexts, codes 1 | other category": 0.0,
+    "nearest contexts, lists 1": 0.2824,
+    "nearest contexts, codes 4": 0.2747,
+    "nearest contexts, codes 4 | other category": 0.0,
+    "nearest contexts, lists 4": 0.297,
+    "nearest contexts, codes 16": 0.2676,
+    "nearest contexts, codes 16 | other category": 0.0,
+    "nearest contexts, lists 16": 0.2896,
+    "nearest contexts, codes 64": 0.2676,
+    "nearest contexts, codes 64 | other category": 0.0,
+    "nearest contexts, lists 64": 0.2896,
+    "other listed kinds, reference": 0.5485
+   },
+   "near": {
+    "score plain 0": 0.3997,
+    "score plain 0 | other category": 0.0,
+    "score plain 1": 0.4058,
+    "score plain 1 | other category": 0.0,
+    "score plain 2": 0.4005,
+    "score plain 2 | other category": 0.0,
+    "score steady 0": 0.4576,
+    "score steady 0 | other category": 0.0,
+    "score steady 1": 0.453,
+    "score steady 1 | other category": 0.0,
+    "score steady 2": 0.475,
+    "score steady 2 | other category": 0.0,
+    "linear 0.01": 0.4376,
+    "linear 0.01 | other category": 0.0,
+    "linear 0.1": 0.4464,
+    "linear 0.1 | other category": 0.0,
+    "linear 1.0": 0.4654,
+    "linear 1.0 | other category": 0.0,
+    "linear 10.0": 0.4888,
+    "linear 10.0 | other category": 0.0,
+    "nearest contexts, codes 1": 0.2129,
+    "nearest contexts, codes 1 | other category": 0.0,
+    "nearest contexts, lists 1": 0.2154,
+    "nearest contexts, codes 4": 0.2871,
+    "nearest contexts, codes 4 | other category": 0.0,
+    "nearest contexts, lists 4": 0.2589,
+    "nearest contexts, codes 16": 0.3315,
+    "nearest contexts, codes 16 | other category": 0.0,
+    "nearest contexts, lists 16": 0.2848,
+    "nearest contexts, codes 64": 0.3384,
+    "nearest contexts, codes 64 | other category": 0.0,
+    "nearest contexts, lists 64": 0.2848,
+    "other listed kinds, reference": 0.6095
+   },
+   "far": {
+    "score plain 0": 0.3096,
+    "score plain 0 | other category": 0.0015,
+    "score plain 1": 0.2747,
+    "score plain 1 | other category": 0.0039,
+    "score plain 2": 0.2963,
+    "score plain 2 | other category": 0.0039,
+    "score steady 0": 0.3157,
+    "score steady 0 | other category": 0.0108,
+    "score steady 1": 0.4182,
+    "score steady 1 | other category": 0.0039,
+    "score steady 2": 0.3272,
+    "score steady 2 | other category": 0.0039,
+    "linear 0.01": 0.3346,
+    "linear 0.01 | other category": 0.0054,
+    "linear 0.1": 0.3346,
+    "linear 0.1 | other category": 0.0054,
+    "linear 1.0": 0.3346,
+    "linear 1.0 | other category": 0.0054,
+    "linear 10.0": 0.3265,
+    "linear 10.0 | other category": 0.0054,
+    "nearest contexts, codes 1": 0.1975,
+    "nearest contexts, codes 1 | other category": 0.0,
+    "nearest contexts, lists 1": 0.2099,
+    "nearest contexts, codes 4": 0.2037,
+    "nearest contexts, codes 4 | other category": 0.0,
+    "nearest contexts, lists 4": 0.2315,
+    "nearest contexts, codes 16": 0.1852,
+    "nearest contexts, codes 16 | other category": 0.0,
+    "nearest contexts, lists 16": 0.2068,
+    "nearest contexts, codes 64": 0.1944,
+    "nearest contexts, codes 64 | other category": 0.0,
+    "nearest contexts, lists 64": 0.213,
+    "other listed kinds, reference": 0.4407
+   }
+  },
+  "splits": {
+   "train": {
+    "trained kinds": {
+     "categories": 40,
+     "kinds": 184,
+     "recall": {
+      "score": 0.8134,
+      "other category": 0.0,
+      "nearest contexts": 1.0,
+      "linear map": 0.727,
+      "other listed kinds, reference": 0.6747
+     },
+     "recall with the trace of the own prompt": 0.9911,
+     "median place, share of all candidates": 0.0002,
+     "against": {
+      "other category": {
+       "difference": 0.8134,
+       "interval": [
+        0.7342,
+        0.8814
+       ],
+       "categories": 40
+      },
+      "nearest contexts": {
+       "difference": -0.1866,
+       "interval": [
+        -0.2658,
+        -0.1186
+       ],
+       "categories": 40
+      },
+      "linear map": {
+       "difference": 0.0864,
+       "interval": [
+        0.0246,
+        0.1517
+       ],
+       "categories": 40
+      }
+     },
+     "other view": 0.9244
+    },
+    "never-trained kinds": {
+     "categories": 21,
+     "kinds": 32,
+     "recall": {
+      "score": 0.7222,
+      "other category": 0.0,
+      "nearest contexts": 0.746,
+      "linear map": 0.6984,
+      "other listed kinds, reference": 0.746
+     },
+     "recall with the trace of the own prompt": 0.9841,
+     "median place, share of all candidates": 0.00051,
+     "against": {
+      "other category": {
+       "difference": 0.7222,
+       "interval": [
+        0.545,
+        0.873
+       ],
+       "categories": 21
+      },
+      "nearest contexts": {
+       "difference": -0.0238,
+       "interval": [
+        -0.1138,
+        0.0529
+       ],
+       "categories": 21
+      },
+      "linear map": {
+       "difference": 0.0238,
+       "interval": [
+        -0.0397,
+        0.0873
+       ],
+       "categories": 21
+      }
+     },
+     "other view": 0.746
+    }
+   },
+   "dev": {
+    "trained kinds": {
+     "categories": 28,
+     "kinds": 100,
+     "recall": {
+      "score": 0.3624,
+      "other category": 0.0,
+      "nearest contexts": 0.297,
+      "linear map": 0.3479,
+      "other listed kinds, reference": 0.5485
+     },
+     "recall with the trace of the own prompt": 0.6005,
+     "median place, share of all candidates": 0.00467,
+     "against": {
+      "other category": {
+       "difference": 0.3624,
+       "interval": [
+        0.2409,
+        0.4856
+       ],
+       "categories": 28
+      },
+      "nearest contexts": {
+       "difference": 0.0654,
+       "interval": [
+        -0.0123,
+        0.1505
+       ],
+       "categories": 28
+      },
+      "linear map": {
+       "difference": 0.0145,
+       "interval": [
+        -0.0794,
+        0.0992
+       ],
+       "categories": 28
+      }
+     },
+     "other view": 0.3177
+    },
+    "never-trained kinds": {
+     "categories": 15,
+     "kinds": 22,
+     "recall": {
+      "score": 0.4222,
+      "other category": 0.0,
+      "nearest contexts": 0.3333,
+      "linear map": 0.3,
+      "other listed kinds, reference": 0.4333
+     },
+     "recall with the trace of the own prompt": 0.8556,
+     "median place, share of all candidates": 0.00777,
+     "against": {
+      "other category": {
+       "difference": 0.4222,
+       "interval": [
+        0.2222,
+        0.6333
+       ],
+       "categories": 15
+      },
+      "nearest contexts": {
+       "difference": 0.0889,
+       "interval": [
+        0.0111,
+        0.1889
+       ],
+       "categories": 15
+      },
+      "linear map": {
+       "difference": 0.1222,
+       "interval": [
+        0.0333,
+        0.2333
+       ],
+       "categories": 15
+      }
+     },
+     "other view": 0.4667
+    }
+   },
+   "near": {
+    "trained kinds": {
+     "categories": 57,
+     "kinds": 139,
+     "recall": {
+      "score": 0.402,
+      "other category": 0.0,
+      "nearest contexts": 0.2589,
+      "linear map": 0.4376,
+      "other listed kinds, reference": 0.6095
+     },
+     "recall with the trace of the own prompt": 0.6973,
+     "median place, share of all candidates": 0.00238,
+     "against": {
+      "other category": {
+       "difference": 0.402,
+       "interval": [
+        0.3029,
+        0.5046
+       ],
+       "categories": 57
+      },
+      "nearest contexts": {
+       "difference": 0.1431,
+       "interval": [
+        0.0645,
+        0.2295
+       ],
+       "categories": 57
+      },
+      "linear map": {
+       "difference": -0.0356,
+       "interval": [
+        -0.0848,
+        0.0117
+       ],
+       "categories": 57
+      }
+     },
+     "other view": 0.4619
+    },
+    "never-trained kinds": {
+     "categories": 28,
+     "kinds": 65,
+     "recall": {
+      "score": 0.5257,
+      "other category": 0.0,
+      "nearest contexts": 0.3812,
+      "linear map": 0.6515,
+      "other listed kinds, reference": 0.7167
+     },
+     "recall with the trace of the own prompt": 0.8686,
+     "median place, share of all candidates": 0.00179,
+     "against": {
+      "other category": {
+       "difference": 0.5257,
+       "interval": [
+        0.3757,
+        0.6726
+       ],
+       "categories": 28
+      },
+      "nearest contexts": {
+       "difference": 0.1444,
+       "interval": [
+        -0.0198,
+        0.3183
+       ],
+       "categories": 28
+      },
+      "linear map": {
+       "difference": -0.1258,
+       "interval": [
+        -0.2083,
+        -0.0528
+       ],
+       "categories": 28
+      }
+     },
+     "other view": 0.6457
+    }
+   },
+   "far": {
+    "trained kinds": {
+     "categories": 54,
+     "kinds": 131,
+     "recall": {
+      "score": 0.2935,
+      "other category": 0.0031,
+      "nearest contexts": 0.2315,
+      "linear map": 0.3346,
+      "other listed kinds, reference": 0.4407
+     },
+     "recall with the trace of the own prompt": 0.5986,
+     "median place, share of all candidates": 0.00825,
+     "against": {
+      "other category": {
+       "difference": 0.2904,
+       "interval": [
+        0.1983,
+        0.3863
+       ],
+       "categories": 54
+      },
+      "nearest contexts": {
+       "difference": 0.062,
+       "interval": [
+        -0.0142,
+        0.1381
+       ],
+       "categories": 54
+      },
+      "linear map": {
+       "difference": -0.041,
+       "interval": [
+        -0.1074,
+        0.0209
+       ],
+       "categories": 54
+      }
+     },
+     "other view": 0.3537
+    },
+    "never-trained kinds": {
+     "categories": 52,
+     "kinds": 109,
+     "recall": {
+      "score": 0.4374,
+      "other category": 0.0,
+      "nearest contexts": 0.1872,
+      "linear map": 0.5045,
+      "other listed kinds, reference": 0.5974
+     },
+     "recall with the trace of the own prompt": 0.8009,
+     "median place, share of all candidates": 0.00458,
+     "against": {
+      "other category": {
+       "difference": 0.4374,
+       "interval": [
+        0.3348,
+        0.5502
+       ],
+       "categories": 52
+      },
+      "nearest contexts": {
+       "difference": 0.2502,
+       "interval": [
+        0.1297,
+        0.3688
+       ],
+       "categories": 52
+      },
+      "linear map": {
+       "difference": -0.0671,
+       "interval": [
+        -0.1491,
+        0.0154
+       ],
+       "categories": 52
+      }
+     },
+     "other view": 0.4659
+    }
+   }
+  },
+  "better than another category": true,
+  "better than the nearest contexts": false,
+  "also for never-trained kinds": false,
+  "passed": false,
+  "training": {
+   "score plain 0": {
+    "step": 200,
+    "loss on dev": 5.6689
+   },
+   "score plain 1": {
+    "step": 200,
+    "loss on dev": 5.677
+   },
+   "score plain 2": {
+    "step": 200,
+    "loss on dev": 5.7296
+   },
+   "score steady 0": {
+    "step": 200,
+    "loss on dev": 5.4299
+   },
+   "score steady 1": {
+    "step": 200,
+    "loss on dev": 5.5614
+   },
+   "score steady 2": {
+    "step": 200,
+    "loss on dev": 5.5072
+   }
+  }
+ },
+ "timing of the rank test": {
+  "score plain 0": {
+   "seconds": 6.0,
+   "steps per second": 333.2
+  },
+  "score plain 1": {
+   "seconds": 4.59,
+   "steps per second": 435.4
+  },
+  "score plain 2": {
+   "seconds": 4.95,
+   "steps per second": 404.2
+  },
+  "score steady 0": {
+   "seconds": 4.92,
+   "steps per second": 406.7
+  },
+  "score steady 1": {
+   "seconds": 4.92,
+   "steps per second": 406.7
+  },
+  "score steady 2": {
+   "seconds": 4.68,
+   "steps per second": 427.3
+  },
+  "closed-form controls": {
+   "seconds": 9.13
+  }
+ }
+}

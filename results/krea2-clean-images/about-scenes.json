@@ -1,0 +1,194 @@
+{
+ "img000": {
+  "category": "a screwdriver or wrench",
+  "beside": "img018"
+ },
+ "img001": {
+  "category": "a piece of laboratory glassware",
+  "beside": "img024"
+ },
+ "img002": {
+  "category": "a screwdriver or wrench",
+  "beside": "img002"
+ },
+ "img003": {
+  "category": "a juggling or balancing prop",
+  "beside": "img047"
+ },
+ "img004": {
+  "category": "a piece of laboratory glassware",
+  "beside": "img017"
+ },
+ "img005": {
+  "category": "a juggling or balancing prop",
+  "beside": "img047"
+ },
+ "img006": {
+  "category": "a screwdriver or wrench",
+  "beside": "img018"
+ },
+ "img007": {
+  "category": "a piece of laboratory glassware",
+  "beside": "img007"
+ },
+ "img008": {
+  "category": "a screwdriver or wrench",
+  "beside": "img002"
+ },
+ "img009": {
+  "category": "a screwdriver or wrench",
+  "beside": "img018"
+ },
+ "img010": {
+  "category": "a juggling or balancing prop",
+  "beside": "img023"
+ },
+ "img011": {
+  "category": "a piece of laboratory glassware",
+  "beside": "img024"
+ },
+ "img012": {
+  "category": "a juggling or balancing prop",
+  "beside": "img023"
+ },
+ "img013": {
+  "category": "a screwdriver or wrench",
+  "beside": "img044"
+ },
+ "img014": {
+  "category": "a juggling or balancing prop",
+  "beside": "img033"
+ },
+ "img015": {
+  "category": "a military hat",
+  "beside": "img034"
+ },
+ "img016": {
+  "category": "a piece of laboratory glassware",
+  "beside": "img024"
+ },
+ "img017": {
+  "category": "a piece of laboratory glassware",
+  "beside": "img017"
+ },
+ "img018": {
+  "category": "a screwdriver or wrench",
+  "beside": "img018"
+ },
+ "img019": {
+  "category": "a military hat",
+  "beside": "img034"
+ },
+ "img020": {
+  "category": "a piece of laboratory glassware",
+  "beside": "img024"
+ },
+ "img021": {
+  "category": "a juggling or balancing prop",
+  "beside": "img033"
+ },
+ "img022": {
+  "category": "a piece of laboratory glassware",
+  "beside": "img024"
+ },
+ "img023": {
+  "category": "a juggling or balancing prop",
+  "beside": "img023"
+ },
+ "img024": {
+  "category": "a piece of laboratory glassware",
+  "beside": "img024"
+ },
+ "img025": {
+  "category": "a military hat",
+  "beside": "img034"
+ },
+ "img026": {
+  "category": "a screwdriver or wrench",
+  "beside": "img018"
+ },
+ "img027": {
+  "category": "a military hat",
+  "beside": "img040"
+ },
+ "img028": {
+  "category": "a military hat",
+  "beside": "img041"
+ },
+ "img029": {
+  "category": "a screwdriver or wrench",
+  "beside": "img002"
+ },
+ "img030": {
+  "category": "a piece of laboratory glassware",
+  "beside": "img017"
+ },
+ "img031": {
+  "category": "a military hat",
+  "beside": "img034"
+ },
+ "img032": {
+  "category": "a military hat",
+  "beside": "img040"
+ },
+ "img033": {
+  "category": "a juggling or balancing prop",
+  "beside": "img033"
+ },
+ "img034": {
+  "category": "a military hat",
+  "beside": "img034"
+ },
+ "img035": {
+  "category": "a military hat",
+  "beside": "img041"
+ },
+ "img036": {
+  "category": "a juggling or balancing prop",
+  "beside": "img033"
+ },
+ "img037": {
+  "category": "a juggling or balancing prop",
+  "beside": "img033"
+ },
+ "img038": {
+  "category": "a military hat",
+  "beside": "img034"
+ },
+ "img039": {
+  "category": "a juggling or balancing prop",
+  "beside": "img033"
+ },
+ "img040": {
+  "category": "a military hat",
+  "beside": "img040"
+ },
+ "img041": {
+  "category": "a military hat",
+  "beside": "img041"
+ },
+ "img042": {
+  "category": "a piece of laboratory glassware",
+  "beside": "img007"
+ },
+ "img043": {
+  "category": "a screwdriver or wrench",
+  "beside": "img018"
+ },
+ "img044": {
+  "category": "a screwdriver or wrench",
+  "beside": "img044"
+ },
+ "img045": {
+  "category": "a screwdriver or wrench",
+  "beside": "img044"
+ },
+ "img046": {
+  "category": "a piece of laboratory glassware",
+  "beside": "img007"
+ },
+ "img047": {
+  "category": "a juggling or balancing prop",
+  "beside": "img047"
+ }
+}

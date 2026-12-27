@@ -1,0 +1,673 @@
+{
+ "own layout against the native one": 0.0,
+ "stored rows": 51,
+ "prompts": {
+  "0": {
+   "prompt": "Night in a small mountain hut. On a wooden table stands a piece of camping gear that lights up the dark room, to the left of exactly three red enamel mugs. An old man with a white beard and a blue wool sweater sits behind the table and reads a book.",
+   "phrase": "a piece of camping gear",
+   "default": "Headlamp",
+   "draws": [
+    {
+     "semantic seed": 0,
+     "default excluded": false,
+     "answer": "Camping lantern",
+     "ids": [
+      34,
+      30457,
+      73165
+     ],
+     "log chance": -3.785,
+     "same tokens when repeated": true,
+     "falls back to the plain prompt": false,
+     "tokens of the prompt unchanged": true,
+     "text": "Night in a small mountain hut. On a wooden table stands a piece of camping gear, Camping lantern, that lights up the dark room, to the left of exactly three red enamel mugs. An old man with a white beard and a blue wool sweater sits behind the table and reads a book.",
+     "change of the rows before the choice": 0.0,
+     "change of the rows behind the choice": 0.11586
+    },
+    {
+     "semantic seed": 1,
+     "default excluded": true,
+     "answer": "Portable candle lantern",
+     "ids": [
+      96571,
+      37799,
+      73165
+     ],
+     "log chance": -5.202,
+     "same tokens when repeated": true,
+     "falls back to the plain prompt": false,
+     "tokens of the prompt unchanged": true,
+     "text": "Night in a small mountain hut. On a wooden table stands a piece of camping gear, Portable candle lantern, that lights up the dark room, to the left of exactly three red enamel mugs. An old man with a white beard and a blue wool sweater sits behind the table and reads a book.",
+     "change of the rows before the choice": 0.0,
+     "change of the rows behind the choice": 0.11781
+    },
+    {
+     "semantic seed": 2,
+     "default excluded": false,
+     "answer": "Lantern",
+     "ids": [
+      43,
+      276,
+      4160
+     ],
+     "log chance": -2.006,
+     "same tokens when repeated": true,
+     "falls back to the plain prompt": false,
+     "tokens of the prompt unchanged": true,
+     "text": "Night in a small mountain hut. On a wooden table stands a piece of camping gear, Lantern, that lights up the dark room, to the left of exactly three red enamel mugs. An old man with a white beard and a blue wool sweater sits behind the table and reads a book.",
+     "change of the rows before the choice": 0.0,
+     "change of the rows behind the choice": 0.10774
+    }
+   ],
+   "all seeds": {
+    "ordinary, with the picture": [
+     "Camping lantern",
+     "Portable LED camping lantern",
+     "Lantern",
+     "Lantern",
+     "Headlamp",
+     "Campfire Lighter",
+     "Headlamp",
+     "Camping Lantern",
+     "Portable lantern",
+     "Headlamp",
+     "Lantern",
+     "Headlamp",
+     "Portable lantern",
+     "Camping lantern",
+     "Portable LED Lantern",
+     "Headlamp"
+    ],
+    "this path": [
+     "Camping lantern",
+     "Portable candle lantern",
+     "Lantern",
+     "Camping stove",
+     "Headlamp",
+     "Campfire Lighter",
+     "Headlamp",
+     "Camping Lantern",
+     "Portable solar-powered headlamp",
+     "Portable LED Lantern",
+     "LED headlamp",
+     "Portable lantern",
+     "Portable lantern",
+     "C camping stove",
+     "Portable LED Lantern",
+     "Portable lantern"
+    ],
+    "this path, without the picture": [
+     "Camping stove",
+     "Portable stove",
+     "Tent",
+     "Camping stove",
+     "Campfire light stand",
+     "Camp stove",
+     "Portable propane stove",
+     "Camping stove",
+     "Tent",
+     "Portable camp stove",
+     "Portable camp stove",
+     "Camp stove",
+     "Portable lantern",
+     "C camping stove",
+     "Tent",
+     "Portable camp stove"
+    ]
+   }
+  },
+  "1": {
+   "prompt": "In the snowy courtyard of an old stone fortress stands an artillery piece from the time before motor vehicles, to the right of a round fountain. Exactly two brown horses stand in front of the fortress gate, and a woman in a long green coat holds a black umbrella.",
+   "phrase": "an artillery piece",
+   "default": "Howitzer",
+   "draws": [
+    {
+     "semantic seed": 3,
+     "default excluded": true,
+     "answer": "Cannon",
+     "ids": [
+      34,
+      17436
+     ],
+     "log chance": -0.647,
+     "same tokens when repeated": true,
+     "falls back to the plain prompt": false,
+     "tokens of the prompt unchanged": true,
+     "text": "In the snowy courtyard of an old stone fortress stands an artillery piece, Cannon, from the time before motor vehicles, to the right of a round fountain. Exactly two brown horses stand in front of the fortress gate, and a woman in a long green coat holds a black umbrella.",
+     "change of the rows before the choice": 0.0,
+     "change of the rows behind the choice": 0.12846
+    },
+    {
+     "semantic seed": 4,
+     "default excluded": false,
+     "answer": "Cannnon",
+     "ids": [
+      34,
+      1020,
+      6280
+     ],
+     "log chance": -4.898,
+     "same tokens when repeated": true,
+     "falls back to the plain prompt": false,
+     "tokens of the prompt unchanged": true,
+     "text": "In the snowy courtyard of an old stone fortress stands an artillery piece, Cannnon, from the time before motor vehicles, to the right of a round fountain. Exactly two brown horses stand in front of the fortress gate, and a woman in a long green coat holds a black umbrella.",
+     "change of the rows before the choice": 0.0,
+     "change of the rows behind the choice": 0.12379
+    },
+    {
+     "semantic seed": 5,
+     "default excluded": true,
+     "answer": "Canon",
+     "ids": [
+      94333
+     ],
+     "log chance": -4.482,
+     "same tokens when repeated": true,
+     "falls back to the plain prompt": false,
+     "tokens of the prompt unchanged": true,
+     "text": "In the snowy courtyard of an old stone fortress stands an artillery piece, Canon, from the time before motor vehicles, to the right of a round fountain. Exactly two brown horses stand in front of the fortress gate, and a woman in a long green coat holds a black umbrella.",
+     "change of the rows before the choice": 0.0,
+     "change of the rows behind the choice": 0.12844
+    }
+   ],
+   "all seeds": {
+    "ordinary, with the picture": [
+     "Gatling Gun",
+     "Howitzer",
+     "Cannon",
+     "<unfinished>",
+     "Cannnon",
+     "Canon",
+     "Cohocter",
+     "Cannoneer Artillery",
+     "Canon",
+     "Howitzer",
+     "Garderobe Canon",
+     "Howitzer",
+     "Howitzer",
+     "Howitzer",
+     "Gatling gun",
+     "Cannon"
+    ],
+    "this path": [
+     "Cannons",
+     "Cannon",
+     "Cannon",
+     "Cannon",
+     "Cannnon",
+     "Canon",
+     "Cohoctic artillery piece",
+     "Cannoneer-gun",
+     "Canon",
+     "Cannoneer's Gun",
+     "Canon",
+     "Cannondale",
+     "Howitzer",
+     "Cannon",
+     "Cantonese cannon",
+     "Cannon"
+    ],
+    "this path, without the picture": [
+     "155 mm howitzer",
+     "Gunhowitzer",
+     "155mm Howitzer",
+     "Gun carriage artillery",
+     "M777 howitzer",
+     "Canon",
+     "Howitzer",
+     "Sieger",
+     "Canon",
+     "<unfinished>",
+     "M777 Howitzer",
+     "Siegle",
+     "Howitzer",
+     "Field Gun",
+     "Howitzer",
+     "Gatling Gun"
+    ]
+   }
+  },
+  "2": {
+   "prompt": "A young woman in a yellow raincoat walks along a grey beach on her way to work, with a carrying bag made of brown leather that is large enough for her laptop. To the left of her run exactly two black dogs, and a white lighthouse stands in the distance.",
+   "phrase": "a carrying bag",
+   "default": "Leather bag",
+   "draws": [
+    {
+     "semantic seed": 6,
+     "default excluded": false,
+     "answer": "Brown leather laptop carry bag",
+     "ids": [
+      48388,
+      17553,
+      20638,
+      6777,
+      8968
+     ],
+     "log chance": -4.839,
+     "same tokens when repeated": true,
+     "falls back to the plain prompt": false,
+     "tokens of the prompt unchanged": true,
+     "text": "A young woman in a yellow raincoat walks along a grey beach on her way to work, with a carrying bag, Brown leather laptop carry bag, made of brown leather that is large enough for her laptop. To the left of her run exactly two black dogs, and a white lighthouse stands in the distance.",
+     "change of the rows before the choice": 0.0,
+     "change of the rows behind the choice": 0.19214
+    },
+    {
+     "semantic seed": 7,
+     "default excluded": true,
+     "answer": "Tote bag",
+     "ids": [
+      51,
+      1272,
+      8968
+     ],
+     "log chance": -1.086,
+     "same tokens when repeated": true,
+     "falls back to the plain prompt": false,
+     "tokens of the prompt unchanged": true,
+     "text": "A young woman in a yellow raincoat walks along a grey beach on her way to work, with a carrying bag, Tote bag, made of brown leather that is large enough for her laptop. To the left of her run exactly two black dogs, and a white lighthouse stands in the distance.",
+     "change of the rows before the choice": 0.0,
+     "change of the rows behind the choice": 0.10541
+    },
+    {
+     "semantic seed": 8,
+     "default excluded": false,
+     "answer": "Leather laptop bag",
+     "ids": [
+      2304,
+      1856,
+      20638,
+      8968
+     ],
+     "log chance": -0.202,
+     "same tokens when repeated": true,
+     "falls back to the plain prompt": false,
+     "tokens of the prompt unchanged": true,
+     "text": "A young woman in a yellow raincoat walks along a grey beach on her way to work, with a carrying bag, Leather laptop bag, made of brown leather that is large enough for her laptop. To the left of her run exactly two black dogs, and a white lighthouse stands in the distance.",
+     "change of the rows before the choice": 0.0,
+     "change of the rows behind the choice": 0.16826
+    }
+   ],
+   "all seeds": {
+    "ordinary, with the picture": [
+     "Leather bag",
+     "Leather bag",
+     "Leather tote bag",
+     "Leather bag",
+     "Leather bag",
+     "Leather bag",
+     "Brown leather carrying bag",
+     "Brown leather laptop bag",
+     "Leather bag",
+     "Leather bag",
+     "leather bag",
+     "Leather bag",
+     "Leather bag",
+     "Leather bag",
+     "Leather bag",
+     "leather bag"
+    ],
+    "this path": [
+     "Leather laptop bag",
+     "Totes",
+     "Leather laptop bag",
+     "Canvas tote bag",
+     "Leather laptop bag",
+     "Traveler’s bag",
+     "Brown leather laptop carry bag",
+     "Tote bag",
+     "Leather laptop bag",
+     "Shoulder bag",
+     "Leather laptop tote",
+     "Tote bag",
+     "Leather laptop carry bag",
+     "Tote bag",
+     "Leather laptop bag",
+     "Shoulder bag"
+    ],
+    "this path, without the picture": [
+     "Yoga tote",
+     "Duffel bag",
+     "Canvas tote bag",
+     "Crossbody bag",
+     "Yakima Carry-On Bag",
+     "Weekender bag",
+     "Satchel",
+     "Weekend backpack",
+     "Shoulder bag",
+     "Shoulder bag",
+     "Saddlebag",
+     "Duffle bag",
+     "Canvas backpack",
+     "Crossbody bag",
+     "Shoulder bag",
+     "Duffel bag"
+    ]
+   }
+  },
+  "3": {
+   "prompt": "Close-up photograph in a tropical rainforest after rain. On a broad green leaf sits a hunting spider that lives in such forests, to the left of exactly three white mushrooms. A small red frog with black spots watches it from a branch above.",
+   "phrase": "a hunting spider",
+   "default": "Argiope aurantia",
+   "draws": [
+    {
+     "semantic seed": 9,
+     "default excluded": true,
+     "answer": "Ctenidae",
+     "ids": [
+      34,
+      1960,
+      4744,
+      68
+     ],
+     "log chance": -6.9,
+     "same tokens when repeated": true,
+     "falls back to the plain prompt": false,
+     "tokens of the prompt unchanged": true,
+     "text": "Close-up photograph in a tropical rainforest after rain. On a broad green leaf sits a hunting spider, Ctenidae, that lives in such forests, to the left of exactly three white mushrooms. A small red frog with black spots watches it from a branch above.",
+     "change of the rows before the choice": 0.0,
+     "change of the rows behind the choice": 0.12112
+    },
+    {
+     "semantic seed": 10,
+     "default excluded": false,
+     "answer": "Argiope aurantia",
+     "ids": [
+      2735,
+      815,
+      375,
+      43421,
+      517,
+      685
+     ],
+     "log chance": -0.837,
+     "same tokens when repeated": true,
+     "falls back to the plain prompt": false,
+     "tokens of the prompt unchanged": true,
+     "text": "Close-up photograph in a tropical rainforest after rain. On a broad green leaf sits a hunting spider, Argiope aurantia, that lives in such forests, to the left of exactly three white mushrooms. A small red frog with black spots watches it from a branch above.",
+     "change of the rows before the choice": 0.0,
+     "change of the rows behind the choice": 0.13124
+    },
+    {
+     "semantic seed": 11,
+     "default excluded": true,
+     "answer": "Lycosa sp.",
+     "ids": [
+      43,
+      3337,
+      11983,
+      978,
+      13
+     ],
+     "log chance": -7.343,
+     "same tokens when repeated": true,
+     "falls back to the plain prompt": false,
+     "tokens of the prompt unchanged": true,
+     "text": "Close-up photograph in a tropical rainforest after rain. On a broad green leaf sits a hunting spider, Lycosa sp., that lives in such forests, to the left of exactly three white mushrooms. A small red frog with black spots watches it from a branch above.",
+     "change of the rows before the choice": 0.0,
+     "change of the rows behind the choice": 0.12114
+    }
+   ],
+   "all seeds": {
+    "ordinary, with the picture": [
+     "Amaurobius ferox",
+     "African huntsman spider",
+     "Theraphosa blondi",
+     "Phoneutria",
+     "Araneus argentatus",
+     "Cobweb spider",
+     "Tulear spider",
+     "Araneus aurantius",
+     "Huntsman spider",
+     "Ctenidae",
+     "Portia",
+     "Lycosa spider",
+     "Tarantula",
+     "Phidippus regius",
+     "Labyrinth spider",
+     "Carnivora"
+    ],
+    "this path": [
+     "Peacock spider",
+     "<unfinished>",
+     "Theraphosa blondi",
+     "Ctenus catch门",
+     "Araneus argentatus",
+     "Cobweb spider",
+     "Argiope aurantia",
+     "Nephila clavipes",
+     "Argiope aurantia",
+     "<unfinished>",
+     "Argiope aurantia",
+     "Lycosa sp.",
+     "Tarantula-hunting spider",
+     "Phidippus regius",
+     "Labyrinth spider",
+     "Cyrtophora caspicus"
+    ],
+    "this path, without the picture": [
+     "Amaurobius ferox",
+     "Synaemops elongata",
+     "Trapdoor spider",
+     "Yellow Sac Spider",
+     "Araneus diadematus",
+     "European Huntsman",
+     "Tegenaria agrestis",
+     "Syntrophus montanus",
+     "Black Widow",
+     "Ctenus helenae",
+     "Sparassus",
+     "Lycosa sp.",
+     "Black widow",
+     "Tigereye spider",
+     "Lycosa picta",
+     "Cupboard Spider"
+    ]
+   }
+  },
+  "4": {
+   "prompt": "Deep below the surface of a black ocean, a strange looking fish that lives at such depths swims to the right of a small yellow submarine. Exactly four pale jellyfish float above them, and an old anchor lies on the sea floor.",
+   "phrase": "a strange looking fish",
+   "default": "Goblinfish",
+   "draws": [
+    {
+     "semantic seed": 12,
+     "default excluded": false,
+     "answer": "Goblin shark",
+     "ids": [
+      38,
+      47061,
+      43792
+     ],
+     "log chance": -3.402,
+     "same tokens when repeated": true,
+     "falls back to the plain prompt": false,
+     "tokens of the prompt unchanged": true,
+     "text": "Deep below the surface of a black ocean, a strange looking fish, Goblin shark, that lives at such depths swims to the right of a small yellow submarine. Exactly four pale jellyfish float above them, and an old anchor lies on the sea floor.",
+     "change of the rows before the choice": 0.0,
+     "change of the rows behind the choice": 0.10321
+    },
+    {
+     "semantic seed": 13,
+     "default excluded": true,
+     "answer": "Giant Deep-Sea Lanternfish",
+     "ids": [
+      38,
+      5372,
+      18183,
+      12,
+      59161,
+      67492,
+      18170
+     ],
+     "log chance": -11.912,
+     "same tokens when repeated": true,
+     "falls back to the plain prompt": false,
+     "tokens of the prompt unchanged": true,
+     "text": "Deep below the surface of a black ocean, a strange looking fish, Giant Deep-Sea Lanternfish, that lives at such depths swims to the right of a small yellow submarine. Exactly four pale jellyfish float above them, and an old anchor lies on the sea floor.",
+     "change of the rows before the choice": 0.0,
+     "change of the rows behind the choice": 0.14208
+    },
+    {
+     "semantic seed": 14,
+     "default excluded": false,
+     "answer": "Barreleye fish",
+     "ids": [
+      3428,
+      265,
+      3179,
+      68,
+      7640
+     ],
+     "log chance": -3.496,
+     "same tokens when repeated": true,
+     "falls back to the plain prompt": false,
+     "tokens of the prompt unchanged": true,
+     "text": "Deep below the surface of a black ocean, a strange looking fish, Barreleye fish, that lives at such depths swims to the right of a small yellow submarine. Exactly four pale jellyfish float above them, and an old anchor lies on the sea floor.",
+     "change of the rows before the choice": 0.0,
+     "change of the rows behind the choice": 0.1486
+    }
+   ],
+   "all seeds": {
+    "ordinary, with the picture": [
+     "Gillbrenneria",
+     "Abyssal glowfin",
+     "Abyssocetus",
+     "Glowfish",
+     "Blackfish",
+     "Anglerfish",
+     "Golfinho",
+     "Ventralis",
+     "Unknown",
+     "Golferfish",
+     "Gadus morhua",
+     "Anglerfish",
+     "Goblin fish",
+     "Glowfish",
+     "Glowing eel",
+     "Bioluminescent Anglerfish"
+    ],
+    "this path": [
+     "Deepsea anglerfish",
+     "Abyssal Gurnard",
+     "Abyssocetus",
+     "Blackfish",
+     "Blackfish",
+     "Viperfish",
+     "Barbarnaclefish",
+     "Vampirefish",
+     "Lanternfish",
+     "Viperfish",
+     "Deepsea anglerfish",
+     "Vampire fish",
+     "Ganoid fish",
+     "Giant Deep-Sea Lanternfish",
+     "Barreleye fish",
+     "Blackmouth Basslet"
+    ],
+    "this path, without the picture": [
+     "Blenny",
+     "Frogfish",
+     "Aristochromis mariae",
+     "Goliath Tiger Shark",
+     "Goblin Shark",
+     "Frilled shark",
+     "Gurglefin",
+     "Vampire Squid",
+     "Lanternfish",
+     "Goblin shark",
+     "Anglerfish",
+     "Tremblefish",
+     "Lanternfish",
+     "Goblin Shark",
+     "Lionfish",
+     "Bobbitworm"
+    ]
+   }
+  }
+ },
+ "seconds": {
+  "stored rows, once for the model": 0.1256,
+  "default, first use": [
+   2.2375,
+   0.1335,
+   0.1313,
+   0.25,
+   0.1303
+  ],
+  "choice, first use": [
+   0.2239,
+   0.1769,
+   0.169,
+   0.1205,
+   0.1849,
+   0.097,
+   0.2494,
+   0.1523,
+   0.1956,
+   0.1949,
+   0.2821,
+   0.2376,
+   0.1227,
+   0.3269,
+   0.2304
+  ],
+  "choice, the rows and the default kept": [
+   0.1571,
+   0.1796,
+   0.1598,
+   0.1058,
+   0.1463,
+   0.0701,
+   0.2026,
+   0.1503,
+   0.201,
+   0.1846,
+   0.2864,
+   0.2423,
+   0.1533,
+   0.342,
+   0.2587
+  ],
+  "choice kept": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "text pass, plain": [
+   0.0592,
+   0.0516,
+   0.0355,
+   0.0496,
+   0.036
+  ],
+  "text pass, expanded": [
+   0.0394,
+   0.0498,
+   0.0381,
+   0.0351,
+   0.0429,
+   0.0376,
+   0.0352,
+   0.055,
+   0.0434,
+   0.0388,
+   0.0434,
+   0.0346,
+   0.0386,
+   0.0547,
+   0.0422
+  ]
+ }
+}

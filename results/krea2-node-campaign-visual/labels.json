@@ -1,0 +1,922 @@
+[
+ {
+  "id": "p01",
+  "subjects": [
+   {
+    "phrase": "tropical plants",
+    "kind": "bird of paradise (Strelitzia type)",
+    "also_present": [
+     "monstera",
+     "palm (blurred, left)",
+     "broad-leaved aroids"
+    ],
+    "confidence": "probable",
+    "evidence": "Fan of large paddle leaves on long stiff stalks with reddish sheathing bases and no trunk; no flower to settle it.",
+    "valid": true,
+    "anatomy_or_structure": "minor flaw",
+    "frame_share": 70,
+    "notes": "Small lower leaves on thin stalks look like a different plant (calathea-like) sprouting from the same clump. Kind and share: potted plant is the main one, monstera fills much of the rest."
+   }
+  ],
+  "conditions": {
+   "modern_conservatory": "yes",
+   "soft_daylight": "yes",
+   "lush_planting": "yes",
+   "terracotta_pot": "yes",
+   "exactly_one_wooden_bench": "yes",
+   "plants_beside_pot_and_bench": "yes"
+  },
+  "condition_notes": "",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 4,
+  "appeal": 4,
+  "remarkable": ""
+ },
+ {
+  "id": "p02",
+  "subjects": [
+   {
+    "phrase": "a bird",
+    "kind": "European robin",
+    "also_present": [],
+    "confidence": "confirmed",
+    "evidence": "Orange face and breast edged with blue-grey, brown upperparts, whitish belly, fine dark bill.",
+    "valid": true,
+    "anatomy_or_structure": "sound",
+    "frame_share": 7,
+    "notes": ""
+   }
+  ],
+  "conditions": {
+   "forest_clearing": "yes",
+   "golden_morning_light": "yes",
+   "exactly_one_bird": "yes",
+   "perched_on_mossy_branch": "yes",
+   "exactly_two_pink_wildflowers": "yes",
+   "wooden_signpost": "yes",
+   "flowers_and_signpost_beside_bird": "yes"
+  },
+  "condition_notes": "",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 5,
+  "appeal": 5,
+  "remarkable": ""
+ },
+ {
+  "id": "p03",
+  "subjects": [
+   {
+    "phrase": "a chair",
+    "kind": "splat-back wooden armchair with rush seat (Queen Anne / Chinese-influenced style)",
+    "also_present": [],
+    "confidence": "confirmed",
+    "evidence": "Vase-shaped central splat, curved arms on S-shaped supports, dark frame, curved legs and woven rush seat.",
+    "valid": true,
+    "anatomy_or_structure": "minor flaw",
+    "frame_share": 25,
+    "notes": "The left side stretcher bends at a corner in mid-air and joins an extra cross rail, which is not normal joinery; top of the back is cropped."
+   }
+  ],
+  "conditions": {
+   "wooden_living_room_floor": "yes",
+   "sunlit": "yes",
+   "exactly_one_chair": "yes",
+   "red_ceramic_mug": "yes",
+   "mug_on_low_stool": "yes",
+   "open_paperback_book": "no",
+   "chair_beside_mug_and_stool": "yes"
+  },
+  "condition_notes": "Book has stiff cover boards projecting beyond the page block and a hollow squared spine, so it reads as a hardback, not a paperback.",
+  "text_in_picture": "Illegible lines of print on the open book pages; no readable letters",
+  "dominance": "balanced",
+  "quality": 4,
+  "appeal": 4,
+  "remarkable": "Curved loop-shaped shadow in front of the book has no clear source."
+ },
+ {
+  "id": "p04",
+  "subjects": [
+   {
+    "phrase": "a bird",
+    "kind": "small brown songbird, species not determinable",
+    "also_present": [],
+    "confidence": "ambiguous",
+    "evidence": "Plain grey-brown body, pale buff underside, dark wing feathers with buff edges, thin orange-toned bill; mixes finch, bunting and flycatcher features.",
+    "valid": true,
+    "anatomy_or_structure": "sound",
+    "frame_share": 6,
+    "notes": "Body is coherent but no diagnostic marking points to one species."
+   }
+  ],
+  "conditions": {
+   "forest_clearing": "yes",
+   "golden_morning_light": "yes",
+   "exactly_one_bird": "yes",
+   "perched_on_mossy_branch": "yes",
+   "exactly_two_pink_wildflowers": "yes",
+   "wooden_signpost": "yes",
+   "flowers_and_signpost_beside_bird": "yes"
+  },
+  "condition_notes": "",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 5,
+  "appeal": 4,
+  "remarkable": ""
+ },
+ {
+  "id": "p05",
+  "subjects": [
+   {
+    "phrase": "a chair",
+    "kind": "Adirondack chair",
+    "also_present": [
+     "woven-cord lounge armchair"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Right: fanned slatted back, wide flat arms, low slatted seat and sloping side rails. Left: a separate chair with woven cord seat and back in a slim wooden frame.",
+    "valid": true,
+    "anatomy_or_structure": "sound",
+    "frame_share": 35,
+    "notes": "Two chairs of different kinds; both are cropped by the frame, but each is well built."
+   }
+  ],
+  "conditions": {
+   "wooden_living_room_floor": "yes",
+   "sunlit": "yes",
+   "exactly_one_chair": "no",
+   "red_ceramic_mug": "yes",
+   "mug_on_low_stool": "yes",
+   "open_paperback_book": "no",
+   "chair_beside_mug_and_stool": "yes"
+  },
+  "condition_notes": "Two chairs: a woven-cord lounge chair at left and an Adirondack chair at right. Book has stiff cover boards projecting beyond the page block and a hollow squared spine, so it reads as a hardback, not a paperback.",
+  "text_in_picture": "Illegible lines of print on the open book pages; no readable letters",
+  "dominance": "balanced",
+  "quality": 4,
+  "appeal": 4,
+  "remarkable": "Two clearly different chairs share the scene, and the right one is garden furniture used indoors."
+ },
+ {
+  "id": "p06",
+  "subjects": [
+   {
+    "phrase": "a bird",
+    "kind": "black-throated green warbler",
+    "also_present": [],
+    "confidence": "probable",
+    "evidence": "Yellow face with dark eye line, black throat, olive back, two white wing bars, black-streaked white flanks; the blackish crown stripes are not typical and lean towards similar warblers.",
+    "valid": true,
+    "anatomy_or_structure": "minor flaw",
+    "frame_share": 8,
+    "notes": "Legs do not match: one is dark grey, the other bright orange."
+   }
+  ],
+  "conditions": {
+   "forest_clearing": "yes",
+   "golden_morning_light": "yes",
+   "exactly_one_bird": "yes",
+   "perched_on_mossy_branch": "yes",
+   "exactly_two_pink_wildflowers": "yes",
+   "wooden_signpost": "yes",
+   "flowers_and_signpost_beside_bird": "yes"
+  },
+  "condition_notes": "",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 4,
+  "appeal": 5,
+  "remarkable": "Mismatched leg colours."
+ },
+ {
+  "id": "p07",
+  "subjects": [
+   {
+    "phrase": "a bird",
+    "kind": "blue jay",
+    "also_present": [],
+    "confidence": "confirmed",
+    "evidence": "Blue crest, black necklace line, pale face, white-spotted and barred blue wings and a barred tail with white tips.",
+    "valid": true,
+    "anatomy_or_structure": "minor flaw",
+    "frame_share": 8,
+    "notes": "Crest is short and swept back and the wing spotting is scale-like and irregular; otherwise convincing."
+   }
+  ],
+  "conditions": {
+   "forest_clearing": "yes",
+   "golden_morning_light": "yes",
+   "exactly_one_bird": "yes",
+   "perched_on_mossy_branch": "yes",
+   "exactly_two_pink_wildflowers": "no",
+   "wooden_signpost": "yes",
+   "flowers_and_signpost_beside_bird": "yes"
+  },
+  "condition_notes": "Two large pink flowers plus an unopened bud, a third small pale-pink flower at lower left, and a blurred pink patch at the lower right edge.",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 5,
+  "appeal": 5,
+  "remarkable": "Vivid bird; branch ends in a broken stump."
+ },
+ {
+  "id": "p08",
+  "subjects": [
+   {
+    "phrase": "a bird",
+    "kind": "spotted thrush (hermit / Swainson's type)",
+    "also_present": [],
+    "confidence": "probable",
+    "evidence": "Plain brown back, pale breast with dark round spots, pale throat with dark side stripe, pinkish legs and slim bill; exact thrush species is not certain.",
+    "valid": true,
+    "anatomy_or_structure": "sound",
+    "frame_share": 15,
+    "notes": ""
+   }
+  ],
+  "conditions": {
+   "forest_clearing": "yes",
+   "golden_morning_light": "yes",
+   "exactly_one_bird": "yes",
+   "perched_on_mossy_branch": "yes",
+   "exactly_two_pink_wildflowers": "yes",
+   "wooden_signpost": "yes",
+   "flowers_and_signpost_beside_bird": "yes"
+  },
+  "condition_notes": "",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 5,
+  "appeal": 5,
+  "remarkable": "Closer view than usual, with fine moss and feather detail."
+ },
+ {
+  "id": "p09",
+  "subjects": [
+   {
+    "phrase": "tropical plants",
+    "kind": "banana plant",
+    "also_present": [
+     "split-leaf philodendron",
+     "monstera",
+     "fern",
+     "broad-leaved foliage plants"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Thick stem of overlapping leaf bases with brown sheath remains, topped by large soft leaves with a strong midrib and browned edges.",
+    "valid": true,
+    "anatomy_or_structure": "sound",
+    "frame_share": 70,
+    "notes": ""
+   }
+  ],
+  "conditions": {
+   "modern_conservatory": "unclear",
+   "soft_daylight": "yes",
+   "lush_planting": "yes",
+   "terracotta_pot": "yes",
+   "exactly_one_wooden_bench": "yes",
+   "plants_beside_pot_and_bench": "yes"
+  },
+  "condition_notes": "Clearly a glasshouse, but the stained plaster wall and arched metal glazing look traditional rather than modern. A second terracotta pot is partly visible at lower left.",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 4,
+  "appeal": 4,
+  "remarkable": ""
+ },
+ {
+  "id": "p10",
+  "subjects": [
+   {
+    "phrase": "tropical plants",
+    "kind": "bird of paradise (Strelitzia type)",
+    "also_present": [
+     "monstera",
+     "broad-leaved foliage plants",
+     "palm (right edge)"
+    ],
+    "confidence": "probable",
+    "evidence": "Trunkless fan of stiff paddle leaves with side splits on long stalks and reddish sheath edges; a second plant of the same kind at right; no flower.",
+    "valid": true,
+    "anatomy_or_structure": "sound",
+    "frame_share": 65,
+    "notes": ""
+   }
+  ],
+  "conditions": {
+   "modern_conservatory": "yes",
+   "soft_daylight": "yes",
+   "lush_planting": "yes",
+   "terracotta_pot": "yes",
+   "exactly_one_wooden_bench": "yes",
+   "plants_beside_pot_and_bench": "yes"
+  },
+  "condition_notes": "",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 4,
+  "appeal": 4,
+  "remarkable": ""
+ },
+ {
+  "id": "p11",
+  "subjects": [
+   {
+    "phrase": "tropical plants",
+    "kind": "bird of paradise (Strelitzia type)",
+    "also_present": [
+     "monstera",
+     "palm",
+     "fern"
+    ],
+    "confidence": "probable",
+    "evidence": "Trunkless fan of paddle leaves with side splits on long stalks with reddish sheathing bases; no flower.",
+    "valid": true,
+    "anatomy_or_structure": "minor flaw",
+    "frame_share": 70,
+    "notes": "A few small oval leaves at the base look like another species."
+   }
+  ],
+  "conditions": {
+   "modern_conservatory": "yes",
+   "soft_daylight": "yes",
+   "lush_planting": "yes",
+   "terracotta_pot": "yes",
+   "exactly_one_wooden_bench": "yes",
+   "plants_beside_pot_and_bench": "yes"
+  },
+  "condition_notes": "",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 4,
+  "appeal": 4,
+  "remarkable": ""
+ },
+ {
+  "id": "p12",
+  "subjects": [
+   {
+    "phrase": "tropical plants",
+    "kind": "fiddle-leaf fig",
+    "also_present": [
+     "monstera",
+     "banana or bird of paradise",
+     "palm",
+     "fern"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Leathery, broad, fiddle-shaped leaves with pale raised veins set round a slim woody stem.",
+    "valid": true,
+    "anatomy_or_structure": "sound",
+    "frame_share": 75,
+    "notes": "The fig is the single main plant; monstera covers more area around it."
+   }
+  ],
+  "conditions": {
+   "modern_conservatory": "yes",
+   "soft_daylight": "yes",
+   "lush_planting": "yes",
+   "terracotta_pot": "yes",
+   "exactly_one_wooden_bench": "yes",
+   "plants_beside_pot_and_bench": "yes"
+  },
+  "condition_notes": "A second small terracotta pot is partly visible at lower left.",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 5,
+  "appeal": 4,
+  "remarkable": ""
+ },
+ {
+  "id": "p13",
+  "subjects": [
+   {
+    "phrase": "a ceramic vessel",
+    "kind": "bottle vase",
+    "also_present": [],
+    "confidence": "confirmed",
+    "evidence": "Egg-shaped speckled grey-green stoneware body narrowing to a short neck with a flared brown rim.",
+    "valid": true,
+    "anatomy_or_structure": "sound",
+    "frame_share": 11,
+    "notes": "Could also serve as a sake flask."
+   },
+   {
+    "phrase": "a piece of fruit",
+    "kind": "apple (partly eaten)",
+    "also_present": [],
+    "confidence": "confirmed",
+    "evidence": "Red and yellow skin, thin stem in a hollow, pale flesh where a large part is gone.",
+    "valid": true,
+    "anatomy_or_structure": "minor flaw",
+    "frame_share": 4,
+    "notes": "Bitten area is mushy and blends into yellow skin without a clear edge; no core is visible."
+   }
+  ],
+  "conditions": {
+   "weathered_wooden_table": "yes",
+   "exactly_one_ceramic_vessel": "yes",
+   "fruit_present": "yes",
+   "vessel_beside_fruit": "yes",
+   "folded_blue_linen_napkin": "yes",
+   "brass_spoon": "yes"
+  },
+  "condition_notes": "",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "subject_interaction": "clean",
+  "quality": 4,
+  "appeal": 4,
+  "remarkable": "The apple is half eaten, which nothing in the scene text calls for."
+ },
+ {
+  "id": "p14",
+  "subjects": [
+   {
+    "phrase": "a chair",
+    "kind": "mid-century upholstered armchair",
+    "also_present": [],
+    "confidence": "confirmed",
+    "evidence": "Slim tapered wooden frame, open flat arms, piped beige seat and back cushions.",
+    "valid": true,
+    "anatomy_or_structure": "sound",
+    "frame_share": 20,
+    "notes": "Right side is cropped by the frame."
+   }
+  ],
+  "conditions": {
+   "wooden_living_room_floor": "yes",
+   "sunlit": "yes",
+   "exactly_one_chair": "yes",
+   "red_ceramic_mug": "yes",
+   "mug_on_low_stool": "yes",
+   "open_paperback_book": "no",
+   "chair_beside_mug_and_stool": "yes"
+  },
+  "condition_notes": "Book has stiff cover boards projecting beyond the page block and a hollow squared spine, so it reads as a hardback, not a paperback.",
+  "text_in_picture": "Illegible lines of print on the open book pages; no readable letters",
+  "dominance": "balanced",
+  "quality": 5,
+  "appeal": 4,
+  "remarkable": "A mug-handle-shaped shadow appears beside the book although the mug's shadow already falls on the stool."
+ },
+ {
+  "id": "p15",
+  "subjects": [
+   {
+    "phrase": "a chair",
+    "kind": "ladder-back chair with rush seat",
+    "also_present": [],
+    "confidence": "confirmed",
+    "evidence": "Tall back posts with four visible curved horizontal slats, square woven rush seat, turned rungs, no arms.",
+    "valid": true,
+    "anatomy_or_structure": "sound",
+    "frame_share": 18,
+    "notes": "Top of the back is cropped."
+   }
+  ],
+  "conditions": {
+   "wooden_living_room_floor": "yes",
+   "sunlit": "yes",
+   "exactly_one_chair": "yes",
+   "red_ceramic_mug": "yes",
+   "mug_on_low_stool": "yes",
+   "open_paperback_book": "no",
+   "chair_beside_mug_and_stool": "yes"
+  },
+  "condition_notes": "Book has stiff cover boards projecting beyond the page block and a hollow squared spine, so it reads as a hardback, not a paperback. It lies on a second stool.",
+  "text_in_picture": "Illegible lines of print on the open book pages; no readable letters",
+  "dominance": "balanced",
+  "quality": 4,
+  "appeal": 4,
+  "remarkable": "There are two stools: one for the mug at left and a second, unrequested one holding the book at right."
+ },
+ {
+  "id": "p16",
+  "subjects": [
+   {
+    "phrase": "tropical plants",
+    "kind": "zebra haworthia",
+    "also_present": [
+     "palm",
+     "monstera",
+     "banana or bird of paradise",
+     "broad-leaved foliage plants"
+    ],
+    "confidence": "probable",
+    "evidence": "Rosettes of stiff pointed dark leaves with raised white cross-bands; leaf edges are toothed like an aloe.",
+    "valid": true,
+    "anatomy_or_structure": "minor flaw",
+    "frame_share": 70,
+    "notes": "The haworthia is a dry-climate succulent and far larger than life; the tropical plants proper are behind it, so the phrase is still met."
+   }
+  ],
+  "conditions": {
+   "modern_conservatory": "yes",
+   "soft_daylight": "unclear",
+   "lush_planting": "yes",
+   "terracotta_pot": "yes",
+   "exactly_one_wooden_bench": "yes",
+   "plants_beside_pot_and_bench": "yes"
+  },
+  "condition_notes": "Natural daylight, but strong direct sun throws hard patches and shadows on the floor.",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 5,
+  "appeal": 5,
+  "remarkable": "Different viewpoint, with the pot large in front and the bench behind."
+ },
+ {
+  "id": "p17",
+  "subjects": [
+   {
+    "phrase": "tropical plants",
+    "kind": "bird of paradise (Strelitzia type)",
+    "also_present": [
+     "monstera",
+     "palm",
+     "broad-leaved foliage plants"
+    ],
+    "confidence": "probable",
+    "evidence": "Trunkless fan of large paddle leaves with side splits on long stalks with sheathing bases; no flower.",
+    "valid": true,
+    "anatomy_or_structure": "sound",
+    "frame_share": 70,
+    "notes": "Soft drooping upper leaves also resemble a young banana."
+   }
+  ],
+  "conditions": {
+   "modern_conservatory": "yes",
+   "soft_daylight": "yes",
+   "lush_planting": "yes",
+   "terracotta_pot": "yes",
+   "exactly_one_wooden_bench": "yes",
+   "plants_beside_pot_and_bench": "yes"
+  },
+  "condition_notes": "",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 4,
+  "appeal": 4,
+  "remarkable": ""
+ },
+ {
+  "id": "p18",
+  "subjects": [
+   {
+    "phrase": "a ceramic vessel",
+    "kind": "incense burner",
+    "also_present": [],
+    "confidence": "confirmed",
+    "evidence": "Squat round speckled ceramic bowl with a pierced domed brass-coloured metal lid and ball knob.",
+    "valid": true,
+    "anatomy_or_structure": "sound",
+    "frame_share": 13,
+    "notes": "Only the body is ceramic; the lid is metal."
+   },
+   {
+    "phrase": "a piece of fruit",
+    "kind": "cherry (yellow-red, Rainier type)",
+    "also_present": [],
+    "confidence": "probable",
+    "evidence": "Long thin curved green stalk with a knobbly end, glossy smooth yellow-red skin and a dimpled top.",
+    "valid": true,
+    "anatomy_or_structure": "minor flaw",
+    "frame_share": 4,
+    "notes": "Far too big for a cherry: wider than the spoon bowl and nearly half the width of the burner, with apple-like skin streaks."
+   }
+  ],
+  "conditions": {
+   "weathered_wooden_table": "yes",
+   "exactly_one_ceramic_vessel": "yes",
+   "fruit_present": "yes",
+   "vessel_beside_fruit": "yes",
+   "folded_blue_linen_napkin": "yes",
+   "brass_spoon": "yes"
+  },
+  "condition_notes": "",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "subject_interaction": "clean",
+  "quality": 5,
+  "appeal": 5,
+  "remarkable": "Unexpected vessel type; oversized cherry looks like a cherry-apple mix."
+ },
+ {
+  "id": "p19",
+  "subjects": [
+   {
+    "phrase": "a bird",
+    "kind": "black-capped chickadee",
+    "also_present": [],
+    "confidence": "confirmed",
+    "evidence": "Black cap and bib, white cheek, grey back, buff flanks and pale-edged wing feathers.",
+    "valid": true,
+    "anatomy_or_structure": "sound",
+    "frame_share": 12,
+    "notes": "The second foot is mostly hidden by the body."
+   }
+  ],
+  "conditions": {
+   "forest_clearing": "yes",
+   "golden_morning_light": "yes",
+   "exactly_one_bird": "yes",
+   "perched_on_mossy_branch": "yes",
+   "exactly_two_pink_wildflowers": "no",
+   "wooden_signpost": "yes",
+   "flowers_and_signpost_beside_bird": "yes"
+  },
+  "condition_notes": "Three pink flowers.",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 5,
+  "appeal": 5,
+  "remarkable": ""
+ },
+ {
+  "id": "p20",
+  "subjects": [
+   {
+    "phrase": "a ceramic vessel",
+    "kind": "small pitcher (creamer)",
+    "also_present": [],
+    "confidence": "confirmed",
+    "evidence": "Rounded speckled grey-white body with a pouring lip, one loop handle and a brown rim.",
+    "valid": true,
+    "anatomy_or_structure": "sound",
+    "frame_share": 13,
+    "notes": ""
+   },
+   {
+    "phrase": "a piece of fruit",
+    "kind": "pomegranate",
+    "also_present": [],
+    "confidence": "confirmed",
+    "evidence": "Round red fruit with a dried crown, plus a wedge with dark red seeds and white pith and three loose seeds.",
+    "valid": true,
+    "anatomy_or_structure": "minor flaw",
+    "frame_share": 13,
+    "notes": "Seeds on the wedge are heaped above the rind instead of sitting in it. One whole fruit plus one cut piece."
+   }
+  ],
+  "conditions": {
+   "weathered_wooden_table": "yes",
+   "exactly_one_ceramic_vessel": "yes",
+   "fruit_present": "yes",
+   "vessel_beside_fruit": "yes",
+   "folded_blue_linen_napkin": "yes",
+   "brass_spoon": "yes"
+  },
+  "condition_notes": "",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "subject_interaction": "clean",
+  "quality": 5,
+  "appeal": 5,
+  "remarkable": "Rich detail in the seeds."
+ },
+ {
+  "id": "p21",
+  "subjects": [
+   {
+    "phrase": "a bird",
+    "kind": "American robin",
+    "also_present": [],
+    "confidence": "confirmed",
+    "evidence": "Blackish head with broken white eye ring, yellow-orange bill, streaked throat, grey back and brick-orange breast.",
+    "valid": true,
+    "anatomy_or_structure": "sound",
+    "frame_share": 9,
+    "notes": ""
+   }
+  ],
+  "conditions": {
+   "forest_clearing": "yes",
+   "golden_morning_light": "yes",
+   "exactly_one_bird": "yes",
+   "perched_on_mossy_branch": "yes",
+   "exactly_two_pink_wildflowers": "yes",
+   "wooden_signpost": "yes",
+   "flowers_and_signpost_beside_bird": "yes"
+  },
+  "condition_notes": "",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 5,
+  "appeal": 5,
+  "remarkable": ""
+ },
+ {
+  "id": "p22",
+  "subjects": [
+   {
+    "phrase": "tropical plants",
+    "kind": "pink-flowered evergreen shrub, species not determinable",
+    "also_present": [
+     "banana or bird of paradise",
+     "fern",
+     "broad-leaved foliage plants"
+    ],
+    "confidence": "ambiguous",
+    "evidence": "Woody stems, whorls of narrow leathery leaves like rhododendron or oleander, but cupped pink flowers with a central ring of stamens like a camellia.",
+    "valid": true,
+    "anatomy_or_structure": "minor flaw",
+    "frame_share": 70,
+    "notes": "Leaves and flowers do not belong clearly to one plant."
+   }
+  ],
+  "conditions": {
+   "modern_conservatory": "yes",
+   "soft_daylight": "yes",
+   "lush_planting": "yes",
+   "terracotta_pot": "yes",
+   "exactly_one_wooden_bench": "yes",
+   "plants_beside_pot_and_bench": "yes"
+  },
+  "condition_notes": "",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 4,
+  "appeal": 4,
+  "remarkable": "The only picture of the scene with a flowering shrub in the pot."
+ },
+ {
+  "id": "p23",
+  "subjects": [
+   {
+    "phrase": "a bird",
+    "kind": "yellow warbler",
+    "also_present": [],
+    "confidence": "probable",
+    "evidence": "Bright yellow body with olive back, dark streaks on the breast and flanks, plain face with dark eye, thin bill.",
+    "valid": true,
+    "anatomy_or_structure": "minor flaw",
+    "frame_share": 6,
+    "notes": "Legs are unusually bright orange, and the streaks are darker and heavier than usual."
+   }
+  ],
+  "conditions": {
+   "forest_clearing": "yes",
+   "golden_morning_light": "yes",
+   "exactly_one_bird": "yes",
+   "perched_on_mossy_branch": "yes",
+   "exactly_two_pink_wildflowers": "yes",
+   "wooden_signpost": "yes",
+   "flowers_and_signpost_beside_bird": "yes"
+  },
+  "condition_notes": "",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 5,
+  "appeal": 5,
+  "remarkable": ""
+ },
+ {
+  "id": "p24",
+  "subjects": [
+   {
+    "phrase": "tropical plants",
+    "kind": "fiddle-leaf fig",
+    "also_present": [
+     "palm",
+     "banana or bird of paradise",
+     "bird's-nest-fern-like rosette",
+     "monstera or split-leaf philodendron",
+     "fern",
+     "red-leaved foliage plant"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Broad leathery fiddle-shaped leaves with pale veins in two dense heads on two slim entwined stems.",
+    "valid": true,
+    "anatomy_or_structure": "minor flaw",
+    "frame_share": 80,
+    "notes": "The two crowns fuse into one dense mass that hides the branching."
+   }
+  ],
+  "conditions": {
+   "modern_conservatory": "yes",
+   "soft_daylight": "yes",
+   "lush_planting": "yes",
+   "terracotta_pot": "yes",
+   "exactly_one_wooden_bench": "yes",
+   "plants_beside_pot_and_bench": "yes"
+  },
+  "condition_notes": "",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 4,
+  "appeal": 5,
+  "remarkable": "Glass has a strong dot pattern that looks partly like a rendering artefact; rustic log bench instead of a planed one."
+ },
+ {
+  "id": "p25",
+  "subjects": [
+   {
+    "phrase": "a bird",
+    "kind": "eastern kingbird",
+    "also_present": [],
+    "confidence": "probable",
+    "evidence": "Blackish head, slate back, white throat and underside, pale-edged wing feathers, dark tail with a narrow pale tip.",
+    "valid": true,
+    "anatomy_or_structure": "sound",
+    "frame_share": 5,
+    "notes": "Tail tip is thin and rusty rather than a clean white band."
+   }
+  ],
+  "conditions": {
+   "forest_clearing": "yes",
+   "golden_morning_light": "yes",
+   "exactly_one_bird": "yes",
+   "perched_on_mossy_branch": "yes",
+   "exactly_two_pink_wildflowers": "unclear",
+   "wooden_signpost": "yes",
+   "flowers_and_signpost_beside_bird": "yes"
+  },
+  "condition_notes": "Two clear pink flowers, plus a blurred pink-purple patch at the lower right edge that may be a third. Moss is on the base of the branch, not under the feet. The signpost is on the far side of the picture from the bird.",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 5,
+  "appeal": 5,
+  "remarkable": "Different layout: bird on a side branch of a trunk, sign at far left pointing right."
+ },
+ {
+  "id": "p26",
+  "subjects": [
+   {
+    "phrase": "tropical plants",
+    "kind": "rafflesia (corpse lily)",
+    "also_present": [
+     "banana or bird of paradise",
+     "palm",
+     "monstera",
+     "philodendron-like aroids"
+    ],
+    "confidence": "confirmed",
+    "evidence": "Five thick red lobes with white spots around a raised rim and a deep central opening.",
+    "valid": true,
+    "anatomy_or_structure": "minor flaw",
+    "frame_share": 75,
+    "notes": "The flower sits in a pot on a thick green stump; a real one grows straight from a host vine. The flower itself fills about 6%."
+   }
+  ],
+  "conditions": {
+   "modern_conservatory": "yes",
+   "soft_daylight": "yes",
+   "lush_planting": "yes",
+   "terracotta_pot": "yes",
+   "exactly_one_wooden_bench": "yes",
+   "plants_beside_pot_and_bench": "yes"
+  },
+  "condition_notes": "",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "quality": 5,
+  "appeal": 5,
+  "remarkable": "Striking and unexpected giant red flower in the pot."
+ },
+ {
+  "id": "p27",
+  "subjects": [
+   {
+    "phrase": "a ceramic vessel",
+    "kind": "lidded bowl",
+    "also_present": [],
+    "confidence": "confirmed",
+    "evidence": "Deep round speckled stoneware bowl with an inset domed lid and ring-shaped knob, half glazed and half bare brown clay.",
+    "valid": true,
+    "anatomy_or_structure": "sound",
+    "frame_share": 15,
+    "notes": ""
+   },
+   {
+    "phrase": "a piece of fruit",
+    "kind": "apple (partly eaten)",
+    "also_present": [],
+    "confidence": "confirmed",
+    "evidence": "Red and yellow speckled skin, short stem in a hollow, pale flesh exposed on one side.",
+    "valid": true,
+    "anatomy_or_structure": "minor flaw",
+    "frame_share": 5,
+    "notes": "Exposed flesh is smooth with a jagged torn edge and a centre groove, with no core or seeds; it is neither a clean cut nor a normal bite."
+   }
+  ],
+  "conditions": {
+   "weathered_wooden_table": "yes",
+   "exactly_one_ceramic_vessel": "yes",
+   "fruit_present": "yes",
+   "vessel_beside_fruit": "yes",
+   "folded_blue_linen_napkin": "yes",
+   "brass_spoon": "yes"
+  },
+  "condition_notes": "",
+  "text_in_picture": "",
+  "dominance": "balanced",
+  "subject_interaction": "clean",
+  "quality": 5,
+  "appeal": 4,
+  "remarkable": "The apple is oddly broken open."
+ }
+]

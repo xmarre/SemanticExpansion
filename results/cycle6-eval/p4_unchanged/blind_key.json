@@ -1,0 +1,317 @@
+[
+  {
+    "pid": 3,
+    "kind": "open",
+    "phrase": "a classic hat",
+    "prompt": "A photograph of a sunlit coatroom bench. Resting on the oak slats is a classic hat, next to exactly one leather satchel. An elderly woman in a wool scarf checks the mirror behind.",
+    "seed": 3,
+    "diff_seed": 4403,
+    "arm": "UNCH",
+    "answer": "Boonet",
+    "ids": [
+      1233,
+      68686
+    ],
+    "blind_id": "u_00",
+    "seconds": 4.488,
+    "expanded_text": "A photograph of a sunlit coatroom bench. Resting on the oak slats is a classic hat, Boonet, next to exactly one leather satchel. An elderly woman in a wool scarf checks the mirror behind."
+  },
+  {
+    "pid": 7,
+    "kind": "open",
+    "phrase": "a historic bridge",
+    "prompt": "A photograph of a misty river valley at sunrise. Spanning the water is a historic bridge, above exactly two moored wooden rowboats. A cyclist in a red coat pauses on the stone bank.",
+    "seed": 2,
+    "diff_seed": 4802,
+    "arm": "UNCH",
+    "answer": "Drawbridge",
+    "ids": [
+      8137,
+      13709
+    ],
+    "blind_id": "u_01",
+    "seconds": 4.547,
+    "expanded_text": "A photograph of a misty river valley at sunrise. Spanning the water is a historic bridge, Drawbridge, above exactly two moored wooden rowboats. A cyclist in a red coat pauses on the stone bank."
+  },
+  {
+    "pid": 7,
+    "kind": "open",
+    "phrase": "a historic bridge",
+    "prompt": "A photograph of a misty river valley at sunrise. Spanning the water is a historic bridge, above exactly two moored wooden rowboats. A cyclist in a red coat pauses on the stone bank.",
+    "seed": 0,
+    "diff_seed": 4800,
+    "arm": "UNCH",
+    "answer": "Stone arch bridge",
+    "ids": [
+      45860,
+      5325,
+      14164
+    ],
+    "blind_id": "u_02",
+    "seconds": 4.557,
+    "expanded_text": "A photograph of a misty river valley at sunrise. Spanning the water is a historic bridge, Stone arch bridge, above exactly two moored wooden rowboats. A cyclist in a red coat pauses on the stone bank."
+  },
+  {
+    "pid": 8,
+    "kind": "restrictive",
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "prompt": "A photograph of an empty concert stage before rehearsal. Resting on a velvet chair is a stringed instrument with four strings played with a bow, beside exactly one brass music stand. Stage lights glow softly above.",
+    "seed": 6,
+    "diff_seed": 4906,
+    "arm": "UNCH",
+    "answer": "Lute",
+    "ids": [
+      43,
+      1070
+    ],
+    "blind_id": "u_03",
+    "seconds": 4.682,
+    "expanded_text": "A photograph of an empty concert stage before rehearsal. Resting on a velvet chair is a stringed instrument with four strings played with a bow, Lute, beside exactly one brass music stand. Stage lights glow softly above."
+  },
+  {
+    "pid": 3,
+    "kind": "open",
+    "phrase": "a classic hat",
+    "prompt": "A photograph of a sunlit coatroom bench. Resting on the oak slats is a classic hat, next to exactly one leather satchel. An elderly woman in a wool scarf checks the mirror behind.",
+    "seed": 1,
+    "diff_seed": 4401,
+    "arm": "UNCH",
+    "answer": "Fedora",
+    "ids": [
+      91787,
+      6215
+    ],
+    "blind_id": "u_04",
+    "seconds": 4.436,
+    "expanded_text": "A photograph of a sunlit coatroom bench. Resting on the oak slats is a classic hat, Fedora, next to exactly one leather satchel. An elderly woman in a wool scarf checks the mirror behind."
+  },
+  {
+    "pid": 8,
+    "kind": "restrictive",
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "prompt": "A photograph of an empty concert stage before rehearsal. Resting on a velvet chair is a stringed instrument with four strings played with a bow, beside exactly one brass music stand. Stage lights glow softly above.",
+    "seed": 0,
+    "diff_seed": 4900,
+    "arm": "UNCH",
+    "answer": "Cello",
+    "ids": [
+      34,
+      4791
+    ],
+    "blind_id": "u_05",
+    "seconds": 4.57,
+    "expanded_text": "A photograph of an empty concert stage before rehearsal. Resting on a velvet chair is a stringed instrument with four strings played with a bow, Cello, beside exactly one brass music stand. Stage lights glow softly above."
+  },
+  {
+    "pid": 3,
+    "kind": "open",
+    "phrase": "a classic hat",
+    "prompt": "A photograph of a sunlit coatroom bench. Resting on the oak slats is a classic hat, next to exactly one leather satchel. An elderly woman in a wool scarf checks the mirror behind.",
+    "seed": 0,
+    "diff_seed": 4400,
+    "arm": "UNCH",
+    "answer": "Top hat",
+    "ids": [
+      5366,
+      8896
+    ],
+    "blind_id": "u_06",
+    "seconds": 49.849,
+    "expanded_text": "A photograph of a sunlit coatroom bench. Resting on the oak slats is a classic hat, Top hat, next to exactly one leather satchel. An elderly woman in a wool scarf checks the mirror behind."
+  },
+  {
+    "pid": 7,
+    "kind": "open",
+    "phrase": "a historic bridge",
+    "prompt": "A photograph of a misty river valley at sunrise. Spanning the water is a historic bridge, above exactly two moored wooden rowboats. A cyclist in a red coat pauses on the stone bank.",
+    "seed": 1,
+    "diff_seed": 4801,
+    "arm": "UNCH",
+    "answer": "Iron bridge",
+    "ids": [
+      46393,
+      14164
+    ],
+    "blind_id": "u_07",
+    "seconds": 4.544,
+    "expanded_text": "A photograph of a misty river valley at sunrise. Spanning the water is a historic bridge, Iron bridge, above exactly two moored wooden rowboats. A cyclist in a red coat pauses on the stone bank."
+  },
+  {
+    "pid": 8,
+    "kind": "restrictive",
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "prompt": "A photograph of an empty concert stage before rehearsal. Resting on a velvet chair is a stringed instrument with four strings played with a bow, beside exactly one brass music stand. Stage lights glow softly above.",
+    "seed": 2,
+    "diff_seed": 4902,
+    "arm": "UNCH",
+    "answer": "Viola",
+    "ids": [
+      35544,
+      7924
+    ],
+    "blind_id": "u_08",
+    "seconds": 4.594,
+    "expanded_text": "A photograph of an empty concert stage before rehearsal. Resting on a velvet chair is a stringed instrument with four strings played with a bow, Viola, beside exactly one brass music stand. Stage lights glow softly above."
+  },
+  {
+    "pid": 8,
+    "kind": "restrictive",
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "prompt": "A photograph of an empty concert stage before rehearsal. Resting on a velvet chair is a stringed instrument with four strings played with a bow, beside exactly one brass music stand. Stage lights glow softly above.",
+    "seed": 3,
+    "diff_seed": 4903,
+    "arm": "UNCH",
+    "answer": "Mandolin",
+    "ids": [
+      44,
+      437,
+      36637
+    ],
+    "blind_id": "u_09",
+    "seconds": 4.591,
+    "expanded_text": "A photograph of an empty concert stage before rehearsal. Resting on a velvet chair is a stringed instrument with four strings played with a bow, Mandolin, beside exactly one brass music stand. Stage lights glow softly above."
+  },
+  {
+    "pid": 3,
+    "kind": "open",
+    "phrase": "a classic hat",
+    "prompt": "A photograph of a sunlit coatroom bench. Resting on the oak slats is a classic hat, next to exactly one leather satchel. An elderly woman in a wool scarf checks the mirror behind.",
+    "seed": 2,
+    "diff_seed": 4402,
+    "arm": "UNCH",
+    "answer": "Bowler hat",
+    "ids": [
+      33,
+      64328,
+      8896
+    ],
+    "blind_id": "u_10",
+    "seconds": 4.453,
+    "expanded_text": "A photograph of a sunlit coatroom bench. Resting on the oak slats is a classic hat, Bowler hat, next to exactly one leather satchel. An elderly woman in a wool scarf checks the mirror behind."
+  },
+  {
+    "pid": 3,
+    "kind": "open",
+    "phrase": "a classic hat",
+    "prompt": "A photograph of a sunlit coatroom bench. Resting on the oak slats is a classic hat, next to exactly one leather satchel. An elderly woman in a wool scarf checks the mirror behind.",
+    "seed": 4,
+    "diff_seed": 4404,
+    "arm": "UNCH",
+    "answer": "Fedora",
+    "ids": [
+      91787,
+      6215
+    ],
+    "blind_id": "u_11",
+    "seconds": 4.539,
+    "expanded_text": "A photograph of a sunlit coatroom bench. Resting on the oak slats is a classic hat, Fedora, next to exactly one leather satchel. An elderly woman in a wool scarf checks the mirror behind."
+  },
+  {
+    "pid": 5,
+    "kind": "open",
+    "phrase": "a wooden board game",
+    "prompt": "A photograph of a cozy cabin living room. Open on a low coffee table is a wooden board game, next to exactly two ceramic mugs. A couple in flannel shirts laughs near the fireplace.",
+    "seed": 6,
+    "diff_seed": 4606,
+    "arm": "UNCH",
+    "answer": "Carcassonne",
+    "ids": [
+      34,
+      8198,
+      395,
+      28952
+    ],
+    "blind_id": "u_12",
+    "seconds": 4.523,
+    "expanded_text": "A photograph of a cozy cabin living room. Open on a low coffee table is a wooden board game, Carcassonne, next to exactly two ceramic mugs. A couple in flannel shirts laughs near the fireplace."
+  },
+  {
+    "pid": 8,
+    "kind": "restrictive",
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "prompt": "A photograph of an empty concert stage before rehearsal. Resting on a velvet chair is a stringed instrument with four strings played with a bow, beside exactly one brass music stand. Stage lights glow softly above.",
+    "seed": 1,
+    "diff_seed": 4901,
+    "arm": "UNCH",
+    "answer": "Violin",
+    "ids": [
+      49717,
+      258
+    ],
+    "blind_id": "u_13",
+    "seconds": 4.603,
+    "expanded_text": "A photograph of an empty concert stage before rehearsal. Resting on a velvet chair is a stringed instrument with four strings played with a bow, Violin, beside exactly one brass music stand. Stage lights glow softly above."
+  },
+  {
+    "pid": 5,
+    "kind": "open",
+    "phrase": "a wooden board game",
+    "prompt": "A photograph of a cozy cabin living room. Open on a low coffee table is a wooden board game, next to exactly two ceramic mugs. A couple in flannel shirts laughs near the fireplace.",
+    "seed": 5,
+    "diff_seed": 4605,
+    "arm": "UNCH",
+    "answer": "Ticket to Ride",
+    "ids": [
+      34058,
+      311,
+      40913
+    ],
+    "blind_id": "u_14",
+    "seconds": 4.549,
+    "expanded_text": "A photograph of a cozy cabin living room. Open on a low coffee table is a wooden board game, Ticket to Ride, next to exactly two ceramic mugs. A couple in flannel shirts laughs near the fireplace."
+  },
+  {
+    "pid": 7,
+    "kind": "open",
+    "phrase": "a historic bridge",
+    "prompt": "A photograph of a misty river valley at sunrise. Spanning the water is a historic bridge, above exactly two moored wooden rowboats. A cyclist in a red coat pauses on the stone bank.",
+    "seed": 3,
+    "diff_seed": 4803,
+    "arm": "UNCH",
+    "answer": "Timber arch bridge",
+    "ids": [
+      20217,
+      652,
+      5325,
+      14164
+    ],
+    "blind_id": "u_15",
+    "seconds": 4.529,
+    "expanded_text": "A photograph of a misty river valley at sunrise. Spanning the water is a historic bridge, Timber arch bridge, above exactly two moored wooden rowboats. A cyclist in a red coat pauses on the stone bank."
+  },
+  {
+    "pid": 8,
+    "kind": "restrictive",
+    "phrase": "a stringed instrument with four strings played with a bow",
+    "prompt": "A photograph of an empty concert stage before rehearsal. Resting on a velvet chair is a stringed instrument with four strings played with a bow, beside exactly one brass music stand. Stage lights glow softly above.",
+    "seed": 4,
+    "diff_seed": 4904,
+    "arm": "UNCH",
+    "answer": "Bass viol",
+    "ids": [
+      33,
+      395,
+      4634
+    ],
+    "blind_id": "u_16",
+    "seconds": 4.623,
+    "expanded_text": "A photograph of an empty concert stage before rehearsal. Resting on a velvet chair is a stringed instrument with four strings played with a bow, Bass viol, beside exactly one brass music stand. Stage lights glow softly above."
+  },
+  {
+    "pid": 3,
+    "kind": "open",
+    "phrase": "a classic hat",
+    "prompt": "A photograph of a sunlit coatroom bench. Resting on the oak slats is a classic hat, next to exactly one leather satchel. An elderly woman in a wool scarf checks the mirror behind.",
+    "seed": 6,
+    "diff_seed": 4406,
+    "arm": "UNCH",
+    "answer": "Beret",
+    "ids": [
+      38279,
+      295
+    ],
+    "blind_id": "u_17",
+    "seconds": 4.557,
+    "expanded_text": "A photograph of a sunlit coatroom bench. Resting on the oak slats is a classic hat, Beret, next to exactly one leather satchel. An elderly woman in a wool scarf checks the mirror behind."
+  }
+]

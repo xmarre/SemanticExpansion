@@ -1,0 +1,20 @@
+{
+  "evaluation": {
+    "contract": "2.4",
+    "experiment": "krea2-semantic-slots",
+    "purpose": "development",
+    "hierarchies": ["tropical-plants"],
+    "image_seeds": [2104, 2105, 2106, 2107],
+    "donors": {"tropical-plants": ["tropical-plants.cacao", "tropical-plants.lantana"]},
+    "name_free_texts": ["tropical plants, in general", "tropical plants, on the whole"]
+  },
+  "prompt": "tropical plants",
+  "late_taps": [26, 29, 32, 35],
+  "neutral": {"2": "in general", "3": "on the whole"},
+  "images": {"tropical-plants.cacao": "cacao", "tropical-plants.lantana": "lantana"},
+  "states": [
+    "cacao", "papaya", "coconut palm", "fan palm", "tree fern", "croton",
+    "lantana", "monstera", "alocasia", "anthurium", "heliconia", "bird of paradise", "calathea", "bromeliad", "moth orchid"
+  ],
+  "natural_names": 600
+}

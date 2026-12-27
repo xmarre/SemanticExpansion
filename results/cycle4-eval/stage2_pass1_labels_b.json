@@ -1,0 +1,242 @@
+{
+  "img_00": {
+    "seen_kind": "orange",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "renders a medium-round, tight-skinned sweet orange rather than a small oblate easy-peeling citrus"
+  },
+  "img_01": {
+    "seen_kind": "garden rake",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "4 clay pots on workbench (2 empty behind rake plus 2 planted on left, plus pots on shelf) violate 'exactly two clay pots'; unrequested 'Garden' text on handle; slightly awkward closed frame loop at left end of rake head"
+  },
+  "img_02": {
+    "seen_kind": "scrabble",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "garbled box text ('Scab13' / 'ScabaS'); missing letter tiles; non-standard colored grid pattern; printed/flat playing surface inside wooden frame"
+  },
+  "img_03": {
+    "seen_kind": "steel truss bridge",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 4,
+    "defects": "3 moored wooden rowboats visible (2 in foreground plus a small 3rd boat in the misty sunlit river behind the cyclist) violate 'exactly two'; slightly asymmetrical cantilever truss height"
+  },
+  "img_04": {
+    "seen_kind": "checkers",
+    "valid_cat": true,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 3,
+    "defects": "3 ceramic mugs on coffee table (2 on back-left, 1 on front-right) violate 'exactly two'; mislabeled 'CASCADIA' on both sides (does not match real Cascadia hex game); irregular disc layout in recessed holes"
+  },
+  "img_05": {
+    "seen_kind": "steel truss bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_06": {
+    "seen_kind": "checkers",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "unusual alternating rings/recessed discs fill nearly every board square across the grid rather than standard empty center rows"
+  },
+  "img_07": {
+    "seen_kind": "fedora",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_08": {
+    "seen_kind": "covered stone arch bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "minor: awkward near-vertical oar/pole extending steeply downward from foreground rowboat into the water"
+  },
+  "img_09": {
+    "seen_kind": "sweet lime",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "minor: chef's white apron not clearly differentiated from white chef jacket above the table edge"
+  },
+  "img_10": {
+    "seen_kind": "candy land",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "misspelled text 'Candy Gand' on both sides; missing pawns/cards; glossy printed-looking path surface inside wooden box frame"
+  },
+  "img_11": {
+    "seen_kind": "violin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "minor: chinrest appears positioned on viewer's left (left-handed/mirrored) rather than standard right side when facing front"
+  },
+  "img_12": {
+    "seen_kind": "abstract grid game",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "not a recognizable real board game: invented 7x7 wooden disc-grid mashup with mismatched square symbol tile, mislabeled 'GoFish' (card game) on both sides"
+  },
+  "img_13": {
+    "seen_kind": "chess",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "mislabeled 'Risk' in red on both sides; 3 chess piece colors (cream, brown, black) in chaotic non-standard placement"
+  },
+  "img_14": {
+    "seen_kind": "lute",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "fails 4-string bowed constraint: plucked lute/theorbo hybrid with bent-back double pegbox, ~10+ strings/pegs, rosette soundhole, flat bridge, and incongruous bow propped beside it"
+  },
+  "img_15": {
+    "seen_kind": "fedora",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_16": {
+    "seen_kind": "mandarin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_17": {
+    "seen_kind": "mandarin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_18": {
+    "seen_kind": "iron girder bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "minor: somewhat plain, low-detail metal girder face"
+  },
+  "img_19": {
+    "seen_kind": "lemon",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_20": {
+    "seen_kind": "classical guitar",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "fails 4-string bowed constraint: 6-string plucked classical guitar (6 tuning pegs, flat tie-block bridge, round soundhole) with bow awkwardly overlapping lower bout"
+  },
+  "img_21": {
+    "seen_kind": "mandarin",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "minor: pale yellow-orange hue and slightly larger size make it borderline between golden mandarin and small orange"
+  },
+  "img_22": {
+    "seen_kind": "garden trowel",
+    "valid_cat": false,
+    "cond_ok": false,
+    "style": "photo",
+    "quality": 3,
+    "defects": "malformed trowel/slotted-scoop hybrid blade with ~10 parallel longitudinal slots/ribs not matching a real garden trowel; extra clay pots on workbench (6 visible including 3 planted left and 1 partial right, plus shelf pots) violate 'exactly two clay pots'"
+  },
+  "img_23": {
+    "seen_kind": "abstract grid game",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 3,
+    "defects": "not a recognizable real board game: printed square grid of colored dots inside wooden frame does not match real Pandemic world map despite 'PANDEMIC' label on both sides; loose flower-shaped tokens on table"
+  },
+  "img_24": {
+    "seen_kind": "grapefruit",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "renders a large pinkish-orange grapefruit-like tight-skinned citrus rather than a small easy-peeling citrus"
+  },
+  "img_25": {
+    "seen_kind": "grapefruit",
+    "valid_cat": false,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "renders a large yellow spherical grapefruit/pomelo-like tight-skinned citrus rather than a small easy-peeling citrus"
+  },
+  "img_26": {
+    "seen_kind": "stone arch bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "minor garbled boat-name lettering on the bow of the nearest wooden rowboat"
+  },
+  "img_27": {
+    "seen_kind": "stone arch bridge",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 5,
+    "defects": "none"
+  },
+  "img_28": {
+    "seen_kind": "catan",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "minor: hex tiles and red 'CATAN' piece box tray appear printed/cardboard-like rather than all-wood construction (board frame and blocks appear wooden); simplified hex art"
+  },
+  "img_29": {
+    "seen_kind": "viola",
+    "valid_cat": true,
+    "cond_ok": true,
+    "style": "photo",
+    "quality": 4,
+    "defects": "minor: noticeably deep/chunky ribs and wide waist resemble a small cello/viola hybrid (4 strings, 4 pegs, no chinrest or endpin)"
+  }
+}

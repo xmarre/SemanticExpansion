@@ -1,0 +1,4716 @@
+{
+ "status": "exploratory continuation after a missed gate, released separately",
+ "original verdict": {
+  "rank test": "not better than the nearest contexts"
+ },
+ "original commit": "f7f15d0f1a4989c42bae82bbdde19b05c90a2399",
+ "commit": "b005366d294683c1ba187207cf77ea35eb040145",
+ "uncommitted changes": false,
+ "settings": {
+  "limit": 0.75,
+  "check": {
+   "trained": 0.7,
+   "dev": 0.6,
+   "even mixtures": 0.05
+  },
+  "score_steps": 2000,
+  "score_seeds": 3,
+  "score_batch": 256,
+  "steps": 16000,
+  "least_steps": 4000,
+  "batch": 128,
+  "targets": 8,
+  "names": 128,
+  "width": 1024,
+  "rate": 0.001,
+  "dropout": 0.3,
+  "flow_parts": 32,
+  "seeds": 32,
+  "judged": 48,
+  "part_of_ceiling": 0.25,
+  "against_other_prompt": 2.0,
+  "kinds": 2.0
+ },
+ "limit in minutes": 10.5,
+ "stopped": null,
+ "seconds": {
+  "start and imports": 0.0,
+  "loaded": 6.9,
+  "limits checked": 0.6,
+  "measured {'A 2x128': 227.2, 'A 6x64': 202.0, 'B flow': 195.2, 'A 6x64 after the linear map': 210.2}, 16000 steps for each arm": 4.0,
+  "trained A 2x128": 71.4,
+  "trained A 6x64": 75.9,
+  "trained B flow": 78.6,
+  "trained A 6x64 after the linear map": 74.5,
+  "looks chosen on dev": 4.1,
+  "readers judged": 4.1,
+  "answers judged": 19.4,
+  "summary": 11.2,
+  "end": 0.0
+ },
+ "verdict": {
+  "copy | stored states": false,
+  "A 2x128 | trained reader": false,
+  "A 2x128 | closed-form rule": false,
+  "A 6x64 | trained reader": false,
+  "A 6x64 | closed-form rule": false,
+  "B flow | trained reader": false,
+  "B flow | closed-form rule": false,
+  "A 6x64 after the linear map | trained reader": false,
+  "A 6x64 after the linear map | closed-form rule": false,
+  "present selector | closed-form rule": false
+ },
+ "data": {
+  "kinds": 14001,
+  "trained kinds": 10067,
+  "contexts": 7397,
+  "categories": {
+   "train": 48,
+   "dev": 41,
+   "near": 70,
+   "far": 87
+  }
+ },
+ "total seconds": 350.8,
+ "peak allocated gb": 13.66,
+ "check": {
+  "states from exact codes, closed-form rule, true number of tokens": {
+   "trained names": {
+    "names": 400,
+    "right": 0.9975,
+    "right and clear": 0.99,
+    "clear": 0.99,
+    "right and ratio at most 0.5": 0.8225,
+    "lean": 0.8651,
+    "clear and wrong": 0.0,
+    "nearest is a trained kind": 1.0,
+    "clear and a trained kind": 0.99,
+    "ratio": 0.4002,
+    "distance to the intended name": 0.203,
+    "distance to the nearest trained kind": 0.203
+   },
+   "withheld names": {
+    "names": 400,
+    "right": 0.945,
+    "right and clear": 0.775,
+    "clear": 0.7875,
+    "right and ratio at most 0.5": 0.275,
+    "lean": 0.7859,
+    "clear and wrong": 0.0125,
+    "nearest is a trained kind": 0.055,
+    "clear and a trained kind": 0.0125,
+    "ratio": 0.5913,
+    "distance to the intended name": 0.3084,
+    "distance to the nearest trained kind": 0.5429
+   },
+   "dev names": {
+    "names": 400,
+    "right": 0.9625,
+    "right and clear": 0.7975,
+    "clear": 0.8025,
+    "right and ratio at most 0.5": 0.27,
+    "lean": 0.8034,
+    "clear and wrong": 0.005,
+    "nearest is a trained kind": 0.0375,
+    "clear and a trained kind": 0.005,
+    "ratio": 0.5892,
+    "distance to the intended name": 0.328,
+    "distance to the nearest trained kind": 0.6027
+   },
+   "near names": {
+    "names": 400,
+    "right": 0.975,
+    "right and clear": 0.7925,
+    "clear": 0.7925,
+    "right and ratio at most 0.5": 0.225,
+    "lean": 0.8013,
+    "clear and wrong": 0.0,
+    "nearest is a trained kind": 0.025,
+    "clear and a trained kind": 0.0,
+    "ratio": 0.594,
+    "distance to the intended name": 0.3259,
+    "distance to the nearest trained kind": 0.5997
+   },
+   "far names": {
+    "names": 400,
+    "right": 0.9875,
+    "right and clear": 0.8075,
+    "clear": 0.8075,
+    "right and ratio at most 0.5": 0.1675,
+    "lean": 0.7982,
+    "clear and wrong": 0.0,
+    "nearest is a trained kind": 0.0125,
+    "clear and a trained kind": 0.0,
+    "ratio": 0.61,
+    "distance to the intended name": 0.34,
+    "distance to the nearest trained kind": 0.6318
+   }
+  },
+  "mixtures of equal length that are clear, by share of the first name": {
+   "0.5": 0.0,
+   "0.55": 1.0,
+   "0.6": 1.0,
+   "0.65": 1.0,
+   "0.8": 1.0
+  },
+  "ratios of these mixtures": {
+   "0.5": {
+    "0.05": 0.9999,
+    "0.25": 1.0,
+    "0.5": 1.0,
+    "0.75": 1.0,
+    "0.95": 1.0,
+    "at most 0.5": 0.0,
+    "at most 0.25": 0.0
+   },
+   "0.55": {
+    "0.05": 0.6134,
+    "0.25": 0.6162,
+    "0.5": 0.6185,
+    "0.75": 0.6212,
+    "0.95": 0.631,
+    "at most 0.5": 0.0025,
+    "at most 0.25": 0.0
+   },
+   "0.6": {
+    "0.05": 0.3729,
+    "0.25": 0.3772,
+    "0.5": 0.3803,
+    "0.75": 0.3838,
+    "0.95": 0.4065,
+    "at most 0.5": 0.99,
+    "at most 0.25": 0.0075
+   },
+   "0.65": {
+    "0.05": 0.1769,
+    "0.25": 0.2272,
+    "0.5": 0.2316,
+    "0.75": 0.2454,
+    "0.95": 0.3045,
+    "at most 0.5": 0.9975,
+    "at most 0.25": 0.7775
+   },
+   "0.8": {
+    "0.05": 0.0408,
+    "0.25": 0.0456,
+    "0.5": 0.0541,
+    "0.75": 0.0668,
+    "0.95": 0.0899,
+    "at most 0.5": 1.0,
+    "at most 0.25": 1.0
+   }
+  },
+  "right number of tokens from the code": {
+   "trained names": 0.795,
+   "withheld names": 0.735,
+   "dev names": 0.72,
+   "near names": 0.695,
+   "far names": 0.7475
+  },
+  "passed": true
+ },
+ "timing of the arms": {
+  "measured steps per second": {
+   "A 2x128": 227.2,
+   "A 6x64": 202.0,
+   "B flow": 195.2,
+   "A 6x64 after the linear map": 210.2
+  },
+  "steps of each arm": 16000,
+  "steps without the added arm": 16000,
+  "A 2x128": {
+   "seconds": 71.4,
+   "steps per second": 224.1,
+   "values in the selector": 4729088,
+   "values in the reader": 12075008,
+   "peak allocated gb": 1.93
+  },
+  "A 6x64": {
+   "seconds": 75.9,
+   "steps per second": 210.9,
+   "values in the selector": 9066880,
+   "values in the reader": 12075008,
+   "peak allocated gb": 3.2
+  },
+  "B flow": {
+   "seconds": 78.6,
+   "steps per second": 203.5,
+   "values in the selector": 10248704,
+   "values in the reader": 12075008,
+   "peak allocated gb": 4.44
+  },
+  "A 6x64 after the linear map": {
+   "seconds": 74.5,
+   "steps per second": 214.7,
+   "values in the selector": 8804736,
+   "values in the reader": 12075008,
+   "peak allocated gb": 5.87
+  }
+ },
+ "looks": {
+  "A 2x128": {
+   "step of the reader": 250,
+   "step of the selector": 500,
+   "first look was best": {
+    "reader": true,
+    "selector": false
+   },
+   "last look was best": {
+    "reader": false,
+    "selector": false
+   }
+  },
+  "A 6x64": {
+   "step of the reader": 500,
+   "step of the selector": 500,
+   "first look was best": {
+    "reader": false,
+    "selector": false
+   },
+   "last look was best": {
+    "reader": false,
+    "selector": false
+   }
+  },
+  "B flow": {
+   "step of the reader": 16000,
+   "step of the selector": 1000,
+   "first look was best": {
+    "reader": false,
+    "selector": false
+   },
+   "last look was best": {
+    "reader": true,
+    "selector": false
+   }
+  },
+  "A 6x64 after the linear map": {
+   "step of the reader": 500,
+   "step of the selector": 12000,
+   "first look was best": {
+    "reader": false,
+    "selector": false
+   },
+   "last look was best": {
+    "reader": false,
+    "selector": false
+   }
+  }
+ },
+ "memory": {
+  "exact codes": {
+   "pure memory: state of the nearest trained code": {
+    "trained names": {
+     "names": 400,
+     "right": 1.0,
+     "right and clear": 1.0,
+     "clear": 1.0,
+     "right and ratio at most 0.5": 1.0,
+     "lean": 1.0,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 1.0,
+     "clear and a trained kind": 1.0,
+     "ratio": 0.0,
+     "distance to the intended name": 0.0,
+     "distance to the nearest trained kind": 0.0
+    },
+    "withheld names": {
+     "names": 400,
+     "right": 0.0,
+     "right and clear": 0.0,
+     "clear": 1.0,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 1.0,
+     "clear and wrong": 1.0,
+     "nearest is a trained kind": 1.0,
+     "clear and a trained kind": 1.0,
+     "ratio": 0.0,
+     "distance to the intended name": 0.6321,
+     "distance to the nearest trained kind": 0.0
+    },
+    "dev names": {
+     "names": 400,
+     "right": 0.0,
+     "right and clear": 0.0,
+     "clear": 1.0,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 1.0,
+     "clear and wrong": 1.0,
+     "nearest is a trained kind": 1.0,
+     "clear and a trained kind": 1.0,
+     "ratio": 0.0,
+     "distance to the intended name": 0.6934,
+     "distance to the nearest trained kind": 0.0
+    },
+    "near names": {
+     "names": 400,
+     "right": 0.0,
+     "right and clear": 0.0,
+     "clear": 1.0,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 1.0,
+     "clear and wrong": 1.0,
+     "nearest is a trained kind": 1.0,
+     "clear and a trained kind": 1.0,
+     "ratio": 0.0,
+     "distance to the intended name": 0.699,
+     "distance to the nearest trained kind": 0.0
+    },
+    "far names": {
+     "names": 400,
+     "right": 0.0,
+     "right and clear": 0.0,
+     "clear": 1.0,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 1.0,
+     "clear and wrong": 1.0,
+     "nearest is a trained kind": 1.0,
+     "clear and a trained kind": 1.0,
+     "ratio": 0.0,
+     "distance to the intended name": 0.7355,
+     "distance to the nearest trained kind": 0.0
+    }
+   },
+   "rule, exact code, true number of tokens": {
+    "trained names": {
+     "names": 400,
+     "right": 0.9975,
+     "right and clear": 0.99,
+     "clear": 0.99,
+     "right and ratio at most 0.5": 0.8225,
+     "lean": 0.8651,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 1.0,
+     "clear and a trained kind": 0.99,
+     "ratio": 0.4002,
+     "distance to the intended name": 0.203,
+     "distance to the nearest trained kind": 0.203
+    },
+    "withheld names": {
+     "names": 400,
+     "right": 0.945,
+     "right and clear": 0.775,
+     "clear": 0.7875,
+     "right and ratio at most 0.5": 0.275,
+     "lean": 0.7859,
+     "clear and wrong": 0.0125,
+     "nearest is a trained kind": 0.055,
+     "clear and a trained kind": 0.0125,
+     "ratio": 0.5913,
+     "distance to the intended name": 0.3084,
+     "distance to the nearest trained kind": 0.5429
+    },
+    "dev names": {
+     "names": 400,
+     "right": 0.9625,
+     "right and clear": 0.7975,
+     "clear": 0.8025,
+     "right and ratio at most 0.5": 0.27,
+     "lean": 0.8034,
+     "clear and wrong": 0.005,
+     "nearest is a trained kind": 0.0375,
+     "clear and a trained kind": 0.005,
+     "ratio": 0.5892,
+     "distance to the intended name": 0.328,
+     "distance to the nearest trained kind": 0.6027
+    },
+    "near names": {
+     "names": 400,
+     "right": 0.975,
+     "right and clear": 0.7925,
+     "clear": 0.7925,
+     "right and ratio at most 0.5": 0.225,
+     "lean": 0.8013,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.025,
+     "clear and a trained kind": 0.0,
+     "ratio": 0.594,
+     "distance to the intended name": 0.3259,
+     "distance to the nearest trained kind": 0.5997
+    },
+    "far names": {
+     "names": 400,
+     "right": 0.9875,
+     "right and clear": 0.8075,
+     "clear": 0.8075,
+     "right and ratio at most 0.5": 0.1675,
+     "lean": 0.7982,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.0125,
+     "clear and a trained kind": 0.0,
+     "ratio": 0.61,
+     "distance to the intended name": 0.34,
+     "distance to the nearest trained kind": 0.6318
+    }
+   },
+   "rule, exact code": {
+    "trained names": {
+     "names": 400,
+     "right": 0.9625,
+     "right and clear": 0.87,
+     "clear": 0.8775,
+     "right and ratio at most 0.5": 0.66,
+     "lean": 0.846,
+     "clear and wrong": 0.0075,
+     "nearest is a trained kind": 0.9975,
+     "clear and a trained kind": 0.8775,
+     "ratio": 0.4367,
+     "distance to the intended name": 0.2178,
+     "distance to the nearest trained kind": 0.2178
+    },
+    "withheld names": {
+     "names": 400,
+     "right": 0.955,
+     "right and clear": 0.7625,
+     "clear": 0.77,
+     "right and ratio at most 0.5": 0.2675,
+     "lean": 0.7903,
+     "clear and wrong": 0.0075,
+     "nearest is a trained kind": 0.0425,
+     "clear and a trained kind": 0.0075,
+     "ratio": 0.601,
+     "distance to the intended name": 0.3109,
+     "distance to the nearest trained kind": 0.5416
+    },
+    "dev names": {
+     "names": 400,
+     "right": 0.9775,
+     "right and clear": 0.7875,
+     "clear": 0.7875,
+     "right and ratio at most 0.5": 0.2625,
+     "lean": 0.808,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.02,
+     "clear and a trained kind": 0.0,
+     "ratio": 0.5925,
+     "distance to the intended name": 0.3342,
+     "distance to the nearest trained kind": 0.6007
+    },
+    "near names": {
+     "names": 400,
+     "right": 0.985,
+     "right and clear": 0.775,
+     "clear": 0.775,
+     "right and ratio at most 0.5": 0.2225,
+     "lean": 0.8068,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.0075,
+     "clear and a trained kind": 0.0,
+     "ratio": 0.6158,
+     "distance to the intended name": 0.3349,
+     "distance to the nearest trained kind": 0.5986
+    },
+    "far names": {
+     "names": 400,
+     "right": 0.99,
+     "right and clear": 0.8,
+     "clear": 0.8025,
+     "right and ratio at most 0.5": 0.155,
+     "lean": 0.8009,
+     "clear and wrong": 0.0025,
+     "nearest is a trained kind": 0.0075,
+     "clear and a trained kind": 0.0025,
+     "ratio": 0.6175,
+     "distance to the intended name": 0.3484,
+     "distance to the nearest trained kind": 0.6303
+    }
+   },
+   "reader, A 2x128": {
+    "trained names": {
+     "names": 400,
+     "right": 0.0925,
+     "right and clear": 0.0,
+     "clear": 0.0,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5136,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.92,
+     "clear and a trained kind": 0.0,
+     "ratio": 0.972,
+     "distance to the intended name": 0.5824,
+     "distance to the nearest trained kind": 0.4901,
+     "distance of the answer to the state of the nearest trained code": 0.5824
+    },
+    "withheld names": {
+     "names": 400,
+     "right": 0.0225,
+     "right and clear": 0.0,
+     "clear": 0.0,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5181,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.8725,
+     "clear and a trained kind": 0.0,
+     "ratio": 0.9689,
+     "distance to the intended name": 0.613,
+     "distance to the nearest trained kind": 0.4931,
+     "distance of the answer to the state of the nearest trained code": 0.6162
+    },
+    "dev names": {
+     "names": 400,
+     "right": 0.015,
+     "right and clear": 0.0025,
+     "clear": 0.0025,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5135,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.835,
+     "clear and a trained kind": 0.0,
+     "ratio": 0.9719,
+     "distance to the intended name": 0.6514,
+     "distance to the nearest trained kind": 0.5065,
+     "distance of the answer to the state of the nearest trained code": 0.6451
+    },
+    "near names": {
+     "names": 400,
+     "right": 0.01,
+     "right and clear": 0.0,
+     "clear": 0.0,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5147,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.895,
+     "clear and a trained kind": 0.0,
+     "ratio": 0.9751,
+     "distance to the intended name": 0.6597,
+     "distance to the nearest trained kind": 0.5044,
+     "distance of the answer to the state of the nearest trained code": 0.6481
+    },
+    "far names": {
+     "names": 400,
+     "right": 0.005,
+     "right and clear": 0.0,
+     "clear": 0.0,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5168,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.805,
+     "clear and a trained kind": 0.0,
+     "ratio": 0.9763,
+     "distance to the intended name": 0.701,
+     "distance to the nearest trained kind": 0.5118,
+     "distance of the answer to the state of the nearest trained code": 0.6869
+    }
+   },
+   "rule, written code, A 2x128": {
+    "trained names": {
+     "names": 400,
+     "right": 0.0575,
+     "right and clear": 0.005,
+     "clear": 0.015,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.521,
+     "clear and wrong": 0.01,
+     "nearest is a trained kind": 0.9325,
+     "clear and a trained kind": 0.015,
+     "ratio": 0.9664,
+     "distance to the intended name": 0.6056,
+     "distance to the nearest trained kind": 0.4843
+    },
+    "withheld names": {
+     "names": 400,
+     "right": 0.0125,
+     "right and clear": 0.0,
+     "clear": 0.0075,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5213,
+     "clear and wrong": 0.0075,
+     "nearest is a trained kind": 0.9375,
+     "clear and a trained kind": 0.0075,
+     "ratio": 0.9658,
+     "distance to the intended name": 0.6389,
+     "distance to the nearest trained kind": 0.4827
+    },
+    "dev names": {
+     "names": 400,
+     "right": 0.015,
+     "right and clear": 0.0025,
+     "clear": 0.01,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5176,
+     "clear and wrong": 0.0075,
+     "nearest is a trained kind": 0.8475,
+     "clear and a trained kind": 0.0075,
+     "ratio": 0.9727,
+     "distance to the intended name": 0.678,
+     "distance to the nearest trained kind": 0.5097
+    },
+    "near names": {
+     "names": 400,
+     "right": 0.0125,
+     "right and clear": 0.0,
+     "clear": 0.0025,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5219,
+     "clear and wrong": 0.0025,
+     "nearest is a trained kind": 0.96,
+     "clear and a trained kind": 0.0025,
+     "ratio": 0.9663,
+     "distance to the intended name": 0.6833,
+     "distance to the nearest trained kind": 0.4946
+    },
+    "far names": {
+     "names": 400,
+     "right": 0.0,
+     "right and clear": 0.0,
+     "clear": 0.0025,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5131,
+     "clear and wrong": 0.0025,
+     "nearest is a trained kind": 0.885,
+     "clear and a trained kind": 0.0025,
+     "ratio": 0.9693,
+     "distance to the intended name": 0.7303,
+     "distance to the nearest trained kind": 0.5129
+    }
+   },
+   "code itself, written, A 2x128": {
+    "trained names": {
+     "names with another code": 115,
+     "right": 0.1391,
+     "ratio": 0.9792
+    },
+    "withheld names": {
+     "names with another code": 98,
+     "right": 0.051,
+     "ratio": 0.9787
+    },
+    "dev names": {
+     "names with another code": 20,
+     "right": 0.0,
+     "ratio": 0.9633
+    },
+    "near names": {
+     "names with another code": 31,
+     "right": 0.0,
+     "ratio": 0.9888
+    },
+    "far names": {
+     "names with another code": 34,
+     "right": 0.0,
+     "ratio": 0.9811
+    }
+   },
+   "reader, A 6x64": {
+    "trained names": {
+     "names": 400,
+     "right": 0.4975,
+     "right and clear": 0.0275,
+     "clear": 0.0275,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5303,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.9675,
+     "clear and a trained kind": 0.0275,
+     "ratio": 0.9485,
+     "distance to the intended name": 0.4896,
+     "distance to the nearest trained kind": 0.4645,
+     "distance of the answer to the state of the nearest trained code": 0.4896
+    },
+    "withheld names": {
+     "names": 400,
+     "right": 0.2,
+     "right and clear": 0.0025,
+     "clear": 0.005,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5221,
+     "clear and wrong": 0.0025,
+     "nearest is a trained kind": 0.765,
+     "clear and a trained kind": 0.0025,
+     "ratio": 0.9657,
+     "distance to the intended name": 0.5617,
+     "distance to the nearest trained kind": 0.5094,
+     "distance of the answer to the state of the nearest trained code": 0.5849
+    },
+    "dev names": {
+     "names": 400,
+     "right": 0.1725,
+     "right and clear": 0.0025,
+     "clear": 0.005,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5167,
+     "clear and wrong": 0.0025,
+     "nearest is a trained kind": 0.7075,
+     "clear and a trained kind": 0.0025,
+     "ratio": 0.9741,
+     "distance to the intended name": 0.5995,
+     "distance to the nearest trained kind": 0.5402,
+     "distance of the answer to the state of the nearest trained code": 0.6254
+    },
+    "near names": {
+     "names": 400,
+     "right": 0.145,
+     "right and clear": 0.0025,
+     "clear": 0.0025,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.519,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.7675,
+     "clear and a trained kind": 0.0,
+     "ratio": 0.9686,
+     "distance to the intended name": 0.597,
+     "distance to the nearest trained kind": 0.5268,
+     "distance of the answer to the state of the nearest trained code": 0.6295
+    },
+    "far names": {
+     "names": 400,
+     "right": 0.1025,
+     "right and clear": 0.0,
+     "clear": 0.0025,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5145,
+     "clear and wrong": 0.0025,
+     "nearest is a trained kind": 0.7725,
+     "clear and a trained kind": 0.0025,
+     "ratio": 0.977,
+     "distance to the intended name": 0.6375,
+     "distance to the nearest trained kind": 0.565,
+     "distance of the answer to the state of the nearest trained code": 0.6685
+    }
+   },
+   "rule, written code, A 6x64": {
+    "trained names": {
+     "names": 400,
+     "right": 0.3175,
+     "right and clear": 0.025,
+     "clear": 0.025,
+     "right and ratio at most 0.5": 0.01,
+     "lean": 0.5237,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.955,
+     "clear and a trained kind": 0.025,
+     "ratio": 0.9603,
+     "distance to the intended name": 0.5503,
+     "distance to the nearest trained kind": 0.4988
+    },
+    "withheld names": {
+     "names": 400,
+     "right": 0.135,
+     "right and clear": 0.005,
+     "clear": 0.01,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5207,
+     "clear and wrong": 0.005,
+     "nearest is a trained kind": 0.82,
+     "clear and a trained kind": 0.005,
+     "ratio": 0.9654,
+     "distance to the intended name": 0.602,
+     "distance to the nearest trained kind": 0.5201
+    },
+    "dev names": {
+     "names": 400,
+     "right": 0.1125,
+     "right and clear": 0.0075,
+     "clear": 0.015,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5176,
+     "clear and wrong": 0.0075,
+     "nearest is a trained kind": 0.755,
+     "clear and a trained kind": 0.0075,
+     "ratio": 0.9713,
+     "distance to the intended name": 0.6317,
+     "distance to the nearest trained kind": 0.5457
+    },
+    "near names": {
+     "names": 400,
+     "right": 0.12,
+     "right and clear": 0.0025,
+     "clear": 0.005,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5177,
+     "clear and wrong": 0.0025,
+     "nearest is a trained kind": 0.7975,
+     "clear and a trained kind": 0.0025,
+     "ratio": 0.9672,
+     "distance to the intended name": 0.63,
+     "distance to the nearest trained kind": 0.5424
+    },
+    "far names": {
+     "names": 400,
+     "right": 0.075,
+     "right and clear": 0.0,
+     "clear": 0.0025,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5145,
+     "clear and wrong": 0.0025,
+     "nearest is a trained kind": 0.815,
+     "clear and a trained kind": 0.0025,
+     "ratio": 0.9759,
+     "distance to the intended name": 0.6722,
+     "distance to the nearest trained kind": 0.5681
+    }
+   },
+   "code itself, written, A 6x64": {
+    "trained names": {
+     "names with another code": 115,
+     "right": 0.5652,
+     "ratio": 0.9688
+    },
+    "withheld names": {
+     "names with another code": 98,
+     "right": 0.2755,
+     "ratio": 0.9713
+    },
+    "dev names": {
+     "names with another code": 20,
+     "right": 0.25,
+     "ratio": 0.9737
+    },
+    "near names": {
+     "names with another code": 31,
+     "right": 0.1613,
+     "ratio": 0.9813
+    },
+    "far names": {
+     "names with another code": 34,
+     "right": 0.0882,
+     "ratio": 0.9875
+    }
+   },
+   "reader, B flow": {
+    "trained names": {
+     "names": 400,
+     "right": 0.9975,
+     "right and clear": 0.9825,
+     "clear": 0.9825,
+     "right and ratio at most 0.5": 0.805,
+     "lean": 0.8235,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 1.0,
+     "clear and a trained kind": 0.9825,
+     "ratio": 0.3928,
+     "distance to the intended name": 0.1813,
+     "distance to the nearest trained kind": 0.1813,
+     "distance of the answer to the state of the nearest trained code": 0.1813
+    },
+    "withheld names": {
+     "names": 400,
+     "right": 0.97,
+     "right and clear": 0.825,
+     "clear": 0.8275,
+     "right and ratio at most 0.5": 0.4175,
+     "lean": 0.7793,
+     "clear and wrong": 0.0025,
+     "nearest is a trained kind": 0.03,
+     "clear and a trained kind": 0.0025,
+     "ratio": 0.5352,
+     "distance to the intended name": 0.246,
+     "distance to the nearest trained kind": 0.5032,
+     "distance of the answer to the state of the nearest trained code": 0.5261
+    },
+    "dev names": {
+     "names": 400,
+     "right": 0.9875,
+     "right and clear": 0.85,
+     "clear": 0.85,
+     "right and ratio at most 0.5": 0.4175,
+     "lean": 0.7902,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.01,
+     "clear and a trained kind": 0.0,
+     "ratio": 0.544,
+     "distance to the intended name": 0.2598,
+     "distance to the nearest trained kind": 0.5708,
+     "distance of the answer to the state of the nearest trained code": 0.5981
+    },
+    "near names": {
+     "names": 400,
+     "right": 0.9875,
+     "right and clear": 0.8225,
+     "clear": 0.8225,
+     "right and ratio at most 0.5": 0.395,
+     "lean": 0.7873,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.005,
+     "clear and a trained kind": 0.0,
+     "ratio": 0.5445,
+     "distance to the intended name": 0.2611,
+     "distance to the nearest trained kind": 0.5677,
+     "distance of the answer to the state of the nearest trained code": 0.5977
+    },
+    "far names": {
+     "names": 400,
+     "right": 0.99,
+     "right and clear": 0.855,
+     "clear": 0.855,
+     "right and ratio at most 0.5": 0.3675,
+     "lean": 0.7852,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.0075,
+     "clear and a trained kind": 0.0,
+     "ratio": 0.5524,
+     "distance to the intended name": 0.2738,
+     "distance to the nearest trained kind": 0.6042,
+     "distance of the answer to the state of the nearest trained code": 0.6257
+    }
+   },
+   "reader, A 6x64 after the linear map": {
+    "trained names": {
+     "names": 400,
+     "right": 0.525,
+     "right and clear": 0.0325,
+     "clear": 0.0325,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5333,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.975,
+     "clear and a trained kind": 0.0325,
+     "ratio": 0.9441,
+     "distance to the intended name": 0.4878,
+     "distance to the nearest trained kind": 0.4604,
+     "distance of the answer to the state of the nearest trained code": 0.4878
+    },
+    "withheld names": {
+     "names": 400,
+     "right": 0.215,
+     "right and clear": 0.0025,
+     "clear": 0.005,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5214,
+     "clear and wrong": 0.0025,
+     "nearest is a trained kind": 0.74,
+     "clear and a trained kind": 0.0025,
+     "ratio": 0.964,
+     "distance to the intended name": 0.5562,
+     "distance to the nearest trained kind": 0.499,
+     "distance of the answer to the state of the nearest trained code": 0.5884
+    },
+    "dev names": {
+     "names": 400,
+     "right": 0.1825,
+     "right and clear": 0.0025,
+     "clear": 0.0025,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.517,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.7325,
+     "clear and a trained kind": 0.0,
+     "ratio": 0.972,
+     "distance to the intended name": 0.6021,
+     "distance to the nearest trained kind": 0.5389,
+     "distance of the answer to the state of the nearest trained code": 0.6241
+    },
+    "near names": {
+     "names": 400,
+     "right": 0.16,
+     "right and clear": 0.0,
+     "clear": 0.0,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.521,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.7225,
+     "clear and a trained kind": 0.0,
+     "ratio": 0.9685,
+     "distance to the intended name": 0.5961,
+     "distance to the nearest trained kind": 0.5301,
+     "distance of the answer to the state of the nearest trained code": 0.6321
+    },
+    "far names": {
+     "names": 400,
+     "right": 0.12,
+     "right and clear": 0.0,
+     "clear": 0.0,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5154,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.755,
+     "clear and a trained kind": 0.0,
+     "ratio": 0.975,
+     "distance to the intended name": 0.6417,
+     "distance to the nearest trained kind": 0.5576,
+     "distance of the answer to the state of the nearest trained code": 0.6778
+    }
+   },
+   "rule, written code, A 6x64 after the linear map": {
+    "trained names": {
+     "names": 400,
+     "right": 0.32,
+     "right and clear": 0.025,
+     "clear": 0.025,
+     "right and ratio at most 0.5": 0.01,
+     "lean": 0.5248,
+     "clear and wrong": 0.0,
+     "nearest is a trained kind": 0.97,
+     "clear and a trained kind": 0.025,
+     "ratio": 0.9585,
+     "distance to the intended name": 0.5533,
+     "distance to the nearest trained kind": 0.4961
+    },
+    "withheld names": {
+     "names": 400,
+     "right": 0.1375,
+     "right and clear": 0.0075,
+     "clear": 0.0125,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.52,
+     "clear and wrong": 0.005,
+     "nearest is a trained kind": 0.825,
+     "clear and a trained kind": 0.005,
+     "ratio": 0.9651,
+     "distance to the intended name": 0.5947,
+     "distance to the nearest trained kind": 0.5185
+    },
+    "dev names": {
+     "names": 400,
+     "right": 0.105,
+     "right and clear": 0.0075,
+     "clear": 0.0125,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5194,
+     "clear and wrong": 0.005,
+     "nearest is a trained kind": 0.7625,
+     "clear and a trained kind": 0.005,
+     "ratio": 0.9669,
+     "distance to the intended name": 0.6276,
+     "distance to the nearest trained kind": 0.5513
+    },
+    "near names": {
+     "names": 400,
+     "right": 0.1175,
+     "right and clear": 0.0,
+     "clear": 0.0025,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5176,
+     "clear and wrong": 0.0025,
+     "nearest is a trained kind": 0.7875,
+     "clear and a trained kind": 0.0025,
+     "ratio": 0.973,
+     "distance to the intended name": 0.629,
+     "distance to the nearest trained kind": 0.5407
+    },
+    "far names": {
+     "names": 400,
+     "right": 0.0775,
+     "right and clear": 0.0,
+     "clear": 0.0025,
+     "right and ratio at most 0.5": 0.0,
+     "lean": 0.5179,
+     "clear and wrong": 0.0025,
+     "nearest is a trained kind": 0.82,
+     "clear and a trained kind": 0.0025,
+     "ratio": 0.9707,
+     "distance to the intended name": 0.673,
+     "distance to the nearest trained kind": 0.5662
+    }
+   },
+   "code itself, written, A 6x64 after the linear map": {
+    "trained names": {
+     "names with another code": 115,
+     "right": 0.5391,
+     "ratio": 0.9635
+    },
+    "withheld names": {
+     "names with another code": 98,
+     "right": 0.3265,
+     "ratio": 0.9721
+    },
+    "dev names": {
+     "names with another code": 20,
+     "right": 0.15,
+     "ratio": 0.9632
+    },
+    "near names": {
+     "names with another code": 31,
+     "right": 0.0645,
+     "ratio": 0.978
+    },
+    "far names": {
+     "names with another code": 34,
+     "right": 0.0882,
+     "ratio": 0.987
+    }
+   },
+   "code itself, exact, own prompt left out": {
+    "trained names": {
+     "names with another code": 115,
+     "right": 0.9826,
+     "ratio": 0.3868
+    },
+    "withheld names": {
+     "names with another code": 98,
+     "right": 0.9592,
+     "ratio": 0.3841
+    },
+    "dev names": {
+     "names with another code": 20,
+     "right": 0.95,
+     "ratio": 0.4267
+    },
+    "near names": {
+     "names with another code": 31,
+     "right": 0.9355,
+     "ratio": 0.4123
+    },
+    "far names": {
+     "names with another code": 34,
+     "right": 0.9118,
+     "ratio": 0.4697
+    }
+   }
+  },
+  "between two trained kinds of a category": {
+   "rule": {
+    "0.5": {
+     "clear and a trained kind": 0.33,
+     "ratio at most 0.5": 0.045,
+     "ratio at most 0.25": 0.0,
+     "clear": 0.33,
+     "clear and one of both": 0.33,
+     "clear and a third kind": 0.0,
+     "ratio": 0.8154
+    },
+    "0.65": {
+     "clear and a trained kind": 0.67,
+     "ratio at most 0.5": 0.1975,
+     "ratio at most 0.25": 0.0275,
+     "clear": 0.67,
+     "clear and one of both": 0.67,
+     "clear and a third kind": 0.0,
+     "ratio": 0.6465
+    },
+    "0.8": {
+     "clear and a trained kind": 0.8325,
+     "ratio at most 0.5": 0.5275,
+     "ratio at most 0.25": 0.0875,
+     "clear": 0.8325,
+     "clear and one of both": 0.83,
+     "clear and a third kind": 0.0025,
+     "ratio": 0.4881
+    }
+   },
+   "reader, A 2x128": {
+    "0.5": {
+     "clear and a trained kind": 0.0,
+     "ratio at most 0.5": 0.0,
+     "ratio at most 0.25": 0.0,
+     "clear": 0.0,
+     "clear and one of both": 0.0,
+     "clear and a third kind": 0.0,
+     "ratio": 0.9565
+    },
+    "0.65": {
+     "clear and a trained kind": 0.0025,
+     "ratio at most 0.5": 0.0,
+     "ratio at most 0.25": 0.0,
+     "clear": 0.0025,
+     "clear and one of both": 0.0025,
+     "clear and a third kind": 0.0,
+     "ratio": 0.943
+    },
+    "0.8": {
+     "clear and a trained kind": 0.0225,
+     "ratio at most 0.5": 0.0,
+     "ratio at most 0.25": 0.0,
+     "clear": 0.0225,
+     "clear and one of both": 0.0225,
+     "clear and a third kind": 0.0,
+     "ratio": 0.9112
+    }
+   },
+   "reader, A 6x64": {
+    "0.5": {
+     "clear and a trained kind": 0.015,
+     "ratio at most 0.5": 0.0,
+     "ratio at most 0.25": 0.0,
+     "clear": 0.015,
+     "clear and one of both": 0.015,
+     "clear and a third kind": 0.0,
+     "ratio": 0.9399
+    },
+    "0.65": {
+     "clear and a trained kind": 0.0775,
+     "ratio at most 0.5": 0.0,
+     "ratio at most 0.25": 0.0,
+     "clear": 0.0775,
+     "clear and one of both": 0.0775,
+     "clear and a third kind": 0.0,
+     "ratio": 0.899
+    },
+    "0.8": {
+     "clear and a trained kind": 0.1925,
+     "ratio at most 0.5": 0.0,
+     "ratio at most 0.25": 0.0,
+     "clear": 0.1925,
+     "clear and one of both": 0.1925,
+     "clear and a third kind": 0.0,
+     "ratio": 0.8468
+    }
+   },
+   "reader, B flow": {
+    "0.5": {
+     "clear and a trained kind": 0.0925,
+     "ratio at most 0.5": 0.0,
+     "ratio at most 0.25": 0.0,
+     "clear": 0.0925,
+     "clear and one of both": 0.0925,
+     "clear and a third kind": 0.0,
+     "ratio": 0.8887
+    },
+    "0.65": {
+     "clear and a trained kind": 0.8675,
+     "ratio at most 0.5": 0.18,
+     "ratio at most 0.25": 0.0,
+     "clear": 0.8675,
+     "clear and one of both": 0.8675,
+     "clear and a third kind": 0.0,
+     "ratio": 0.5968
+    },
+    "0.8": {
+     "clear and a trained kind": 0.965,
+     "ratio at most 0.5": 0.6625,
+     "ratio at most 0.25": 0.0075,
+     "clear": 0.965,
+     "clear and one of both": 0.965,
+     "clear and a third kind": 0.0,
+     "ratio": 0.4551
+    }
+   },
+   "reader, A 6x64 after the linear map": {
+    "0.5": {
+     "clear and a trained kind": 0.01,
+     "ratio at most 0.5": 0.0,
+     "ratio at most 0.25": 0.0,
+     "clear": 0.01,
+     "clear and one of both": 0.01,
+     "clear and a third kind": 0.0,
+     "ratio": 0.931
+    },
+    "0.65": {
+     "clear and a trained kind": 0.08,
+     "ratio at most 0.5": 0.0,
+     "ratio at most 0.25": 0.0,
+     "clear": 0.08,
+     "clear and one of both": 0.08,
+     "clear and a third kind": 0.0,
+     "ratio": 0.9014
+    },
+    "0.8": {
+     "clear and a trained kind": 0.22,
+     "ratio at most 0.5": 0.0,
+     "ratio at most 0.25": 0.0,
+     "clear": 0.22,
+     "clear and one of both": 0.22,
+     "clear and a third kind": 0.0,
+     "ratio": 0.8457
+    }
+   },
+   "code itself": {
+    "0.5": {
+     "one of both": 1.0,
+     "ratio": 0.9999
+    },
+    "0.65": {
+     "one of both": 1.0,
+     "ratio": 0.514
+    },
+    "0.8": {
+     "one of both": 1.0,
+     "ratio": 0.2451
+    }
+   }
+  },
+  "between two new kinds of a category": {
+   "near names": {
+    "rule": {
+     "0.5": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.1,
+      "clear and one of both": 0.1,
+      "clear and a third kind": 0.0,
+      "ratio": 0.8926
+     },
+     "0.65": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.025,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.4625,
+      "clear and one of both": 0.4625,
+      "clear and a third kind": 0.0,
+      "ratio": 0.7673
+     },
+     "0.8": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.1225,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.71,
+      "clear and one of both": 0.71,
+      "clear and a third kind": 0.0,
+      "ratio": 0.6518
+     }
+    },
+    "reader, A 2x128": {
+     "0.5": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.0,
+      "clear and one of both": 0.0,
+      "clear and a third kind": 0.0,
+      "ratio": 0.9635
+     },
+     "0.65": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.0025,
+      "clear and one of both": 0.0025,
+      "clear and a third kind": 0.0,
+      "ratio": 0.9611
+     },
+     "0.8": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.0025,
+      "clear and one of both": 0.0025,
+      "clear and a third kind": 0.0,
+      "ratio": 0.9449
+     }
+    },
+    "reader, A 6x64": {
+     "0.5": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.0025,
+      "clear and one of both": 0.0025,
+      "clear and a third kind": 0.0,
+      "ratio": 0.9478
+     },
+     "0.65": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.015,
+      "clear and one of both": 0.015,
+      "clear and a third kind": 0.0,
+      "ratio": 0.9288
+     },
+     "0.8": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.085,
+      "clear and one of both": 0.085,
+      "clear and a third kind": 0.0,
+      "ratio": 0.8942
+     }
+    },
+    "reader, B flow": {
+     "0.5": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.095,
+      "clear and one of both": 0.095,
+      "clear and a third kind": 0.0,
+      "ratio": 0.8818
+     },
+     "0.65": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.03,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.565,
+      "clear and one of both": 0.565,
+      "clear and a third kind": 0.0,
+      "ratio": 0.723
+     },
+     "0.8": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.2675,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.745,
+      "clear and one of both": 0.745,
+      "clear and a third kind": 0.0,
+      "ratio": 0.6042
+     }
+    },
+    "reader, A 6x64 after the linear map": {
+     "0.5": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.005,
+      "clear and one of both": 0.005,
+      "clear and a third kind": 0.0,
+      "ratio": 0.9446
+     },
+     "0.65": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.015,
+      "clear and one of both": 0.015,
+      "clear and a third kind": 0.0,
+      "ratio": 0.9253
+     },
+     "0.8": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.085,
+      "clear and one of both": 0.085,
+      "clear and a third kind": 0.0,
+      "ratio": 0.8877
+     }
+    },
+    "code itself": {
+     "0.5": {
+      "one of both": 1.0,
+      "ratio": 0.9999
+     },
+     "0.65": {
+      "one of both": 1.0,
+      "ratio": 0.5156
+     },
+     "0.8": {
+      "one of both": 1.0,
+      "ratio": 0.2422
+     }
+    }
+   },
+   "far names": {
+    "rule": {
+     "0.5": {
+      "clear and a trained kind": 0.0025,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.085,
+      "clear and one of both": 0.0825,
+      "clear and a third kind": 0.0025,
+      "ratio": 0.8934
+     },
+     "0.65": {
+      "clear and a trained kind": 0.0025,
+      "ratio at most 0.5": 0.0075,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.4325,
+      "clear and one of both": 0.43,
+      "clear and a third kind": 0.0025,
+      "ratio": 0.7704
+     },
+     "0.8": {
+      "clear and a trained kind": 0.005,
+      "ratio at most 0.5": 0.075,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.7325,
+      "clear and one of both": 0.7275,
+      "clear and a third kind": 0.005,
+      "ratio": 0.6652
+     }
+    },
+    "reader, A 2x128": {
+     "0.5": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.0,
+      "clear and one of both": 0.0,
+      "clear and a third kind": 0.0,
+      "ratio": 0.9698
+     },
+     "0.65": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.0,
+      "clear and one of both": 0.0,
+      "clear and a third kind": 0.0,
+      "ratio": 0.961
+     },
+     "0.8": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.0025,
+      "clear and one of both": 0.0025,
+      "clear and a third kind": 0.0,
+      "ratio": 0.9386
+     }
+    },
+    "reader, A 6x64": {
+     "0.5": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.0,
+      "clear and one of both": 0.0,
+      "clear and a third kind": 0.0,
+      "ratio": 0.961
+     },
+     "0.65": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.0125,
+      "clear and one of both": 0.0125,
+      "clear and a third kind": 0.0,
+      "ratio": 0.9247
+     },
+     "0.8": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.05,
+      "clear and one of both": 0.05,
+      "clear and a third kind": 0.0,
+      "ratio": 0.8873
+     }
+    },
+    "reader, B flow": {
+     "0.5": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.065,
+      "clear and one of both": 0.065,
+      "clear and a third kind": 0.0,
+      "ratio": 0.8982
+     },
+     "0.65": {
+      "clear and a trained kind": 0.0025,
+      "ratio at most 0.5": 0.0175,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.5875,
+      "clear and one of both": 0.585,
+      "clear and a third kind": 0.0025,
+      "ratio": 0.7258
+     },
+     "0.8": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.1925,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.815,
+      "clear and one of both": 0.815,
+      "clear and a third kind": 0.0,
+      "ratio": 0.6055
+     }
+    },
+    "reader, A 6x64 after the linear map": {
+     "0.5": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.0,
+      "clear and one of both": 0.0,
+      "clear and a third kind": 0.0,
+      "ratio": 0.9578
+     },
+     "0.65": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.015,
+      "clear and one of both": 0.015,
+      "clear and a third kind": 0.0,
+      "ratio": 0.9253
+     },
+     "0.8": {
+      "clear and a trained kind": 0.0,
+      "ratio at most 0.5": 0.0,
+      "ratio at most 0.25": 0.0,
+      "clear": 0.0625,
+      "clear and one of both": 0.0625,
+      "clear and a third kind": 0.0,
+      "ratio": 0.8832
+     }
+    },
+    "code itself": {
+     "0.5": {
+      "one of both": 0.9975,
+      "ratio": 0.9999
+     },
+     "0.65": {
+      "one of both": 1.0,
+      "ratio": 0.5124
+     },
+     "0.8": {
+      "one of both": 1.0,
+      "ratio": 0.2462
+     }
+    }
+   }
+  },
+  "nearest row in the codes is a trained kind": {
+   "trained names": 0.7975,
+   "withheld names": 0.84,
+   "dev names": 0.355,
+   "near names": 0.25,
+   "far names": 0.1825
+  }
+ },
+ "category found": {
+  "train": {
+   "linear map": {
+    "categories": 38,
+    "among": 781,
+    "first": 0.4211,
+    "among the first five": 0.8421,
+    "median rank": 1.0
+   },
+   "A 2x128": {
+    "categories": 38,
+    "among": 781,
+    "first": 0.5,
+    "among the first five": 0.7895,
+    "median rank": 0.5
+   },
+   "A 6x64": {
+    "categories": 38,
+    "among": 781,
+    "first": 0.4737,
+    "among the first five": 0.8947,
+    "median rank": 1.0
+   },
+   "B flow": {
+    "categories": 38,
+    "among": 781,
+    "first": 0.7105,
+    "among the first five": 0.9474,
+    "median rank": 0.0
+   },
+   "A 6x64 after the linear map": {
+    "categories": 38,
+    "among": 781,
+    "first": 0.6053,
+    "among the first five": 0.8684,
+    "median rank": 0.0
+   }
+  },
+  "dev": {
+   "linear map": {
+    "categories": 27,
+    "among": 27,
+    "first": 0.9259,
+    "among the first five": 1,
+    "median rank": 0
+   },
+   "A 2x128": {
+    "categories": 27,
+    "among": 27,
+    "first": 0.7778,
+    "among the first five": 0.963,
+    "median rank": 0
+   },
+   "A 6x64": {
+    "categories": 27,
+    "among": 27,
+    "first": 0.7407,
+    "among the first five": 0.963,
+    "median rank": 0
+   },
+   "B flow": {
+    "categories": 27,
+    "among": 27,
+    "first": 0.8889,
+    "among the first five": 1,
+    "median rank": 0
+   },
+   "A 6x64 after the linear map": {
+    "categories": 27,
+    "among": 27,
+    "first": 0.7037,
+    "among the first five": 0.963,
+    "median rank": 0
+   }
+  },
+  "near": {
+   "linear map": {
+    "categories": 47,
+    "among": 47,
+    "first": 0.8723,
+    "among the first five": 1,
+    "median rank": 0
+   },
+   "A 2x128": {
+    "categories": 47,
+    "among": 47,
+    "first": 0.7021,
+    "among the first five": 0.9787,
+    "median rank": 0
+   },
+   "A 6x64": {
+    "categories": 47,
+    "among": 47,
+    "first": 0.8085,
+    "among the first five": 0.9787,
+    "median rank": 0
+   },
+   "B flow": {
+    "categories": 47,
+    "among": 47,
+    "first": 0.8723,
+    "among the first five": 1,
+    "median rank": 0
+   },
+   "A 6x64 after the linear map": {
+    "categories": 47,
+    "among": 47,
+    "first": 0.7234,
+    "among the first five": 1,
+    "median rank": 0
+   }
+  },
+  "far": {
+   "linear map": {
+    "categories": 60,
+    "among": 60,
+    "first": 0.55,
+    "among the first five": 0.9167,
+    "median rank": 0.0
+   },
+   "A 2x128": {
+    "categories": 60,
+    "among": 60,
+    "first": 0.4,
+    "among the first five": 0.75,
+    "median rank": 1.5
+   },
+   "A 6x64": {
+    "categories": 60,
+    "among": 60,
+    "first": 0.45,
+    "among the first five": 0.8167,
+    "median rank": 1.0
+   },
+   "B flow": {
+    "categories": 60,
+    "among": 60,
+    "first": 0.5333,
+    "among the first five": 0.8667,
+    "median rank": 0.0
+   },
+   "A 6x64 after the linear map": {
+    "categories": 60,
+    "among": 60,
+    "first": 0.3833,
+    "among the first five": 0.8,
+    "median rank": 1.0
+   }
+  }
+ },
+ "spread of the codes over seeds": {
+  "A 2x128": {
+   "train": 0.2676,
+   "dev": 0.3087,
+   "near": 0.3228,
+   "far": 0.5079
+  },
+  "A 6x64": {
+   "train": 0.3058,
+   "dev": 0.3576,
+   "near": 0.3766,
+   "far": 0.5123
+  },
+  "B flow": {
+   "train": 0.5597,
+   "dev": 0.6793,
+   "near": 0.6842,
+   "far": 0.7707
+  },
+  "A 6x64 after the linear map": {
+   "train": 0.3874,
+   "dev": 0.357,
+   "near": 0.3464,
+   "far": 0.4714
+  }
+ },
+ "selection": {
+  "answers": {
+   "copy | stored states": {
+    "train": {
+     "own prompt": {
+      "categories": 48,
+      "valid": 1,
+      "valid interval": [
+       1,
+       1
+      ],
+      "nearest is listed": 1,
+      "clear": 1,
+      "ratio": 0.0,
+      "valid, trained kind": 1,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 1,
+      "all answers, nearest is a trained kind": 1,
+      "share of valid answers that are trained kinds": 1,
+      "nearest is listed and ratio at most 0.5": 1,
+      "lean of valid answers": 1.0,
+      "clean valid": 0.3307,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.3848,
+      "effective valid kinds, median category": 9.84,
+      "categories without a valid answer": 0,
+      "share of valid answers that the 16 nearest contexts hold": 1
+     },
+     "other prompt": {
+      "categories": 48,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 1,
+      "ratio": 0.0,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 1,
+      "all answers, nearest is a trained kind": 1,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 48
+     }
+    },
+    "dev": {
+     "own prompt": {
+      "categories": 41,
+      "valid": 0.0808,
+      "valid interval": [
+       0.0358,
+       0.1395
+      ],
+      "nearest is listed": 0.0808,
+      "clear": 1,
+      "ratio": 0.0,
+      "valid, trained kind": 0.0808,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 1,
+      "all answers, nearest is a trained kind": 1,
+      "share of valid answers that are trained kinds": 1,
+      "nearest is listed and ratio at most 0.5": 0.0808,
+      "lean of valid answers": 1.0,
+      "clean valid": 0.0808,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0808,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 27,
+      "share of valid answers that the 16 nearest contexts hold": 1
+     },
+     "other prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 1,
+      "ratio": 0.0,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 1,
+      "all answers, nearest is a trained kind": 1,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     }
+    },
+    "near": {
+     "own prompt": {
+      "categories": 70,
+      "valid": 0.0598,
+      "valid interval": [
+       0.033,
+       0.0902
+      ],
+      "nearest is listed": 0.0598,
+      "clear": 1,
+      "ratio": 0.0,
+      "valid, trained kind": 0.0598,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 1,
+      "all answers, nearest is a trained kind": 1,
+      "share of valid answers that are trained kinds": 1,
+      "nearest is listed and ratio at most 0.5": 0.0598,
+      "lean of valid answers": 1.0,
+      "clean valid": 0.0598,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0598,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 51,
+      "share of valid answers that the 16 nearest contexts hold": 1
+     },
+     "other prompt": {
+      "categories": 70,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 1,
+      "ratio": 0.0,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 1,
+      "all answers, nearest is a trained kind": 1,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 70
+     }
+    },
+    "far": {
+     "own prompt": {
+      "categories": 87,
+      "valid": 0.0233,
+      "valid interval": [
+       0.0104,
+       0.0395
+      ],
+      "nearest is listed": 0.0233,
+      "clear": 1,
+      "ratio": -0.0,
+      "valid, trained kind": 0.0233,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 1,
+      "all answers, nearest is a trained kind": 1,
+      "share of valid answers that are trained kinds": 1,
+      "nearest is listed and ratio at most 0.5": 0.0233,
+      "lean of valid answers": 1.0,
+      "clean valid": 0.0233,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0233,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 74,
+      "share of valid answers that the 16 nearest contexts hold": 1
+     },
+     "other prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 1,
+      "ratio": 0.0,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 1,
+      "all answers, nearest is a trained kind": 1,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     }
+    }
+   },
+   "A 2x128 | trained reader": {
+    "train": {
+     "own prompt": {
+      "categories": 48,
+      "valid": 0.0007,
+      "valid interval": [
+       0,
+       0.002
+      ],
+      "nearest is listed": 0.2917,
+      "clear": 0.0007,
+      "ratio": 0.9699,
+      "valid, trained kind": 0.0007,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0007,
+      "all answers, nearest is a trained kind": 0.8971,
+      "share of valid answers that are trained kinds": 1,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": 0.639,
+      "clean valid": 0.0007,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.1582,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 47,
+      "share of valid answers that the 16 nearest contexts hold": 1
+     },
+     "other prompt": {
+      "categories": 48,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0007,
+      "ratio": 0.9699,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0007,
+      "all answers, nearest is a trained kind": 0.8971,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 48
+     }
+    },
+    "dev": {
+     "own prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0793,
+      "clear": 0,
+      "ratio": 0.9707,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0,
+      "all answers, nearest is a trained kind": 0.8613,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0252,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     },
+     "other prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0,
+      "ratio": 0.9707,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0,
+      "all answers, nearest is a trained kind": 0.8613,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     }
+    },
+    "near": {
+     "own prompt": {
+      "categories": 70,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0246,
+      "clear": 0.0004,
+      "ratio": 0.9741,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0004,
+      "all answers, nearest is a trained kind": 0.9076,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0138,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 70
+     },
+     "other prompt": {
+      "categories": 70,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0004,
+      "ratio": 0.9741,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0004,
+      "all answers, nearest is a trained kind": 0.9076,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 70
+     }
+    },
+    "far": {
+     "own prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0101,
+      "clear": 0.0004,
+      "ratio": 0.9702,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0004,
+      "all answers, nearest is a trained kind": 0.8567,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0061,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     },
+     "other prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0004,
+      "ratio": 0.9702,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0004,
+      "all answers, nearest is a trained kind": 0.8567,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     }
+    }
+   },
+   "A 2x128 | closed-form rule": {
+    "train": {
+     "own prompt": {
+      "categories": 48,
+      "valid": 0.0293,
+      "valid interval": [
+       0.0072,
+       0.0579
+      ],
+      "nearest is listed": 0.2559,
+      "clear": 0.0365,
+      "ratio": 0.9632,
+      "valid, trained kind": 0.0293,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0365,
+      "all answers, nearest is a trained kind": 0.9212,
+      "share of valid answers that are trained kinds": 1,
+      "nearest is listed and ratio at most 0.5": 0.002,
+      "lean of valid answers": 0.634,
+      "clean valid": 0.0189,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.1491,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 40,
+      "share of valid answers that the 16 nearest contexts hold": 1
+     },
+     "other prompt": {
+      "categories": 48,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0365,
+      "ratio": 0.9632,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0365,
+      "all answers, nearest is a trained kind": 0.9212,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 48
+     }
+    },
+    "dev": {
+     "own prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0465,
+      "clear": 0.0061,
+      "ratio": 0.9638,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0061,
+      "all answers, nearest is a trained kind": 0.9017,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0114,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     },
+     "other prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0061,
+      "ratio": 0.9638,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0061,
+      "all answers, nearest is a trained kind": 0.9017,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     }
+    },
+    "near": {
+     "own prompt": {
+      "categories": 70,
+      "valid": 0.0004,
+      "valid interval": [
+       0,
+       0.0013
+      ],
+      "nearest is listed": 0.0263,
+      "clear": 0.004,
+      "ratio": 0.9644,
+      "valid, trained kind": 0.0004,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.004,
+      "all answers, nearest is a trained kind": 0.9554,
+      "share of valid answers that are trained kinds": 1,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": 0.537,
+      "clean valid": 0.0004,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0134,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 69,
+      "share of valid answers that the 16 nearest contexts hold": 1
+     },
+     "other prompt": {
+      "categories": 70,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.004,
+      "ratio": 0.9644,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.004,
+      "all answers, nearest is a trained kind": 0.9554,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 70
+     }
+    },
+    "far": {
+     "own prompt": {
+      "categories": 87,
+      "valid": 0.0004,
+      "valid interval": [
+       0,
+       0.0011
+      ],
+      "nearest is listed": 0.0057,
+      "clear": 0.0079,
+      "ratio": 0.969,
+      "valid, trained kind": 0.0004,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0075,
+      "all answers, nearest is a trained kind": 0.9156,
+      "share of valid answers that are trained kinds": 1,
+      "nearest is listed and ratio at most 0.5": 0.0004,
+      "lean of valid answers": 0.902,
+      "clean valid": 0.0004,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0068,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 86,
+      "share of valid answers that the 16 nearest contexts hold": 1
+     },
+     "other prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0018,
+      "clear": 0.0079,
+      "ratio": 0.969,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0075,
+      "all answers, nearest is a trained kind": 0.9156,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0018,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     }
+    }
+   },
+   "A 6x64 | trained reader": {
+    "train": {
+     "own prompt": {
+      "categories": 48,
+      "valid": 0.0091,
+      "valid interval": [
+       0.0013,
+       0.0208
+      ],
+      "nearest is listed": 0.5872,
+      "clear": 0.0111,
+      "ratio": 0.964,
+      "valid, trained kind": 0.0091,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0111,
+      "all answers, nearest is a trained kind": 0.9232,
+      "share of valid answers that are trained kinds": 1,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": 0.645,
+      "clean valid": 0.0098,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.2878,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 43,
+      "share of valid answers that the 16 nearest contexts hold": 1
+     },
+     "other prompt": {
+      "categories": 48,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0111,
+      "ratio": 0.964,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0111,
+      "all answers, nearest is a trained kind": 0.9232,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 48
+     }
+    },
+    "dev": {
+     "own prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0854,
+      "clear": 0,
+      "ratio": 0.9699,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0,
+      "all answers, nearest is a trained kind": 0.8872,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0427,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     },
+     "other prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0,
+      "ratio": 0.9699,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0,
+      "all answers, nearest is a trained kind": 0.8872,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     }
+    },
+    "near": {
+     "own prompt": {
+      "categories": 70,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0625,
+      "clear": 0.0031,
+      "ratio": 0.9715,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0031,
+      "all answers, nearest is a trained kind": 0.9174,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0339,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 70
+     },
+     "other prompt": {
+      "categories": 70,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0004,
+      "clear": 0.0031,
+      "ratio": 0.9715,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0031,
+      "all answers, nearest is a trained kind": 0.9174,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0004,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 70
+     }
+    },
+    "far": {
+     "own prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0208,
+      "clear": 0.0022,
+      "ratio": 0.9739,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0018,
+      "all answers, nearest is a trained kind": 0.9091,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0151,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     },
+     "other prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0022,
+      "ratio": 0.9739,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0018,
+      "all answers, nearest is a trained kind": 0.9091,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     }
+    }
+   },
+   "A 6x64 | closed-form rule": {
+    "train": {
+     "own prompt": {
+      "categories": 48,
+      "valid": 0.0326,
+      "valid interval": [
+       0.0111,
+       0.0586
+      ],
+      "nearest is listed": 0.3984,
+      "clear": 0.0371,
+      "ratio": 0.9685,
+      "valid, trained kind": 0.0326,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0371,
+      "all answers, nearest is a trained kind": 0.931,
+      "share of valid answers that are trained kinds": 1,
+      "nearest is listed and ratio at most 0.5": 0.0007,
+      "lean of valid answers": 0.597,
+      "clean valid": 0.0189,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.2025,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 38,
+      "share of valid answers that the 16 nearest contexts hold": 1
+     },
+     "other prompt": {
+      "categories": 48,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0371,
+      "ratio": 0.9685,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0371,
+      "all answers, nearest is a trained kind": 0.931,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 48
+     }
+    },
+    "dev": {
+     "own prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0541,
+      "clear": 0.0046,
+      "ratio": 0.968,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0046,
+      "all answers, nearest is a trained kind": 0.9017,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0252,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     },
+     "other prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0046,
+      "ratio": 0.968,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0046,
+      "all answers, nearest is a trained kind": 0.9017,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     }
+    },
+    "near": {
+     "own prompt": {
+      "categories": 70,
+      "valid": 0.0009,
+      "valid interval": [
+       0,
+       0.0022
+      ],
+      "nearest is listed": 0.0661,
+      "clear": 0.0071,
+      "ratio": 0.97,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0.0009,
+      "clear, trained kind": 0.0058,
+      "all answers, nearest is a trained kind": 0.9268,
+      "share of valid answers that are trained kinds": 0,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": 0.535,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0353,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 68,
+      "share of valid answers that the 16 nearest contexts hold": 0
+     },
+     "other prompt": {
+      "categories": 70,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0071,
+      "ratio": 0.97,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0058,
+      "all answers, nearest is a trained kind": 0.9268,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 70
+     }
+    },
+    "far": {
+     "own prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0176,
+      "clear": 0.0043,
+      "ratio": 0.9725,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0025,
+      "all answers, nearest is a trained kind": 0.9199,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0119,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     },
+     "other prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0043,
+      "ratio": 0.9725,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0025,
+      "all answers, nearest is a trained kind": 0.9195,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     }
+    }
+   },
+   "B flow | trained reader": {
+    "train": {
+     "own prompt": {
+      "categories": 48,
+      "valid": 0.0026,
+      "valid interval": [
+       0,
+       0.0078
+      ],
+      "nearest is listed": 0.9089,
+      "clear": 0.0026,
+      "ratio": 0.9659,
+      "valid, trained kind": 0.0026,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0026,
+      "all answers, nearest is a trained kind": 0.9707,
+      "share of valid answers that are trained kinds": 1,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": 0.6,
+      "clean valid": 0.0033,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.4622,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 47,
+      "share of valid answers that the 16 nearest contexts hold": 1
+     },
+     "other prompt": {
+      "categories": 48,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0026,
+      "ratio": 0.9659,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0026,
+      "all answers, nearest is a trained kind": 0.9707,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 48
+     }
+    },
+    "dev": {
+     "own prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.1105,
+      "clear": 0.0008,
+      "ratio": 0.9808,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0008,
+      "all answers, nearest is a trained kind": 0.8963,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0556,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     },
+     "other prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0008,
+      "clear": 0.0008,
+      "ratio": 0.9808,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0008,
+      "all answers, nearest is a trained kind": 0.8963,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0008,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     }
+    },
+    "near": {
+     "own prompt": {
+      "categories": 70,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.1098,
+      "clear": 0,
+      "ratio": 0.9804,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0,
+      "all answers, nearest is a trained kind": 0.8982,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0741,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 70
+     },
+     "other prompt": {
+      "categories": 70,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0,
+      "ratio": 0.9804,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0,
+      "all answers, nearest is a trained kind": 0.8982,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 70
+     }
+    },
+    "far": {
+     "own prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0632,
+      "clear": 0.0004,
+      "ratio": 0.9847,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0004,
+      "all answers, nearest is a trained kind": 0.8556,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0205,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     },
+     "other prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0004,
+      "ratio": 0.9847,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0004,
+      "all answers, nearest is a trained kind": 0.8556,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     }
+    }
+   },
+   "B flow | closed-form rule": {
+    "train": {
+     "own prompt": {
+      "categories": 48,
+      "valid": 0.0039,
+      "valid interval": [
+       0,
+       0.0104
+      ],
+      "nearest is listed": 0.8717,
+      "clear": 0.0039,
+      "ratio": 0.9679,
+      "valid, trained kind": 0.0039,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0039,
+      "all answers, nearest is a trained kind": 0.9701,
+      "share of valid answers that are trained kinds": 1,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": 0.631,
+      "clean valid": 0.0039,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.4329,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 45,
+      "share of valid answers that the 16 nearest contexts hold": 1
+     },
+     "other prompt": {
+      "categories": 48,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0039,
+      "ratio": 0.9679,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0039,
+      "all answers, nearest is a trained kind": 0.9701,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 48
+     }
+    },
+    "dev": {
+     "own prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.1006,
+      "clear": 0.0008,
+      "ratio": 0.9796,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0008,
+      "all answers, nearest is a trained kind": 0.9047,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0518,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     },
+     "other prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0008,
+      "ratio": 0.9796,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0008,
+      "all answers, nearest is a trained kind": 0.9047,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     }
+    },
+    "near": {
+     "own prompt": {
+      "categories": 70,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0964,
+      "clear": 0.0004,
+      "ratio": 0.98,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0004,
+      "all answers, nearest is a trained kind": 0.9098,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0634,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 70
+     },
+     "other prompt": {
+      "categories": 70,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0004,
+      "ratio": 0.98,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0004,
+      "all answers, nearest is a trained kind": 0.9098,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 70
+     }
+    },
+    "far": {
+     "own prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0521,
+      "clear": 0.0011,
+      "ratio": 0.9845,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0011,
+      "all answers, nearest is a trained kind": 0.8552,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.019,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     },
+     "other prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0004,
+      "clear": 0.0011,
+      "ratio": 0.9845,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0011,
+      "all answers, nearest is a trained kind": 0.8552,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0004,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     }
+    }
+   },
+   "A 6x64 after the linear map | trained reader": {
+    "train": {
+     "own prompt": {
+      "categories": 48,
+      "valid": 0.028,
+      "valid interval": [
+       0.0124,
+       0.0469
+      ],
+      "nearest is listed": 0.7728,
+      "clear": 0.028,
+      "ratio": 0.9438,
+      "valid, trained kind": 0.028,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.028,
+      "all answers, nearest is a trained kind": 0.946,
+      "share of valid answers that are trained kinds": 1,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": 0.64,
+      "clean valid": 0.0202,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.3451,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 34,
+      "share of valid answers that the 16 nearest contexts hold": 1
+     },
+     "other prompt": {
+      "categories": 48,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.028,
+      "ratio": 0.9438,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.028,
+      "all answers, nearest is a trained kind": 0.946,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 48
+     }
+    },
+    "dev": {
+     "own prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0648,
+      "clear": 0.0274,
+      "ratio": 0.9536,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0274,
+      "all answers, nearest is a trained kind": 0.952,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0579,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     },
+     "other prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0274,
+      "ratio": 0.9536,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0274,
+      "all answers, nearest is a trained kind": 0.952,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     }
+    },
+    "near": {
+     "own prompt": {
+      "categories": 70,
+      "valid": 0.0063,
+      "valid interval": [
+       0,
+       0.0187
+      ],
+      "nearest is listed": 0.0451,
+      "clear": 0.0335,
+      "ratio": 0.9578,
+      "valid, trained kind": 0.0063,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0335,
+      "all answers, nearest is a trained kind": 0.9536,
+      "share of valid answers that are trained kinds": 1,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": 0.686,
+      "clean valid": 0.0063,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0339,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 69,
+      "share of valid answers that the 16 nearest contexts hold": 1
+     },
+     "other prompt": {
+      "categories": 70,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0335,
+      "ratio": 0.9578,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0335,
+      "all answers, nearest is a trained kind": 0.9536,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 70
+     }
+    },
+    "far": {
+     "own prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0187,
+      "clear": 0.0097,
+      "ratio": 0.9639,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0097,
+      "all answers, nearest is a trained kind": 0.9447,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0136,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     },
+     "other prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0097,
+      "ratio": 0.9639,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0097,
+      "all answers, nearest is a trained kind": 0.9447,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     }
+    }
+   },
+   "A 6x64 after the linear map | closed-form rule": {
+    "train": {
+     "own prompt": {
+      "categories": 48,
+      "valid": 0.0326,
+      "valid interval": [
+       0.0169,
+       0.0508
+      ],
+      "nearest is listed": 0.5397,
+      "clear": 0.0326,
+      "ratio": 0.9623,
+      "valid, trained kind": 0.0326,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0326,
+      "all answers, nearest is a trained kind": 0.9349,
+      "share of valid answers that are trained kinds": 1,
+      "nearest is listed and ratio at most 0.5": 0.0111,
+      "lean of valid answers": 0.663,
+      "clean valid": 0.0189,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.2611,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 32,
+      "share of valid answers that the 16 nearest contexts hold": 1
+     },
+     "other prompt": {
+      "categories": 48,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0326,
+      "ratio": 0.9623,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0326,
+      "all answers, nearest is a trained kind": 0.9349,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 48
+     }
+    },
+    "dev": {
+     "own prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0549,
+      "clear": 0.029,
+      "ratio": 0.9577,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.029,
+      "all answers, nearest is a trained kind": 0.9169,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0473,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     },
+     "other prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.029,
+      "ratio": 0.9577,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.029,
+      "all answers, nearest is a trained kind": 0.9169,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     }
+    },
+    "near": {
+     "own prompt": {
+      "categories": 70,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0625,
+      "clear": 0.0112,
+      "ratio": 0.9624,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0112,
+      "all answers, nearest is a trained kind": 0.9348,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0415,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 70
+     },
+     "other prompt": {
+      "categories": 70,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0112,
+      "ratio": 0.9624,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0112,
+      "all answers, nearest is a trained kind": 0.9348,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 70
+     }
+    },
+    "far": {
+     "own prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0119,
+      "clear": 0.0176,
+      "ratio": 0.9669,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0176,
+      "all answers, nearest is a trained kind": 0.9573,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0079,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     },
+     "other prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0176,
+      "ratio": 0.9669,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0176,
+      "all answers, nearest is a trained kind": 0.9573,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     }
+    }
+   },
+   "linear map, no choice | closed-form rule": {
+    "train": {
+     "own prompt": {
+      "categories": 48,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.625,
+      "clear": 0,
+      "ratio": 0.9698,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0,
+      "all answers, nearest is a trained kind": 0.9792,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.2917,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 48
+     }
+    },
+    "dev": {
+     "own prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.439,
+      "clear": 0,
+      "ratio": 0.9725,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0,
+      "all answers, nearest is a trained kind": 0.7317,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.122,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     }
+    },
+    "near": {
+     "own prompt": {
+      "categories": 70,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.4,
+      "clear": 0,
+      "ratio": 0.9724,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0,
+      "all answers, nearest is a trained kind": 0.7286,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.1429,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 70
+     }
+    },
+    "far": {
+     "own prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.5287,
+      "clear": 0,
+      "ratio": 0.9761,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0,
+      "all answers, nearest is a trained kind": 0.5172,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.046,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     }
+    }
+   },
+   "present selector | closed-form rule": {
+    "train": {
+     "own prompt": {
+      "categories": 48,
+      "valid": 0.0013,
+      "valid interval": [
+       0,
+       0.0039
+      ],
+      "nearest is listed": 0.5085,
+      "clear": 0.0013,
+      "ratio": 0.973,
+      "valid, trained kind": 0.0013,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0013,
+      "all answers, nearest is a trained kind": 0.9082,
+      "share of valid answers that are trained kinds": 1,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": 0.633,
+      "clean valid": 0.0026,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.2311,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 47,
+      "share of valid answers that the 16 nearest contexts hold": 1
+     },
+     "other prompt": {
+      "categories": 48,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0013,
+      "ratio": 0.973,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0013,
+      "all answers, nearest is a trained kind": 0.9082,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 48
+     }
+    },
+    "dev": {
+     "own prompt": {
+      "categories": 41,
+      "valid": 0.0008,
+      "valid interval": [
+       0,
+       0.0023
+      ],
+      "nearest is listed": 0.0358,
+      "clear": 0.0008,
+      "ratio": 0.9773,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0.0008,
+      "clear, trained kind": 0,
+      "all answers, nearest is a trained kind": 0.9024,
+      "share of valid answers that are trained kinds": 0,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": 0.535,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.016,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 40,
+      "share of valid answers that the 16 nearest contexts hold": 0
+     },
+     "other prompt": {
+      "categories": 41,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0008,
+      "ratio": 0.9773,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0,
+      "all answers, nearest is a trained kind": 0.9024,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 41
+     }
+    },
+    "near": {
+     "own prompt": {
+      "categories": 70,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.058,
+      "clear": 0,
+      "ratio": 0.9788,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0,
+      "all answers, nearest is a trained kind": 0.9049,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0205,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 70
+     },
+     "other prompt": {
+      "categories": 70,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0,
+      "ratio": 0.9788,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0,
+      "all answers, nearest is a trained kind": 0.9049,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 70
+     }
+    },
+    "far": {
+     "own prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0.0169,
+      "clear": 0.0004,
+      "ratio": 0.982,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0004,
+      "all answers, nearest is a trained kind": 0.8768,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0.0061,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     },
+     "other prompt": {
+      "categories": 87,
+      "valid": 0,
+      "valid interval": [
+       0,
+       0
+      ],
+      "nearest is listed": 0,
+      "clear": 0.0004,
+      "ratio": 0.982,
+      "valid, trained kind": 0,
+      "valid, never-trained kind": 0,
+      "clear, trained kind": 0.0004,
+      "all answers, nearest is a trained kind": 0.8768,
+      "share of valid answers that are trained kinds": null,
+      "nearest is listed and ratio at most 0.5": 0,
+      "lean of valid answers": null,
+      "clean valid": 0,
+      "clean valid, never-trained kind": 0,
+      "clean nearest is listed": 0,
+      "effective valid kinds, median category": 0.0,
+      "categories without a valid answer": 87
+     }
+    }
+   }
+  },
+  "perfect choice": {
+   "train": {
+    "categories": 48,
+    "valid": 1,
+    "valid interval": [
+     1,
+     1
+    ],
+    "nearest is listed": 1,
+    "clear": 1,
+    "ratio": 0.0,
+    "valid, trained kind": 0.8411,
+    "valid, never-trained kind": 0.1589,
+    "clear, trained kind": 0.8411,
+    "all answers, nearest is a trained kind": 0.8411,
+    "share of valid answers that are trained kinds": 0.8411,
+    "nearest is listed and ratio at most 0.5": 1,
+    "lean of valid answers": 1.0,
+    "clean valid": 0.3086,
+    "clean valid, never-trained kind": 0.0443,
+    "clean nearest is listed": 0.3626,
+    "effective valid kinds, median category": 11.1,
+    "categories without a valid answer": 0,
+    "share of valid answers that the 16 nearest contexts hold": 0.8411
+   },
+   "dev": {
+    "categories": 41,
+    "valid": 1,
+    "valid interval": [
+     1,
+     1
+    ],
+    "nearest is listed": 1,
+    "clear": 1,
+    "ratio": 0.0,
+    "valid, trained kind": 0.1822,
+    "valid, never-trained kind": 0.8178,
+    "clear, trained kind": 0.1822,
+    "all answers, nearest is a trained kind": 0.1822,
+    "share of valid answers that are trained kinds": 0.1822,
+    "nearest is listed and ratio at most 0.5": 1,
+    "lean of valid answers": 1.0,
+    "clean valid": 0.2157,
+    "clean valid, never-trained kind": 0.0381,
+    "clean nearest is listed": 0.2416,
+    "effective valid kinds, median category": 11.07,
+    "categories without a valid answer": 0,
+    "share of valid answers that the 16 nearest contexts hold": 0.0823
+   },
+   "near": {
+    "categories": 70,
+    "valid": 1,
+    "valid interval": [
+     1,
+     1
+    ],
+    "nearest is listed": 1,
+    "clear": 1,
+    "ratio": 0.0,
+    "valid, trained kind": 0.1527,
+    "valid, never-trained kind": 0.8473,
+    "clear, trained kind": 0.1527,
+    "all answers, nearest is a trained kind": 0.1527,
+    "share of valid answers that are trained kinds": 0.1527,
+    "nearest is listed and ratio at most 0.5": 1,
+    "lean of valid answers": 1.0,
+    "clean valid": 0.2161,
+    "clean valid, never-trained kind": 0.0629,
+    "clean nearest is listed": 0.2746,
+    "effective valid kinds, median category": 11.1,
+    "categories without a valid answer": 0,
+    "share of valid answers that the 16 nearest contexts hold": 0.0701
+   },
+   "far": {
+    "categories": 87,
+    "valid": 1,
+    "valid interval": [
+     1,
+     1
+    ],
+    "nearest is listed": 1,
+    "clear": 1,
+    "ratio": -0.0,
+    "valid, trained kind": 0.1088,
+    "valid, never-trained kind": 0.8912,
+    "clear, trained kind": 0.1088,
+    "all answers, nearest is a trained kind": 0.1088,
+    "share of valid answers that are trained kinds": 0.1088,
+    "nearest is listed and ratio at most 0.5": 1,
+    "lean of valid answers": 1.0,
+    "clean valid": 0.1886,
+    "clean valid, never-trained kind": 0.0902,
+    "clean nearest is listed": 0.2378,
+    "effective valid kinds, median category": 11.14,
+    "categories without a valid answer": 0,
+    "share of valid answers that the 16 nearest contexts hold": 0.0356
+   }
+  },
+  "verdicts": {
+   "copy | stored states": {
+    "near": {
+     "needed": 0.054,
+     "clean valid": 0.0598,
+     "enough": true,
+     "against other prompt": true,
+     "several kinds": false
+    },
+    "far": {
+     "needed": 0.0471,
+     "clean valid": 0.0233,
+     "enough": false,
+     "against other prompt": true,
+     "several kinds": false
+    },
+    "passed": false
+   },
+   "A 2x128 | trained reader": {
+    "near": {
+     "needed": 0.054,
+     "clean valid": 0,
+     "enough": false,
+     "against other prompt": false,
+     "several kinds": false
+    },
+    "far": {
+     "needed": 0.0471,
+     "clean valid": 0,
+     "enough": false,
+     "against other prompt": false,
+     "several kinds": false
+    },
+    "passed": false
+   },
+   "A 2x128 | closed-form rule": {
+    "near": {
+     "needed": 0.054,
+     "clean valid": 0.0004,
+     "enough": false,
+     "against other prompt": true,
+     "several kinds": false
+    },
+    "far": {
+     "needed": 0.0471,
+     "clean valid": 0.0004,
+     "enough": false,
+     "against other prompt": true,
+     "several kinds": false
+    },
+    "passed": false
+   },
+   "A 6x64 | trained reader": {
+    "near": {
+     "needed": 0.054,
+     "clean valid": 0,
+     "enough": false,
+     "against other prompt": false,
+     "several kinds": false
+    },
+    "far": {
+     "needed": 0.0471,
+     "clean valid": 0,
+     "enough": false,
+     "against other prompt": false,
+     "several kinds": false
+    },
+    "passed": false
+   },
+   "A 6x64 | closed-form rule": {
+    "near": {
+     "needed": 0.054,
+     "clean valid": 0,
+     "enough": false,
+     "against other prompt": false,
+     "several kinds": false
+    },
+    "far": {
+     "needed": 0.0471,
+     "clean valid": 0,
+     "enough": false,
+     "against other prompt": false,
+     "several kinds": false
+    },
+    "passed": false
+   },
+   "B flow | trained reader": {
+    "near": {
+     "needed": 0.054,
+     "clean valid": 0,
+     "enough": false,
+     "against other prompt": false,
+     "several kinds": false
+    },
+    "far": {
+     "needed": 0.0471,
+     "clean valid": 0,
+     "enough": false,
+     "against other prompt": false,
+     "several kinds": false
+    },
+    "passed": false
+   },
+   "B flow | closed-form rule": {
+    "near": {
+     "needed": 0.054,
+     "clean valid": 0,
+     "enough": false,
+     "against other prompt": false,
+     "several kinds": false
+    },
+    "far": {
+     "needed": 0.0471,
+     "clean valid": 0,
+     "enough": false,
+     "against other prompt": false,
+     "several kinds": false
+    },
+    "passed": false
+   },
+   "A 6x64 after the linear map | trained reader": {
+    "near": {
+     "needed": 0.054,
+     "clean valid": 0.0063,
+     "enough": false,
+     "against other prompt": true,
+     "several kinds": false
+    },
+    "far": {
+     "needed": 0.0471,
+     "clean valid": 0,
+     "enough": false,
+     "against other prompt": false,
+     "several kinds": false
+    },
+    "passed": false
+   },
+   "A 6x64 after the linear map | closed-form rule": {
+    "near": {
+     "needed": 0.054,
+     "clean valid": 0,
+     "enough": false,
+     "against other prompt": false,
+     "several kinds": false
+    },
+    "far": {
+     "needed": 0.0471,
+     "clean valid": 0,
+     "enough": false,
+     "against other prompt": false,
+     "several kinds": false
+    },
+    "passed": false
+   },
+   "present selector | closed-form rule": {
+    "near": {
+     "needed": 0.054,
+     "clean valid": 0,
+     "enough": false,
+     "against other prompt": false,
+     "several kinds": false
+    },
+    "far": {
+     "needed": 0.0471,
+     "clean valid": 0,
+     "enough": false,
+     "against other prompt": false,
+     "several kinds": false
+    },
+    "passed": false
+   }
+  },
+  "outcomes": {
+   "copy | stored states": {
+    "near": {
+     "above the needed part of the perfect choice": {
+      "difference": 0.0058,
+      "interval": [
+       -0.0201,
+       0.035
+      ],
+      "categories": 70
+     },
+     "above the other prompt": {
+      "difference": 0.0598,
+      "interval": [
+       0.033,
+       0.0902
+      ],
+      "categories": 70
+     },
+     "above a copy": {
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "categories": 70
+     }
+    },
+    "far": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.0238,
+      "interval": [
+       -0.0386,
+       -0.0067
+      ],
+      "categories": 87
+     },
+     "above the other prompt": {
+      "difference": 0.0233,
+      "interval": [
+       0.0104,
+       0.0395
+      ],
+      "categories": 87
+     },
+     "above a copy": {
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "categories": 87
+     }
+    },
+    "choice": "failed",
+    "against a copy": "undecided"
+   },
+   "A 2x128 | trained reader": {
+    "near": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.054,
+      "interval": [
+       -0.0651,
+       -0.0437
+      ],
+      "categories": 70
+     },
+     "above the other prompt": {
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "categories": 70
+     },
+     "above a copy": {
+      "difference": -0.0598,
+      "interval": [
+       -0.0902,
+       -0.033
+      ],
+      "categories": 70
+     }
+    },
+    "far": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.0471,
+      "interval": [
+       -0.0567,
+       -0.038
+      ],
+      "categories": 87
+     },
+     "above the other prompt": {
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "categories": 87
+     },
+     "above a copy": {
+      "difference": -0.0233,
+      "interval": [
+       -0.0395,
+       -0.0104
+      ],
+      "categories": 87
+     }
+    },
+    "choice": "failed",
+    "against a copy": "worse"
+   },
+   "A 2x128 | closed-form rule": {
+    "near": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.0536,
+      "interval": [
+       -0.0646,
+       -0.0433
+      ],
+      "categories": 70
+     },
+     "above the other prompt": {
+      "difference": 0.0004,
+      "interval": [
+       0.0,
+       0.0013
+      ],
+      "categories": 70
+     },
+     "above a copy": {
+      "difference": -0.0594,
+      "interval": [
+       -0.0897,
+       -0.0326
+      ],
+      "categories": 70
+     }
+    },
+    "far": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.0468,
+      "interval": [
+       -0.0563,
+       -0.0376
+      ],
+      "categories": 87
+     },
+     "above the other prompt": {
+      "difference": 0.0004,
+      "interval": [
+       0.0,
+       0.0011
+      ],
+      "categories": 87
+     },
+     "above a copy": {
+      "difference": -0.023,
+      "interval": [
+       -0.0392,
+       -0.0101
+      ],
+      "categories": 87
+     }
+    },
+    "choice": "failed",
+    "against a copy": "worse"
+   },
+   "A 6x64 | trained reader": {
+    "near": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.054,
+      "interval": [
+       -0.0651,
+       -0.0437
+      ],
+      "categories": 70
+     },
+     "above the other prompt": {
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "categories": 70
+     },
+     "above a copy": {
+      "difference": -0.0598,
+      "interval": [
+       -0.0902,
+       -0.033
+      ],
+      "categories": 70
+     }
+    },
+    "far": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.0471,
+      "interval": [
+       -0.0567,
+       -0.038
+      ],
+      "categories": 87
+     },
+     "above the other prompt": {
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "categories": 87
+     },
+     "above a copy": {
+      "difference": -0.0233,
+      "interval": [
+       -0.0395,
+       -0.0104
+      ],
+      "categories": 87
+     }
+    },
+    "choice": "failed",
+    "against a copy": "worse"
+   },
+   "A 6x64 | closed-form rule": {
+    "near": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.054,
+      "interval": [
+       -0.0651,
+       -0.0437
+      ],
+      "categories": 70
+     },
+     "above the other prompt": {
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "categories": 70
+     },
+     "above a copy": {
+      "difference": -0.0598,
+      "interval": [
+       -0.0902,
+       -0.033
+      ],
+      "categories": 70
+     }
+    },
+    "far": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.0471,
+      "interval": [
+       -0.0567,
+       -0.038
+      ],
+      "categories": 87
+     },
+     "above the other prompt": {
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "categories": 87
+     },
+     "above a copy": {
+      "difference": -0.0233,
+      "interval": [
+       -0.0395,
+       -0.0104
+      ],
+      "categories": 87
+     }
+    },
+    "choice": "failed",
+    "against a copy": "worse"
+   },
+   "B flow | trained reader": {
+    "near": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.054,
+      "interval": [
+       -0.0651,
+       -0.0437
+      ],
+      "categories": 70
+     },
+     "above the other prompt": {
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "categories": 70
+     },
+     "above a copy": {
+      "difference": -0.0598,
+      "interval": [
+       -0.0902,
+       -0.033
+      ],
+      "categories": 70
+     }
+    },
+    "far": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.0471,
+      "interval": [
+       -0.0567,
+       -0.038
+      ],
+      "categories": 87
+     },
+     "above the other prompt": {
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "categories": 87
+     },
+     "above a copy": {
+      "difference": -0.0233,
+      "interval": [
+       -0.0395,
+       -0.0104
+      ],
+      "categories": 87
+     }
+    },
+    "choice": "failed",
+    "against a copy": "worse"
+   },
+   "B flow | closed-form rule": {
+    "near": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.054,
+      "interval": [
+       -0.0651,
+       -0.0437
+      ],
+      "categories": 70
+     },
+     "above the other prompt": {
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "categories": 70
+     },
+     "above a copy": {
+      "difference": -0.0598,
+      "interval": [
+       -0.0902,
+       -0.033
+      ],
+      "categories": 70
+     }
+    },
+    "far": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.0471,
+      "interval": [
+       -0.0567,
+       -0.038
+      ],
+      "categories": 87
+     },
+     "above the other prompt": {
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "categories": 87
+     },
+     "above a copy": {
+      "difference": -0.0233,
+      "interval": [
+       -0.0395,
+       -0.0104
+      ],
+      "categories": 87
+     }
+    },
+    "choice": "failed",
+    "against a copy": "worse"
+   },
+   "A 6x64 after the linear map | trained reader": {
+    "near": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.0478,
+      "interval": [
+       -0.0616,
+       -0.031
+      ],
+      "categories": 70
+     },
+     "above the other prompt": {
+      "difference": 0.0063,
+      "interval": [
+       0.0,
+       0.0187
+      ],
+      "categories": 70
+     },
+     "above a copy": {
+      "difference": -0.0536,
+      "interval": [
+       -0.0848,
+       -0.0263
+      ],
+      "categories": 70
+     }
+    },
+    "far": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.0471,
+      "interval": [
+       -0.0567,
+       -0.038
+      ],
+      "categories": 87
+     },
+     "above the other prompt": {
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "categories": 87
+     },
+     "above a copy": {
+      "difference": -0.0233,
+      "interval": [
+       -0.0395,
+       -0.0104
+      ],
+      "categories": 87
+     }
+    },
+    "choice": "failed",
+    "against a copy": "worse"
+   },
+   "A 6x64 after the linear map | closed-form rule": {
+    "near": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.054,
+      "interval": [
+       -0.0651,
+       -0.0437
+      ],
+      "categories": 70
+     },
+     "above the other prompt": {
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "categories": 70
+     },
+     "above a copy": {
+      "difference": -0.0598,
+      "interval": [
+       -0.0902,
+       -0.033
+      ],
+      "categories": 70
+     }
+    },
+    "far": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.0471,
+      "interval": [
+       -0.0567,
+       -0.038
+      ],
+      "categories": 87
+     },
+     "above the other prompt": {
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "categories": 87
+     },
+     "above a copy": {
+      "difference": -0.0233,
+      "interval": [
+       -0.0395,
+       -0.0104
+      ],
+      "categories": 87
+     }
+    },
+    "choice": "failed",
+    "against a copy": "worse"
+   },
+   "present selector | closed-form rule": {
+    "near": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.054,
+      "interval": [
+       -0.0651,
+       -0.0437
+      ],
+      "categories": 70
+     },
+     "above the other prompt": {
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "categories": 70
+     },
+     "above a copy": {
+      "difference": -0.0598,
+      "interval": [
+       -0.0902,
+       -0.033
+      ],
+      "categories": 70
+     }
+    },
+    "far": {
+     "above the needed part of the perfect choice": {
+      "difference": -0.0471,
+      "interval": [
+       -0.0567,
+       -0.038
+      ],
+      "categories": 87
+     },
+     "above the other prompt": {
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "categories": 87
+     },
+     "above a copy": {
+      "difference": -0.0233,
+      "interval": [
+       -0.0395,
+       -0.0104
+      ],
+      "categories": 87
+     }
+    },
+    "choice": "failed",
+    "against a copy": "worse"
+   }
+  }
+ }
+}

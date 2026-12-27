@@ -1,0 +1,1334 @@
+{
+ "code": [
+  "d5ad81b24b9d8ef6646ce3b8f2989b0850f353c1",
+  false
+ ],
+ "step": "probe",
+ "limit in minutes": 8.0,
+ "stopped": null,
+ "seconds": {
+  "loaded": 8.2,
+  "checked": 9.2,
+  "end": 26.4
+ },
+ "reserved categories, not used": [
+  157,
+  454,
+  518,
+  519,
+  527,
+  530,
+  533,
+  535,
+  538,
+  541,
+  543,
+  549,
+  550,
+  556,
+  560,
+  566,
+  568,
+  571,
+  578,
+  582,
+  586,
+  589,
+  850,
+  1074,
+  1114
+ ],
+ "categories": {
+  "train": 48,
+  "dev": 41,
+  "near": 65,
+  "far": 67
+ },
+ "training": {
+  "contexts": 7397,
+  "pairs of context and target": 50257
+ },
+ "checks": {
+  "clean code, stored targets": {
+   "largest error after the way there and back": 8.940696716308594e-08,
+   "largest relative error of the relation between both losses": 3.591106008116185e-07,
+   "mean and spread of the standardized targets": [
+    -0.001,
+    0.972
+   ],
+   "largest distance of an analytical endpoint to a target, per value": 0.0
+  },
+  "clean code, neutral targets": {
+   "largest error after the way there and back": 5.960464477539063e-08,
+   "largest relative error of the relation between both losses": 3.508422992126725e-07,
+   "mean and spread of the standardized targets": [
+    -0.001,
+    0.972
+   ],
+   "largest distance of an analytical endpoint to a target, per value": 0.0
+  },
+  "passed": true,
+  "standardization of the saved flow repeated": true
+ },
+ "best step": {
+  "clean code, stored targets": 16000,
+  "clean code, neutral targets": 4000,
+  "last": 16000
+ },
+ "states of real kinds": {
+  "velocity, stored targets": {
+   "train": {
+    "0.25": {
+     "state itself": {
+      "same kind": 0.7096,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9782,
+      "error": 8.9845,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "one normal cloud": {
+      "same kind": 0.1875,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9817,
+      "error": 0.8904,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned forecast": {
+      "same kind": 0.4531,
+      "same kind and clear": 0.0273,
+      "median ratio": 0.9595,
+      "error": 0.5488,
+      "same kind and clear, trained kinds": 0.0323,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned flow to the end": {
+      "same kind": 0.6198,
+      "same kind and clear": 0.0508,
+      "median ratio": 0.9458,
+      "error": 0.6603,
+      "same kind and clear, trained kinds": 0.0599,
+      "same kind and clear, never trained kinds": 0.0
+     }
+    },
+    "0.5": {
+     "state itself": {
+      "same kind": 0.931,
+      "same kind and clear": 0.1784,
+      "median ratio": 0.835,
+      "error": 0.998,
+      "same kind and clear, trained kinds": 0.1782,
+      "same kind and clear, never trained kinds": 0.1795
+     },
+     "one normal cloud": {
+      "same kind": 0.8346,
+      "same kind and clear": 0.0872,
+      "median ratio": 0.868,
+      "error": 0.4655,
+      "same kind and clear, trained kinds": 0.086,
+      "same kind and clear, never trained kinds": 0.094
+     },
+     "learned forecast": {
+      "same kind": 0.8268,
+      "same kind and clear": 0.3164,
+      "median ratio": 0.8311,
+      "error": 0.2848,
+      "same kind and clear, trained kinds": 0.3702,
+      "same kind and clear, never trained kinds": 0.0171
+     },
+     "learned flow to the end": {
+      "same kind": 0.8737,
+      "same kind and clear": 0.3516,
+      "median ratio": 0.8142,
+      "error": 0.3167,
+      "same kind and clear, trained kinds": 0.3932,
+      "same kind and clear, never trained kinds": 0.1197
+     }
+    },
+    "0.75": {
+     "state itself": {
+      "same kind": 0.9362,
+      "same kind and clear": 0.6758,
+      "median ratio": 0.653,
+      "error": 0.1109,
+      "same kind and clear, trained kinds": 0.6651,
+      "same kind and clear, never trained kinds": 0.735
+     },
+     "one normal cloud": {
+      "same kind": 0.9284,
+      "same kind and clear": 0.651,
+      "median ratio": 0.6622,
+      "error": 0.0965,
+      "same kind and clear, trained kinds": 0.6421,
+      "same kind and clear, never trained kinds": 0.7009
+     },
+     "learned forecast": {
+      "same kind": 0.9167,
+      "same kind and clear": 0.6354,
+      "median ratio": 0.6703,
+      "error": 0.0846,
+      "same kind and clear, trained kinds": 0.6375,
+      "same kind and clear, never trained kinds": 0.6239
+     },
+     "learned flow to the end": {
+      "same kind": 0.9245,
+      "same kind and clear": 0.6549,
+      "median ratio": 0.6622,
+      "error": 0.084,
+      "same kind and clear, trained kinds": 0.6528,
+      "same kind and clear, never trained kinds": 0.6667
+     }
+    }
+   },
+   "dev": {
+    "0.25": {
+     "state itself": {
+      "same kind": 0.7195,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9769,
+      "error": 8.9869,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "one normal cloud": {
+      "same kind": 0.1296,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9789,
+      "error": 0.8392,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned forecast": {
+      "same kind": 0.1418,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9767,
+      "error": 0.9242,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned flow to the end": {
+      "same kind": 0.4375,
+      "same kind and clear": 0.0,
+      "median ratio": 0.974,
+      "error": 1.0763,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     }
+    },
+    "0.5": {
+     "state itself": {
+      "same kind": 0.9512,
+      "same kind and clear": 0.1677,
+      "median ratio": 0.8311,
+      "error": 0.9989,
+      "same kind and clear, trained kinds": 0.193,
+      "same kind and clear, never trained kinds": 0.1624
+     },
+     "one normal cloud": {
+      "same kind": 0.8628,
+      "same kind and clear": 0.0808,
+      "median ratio": 0.8701,
+      "error": 0.4671,
+      "same kind and clear, trained kinds": 0.0789,
+      "same kind and clear, never trained kinds": 0.0812
+     },
+     "learned forecast": {
+      "same kind": 0.7744,
+      "same kind and clear": 0.0473,
+      "median ratio": 0.9094,
+      "error": 0.552,
+      "same kind and clear, trained kinds": 0.1053,
+      "same kind and clear, never trained kinds": 0.0351
+     },
+     "learned flow to the end": {
+      "same kind": 0.8689,
+      "same kind and clear": 0.1646,
+      "median ratio": 0.8508,
+      "error": 0.5022,
+      "same kind and clear, trained kinds": 0.2632,
+      "same kind and clear, never trained kinds": 0.1439
+     }
+    },
+    "0.75": {
+     "state itself": {
+      "same kind": 0.9588,
+      "same kind and clear": 0.7378,
+      "median ratio": 0.6492,
+      "error": 0.1105,
+      "same kind and clear, trained kinds": 0.7895,
+      "same kind and clear, never trained kinds": 0.7269
+     },
+     "one normal cloud": {
+      "same kind": 0.9451,
+      "same kind and clear": 0.7043,
+      "median ratio": 0.6598,
+      "error": 0.0976,
+      "same kind and clear, trained kinds": 0.7368,
+      "same kind and clear, never trained kinds": 0.6974
+     },
+     "learned forecast": {
+      "same kind": 0.9345,
+      "same kind and clear": 0.6448,
+      "median ratio": 0.6912,
+      "error": 0.1297,
+      "same kind and clear, trained kinds": 0.7105,
+      "same kind and clear, never trained kinds": 0.631
+     },
+     "learned flow to the end": {
+      "same kind": 0.9436,
+      "same kind and clear": 0.6997,
+      "median ratio": 0.6617,
+      "error": 0.1049,
+      "same kind and clear, trained kinds": 0.7719,
+      "same kind and clear, never trained kinds": 0.6845
+     }
+    }
+   },
+   "near": {
+    "0.25": {
+     "state itself": {
+      "same kind": 0.6798,
+      "same kind and clear": 0.0,
+      "median ratio": 0.981,
+      "error": 8.9835,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "one normal cloud": {
+      "same kind": 0.151,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9801,
+      "error": 0.8396,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned forecast": {
+      "same kind": 0.1442,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9829,
+      "error": 0.9453,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned flow to the end": {
+      "same kind": 0.4067,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9797,
+      "error": 1.0831,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     }
+    },
+    "0.5": {
+     "state itself": {
+      "same kind": 0.9394,
+      "same kind and clear": 0.1356,
+      "median ratio": 0.8403,
+      "error": 0.9968,
+      "same kind and clear, trained kinds": 0.1677,
+      "same kind and clear, never trained kinds": 0.1299
+     },
+     "one normal cloud": {
+      "same kind": 0.8,
+      "same kind and clear": 0.0375,
+      "median ratio": 0.8826,
+      "error": 0.4673,
+      "same kind and clear, trained kinds": 0.0645,
+      "same kind and clear, never trained kinds": 0.0328
+     },
+     "learned forecast": {
+      "same kind": 0.7087,
+      "same kind and clear": 0.0173,
+      "median ratio": 0.9303,
+      "error": 0.5708,
+      "same kind and clear, trained kinds": 0.071,
+      "same kind and clear, never trained kinds": 0.0079
+     },
+     "learned flow to the end": {
+      "same kind": 0.8404,
+      "same kind and clear": 0.0865,
+      "median ratio": 0.8706,
+      "error": 0.5052,
+      "same kind and clear, trained kinds": 0.1548,
+      "same kind and clear, never trained kinds": 0.0746
+     }
+    },
+    "0.75": {
+     "state itself": {
+      "same kind": 0.951,
+      "same kind and clear": 0.6615,
+      "median ratio": 0.6785,
+      "error": 0.111,
+      "same kind and clear, trained kinds": 0.7484,
+      "same kind and clear, never trained kinds": 0.6463
+     },
+     "one normal cloud": {
+      "same kind": 0.9327,
+      "same kind and clear": 0.6279,
+      "median ratio": 0.6865,
+      "error": 0.098,
+      "same kind and clear, trained kinds": 0.7161,
+      "same kind and clear, never trained kinds": 0.6124
+     },
+     "learned forecast": {
+      "same kind": 0.9125,
+      "same kind and clear": 0.5615,
+      "median ratio": 0.721,
+      "error": 0.1303,
+      "same kind and clear, trained kinds": 0.6903,
+      "same kind and clear, never trained kinds": 0.539
+     },
+     "learned flow to the end": {
+      "same kind": 0.9356,
+      "same kind and clear": 0.6221,
+      "median ratio": 0.6915,
+      "error": 0.1043,
+      "same kind and clear, trained kinds": 0.7226,
+      "same kind and clear, never trained kinds": 0.6045
+     }
+    }
+   },
+   "far": {
+    "0.25": {
+     "state itself": {
+      "same kind": 0.6754,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9812,
+      "error": 8.9837,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "one normal cloud": {
+      "same kind": 0.1353,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9786,
+      "error": 0.9277,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned forecast": {
+      "same kind": 0.1278,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9811,
+      "error": 1.0409,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned flow to the end": {
+      "same kind": 0.3815,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9795,
+      "error": 1.1852,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     }
+    },
+    "0.5": {
+     "state itself": {
+      "same kind": 0.9067,
+      "same kind and clear": 0.111,
+      "median ratio": 0.8481,
+      "error": 0.9971,
+      "same kind and clear, trained kinds": 0.0194,
+      "same kind and clear, never trained kinds": 0.1207
+     },
+     "one normal cloud": {
+      "same kind": 0.7593,
+      "same kind and clear": 0.0299,
+      "median ratio": 0.8986,
+      "error": 0.5025,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.033
+     },
+     "learned forecast": {
+      "same kind": 0.6698,
+      "same kind and clear": 0.0047,
+      "median ratio": 0.9309,
+      "error": 0.6134,
+      "same kind and clear, trained kinds": 0.0097,
+      "same kind and clear, never trained kinds": 0.0041
+     },
+     "learned flow to the end": {
+      "same kind": 0.7938,
+      "same kind and clear": 0.0737,
+      "median ratio": 0.8754,
+      "error": 0.5437,
+      "same kind and clear, trained kinds": 0.0388,
+      "same kind and clear, never trained kinds": 0.0774
+     }
+    },
+    "0.75": {
+     "state itself": {
+      "same kind": 0.9263,
+      "same kind and clear": 0.6166,
+      "median ratio": 0.6947,
+      "error": 0.111,
+      "same kind and clear, trained kinds": 0.5825,
+      "same kind and clear, never trained kinds": 0.6202
+     },
+     "one normal cloud": {
+      "same kind": 0.9151,
+      "same kind and clear": 0.5849,
+      "median ratio": 0.7062,
+      "error": 0.1007,
+      "same kind and clear, trained kinds": 0.5825,
+      "same kind and clear, never trained kinds": 0.5851
+     },
+     "learned forecast": {
+      "same kind": 0.903,
+      "same kind and clear": 0.5392,
+      "median ratio": 0.7313,
+      "error": 0.1318,
+      "same kind and clear, trained kinds": 0.534,
+      "same kind and clear, never trained kinds": 0.5397
+     },
+     "learned flow to the end": {
+      "same kind": 0.9123,
+      "same kind and clear": 0.5812,
+      "median ratio": 0.7073,
+      "error": 0.1072,
+      "same kind and clear, trained kinds": 0.5728,
+      "same kind and clear, never trained kinds": 0.582
+     }
+    }
+   }
+  },
+  "clean code, stored targets": {
+   "train": {
+    "0.25": {
+     "state itself": {
+      "same kind": 0.7096,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9782,
+      "error": 8.9845,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "one normal cloud": {
+      "same kind": 0.1875,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9817,
+      "error": 0.8904,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned forecast": {
+      "same kind": 0.4036,
+      "same kind and clear": 0.0651,
+      "median ratio": 0.9525,
+      "error": 0.4963,
+      "same kind and clear, trained kinds": 0.0768,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned flow to the end": {
+      "same kind": 0.5221,
+      "same kind and clear": 0.0951,
+      "median ratio": 0.9457,
+      "error": 0.6698,
+      "same kind and clear, trained kinds": 0.1121,
+      "same kind and clear, never trained kinds": 0.0
+     }
+    },
+    "0.5": {
+     "state itself": {
+      "same kind": 0.931,
+      "same kind and clear": 0.1784,
+      "median ratio": 0.835,
+      "error": 0.998,
+      "same kind and clear, trained kinds": 0.1782,
+      "same kind and clear, never trained kinds": 0.1795
+     },
+     "one normal cloud": {
+      "same kind": 0.8346,
+      "same kind and clear": 0.0872,
+      "median ratio": 0.868,
+      "error": 0.4655,
+      "same kind and clear, trained kinds": 0.086,
+      "same kind and clear, never trained kinds": 0.094
+     },
+     "learned forecast": {
+      "same kind": 0.7383,
+      "same kind and clear": 0.2799,
+      "median ratio": 0.8585,
+      "error": 0.2998,
+      "same kind and clear, trained kinds": 0.3303,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned flow to the end": {
+      "same kind": 0.7995,
+      "same kind and clear": 0.2461,
+      "median ratio": 0.8521,
+      "error": 0.4311,
+      "same kind and clear, trained kinds": 0.2857,
+      "same kind and clear, never trained kinds": 0.0256
+     }
+    },
+    "0.75": {
+     "state itself": {
+      "same kind": 0.9362,
+      "same kind and clear": 0.6758,
+      "median ratio": 0.653,
+      "error": 0.1109,
+      "same kind and clear, trained kinds": 0.6651,
+      "same kind and clear, never trained kinds": 0.735
+     },
+     "one normal cloud": {
+      "same kind": 0.9284,
+      "same kind and clear": 0.651,
+      "median ratio": 0.6622,
+      "error": 0.0965,
+      "same kind and clear, trained kinds": 0.6421,
+      "same kind and clear, never trained kinds": 0.7009
+     },
+     "learned forecast": {
+      "same kind": 0.9062,
+      "same kind and clear": 0.5924,
+      "median ratio": 0.6972,
+      "error": 0.1157,
+      "same kind and clear, trained kinds": 0.6114,
+      "same kind and clear, never trained kinds": 0.4872
+     },
+     "learned flow to the end": {
+      "same kind": 0.8919,
+      "same kind and clear": 0.4935,
+      "median ratio": 0.7522,
+      "error": 0.2342,
+      "same kind and clear, trained kinds": 0.5346,
+      "same kind and clear, never trained kinds": 0.265
+     }
+    }
+   },
+   "dev": {
+    "0.25": {
+     "state itself": {
+      "same kind": 0.7195,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9769,
+      "error": 8.9869,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "one normal cloud": {
+      "same kind": 0.1296,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9789,
+      "error": 0.8392,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned forecast": {
+      "same kind": 0.1601,
+      "same kind and clear": 0.0015,
+      "median ratio": 0.9754,
+      "error": 0.9154,
+      "same kind and clear, trained kinds": 0.0088,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned flow to the end": {
+      "same kind": 0.4177,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9798,
+      "error": 1.3001,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     }
+    },
+    "0.5": {
+     "state itself": {
+      "same kind": 0.9512,
+      "same kind and clear": 0.1677,
+      "median ratio": 0.8311,
+      "error": 0.9989,
+      "same kind and clear, trained kinds": 0.193,
+      "same kind and clear, never trained kinds": 0.1624
+     },
+     "one normal cloud": {
+      "same kind": 0.8628,
+      "same kind and clear": 0.0808,
+      "median ratio": 0.8701,
+      "error": 0.4671,
+      "same kind and clear, trained kinds": 0.0789,
+      "same kind and clear, never trained kinds": 0.0812
+     },
+     "learned forecast": {
+      "same kind": 0.8095,
+      "same kind and clear": 0.061,
+      "median ratio": 0.8973,
+      "error": 0.5145,
+      "same kind and clear, trained kinds": 0.1491,
+      "same kind and clear, never trained kinds": 0.0424
+     },
+     "learned flow to the end": {
+      "same kind": 0.8765,
+      "same kind and clear": 0.0549,
+      "median ratio": 0.8766,
+      "error": 0.697,
+      "same kind and clear, trained kinds": 0.1228,
+      "same kind and clear, never trained kinds": 0.0406
+     }
+    },
+    "0.75": {
+     "state itself": {
+      "same kind": 0.9588,
+      "same kind and clear": 0.7378,
+      "median ratio": 0.6492,
+      "error": 0.1105,
+      "same kind and clear, trained kinds": 0.7895,
+      "same kind and clear, never trained kinds": 0.7269
+     },
+     "one normal cloud": {
+      "same kind": 0.9451,
+      "same kind and clear": 0.7043,
+      "median ratio": 0.6598,
+      "error": 0.0976,
+      "same kind and clear, trained kinds": 0.7368,
+      "same kind and clear, never trained kinds": 0.6974
+     },
+     "learned forecast": {
+      "same kind": 0.9329,
+      "same kind and clear": 0.6189,
+      "median ratio": 0.7019,
+      "error": 0.1394,
+      "same kind and clear, trained kinds": 0.6842,
+      "same kind and clear, never trained kinds": 0.6052
+     },
+     "learned flow to the end": {
+      "same kind": 0.9299,
+      "same kind and clear": 0.4832,
+      "median ratio": 0.754,
+      "error": 0.2977,
+      "same kind and clear, trained kinds": 0.5526,
+      "same kind and clear, never trained kinds": 0.4686
+     }
+    }
+   },
+   "near": {
+    "0.25": {
+     "state itself": {
+      "same kind": 0.6798,
+      "same kind and clear": 0.0,
+      "median ratio": 0.981,
+      "error": 8.9835,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "one normal cloud": {
+      "same kind": 0.151,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9801,
+      "error": 0.8396,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned forecast": {
+      "same kind": 0.175,
+      "same kind and clear": 0.001,
+      "median ratio": 0.9798,
+      "error": 0.9153,
+      "same kind and clear, trained kinds": 0.0065,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned flow to the end": {
+      "same kind": 0.4154,
+      "same kind and clear": 0.001,
+      "median ratio": 0.9803,
+      "error": 1.292,
+      "same kind and clear, trained kinds": 0.0065,
+      "same kind and clear, never trained kinds": 0.0
+     }
+    },
+    "0.5": {
+     "state itself": {
+      "same kind": 0.9394,
+      "same kind and clear": 0.1356,
+      "median ratio": 0.8403,
+      "error": 0.9968,
+      "same kind and clear, trained kinds": 0.1677,
+      "same kind and clear, never trained kinds": 0.1299
+     },
+     "one normal cloud": {
+      "same kind": 0.8,
+      "same kind and clear": 0.0375,
+      "median ratio": 0.8826,
+      "error": 0.4673,
+      "same kind and clear, trained kinds": 0.0645,
+      "same kind and clear, never trained kinds": 0.0328
+     },
+     "learned forecast": {
+      "same kind": 0.7663,
+      "same kind and clear": 0.0288,
+      "median ratio": 0.9046,
+      "error": 0.4988,
+      "same kind and clear, trained kinds": 0.071,
+      "same kind and clear, never trained kinds": 0.0215
+     },
+     "learned flow to the end": {
+      "same kind": 0.8288,
+      "same kind and clear": 0.0288,
+      "median ratio": 0.8833,
+      "error": 0.6776,
+      "same kind and clear, trained kinds": 0.0452,
+      "same kind and clear, never trained kinds": 0.026
+     }
+    },
+    "0.75": {
+     "state itself": {
+      "same kind": 0.951,
+      "same kind and clear": 0.6615,
+      "median ratio": 0.6785,
+      "error": 0.111,
+      "same kind and clear, trained kinds": 0.7484,
+      "same kind and clear, never trained kinds": 0.6463
+     },
+     "one normal cloud": {
+      "same kind": 0.9327,
+      "same kind and clear": 0.6279,
+      "median ratio": 0.6865,
+      "error": 0.098,
+      "same kind and clear, trained kinds": 0.7161,
+      "same kind and clear, never trained kinds": 0.6124
+     },
+     "learned forecast": {
+      "same kind": 0.9038,
+      "same kind and clear": 0.5548,
+      "median ratio": 0.7269,
+      "error": 0.1359,
+      "same kind and clear, trained kinds": 0.671,
+      "same kind and clear, never trained kinds": 0.5345
+     },
+     "learned flow to the end": {
+      "same kind": 0.899,
+      "same kind and clear": 0.4538,
+      "median ratio": 0.7622,
+      "error": 0.2878,
+      "same kind and clear, trained kinds": 0.5935,
+      "same kind and clear, never trained kinds": 0.4294
+     }
+    }
+   },
+   "far": {
+    "0.25": {
+     "state itself": {
+      "same kind": 0.6754,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9812,
+      "error": 8.9837,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "one normal cloud": {
+      "same kind": 0.1353,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9786,
+      "error": 0.9277,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned forecast": {
+      "same kind": 0.1726,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9806,
+      "error": 1.0127,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned flow to the end": {
+      "same kind": 0.3424,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9803,
+      "error": 1.3313,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     }
+    },
+    "0.5": {
+     "state itself": {
+      "same kind": 0.9067,
+      "same kind and clear": 0.111,
+      "median ratio": 0.8481,
+      "error": 0.9971,
+      "same kind and clear, trained kinds": 0.0194,
+      "same kind and clear, never trained kinds": 0.1207
+     },
+     "one normal cloud": {
+      "same kind": 0.7593,
+      "same kind and clear": 0.0299,
+      "median ratio": 0.8986,
+      "error": 0.5025,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.033
+     },
+     "learned forecast": {
+      "same kind": 0.6968,
+      "same kind and clear": 0.014,
+      "median ratio": 0.9189,
+      "error": 0.5427,
+      "same kind and clear, trained kinds": 0.0097,
+      "same kind and clear, never trained kinds": 0.0144
+     },
+     "learned flow to the end": {
+      "same kind": 0.7631,
+      "same kind and clear": 0.0187,
+      "median ratio": 0.8991,
+      "error": 0.7015,
+      "same kind and clear, trained kinds": 0.0194,
+      "same kind and clear, never trained kinds": 0.0186
+     }
+    },
+    "0.75": {
+     "state itself": {
+      "same kind": 0.9263,
+      "same kind and clear": 0.6166,
+      "median ratio": 0.6947,
+      "error": 0.111,
+      "same kind and clear, trained kinds": 0.5825,
+      "same kind and clear, never trained kinds": 0.6202
+     },
+     "one normal cloud": {
+      "same kind": 0.9151,
+      "same kind and clear": 0.5849,
+      "median ratio": 0.7062,
+      "error": 0.1007,
+      "same kind and clear, trained kinds": 0.5825,
+      "same kind and clear, never trained kinds": 0.5851
+     },
+     "learned forecast": {
+      "same kind": 0.8853,
+      "same kind and clear": 0.4916,
+      "median ratio": 0.753,
+      "error": 0.1522,
+      "same kind and clear, trained kinds": 0.4563,
+      "same kind and clear, never trained kinds": 0.4954
+     },
+     "learned flow to the end": {
+      "same kind": 0.8843,
+      "same kind and clear": 0.3769,
+      "median ratio": 0.7907,
+      "error": 0.3131,
+      "same kind and clear, trained kinds": 0.3689,
+      "same kind and clear, never trained kinds": 0.3777
+     }
+    }
+   }
+  },
+  "clean code, neutral targets": {
+   "train": {
+    "0.25": {
+     "state itself": {
+      "same kind": 0.8151,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9712,
+      "error": 8.9845,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "one normal cloud": {
+      "same kind": 0.2201,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9799,
+      "error": 0.8924,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned forecast": {
+      "same kind": 0.5677,
+      "same kind and clear": 0.1602,
+      "median ratio": 0.9214,
+      "error": 0.4772,
+      "same kind and clear, trained kinds": 0.1889,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned flow to the end": {
+      "same kind": 0.6576,
+      "same kind and clear": 0.1953,
+      "median ratio": 0.9076,
+      "error": 0.6196,
+      "same kind and clear, trained kinds": 0.2304,
+      "same kind and clear, never trained kinds": 0.0
+     }
+    },
+    "0.5": {
+     "state itself": {
+      "same kind": 1.0,
+      "same kind and clear": 0.4766,
+      "median ratio": 0.7539,
+      "error": 0.998,
+      "same kind and clear, trained kinds": 0.467,
+      "same kind and clear, never trained kinds": 0.5299
+     },
+     "one normal cloud": {
+      "same kind": 1.0,
+      "same kind and clear": 0.3451,
+      "median ratio": 0.7812,
+      "error": 0.465,
+      "same kind and clear, trained kinds": 0.3364,
+      "same kind and clear, never trained kinds": 0.3932
+     },
+     "learned forecast": {
+      "same kind": 0.9232,
+      "same kind and clear": 0.5964,
+      "median ratio": 0.6989,
+      "error": 0.2827,
+      "same kind and clear, trained kinds": 0.702,
+      "same kind and clear, never trained kinds": 0.0085
+     },
+     "learned flow to the end": {
+      "same kind": 0.9362,
+      "same kind and clear": 0.5299,
+      "median ratio": 0.7327,
+      "error": 0.4038,
+      "same kind and clear, trained kinds": 0.6252,
+      "same kind and clear, never trained kinds": 0.0
+     }
+    },
+    "0.75": {
+     "state itself": {
+      "same kind": 1.0,
+      "same kind and clear": 0.987,
+      "median ratio": 0.3807,
+      "error": 0.1109,
+      "same kind and clear, trained kinds": 0.9846,
+      "same kind and clear, never trained kinds": 1.0
+     },
+     "one normal cloud": {
+      "same kind": 1.0,
+      "same kind and clear": 0.987,
+      "median ratio": 0.3775,
+      "error": 0.0966,
+      "same kind and clear, trained kinds": 0.9846,
+      "same kind and clear, never trained kinds": 1.0
+     },
+     "learned forecast": {
+      "same kind": 0.9961,
+      "same kind and clear": 0.9661,
+      "median ratio": 0.4164,
+      "error": 0.1167,
+      "same kind and clear, trained kinds": 0.9877,
+      "same kind and clear, never trained kinds": 0.8462
+     },
+     "learned flow to the end": {
+      "same kind": 0.9844,
+      "same kind and clear": 0.8997,
+      "median ratio": 0.561,
+      "error": 0.2334,
+      "same kind and clear, trained kinds": 0.9447,
+      "same kind and clear, never trained kinds": 0.6496
+     }
+    }
+   },
+   "dev": {
+    "0.25": {
+     "state itself": {
+      "same kind": 0.8125,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9681,
+      "error": 8.9869,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "one normal cloud": {
+      "same kind": 0.1784,
+      "same kind and clear": 0.0,
+      "median ratio": 0.981,
+      "error": 0.8446,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned forecast": {
+      "same kind": 0.25,
+      "same kind and clear": 0.0046,
+      "median ratio": 0.9754,
+      "error": 0.8722,
+      "same kind and clear, trained kinds": 0.0263,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned flow to the end": {
+      "same kind": 0.5381,
+      "same kind and clear": 0.0015,
+      "median ratio": 0.9711,
+      "error": 1.2667,
+      "same kind and clear, trained kinds": 0.0088,
+      "same kind and clear, never trained kinds": 0.0
+     }
+    },
+    "0.5": {
+     "state itself": {
+      "same kind": 1.0,
+      "same kind and clear": 0.4604,
+      "median ratio": 0.7578,
+      "error": 0.9989,
+      "same kind and clear, trained kinds": 0.5263,
+      "same kind and clear, never trained kinds": 0.4465
+     },
+     "one normal cloud": {
+      "same kind": 0.997,
+      "same kind and clear": 0.2942,
+      "median ratio": 0.7818,
+      "error": 0.4652,
+      "same kind and clear, trained kinds": 0.2895,
+      "same kind and clear, never trained kinds": 0.2952
+     },
+     "learned forecast": {
+      "same kind": 0.9314,
+      "same kind and clear": 0.2287,
+      "median ratio": 0.814,
+      "error": 0.5014,
+      "same kind and clear, trained kinds": 0.4035,
+      "same kind and clear, never trained kinds": 0.1919
+     },
+     "learned flow to the end": {
+      "same kind": 0.9863,
+      "same kind and clear": 0.186,
+      "median ratio": 0.8098,
+      "error": 0.7015,
+      "same kind and clear, trained kinds": 0.3509,
+      "same kind and clear, never trained kinds": 0.1513
+     }
+    },
+    "0.75": {
+     "state itself": {
+      "same kind": 1.0,
+      "same kind and clear": 0.9985,
+      "median ratio": 0.3807,
+      "error": 0.1105,
+      "same kind and clear, trained kinds": 1.0,
+      "same kind and clear, never trained kinds": 0.9982
+     },
+     "one normal cloud": {
+      "same kind": 1.0,
+      "same kind and clear": 1.0,
+      "median ratio": 0.3816,
+      "error": 0.0974,
+      "same kind and clear, trained kinds": 1.0,
+      "same kind and clear, never trained kinds": 1.0
+     },
+     "learned forecast": {
+      "same kind": 1.0,
+      "same kind and clear": 0.9848,
+      "median ratio": 0.4805,
+      "error": 0.1423,
+      "same kind and clear, trained kinds": 1.0,
+      "same kind and clear, never trained kinds": 0.9815
+     },
+     "learned flow to the end": {
+      "same kind": 1.0,
+      "same kind and clear": 0.9101,
+      "median ratio": 0.606,
+      "error": 0.3176,
+      "same kind and clear, trained kinds": 0.9561,
+      "same kind and clear, never trained kinds": 0.9004
+     }
+    }
+   },
+   "near": {
+    "0.25": {
+     "state itself": {
+      "same kind": 0.8048,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9707,
+      "error": 8.9835,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "one normal cloud": {
+      "same kind": 0.1885,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9771,
+      "error": 0.8517,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned forecast": {
+      "same kind": 0.2125,
+      "same kind and clear": 0.0019,
+      "median ratio": 0.9785,
+      "error": 0.8969,
+      "same kind and clear, trained kinds": 0.0129,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned flow to the end": {
+      "same kind": 0.5346,
+      "same kind and clear": 0.001,
+      "median ratio": 0.9763,
+      "error": 1.2777,
+      "same kind and clear, trained kinds": 0.0065,
+      "same kind and clear, never trained kinds": 0.0
+     }
+    },
+    "0.5": {
+     "state itself": {
+      "same kind": 1.0,
+      "same kind and clear": 0.4404,
+      "median ratio": 0.7603,
+      "error": 0.9968,
+      "same kind and clear, trained kinds": 0.529,
+      "same kind and clear, never trained kinds": 0.4249
+     },
+     "one normal cloud": {
+      "same kind": 0.9942,
+      "same kind and clear": 0.2529,
+      "median ratio": 0.7934,
+      "error": 0.4677,
+      "same kind and clear, trained kinds": 0.271,
+      "same kind and clear, never trained kinds": 0.2497
+     },
+     "learned forecast": {
+      "same kind": 0.9596,
+      "same kind and clear": 0.1606,
+      "median ratio": 0.8262,
+      "error": 0.498,
+      "same kind and clear, trained kinds": 0.329,
+      "same kind and clear, never trained kinds": 0.1311
+     },
+     "learned flow to the end": {
+      "same kind": 0.9894,
+      "same kind and clear": 0.1606,
+      "median ratio": 0.8092,
+      "error": 0.6977,
+      "same kind and clear, trained kinds": 0.3161,
+      "same kind and clear, never trained kinds": 0.1333
+     }
+    },
+    "0.75": {
+     "state itself": {
+      "same kind": 1.0,
+      "same kind and clear": 0.9971,
+      "median ratio": 0.3873,
+      "error": 0.111,
+      "same kind and clear, trained kinds": 1.0,
+      "same kind and clear, never trained kinds": 0.9966
+     },
+     "one normal cloud": {
+      "same kind": 1.0,
+      "same kind and clear": 0.9981,
+      "median ratio": 0.3847,
+      "error": 0.098,
+      "same kind and clear, trained kinds": 1.0,
+      "same kind and clear, never trained kinds": 0.9977
+     },
+     "learned forecast": {
+      "same kind": 1.0,
+      "same kind and clear": 0.9827,
+      "median ratio": 0.4847,
+      "error": 0.1419,
+      "same kind and clear, trained kinds": 0.9871,
+      "same kind and clear, never trained kinds": 0.9819
+     },
+     "learned flow to the end": {
+      "same kind": 1.0,
+      "same kind and clear": 0.876,
+      "median ratio": 0.6115,
+      "error": 0.3149,
+      "same kind and clear, trained kinds": 0.8968,
+      "same kind and clear, never trained kinds": 0.8723
+     }
+    }
+   },
+   "far": {
+    "0.25": {
+     "state itself": {
+      "same kind": 0.8396,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9692,
+      "error": 8.9837,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "one normal cloud": {
+      "same kind": 0.181,
+      "same kind and clear": 0.0,
+      "median ratio": 0.9798,
+      "error": 0.9415,
+      "same kind and clear, trained kinds": 0.0,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned forecast": {
+      "same kind": 0.2519,
+      "same kind and clear": 0.0009,
+      "median ratio": 0.9818,
+      "error": 0.9897,
+      "same kind and clear, trained kinds": 0.0097,
+      "same kind and clear, never trained kinds": 0.0
+     },
+     "learned flow to the end": {
+      "same kind": 0.4646,
+      "same kind and clear": 0.0009,
+      "median ratio": 0.9781,
+      "error": 1.3203,
+      "same kind and clear, trained kinds": 0.0097,
+      "same kind and clear, never trained kinds": 0.0
+     }
+    },
+    "0.5": {
+     "state itself": {
+      "same kind": 1.0,
+      "same kind and clear": 0.4655,
+      "median ratio": 0.7552,
+      "error": 0.9971,
+      "same kind and clear, trained kinds": 0.4175,
+      "same kind and clear, never trained kinds": 0.4706
+     },
+     "one normal cloud": {
+      "same kind": 0.9981,
+      "same kind and clear": 0.2341,
+      "median ratio": 0.7964,
+      "error": 0.5035,
+      "same kind and clear, trained kinds": 0.1456,
+      "same kind and clear, never trained kinds": 0.2436
+     },
+     "learned forecast": {
+      "same kind": 0.9487,
+      "same kind and clear": 0.1175,
+      "median ratio": 0.8398,
+      "error": 0.5427,
+      "same kind and clear, trained kinds": 0.1068,
+      "same kind and clear, never trained kinds": 0.1187
+     },
+     "learned flow to the end": {
+      "same kind": 0.9813,
+      "same kind and clear": 0.1297,
+      "median ratio": 0.8247,
+      "error": 0.7258,
+      "same kind and clear, trained kinds": 0.1553,
+      "same kind and clear, never trained kinds": 0.1269
+     }
+    },
+    "0.75": {
+     "state itself": {
+      "same kind": 1.0,
+      "same kind and clear": 0.9991,
+      "median ratio": 0.3809,
+      "error": 0.111,
+      "same kind and clear, trained kinds": 1.0,
+      "same kind and clear, never trained kinds": 0.999
+     },
+     "one normal cloud": {
+      "same kind": 1.0,
+      "same kind and clear": 0.9991,
+      "median ratio": 0.386,
+      "error": 0.1009,
+      "same kind and clear, trained kinds": 1.0,
+      "same kind and clear, never trained kinds": 0.999
+     },
+     "learned forecast": {
+      "same kind": 1.0,
+      "same kind and clear": 0.986,
+      "median ratio": 0.5187,
+      "error": 0.1631,
+      "same kind and clear, trained kinds": 0.9806,
+      "same kind and clear, never trained kinds": 0.9866
+     },
+     "learned flow to the end": {
+      "same kind": 1.0,
+      "same kind and clear": 0.8545,
+      "median ratio": 0.6388,
+      "error": 0.3452,
+      "same kind and clear, trained kinds": 0.8835,
+      "same kind and clear, never trained kinds": 0.8514
+     }
+    }
+   }
+  }
+ }
+}

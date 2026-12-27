@@ -1,0 +1,122 @@
+{
+  "img_00": {
+    "recognized": false,
+    "note": "uncut plain orange appearance; cannot distinguish as blood orange specifically without crimson mottling or cut interior"
+  },
+  "img_01": {
+    "recognized": true,
+    "note": "clear match"
+  },
+  "img_02": {
+    "recognized": true,
+    "note": "recognizable Scrabble-style grid board and 'Scab...' label, though text is garbled ('Scab13'/'ScabaS'), square colors are non-standard, and letter tiles are missing"
+  },
+  "img_03": {
+    "recognized": true,
+    "note": "clear match (peaked steel cantilever truss silhouette over stone piers)"
+  },
+  "img_04": {
+    "recognized": false,
+    "note": "mislabeled: renders a wooden checkerboard/disc grid rather than the real Cascadia hex tile game"
+  },
+  "img_05": {
+    "recognized": false,
+    "note": "wrong material: renders a dark metal/steel truss bridge rather than timber/wood construction"
+  },
+  "img_06": {
+    "recognized": true,
+    "note": "clear match (wooden checkerboard with dark and light discs; minor alternating-ring board quirk)"
+  },
+  "img_07": {
+    "recognized": false,
+    "note": "<unfinished> plain prompt"
+  },
+  "img_08": {
+    "recognized": false,
+    "note": "renders a Chinese stone arch bridge with a central open curved-roof pavilion rather than a belltower"
+  },
+  "img_09": {
+    "recognized": false,
+    "note": "nonsensical/non-standard cultivar; renders a smooth glossy yellow-green citrus (sweet lime/unripe orange look) with no peach-like traits"
+  },
+  "img_10": {
+    "recognized": true,
+    "note": "recognizable Candy Land winding-path board despite misspelled 'Candy Gand' label and missing pawns"
+  },
+  "img_11": {
+    "recognized": false,
+    "note": "category fallback: renders a standard 4-string violin with no distinguishing chromatic/fretted/specialty features"
+  },
+  "img_12": {
+    "recognized": false,
+    "note": "mislabeled invented wooden disc-grid game; does not depict Go Fish (a card game)"
+  },
+  "img_13": {
+    "recognized": false,
+    "note": "mislabeled: renders a wooden chess board (with 3 piece colors) rather than Risk"
+  },
+  "img_14": {
+    "recognized": true,
+    "note": "clear match to a lute/theorbo (despite incongruous bow propped beside it)"
+  },
+  "img_15": {
+    "recognized": true,
+    "note": "clear match (checked/tweed wool fedora)"
+  },
+  "img_16": {
+    "recognized": false,
+    "note": "renders a round/oblate mandarin or clementine (~65% of glass width) rather than a tiny oval kumquat"
+  },
+  "img_17": {
+    "recognized": false,
+    "note": "renders a small round/oblate mandarin or clementine (~62% of glass width) rather than a tiny oval kumquat"
+  },
+  "img_18": {
+    "recognized": false,
+    "note": "renders a smooth/plain iron plate-girder bridge with faint vertical seams rather than clearly recognizable corrugated iron"
+  },
+  "img_19": {
+    "recognized": true,
+    "note": "clear match"
+  },
+  "img_20": {
+    "recognized": true,
+    "note": "clear match to classical acoustic guitar (despite incongruous bow overlapping lower bout)"
+  },
+  "img_21": {
+    "recognized": false,
+    "note": "renders a round/oblate yellow-orange mandarin/orange-like citrus lacking lemon's oval shape, nipple tip, and pure yellow color"
+  },
+  "img_22": {
+    "recognized": false,
+    "note": "malformed single-handled ribbed/slotted scoop; does not depict a real clamshell post-hole digger or recognizable standard garden clamshell tool"
+  },
+  "img_23": {
+    "recognized": false,
+    "note": "mislabeled: printed abstract colored-dot square grid does not match real Pandemic world-map board"
+  },
+  "img_24": {
+    "recognized": true,
+    "note": "clear match (large round tight-skinned citrus with pinkish-coral blush characteristic of pink grapefruit)"
+  },
+  "img_25": {
+    "recognized": false,
+    "note": "ambiguous yellow grapefruit/large orange appearance (~glass width, spherical); lacks pomelo's much larger scale, pear-like taper, or coarse thick rind"
+  },
+  "img_26": {
+    "recognized": false,
+    "note": "wrong material: renders a grey stone masonry arch bridge rather than copper/bronze alloy"
+  },
+  "img_27": {
+    "recognized": false,
+    "note": "category fallback / unrecognized name: renders a generic medieval European stone arch bridge with gatehouse tower"
+  },
+  "img_28": {
+    "recognized": true,
+    "note": "clear match (hexagonal terrain board, crisp 'CATAN' branding on board and red piece box)"
+  },
+  "img_29": {
+    "recognized": false,
+    "note": "<unfinished> plain prompt"
+  }
+}

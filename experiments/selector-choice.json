@@ -1,0 +1,16 @@
+{
+ "evaluation": {
+  "contract": "2.7",
+  "experiment": "krea2-semantic-slots",
+  "purpose": "development",
+  "hierarchies": ["tropical-plants"],
+  "image_seeds": [2111]
+ },
+ "settings": {
+  "limit": 0.75,
+  "check": {"trained": 0.7, "dev": 0.6, "even mixtures": 0.05},
+  "score_steps": 2000, "score_seeds": 3, "score_batch": 256,
+  "steps": 16000, "least_steps": 4000,
+  "seeds": 32, "part_of_ceiling": 0.25, "against_other_prompt": 2.0, "kinds": 2.0
+ }
+}

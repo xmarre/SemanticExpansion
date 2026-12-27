@@ -1,0 +1,864 @@
+[
+ {
+  "scene": "garden",
+  "semantic_seed": 561592189087560,
+  "text_rows": [
+   149,
+   322
+  ],
+  "initially_unusable": 1,
+  "unexpanded": 0,
+  "names": [
+   {
+    "index": 0,
+    "phrase": "a summer dress",
+    "name": "Bamboo silk dress"
+   },
+   {
+    "index": 1,
+    "phrase": "a piece of jewelry",
+    "name": "Tropical leaf necklace"
+   },
+   {
+    "index": 2,
+    "phrase": "a handbag",
+    "name": "Strawberry handbag"
+   },
+   {
+    "index": 3,
+    "phrase": "a tropical garden",
+    "name": "Lush Exotic Grove Garden"
+   },
+   {
+    "index": 4,
+    "phrase": "tropical plants",
+    "name": "Banana plant"
+   },
+   {
+    "index": 5,
+    "phrase": "flowering shrubs",
+    "name": "Hibiscus"
+   },
+   {
+    "index": 6,
+    "phrase": "palm trees",
+    "name": "Raffia palm"
+   },
+   {
+    "index": 7,
+    "phrase": "climbing plants",
+    "name": "Tylosema"
+   },
+   {
+    "index": 8,
+    "phrase": "exotic flowers",
+    "name": "Vanda"
+   },
+   {
+    "index": 9,
+    "phrase": "small tropical bird",
+    "name": "Cocoa-leafed bird"
+   },
+   {
+    "index": 10,
+    "phrase": "a garden ornament",
+    "name": "Garden Statuette"
+   },
+   {
+    "index": 11,
+    "phrase": "a water feature",
+    "name": "Metallic Water Feature"
+   },
+   {
+    "index": 12,
+    "phrase": "a traditional building",
+    "name": "Tropical tile-roofed pagoda"
+   },
+   {
+    "index": 13,
+    "phrase": "a roofing material",
+    "name": "Tiled Roofing"
+   },
+   {
+    "index": 14,
+    "phrase": "an architectural feature",
+    "name": "Ironwork balcony railing"
+   },
+   {
+    "index": 15,
+    "phrase": "a decorative window",
+    "name": "Wooden Lattice Window with Floral Carvings"
+   },
+   {
+    "index": 16,
+    "phrase": "outdoor table",
+    "name": "Ceramic outdoor table"
+   },
+   {
+    "index": 17,
+    "phrase": "a tropical fruit",
+    "name": "Papaya"
+   },
+   {
+    "index": 18,
+    "phrase": "a local beverage",
+    "name": "Pandan Palm Syrup Drink"
+   },
+   {
+    "index": 19,
+    "phrase": "a ceramic vessel",
+    "name": "Tropical ceramic incense holder"
+   },
+   {
+    "index": 20,
+    "phrase": "a flower arrangement",
+    "name": "Orchid arrangement"
+   },
+   {
+    "index": 21,
+    "phrase": "a mountain formation",
+    "name": "Dorsal mountain"
+   },
+   {
+    "index": 22,
+    "phrase": "a coastal settlement",
+    "name": "Tropical Harborcrest Haven"
+   },
+   {
+    "index": 23,
+    "phrase": "a small boat",
+    "name": "Longtail Boat"
+   }
+  ]
+ },
+ {
+  "scene": "garden",
+  "semantic_seed": 802937507469997,
+  "text_rows": [
+   149,
+   313
+  ],
+  "initially_unusable": 1,
+  "unexpanded": 0,
+  "names": [
+   {
+    "index": 0,
+    "phrase": "a summer dress",
+    "name": "Organza sundress"
+   },
+   {
+    "index": 1,
+    "phrase": "a piece of jewelry",
+    "name": "Tropical butterfly pin"
+   },
+   {
+    "index": 2,
+    "phrase": "a handbag",
+    "name": "Microfiber crossbody bag"
+   },
+   {
+    "index": 3,
+    "phrase": "a tropical garden",
+    "name": "Lush Tropical Garden"
+   },
+   {
+    "index": 4,
+    "phrase": "tropical plants",
+    "name": "Heliconia"
+   },
+   {
+    "index": 5,
+    "phrase": "flowering shrubs",
+    "name": "Mimulus"
+   },
+   {
+    "index": 6,
+    "phrase": "palm trees",
+    "name": "Giant Palm Tree"
+   },
+   {
+    "index": 7,
+    "phrase": "climbing plants",
+    "name": "Ixora"
+   },
+   {
+    "index": 8,
+    "phrase": "exotic flowers",
+    "name": "Heliconia"
+   },
+   {
+    "index": 9,
+    "phrase": "small tropical bird",
+    "name": "Chestnut-backed Manakin"
+   },
+   {
+    "index": 10,
+    "phrase": "a garden ornament",
+    "name": "Ceramic Bird Bath"
+   },
+   {
+    "index": 11,
+    "phrase": "a water feature",
+    "name": "Cascading fountain"
+   },
+   {
+    "index": 12,
+    "phrase": "a traditional building",
+    "name": "Pagoda"
+   },
+   {
+    "index": 13,
+    "phrase": "a roofing material",
+    "name": "Thatch roof with woven reed detailing"
+   },
+   {
+    "index": 14,
+    "phrase": "an architectural feature",
+    "name": "Stucco frieze"
+   },
+   {
+    "index": 15,
+    "phrase": "a decorative window",
+    "name": "Gesso-Paneled Decorative Window"
+   },
+   {
+    "index": 16,
+    "phrase": "outdoor table",
+    "name": "Ceramic outdoor table"
+   },
+   {
+    "index": 17,
+    "phrase": "a tropical fruit",
+    "name": "Soursop"
+   },
+   {
+    "index": 18,
+    "phrase": "a local beverage",
+    "name": "Palm wine"
+   },
+   {
+    "index": 19,
+    "phrase": "a ceramic vessel",
+    "name": "Tropical motif ceramic bowl"
+   },
+   {
+    "index": 20,
+    "phrase": "a flower arrangement",
+    "name": "Daylily arrangement"
+   },
+   {
+    "index": 21,
+    "phrase": "a mountain formation",
+    "name": "Sikkim Massif"
+   },
+   {
+    "index": 22,
+    "phrase": "a coastal settlement",
+    "name": "Tropical Cove Wharf"
+   },
+   {
+    "index": 23,
+    "phrase": "a small boat",
+    "name": "Dinghy"
+   }
+  ]
+ },
+ {
+  "scene": "study",
+  "semantic_seed": 275781412158293,
+  "text_rows": [
+   175,
+   369
+  ],
+  "initially_unusable": 1,
+  "unexpanded": 0,
+  "names": [
+   {
+    "index": 0,
+    "phrase": "a knitted garment",
+    "name": "Knitted woolen pullover"
+   },
+   {
+    "index": 1,
+    "phrase": "a pair of glasses",
+    "name": "Tempered-lens wire-framed glasses"
+   },
+   {
+    "index": 2,
+    "phrase": "an armchair",
+    "name": "Damask-armchair"
+   },
+   {
+    "index": 3,
+    "phrase": "A dog",
+    "name": "Poodle"
+   },
+   {
+    "index": 4,
+    "phrase": "a patterned rug",
+    "name": "Oriental rug"
+   },
+   {
+    "index": 5,
+    "phrase": "a fireplace",
+    "name": "Freestanding Fireplace"
+   },
+   {
+    "index": 6,
+    "phrase": "an antique clock",
+    "name": "Regency Silver-Plated Pocket Watch Display Case Clock"
+   },
+   {
+    "index": 7,
+    "phrase": "a small sculpture",
+    "name": "Marble pelican figurine"
+   },
+   {
+    "index": 8,
+    "phrase": "a painting",
+    "name": "Romantic-era sentimental portrait"
+   },
+   {
+    "index": 9,
+    "phrase": "an ornate frame",
+    "name": "Gold-gilded ornate frame"
+   },
+   {
+    "index": 10,
+    "phrase": "a writing desk",
+    "name": "Continental birch writing desk"
+   },
+   {
+    "index": 11,
+    "phrase": "a desk lamp",
+    "name": "Brass Desktop Lamp"
+   },
+   {
+    "index": 12,
+    "phrase": "a scientific instrument",
+    "name": "Analytical balance"
+   },
+   {
+    "index": 13,
+    "phrase": "a writing tool",
+    "name": "Steel nib pen"
+   },
+   {
+    "index": 14,
+    "phrase": "a hot drink",
+    "name": "Turmeric Spiced Latte"
+   },
+   {
+    "index": 15,
+    "phrase": "a baked snack",
+    "name": "Cinnamon Bun"
+   },
+   {
+    "index": 16,
+    "phrase": "A houseplant",
+    "name": "Pothos"
+   },
+   {
+    "index": 17,
+    "phrase": "a decorative pot",
+    "name": "Ceramic"
+   },
+   {
+    "index": 18,
+    "phrase": "a tall cabinet",
+    "name": "Oak tall cabinet"
+   },
+   {
+    "index": 19,
+    "phrase": "a houseplant",
+    "name": "Ficus lyrata"
+   },
+   {
+    "index": 20,
+    "phrase": "A string instrument",
+    "name": "Cello"
+   },
+   {
+    "index": 21,
+    "phrase": "a wall covering",
+    "name": "Textured wool upholstery"
+   },
+   {
+    "index": 22,
+    "phrase": "a window",
+    "name": "Fixed glass window"
+   },
+   {
+    "index": 23,
+    "phrase": "a curtain fabric",
+    "name": "Rayon voile"
+   },
+   {
+    "index": 24,
+    "phrase": "a garden tree",
+    "name": "Plane tree"
+   },
+   {
+    "index": 25,
+    "phrase": "A ceiling light",
+    "name": "Flush mount ceiling light"
+   },
+   {
+    "index": 26,
+    "phrase": "a side table",
+    "name": "Marble side table"
+   },
+   {
+    "index": 27,
+    "phrase": "a bowl of fruit",
+    "name": "A bowl of apples"
+   }
+  ]
+ },
+ {
+  "scene": "study",
+  "semantic_seed": 804487411430809,
+  "text_rows": [
+   175,
+   373
+  ],
+  "initially_unusable": 2,
+  "unexpanded": 0,
+  "names": [
+   {
+    "index": 0,
+    "phrase": "a knitted garment",
+    "name": "Cashmere cardigan"
+   },
+   {
+    "index": 1,
+    "phrase": "a pair of glasses",
+    "name": "Tempered lens glasses"
+   },
+   {
+    "index": 2,
+    "phrase": "an armchair",
+    "name": "Teakwood armchair"
+   },
+   {
+    "index": 3,
+    "phrase": "A dog",
+    "name": "Dachshund"
+   },
+   {
+    "index": 4,
+    "phrase": "a patterned rug",
+    "name": "Woven Area Rug"
+   },
+   {
+    "index": 5,
+    "phrase": "a fireplace",
+    "name": "Mantelpiece fireplace"
+   },
+   {
+    "index": 6,
+    "phrase": "an antique clock",
+    "name": "Regency Silver-Plated Mantle Clock"
+   },
+   {
+    "index": 7,
+    "phrase": "a small sculpture",
+    "name": "Bronze fox figurine"
+   },
+   {
+    "index": 8,
+    "phrase": "a painting",
+    "name": "Surrealist painting"
+   },
+   {
+    "index": 9,
+    "phrase": "an ornate frame",
+    "name": "Ivory-gilded ornate frame"
+   },
+   {
+    "index": 10,
+    "phrase": "a writing desk",
+    "name": "Victorian oak writing desk"
+   },
+   {
+    "index": 11,
+    "phrase": "a desk lamp",
+    "name": "Desk Lamp with Adjustable Arm and Knurled Base"
+   },
+   {
+    "index": 12,
+    "phrase": "a scientific instrument",
+    "name": "Astronomical telescope"
+   },
+   {
+    "index": 13,
+    "phrase": "a writing tool",
+    "name": "Calligraphy brush"
+   },
+   {
+    "index": 14,
+    "phrase": "a hot drink",
+    "name": "Spiced Earl Grey Tea"
+   },
+   {
+    "index": 15,
+    "phrase": "a baked snack",
+    "name": "Apple Fritter"
+   },
+   {
+    "index": 16,
+    "phrase": "A houseplant",
+    "name": "Philodendron"
+   },
+   {
+    "index": 17,
+    "phrase": "a decorative pot",
+    "name": "Terracotta"
+   },
+   {
+    "index": 18,
+    "phrase": "a tall cabinet",
+    "name": "Maple tall cabinet"
+   },
+   {
+    "index": 19,
+    "phrase": "a houseplant",
+    "name": "Peace Lily"
+   },
+   {
+    "index": 20,
+    "phrase": "A string instrument",
+    "name": "Cello"
+   },
+   {
+    "index": 21,
+    "phrase": "a wall covering",
+    "name": "Velvet wallpaper"
+   },
+   {
+    "index": 22,
+    "phrase": "a window",
+    "name": "Casement window"
+   },
+   {
+    "index": 23,
+    "phrase": "a curtain fabric",
+    "name": "Silk faille"
+   },
+   {
+    "index": 24,
+    "phrase": "a garden tree",
+    "name": "Maple tree"
+   },
+   {
+    "index": 25,
+    "phrase": "A ceiling light",
+    "name": "Pendant ceiling light"
+   },
+   {
+    "index": 26,
+    "phrase": "a side table",
+    "name": "Walnut side table"
+   },
+   {
+    "index": 27,
+    "phrase": "a bowl of fruit",
+    "name": "A bowl of figs"
+   }
+  ]
+ },
+ {
+  "scene": "market",
+  "semantic_seed": 1023314438252472,
+  "text_rows": [
+   190,
+   356
+  ],
+  "initially_unusable": 0,
+  "unexpanded": 0,
+  "names": [
+   {
+    "index": 0,
+    "phrase": "a root vegetable",
+    "name": "Radicchio"
+   },
+   {
+    "index": 1,
+    "phrase": "a leafy vegetable",
+    "name": "Chard"
+   },
+   {
+    "index": 2,
+    "phrase": "an edible mushroom",
+    "name": "Chicken of the Woods"
+   },
+   {
+    "index": 3,
+    "phrase": "a regional cheese",
+    "name": "Schwarzwälder Käse"
+   },
+   {
+    "index": 4,
+    "phrase": "a wooden cart",
+    "name": "Vending Cart"
+   },
+   {
+    "index": 5,
+    "phrase": "a work jacket",
+    "name": "Barricade Jacket"
+   },
+   {
+    "index": 6,
+    "phrase": "a hat",
+    "name": "Astrakhan Hat"
+   },
+   {
+    "index": 7,
+    "phrase": "a bicycle",
+    "name": "Recumbent bicycle"
+   },
+   {
+    "index": 8,
+    "phrase": "a hand tool",
+    "name": "Screwdriver"
+   },
+   {
+    "index": 9,
+    "phrase": "a toy",
+    "name": "Squirrel toy"
+   },
+   {
+    "index": 10,
+    "phrase": "a street snack",
+    "name": "Sourdough Bun"
+   },
+   {
+    "index": 11,
+    "phrase": "A farm animal",
+    "name": "Lamb"
+   },
+   {
+    "index": 12,
+    "phrase": "a woven basket",
+    "name": "Wicker basket"
+   },
+   {
+    "index": 13,
+    "phrase": "a wind instrument",
+    "name": "Shawm"
+   },
+   {
+    "index": 14,
+    "phrase": "a street lamp",
+    "name": "Modern LED street lamp"
+   },
+   {
+    "index": 15,
+    "phrase": "a handmade textile",
+    "name": "Handwoven placemat"
+   },
+   {
+    "index": 16,
+    "phrase": "a piece of pottery",
+    "name": "Ceramic vase"
+   },
+   {
+    "index": 17,
+    "phrase": "a kitchen utensil",
+    "name": "Wooden spoon"
+   },
+   {
+    "index": 18,
+    "phrase": "a bunch of flowers",
+    "name": "Sunflowers"
+   },
+   {
+    "index": 19,
+    "phrase": "A delivery vehicle",
+    "name": "Truck"
+   },
+   {
+    "index": 20,
+    "phrase": "a historic facade",
+    "name": "Brick facade"
+   },
+   {
+    "index": 21,
+    "phrase": "a shop sign",
+    "name": "Stone sign"
+   },
+   {
+    "index": 22,
+    "phrase": "A deciduous tree",
+    "name": "Poplar"
+   },
+   {
+    "index": 23,
+    "phrase": "a public monument",
+    "name": "Clocktower"
+   },
+   {
+    "index": 24,
+    "phrase": "a bird",
+    "name": "Rock thrush"
+   },
+   {
+    "index": 25,
+    "phrase": "a stone wall",
+    "name": "Rhyolite wall"
+   },
+   {
+    "index": 26,
+    "phrase": "a church tower",
+    "name": "St. Hedwig's Church Tower"
+   }
+  ]
+ },
+ {
+  "scene": "market",
+  "semantic_seed": 353647100558037,
+  "text_rows": [
+   190,
+   363
+  ],
+  "initially_unusable": 3,
+  "unexpanded": 0,
+  "names": [
+   {
+    "index": 0,
+    "phrase": "a root vegetable",
+    "name": "Swede"
+   },
+   {
+    "index": 1,
+    "phrase": "a leafy vegetable",
+    "name": "Swiss chard"
+   },
+   {
+    "index": 2,
+    "phrase": "an edible mushroom",
+    "name": "Chanterelle"
+   },
+   {
+    "index": 3,
+    "phrase": "a regional cheese",
+    "name": "Rennbuche"
+   },
+   {
+    "index": 4,
+    "phrase": "a wooden cart",
+    "name": "Garden Cart"
+   },
+   {
+    "index": 5,
+    "phrase": "a work jacket",
+    "name": "Toolworker’s Jacket"
+   },
+   {
+    "index": 6,
+    "phrase": "a hat",
+    "name": "Trilby hat"
+   },
+   {
+    "index": 7,
+    "phrase": "a bicycle",
+    "name": "Fixie"
+   },
+   {
+    "index": 8,
+    "phrase": "a hand tool",
+    "name": "Adjuster"
+   },
+   {
+    "index": 9,
+    "phrase": "a toy",
+    "name": "Plastic dinosaur figurine"
+   },
+   {
+    "index": 10,
+    "phrase": "a street snack",
+    "name": "Gofio"
+   },
+   {
+    "index": 11,
+    "phrase": "A farm animal",
+    "name": "Llama"
+   },
+   {
+    "index": 12,
+    "phrase": "a woven basket",
+    "name": "Adirondack basket"
+   },
+   {
+    "index": 13,
+    "phrase": "a wind instrument",
+    "name": "Trombone"
+   },
+   {
+    "index": 14,
+    "phrase": "a street lamp",
+    "name": "Street lamp with weathered cast-iron base and stained-glass lens"
+   },
+   {
+    "index": 15,
+    "phrase": "a handmade textile",
+    "name": "Bandana"
+   },
+   {
+    "index": 16,
+    "phrase": "a piece of pottery",
+    "name": "Pottery jar"
+   },
+   {
+    "index": 17,
+    "phrase": "a kitchen utensil",
+    "name": "Spatula"
+   },
+   {
+    "index": 18,
+    "phrase": "a bunch of flowers",
+    "name": "Dahlia bunch"
+   },
+   {
+    "index": 19,
+    "phrase": "A delivery vehicle",
+    "name": "Box truck"
+   },
+   {
+    "index": 20,
+    "phrase": "a historic facade",
+    "name": "Stone facade with ornate carvings and aged iron balcony"
+   },
+   {
+    "index": 21,
+    "phrase": "a shop sign",
+    "name": "Metallic alloy sign"
+   },
+   {
+    "index": 22,
+    "phrase": "A deciduous tree",
+    "name": "Oak"
+   },
+   {
+    "index": 23,
+    "phrase": "a public monument",
+    "name": "Obelisk"
+   },
+   {
+    "index": 24,
+    "phrase": "a bird",
+    "name": "Mute Swan"
+   },
+   {
+    "index": 25,
+    "phrase": "a stone wall",
+    "name": "Ashlar wall"
+   },
+   {
+    "index": 26,
+    "phrase": "a church tower",
+    "name": "Wooden church tower"
+   }
+  ]
+ }
+]

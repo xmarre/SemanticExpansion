@@ -1,0 +1,408 @@
+# category :: names :: reason
+# Names of the class "written" that the frozen encoder rejects as members. A web check of 60 of them found more than
+# 10% without support, so all leave by the fixed rule. Most of them are real kinds. Same form as withdrawn.txt.
+a backpack or outdoor bag :: haul bag :: neither WordNet nor the encoder supports it
+a bacterium :: tuberculosis bacillus :: neither WordNet nor the encoder supports it
+a balcony or porch :: roof terrace, sleeping porch, juliet balcony :: neither WordNet nor the encoder supports it
+a ballet step :: assemble :: neither WordNet nor the encoder supports it
+a bandage or dressing :: triangular sling :: neither WordNet nor the encoder supports it
+a barista's item :: latte art pen, puck screen, gooseneck kettle, distribution tool, coffee scale, knock box :: neither WordNet nor the encoder supports it
+a bartender's item :: channel knife, lewis bag, pourer :: neither WordNet nor the encoder supports it
+a battery :: lantern battery :: neither WordNet nor the encoder supports it
+a bee colony member :: swarm cluster :: neither WordNet nor the encoder supports it
+a bee dwelling :: horizontal hive :: neither WordNet nor the encoder supports it
+a bee product :: furniture polish, honey vinegar, honey candy, wax candle, bee venom cream :: neither WordNet nor the encoder supports it
+a bee species :: stingless bee, sweat bee, teddy bear bee, giant honey bee :: neither WordNet nor the encoder supports it
+a beer glass :: boot glass, willi becher, yard glass, stange :: neither WordNet nor the encoder supports it
+a belgian or dutch dish :: hutspot, kibbeling :: neither WordNet nor the encoder supports it
+a bell :: cat bell :: neither WordNet nor the encoder supports it
+a bird of prey :: sparrowhawk :: neither WordNet nor the encoder supports it
+a bivalve :: pacific oyster :: neither WordNet nor the encoder supports it
+a black tea :: russian caravan, masala chai :: neither WordNet nor the encoder supports it
+a blacksmith's tool :: hardy tool :: neither WordNet nor the encoder supports it
+a blue cheese :: valdeon :: neither WordNet nor the encoder supports it
+a body decoration :: ear gauging :: neither WordNet nor the encoder supports it
+a body of water :: oasis pool :: neither WordNet nor the encoder supports it
+a bonsai tree :: jade plant :: neither WordNet nor the encoder supports it
+a book cover finish :: wooden boards :: neither WordNet nor the encoder supports it
+a book genre :: science fiction novel, thriller novel :: neither WordNet nor the encoder supports it
+a bookbinding style :: secret belgian binding :: neither WordNet nor the encoder supports it
+a bookbinding tool :: sewing frame :: neither WordNet nor the encoder supports it
+a bottle :: soda siphon :: neither WordNet nor the encoder supports it
+a brass instrument :: piccolo trumpet :: neither WordNet nor the encoder supports it
+a bread roll or bun :: melonpan, bao bun :: neither WordNet nor the encoder supports it
+a breakfast food :: bagel with lox :: neither WordNet nor the encoder supports it
+a brick or stone pattern :: soldier course :: neither WordNet nor the encoder supports it
+a brimmed hat :: floppy hat :: neither WordNet nor the encoder supports it
+a broadleaf tree :: sycamore maple :: neither WordNet nor the encoder supports it
+a brooch or pin :: luckenbooth, campaign button :: neither WordNet nor the encoder supports it
+a brush-footed butterfly :: malay lacewing, owl butterfly :: neither WordNet nor the encoder supports it
+a butterfly :: zebra longwing, orange oakleaf :: neither WordNet nor the encoder supports it
+a cabbage :: january king, spring greens, conehead :: neither WordNet nor the encoder supports it
+a cajun or creole dish :: muffuletta :: neither WordNet nor the encoder supports it
+a calligraphy tool :: light pad, quill knife, oblique pen holder :: neither WordNet nor the encoder supports it
+a candle or candleholder :: floating candle :: neither WordNet nor the encoder supports it
+a canned or preserved fish :: gravlax, salmon roe :: neither WordNet nor the encoder supports it
+a carnivorous plant :: dewy pine, albany plant, corkscrew plant, cobra lily :: neither WordNet nor the encoder supports it
+a carp or catfish :: plecostomus, koi :: neither WordNet nor the encoder supports it
+a carrot family plant :: giant hogweed :: neither WordNet nor the encoder supports it
+a caterpillar :: cinnabar caterpillar, gypsy moth caterpillar :: neither WordNet nor the encoder supports it
+a cave formation :: frostwork, cave bacon :: neither WordNet nor the encoder supports it
+a ceiling or wall light :: picture light, fluorescent tube, sputnik chandelier :: neither WordNet nor the encoder supports it
+a chinese or korean sweet :: almond tofu, mooncake, mango pomelo sago, red bean soup :: neither WordNet nor the encoder supports it
+a chocolate confection :: mendiant :: neither WordNet nor the encoder supports it
+a cichlid :: severum, electric yellow, freshwater angelfish :: neither WordNet nor the encoder supports it
+a clam or shell species :: pacific oyster, thorny oyster :: neither WordNet nor the encoder supports it
+a classic car style :: microcar, bubble car :: neither WordNet nor the encoder supports it
+a classic french sauce :: supreme, choron :: neither WordNet nor the encoder supports it
+a climbing knot :: water knot :: neither WordNet nor the encoder supports it
+a climbing structure :: grand staircase, library ladder, floating stairs :: neither WordNet nor the encoder supports it
+a cocktail glass :: nick and nora, copper mug, tiki mug :: neither WordNet nor the encoder supports it
+a coffee maker :: pour-over cone, cezve, cold brew jar, vacuum siphon :: neither WordNet nor the encoder supports it
+a colombian or venezuelan dish :: bunuelos, tequenos, asado negro :: neither WordNet nor the encoder supports it
+a column or pillar :: obelisk pillar, cluster pier :: neither WordNet nor the encoder supports it
+a comic or picture story :: single-panel cartoon :: neither WordNet nor the encoder supports it
+a comic performer :: auguste, slapstick duo :: neither WordNet nor the encoder supports it
+a constrictor snake :: burmese python, rainbow boa, blood python, sand boa, ball python, green tree python :: neither WordNet nor the encoder supports it
+a construction or model toy :: ship in a bottle :: neither WordNet nor the encoder supports it
+a cooking place :: restaurant kitchen :: neither WordNet nor the encoder supports it
+a coral or sea anemone :: table coral, magnificent anemone, precious red coral :: neither WordNet nor the encoder supports it
+a coral species :: carnation coral, table coral :: neither WordNet nor the encoder supports it
+a corkscrew or opener :: twin-prong puller, waiter's friend, wall-mounted opener :: neither WordNet nor the encoder supports it
+a cowboy's item :: tin coffee pot :: neither WordNet nor the encoder supports it
+a crop storage form :: drying rack, potato clamp :: neither WordNet nor the encoder supports it
+a crown shape :: iron crown, civic crown :: neither WordNet nor the encoder supports it
+a crystal or gem formation :: amethyst cathedral :: neither WordNet nor the encoder supports it
+a cuckoo or nightjar :: common nighthawk, tawny frogmouth, greater roadrunner, smooth-billed ani, common potoo :: neither WordNet nor the encoder supports it
+a cultivated mushroom :: snow fungus, paddy straw :: neither WordNet nor the encoder supports it
+a currency of the past :: tea brick :: neither WordNet nor the encoder supports it
+a curry :: katsu curry :: neither WordNet nor the encoder supports it
+a curve or line figure :: square wave :: neither WordNet nor the encoder supports it
+a dagger or short blade :: main gauche :: neither WordNet nor the encoder supports it
+a daisy family flower :: artichoke thistle :: neither WordNet nor the encoder supports it
+a dancewear item :: character shoe :: neither WordNet nor the encoder supports it
+a deep-sky object :: eagle nebula :: neither WordNet nor the encoder supports it
+a desert cactus :: moon cactus, peruvian apple :: neither WordNet nor the encoder supports it
+a desert landform :: reg :: neither WordNet nor the encoder supports it
+a detective or spy gadget :: parabolic microphone, evidence bag, invisible ink :: neither WordNet nor the encoder supports it
+a dim sum dish :: mango pudding :: neither WordNet nor the encoder supports it
+a dining or side table :: nesting tables, farmhouse table :: neither WordNet nor the encoder supports it
+a display device :: crt television, flat-screen tv, billboard display :: neither WordNet nor the encoder supports it
+a display or sign technology :: projector screen :: neither WordNet nor the encoder supports it
+a dome or vault :: net vault, melon dome :: neither WordNet nor the encoder supports it
+a doughnut or fried dough :: churro, funnel cake, youtiao :: neither WordNet nor the encoder supports it
+a dragonfly or damselfly :: halloween pennant :: neither WordNet nor the encoder supports it
+a drill bit :: auger bit :: neither WordNet nor the encoder supports it
+a dry-cured or spanish sausage :: droewors :: neither WordNet nor the encoder supports it
+a dumpling :: bao bun :: neither WordNet nor the encoder supports it
+a farm bird :: silkie :: neither WordNet nor the encoder supports it
+a figure skating element :: spiral sequence :: neither WordNet nor the encoder supports it
+a fire :: blowtorch flame, ember bed :: neither WordNet nor the encoder supports it
+a fire extinguisher or agent :: water extinguisher, sprinkler water, backpack water pump :: neither WordNet nor the encoder supports it
+a firefighting vehicle :: fire bike :: neither WordNet nor the encoder supports it
+a firework :: chrysanthemum shell :: neither WordNet nor the encoder supports it
+a fishing boat :: sport fisherman :: neither WordNet nor the encoder supports it
+a florist's supply :: pin frog :: neither WordNet nor the encoder supports it
+a flying machine :: wingsuit :: neither WordNet nor the encoder supports it
+a fortified or sweet wine :: beerenauslese :: neither WordNet nor the encoder supports it
+a frog :: cane toad, tomato frog, common toad :: neither WordNet nor the encoder supports it
+a garden rose :: cabbage rose, moss rose :: neither WordNet nor the encoder supports it
+a gazelle or small antelope :: duiker, klipspringer :: neither WordNet nor the encoder supports it
+a gecko :: gargoyle gecko :: neither WordNet nor the encoder supports it
+a gem setting :: cathedral setting, invisible setting, bar setting :: neither WordNet nor the encoder supports it
+a german sausage :: cervelat, currywurst :: neither WordNet nor the encoder supports it
+a glassblower's tool :: wooden block, gathering iron :: neither WordNet nor the encoder supports it
+a goat breed :: kiko :: neither WordNet nor the encoder supports it
+a goat or sheep cheese :: humboldt fog :: neither WordNet nor the encoder supports it
+a goby or damselfish :: shrimp goby :: neither WordNet nor the encoder supports it
+a grasshopper or cricket species :: desert locust :: neither WordNet nor the encoder supports it
+a grasshopper or its relative :: orchid mantis :: neither WordNet nor the encoder supports it
+a grassland or open country :: fynbos :: neither WordNet nor the encoder supports it
+a grassy plant :: bamboo grass :: neither WordNet nor the encoder supports it
+a green or oolong tea :: bancha, jasmine tea, hojicha, sencha :: neither WordNet nor the encoder supports it
+a ground cover plant :: clover lawn :: neither WordNet nor the encoder supports it
+a grouper or snapper :: potato cod, coral trout :: neither WordNet nor the encoder supports it
+a guitar :: travel guitar :: neither WordNet nor the encoder supports it
+a ham :: san daniele, jamon serrano :: neither WordNet nor the encoder supports it
+a hamster or pet rodent :: sugar glider, fancy mouse, fancy rat, african pygmy dormouse :: neither WordNet nor the encoder supports it
+a hand signal or sign :: rock horns, hang loose :: neither WordNet nor the encoder supports it
+a hare or rabbit species :: volcano rabbit :: neither WordNet nor the encoder supports it
+a hawaiian or pacific dish :: malasada, kokoda :: neither WordNet nor the encoder supports it
+a hawk or buzzard :: sparrowhawk :: neither WordNet nor the encoder supports it
+a headphone or earphone :: aviation headset :: neither WordNet nor the encoder supports it
+a hedge plant :: leylandii :: neither WordNet nor the encoder supports it
+a heraldic or ceremonial flag :: khorugv :: neither WordNet nor the encoder supports it
+a historical handwriting style :: sutterlin :: neither WordNet nor the encoder supports it
+a historical warrior :: persian immortal :: neither WordNet nor the encoder supports it
+a holiday decoration :: dreidel :: neither WordNet nor the encoder supports it
+a hot sweet drink :: sahlep :: neither WordNet nor the encoder supports it
+a hungarian or balkan dish :: fisherman's soup :: neither WordNet nor the encoder supports it
+a hunting spider :: cobalt blue tarantula, greenbottle blue :: neither WordNet nor the encoder supports it
+a japanese building or room :: kominka farmhouse :: neither WordNet nor the encoder supports it
+a japanese dish :: ramen noodles :: neither WordNet nor the encoder supports it
+a japanese mythical being :: ryu :: neither WordNet nor the encoder supports it
+a jellyfish :: blue blubber :: neither WordNet nor the encoder supports it
+a jewelry chain :: rope chain, wheat chain :: neither WordNet nor the encoder supports it
+a jewish dish :: bagel with lox :: neither WordNet nor the encoder supports it
+a juggling or balancing prop :: fire torch, flower stick :: neither WordNet nor the encoder supports it
+a jump or flip :: high dive :: neither WordNet nor the encoder supports it
+a key :: bit key, smart key :: neither WordNet nor the encoder supports it
+a kind of hosiery :: pop socks :: neither WordNet nor the encoder supports it
+a kind of mine :: slope mine :: neither WordNet nor the encoder supports it
+a kitchen knife :: turning knife :: neither WordNet nor the encoder supports it
+a ladybug or leaf beetle :: rosemary beetle, asparagus beetle, viburnum leaf beetle, mealybug destroyer, lily beetle, cucumber beetle, tortoise beetle :: neither WordNet nor the encoder supports it
+a lager or pale beer :: doppelbock, schwarzbier, zwickel, dunkel :: neither WordNet nor the encoder supports it
+a large african animal :: plains zebra, leopard tortoise :: neither WordNet nor the encoder supports it
+a large household appliance :: wood-fired oven :: neither WordNet nor the encoder supports it
+a latin american dish :: jerk chicken, asado, pao de queijo :: neither WordNet nor the encoder supports it
+a laundry item :: detergent box :: neither WordNet nor the encoder supports it
+a layer cake or tart :: key lime pie :: neither WordNet nor the encoder supports it
+a leatherworker's tool :: stamp set, hole punch :: neither WordNet nor the encoder supports it
+a lemur or loris :: mouse lemur :: neither WordNet nor the encoder supports it
+a lettuce or salad leaf :: oak leaf, batavia :: neither WordNet nor the encoder supports it
+a light bulb :: candle bulb :: neither WordNet nor the encoder supports it
+a light source :: firefly jar :: neither WordNet nor the encoder supports it
+a lightning or electrical phenomenon :: spider lightning :: neither WordNet nor the encoder supports it
+a lipstick or lip product :: glitter topper :: neither WordNet nor the encoder supports it
+a lizard :: veiled chameleon :: neither WordNet nor the encoder supports it
+a llama relative or camel :: wild bactrian camel, racing camel :: neither WordNet nor the encoder supports it
+a loaf of bread :: altamura :: neither WordNet nor the encoder supports it
+a lobster or shrimp species :: louisiana crawfish :: neither WordNet nor the encoder supports it
+a lock :: wheel clamp :: neither WordNet nor the encoder supports it
+a longhorn or jewel beetle :: great capricorn beetle, musk beetle, harlequin beetle, emerald ash borer, two-lined chestnut borer, sabertooth longhorn, titan beetle, wasp beetle :: neither WordNet nor the encoder supports it
+a loudspeaker or amplifier :: horn speaker :: neither WordNet nor the encoder supports it
+a macaque or baboon :: gelada, guinea baboon, yellow baboon, lion-tailed macaque, olive baboon :: neither WordNet nor the encoder supports it
+a makeup tool :: vanity case :: neither WordNet nor the encoder supports it
+a mantis or stick insect :: jungle nymph :: neither WordNet nor the encoder supports it
+a maple species :: sycamore maple :: neither WordNet nor the encoder supports it
+a marten or polecat :: zorilla :: neither WordNet nor the encoder supports it
+a martial artist :: mma fighter :: neither WordNet nor the encoder supports it
+a mask :: volto :: neither WordNet nor the encoder supports it
+a masked theater character :: bauta wearer :: neither WordNet nor the encoder supports it
+a means of payment :: cowrie shell :: neither WordNet nor the encoder supports it
+a meatball or patty :: keftedes, crab cake, kofta :: neither WordNet nor the encoder supports it
+a medical specialty or doctor :: ent doctor :: neither WordNet nor the encoder supports it
+a mediterranean shrub or herb :: tree heather :: neither WordNet nor the encoder supports it
+a metal finish :: sandblasting :: neither WordNet nor the encoder supports it
+a microphone :: throat microphone, boom microphone :: neither WordNet nor the encoder supports it
+a mild snake species :: viperine snake :: neither WordNet nor the encoder supports it
+a military aircraft type :: fighter jet, early warning plane :: neither WordNet nor the encoder supports it
+a military hat :: steel helmet, czapka :: neither WordNet nor the encoder supports it
+a military vehicle :: war chariot :: neither WordNet nor the encoder supports it
+a mirror :: cheval mirror :: neither WordNet nor the encoder supports it
+a mold or small fungus :: noble rot :: neither WordNet nor the encoder supports it
+a moss or lichen :: dog lichen, oakmoss :: neither WordNet nor the encoder supports it
+a motor sport :: monster truck show :: neither WordNet nor the encoder supports it
+a mouse or vole :: spiny mouse :: neither WordNet nor the encoder supports it
+a mushroom sold as food :: hedgehog mushroom :: neither WordNet nor the encoder supports it
+a music accessory :: brush sticks :: neither WordNet nor the encoder supports it
+a mustard or hot sauce :: salsa macha, chili crisp, peri-peri sauce :: neither WordNet nor the encoder supports it
+a nail style :: nail stickers :: neither WordNet nor the encoder supports it
+a napkin or towel fold :: cutlery pouch, envelope fold :: neither WordNet nor the encoder supports it
+a natural light at night :: bioluminescent bay, firefly swarm :: neither WordNet nor the encoder supports it
+a necktie :: kipper tie, sailor neckerchief :: neither WordNet nor the encoder supports it
+a necktie knot :: eldredge, van wijk, pratt, balthus :: neither WordNet nor the encoder supports it
+a nocturnal bird of prey :: burrowing owl, snowy owl :: neither WordNet nor the encoder supports it
+a noodle soup :: frittatensuppe :: neither WordNet nor the encoder supports it
+a north indian dish :: roti :: neither WordNet nor the encoder supports it
+a pakistani or bengali dish :: nihari, saag, chitol muitha :: neither WordNet nor the encoder supports it
+a pancake :: okonomiyaki, hotteok, injera, dosa, jianbing :: neither WordNet nor the encoder supports it
+a paper handling machine :: desktop calculator :: neither WordNet nor the encoder supports it
+a part of a book :: bookmark ribbon, slipcase :: neither WordNet nor the encoder supports it
+a peach or apricot type :: moorpark, donut peach, yellow peach, vineyard peach, hunza, goldcot, tilton, redhaven :: neither WordNet nor the encoder supports it
+a pear or quince :: comice, forelle, packham, abate fetel :: neither WordNet nor the encoder supports it
+a pencil or drawing tool :: carpenter's pencil :: neither WordNet nor the encoder supports it
+a period dress :: robe a la francaise, houppelande, new look dress :: neither WordNet nor the encoder supports it
+a peruvian or andean dish :: saltena :: neither WordNet nor the encoder supports it
+a pheasant or grouse :: red junglefowl, great argus :: neither WordNet nor the encoder supports it
+a photo or picture frame :: floating frame, frameless clip frame :: neither WordNet nor the encoder supports it
+a piece of armor :: bevor, couter :: neither WordNet nor the encoder supports it
+a piece of fishing gear :: tackle box :: neither WordNet nor the encoder supports it
+a pig breed :: large black :: neither WordNet nor the encoder supports it
+a pigeon relative :: stock dove, diamond dove :: neither WordNet nor the encoder supports it
+a pike or perch :: zander, ruffe :: neither WordNet nor the encoder supports it
+a pirate's item :: striped shirt :: neither WordNet nor the encoder supports it
+a pizza :: pizza al taglio :: neither WordNet nor the encoder supports it
+a plum or cherry :: mirabelle :: neither WordNet nor the encoder supports it
+a pocket or outdoor knife :: multitool, fillet knife :: neither WordNet nor the encoder supports it
+a poisonous berry :: ivy berry, privet berry, honeysuckle berry :: neither WordNet nor the encoder supports it
+a polish or czech dish :: vepro knedlo zelo :: neither WordNet nor the encoder supports it
+a portuguese dish :: pao de lo, francesinha :: neither WordNet nor the encoder supports it
+a possum or small marsupial :: greater glider :: neither WordNet nor the encoder supports it
+a potato or tomato variety :: green zebra :: neither WordNet nor the encoder supports it
+a potato variety :: all blue, red pontiac :: neither WordNet nor the encoder supports it
+a printer or copier :: fax machine :: neither WordNet nor the encoder supports it
+a printing machine or press :: lithography stone press, large format printer :: neither WordNet nor the encoder supports it
+a protective garment :: chainsaw trousers :: neither WordNet nor the encoder supports it
+a puppet :: punch and judy :: neither WordNet nor the encoder supports it
+a rabbit breed :: lionhead :: neither WordNet nor the encoder supports it
+a race type :: greyhound race :: neither WordNet nor the encoder supports it
+a railway or airport object :: water column :: neither WordNet nor the encoder supports it
+a rain or wet weather :: hail shower, sun shower :: neither WordNet nor the encoder supports it
+a rainwear or beachwear item :: straw bag, umbrella hat :: neither WordNet nor the encoder supports it
+a rake or soil tool :: lawn aerator, garden fork, rotary tiller, collinear hoe, weed puller :: neither WordNet nor the encoder supports it
+a razor or shaving item :: foam mug, styptic pencil, leather strop, alum block :: neither WordNet nor the encoder supports it
+a reef butterfly or angelfish :: gray angelfish, raccoon butterflyfish, french angelfish, coral beauty, flame angelfish, emperor angelfish :: neither WordNet nor the encoder supports it
+a referee or sports official :: video assistant :: neither WordNet nor the encoder supports it
+a religious symbol :: yin and yang :: neither WordNet nor the encoder supports it
+a ring :: poison ring :: neither WordNet nor the encoder supports it
+a roman thing :: mosaic floor :: neither WordNet nor the encoder supports it
+a roof :: butterfly roof :: neither WordNet nor the encoder supports it
+a roofing material :: glass pane :: neither WordNet nor the encoder supports it
+a rowing or paddle boat :: rafting boat :: neither WordNet nor the encoder supports it
+a rug :: rag rug :: neither WordNet nor the encoder supports it
+a rum or tequila cocktail :: tommy's margarita :: neither WordNet nor the encoder supports it
+a russian or ukrainian dish :: olivier salad :: neither WordNet nor the encoder supports it
+a salad :: larb :: neither WordNet nor the encoder supports it
+a salamander :: mudpuppy, eastern newt, japanese fire-bellied newt, alpine newt, smooth newt, great crested newt :: neither WordNet nor the encoder supports it
+a salamander species :: mudpuppy, emperor newt, alpine newt, great crested newt, smooth newt :: neither WordNet nor the encoder supports it
+a samurai object :: menpo, do cuirass, war fan, sashimono banner :: neither WordNet nor the encoder supports it
+a sandwich :: torta :: neither WordNet nor the encoder supports it
+a scandinavian dish :: flaeskesteg, farikal :: neither WordNet nor the encoder supports it
+a scarab or stag beetle :: giraffe stag beetle, atlas beetle, christmas beetle, elephant beetle, rainbow stag beetle, sacred scarab :: neither WordNet nor the encoder supports it
+a scarf or shawl :: infinity scarf, keffiyeh, silk square, shemagh, football scarf :: neither WordNet nor the encoder supports it
+a science fiction object :: lightsaber, jetpack, teleporter :: neither WordNet nor the encoder supports it
+a scorpion or centipede :: flat rock scorpion, vietnamese centipede, red scorpion of india, stone centipede, blue tiger centipede, giant desert centipede :: neither WordNet nor the encoder supports it
+a scorpionfish or anglerfish :: deep-sea football fish, humpback anglerfish, zebra lionfish, dwarf lionfish :: neither WordNet nor the encoder supports it
+a screw or bolt head :: allen socket, pozidriv :: neither WordNet nor the encoder supports it
+a sculptor's tool :: turntable stand :: neither WordNet nor the encoder supports it
+a sea gastropod :: sea bunny, geography cone, lettuce sea slug, blue dragon :: neither WordNet nor the encoder supports it
+a sea snail :: geography cone, moon snail, red abalone :: neither WordNet nor the encoder supports it
+a shark species :: zebra shark :: neither WordNet nor the encoder supports it
+a shelf or bookcase :: picture ledge, shoe rack :: neither WordNet nor the encoder supports it
+a shelter for farm animals :: hen battery, cattery, milking parlor :: neither WordNet nor the encoder supports it
+a shield :: heater shield, adarga, parma :: neither WordNet nor the encoder supports it
+a shoemaker's tool :: waxed thread :: neither WordNet nor the encoder supports it
+a shovel or digging tool :: bulb planter :: neither WordNet nor the encoder supports it
+a siege weapon :: greek fire siphon :: neither WordNet nor the encoder supports it
+a sign or notice board :: neon sign, chalkboard menu :: neither WordNet nor the encoder supports it
+a skateboard or snowboard trick :: fifty-fifty :: neither WordNet nor the encoder supports it
+a skink or monitor lizard :: crocodile skink, crocodile monitor :: neither WordNet nor the encoder supports it
+a skirt :: pencil skirt, poodle skirt :: neither WordNet nor the encoder supports it
+a small frog species :: waxy monkey frog, flying frog, glass frog :: neither WordNet nor the encoder supports it
+a small pet accessory :: laser pointer :: neither WordNet nor the encoder supports it
+a sneaker type :: canvas shoe :: neither WordNet nor the encoder supports it
+a snow crystal :: triangular crystal, bullet rosette :: neither WordNet nor the encoder supports it
+a soft drink :: elderflower cordial :: neither WordNet nor the encoder supports it
+a south indian dish :: hyderabadi biryani :: neither WordNet nor the encoder supports it
+a spanish or portuguese dish :: francesinha :: neither WordNet nor the encoder supports it
+a spider :: zebra jumping spider, wasp spider :: neither WordNet nor the encoder supports it
+a spoon :: caviar spoon :: neither WordNet nor the encoder supports it
+a sports shoe :: inline skate :: neither WordNet nor the encoder supports it
+a squirrel :: yellow-bellied marmot, siberian chipmunk :: neither WordNet nor the encoder supports it
+a squirrel or chipmunk species :: black-tailed prairie dog, alpine marmot :: neither WordNet nor the encoder supports it
+a stage light or effect :: laser projector :: neither WordNet nor the encoder supports it
+a stage magic trick :: zig zag cabinet :: neither WordNet nor the encoder supports it
+a staircase :: stone steps, attic ladder stairs :: neither WordNet nor the encoder supports it
+a starfish :: bloody henry :: neither WordNet nor the encoder supports it
+a stinging insect :: tarantula hawk, honeypot ant, leafcutter ant :: neither WordNet nor the encoder supports it
+a stone age object :: stone circle :: neither WordNet nor the encoder supports it
+a stonemason's tool :: pitching tool :: neither WordNet nor the encoder supports it
+a street food :: bao bun :: neither WordNet nor the encoder supports it
+a subject of painting :: vanitas :: neither WordNet nor the encoder supports it
+a succulent :: panda plant, zebra plant :: neither WordNet nor the encoder supports it
+a supernatural being :: phantom ship :: neither WordNet nor the encoder supports it
+a surface covering :: pebble dash :: neither WordNet nor the encoder supports it
+a surveyor's or sailor's instrument :: logline :: neither WordNet nor the encoder supports it
+a swallow or swift :: crag martin :: neither WordNet nor the encoder supports it
+a sweater :: sweater vest :: neither WordNet nor the encoder supports it
+a swiss or alpine dish :: capuns, nusstorte :: neither WordNet nor the encoder supports it
+a tailor's item :: pressing ham :: neither WordNet nor the encoder supports it
+a tank or armored vehicle :: flame tank :: neither WordNet nor the encoder supports it
+a tea utensil :: chasen stand :: neither WordNet nor the encoder supports it
+a telephone :: princess phone, slider phone, candlestick phone, brick phone :: neither WordNet nor the encoder supports it
+a telescope or observatory :: radio dish, planetarium projector, neutrino detector, interferometer array :: neither WordNet nor the encoder supports it
+a tent :: beer tent :: neither WordNet nor the encoder supports it
+a thermometer or sensor type :: thermal camera :: neither WordNet nor the encoder supports it
+a thrush or flycatcher :: european robin :: neither WordNet nor the encoder supports it
+a toad or ground frog :: green toad, american bullfrog, african bullfrog, tomato frog :: neither WordNet nor the encoder supports it
+a tofu or meat substitute :: tofu skin :: neither WordNet nor the encoder supports it
+a tomato variety :: campari :: neither WordNet nor the encoder supports it
+a tortoise :: pancake tortoise :: neither WordNet nor the encoder supports it
+a traditional garment of asia :: hanbok :: neither WordNet nor the encoder supports it
+a traditional garment of europe :: gakti, flamenco dress, kosovorotka :: neither WordNet nor the encoder supports it
+a trash or recycling container :: paper basket :: neither WordNet nor the encoder supports it
+a triggerfish or puffer :: dog-faced puffer, picasso triggerfish :: neither WordNet nor the encoder supports it
+a tulip type :: lily-flowered tulip, parrot tulip :: neither WordNet nor the encoder supports it
+a tuna or mackerel :: frigate mackerel :: neither WordNet nor the encoder supports it
+a turkish or arab sweet :: barazek, umm ali :: neither WordNet nor the encoder supports it
+a valley or low land :: slot gorge :: neither WordNet nor the encoder supports it
+a vase or planter :: raised bed :: neither WordNet nor the encoder supports it
+a veil or religious headwear :: tudong :: neither WordNet nor the encoder supports it
+a viking object :: hack silver, spindle whorl :: neither WordNet nor the encoder supports it
+a viper :: rhinoceros viper :: neither WordNet nor the encoder supports it
+a volcanic product :: fumarole gas :: neither WordNet nor the encoder supports it
+a wallet or small case :: money clip :: neither WordNet nor the encoder supports it
+a warehouse or storage building :: oil tank, train shed :: neither WordNet nor the encoder supports it
+a warning symbol :: radiation trefoil :: neither WordNet nor the encoder supports it
+a wasp :: european hornet, tarantula hawk :: neither WordNet nor the encoder supports it
+a watch :: calculator watch, moonphase watch, hunter-case watch :: neither WordNet nor the encoder supports it
+a watchmaker's tool :: timegrapher, finger cots :: neither WordNet nor the encoder supports it
+a way of greeting :: nose rub, air kiss, kiss on the cheek, namaste, hat tip, hand kiss, fist bump :: neither WordNet nor the encoder supports it
+a weasel relative :: european badger, giant otter :: neither WordNet nor the encoder supports it
+a weather instrument :: sunshine recorder :: neither WordNet nor the encoder supports it
+a web spider :: wasp spider, brown widow, cross spider :: neither WordNet nor the encoder supports it
+a wedding dress style :: mini dress :: neither WordNet nor the encoder supports it
+a wheel or rim :: mag wheel, tension wheel :: neither WordNet nor the encoder supports it
+a white or sparkling wine :: lambrusco :: neither WordNet nor the encoder supports it
+a wild berry :: hawthorn berry :: neither WordNet nor the encoder supports it
+a wild equine :: plains zebra :: neither WordNet nor the encoder supports it
+a wild pig :: giant forest hog, bearded pig :: neither WordNet nor the encoder supports it
+a wine glass :: burgundy glass, bordeaux glass, balloon glass :: neither WordNet nor the encoder supports it
+a women's shoe :: peep-toe :: neither WordNet nor the encoder supports it
+a work hat :: judge's wig, firefighter helmet :: neither WordNet nor the encoder supports it
+a wrasse or clownfish :: tomato clownfish, pink skunk clownfish, bird wrasse :: neither WordNet nor the encoder supports it
+a yoga pose :: warrior pose :: neither WordNet nor the encoder supports it
+a zoo or aquarium enclosure :: monkey island, insectarium, jellyfish cylinder, lion pit, shark tank :: neither WordNet nor the encoder supports it
+an african dish :: bunny chow, pastilla :: neither WordNet nor the encoder supports it
+an african musical instrument :: oud :: neither WordNet nor the encoder supports it
+an air sport item :: base canopy :: neither WordNet nor the encoder supports it
+an alcohol-free cocktail :: roy rogers :: neither WordNet nor the encoder supports it
+an ale or stout :: barleywine, india pale ale, tripel, saison :: neither WordNet nor the encoder supports it
+an alpine flower :: houseleek :: neither WordNet nor the encoder supports it
+an ancient writing surface :: vellum codex :: neither WordNet nor the encoder supports it
+an angel or heavenly being :: putto, apsara :: neither WordNet nor the encoder supports it
+an animal home :: swallow's nest, prairie dog town :: neither WordNet nor the encoder supports it
+an animal shelter or enclosure :: ant farm :: neither WordNet nor the encoder supports it
+an animation type :: lego film :: neither WordNet nor the encoder supports it
+an ape or lemur :: mouse lemur :: neither WordNet nor the encoder supports it
+an arachnid :: camel spider :: neither WordNet nor the encoder supports it
+an armadillo or pangolin :: tree pangolin, hairy armadillo, pink fairy armadillo :: neither WordNet nor the encoder supports it
+an artillery piece :: falconet :: neither WordNet nor the encoder supports it
+an asian sauce or paste :: sambal :: neither WordNet nor the encoder supports it
+an astronaut's item :: golden visor :: neither WordNet nor the encoder supports it
+an auk or cormorant :: common guillemot :: neither WordNet nor the encoder supports it
+an award :: winner's jersey :: neither WordNet nor the encoder supports it
+an earring :: chandelier earring, jacket earring :: neither WordNet nor the encoder supports it
+an east african dish :: mandazi :: neither WordNet nor the encoder supports it
+an easter food :: carrot cake :: neither WordNet nor the encoder supports it
+an eastern european dish :: olivier salad :: neither WordNet nor the encoder supports it
+an echinoderm :: slate pencil urchin, flower urchin, sunflower sea star :: neither WordNet nor the encoder supports it
+an elapid snake :: brown snake :: neither WordNet nor the encoder supports it
+an electrical connector :: lightning connector :: neither WordNet nor the encoder supports it
+an electrician's tool :: label maker :: neither WordNet nor the encoder supports it
+an engineered board or veneer :: wood wool panel :: neither WordNet nor the encoder supports it
+an espresso drink :: espresso con panna :: neither WordNet nor the encoder supports it
+an eyeglass frame :: oversized, butterfly frame :: neither WordNet nor the encoder supports it
+an iguanian lizard :: common chameleon, pygmy chameleon, parson's chameleon, carpet chameleon, jackson's chameleon, veiled chameleon, panther chameleon :: neither WordNet nor the encoder supports it
+an ink or writing fluid :: bokujuu :: neither WordNet nor the encoder supports it
+an inland chinese dish :: ants climbing a tree, jiaozi :: neither WordNet nor the encoder supports it
+an insect-eating mammal :: african pygmy hedgehog :: neither WordNet nor the encoder supports it
+an island type :: floating island :: neither WordNet nor the encoder supports it
+an italian dessert :: bonet :: neither WordNet nor the encoder supports it
+an octopus or cuttlefish :: mimic octopus, dumbo octopus, pharaoh cuttlefish, flamboyant cuttlefish :: neither WordNet nor the encoder supports it
+an offal dish :: tongue sandwich :: neither WordNet nor the encoder supports it
+an old communication object :: morse lamp :: neither WordNet nor the encoder supports it
+an old farm tool :: seed fiddle :: neither WordNet nor the encoder supports it
+an old household gadget :: bread toaster fork :: neither WordNet nor the encoder supports it
+an olive or pickle :: nicoise, cerignola, gaeta, pickled onion, half-sour pickle :: neither WordNet nor the encoder supports it
+an onion or garlic type :: elephant garlic :: neither WordNet nor the encoder supports it
+an onion relative :: elephant garlic :: neither WordNet nor the encoder supports it
+an open shoe :: uwabaki :: neither WordNet nor the encoder supports it
+an operation :: heart bypass, liver transplant, hip replacement, knee arthroscopy, breast augmentation, kidney transplant, valve replacement :: neither WordNet nor the encoder supports it
+an optical device :: theater binoculars :: neither WordNet nor the encoder supports it
+an orange or mandarin :: dekopon :: neither WordNet nor the encoder supports it
+an orchid genus or type :: dracula orchid :: neither WordNet nor the encoder supports it
+an origami model :: lotus flower :: neither WordNet nor the encoder supports it
+an orthopedic aid :: running blade :: neither WordNet nor the encoder supports it
+some smoke :: smoke signal, chimney smoke, smoke ring :: neither WordNet nor the encoder supports it

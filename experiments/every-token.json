@@ -1,0 +1,31 @@
+{
+ "seed": 20251243,
+ "seeds": 16,
+ "attempts": 3,
+ "gate": 0.01,
+ "candidates": 1024,
+ "answer_tokens": 8,
+ "prompts_in_a_batch": 8,
+ "block": 30,
+ "check_batch": 512,
+ "repeated_categories": 16,
+ "arms": {
+  "first token, T 2": [2.0, 0],
+  "every token, T 1.5": [1.5],
+  "every token, T 2": [2.0],
+  "falling, T 2 to 1": [2.0, 1.5, 1.0]
+ },
+ "reference": "first token, T 2",
+ "eligible": ["every token, T 1.5", "every token, T 2"],
+ "earlier reference": "push x1, saved",
+ "questions": {
+  "whole": "Subject: {subject}. Proposed answer: {answer}. Is the answer a real, specific kind of the subject that fits every word of the subject? Answer yes or no.",
+  "member": "Subject: {subject}. Proposed answer: {answer}. Does the answer belong to the subject and fit every condition in it? Answer yes or no.",
+  "real": "Is \"{answer}\" a real, established name? Answer yes or no.",
+  "specific": "Subject: {subject}. Proposed answer: {answer}. Is the answer more specific than the subject? Answer yes or no."
+ },
+ "expandable": "Subject: {subject}. Does the subject leave open which specific kind is meant, so that several different kinds would fit? Answer yes or no.",
+ "rule": {"gain": 1.5, "valid_loss": 0.05, "rejected_valid": 0.1},
+ "fixed prompts": ["a siamese cat", "a red panda", "a cello", "a saxophone", "a baguette", "a sombrero", "a great white shark", "the statue of liberty", "a rubik's cube", "a vespa scooter", "a giant sequoia", "a pretzel", "a dalmatian", "a lemon", "a swiss army knife", "the golden gate bridge", "a venus flytrap", "a newton's cradle", "a giraffe", "a tyrannosaurus rex"],
+ "open prompts": ["a red string instrument", "a musical instrument played with a bow", "a bird with a very long beak", "a dog without fur", "a small dog with short legs", "a flower that grows in water", "a yellow fruit", "a vehicle that runs on rails", "an animal with black and white stripes", "a mammal that lives in the ocean", "an insect with colorful wings", "a shoe without laces", "a dessert made with chocolate", "a pasta shaped like a tube", "a tree with white bark", "a bread without yeast", "a weapon used in medieval battles", "a boat without an engine", "a hot drink without coffee", "a reptile with a shell"]
+}

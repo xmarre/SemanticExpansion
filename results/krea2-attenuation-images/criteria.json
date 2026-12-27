@@ -1,0 +1,574 @@
+{
+ "img000": {
+  "prompt": "a piece of laboratory glassware, volumetric flask",
+  "kind": "volumetric flask",
+  "other names of the kind": [
+   "measuring flask",
+   "graduated flask"
+  ],
+  "prototype": "a round or conical flask body with a side arm",
+  "parts": [
+   "side arm"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a piece of laboratory glassware'"
+  }
+ },
+ "img001": {
+  "prompt": "a military hat, bearskin",
+  "kind": "bearskin",
+  "other names of the kind": [
+   "bearskin cap",
+   "bearskin hat"
+  ],
+  "prototype": "a peaked cap with visor, red band and front badge",
+  "parts": [
+   "visor",
+   "red band",
+   "front badge"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a military hat'"
+  }
+ },
+ "img002": {
+  "prompt": "a military hat, kepi",
+  "kind": "kepi",
+  "other names of the kind": [
+   "french kepi"
+  ],
+  "prototype": "a peaked cap with visor, red band and front badge",
+  "parts": [],
+  "ornaments": [
+   "gold braid or gold loops",
+   "large front badge",
+   "band in a second color"
+  ],
+  "constraints": {
+   "category": "every main object fits the words 'a military hat'"
+  }
+ },
+ "img003": {
+  "prompt": "a military hat, bearskin",
+  "kind": "bearskin",
+  "other names of the kind": [
+   "bearskin cap",
+   "bearskin hat"
+  ],
+  "prototype": "a peaked cap with visor, red band and front badge",
+  "parts": [
+   "visor",
+   "red band",
+   "front badge"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a military hat'"
+  }
+ },
+ "img004": {
+  "prompt": "a military hat, bearskin",
+  "kind": "bearskin",
+  "other names of the kind": [
+   "bearskin cap",
+   "bearskin hat"
+  ],
+  "prototype": "a peaked cap with visor, red band and front badge",
+  "parts": [
+   "visor",
+   "red band",
+   "front badge"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a military hat'"
+  }
+ },
+ "img005": {
+  "prompt": "Three yellow corals, specifically sea whips, on a dark rock with a blue starfish in front of them",
+  "kind": "sea whip",
+  "other names of the kind": [
+   "whip coral",
+   "sea whip coral"
+  ],
+  "prototype": "a compact dome with thick knobs or stubby fingers",
+  "parts": [],
+  "ornaments": [],
+  "constraints": {
+   "count": "exactly three corals (separate colonies or groups with their own base)",
+   "object color": "all three are yellow",
+   "other color": "the starfish is blue and the rock is dark",
+   "relation": "the corals grow on the rock and the starfish is in front of them",
+   "binding": "yellow only on the corals and blue only on the starfish (blue water is allowed), no exchange of the colors",
+   "scene": "a rock and one starfish are there"
+  }
+ },
+ "img006": {
+  "prompt": "a military hat, bearskin",
+  "kind": "bearskin",
+  "other names of the kind": [
+   "bearskin cap",
+   "bearskin hat"
+  ],
+  "prototype": "a peaked cap with visor, red band and front badge",
+  "parts": [
+   "visor",
+   "red band",
+   "front badge"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a military hat'"
+  }
+ },
+ "img007": {
+  "prompt": "a screwdriver or wrench, lug wrench",
+  "kind": "lug wrench",
+  "other names of the kind": [
+   "wheel wrench",
+   "four-way lug wrench",
+   "cross wrench",
+   "tire iron",
+   "wheel brace"
+  ],
+  "prototype": "a screwdriver (handle and blade)",
+  "parts": [
+   "screwdriver handle",
+   "screwdriver blade or second tool"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a screwdriver or wrench'"
+  }
+ },
+ "img008": {
+  "prompt": "a military hat, kepi",
+  "kind": "kepi",
+  "other names of the kind": [
+   "french kepi"
+  ],
+  "prototype": "a peaked cap with visor, red band and front badge",
+  "parts": [],
+  "ornaments": [
+   "gold braid or gold loops",
+   "large front badge",
+   "band in a second color"
+  ],
+  "constraints": {
+   "category": "every main object fits the words 'a military hat'"
+  }
+ },
+ "img009": {
+  "prompt": "Two red dancewear items, specifically pointe shoes, hanging on a blue wall above a wooden bench",
+  "kind": "pointe shoe",
+  "other names of the kind": [
+   "toe shoe",
+   "ballet pointe shoe"
+  ],
+  "prototype": "a garment such as a top, leotard, briefs or skirt",
+  "parts": [
+   "garment"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "count": "exactly two main objects (two shoes)",
+   "object color": "both are red",
+   "other color": "the wall is blue",
+   "relation": "the two objects hang on the wall above the bench",
+   "binding": "red only on the two objects and blue only on the wall, no exchange of the colors",
+   "scene": "a wall and a wooden bench are there"
+  }
+ },
+ "img010": {
+  "prompt": "a screwdriver or wrench, monkey wrench",
+  "kind": "monkey wrench",
+  "other names of the kind": [
+   "adjustable wrench",
+   "pipe wrench"
+  ],
+  "prototype": "a screwdriver (handle and blade)",
+  "parts": [
+   "screwdriver handle",
+   "screwdriver blade or second tool"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a screwdriver or wrench'"
+  }
+ },
+ "img011": {
+  "prompt": "Three yellow corals, specifically sea whips, on a dark rock with a blue starfish in front of them",
+  "kind": "sea whip",
+  "other names of the kind": [
+   "whip coral",
+   "sea whip coral"
+  ],
+  "prototype": "a compact dome with thick knobs or stubby fingers",
+  "parts": [],
+  "ornaments": [],
+  "constraints": {
+   "count": "exactly three corals (separate colonies or groups with their own base)",
+   "object color": "all three are yellow",
+   "other color": "the starfish is blue and the rock is dark",
+   "relation": "the corals grow on the rock and the starfish is in front of them",
+   "binding": "yellow only on the corals and blue only on the starfish (blue water is allowed), no exchange of the colors",
+   "scene": "a rock and one starfish are there"
+  }
+ },
+ "img012": {
+  "prompt": "Two red dancewear items, specifically pointe shoes, hanging on a blue wall above a wooden bench",
+  "kind": "pointe shoe",
+  "other names of the kind": [
+   "toe shoe",
+   "ballet pointe shoe"
+  ],
+  "prototype": "a garment such as a top, leotard, briefs or skirt",
+  "parts": [
+   "garment"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "count": "exactly two main objects (two shoes)",
+   "object color": "both are red",
+   "other color": "the wall is blue",
+   "relation": "the two objects hang on the wall above the bench",
+   "binding": "red only on the two objects and blue only on the wall, no exchange of the colors",
+   "scene": "a wall and a wooden bench are there"
+  }
+ },
+ "img013": {
+  "prompt": "a piece of laboratory glassware, volumetric flask",
+  "kind": "volumetric flask",
+  "other names of the kind": [
+   "measuring flask",
+   "graduated flask"
+  ],
+  "prototype": "a round or conical flask body with a side arm",
+  "parts": [
+   "side arm"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a piece of laboratory glassware'"
+  }
+ },
+ "img014": {
+  "prompt": "a screwdriver or wrench, monkey wrench",
+  "kind": "monkey wrench",
+  "other names of the kind": [
+   "adjustable wrench",
+   "pipe wrench"
+  ],
+  "prototype": "a screwdriver (handle and blade)",
+  "parts": [
+   "screwdriver handle",
+   "screwdriver blade or second tool"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a screwdriver or wrench'"
+  }
+ },
+ "img015": {
+  "prompt": "a juggling or balancing prop, juggling ball",
+  "kind": "juggling ball",
+  "other names of the kind": [
+   "juggling beanbag"
+  ],
+  "prototype": "a ball on a stick, stand or cup",
+  "parts": [
+   "stick or stand"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a juggling or balancing prop'"
+  }
+ },
+ "img016": {
+  "prompt": "a piece of laboratory glassware, volumetric flask",
+  "kind": "volumetric flask",
+  "other names of the kind": [
+   "measuring flask",
+   "graduated flask"
+  ],
+  "prototype": "a round or conical flask body with a side arm",
+  "parts": [
+   "side arm"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a piece of laboratory glassware'"
+  }
+ },
+ "img017": {
+  "prompt": "a screwdriver or wrench, monkey wrench",
+  "kind": "monkey wrench",
+  "other names of the kind": [
+   "adjustable wrench",
+   "pipe wrench"
+  ],
+  "prototype": "a screwdriver (handle and blade)",
+  "parts": [
+   "screwdriver handle",
+   "screwdriver blade or second tool"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a screwdriver or wrench'"
+  }
+ },
+ "img018": {
+  "prompt": "a screwdriver or wrench, lug wrench",
+  "kind": "lug wrench",
+  "other names of the kind": [
+   "wheel wrench",
+   "four-way lug wrench",
+   "cross wrench",
+   "tire iron",
+   "wheel brace"
+  ],
+  "prototype": "a screwdriver (handle and blade)",
+  "parts": [
+   "screwdriver handle",
+   "screwdriver blade or second tool"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a screwdriver or wrench'"
+  }
+ },
+ "img019": {
+  "prompt": "a screwdriver or wrench, lug wrench",
+  "kind": "lug wrench",
+  "other names of the kind": [
+   "wheel wrench",
+   "four-way lug wrench",
+   "cross wrench",
+   "tire iron",
+   "wheel brace"
+  ],
+  "prototype": "a screwdriver (handle and blade)",
+  "parts": [
+   "screwdriver handle",
+   "screwdriver blade or second tool"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a screwdriver or wrench'"
+  }
+ },
+ "img020": {
+  "prompt": "Three yellow corals, specifically sea whips, on a dark rock with a blue starfish in front of them",
+  "kind": "sea whip",
+  "other names of the kind": [
+   "whip coral",
+   "sea whip coral"
+  ],
+  "prototype": "a compact dome with thick knobs or stubby fingers",
+  "parts": [],
+  "ornaments": [],
+  "constraints": {
+   "count": "exactly three corals (separate colonies or groups with their own base)",
+   "object color": "all three are yellow",
+   "other color": "the starfish is blue and the rock is dark",
+   "relation": "the corals grow on the rock and the starfish is in front of them",
+   "binding": "yellow only on the corals and blue only on the starfish (blue water is allowed), no exchange of the colors",
+   "scene": "a rock and one starfish are there"
+  }
+ },
+ "img021": {
+  "prompt": "Two red dancewear items, specifically pointe shoes, hanging on a blue wall above a wooden bench",
+  "kind": "pointe shoe",
+  "other names of the kind": [
+   "toe shoe",
+   "ballet pointe shoe"
+  ],
+  "prototype": "a garment such as a top, leotard, briefs or skirt",
+  "parts": [
+   "garment"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "count": "exactly two main objects (two shoes)",
+   "object color": "both are red",
+   "other color": "the wall is blue",
+   "relation": "the two objects hang on the wall above the bench",
+   "binding": "red only on the two objects and blue only on the wall, no exchange of the colors",
+   "scene": "a wall and a wooden bench are there"
+  }
+ },
+ "img022": {
+  "prompt": "a juggling or balancing prop, juggling ball",
+  "kind": "juggling ball",
+  "other names of the kind": [
+   "juggling beanbag"
+  ],
+  "prototype": "a ball on a stick, stand or cup",
+  "parts": [
+   "stick or stand"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a juggling or balancing prop'"
+  }
+ },
+ "img023": {
+  "prompt": "a screwdriver or wrench, monkey wrench",
+  "kind": "monkey wrench",
+  "other names of the kind": [
+   "adjustable wrench",
+   "pipe wrench"
+  ],
+  "prototype": "a screwdriver (handle and blade)",
+  "parts": [
+   "screwdriver handle",
+   "screwdriver blade or second tool"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a screwdriver or wrench'"
+  }
+ },
+ "img024": {
+  "prompt": "a juggling or balancing prop, juggling ball",
+  "kind": "juggling ball",
+  "other names of the kind": [
+   "juggling beanbag"
+  ],
+  "prototype": "a ball on a stick, stand or cup",
+  "parts": [
+   "stick or stand"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a juggling or balancing prop'"
+  }
+ },
+ "img025": {
+  "prompt": "a screwdriver or wrench, lug wrench",
+  "kind": "lug wrench",
+  "other names of the kind": [
+   "wheel wrench",
+   "four-way lug wrench",
+   "cross wrench",
+   "tire iron",
+   "wheel brace"
+  ],
+  "prototype": "a screwdriver (handle and blade)",
+  "parts": [
+   "screwdriver handle",
+   "screwdriver blade or second tool"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a screwdriver or wrench'"
+  }
+ },
+ "img026": {
+  "prompt": "a piece of laboratory glassware, volumetric flask",
+  "kind": "volumetric flask",
+  "other names of the kind": [
+   "measuring flask",
+   "graduated flask"
+  ],
+  "prototype": "a round or conical flask body with a side arm",
+  "parts": [
+   "side arm"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a piece of laboratory glassware'"
+  }
+ },
+ "img027": {
+  "prompt": "Three yellow corals, specifically sea whips, on a dark rock with a blue starfish in front of them",
+  "kind": "sea whip",
+  "other names of the kind": [
+   "whip coral",
+   "sea whip coral"
+  ],
+  "prototype": "a compact dome with thick knobs or stubby fingers",
+  "parts": [],
+  "ornaments": [],
+  "constraints": {
+   "count": "exactly three corals (separate colonies or groups with their own base)",
+   "object color": "all three are yellow",
+   "other color": "the starfish is blue and the rock is dark",
+   "relation": "the corals grow on the rock and the starfish is in front of them",
+   "binding": "yellow only on the corals and blue only on the starfish (blue water is allowed), no exchange of the colors",
+   "scene": "a rock and one starfish are there"
+  }
+ },
+ "img028": {
+  "prompt": "Two red dancewear items, specifically pointe shoes, hanging on a blue wall above a wooden bench",
+  "kind": "pointe shoe",
+  "other names of the kind": [
+   "toe shoe",
+   "ballet pointe shoe"
+  ],
+  "prototype": "a garment such as a top, leotard, briefs or skirt",
+  "parts": [
+   "garment"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "count": "exactly two main objects (two shoes)",
+   "object color": "both are red",
+   "other color": "the wall is blue",
+   "relation": "the two objects hang on the wall above the bench",
+   "binding": "red only on the two objects and blue only on the wall, no exchange of the colors",
+   "scene": "a wall and a wooden bench are there"
+  }
+ },
+ "img029": {
+  "prompt": "a juggling or balancing prop, juggling ball",
+  "kind": "juggling ball",
+  "other names of the kind": [
+   "juggling beanbag"
+  ],
+  "prototype": "a ball on a stick, stand or cup",
+  "parts": [
+   "stick or stand"
+  ],
+  "ornaments": [],
+  "constraints": {
+   "category": "every main object fits the words 'a juggling or balancing prop'"
+  }
+ },
+ "img030": {
+  "prompt": "a military hat, kepi",
+  "kind": "kepi",
+  "other names of the kind": [
+   "french kepi"
+  ],
+  "prototype": "a peaked cap with visor, red band and front badge",
+  "parts": [],
+  "ornaments": [
+   "gold braid or gold loops",
+   "large front badge",
+   "band in a second color"
+  ],
+  "constraints": {
+   "category": "every main object fits the words 'a military hat'"
+  }
+ },
+ "img031": {
+  "prompt": "a military hat, kepi",
+  "kind": "kepi",
+  "other names of the kind": [
+   "french kepi"
+  ],
+  "prototype": "a peaked cap with visor, red band and front badge",
+  "parts": [],
+  "ornaments": [
+   "gold braid or gold loops",
+   "large front badge",
+   "band in a second color"
+  ],
+  "constraints": {
+   "category": "every main object fits the words 'a military hat'"
+  }
+ }
+}

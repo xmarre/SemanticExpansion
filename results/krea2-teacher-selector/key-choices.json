@@ -1,0 +1,3842 @@
+[
+{
+"category": 23,
+"split": "train",
+"arm": "teacher",
+"kind": "migratory locust"
+},
+{
+"category": 23,
+"split": "train",
+"arm": "teacher",
+"kind": "snowy owl"
+},
+{
+"category": 23,
+"split": "train",
+"arm": "teacher",
+"kind": "ptarmigan"
+},
+{
+"category": 23,
+"split": "train",
+"arm": "listed",
+"kind": "collared lemming"
+},
+{
+"category": 35,
+"split": "near",
+"arm": "teacher",
+"kind": "maggot"
+},
+{
+"category": 35,
+"split": "near",
+"arm": "teacher",
+"kind": "swift fox"
+},
+{
+"category": 35,
+"split": "near",
+"arm": "teacher",
+"kind": "migratory locust"
+},
+{
+"category": 35,
+"split": "near",
+"arm": "flow",
+"kind": "collared dove"
+},
+{
+"category": 35,
+"split": "near",
+"arm": "flow",
+"kind": "indian runner duck"
+},
+{
+"category": 35,
+"split": "near",
+"arm": "flow",
+"kind": "canada goose"
+},
+{
+"category": 35,
+"split": "near",
+"arm": "linear map",
+"kind": "peregrine falcon"
+},
+{
+"category": 35,
+"split": "near",
+"arm": "listed",
+"kind": "takahe"
+},
+{
+"category": 39,
+"split": "near",
+"arm": "teacher",
+"kind": "gaboon viper"
+},
+{
+"category": 39,
+"split": "near",
+"arm": "teacher",
+"kind": "rat tail cactus"
+},
+{
+"category": 39,
+"split": "near",
+"arm": "teacher",
+"kind": "corned beef"
+},
+{
+"category": 39,
+"split": "near",
+"arm": "flow",
+"kind": "common european adder"
+},
+{
+"category": 39,
+"split": "near",
+"arm": "flow",
+"kind": "common european adder"
+},
+{
+"category": 39,
+"split": "near",
+"arm": "flow",
+"kind": "king cobra"
+},
+{
+"category": 39,
+"split": "near",
+"arm": "linear map",
+"kind": "king cobra"
+},
+{
+"category": 39,
+"split": "near",
+"arm": "listed",
+"kind": "smooth green snake"
+},
+{
+"category": 41,
+"split": "train",
+"arm": "teacher",
+"kind": "painted fresco"
+},
+{
+"category": 41,
+"split": "train",
+"arm": "teacher",
+"kind": "terrazzo"
+},
+{
+"category": 41,
+"split": "train",
+"arm": "teacher",
+"kind": "loggerhead"
+},
+{
+"category": 41,
+"split": "train",
+"arm": "listed",
+"kind": "galapagos tortoise"
+},
+{
+"category": 78,
+"split": "near",
+"arm": "teacher",
+"kind": "livestock trailer"
+},
+{
+"category": 78,
+"split": "near",
+"arm": "teacher",
+"kind": "pony car"
+},
+{
+"category": 78,
+"split": "near",
+"arm": "teacher",
+"kind": "livestock ship"
+},
+{
+"category": 78,
+"split": "near",
+"arm": "flow",
+"kind": "tool hut"
+},
+{
+"category": 78,
+"split": "near",
+"arm": "flow",
+"kind": "garden shed"
+},
+{
+"category": 78,
+"split": "near",
+"arm": "flow",
+"kind": "beach hut"
+},
+{
+"category": 78,
+"split": "near",
+"arm": "linear map",
+"kind": "chicken coop"
+},
+{
+"category": 78,
+"split": "near",
+"arm": "listed",
+"kind": "sheepfold"
+},
+{
+"category": 79,
+"split": "train",
+"arm": "teacher",
+"kind": "congee"
+},
+{
+"category": 79,
+"split": "train",
+"arm": "teacher",
+"kind": "conical roof"
+},
+{
+"category": 79,
+"split": "train",
+"arm": "teacher",
+"kind": "conical roof"
+},
+{
+"category": 79,
+"split": "train",
+"arm": "listed",
+"kind": "abalone shell"
+},
+{
+"category": 102,
+"split": "train",
+"arm": "teacher",
+"kind": "marine iguana"
+},
+{
+"category": 102,
+"split": "train",
+"arm": "teacher",
+"kind": "tide pool"
+},
+{
+"category": 102,
+"split": "train",
+"arm": "teacher",
+"kind": "algae scraper"
+},
+{
+"category": 102,
+"split": "train",
+"arm": "listed",
+"kind": "kombu"
+},
+{
+"category": 112,
+"split": "near",
+"arm": "teacher",
+"kind": "pea soup"
+},
+{
+"category": 112,
+"split": "near",
+"arm": "teacher",
+"kind": "kidney dish"
+},
+{
+"category": 112,
+"split": "near",
+"arm": "teacher",
+"kind": "leg-of-mutton"
+},
+{
+"category": 112,
+"split": "near",
+"arm": "flow",
+"kind": "chickpea"
+},
+{
+"category": 112,
+"split": "near",
+"arm": "flow",
+"kind": "lentil"
+},
+{
+"category": 112,
+"split": "near",
+"arm": "flow",
+"kind": "pistachio"
+},
+{
+"category": 112,
+"split": "near",
+"arm": "linear map",
+"kind": "chickpea"
+},
+{
+"category": 112,
+"split": "near",
+"arm": "listed",
+"kind": "chickpea"
+},
+{
+"category": 122,
+"split": "near",
+"arm": "teacher",
+"kind": "rotella"
+},
+{
+"category": 122,
+"split": "near",
+"arm": "teacher",
+"kind": "focaccia"
+},
+{
+"category": 122,
+"split": "near",
+"arm": "teacher",
+"kind": "noose"
+},
+{
+"category": 122,
+"split": "near",
+"arm": "flow",
+"kind": "panini"
+},
+{
+"category": 122,
+"split": "near",
+"arm": "flow",
+"kind": "kofta"
+},
+{
+"category": 122,
+"split": "near",
+"arm": "flow",
+"kind": "empanada"
+},
+{
+"category": 122,
+"split": "near",
+"arm": "linear map",
+"kind": "naan"
+},
+{
+"category": 122,
+"split": "near",
+"arm": "listed",
+"kind": "arepa"
+},
+{
+"category": 131,
+"split": "train",
+"arm": "teacher",
+"kind": "partisan"
+},
+{
+"category": 131,
+"split": "train",
+"arm": "teacher",
+"kind": "sukuma wiki"
+},
+{
+"category": 131,
+"split": "train",
+"arm": "teacher",
+"kind": "senegal parrot"
+},
+{
+"category": 131,
+"split": "train",
+"arm": "listed",
+"kind": "taiyaki"
+},
+{
+"category": 135,
+"split": "near",
+"arm": "teacher",
+"kind": "helping hands"
+},
+{
+"category": 135,
+"split": "near",
+"arm": "teacher",
+"kind": "bouillabaisse"
+},
+{
+"category": 135,
+"split": "near",
+"arm": "teacher",
+"kind": "grilled cheese"
+},
+{
+"category": 135,
+"split": "near",
+"arm": "flow",
+"kind": "dauphinoise"
+},
+{
+"category": 135,
+"split": "near",
+"arm": "flow",
+"kind": "profiterole"
+},
+{
+"category": 135,
+"split": "near",
+"arm": "flow",
+"kind": "flammkuchen"
+},
+{
+"category": 135,
+"split": "near",
+"arm": "linear map",
+"kind": "chicken paprikash"
+},
+{
+"category": 135,
+"split": "near",
+"arm": "listed",
+"kind": "gratin dauphinois"
+},
+{
+"category": 147,
+"split": "train",
+"arm": "teacher",
+"kind": "sou'wester"
+},
+{
+"category": 147,
+"split": "train",
+"arm": "teacher",
+"kind": "cezve"
+},
+{
+"category": 147,
+"split": "train",
+"arm": "teacher",
+"kind": "injera"
+},
+{
+"category": 147,
+"split": "train",
+"arm": "listed",
+"kind": "waakye"
+},
+{
+"category": 149,
+"split": "near",
+"arm": "teacher",
+"kind": "boilermaker"
+},
+{
+"category": 149,
+"split": "near",
+"arm": "teacher",
+"kind": "frazil ice"
+},
+{
+"category": 149,
+"split": "near",
+"arm": "teacher",
+"kind": "stuff sack"
+},
+{
+"category": 149,
+"split": "near",
+"arm": "flow",
+"kind": "stamppot"
+},
+{
+"category": 149,
+"split": "near",
+"arm": "flow",
+"kind": "moussaka"
+},
+{
+"category": 149,
+"split": "near",
+"arm": "flow",
+"kind": "golabki"
+},
+{
+"category": 149,
+"split": "near",
+"arm": "linear map",
+"kind": "chicken paprikash"
+},
+{
+"category": 149,
+"split": "near",
+"arm": "listed",
+"kind": "pretzel"
+},
+{
+"category": 187,
+"split": "near",
+"arm": "teacher",
+"kind": "proofing basket"
+},
+{
+"category": 187,
+"split": "near",
+"arm": "teacher",
+"kind": "malted milk"
+},
+{
+"category": 187,
+"split": "near",
+"arm": "teacher",
+"kind": "sherwani"
+},
+{
+"category": 187,
+"split": "near",
+"arm": "flow",
+"kind": "amaretto"
+},
+{
+"category": 187,
+"split": "near",
+"arm": "flow",
+"kind": "marsala"
+},
+{
+"category": 187,
+"split": "near",
+"arm": "flow",
+"kind": "amaretto"
+},
+{
+"category": 187,
+"split": "near",
+"arm": "linear map",
+"kind": "amaretto"
+},
+{
+"category": 187,
+"split": "near",
+"arm": "listed",
+"kind": "calvados"
+},
+{
+"category": 203,
+"split": "train",
+"arm": "teacher",
+"kind": "rectangular frame"
+},
+{
+"category": 203,
+"split": "train",
+"arm": "teacher",
+"kind": "oval frame"
+},
+{
+"category": 203,
+"split": "train",
+"arm": "teacher",
+"kind": "square bale"
+},
+{
+"category": 203,
+"split": "train",
+"arm": "listed",
+"kind": "gravy boat"
+},
+{
+"category": 210,
+"split": "near",
+"arm": "teacher",
+"kind": "rectangular frame"
+},
+{
+"category": 210,
+"split": "near",
+"arm": "teacher",
+"kind": "lunch box"
+},
+{
+"category": 210,
+"split": "near",
+"arm": "teacher",
+"kind": "microraptor"
+},
+{
+"category": 210,
+"split": "near",
+"arm": "flow",
+"kind": "lunch box"
+},
+{
+"category": 210,
+"split": "near",
+"arm": "flow",
+"kind": "lunch box"
+},
+{
+"category": 210,
+"split": "near",
+"arm": "flow",
+"kind": "washtub"
+},
+{
+"category": 210,
+"split": "near",
+"arm": "linear map",
+"kind": "lunch box"
+},
+{
+"category": 210,
+"split": "near",
+"arm": "listed",
+"kind": "takeout box"
+},
+{
+"category": 241,
+"split": "train",
+"arm": "teacher",
+"kind": "sneer"
+},
+{
+"category": 241,
+"split": "train",
+"arm": "teacher",
+"kind": "sneer"
+},
+{
+"category": 241,
+"split": "train",
+"arm": "teacher",
+"kind": "sneer"
+},
+{
+"category": 241,
+"split": "train",
+"arm": "listed",
+"kind": "derby"
+},
+{
+"category": 262,
+"split": "near",
+"arm": "teacher",
+"kind": "friendship bracelet"
+},
+{
+"category": 262,
+"split": "near",
+"arm": "teacher",
+"kind": "pendant light"
+},
+{
+"category": 262,
+"split": "near",
+"arm": "teacher",
+"kind": "pendant light"
+},
+{
+"category": 262,
+"split": "near",
+"arm": "flow",
+"kind": "belcher chain"
+},
+{
+"category": 262,
+"split": "near",
+"arm": "flow",
+"kind": "ball chain"
+},
+{
+"category": 262,
+"split": "near",
+"arm": "flow",
+"kind": "figaro chain"
+},
+{
+"category": 262,
+"split": "near",
+"arm": "linear map",
+"kind": "link bracelet"
+},
+{
+"category": 262,
+"split": "near",
+"arm": "listed",
+"kind": "bib necklace"
+},
+{
+"category": 280,
+"split": "near",
+"arm": "teacher",
+"kind": "slicker"
+},
+{
+"category": 280,
+"split": "near",
+"arm": "teacher",
+"kind": "combination lock"
+},
+{
+"category": 280,
+"split": "near",
+"arm": "teacher",
+"kind": "crescent and star"
+},
+{
+"category": 280,
+"split": "near",
+"arm": "flow",
+"kind": "cable cutter"
+},
+{
+"category": 280,
+"split": "near",
+"arm": "flow",
+"kind": "pipe wrench"
+},
+{
+"category": 280,
+"split": "near",
+"arm": "flow",
+"kind": "pipe cutter"
+},
+{
+"category": 280,
+"split": "near",
+"arm": "linear map",
+"kind": "twisting wrench"
+},
+{
+"category": 280,
+"split": "near",
+"arm": "listed",
+"kind": "strap wrench"
+},
+{
+"category": 301,
+"split": "train",
+"arm": "teacher",
+"kind": "unity candle"
+},
+{
+"category": 301,
+"split": "train",
+"arm": "teacher",
+"kind": "pneumococcus"
+},
+{
+"category": 301,
+"split": "train",
+"arm": "teacher",
+"kind": "centrifugal pump"
+},
+{
+"category": 301,
+"split": "train",
+"arm": "listed",
+"kind": "hydraulic ram"
+},
+{
+"category": 329,
+"split": "train",
+"arm": "teacher",
+"kind": "laptop bag"
+},
+{
+"category": 329,
+"split": "train",
+"arm": "teacher",
+"kind": "workstation"
+},
+{
+"category": 329,
+"split": "train",
+"arm": "teacher",
+"kind": "workstation"
+},
+{
+"category": 329,
+"split": "train",
+"arm": "listed",
+"kind": "netbook"
+},
+{
+"category": 346,
+"split": "train",
+"arm": "teacher",
+"kind": "axe kick"
+},
+{
+"category": 346,
+"split": "train",
+"arm": "teacher",
+"kind": "butcher block"
+},
+{
+"category": 346,
+"split": "train",
+"arm": "teacher",
+"kind": "tom collins"
+},
+{
+"category": 346,
+"split": "train",
+"arm": "listed",
+"kind": "quarterstaff"
+},
+{
+"category": 366,
+"split": "train",
+"arm": "teacher",
+"kind": "bark"
+},
+{
+"category": 366,
+"split": "train",
+"arm": "teacher",
+"kind": "douglas fir"
+},
+{
+"category": 366,
+"split": "train",
+"arm": "teacher",
+"kind": "scaffolding"
+},
+{
+"category": 366,
+"split": "train",
+"arm": "listed",
+"kind": "beech"
+},
+{
+"category": 367,
+"split": "train",
+"arm": "teacher",
+"kind": "luxury resort"
+},
+{
+"category": 367,
+"split": "train",
+"arm": "teacher",
+"kind": "plywood"
+},
+{
+"category": 367,
+"split": "train",
+"arm": "teacher",
+"kind": "birch"
+},
+{
+"category": 367,
+"split": "train",
+"arm": "listed",
+"kind": "oriented strand board"
+},
+{
+"category": 372,
+"split": "near",
+"arm": "teacher",
+"kind": "linear dune"
+},
+{
+"category": 372,
+"split": "near",
+"arm": "teacher",
+"kind": "epoxy resin"
+},
+{
+"category": 372,
+"split": "near",
+"arm": "teacher",
+"kind": "hydroelectric dam"
+},
+{
+"category": 372,
+"split": "near",
+"arm": "flow",
+"kind": "memory wire"
+},
+{
+"category": 372,
+"split": "near",
+"arm": "flow",
+"kind": "powder coating"
+},
+{
+"category": 372,
+"split": "near",
+"arm": "flow",
+"kind": "duralumin"
+},
+{
+"category": 372,
+"split": "near",
+"arm": "linear map",
+"kind": "nitinol"
+},
+{
+"category": 372,
+"split": "near",
+"arm": "listed",
+"kind": "pvc"
+},
+{
+"category": 388,
+"split": "train",
+"arm": "teacher",
+"kind": "pile driver"
+},
+{
+"category": 388,
+"split": "train",
+"arm": "teacher",
+"kind": "streamer"
+},
+{
+"category": 388,
+"split": "train",
+"arm": "teacher",
+"kind": "trail mix"
+},
+{
+"category": 388,
+"split": "train",
+"arm": "listed",
+"kind": "wildfire haze"
+},
+{
+"category": 412,
+"split": "train",
+"arm": "teacher",
+"kind": "mascot suit"
+},
+{
+"category": 412,
+"split": "train",
+"arm": "teacher",
+"kind": "entrenching tool"
+},
+{
+"category": 412,
+"split": "train",
+"arm": "teacher",
+"kind": "miner"
+},
+{
+"category": 412,
+"split": "train",
+"arm": "listed",
+"kind": "waiter"
+},
+{
+"category": 446,
+"split": "near",
+"arm": "teacher",
+"kind": "crypt"
+},
+{
+"category": 446,
+"split": "near",
+"arm": "teacher",
+"kind": "burying beetle"
+},
+{
+"category": 446,
+"split": "near",
+"arm": "teacher",
+"kind": "cave painting"
+},
+{
+"category": 446,
+"split": "near",
+"arm": "flow",
+"kind": "pyramid"
+},
+{
+"category": 446,
+"split": "near",
+"arm": "flow",
+"kind": "obelisk"
+},
+{
+"category": 446,
+"split": "near",
+"arm": "flow",
+"kind": "dolmen"
+},
+{
+"category": 446,
+"split": "near",
+"arm": "linear map",
+"kind": "mausoleum"
+},
+{
+"category": 446,
+"split": "near",
+"arm": "listed",
+"kind": "pyramid"
+},
+{
+"category": 450,
+"split": "train",
+"arm": "teacher",
+"kind": "reservoir"
+},
+{
+"category": 450,
+"split": "train",
+"arm": "teacher",
+"kind": "houri"
+},
+{
+"category": 450,
+"split": "train",
+"arm": "teacher",
+"kind": "aqueduct"
+},
+{
+"category": 450,
+"split": "train",
+"arm": "listed",
+"kind": "cistern"
+},
+{
+"category": 459,
+"split": "near",
+"arm": "teacher",
+"kind": "godwit"
+},
+{
+"category": 459,
+"split": "near",
+"arm": "teacher",
+"kind": "mary jane"
+},
+{
+"category": 459,
+"split": "near",
+"arm": "teacher",
+"kind": "nyckelharpa"
+},
+{
+"category": 459,
+"split": "near",
+"arm": "flow",
+"kind": "hera"
+},
+{
+"category": 459,
+"split": "near",
+"arm": "flow",
+"kind": "aphrodite"
+},
+{
+"category": 459,
+"split": "near",
+"arm": "flow",
+"kind": "poseidon"
+},
+{
+"category": 459,
+"split": "near",
+"arm": "linear map",
+"kind": "aphrodite"
+},
+{
+"category": 459,
+"split": "near",
+"arm": "listed",
+"kind": "thoth"
+},
+{
+"category": 460,
+"split": "near",
+"arm": "teacher",
+"kind": "felucca"
+},
+{
+"category": 460,
+"split": "near",
+"arm": "teacher",
+"kind": "figure-eight knot"
+},
+{
+"category": 460,
+"split": "near",
+"arm": "teacher",
+"kind": "ugly duckling"
+},
+{
+"category": 460,
+"split": "near",
+"arm": "flow",
+"kind": "theseus"
+},
+{
+"category": 460,
+"split": "near",
+"arm": "flow",
+"kind": "theseus"
+},
+{
+"category": 460,
+"split": "near",
+"arm": "flow",
+"kind": "artemis"
+},
+{
+"category": 460,
+"split": "near",
+"arm": "linear map",
+"kind": "artemis"
+},
+{
+"category": 460,
+"split": "near",
+"arm": "listed",
+"kind": "fenrir"
+},
+{
+"category": 511,
+"split": "far",
+"arm": "teacher",
+"kind": "foxtail millet"
+},
+{
+"category": 511,
+"split": "far",
+"arm": "teacher",
+"kind": "salsa verde"
+},
+{
+"category": 511,
+"split": "far",
+"arm": "teacher",
+"kind": "foal"
+},
+{
+"category": 511,
+"split": "far",
+"arm": "flow",
+"kind": "waltz"
+},
+{
+"category": 511,
+"split": "far",
+"arm": "flow",
+"kind": "minuet"
+},
+{
+"category": 511,
+"split": "far",
+"arm": "flow",
+"kind": "trance"
+},
+{
+"category": 511,
+"split": "far",
+"arm": "linear map",
+"kind": "waltz"
+},
+{
+"category": 511,
+"split": "far",
+"arm": "listed",
+"kind": "paso doble"
+},
+{
+"category": 512,
+"split": "far",
+"arm": "teacher",
+"kind": "bammy"
+},
+{
+"category": 512,
+"split": "far",
+"arm": "teacher",
+"kind": "mexican redknee"
+},
+{
+"category": 512,
+"split": "far",
+"arm": "teacher",
+"kind": "zapfino"
+},
+{
+"category": 512,
+"split": "far",
+"arm": "flow",
+"kind": "bossa nova"
+},
+{
+"category": 512,
+"split": "far",
+"arm": "flow",
+"kind": "pavane"
+},
+{
+"category": 512,
+"split": "far",
+"arm": "flow",
+"kind": "kizomba"
+},
+{
+"category": 512,
+"split": "far",
+"arm": "linear map",
+"kind": "paso doble"
+},
+{
+"category": 512,
+"split": "far",
+"arm": "listed",
+"kind": "hora"
+},
+{
+"category": 521,
+"split": "far",
+"arm": "teacher",
+"kind": "uncial"
+},
+{
+"category": 521,
+"split": "far",
+"arm": "teacher",
+"kind": "poi"
+},
+{
+"category": 521,
+"split": "far",
+"arm": "teacher",
+"kind": "stunt performer"
+},
+{
+"category": 521,
+"split": "far",
+"arm": "flow",
+"kind": "cake topper figure"
+},
+{
+"category": 521,
+"split": "far",
+"arm": "flow",
+"kind": "revolving platform"
+},
+{
+"category": 521,
+"split": "far",
+"arm": "flow",
+"kind": "medicine ball"
+},
+{
+"category": 521,
+"split": "far",
+"arm": "linear map",
+"kind": "aerial hoop"
+},
+{
+"category": 521,
+"split": "far",
+"arm": "listed",
+"kind": "unicycle"
+},
+{
+"category": 522,
+"split": "far",
+"arm": "teacher",
+"kind": "stuff sack"
+},
+{
+"category": 522,
+"split": "far",
+"arm": "teacher",
+"kind": "tightrope"
+},
+{
+"category": 522,
+"split": "far",
+"arm": "teacher",
+"kind": "loop station"
+},
+{
+"category": 522,
+"split": "far",
+"arm": "flow",
+"kind": "floor exercise"
+},
+{
+"category": 522,
+"split": "far",
+"arm": "flow",
+"kind": "balance beam"
+},
+{
+"category": 522,
+"split": "far",
+"arm": "flow",
+"kind": "uneven bars"
+},
+{
+"category": 522,
+"split": "far",
+"arm": "linear map",
+"kind": "high bar"
+},
+{
+"category": 522,
+"split": "far",
+"arm": "listed",
+"kind": "high wire"
+},
+{
+"category": 523,
+"split": "far",
+"arm": "teacher",
+"kind": "mimeograph"
+},
+{
+"category": 523,
+"split": "far",
+"arm": "teacher",
+"kind": "stand mixer"
+},
+{
+"category": 523,
+"split": "far",
+"arm": "teacher",
+"kind": "superhero cape"
+},
+{
+"category": 523,
+"split": "far",
+"arm": "flow",
+"kind": "violinist"
+},
+{
+"category": 523,
+"split": "far",
+"arm": "flow",
+"kind": "stand-up comedian"
+},
+{
+"category": 523,
+"split": "far",
+"arm": "flow",
+"kind": "opera singer"
+},
+{
+"category": 523,
+"split": "far",
+"arm": "linear map",
+"kind": "stand-up comedian"
+},
+{
+"category": 523,
+"split": "far",
+"arm": "listed",
+"kind": "pierrot"
+},
+{
+"category": 524,
+"split": "far",
+"arm": "teacher",
+"kind": "evaporated milk"
+},
+{
+"category": 524,
+"split": "far",
+"arm": "teacher",
+"kind": "belemnite"
+},
+{
+"category": 524,
+"split": "far",
+"arm": "teacher",
+"kind": "burek"
+},
+{
+"category": 524,
+"split": "far",
+"arm": "flow",
+"kind": "teapot"
+},
+{
+"category": 524,
+"split": "far",
+"arm": "flow",
+"kind": "hip flask"
+},
+{
+"category": 524,
+"split": "far",
+"arm": "flow",
+"kind": "swing-top bottle"
+},
+{
+"category": 524,
+"split": "far",
+"arm": "linear map",
+"kind": "spray bottle"
+},
+{
+"category": 524,
+"split": "far",
+"arm": "listed",
+"kind": "separatory funnel"
+},
+{
+"category": 525,
+"split": "far",
+"arm": "teacher",
+"kind": "burek"
+},
+{
+"category": 525,
+"split": "far",
+"arm": "teacher",
+"kind": "dial indicator"
+},
+{
+"category": 525,
+"split": "far",
+"arm": "teacher",
+"kind": "pipa"
+},
+{
+"category": 525,
+"split": "far",
+"arm": "flow",
+"kind": "seismograph"
+},
+{
+"category": 525,
+"split": "far",
+"arm": "flow",
+"kind": "seismograph"
+},
+{
+"category": 525,
+"split": "far",
+"arm": "flow",
+"kind": "spectrometer"
+},
+{
+"category": 525,
+"split": "far",
+"arm": "linear map",
+"kind": "spectrometer"
+},
+{
+"category": 525,
+"split": "far",
+"arm": "listed",
+"kind": "magnetic stirrer"
+},
+{
+"category": 526,
+"split": "far",
+"arm": "teacher",
+"kind": "pipistrelle"
+},
+{
+"category": 526,
+"split": "far",
+"arm": "teacher",
+"kind": "piped border"
+},
+{
+"category": 526,
+"split": "far",
+"arm": "teacher",
+"kind": "nitinol"
+},
+{
+"category": 526,
+"split": "far",
+"arm": "flow",
+"kind": "sliding bevel"
+},
+{
+"category": 526,
+"split": "far",
+"arm": "flow",
+"kind": "stitching awl"
+},
+{
+"category": 526,
+"split": "far",
+"arm": "flow",
+"kind": "spectrometer"
+},
+{
+"category": 526,
+"split": "far",
+"arm": "linear map",
+"kind": "measuring cup"
+},
+{
+"category": 526,
+"split": "far",
+"arm": "listed",
+"kind": "spatula"
+},
+{
+"category": 528,
+"split": "far",
+"arm": "teacher",
+"kind": "noble pen shell"
+},
+{
+"category": 528,
+"split": "far",
+"arm": "teacher",
+"kind": "homing pigeon"
+},
+{
+"category": 528,
+"split": "far",
+"arm": "teacher",
+"kind": "coloratura"
+},
+{
+"category": 528,
+"split": "far",
+"arm": "flow",
+"kind": "malbec"
+},
+{
+"category": 528,
+"split": "far",
+"arm": "flow",
+"kind": "mercury"
+},
+{
+"category": 528,
+"split": "far",
+"arm": "flow",
+"kind": "turquoise"
+},
+{
+"category": 528,
+"split": "far",
+"arm": "linear map",
+"kind": "argon"
+},
+{
+"category": 528,
+"split": "far",
+"arm": "listed",
+"kind": "carbon"
+},
+{
+"category": 531,
+"split": "far",
+"arm": "teacher",
+"kind": "acid rain"
+},
+{
+"category": 531,
+"split": "far",
+"arm": "teacher",
+"kind": "osmanthus jelly"
+},
+{
+"category": 531,
+"split": "far",
+"arm": "teacher",
+"kind": "chemical peel"
+},
+{
+"category": 531,
+"split": "far",
+"arm": "flow",
+"kind": "foucault pendulum"
+},
+{
+"category": 531,
+"split": "far",
+"arm": "flow",
+"kind": "heliograph"
+},
+{
+"category": 531,
+"split": "far",
+"arm": "flow",
+"kind": "juggling ball"
+},
+{
+"category": 531,
+"split": "far",
+"arm": "linear map",
+"kind": "calorimetry"
+},
+{
+"category": 531,
+"split": "far",
+"arm": "listed",
+"kind": "flame color test"
+},
+{
+"category": 532,
+"split": "far",
+"arm": "teacher",
+"kind": "hindu priest"
+},
+{
+"category": 532,
+"split": "far",
+"arm": "teacher",
+"kind": "lion's head"
+},
+{
+"category": 532,
+"split": "far",
+"arm": "teacher",
+"kind": "phoenix"
+},
+{
+"category": 532,
+"split": "far",
+"arm": "flow",
+"kind": "minotaur"
+},
+{
+"category": 532,
+"split": "far",
+"arm": "flow",
+"kind": "azure dragon"
+},
+{
+"category": 532,
+"split": "far",
+"arm": "flow",
+"kind": "kirin"
+},
+{
+"category": 532,
+"split": "far",
+"arm": "linear map",
+"kind": "griffin"
+},
+{
+"category": 532,
+"split": "far",
+"arm": "listed",
+"kind": "double-headed eagle"
+},
+{
+"category": 534,
+"split": "far",
+"arm": "teacher",
+"kind": "argentinosaurus"
+},
+{
+"category": 534,
+"split": "far",
+"arm": "teacher",
+"kind": "azure dragon"
+},
+{
+"category": 534,
+"split": "far",
+"arm": "teacher",
+"kind": "arrabbiata"
+},
+{
+"category": 534,
+"split": "far",
+"arm": "flow",
+"kind": "griffin segreant"
+},
+{
+"category": 534,
+"split": "far",
+"arm": "flow",
+"kind": "red cross flag"
+},
+{
+"category": 534,
+"split": "far",
+"arm": "flow",
+"kind": "rosin"
+},
+{
+"category": 534,
+"split": "far",
+"arm": "linear map",
+"kind": "griffin segreant"
+},
+{
+"category": 534,
+"split": "far",
+"arm": "listed",
+"kind": "counter-ermine"
+},
+{
+"category": 536,
+"split": "far",
+"arm": "teacher",
+"kind": "herald"
+},
+{
+"category": 536,
+"split": "far",
+"arm": "teacher",
+"kind": "shield bug"
+},
+{
+"category": 536,
+"split": "far",
+"arm": "teacher",
+"kind": "state coach"
+},
+{
+"category": 536,
+"split": "far",
+"arm": "flow",
+"kind": "baron's coronet"
+},
+{
+"category": 536,
+"split": "far",
+"arm": "flow",
+"kind": "white flag"
+},
+{
+"category": 536,
+"split": "far",
+"arm": "flow",
+"kind": "kite shield"
+},
+{
+"category": 536,
+"split": "far",
+"arm": "linear map",
+"kind": "silver star"
+},
+{
+"category": 536,
+"split": "far",
+"arm": "listed",
+"kind": "military insignia"
+},
+{
+"category": 544,
+"split": "far",
+"arm": "teacher",
+"kind": "surgical robot"
+},
+{
+"category": 544,
+"split": "far",
+"arm": "teacher",
+"kind": "surgical robot"
+},
+{
+"category": 544,
+"split": "far",
+"arm": "teacher",
+"kind": "asbestos sign"
+},
+{
+"category": 544,
+"split": "far",
+"arm": "flow",
+"kind": "fire blanket"
+},
+{
+"category": 544,
+"split": "far",
+"arm": "flow",
+"kind": "safety goggles"
+},
+{
+"category": 544,
+"split": "far",
+"arm": "flow",
+"kind": "rosin"
+},
+{
+"category": 544,
+"split": "far",
+"arm": "linear map",
+"kind": "surgical mask"
+},
+{
+"category": 544,
+"split": "far",
+"arm": "listed",
+"kind": "beekeeper's veil"
+},
+{
+"category": 545,
+"split": "far",
+"arm": "teacher",
+"kind": "mudstone"
+},
+{
+"category": 545,
+"split": "far",
+"arm": "teacher",
+"kind": "ngoni"
+},
+{
+"category": 545,
+"split": "far",
+"arm": "teacher",
+"kind": "indy grab"
+},
+{
+"category": 545,
+"split": "far",
+"arm": "flow",
+"kind": "macuahuitl"
+},
+{
+"category": 545,
+"split": "far",
+"arm": "flow",
+"kind": "kea"
+},
+{
+"category": 545,
+"split": "far",
+"arm": "flow",
+"kind": "gramophone"
+},
+{
+"category": 545,
+"split": "far",
+"arm": "linear map",
+"kind": "african tribal mask"
+},
+{
+"category": 545,
+"split": "far",
+"arm": "listed",
+"kind": "oni mask"
+},
+{
+"category": 548,
+"split": "far",
+"arm": "teacher",
+"kind": "cave bear skull"
+},
+{
+"category": 548,
+"split": "far",
+"arm": "teacher",
+"kind": "pinnacle"
+},
+{
+"category": 548,
+"split": "far",
+"arm": "teacher",
+"kind": "cave bear"
+},
+{
+"category": 548,
+"split": "far",
+"arm": "flow",
+"kind": "ventifact"
+},
+{
+"category": 548,
+"split": "far",
+"arm": "flow",
+"kind": "salt crystal"
+},
+{
+"category": 548,
+"split": "far",
+"arm": "flow",
+"kind": "salt crystal"
+},
+{
+"category": 548,
+"split": "far",
+"arm": "linear map",
+"kind": "limestone cave"
+},
+{
+"category": 548,
+"split": "far",
+"arm": "listed",
+"kind": "soda straw"
+},
+{
+"category": 558,
+"split": "far",
+"arm": "teacher",
+"kind": "organ pipe"
+},
+{
+"category": 558,
+"split": "far",
+"arm": "teacher",
+"kind": "oviraptor"
+},
+{
+"category": 558,
+"split": "far",
+"arm": "teacher",
+"kind": "heart monitor"
+},
+{
+"category": 558,
+"split": "far",
+"arm": "flow",
+"kind": "hypothalamus"
+},
+{
+"category": 558,
+"split": "far",
+"arm": "flow",
+"kind": "gluteus maximus"
+},
+{
+"category": 558,
+"split": "far",
+"arm": "flow",
+"kind": "hippocampus"
+},
+{
+"category": 558,
+"split": "far",
+"arm": "linear map",
+"kind": "cerebellum"
+},
+{
+"category": 558,
+"split": "far",
+"arm": "listed",
+"kind": "brain"
+},
+{
+"category": 559,
+"split": "far",
+"arm": "teacher",
+"kind": "decoupage"
+},
+{
+"category": 559,
+"split": "far",
+"arm": "teacher",
+"kind": "absinthe spoon"
+},
+{
+"category": 559,
+"split": "far",
+"arm": "teacher",
+"kind": "toothed chisel"
+},
+{
+"category": 559,
+"split": "far",
+"arm": "flow",
+"kind": "dislocated shoulder"
+},
+{
+"category": 559,
+"split": "far",
+"arm": "flow",
+"kind": "blister"
+},
+{
+"category": 559,
+"split": "far",
+"arm": "flow",
+"kind": "broken arm"
+},
+{
+"category": 559,
+"split": "far",
+"arm": "linear map",
+"kind": "torn ligament"
+},
+{
+"category": 559,
+"split": "far",
+"arm": "listed",
+"kind": "gum recession"
+},
+{
+"category": 561,
+"split": "far",
+"arm": "teacher",
+"kind": "kidney dish"
+},
+{
+"category": 561,
+"split": "far",
+"arm": "teacher",
+"kind": "cardioid"
+},
+{
+"category": 561,
+"split": "far",
+"arm": "teacher",
+"kind": "pod machine"
+},
+{
+"category": 561,
+"split": "far",
+"arm": "flow",
+"kind": "lighting designer"
+},
+{
+"category": 561,
+"split": "far",
+"arm": "flow",
+"kind": "imam"
+},
+{
+"category": 561,
+"split": "far",
+"arm": "flow",
+"kind": "assembly line worker"
+},
+{
+"category": 561,
+"split": "far",
+"arm": "linear map",
+"kind": "botanist"
+},
+{
+"category": 561,
+"split": "far",
+"arm": "listed",
+"kind": "orthopedic surgeon"
+},
+{
+"category": 564,
+"split": "far",
+"arm": "teacher",
+"kind": "digestive biscuit"
+},
+{
+"category": 564,
+"split": "far",
+"arm": "teacher",
+"kind": "honey"
+},
+{
+"category": 564,
+"split": "far",
+"arm": "teacher",
+"kind": "brandy snifter"
+},
+{
+"category": 564,
+"split": "far",
+"arm": "flow",
+"kind": "western honey bee"
+},
+{
+"category": 564,
+"split": "far",
+"arm": "flow",
+"kind": "rusty patched bumblebee"
+},
+{
+"category": 564,
+"split": "far",
+"arm": "flow",
+"kind": "western honey bee"
+},
+{
+"category": 564,
+"split": "far",
+"arm": "linear map",
+"kind": "manuka honey"
+},
+{
+"category": 564,
+"split": "far",
+"arm": "listed",
+"kind": "creamed honey"
+},
+{
+"category": 569,
+"split": "far",
+"arm": "teacher",
+"kind": "rescue diver"
+},
+{
+"category": 569,
+"split": "far",
+"arm": "teacher",
+"kind": "oxygen tank"
+},
+{
+"category": 569,
+"split": "far",
+"arm": "teacher",
+"kind": "firefly"
+},
+{
+"category": 569,
+"split": "far",
+"arm": "flow",
+"kind": "grease gun"
+},
+{
+"category": 569,
+"split": "far",
+"arm": "flow",
+"kind": "bilge pump"
+},
+{
+"category": 569,
+"split": "far",
+"arm": "flow",
+"kind": "foam extinguisher"
+},
+{
+"category": 569,
+"split": "far",
+"arm": "linear map",
+"kind": "fire hose"
+},
+{
+"category": 569,
+"split": "far",
+"arm": "listed",
+"kind": "sprinkler head"
+},
+{
+"category": 573,
+"split": "far",
+"arm": "teacher",
+"kind": "bindings"
+},
+{
+"category": 573,
+"split": "far",
+"arm": "teacher",
+"kind": "trade wind"
+},
+{
+"category": 573,
+"split": "far",
+"arm": "teacher",
+"kind": "uintatherium"
+},
+{
+"category": 573,
+"split": "far",
+"arm": "flow",
+"kind": "movement holder"
+},
+{
+"category": 573,
+"split": "far",
+"arm": "flow",
+"kind": "letterpress"
+},
+{
+"category": 573,
+"split": "far",
+"arm": "flow",
+"kind": "hand proofing press"
+},
+{
+"category": 573,
+"split": "far",
+"arm": "linear map",
+"kind": "blind stamping"
+},
+{
+"category": 573,
+"split": "far",
+"arm": "listed",
+"kind": "spiral binding"
+},
+{
+"category": 574,
+"split": "far",
+"arm": "teacher",
+"kind": "bible"
+},
+{
+"category": 574,
+"split": "far",
+"arm": "teacher",
+"kind": "bible"
+},
+{
+"category": 574,
+"split": "far",
+"arm": "teacher",
+"kind": "cookbook"
+},
+{
+"category": 574,
+"split": "far",
+"arm": "flow",
+"kind": "picture book"
+},
+{
+"category": 574,
+"split": "far",
+"arm": "flow",
+"kind": "picture book"
+},
+{
+"category": 574,
+"split": "far",
+"arm": "flow",
+"kind": "romance novel"
+},
+{
+"category": 574,
+"split": "far",
+"arm": "linear map",
+"kind": "self-help book"
+},
+{
+"category": 574,
+"split": "far",
+"arm": "listed",
+"kind": "pop-up book"
+},
+{
+"category": 576,
+"split": "far",
+"arm": "teacher",
+"kind": "cipher disk"
+},
+{
+"category": 576,
+"split": "far",
+"arm": "teacher",
+"kind": "cipher disk"
+},
+{
+"category": 576,
+"split": "far",
+"arm": "teacher",
+"kind": "alphorn"
+},
+{
+"category": 576,
+"split": "far",
+"arm": "flow",
+"kind": "murex"
+},
+{
+"category": 576,
+"split": "far",
+"arm": "flow",
+"kind": "papyrus scroll"
+},
+{
+"category": 576,
+"split": "far",
+"arm": "flow",
+"kind": "carolingian minuscule"
+},
+{
+"category": 576,
+"split": "far",
+"arm": "linear map",
+"kind": "insular script"
+},
+{
+"category": 576,
+"split": "far",
+"arm": "listed",
+"kind": "cuneiform"
+},
+{
+"category": 577,
+"split": "far",
+"arm": "teacher",
+"kind": "upside-down jellyfish"
+},
+{
+"category": 577,
+"split": "far",
+"arm": "teacher",
+"kind": "passage tomb"
+},
+{
+"category": 577,
+"split": "far",
+"arm": "teacher",
+"kind": "dictionary"
+},
+{
+"category": 577,
+"split": "far",
+"arm": "flow",
+"kind": "comic book"
+},
+{
+"category": 577,
+"split": "far",
+"arm": "flow",
+"kind": "address book"
+},
+{
+"category": 577,
+"split": "far",
+"arm": "flow",
+"kind": "book"
+},
+{
+"category": 577,
+"split": "far",
+"arm": "linear map",
+"kind": "magazine cover"
+},
+{
+"category": 577,
+"split": "far",
+"arm": "listed",
+"kind": "title page"
+},
+{
+"category": 581,
+"split": "far",
+"arm": "teacher",
+"kind": "embden goose"
+},
+{
+"category": 581,
+"split": "far",
+"arm": "teacher",
+"kind": "foil sheets"
+},
+{
+"category": 581,
+"split": "far",
+"arm": "teacher",
+"kind": "cover-up dress"
+},
+{
+"category": 581,
+"split": "far",
+"arm": "flow",
+"kind": "checkerboard tile"
+},
+{
+"category": 581,
+"split": "far",
+"arm": "flow",
+"kind": "tin ceiling"
+},
+{
+"category": 581,
+"split": "far",
+"arm": "flow",
+"kind": "flip book"
+},
+{
+"category": 581,
+"split": "far",
+"arm": "linear map",
+"kind": "quarter leather binding"
+},
+{
+"category": 581,
+"split": "far",
+"arm": "listed",
+"kind": "vellum"
+},
+{
+"category": 584,
+"split": "far",
+"arm": "teacher",
+"kind": "bossa nova"
+},
+{
+"category": 584,
+"split": "far",
+"arm": "teacher",
+"kind": "stage curtain"
+},
+{
+"category": 584,
+"split": "far",
+"arm": "teacher",
+"kind": "studio headphones"
+},
+{
+"category": 584,
+"split": "far",
+"arm": "flow",
+"kind": "wakeboarding"
+},
+{
+"category": 584,
+"split": "far",
+"arm": "flow",
+"kind": "milk paint"
+},
+{
+"category": 584,
+"split": "far",
+"arm": "flow",
+"kind": "operating room"
+},
+{
+"category": 584,
+"split": "far",
+"arm": "linear map",
+"kind": "revolving stage"
+},
+{
+"category": 584,
+"split": "far",
+"arm": "listed",
+"kind": "theater in the round"
+},
+{
+"category": 590,
+"split": "far",
+"arm": "teacher",
+"kind": "kabuto"
+},
+{
+"category": 590,
+"split": "far",
+"arm": "teacher",
+"kind": "lip plate"
+},
+{
+"category": 590,
+"split": "far",
+"arm": "teacher",
+"kind": "kabuto"
+},
+{
+"category": 590,
+"split": "far",
+"arm": "flow",
+"kind": "curling iron"
+},
+{
+"category": 590,
+"split": "far",
+"arm": "flow",
+"kind": "makeup remover"
+},
+{
+"category": 590,
+"split": "far",
+"arm": "flow",
+"kind": "straight razor"
+},
+{
+"category": 590,
+"split": "far",
+"arm": "linear map",
+"kind": "tint brush"
+},
+{
+"category": 590,
+"split": "far",
+"arm": "listed",
+"kind": "beauty sponge"
+},
+{
+"category": 591,
+"split": "far",
+"arm": "teacher",
+"kind": "charcoal drawing"
+},
+{
+"category": 591,
+"split": "far",
+"arm": "teacher",
+"kind": "bridal bouquet"
+},
+{
+"category": 591,
+"split": "far",
+"arm": "teacher",
+"kind": "coolibah"
+},
+{
+"category": 591,
+"split": "far",
+"arm": "flow",
+"kind": "rosin"
+},
+{
+"category": 591,
+"split": "far",
+"arm": "flow",
+"kind": "kohl"
+},
+{
+"category": 591,
+"split": "far",
+"arm": "flow",
+"kind": "airbrush"
+},
+{
+"category": 591,
+"split": "far",
+"arm": "linear map",
+"kind": "lipstick"
+},
+{
+"category": 591,
+"split": "far",
+"arm": "listed",
+"kind": "geisha makeup"
+},
+{
+"category": 592,
+"split": "far",
+"arm": "teacher",
+"kind": "manicure"
+},
+{
+"category": 592,
+"split": "far",
+"arm": "teacher",
+"kind": "manicure"
+},
+{
+"category": 592,
+"split": "far",
+"arm": "teacher",
+"kind": "manicure"
+},
+{
+"category": 592,
+"split": "far",
+"arm": "flow",
+"kind": "ducktail beard"
+},
+{
+"category": 592,
+"split": "far",
+"arm": "flow",
+"kind": "norway maple"
+},
+{
+"category": 592,
+"split": "far",
+"arm": "flow",
+"kind": "phone case"
+},
+{
+"category": 592,
+"split": "far",
+"arm": "linear map",
+"kind": "handlebar mustache"
+},
+{
+"category": 592,
+"split": "far",
+"arm": "listed",
+"kind": "acrylic nails"
+},
+{
+"category": 606,
+"split": "train",
+"arm": "teacher",
+"kind": "kitten"
+},
+{
+"category": 606,
+"split": "train",
+"arm": "teacher",
+"kind": "young girl old woman"
+},
+{
+"category": 606,
+"split": "train",
+"arm": "teacher",
+"kind": "kitten heel"
+},
+{
+"category": 606,
+"split": "train",
+"arm": "listed",
+"kind": "canada lynx"
+},
+{
+"category": 656,
+"split": "near",
+"arm": "teacher",
+"kind": "skip"
+},
+{
+"category": 656,
+"split": "near",
+"arm": "teacher",
+"kind": "tuna salad"
+},
+{
+"category": 656,
+"split": "near",
+"arm": "teacher",
+"kind": "skip"
+},
+{
+"category": 656,
+"split": "near",
+"arm": "flow",
+"kind": "atlantic herring"
+},
+{
+"category": 656,
+"split": "near",
+"arm": "flow",
+"kind": "atlantic mackerel"
+},
+{
+"category": 656,
+"split": "near",
+"arm": "flow",
+"kind": "atlantic mackerel"
+},
+{
+"category": 656,
+"split": "near",
+"arm": "linear map",
+"kind": "atlantic mackerel"
+},
+{
+"category": 656,
+"split": "near",
+"arm": "listed",
+"kind": "chub mackerel"
+},
+{
+"category": 679,
+"split": "near",
+"arm": "teacher",
+"kind": "brainstem"
+},
+{
+"category": 679,
+"split": "near",
+"arm": "teacher",
+"kind": "softshell jacket"
+},
+{
+"category": 679,
+"split": "near",
+"arm": "teacher",
+"kind": "softshell jacket"
+},
+{
+"category": 679,
+"split": "near",
+"arm": "flow",
+"kind": "feather star"
+},
+{
+"category": 679,
+"split": "near",
+"arm": "flow",
+"kind": "leafy scorpionfish"
+},
+{
+"category": 679,
+"split": "near",
+"arm": "flow",
+"kind": "sheep sea slug"
+},
+{
+"category": 679,
+"split": "near",
+"arm": "linear map",
+"kind": "flame angelfish"
+},
+{
+"category": 679,
+"split": "near",
+"arm": "listed",
+"kind": "mushroom coral"
+},
+{
+"category": 721,
+"split": "near",
+"arm": "teacher",
+"kind": "butter pecan"
+},
+{
+"category": 721,
+"split": "near",
+"arm": "teacher",
+"kind": "endler's livebearer"
+},
+{
+"category": 721,
+"split": "near",
+"arm": "teacher",
+"kind": "butter pecan"
+},
+{
+"category": 721,
+"split": "near",
+"arm": "flow",
+"kind": "kale"
+},
+{
+"category": 721,
+"split": "near",
+"arm": "flow",
+"kind": "lovage"
+},
+{
+"category": 721,
+"split": "near",
+"arm": "flow",
+"kind": "brussels sprouts"
+},
+{
+"category": 721,
+"split": "near",
+"arm": "linear map",
+"kind": "arugula"
+},
+{
+"category": 721,
+"split": "near",
+"arm": "listed",
+"kind": "mache"
+},
+{
+"category": 725,
+"split": "near",
+"arm": "teacher",
+"kind": "habotai"
+},
+{
+"category": 725,
+"split": "near",
+"arm": "teacher",
+"kind": "haboob"
+},
+{
+"category": 725,
+"split": "near",
+"arm": "teacher",
+"kind": "red delicious"
+},
+{
+"category": 725,
+"split": "near",
+"arm": "flow",
+"kind": "sambal oelek"
+},
+{
+"category": 725,
+"split": "near",
+"arm": "flow",
+"kind": "sumac"
+},
+{
+"category": 725,
+"split": "near",
+"arm": "flow",
+"kind": "currant tomato"
+},
+{
+"category": 725,
+"split": "near",
+"arm": "linear map",
+"kind": "currant tomato"
+},
+{
+"category": 725,
+"split": "near",
+"arm": "listed",
+"kind": "piri piri"
+},
+{
+"category": 751,
+"split": "train",
+"arm": "teacher",
+"kind": "pakol"
+},
+{
+"category": 751,
+"split": "train",
+"arm": "teacher",
+"kind": "mi quang"
+},
+{
+"category": 751,
+"split": "train",
+"arm": "teacher",
+"kind": "coursing"
+},
+{
+"category": 751,
+"split": "train",
+"arm": "listed",
+"kind": "rasgulla"
+},
+{
+"category": 766,
+"split": "train",
+"arm": "teacher",
+"kind": "brandy snifter"
+},
+{
+"category": 766,
+"split": "train",
+"arm": "teacher",
+"kind": "chocolatier"
+},
+{
+"category": 766,
+"split": "train",
+"arm": "teacher",
+"kind": "single-board computer"
+},
+{
+"category": 766,
+"split": "train",
+"arm": "listed",
+"kind": "rocky road"
+},
+{
+"category": 771,
+"split": "train",
+"arm": "teacher",
+"kind": "fraisier"
+},
+{
+"category": 771,
+"split": "train",
+"arm": "teacher",
+"kind": "fraisier"
+},
+{
+"category": 771,
+"split": "train",
+"arm": "teacher",
+"kind": "pretzel roll"
+},
+{
+"category": 771,
+"split": "train",
+"arm": "listed",
+"kind": "steamed bun"
+},
+{
+"category": 776,
+"split": "near",
+"arm": "teacher",
+"kind": "canadian eskimo dog"
+},
+{
+"category": 776,
+"split": "near",
+"arm": "teacher",
+"kind": "delphinium"
+},
+{
+"category": 776,
+"split": "near",
+"arm": "teacher",
+"kind": "saltbush"
+},
+{
+"category": 776,
+"split": "near",
+"arm": "flow",
+"kind": "biltong"
+},
+{
+"category": 776,
+"split": "near",
+"arm": "flow",
+"kind": "coppa"
+},
+{
+"category": 776,
+"split": "near",
+"arm": "flow",
+"kind": "prosciutto"
+},
+{
+"category": 776,
+"split": "near",
+"arm": "linear map",
+"kind": "black forest ham"
+},
+{
+"category": 776,
+"split": "near",
+"arm": "listed",
+"kind": "york ham"
+},
+{
+"category": 782,
+"split": "near",
+"arm": "teacher",
+"kind": "cider press"
+},
+{
+"category": 782,
+"split": "near",
+"arm": "teacher",
+"kind": "product photography"
+},
+{
+"category": 782,
+"split": "near",
+"arm": "teacher",
+"kind": "vatapa"
+},
+{
+"category": 782,
+"split": "near",
+"arm": "flow",
+"kind": "soy sauce"
+},
+{
+"category": 782,
+"split": "near",
+"arm": "flow",
+"kind": "harissa"
+},
+{
+"category": 782,
+"split": "near",
+"arm": "flow",
+"kind": "whole grain mustard"
+},
+{
+"category": 782,
+"split": "near",
+"arm": "linear map",
+"kind": "dijon mustard"
+},
+{
+"category": 782,
+"split": "near",
+"arm": "listed",
+"kind": "raspberry vinegar"
+},
+{
+"category": 797,
+"split": "near",
+"arm": "teacher",
+"kind": "wedge pillow"
+},
+{
+"category": 797,
+"split": "near",
+"arm": "teacher",
+"kind": "beret"
+},
+{
+"category": 797,
+"split": "near",
+"arm": "teacher",
+"kind": "bertha collar"
+},
+{
+"category": 797,
+"split": "near",
+"arm": "flow",
+"kind": "combat helmet"
+},
+{
+"category": 797,
+"split": "near",
+"arm": "flow",
+"kind": "flat cap"
+},
+{
+"category": 797,
+"split": "near",
+"arm": "flow",
+"kind": "combat helmet"
+},
+{
+"category": 797,
+"split": "near",
+"arm": "linear map",
+"kind": "peaked cap"
+},
+{
+"category": 797,
+"split": "near",
+"arm": "listed",
+"kind": "forage cap"
+},
+{
+"category": 803,
+"split": "near",
+"arm": "teacher",
+"kind": "cuff"
+},
+{
+"category": 803,
+"split": "near",
+"arm": "teacher",
+"kind": "tie-dye"
+},
+{
+"category": 803,
+"split": "near",
+"arm": "teacher",
+"kind": "sterling silver"
+},
+{
+"category": 803,
+"split": "near",
+"arm": "flow",
+"kind": "regimental tie"
+},
+{
+"category": 803,
+"split": "near",
+"arm": "flow",
+"kind": "bow tie"
+},
+{
+"category": 803,
+"split": "near",
+"arm": "flow",
+"kind": "clip-on tie"
+},
+{
+"category": 803,
+"split": "near",
+"arm": "linear map",
+"kind": "bolo tie"
+},
+{
+"category": 803,
+"split": "near",
+"arm": "listed",
+"kind": "suspenders"
+},
+{
+"category": 804,
+"split": "train",
+"arm": "teacher",
+"kind": "high striker"
+},
+{
+"category": 804,
+"split": "train",
+"arm": "teacher",
+"kind": "sole meuniere"
+},
+{
+"category": 804,
+"split": "train",
+"arm": "teacher",
+"kind": "minimalist poster"
+},
+{
+"category": 804,
+"split": "train",
+"arm": "listed",
+"kind": "slingback"
+},
+{
+"category": 816,
+"split": "train",
+"arm": "teacher",
+"kind": "felt"
+},
+{
+"category": 816,
+"split": "train",
+"arm": "teacher",
+"kind": "swedish meatballs"
+},
+{
+"category": 816,
+"split": "train",
+"arm": "teacher",
+"kind": "wool felt"
+},
+{
+"category": 816,
+"split": "train",
+"arm": "listed",
+"kind": "polar fleece"
+},
+{
+"category": 866,
+"split": "train",
+"arm": "teacher",
+"kind": "kelvin"
+},
+{
+"category": 866,
+"split": "train",
+"arm": "teacher",
+"kind": "acne"
+},
+{
+"category": 866,
+"split": "train",
+"arm": "teacher",
+"kind": "blister"
+},
+{
+"category": 866,
+"split": "train",
+"arm": "listed",
+"kind": "freckles"
+},
+{
+"category": 868,
+"split": "train",
+"arm": "teacher",
+"kind": "mylonite"
+},
+{
+"category": 868,
+"split": "train",
+"arm": "teacher",
+"kind": "bacchus"
+},
+{
+"category": 868,
+"split": "train",
+"arm": "teacher",
+"kind": "streptococcus"
+},
+{
+"category": 868,
+"split": "train",
+"arm": "listed",
+"kind": "anthrax bacillus"
+},
+{
+"category": 881,
+"split": "train",
+"arm": "teacher",
+"kind": "slate board"
+},
+{
+"category": 881,
+"split": "train",
+"arm": "teacher",
+"kind": "schist"
+},
+{
+"category": 881,
+"split": "train",
+"arm": "teacher",
+"kind": "goulash soup"
+},
+{
+"category": 881,
+"split": "train",
+"arm": "listed",
+"kind": "hornfels"
+},
+{
+"category": 887,
+"split": "train",
+"arm": "teacher",
+"kind": "polynesian"
+},
+{
+"category": 887,
+"split": "train",
+"arm": "teacher",
+"kind": "cirque"
+},
+{
+"category": 887,
+"split": "train",
+"arm": "teacher",
+"kind": "tarnish"
+},
+{
+"category": 887,
+"split": "train",
+"arm": "listed",
+"kind": "erratic boulder"
+},
+{
+"category": 895,
+"split": "train",
+"arm": "teacher",
+"kind": "stroopwafel"
+},
+{
+"category": 895,
+"split": "train",
+"arm": "teacher",
+"kind": "bolt-action rifle"
+},
+{
+"category": 895,
+"split": "train",
+"arm": "teacher",
+"kind": "stroopwafel"
+},
+{
+"category": 895,
+"split": "train",
+"arm": "listed",
+"kind": "forked lightning"
+},
+{
+"category": 903,
+"split": "train",
+"arm": "teacher",
+"kind": "stoa"
+},
+{
+"category": 903,
+"split": "train",
+"arm": "teacher",
+"kind": "st john's wort"
+},
+{
+"category": 903,
+"split": "train",
+"arm": "teacher",
+"kind": "hornbill"
+},
+{
+"category": 903,
+"split": "train",
+"arm": "listed",
+"kind": "pachyrhinosaurus"
+},
+{
+"category": 919,
+"split": "train",
+"arm": "teacher",
+"kind": "ellipsoid"
+},
+{
+"category": 919,
+"split": "train",
+"arm": "teacher",
+"kind": "semicircle"
+},
+{
+"category": 919,
+"split": "train",
+"arm": "teacher",
+"kind": "quotation mark"
+},
+{
+"category": 919,
+"split": "train",
+"arm": "listed",
+"kind": "percent sign"
+},
+{
+"category": 921,
+"split": "train",
+"arm": "teacher",
+"kind": "gps satellite"
+},
+{
+"category": 921,
+"split": "train",
+"arm": "teacher",
+"kind": "tourist train"
+},
+{
+"category": 921,
+"split": "train",
+"arm": "teacher",
+"kind": "satellite phone"
+},
+{
+"category": 921,
+"split": "train",
+"arm": "listed",
+"kind": "topographic map"
+},
+{
+"category": 932,
+"split": "near",
+"arm": "teacher",
+"kind": "weighted blanket"
+},
+{
+"category": 932,
+"split": "near",
+"arm": "teacher",
+"kind": "ganymede"
+},
+{
+"category": 932,
+"split": "near",
+"arm": "teacher",
+"kind": "retro runner"
+},
+{
+"category": 932,
+"split": "near",
+"arm": "flow",
+"kind": "music stand"
+},
+{
+"category": 932,
+"split": "near",
+"arm": "flow",
+"kind": "sleeve board"
+},
+{
+"category": 932,
+"split": "near",
+"arm": "flow",
+"kind": "floral tape"
+},
+{
+"category": 932,
+"split": "near",
+"arm": "linear map",
+"kind": "microphone stand"
+},
+{
+"category": 932,
+"split": "near",
+"arm": "listed",
+"kind": "light box"
+},
+{
+"category": 948,
+"split": "near",
+"arm": "teacher",
+"kind": "illuminated manuscript"
+},
+{
+"category": 948,
+"split": "near",
+"arm": "teacher",
+"kind": "jack-in-the-pulpit"
+},
+{
+"category": 948,
+"split": "near",
+"arm": "teacher",
+"kind": "fake mustache"
+},
+{
+"category": 948,
+"split": "near",
+"arm": "flow",
+"kind": "barrage balloon"
+},
+{
+"category": 948,
+"split": "near",
+"arm": "flow",
+"kind": "sterile drape"
+},
+{
+"category": 948,
+"split": "near",
+"arm": "flow",
+"kind": "buttercream rose"
+},
+{
+"category": 948,
+"split": "near",
+"arm": "linear map",
+"kind": "skeleton costume"
+},
+{
+"category": 948,
+"split": "near",
+"arm": "listed",
+"kind": "jack-o'-lantern"
+},
+{
+"category": 984,
+"split": "train",
+"arm": "teacher",
+"kind": "cel animation"
+},
+{
+"category": 984,
+"split": "train",
+"arm": "teacher",
+"kind": "violin mantis"
+},
+{
+"category": 984,
+"split": "train",
+"arm": "teacher",
+"kind": "fenghuang"
+},
+{
+"category": 984,
+"split": "train",
+"arm": "listed",
+"kind": "double bass"
+},
+{
+"category": 988,
+"split": "train",
+"arm": "teacher",
+"kind": "djembe"
+},
+{
+"category": 988,
+"split": "train",
+"arm": "teacher",
+"kind": "sgian-dubh"
+},
+{
+"category": 988,
+"split": "train",
+"arm": "teacher",
+"kind": "mbira"
+},
+{
+"category": 988,
+"split": "train",
+"arm": "listed",
+"kind": "talking drum"
+},
+{
+"category": 1001,
+"split": "train",
+"arm": "teacher",
+"kind": "canvas"
+},
+{
+"category": 1001,
+"split": "train",
+"arm": "teacher",
+"kind": "dropped ceiling"
+},
+{
+"category": 1001,
+"split": "train",
+"arm": "teacher",
+"kind": "emergency foil blanket"
+},
+{
+"category": 1001,
+"split": "train",
+"arm": "listed",
+"kind": "storm cellar"
+},
+{
+"category": 1008,
+"split": "train",
+"arm": "teacher",
+"kind": "wallaby"
+},
+{
+"category": 1008,
+"split": "train",
+"arm": "teacher",
+"kind": "hanging basket"
+},
+{
+"category": 1008,
+"split": "train",
+"arm": "teacher",
+"kind": "popcorn"
+},
+{
+"category": 1008,
+"split": "train",
+"arm": "listed",
+"kind": "vaulted ceiling"
+},
+{
+"category": 1016,
+"split": "train",
+"arm": "teacher",
+"kind": "tunnel tent"
+},
+{
+"category": 1016,
+"split": "train",
+"arm": "teacher",
+"kind": "railroad switch"
+},
+{
+"category": 1016,
+"split": "train",
+"arm": "teacher",
+"kind": "station wagon"
+},
+{
+"category": 1016,
+"split": "train",
+"arm": "listed",
+"kind": "buffer stop"
+},
+{
+"category": 1051,
+"split": "near",
+"arm": "teacher",
+"kind": "bicycle u-lock"
+},
+{
+"category": 1051,
+"split": "near",
+"arm": "teacher",
+"kind": "hubcap"
+},
+{
+"category": 1051,
+"split": "near",
+"arm": "teacher",
+"kind": "tire swing"
+},
+{
+"category": 1051,
+"split": "near",
+"arm": "flow",
+"kind": "aileron"
+},
+{
+"category": 1051,
+"split": "near",
+"arm": "flow",
+"kind": "bedroom slipper"
+},
+{
+"category": 1051,
+"split": "near",
+"arm": "flow",
+"kind": "unicycle"
+},
+{
+"category": 1051,
+"split": "near",
+"arm": "linear map",
+"kind": "chain sprocket"
+},
+{
+"category": 1051,
+"split": "near",
+"arm": "listed",
+"kind": "spoked wheel"
+},
+{
+"category": 1057,
+"split": "near",
+"arm": "teacher",
+"kind": "grease pencil"
+},
+{
+"category": 1057,
+"split": "near",
+"arm": "teacher",
+"kind": "steering wheel controller"
+},
+{
+"category": 1057,
+"split": "near",
+"arm": "teacher",
+"kind": "bumper sticker"
+},
+{
+"category": 1057,
+"split": "near",
+"arm": "flow",
+"kind": "wire stripper"
+},
+{
+"category": 1057,
+"split": "near",
+"arm": "flow",
+"kind": "wire cutter"
+},
+{
+"category": 1057,
+"split": "near",
+"arm": "flow",
+"kind": "slip-joint pliers"
+},
+{
+"category": 1057,
+"split": "near",
+"arm": "linear map",
+"kind": "crimping pliers"
+},
+{
+"category": 1057,
+"split": "near",
+"arm": "listed",
+"kind": "brake bleeder"
+},
+{
+"category": 1064,
+"split": "near",
+"arm": "teacher",
+"kind": "motor grader"
+},
+{
+"category": 1064,
+"split": "near",
+"arm": "teacher",
+"kind": "patrol boat"
+},
+{
+"category": 1064,
+"split": "near",
+"arm": "teacher",
+"kind": "dock"
+},
+{
+"category": 1064,
+"split": "near",
+"arm": "flow",
+"kind": "dhow"
+},
+{
+"category": 1064,
+"split": "near",
+"arm": "flow",
+"kind": "rowboat"
+},
+{
+"category": 1064,
+"split": "near",
+"arm": "flow",
+"kind": "lobster boat"
+},
+{
+"category": 1064,
+"split": "near",
+"arm": "linear map",
+"kind": "center console boat"
+},
+{
+"category": 1064,
+"split": "near",
+"arm": "listed",
+"kind": "airboat"
+},
+{
+"category": 1082,
+"split": "near",
+"arm": "teacher",
+"kind": "forge"
+},
+{
+"category": 1082,
+"split": "near",
+"arm": "teacher",
+"kind": "hammerhead"
+},
+{
+"category": 1082,
+"split": "near",
+"arm": "teacher",
+"kind": "tack hammer"
+},
+{
+"category": 1082,
+"split": "near",
+"arm": "flow",
+"kind": "toothed chisel"
+},
+{
+"category": 1082,
+"split": "near",
+"arm": "flow",
+"kind": "grafting knife"
+},
+{
+"category": 1082,
+"split": "near",
+"arm": "flow",
+"kind": "cobbler's hammer"
+},
+{
+"category": 1082,
+"split": "near",
+"arm": "linear map",
+"kind": "backing hammer"
+},
+{
+"category": 1082,
+"split": "near",
+"arm": "listed",
+"kind": "coal rake"
+},
+{
+"category": 1101,
+"split": "train",
+"arm": "teacher",
+"kind": "the sickener"
+},
+{
+"category": 1101,
+"split": "train",
+"arm": "teacher",
+"kind": "torpedo bomber"
+},
+{
+"category": 1101,
+"split": "train",
+"arm": "teacher",
+"kind": "surveyor's wheel"
+},
+{
+"category": 1101,
+"split": "train",
+"arm": "listed",
+"kind": "theodolite"
+},
+{
+"category": 1111,
+"split": "train",
+"arm": "teacher",
+"kind": "debris hut"
+},
+{
+"category": 1111,
+"split": "train",
+"arm": "teacher",
+"kind": "artilleryman"
+},
+{
+"category": 1111,
+"split": "train",
+"arm": "teacher",
+"kind": "explosive sign"
+},
+{
+"category": 1111,
+"split": "train",
+"arm": "listed",
+"kind": "propaganda leaflet"
+},
+{
+"category": 1116,
+"split": "train",
+"arm": "teacher",
+"kind": "twelve-string guitar"
+},
+{
+"category": 1116,
+"split": "train",
+"arm": "teacher",
+"kind": "exchange student"
+},
+{
+"category": 1116,
+"split": "train",
+"arm": "teacher",
+"kind": "doubanjiang"
+},
+{
+"category": 1116,
+"split": "train",
+"arm": "listed",
+"kind": "roman denarius"
+},
+{
+"category": 1161,
+"split": "train",
+"arm": "teacher",
+"kind": "espresso cup"
+},
+{
+"category": 1161,
+"split": "train",
+"arm": "teacher",
+"kind": "affenpinscher"
+},
+{
+"category": 1161,
+"split": "train",
+"arm": "teacher",
+"kind": "biscuit joint"
+},
+{
+"category": 1161,
+"split": "train",
+"arm": "listed",
+"kind": "affogato"
+},
+{
+"category": 1180,
+"split": "near",
+"arm": "teacher",
+"kind": "grisaille"
+},
+{
+"category": 1180,
+"split": "near",
+"arm": "teacher",
+"kind": "fosteriana"
+},
+{
+"category": 1180,
+"split": "near",
+"arm": "teacher",
+"kind": "cage trap"
+},
+{
+"category": 1180,
+"split": "near",
+"arm": "flow",
+"kind": "rabbit hutch"
+},
+{
+"category": 1180,
+"split": "near",
+"arm": "flow",
+"kind": "aviary"
+},
+{
+"category": 1180,
+"split": "near",
+"arm": "flow",
+"kind": "storm cellar"
+},
+{
+"category": 1180,
+"split": "near",
+"arm": "linear map",
+"kind": "kennel"
+},
+{
+"category": 1180,
+"split": "near",
+"arm": "listed",
+"kind": "aquarium"
+},
+{
+"category": 1220,
+"split": "train",
+"arm": "teacher",
+"kind": "ponzu"
+},
+{
+"category": 1220,
+"split": "train",
+"arm": "teacher",
+"kind": "ponzu"
+},
+{
+"category": 1220,
+"split": "train",
+"arm": "teacher",
+"kind": "swimsuit"
+},
+{
+"category": 1220,
+"split": "train",
+"arm": "listed",
+"kind": "water shoes"
+}
+]

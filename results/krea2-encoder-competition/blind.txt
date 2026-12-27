@@ -1,0 +1,124 @@
+299 a metal fastener: 0 pin tumbler lock | 1 terminal ring | 2 button | 3 flat countersunk head | 4 clamp
+390 a painting style: 0 painted fresco | 1 fresco | 2 still life | 3 sgraffito
+898 a snow crystal: 0 helictite | 1 ventifact | 2 salt crystal | 3 platelet | 4 needle file | 5 frost flower
+77 an animal home: 0 red squirrel | 1 goat shed | 2 sauna cabin | 3 farm cottage | 4 garden shed | 5 plush rabbit | 6 rabbit hutch | 7 stilt hut | 8 beaver | 9 chicken coop
+39 a harmless snake: 0 coral snake | 1 yellow anaconda | 2 green anaconda | 3 blue tongued skink
+679 a coral species: 0 triton | 1 upside down jellyfish | 2 ochre sea star | 3 sargassum | 4 percula clownfish | 5 irukandji | 6 blue linckia | 7 acrylic | 8 echeveria | 9 kribensi | 10 echinacea | 11 angelfish | 12 common starfish | 13 euglena | 14 ageratum | 15 kaufmanniana
+517 a hip hop dance move: 0 flip jump | 1 single leg takedown | 2 layback spin | 3 spinning back kick | 4 jazz dance | 5 front flip | 6 handstand | 7 freeze dance | 8 punch
+529 a chemical compound or substance: 0 cannabi | 1 watercolor | 2 bleach powder | 3 carbon dioxide | 4 acrylic | 5 noh stage | 6 hydrogen
+590 a makeup tool: 0 foam brush
+567 a bee colony member: 0 buff tailed bumblebee | 1 staphylococcu | 2 aspergillu | 3 eastern honey bee
+558 an internal organ: 0 vitreou humor | 1 lemon | 2 stethoscope | 3 pupil | 4 hydrochloric acid | 5 steeple
+777 a cut of beef: 0 corned beef | 1 cooked ham
+539 a heraldic or ceremonial flag: 0 crown | 1 confirmation
+101 a moss or lichen: 0 aspergillu | 1 xipho
+824 a light bulb: 0 recessed light
+595 a hair product or treatment: 0 hair dryer | 1 moisturizer | 2 hair conditioner
+486 a parade element: 0 juggling ring | 1 hot air balloon | 2 giant parade balloon | 3 helmet | 4 clown costume | 5 paper lantern | 6 superhero costume | 7 swing ride | 8 processional canopy | 9 cello | 10 fire engine | 11 inflatable ring | 12 circu tent | 13 carnival
+588 a theater worker or role: 0 train conductor | 1 improv actor | 2 worker | 3 marquee | 4 room service waiter | 5 ballet teacher | 6 bomb technician | 7 foundry worker | 8 theater | 9 robot technician | 10 neurosurgeon | 11 police officer | 12 camera operator | 13 dock worker | 14 assembly line worker
+520 a circus performer: 0 taco | 1 carnival | 2 tango dancer
+372 a polymer: 0 glucose | 1 ethernet cable | 2 phosphate | 3 laminate | 4 girth | 5 try square | 6 wood glue | 7 hip hop | 8 metallic thread | 9 capsule | 10 cylinder | 11 cube | 12 usb plug
+562 a beekeeping item: 0 axe | 1 water bottle | 2 urine collection device | 3 beekeeping suit | 4 birdcage | 5 cat tree | 6 hutch | 7 log hive | 8 hamster wheel | 9 food processor | 10 badminton racket | 11 bathroom | 12 dog leash | 13 bumper | 14 dog kennel | 15 bark | 16 drone | 17 helmet | 18 harness | 19 bucket | 20 comb honey | 21 observation hive | 22 trail camera | 23 drill | 24 chew toy | 25 garden trowel | 26 rabbit hutch | 27 beekeeper veil
+460 a norse mythology figure: 0 bearded axe | 1 jupiter
+594 a skin care product: 0 coca | 1 body lotion | 2 ointment
+575 a calligraphy tool: 0 graphite pencil | 1 ballpoint pen
+465 a board game: 0 sudoku | 1 sliding puzzle | 2 jigsaw | 3 blackjack | 4 sack race | 5 crossword | 6 tug of war | 7 maze game | 8 checkerboard | 9 gin rummy | 10 minesweeper | 11 triominoe
+580 an ink or writing fluid: 0 calligraphy pen | 1 felt tip marker | 2 graphite pencil | 3 pencil
+526 a lab tool: 0 cutting scissor | 1 locking plier | 2 magnifying glass | 3 vernier caliper
+262 a necklace: 0 diamond | 1 chain | 2 beaded bracelet | 3 gold
+536 an emblem: 0 peace flag | 1 grave marker cross | 2 trophy cup | 3 state portrait | 4 christian cross | 5 round shield | 6 imperial crown | 7 crown | 8 stable
+1133 an origami model: 0 eclair
+521 a juggling or balancing prop: 0 giant balloon | 1 cake topper | 2 punch balloon | 3 wooden block | 4 jenga | 5 beach ball | 6 tong | 7 tire swing | 8 tightrope walker | 9 balloon | 10 jester | 11 hoop and stick | 12 mirror maze | 13 pendulum | 14 cup and ball | 15 crouching | 16 jigsaw | 17 cube | 18 disentanglement puzzle | 19 dummy mallet | 20 tuxedo | 21 paper lantern | 22 double pendulum | 23 parallel bar
+546 a piece of mining equipment: 0 drill | 1 trowel | 2 dump truck | 3 trenching shovel | 4 wheel loader | 5 post hole digger
+573 a bookbinding style: 0 woodcut | 1 illuminated manuscript | 2 bookshelf
+557 an operation: 0 gunshot wound | 1 torn ligament | 2 laser pointer | 3 dislocated shoulder | 4 abscess | 5 uteru | 6 sprained ankle | 7 lemon | 8 wisdom tooth extraction
+1180 an animal shelter or enclosure: 0 raccoon | 1 corsac fox | 2 wolf | 3 wild boar | 4 labrador retriever | 5 jungle | 6 tiger | 7 lion
+511 a ballroom dance: 0 polonaise | 1 pavane | 2 big band jazz | 3 ice dance | 4 masquerade ball | 5 ballet dancer
+570 a fire safety device: 0 bicycle bell | 1 chimney damper | 2 fire bucket | 3 traffic cone | 4 fire engine | 5 extension ladder | 6 air raid siren | 7 bollard | 8 eye bolt | 9 breast pump | 10 bike rack | 11 emergency stop button | 12 pipe elbow | 13 luggage lock | 14 fuel pump | 15 door alarm
+585 a theater genre: 0 pabellon criollo | 1 science fiction film | 2 romantic comedy | 3 film noir | 4 horror film | 5 thriller | 6 trinity
+945 a magic user or healer: 0 celtic warrior | 1 empress | 2 carpenter | 3 asura | 4 purple majesty | 5 arc | 6 high priestess | 7 heather | 8 crusader | 9 oiler | 10 scepter | 11 forager | 12 cinderella
+721 a lettuce or salad leaf: 0 lemon balm | 1 spring onion
+577 a part of a book: 0 case binding | 1 blueprint | 2 floor plan | 3 frieze | 4 philosopher stone | 5 circuit diagram
+776 a ham: 0 salchichon | 1 andouille | 2 smoked sausage | 3 nuremberg sausage
+555 a dental treatment or device: 0 jeweler clamp | 1 deburring tool | 2 die casting machine | 3 telescope | 4 tonsillectomy | 5 microscope | 6 dumbbell | 7 duke | 8 plunger | 9 clamp | 10 nail clipper | 11 crimping plier | 12 breast pump | 13 high five | 14 ventilator | 15 drill | 16 toothbrush | 17 twisting wrench | 18 tweezer | 19 femur | 20 round wire glasse | 21 pulse oximeter
+459 an egyptian god: 0 amulet
+564 a bee product: 0 essential oil | 1 nose cone | 2 baking soda | 3 hobby | 4 hummu | 5 eucalyptu honey | 6 tag | 7 sheath | 8 confirmation | 9 wolf spider | 10 heather honey | 11 bleach powder | 12 bark | 13 ointment | 14 peanut butter
+446 a burial place: 0 athena | 1 burpee | 2 canal | 3 tunnel | 4 courthouse | 5 headstone | 6 tunic | 7 palace | 8 plateau | 9 bedroom | 10 sauna cabin | 11 buddhist temple | 12 monastery | 13 amphitheater | 14 gallery | 15 campground | 16 discovery | 17 nude statue | 18 cylinder | 19 synagogue | 20 funeral | 21 self storage unit
+513 a ballet step: 0 back flip | 1 front flip | 2 handstand | 3 ballet slipper | 4 salchow | 5 handspring
+112 a legume: 0 eggplant
+548 a cave formation: 0 cinder cone | 1 lava dome | 2 citrine | 3 cliff face | 4 drumlin
+78 a shelter for farm animals: 0 black slug | 1 wigwam | 2 kitten | 3 debri hut | 4 library | 5 shaman | 6 altar | 7 sled | 8 cape | 9 bunker | 10 tent | 11 dribbling | 12 bowl | 13 shroud | 14 hammock | 15 pyramid | 16 circu tent | 17 wagon | 18 dog kennel
+1120 a transport worker: 0 tractor | 1 tricycle | 2 ornithologist | 3 aztec jaguar warrior | 4 diesel locomotive | 5 ferry | 6 forklift | 7 assembly line worker | 8 train station | 9 security guard | 10 semi trailer truck
+1057 a car repair tool: 0 voltage tester | 1 insulated screwdriver
+531 a chemistry demonstration: 0 vacuum pump | 1 autoclave | 2 potassium permanganate | 3 flange | 4 sulfuric acid | 5 landscape | 6 laboratory | 7 distillation column | 8 centrifuge | 9 injection molding machine | 10 flan | 11 spectrophotometer
+682 a pine species: 0 grand fir | 1 sitka spruce | 2 zelkova | 3 balsam fir
+803 a men's formal accessory: 0 bucket hat | 1 cat eye glasse
+515 a stage dance: 0 theater | 1 wedding party | 2 ballet dancer | 3 marching band | 4 ball lightning | 5 orchestra | 6 superhero costume | 7 masquerade ball | 8 mariachi band | 9 parade troupe | 10 ballroom
+353 a part of a fortress: 0 tureen | 1 abbey | 2 pauldron | 3 roman castrum | 4 martello tower
+978 a horse coat color: 0 akhal teke | 1 russian blue | 2 shetland pony | 3 bareback rider | 4 przewalski horse | 5 connemara | 6 icelandic horse
+261 a belt or strap: 0 leash | 1 camera strap
+559 a tooth problem: 0 eczema | 1 cornea | 2 sprained ankle | 3 cataract | 4 herpe viru | 5 dandruff | 6 acne | 7 cerebellum | 8 pituitary gland | 9 cancer
+569 a piece of firefighting equipment: 0 fire boat | 1 tow truck | 2 snorkel | 3 chimney damper | 4 drip irrigation line | 5 tong | 6 door chain | 7 harness | 8 cervical collar | 9 lifeboat | 10 miner helmet | 11 astronaut helmet | 12 breast pump
+565 a bee dwelling: 0 wasp nest | 1 eastern honey bee | 2 buff tailed bumblebee
+948 a halloween item: 0 paper bag puppet | 1 witch costume | 2 krampu mask | 3 holly | 4 finger puppet | 5 clown nose
+772 a blue cheese: 0 neufchatel | 1 pecorino romano | 2 queso fresco | 3 grana padano | 4 emmental
+210 a food container: 0 camping cup | 1 tent | 2 cereal bowl | 3 sport bottle | 4 tureen | 5 taco | 6 t shirt | 7 platter | 8 water bottle | 9 paper cup
+932 a photography prop or support: 0 spring clamp | 1 photo booth | 2 extension pole | 3 photographer
+542 a puppet: 0 wooden frame | 1 porcelain figurine | 2 troll doll | 3 wax figure | 4 puppet theater | 5 wood block | 6 thimble | 7 paper doll | 8 circu | 9 tin soldier | 10 wooden block | 11 cake topper figure | 12 string quartet | 13 toy
+563 a honey: 0 comb honey | 1 confirmation | 2 eastern honey bee | 3 manchego | 4 dadant hive | 5 no makeup look
+581 a book cover finish: 0 papyru | 1 powder coating | 2 square | 3 glazing | 4 photogravure | 5 drywall | 6 sapphire | 7 newsprint | 8 sable | 9 drypoint | 10 plywood | 11 photo novel | 12 acrylic | 13 screen print | 14 lithograph | 15 woodcut | 16 gouache
+593 a bathroom cosmetic: 0 lipstick | 1 makeup palette | 2 eye drop
+725 a chili pepper: 0 taco al pastor | 1 gochujang | 2 annatto | 3 cumin
+554 a dental instrument: 0 adjustable wrench | 1 barber scissor | 2 plunger | 3 soldering iron | 4 precision screwdriver | 5 tweezer
+540 a crown shape: 0 conical hat | 1 gold | 2 diamond
+140 a chinese dish: 0 sushi rice | 1 fried rice | 2 beef chow fun | 3 tom yum noodle | 4 mango sticky rice | 5 hokkien noodle | 6 tom kha gai | 7 dim sum
+545 a traditional mask: 0 nubian | 1 aye aye | 2 pharaoh neme | 3 are | 4 wayang kulit | 5 kachina doll | 6 xochiquetzal | 7 voodoo priest
+1135 a grouper or snapper: 0 bluefin tuna | 1 crucian carp | 2 barracuda | 3 goblin | 4 pollock | 5 gully | 6 giant trevally | 7 mahi mahi | 8 griffin | 9 rainbow trout | 10 blackfin tuna | 11 spiny eel | 12 guppy | 13 blue green chromi | 14 pink salmon | 15 pike | 16 neon goby | 17 edible sea urchin | 18 atlantic cod | 19 wel catfish | 20 atlantic salmon | 21 peregrine falcon
+35 a running bird: 0 prairie falcon | 1 wood pigeon
+514 a modern social dance: 0 samba | 1 couche | 2 reggae | 3 ballet | 4 tunic | 5 hip hop | 6 jazz | 7 snowdrift
+14 a marine mammal: 0 sei whale
+516 a dancewear item: 0 line skirt | 1 hoodie | 2 knee high sock | 3 line dress | 4 ankle sock | 5 pantsuit | 6 princess gown | 7 leather belt | 8 maxi skirt
+523 a comic performer: 0 burlesque | 1 graphic novel | 2 manga page | 3 sgraffito | 4 comedy | 5 bande dessinee
+574 a kind of book: 0 bakery | 1 graphic novel
+528 a chemical element: 0 cancer | 1 carbon dioxide | 2 ethanol | 3 lead acid battery | 4 chert | 5 cylinder
+512 a folk dance: 0 flounder | 1 conga | 2 flannel | 3 flutist | 4 modern dance | 5 koschei | 6 sari | 7 sarma | 8 diwali | 9 polenta | 10 pabellon criollo | 11 flax | 12 mardi gra | 13 yuki onna | 14 zmey gorynych | 15 ajiaco | 16 luchador | 17 tsoureki | 18 lokma | 19 huipil | 20 maypole | 21 coddle | 22 pool party | 23 carnival | 24 pachamanca | 25 kukulkan | 26 cocada | 27 merengue
+135 a french dish: 0 vichyssoise | 1 clam chowder | 2 bearnaise | 3 hollandaise | 4 avgolemono | 5 spaghetti carbonara | 6 tuna tartare | 7 gazpacho | 8 risotto | 9 bechamel | 10 lobster bisque
+656 a tuna or mackerel: 0 tong | 1 mandible | 2 giant trevally | 3 atlantic cod
+522 an aerial or acrobatic apparatus: 0 climbing wall | 1 wingsuit flying | 2 swing ride | 3 tire swing | 4 pole vault
+547 a kind of mine: 0 coal power plant | 1 charcoal | 2 spelt | 3 citrine | 4 sodium chloride | 5 argent | 6 calcium carbonate | 7 at sign | 8 nuclear power plant | 9 noh stage
+1147 a sheep breed type: 0 duroc | 1 mangalica | 2 holstein | 3 angora | 4 anatolian shepherd | 5 cashmere goat
+1051 a wheel or rim: 0 ring gear | 1 steel pipe
+1175 a jump or flip: 0 floor exercise | 1 pommel horse | 2 handstand
+856 an outdoor cooking appliance: 0 space heater | 1 water heater | 2 saute pan | 3 rice cooker | 4 refrigerator | 5 skillet | 6 electric blanket | 7 slow cooker | 8 cast iron range | 9 heater | 10 potbelly stove | 11 sheet pan | 12 cast iron radiator | 13 roasting tin | 14 stockpot | 15 cast iron | 16 air fryer
+553 a quarried product: 0 quartzite | 1 stone wall | 2 diamond | 3 parallelogram | 4 quince | 5 andesite | 6 croissant
+576 a writing system: 0 hula | 1 illuminated manuscript | 2 noh stage | 3 cannabi | 4 hug | 5 archerfish | 6 calendar page | 7 almond
+149 a german or austrian dish: 0 bockwurst
+584 a type of stage: 0 new year eve party | 1 rapier | 2 developpe | 3 portrait photography | 4 landscape | 5 runway | 6 dining table | 7 crooke tube | 8 natural window light | 9 rectangular frame | 10 serpentine | 11 cruiser | 12 stethoscope | 13 wabi sabi tea ware | 14 somen | 15 roller coaster | 16 bedtime story | 17 simple prism | 18 steam locomotive | 19 brigg rauscher reaction
+544 a protective face covering: 0 scarf | 1 softshell jacket | 2 nurse cap | 3 blood pressure cuff | 4 high visibility vest | 5 earmuff | 6 hydrocolloid patch
+552 a type of cave: 0 dolomite rock | 1 steeple | 2 karst plain
+596 a perfume note: 0 cointreau | 1 tartelette au citron | 2 anise | 3 vermouth | 4 cognac | 5 mace | 6 orange | 7 cumin | 8 almond | 9 amethyst
+579 a historical handwriting style: 0 nastaliq | 1 brush script
+998 an historic european dance: 0 pollera | 1 carnival | 2 moule mariniere | 3 bordelaise | 4 venice carnival | 5 angel food cake | 6 theater | 7 contemporary dance | 8 oratorio | 9 punch | 10 viennese waltz | 11 polynesian | 12 barbershop quartet | 13 xochiquetzal | 14 cinderella | 15 bossa nova | 16 bachata | 17 aji de gallina | 18 cello | 19 cassata | 20 pabellon criollo
+1047 a home security item: 0 electronic keypad lock | 1 smartphone
+1058 a tractor or field vehicle: 0 bulldozer
+942 an aztec or maya god: 0 horu | 1 anubi
+1149 a prairie or meadow wildflower: 0 wood anemone | 1 virginia bluebell | 2 purple saxifrage | 3 fountain grass | 4 oriental poppy | 5 early purple orchid
+537 a heraldic component: 0 imperial crown | 1 suit of armor | 2 tower shield | 3 coat of arm | 4 acanthu leaf | 5 battlement | 6 are | 7 military insignia | 8 crown | 9 banner of arm
+1 a hunting dog: 0 australian cattle dog
+370 an animal hide: 0 lion | 1 wild boar | 2 polar bear | 3 wolf | 4 cougar | 5 beaver | 6 leopard | 7 moose | 8 tiger
+597 a lipstick or lip product: 0 kohl | 1 moisturizer | 2 lavender | 3 cruller
+794 a heel or shoe shape: 0 high top
+583 a part of a theater: 0 arena stage | 1 tonsillectomy | 2 escutcheon | 3 developpe | 4 open air theater | 5 proscenium stage | 6 cloister vault | 7 theater in round | 8 transept | 9 half nelson | 10 coffered ceiling | 11 hog scraper | 12 scutum | 13 old man beard | 14 aileron | 15 nazar | 16 lecture hall | 17 pushback tug | 18 elizabethan playhouse | 19 curling | 20 cerebellum | 21 church steeple | 22 shepherd crook | 23 stirrup
+266 a brooch or pin: 0 crown | 1 crystal bead | 2 tiara | 3 diadem | 4 concorde pear | 5 penny | 6 imperial crown | 7 military insignia | 8 radiant crown | 9 flute | 10 pearl bead | 11 one piece | 12 collar necklace | 13 regimental tie | 14 tiffany pendant | 15 anchor | 16 dog collar | 17 white button | 18 teapot | 19 tie clip | 20 flange | 21 at sign | 22 flare | 23 silver star | 24 signet ring
+624 a wild cattle species: 0 mule deer | 1 wild boar | 2 african elephant | 3 white tailed deer | 4 himalayan tahr
+591 a makeup look: 0 goblin | 1 grunge | 2 fashion photography | 3 bridal gown | 4 chocolate mousse | 5 minimalist | 6 realism | 7 wedding portrait | 8 matte lipstick
+1082 a blacksmith's tool: 0 sledgehammer | 1 stitching awl | 2 precision screwdriver | 3 carpenter axe | 4 plastering trowel | 5 modeling knife | 6 ball peen hammer | 7 carving knife | 8 hatchet | 9 axe
+534 a heraldic tincture: 0 tower shield | 1 gavel | 2 argyle | 3 legionary standard | 4 cuirass | 5 suit of armor | 6 ermine mantle | 7 gargoyle | 8 battlement | 9 appaloosa spotting | 10 shield | 11 landsknecht | 12 red wine glass | 13 guidon | 14 old man beard | 15 blast furnace fire | 16 chainmail hauberk | 17 shepherd crook | 18 gneiss | 19 imperial crown
+551 a cave animal: 0 kinkajou | 1 six banded armadillo | 2 short tailed shrew | 3 muskrat | 4 white toothed shrew | 5 pygmy rabbit | 6 fox squirrel | 7 north american porcupine | 8 desert tortoise | 9 tenrec | 10 short beaked echidna | 11 sea otter | 12 brushtail possum | 13 long eared hedgehog | 14 desert hedgehog | 15 bilby | 16 gambian pouched rat
+587 a scenery element: 0 ferri wheel | 1 apple tree | 2 silver tree | 3 road sign | 4 cliff | 5 war memorial statue | 6 cityscape | 7 fountain | 8 scallop
+1005 a column or pillar: 0 dome | 1 corbel | 2 concrete panel | 3 cornice | 4 marble block
+797 a military hat: 0 top hat
+122 a flatbread: 0 neapolitan pizza | 1 margherita pizza | 2 flatbed | 3 dukkah | 4 kibbeh | 5 pepperoni pizza
+1064 a leisure or motor boat: 0 touring motorcycle | 1 electric motorcycle | 2 catamaran | 3 ocean liner | 4 longbow | 5 lei
+592 a nail style: 0 strapless | 1 off shoulder | 2 v neck | 3 plunging neckline
+196 a flat cooking pan: 0 saucepan | 1 cast iron | 2 cookie sheet | 3 tong

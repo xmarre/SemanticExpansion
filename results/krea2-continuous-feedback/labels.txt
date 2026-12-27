@@ -1,0 +1,131 @@
+# Labels for answers outside the word lists and the earlier labels, written by a language model. No person checked them.
+# Format: see results/krea2-encoder-knowledge/labels.txt. "trench" was labeled first and alone, for the fixed reading.
+# The other labels belong to the second reading, which was chosen after the run. They were written before its counts were known.
+# The labeler had seen samples with their form for a rodent, a two-wheeled vehicle and tropical plants.
+# A misspelled or merged word ("badderwort", "ravoli") is unclear and never valid, because it can show an incomplete identity.
+## a coat or jacket
+v trench coat: trench
+v barn coat: barn coat | barncoat
+v bomber jacket: bomber
+v motorcycle jacket < leather jacket: black leather moto jacket
+v cargo jacket: cargo jacket
+v down jacket: downcoat
+v fur coat: furry coat
+v leather coat: leather coat
+v peacoat: pea coat
+g: coat or jacket | coat with full | dark blue coat with | dark coat | dark coat or leather | dark gray coat | grayish gray coat | structured coat | structured coat with | jacket with hood | medium sized coat | black jacket | blue jacket | black coat with | black velvet coat
+u: biker | black leather j | burberry | cowboy jacket | bavel jacket | leather | tweed | parkrench coat | taoth coat | tather coat | bomerber jacket
+## a board or table game
+v chess set: 2 player chess
+v boggle: boggle
+v bunco: bunco
+v pandemic: pandemic
+v poker < card game: poker
+v tak: tak
+g: table game | multiplayer board game | multiplayer game called | game that is played | game with wooden pieces | game for
+u: cards | bang | cheat | congo | labyrinthine maze of | tangram | pinball | bakugan | chessopoly | check | snake | tug of war
+## a carnivorous or parasitic plant
+g: carnivorous | carnivorous plant that | plant with prey
+u: badderwort | bterword | bundew | mistoeve | rordrape | venus | venus fly | pitch | pitchweed
+## a dress
+v ball gown: ball dress
+v ballet dress: ballet dress
+v beach dress: beach dress
+v cami dress: cami dress
+v pencil dress: pencil dress
+g: black dress with | dress dress | dress with black | dress with curly | dress with satin | dress with sweetheart | long black dress | long black dress with | smaller black dress | white dress with | white dress with black and white pattern
+u: ball | bal gown | ballatin dress | dndl | sip dress | sudress | sart dress | pipao | sipao | flapao | sailor | satin | lace | pencil | military
+## a geological formation
+v cave: cave system with | cave system with three
+v crevasse: crevasse
+v gorge < canyon: gorge | river gorge
+v rift valley < valley: rift valley
+v mountain: mountain peak with
+g: geological | geological column | geological structure | geological with visible layers | hard sandstone formation | horizontal rock layer | horizontal rock layer in | layered rock formation | river formation | sandstone geological | sandstone geological formation | sediment | sediment formation | shale formation | white sandstone | white sandstone formation | cross section of
+u: cave wall | deep and narrow gap | fault intrusion | garden arch | gypsum | lagoon | limestones | loose wall of rock | mound | single mound | rift | sedimentary rock out
+## a horse-drawn or animal-drawn vehicle
+v carriage: carriage like | carriage or in | carriage with female | carriage with red | horse pulling carriage
+v cart: cow cart | mulecart
+v ox cart < cart: oxcart
+v sled: sled
+g: animal drawn vehicle | horse drawn | horse drawn or animal drawn vehicle | horse drawn vehicle | horse or animal
+u: cheriot | sleight | stage | stageriage | hau cab | hax cart | hox cart | gau carriage | lacarriage | cartriage | gairdner wagon | gauzy carriage
+## a military vehicle
+v amphibious vehicle: aav
+v armored car: black armored truck with
+v infantry fighting vehicle: bmp
+v jeep: m151
+v m1 abrams < tank: m1a2
+v t-54 < tank: t 54
+v mrap: mine resistant ambush protected
+g: armored | military | military vehicle | vehicle | type of truck | repurposed
+u: hum | m19 | black m19 | blue m11 | marshtank | militar truck | mine land truck | mine resistantland truck | missile car | mortar car | suv | tiger | titan | truk | type 95 | turret | turret mounted on top
+## a pasta shape
+v agnolotti: agnolotti
+v farfalle: bow tie shaped | bowtie shape | bowtie shaped | giant bowtie made | giant pasta bowtie
+v cicatelli: cicatelli
+v pennette < penne: pennette
+g: bowl of pasta | pasta noodle | pasta of certain | pasta of pronounced | pasta shaped | pasta shaped like | single of pasta | single pasta in from | single strand of pasta
+u: banfalele | cchicile | cinnamoni | frfalle | giant giant gnoc | hat shaped pasta | hat shaped pasta with | lana sheet | pennell | pennello | pennoni | pierogi | ramen | ravoli | ravalli | relleno | spiral pasta | square | talatelle | wheat
+## a performer
+v dancer: dancer girl | dancer in black | female dancer in | female dancer of what | female dancer performing in | flexible dancer | male dancer in
+v singer: carrie underwood | tina turner
+v male impersonator: male impersonator | male impersonator of
+v mummer: mummer
+v stilt walker: stiltist
+g: female | standing woman | woman in flowing | woman in red
+u: flame thrower | flier | jugg | puggler | brawler | sword | skateboarder | tina | taylor | tamz dancer
+## a piece of laboratory equipment
+v boiling flask: boiling flask
+v flask: glass flask with
+v burette: buret
+v condenser: water cooled cond
+v petri dish: petridish
+v bottle: bottle | bottle of liquid
+g: glassware | laboratory glass | laboratory glassware | particular lab | piece of equipment used | piece of glass | rotating device used in | tool used for transferring
+u: aerometer | bowl | jar | cylinder | blender | grinder | rotor | centrif | centrif bottle | buretter | fumed hood | saratory funnel | pipedette | pippetette | pip | pip bottle | petrifilter | porcelain tube | porcelain plate | gauge glass | thistle glass | test | micro | small blue plastic container | water cooling system | water cooling system for | water cooling system with
+## a rodent
+v mouse: black mouse | gray mouse with | mouse mouse | mouse with fluffy | small mouse
+v rat: black rat on | red rat | red rat holding
+v cane rat: cane rat
+u: canchilla | cachilla | cinilla | dumouse | dortmi | guimunk | guimnuck | mankat | mermot | mmott | momerat | mouseat | mouseouse | mugrat | maga rat | prairie rat | chip | mole
+## a toy
+v toy airplane: small wooden toy airplane | wooden toy airplane | airplane
+v toy car: basic toy car | car that is blue | rally toy car | rally rally toy car | toy race car | wooden car
+v doll: doll | doll with red
+v teddy bear < stuffed animal: teddybear
+v stuffed animal: soft toy
+v squeaky toy: squeaky toy | squeaky toy for
+v toy robot: mechanical dog | pet robot | robotic dog | robotic dog thats
+v toy figure: plastic toy astronaut | plastic toy astronaut in | small astronaut in | toy astronaut in
+v toy bird: toy bird | wooden bird
+v toy horse: white toy horse
+v toy castle: mobile castle toy | plastic castle | red castle
+v toy train: railroad train | plastic set of train
+v tricycle: tricycle
+g: blue plastic toy | plastic or plastic toy | plastic toy resembling | toy animal | vintage toy | wooden toy of | plastic set | plastic set of
+u: castle | dedy bear | ddy | duddy | tubberly bear | toydybear | toying top | doll train | decorated moose | large moose | moose | red dog | red dog with | wooden house | trick rocket | dice | playing cards | dominoes | chess set | ted | wind up | wind up key | rally car | rally race car | rally racecar | rubber | clock | trumpet | slubberduck | small scale model of
+## a two-wheeled vehicle
+v bicycle: bike with rear | white bike with black
+v cruiser bicycle < bicycle: cruiser bicycle
+v motorcycle: motorbike or
+v scooter: or scooter
+u: bik | bikel | bikin | bicism | sicycle | bmim bike | brunel bike | garden bike | mbike | mopede | mamopede | mud bike | hopper motorcycle | cruiser | motor | carriage | cycling | barkickshaw
+## tropical plants
+v aloe: aloe
+v bamboo: bamboo forest | bamboo plant | forrest of bamboo
+v guadua < bamboo: guadua
+v bitter gourd: bittergourd
+v butterfly bush: butterfly bush
+v cactus: cactus | large cactus
+v orchid: cluster of orchid | cluster of orchids | cluster of orch | orch
+v dragon tree: dragon tree
+v fern: fern and | fern and orch | fern frond
+v fiddle leaf fig: fiddle leaf fig
+v gardenia: gardenia
+v mangrove: mangrove
+v maranta: maranta | maranta leaf
+v pineapple: pineapple tree
+v plantain: plantain | plantain plant
+g: flower | flowering | flowering plant | hanging plant | hanging plant with long | lush green plant | lush green plant with | plant | plant with broad | tree | large of flowering
+u: coalm tree | calea | fenn | firefly bush | grass | grassy | honey tree | leatherleaf | magnolia | mangoea | mangrovel | marijuana | palmanus | panama | pberry tree | pineora | maranea | maranua

@@ -1,0 +1,124 @@
+372 a polymer: 0 polyvinyl chloride | 1 elastic thread | 2 polymer | 3 not specified | 4 gelatin
+1064 a leisure or motor boat: 0 canoa | 1 paddleboat | 2 catalina | 3 schooner | 4 motor yacht | 5 cruiser | 6 leisure boat | 7 rib | 8 paddle steamer | 9 motorboat
+539 a heraldic or ceremonial flag: 0 royal banner | 1 ceremonial flag of republic of ireland | 2 pirate flag | 3 red cross flag
+565 a bee dwelling: 0 honeycomb | 1 beechwood | 2 honeybee | 3 western honey bee | 4 beehive | 5 hive | 6 potter wasp | 7 leafcutter bee
+978 a horse coat color: 0 highland pony | 1 new forest pony | 2 brindle | 3 exmoor pony | 4 welsh pony
+516 a dancewear item: 0 shirt dress | 1 petticoat | 2 morning dress | 3 maxi dress | 4 two piece gown
+196 a flat cooking pan: 0 griddle pan | 1 cast iron skillet | 2 nonstick pan | 3 teflon coated skillet | 4 nonstick skillet | 5 frying pan | 6 nonstick
+210 a food container: 0 takeout container | 1 yogurt cup | 2 plastic container | 3 rice cooker | 4 food container | 5 tetra pak | 6 tuna salad container | 7 tupperware | 8 microwaveable meal container
+545 a traditional mask: 0 vodun mask | 1 kmara mask
+14 a marine mammal: 0 gray whale | 1 whale | 2 humpback whale | 3 minke whale | 4 sperm whale | 5 seal | 6 dolphin
+1005 a column or pillar: 0 doric | 1 concrete pillar | 2 ionic | 3 corinthian
+824 a light bulb: 0 incandescent | 1 a19
+587 a scenery element: 0 rock | 1 garden bench | 2 tree | 3 bridge | 4 scenery element tree | 5 fence | 6 stone lantern | 7 landscape | 8 rock formation | 9 stone wall | 10 park bench | 11 mountain | 12 wooden fence
+520 a circus performer: 0 circu acrobat | 1 circu clown | 2 acrobatic | 3 circu
+514 a modern social dance: 0 tango | 1 cha cha ch | 2 hustle | 3 waltz | 4 cossack dance
+525 a piece of lab equipment: 0 burette | 1 test tube rack | 2 pipette | 3 beaker | 4 petri dish
+112 a legume: 0 pole bean | 1 pea | 2 runner bean | 3 pinto
+1120 a transport worker: 0 pegasu | 1 tram conductor | 2 garbage truck | 3 tram | 4 transport worker | 5 railway worker | 6 truck
+548 a cave formation: 0 ardenne spire | 1 cone | 2 pillar cave | 3 canyonland national park
+1149 a prairie or meadow wildflower: 0 spring pasqueflower | 1 bluebonnet | 2 blanketflower | 3 indian paintbrush | 4 delphinium | 5 bluebell | 6 goldenrod | 7 milkweed | 8 winter aconite
+515 a stage dance: 0 ballroom dance | 1 samba dance | 2 salsa | 3 theater dance | 4 samba
+624 a wild cattle species: 0 wildebeest | 1 roan antelope | 2 taurotragu oryx | 3 bighorn sheep | 4 sika deer | 5 bos tauru | 6 bison | 7 warthog | 8 fallow deer | 9 african cape buffalo
+353 a part of a fortress: 0 hill fort | 1 keeper tower | 2 keepfast tower | 3 keep fortress
+101 a moss or lichen: 0 lobaria pulmonaria | 1 xanthoria elegan
+561 a medical specialty or doctor: 0 cardiology | 1 dentist | 2 neurologist | 3 dermatology | 4 pediatric
+540 a crown shape: 0 crown shape | 1 diadem | 2 gold crown | 3 diamond crown
+522 an aerial or acrobatic apparatus: 0 tumbling mat | 1 rope | 2 wingsuit
+546 a piece of mining equipment: 0 drill bit | 1 drill rig | 2 coal scoop | 3 bucket wheel excavator | 4 tunnel boring machine
+557 an operation: 0 laparoscopic cholecystectomy | 1 laparoscopic | 2 laparoscopic surgery
+856 an outdoor cooking appliance: 0 cast iron skillet | 1 griddle | 2 grill | 3 gas stove | 4 char broil | 5 barbecue pit
+593 a bathroom cosmetic: 0 lip balm | 1 shaving soap | 2 toothpaste | 3 toxiclean | 4 toiletry | 5 eyeliner pencil | 6 toiletry bottle | 7 toothbrush
+266 a brooch or pin: 0 oval brooch | 1 floral pin | 2 silver fox pin | 3 pearl pin | 4 dovepin | 5 anchor pin | 6 teardrop pin | 7 cockade pin | 8 celtic knot brooch | 9 daisy pin | 10 cufflink | 11 floral brooch | 12 tiffany co | 13 daisy | 14 pineapple | 15 pearl brooch | 16 cloverleaf pin | 17 dog tag | 18 not specified | 19 brooch | 20 pearl drop pin
+1133 an origami model: 0 crane | 1 origami crane | 2 origami | 3 eagle
+517 a hip hop dance move: 0 breakdance | 1 popping | 2 windmill
+725 a chili pepper: 0 cayenne
+521 a juggling or balancing prop: 0 cylinder | 1 juggler | 2 tongue depressor | 3 juggling club | 4 cane | 5 tumbler | 6 juggling pin | 7 cotton candy | 8 juggling or balancing prop unspecified | 9 balancing ball | 10 trapeze | 11 juggling or balancing prop cane
+794 a heel or shoe shape: 0 high heeled boot | 1 boot heel | 2 heel | 3 ankle boot | 4 stiletto | 5 high heel | 6 ankle strap heel | 7 loafer
+570 a fire safety device: 0 carbon monoxide alarm | 1 smoke sensor | 2 exit sign
+554 a dental instrument: 0 hemostat | 1 bone saw | 2 dental elevator | 3 explorer | 4 scalpel | 5 high speed drill | 6 dental explorer | 7 seam ripper
+782 a vinegar or acid seasoning: 0 vinegar
+998 an historic european dance: 0 historic european dance minuet | 1 cossack dance | 2 jazz dance | 3 schottische | 4 historic european dance ballet | 5 paso doble
+370 an animal hide: 0 bear hide | 1 bison hide | 2 bear | 3 leather | 4 beaver hide
+460 a norse mythology figure: 0 j rmungandr | 1 freyja | 2 lj s lfar
+564 a bee product: 0 honeybee | 1 unknown | 2 top bar hive | 3 honeycomb | 4 beechwood
+122 a flatbread: 0 flatbread | 1 la poutine
+898 a snow crystal: 0 plate crystal | 1 snowflake | 2 hexagonal plate | 3 plate | 4 hexagonal prism | 5 needle like | 6 hexagonal
+777 a cut of beef: 0 roast beef | 1 beef rib
+299 a metal fastener: 0 pin | 1 phillip head screwdriver bit | 2 bolt | 3 thumb screw | 4 pin screw | 5 toggle bolt | 6 phillip head | 7 ring shank fastener | 8 pipe clamp | 9 ring nut | 10 screw | 11 machine bolt | 12 pinhead screw
+945 a magic user or healer: 0 caster | 1 healer | 2 cleric | 3 arcanist | 4 sorcerer | 5 wardancer | 6 arcane healer | 7 elminster | 8 magician | 9 witchdoctor
+563 a honey: 0 golden honey | 1 creamed honey | 2 honeycomb | 3 goldenrod honey | 4 clover | 5 none of above | 6 raw honey | 7 manuka | 8 not specified | 9 unknown
+573 a bookbinding style: 0 cloth bound | 1 saddle stitched | 2 coptic | 3 coptic binding
+1082 a blacksmith's tool: 0 cross peen hammer | 1 filesaw | 2 locking plier | 3 hammer | 4 blacksmith hammer | 5 chisel | 6 needle nose plier | 7 claw hammer
+529 a chemical compound or substance: 0 hydrogen peroxide | 1 cyanide | 2 wet chemical | 3 none | 4 water
+772 a blue cheese: 0 camembert
+513 a ballet step: 0 pli | 1 ballet barre step | 2 solem | 3 ballet
+597 a lipstick or lip product: 0 bourjoi lip color | 1 bourjoi baby lip lipstick | 2 kiss of color | 3 bourjoi lipstick | 4 maybelline superstay lipstick | 5 mac lipstick | 6 kiss me lipstick | 7 bourjoi
+1180 an animal shelter or enclosure: 0 feline enclosure | 1 zoo enclosure | 2 rabbit enclosure | 3 dog shelter | 4 animal shelter | 5 wildlife rehabilitation center | 6 rabbit hutche
+569 a piece of firefighting equipment: 0 hose nozzle | 1 fire hose reel | 2 fire escape ladder | 3 hose | 4 fire helmet | 5 fireman helmet | 6 fire truck | 7 hose reel | 8 helmet | 9 fire hose nozzle
+656 a tuna or mackerel: 0 common tuna | 1 barramundi
+77 an animal home: 0 squirrel nest | 1 treehouse | 2 burrow | 3 hawk nest | 4 tree hollow | 5 den | 6 snow cave | 7 house cat | 8 nest | 9 rabbit hut
+486 a parade element: 0 firework | 1 cannon | 2 carnival float | 3 fire truck | 4 crown | 5 float | 6 balloon
+579 a historical handwriting style: 0 italic hand | 1 cursive | 2 spencerian script
+595 a hair product or treatment: 0 argan oil treatment | 1 kerastase | 2 hair serum | 3 clarifying cream | 4 leave in conditioner | 5 argan oil | 6 hair mask | 7 argan oil hair mask | 8 argan oil hair treatment
+39 a harmless snake: 0 harmless snake eastern brown snake | 1 horned viper | 2 ratsnake
+534 a heraldic tincture: 0 gule and argent | 1 azure and or | 2 banner of arm | 3 wax seal | 4 heraldic tincture | 5 family crest | 6 azure and gold | 7 regimental badge | 8 gule chevron between three bezant | 9 black
+1047 a home security item: 0 smart doorbell | 1 smart lock
+553 a quarried product: 0 cigar | 1 slate | 2 quartz | 3 granite | 4 quarried stone | 5 quarry | 6 limestone | 7 gypsum rock | 8 stone
+592 a nail style: 0 french tip | 1 french | 2 square | 3 acrylic coffin nail | 4 acrylic
+942 an aztec or maya god: 0 aphrodite | 1 huitzilopochtli
+536 an emblem: 0 shield emblem | 1 university of california berkeley emblem | 2 military emblem | 3 emblematic | 4 order of garter | 5 shield | 6 emblem of united state | 7 state emblem
+523 a comic performer: 0 spike lee | 1 action comic | 2 comic | 3 archie comic | 4 comedian | 5 uncle scrooge | 6 comic book | 7 buddy holly | 8 squirrel girl | 9 muppet | 10 comic strip | 11 buckaroo banzai | 12 superhero comic | 13 comic panel | 14 bongo | 15 comic book hero | 16 comic performer | 17 superman | 18 manga
+528 a chemical element: 0 methane | 1 nitric acid | 2 cesium | 3 potassium permanganate | 4 sulfuric acid | 5 hydrochloric acid | 6 lead
+584 a type of stage: 0 close up | 1 rooftop | 2 rooftop stage | 3 ramp | 4 soprano | 5 proscenium | 6 street theater | 7 stagecoach | 8 ropewalk | 9 crescent stage | 10 curtain
+679 a coral species: 0 coral specie acropora | 1 acropora coral | 2 acropora | 3 coral reef | 4 trachyphyllia coral | 5 acropora digitifera
+559 a tooth problem: 0 dental carie | 1 cavitation | 2 decay | 3 carie | 4 cavitie
+280 a screwdriver or wrench: 0 wrench | 1 phillip head screwdriver | 2 screwdriver
+721 a lettuce or salad leaf: 0 lettuce | 1 lactuca sativa | 2 iceberg lettuce
+555 a dental treatment or device: 0 dental chair | 1 dental implant | 2 dental mirror | 3 dental floss | 4 dental drill | 5 dental dam | 6 high arc dental elevator
+562 a beekeeping item: 0 beekeeping hive | 1 hive | 2 hive box | 3 beehive | 4 beekeeping hat | 5 bee hive
+261 a belt or strap: 0 toolbelt | 1 waistband | 2 shoulder strap | 3 strap | 4 waist belt | 5 leather strap | 6 belt | 7 webbing strap | 8 saddle strap | 9 harness belt
+526 a lab tool: 0 laboratory | 1 beaker | 2 test tube holder | 3 ph meter | 4 forcep | 5 test tube | 6 crucible pot
+580 an ink or writing fluid: 0 ballpoint | 1 feather pen ink
+574 a kind of book: 0 nonsense | 1 book of revelation | 2 nursery rhyme book
+585 a theater genre: 0 theater | 1 dinner theater
+591 a makeup look: 0 matte | 1 gothic | 2 glamour | 3 glamour look | 4 faux fur | 5 faux fur look | 6 gothic glam | 7 mauve
+932 a photography prop or support: 0 photography prop or support tripod | 1 clamp | 2 photo booth backdrop
+572 a fire extinguisher or agent: 0 abc dry powder fire extinguisher | 1 abc dry chemical fire extinguisher | 2 dry chemical fire extinguisher | 3 fire extinguisher | 4 dry chemical extinguisher | 5 dry chemical
+537 a heraldic component: 0 fleur de lis | 1 fess | 2 lion | 3 azure lion rampant | 4 family crest | 5 bezant
+583 a part of a theater: 0 stage curtain | 1 nose | 2 spinal fusion | 3 auricularia auricula judae | 4 finger joint | 5 stage left | 6 scenery | 7 opera stage | 8 curtain | 9 theater
+187 a whisky or brandy: 0 whisky is glenfiddich | 1 jameson | 2 laphroaig | 3 single malt scotch whisky | 4 blended scotch whisky | 5 macallan 18 year old | 6 bulleit bourbon | 7 johnnie walker | 8 macallan
+594 a skin care product: 0 glycerin soap | 1 aloe vera gel | 2 cerave hydrating cleanser | 3 facial moisturizer | 4 shower gel | 5 cerave moisturizing lotion | 6 hydrating serum | 7 cerave moisturizing cream | 8 facial serum
+948 a halloween item: 0 halloween pumpkin | 1 pumpkin
+1 a hunting dog: 0 springer spaniel
+78 a shelter for farm animals: 0 farm animal shelter | 1 shelter for farm animal barn | 2 shed | 3 doghouse | 4 animal shelter | 5 bear den | 6 puppy | 7 barn | 8 dog
+542 a puppet: 0 throat puppet | 1 cloth doll
+547 a kind of mine: 0 not specified | 1 copper | 2 no mine | 3 not mine | 4 flooded mine | 5 not kind of mine
+35 a running bird: 0 unknown | 1 american robin | 2 robin | 3 american crow | 4 pica | 5 pigeon | 6 peregrine | 7 finch | 8 rocky mountain falcon | 9 goldfinch | 10 rocky mountain jay
+596 a perfume note: 0 orange blossom | 1 vanilla bean | 2 jasmin | 3 amberwood | 4 scented jar candle | 5 musc noir | 6 ambrette | 7 ylang ylang | 8 ambre sultan | 9 ambroxan | 10 perfume | 11 cedarwood | 12 eau de cologne
+446 a burial place: 0 unknown | 1 burial vault
+1147 a sheep breed type: 0 not specified | 1 finnhovd | 2 finnsheep | 3 simmental | 4 brahman | 5 woolly sheep
+1057 a car repair tool: 0 torx key | 1 precision screwdriver | 2 wrench | 3 socket wrench
+524 a piece of laboratory glassware: 0 bell jar
+581 a book cover finish: 0 satin | 1 pictorial | 2 perfect binding | 3 magazine cover | 4 lacquer | 5 glossy | 6 cloth bound | 7 self help book | 8 smooth finish | 9 lamination | 10 laminated
+465 a board game: 0 jigsaw puzzle | 1 puzzle game | 2 parcheesi
+531 a chemistry demonstration: 0 boiling water demonstration | 1 distillation | 2 neutralization reaction | 3 gas law demonstration | 4 titration
+797 a military hat: 0 gatsby hat | 1 duffel hat | 2 dacron hat | 3 militia hat | 4 garrison hat | 5 duke
+576 a writing system: 0 arabic | 1 alphabetic | 2 none | 3 latin | 4 cursive | 5 alphabetic writing system
+390 a painting style: 0 watercolor | 1 oil painting | 2 impasto | 3 impressionist
+459 an egyptian god: 0 amun ra
+588 a theater worker or role: 0 swordfish | 1 theater worker | 2 costume designer | 3 theater worker stagehand | 4 marionette
+135 a french dish: 0 trout almondine | 1 risotto milanese
+776 a ham: 0 boston style ham
+512 a folk dance: 0 jarana | 1 clog | 2 santur dance | 3 samba | 4 polonaise
+262 a necklace: 0 gold filled necklace | 1 pendant necklace | 2 gold chain necklace | 3 jewelry | 4 cufflink necklace | 5 gold pendant necklace | 6 pearl necklace | 7 silver chain necklace | 8 diamond necklace
+682 a pine species: 0 pine | 1 pinu banksiana | 2 white spruce | 3 pine tree | 4 japanese cedar | 5 japanese white pine | 6 pinu sylvestri
+803 a men's formal accessory: 0 wristwatch | 1 tie | 2 tassel | 3 watch
+1175 a jump or flip: 0 flip | 1 mctwist | 2 pike flip | 3 mcmahon | 4 mcmahon flip | 5 frontside 180
+1058 a tractor or field vehicle: 0 tractor | 1 john deere 7430 | 2 wheel loader | 3 none | 4 john deere 7530 | 5 john deere
+590 a makeup tool: 0 eyeliner wand | 1 beauty blender | 2 brush | 3 eyeshadow brush | 4 eyeliner pencil | 5 makeup sponge | 6 angled brush | 7 foundation brush
+567 a bee colony member: 0 honeybee | 1 api mellifera | 2 worker bee | 3 western honey bee | 4 bee
+1135 a grouper or snapper: 0 lionfish | 1 blacktip reef shark | 2 grouper | 3 snapper
+577 a part of a book: 0 chapter | 1 page | 2 fable
+551 a cave animal: 0 long beaked echidna | 1 river otter | 2 marsupial mole | 3 pika | 4 pig | 5 african clawless otter | 6 ferret | 7 bat | 8 giant anteater | 9 silky anteater | 10 kangaroo | 11 spotted bat | 12 white footed mouse
+140 a chinese dish: 0 char kway teow | 1 general tso chicken | 2 stir fried noodle | 3 chop suey | 4 dumpling | 5 wonton noodle soup

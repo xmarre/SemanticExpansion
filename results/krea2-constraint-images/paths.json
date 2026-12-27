@@ -1,0 +1,550 @@
+{
+ "prompts": {
+  "caryatid": {
+   "prompt": "Two white columns, specifically caryatids, on either side of a closed red door",
+   "masked tokens": [
+    "\u0120columns"
+   ],
+   "masked rows": [
+    2,
+    3
+   ],
+   "open tokens before": [
+    "Two",
+    "\u0120white"
+   ],
+   "open tokens after": [
+    ",",
+    "\u0120specifically",
+    "\u0120c",
+    "ary",
+    "at",
+    "ids",
+    ",",
+    "\u0120on",
+    "\u0120either",
+    "\u0120side",
+    "\u0120of",
+    "\u0120a",
+    "\u0120closed",
+    "\u0120red",
+    "\u0120door"
+   ],
+   "name rows": [
+    5,
+    9
+   ],
+   "name tokens": [
+    "\u0120c",
+    "ary",
+    "at",
+    "ids"
+   ],
+   "open text rows": {
+    "named": 23,
+    "masked": 22
+   },
+   "sequence length": {
+    "named": 512,
+    "masked": 512
+   },
+   "consumers with exactly the closed mask": {
+    "refiner": "2 of 2",
+    "transformer": "28 of 28"
+   },
+   "open rows against the full text": {
+    "encoder": 0.0,
+    "projector": 0.0,
+    "refiner": 0.01478
+   },
+   "name rows, refiner": 0.01554,
+   "closing rows, refiner": 0.00589,
+   "first velocity": {
+    "masked against named": 0.29249,
+    "sham: the full text again": 0.0,
+    "noise in the closed rows": 0.0,
+    "closed rows cut out": 0.00939
+   }
+  },
+  "corinthian column": {
+   "prompt": "One white column, specifically a Corinthian column, to the left of a green bench under a clear blue sky",
+   "masked tokens": [
+    "\u0120column"
+   ],
+   "masked rows": [
+    2,
+    3
+   ],
+   "open tokens before": [
+    "One",
+    "\u0120white"
+   ],
+   "open tokens after": [
+    ",",
+    "\u0120specifically",
+    "\u0120a",
+    "\u0120Corinth",
+    "ian",
+    "\u0120column",
+    ",",
+    "\u0120to",
+    "\u0120the",
+    "\u0120left",
+    "\u0120of",
+    "\u0120a",
+    "\u0120green",
+    "\u0120bench",
+    "\u0120under",
+    "\u0120a",
+    "\u0120clear",
+    "\u0120blue",
+    "\u0120sky"
+   ],
+   "name rows": [
+    6,
+    9
+   ],
+   "name tokens": [
+    "\u0120Corinth",
+    "ian",
+    "\u0120column"
+   ],
+   "open text rows": {
+    "named": 27,
+    "masked": 26
+   },
+   "sequence length": {
+    "named": 512,
+    "masked": 512
+   },
+   "consumers with exactly the closed mask": {
+    "refiner": "2 of 2",
+    "transformer": "28 of 28"
+   },
+   "open rows against the full text": {
+    "encoder": 0.0,
+    "projector": 0.0,
+    "refiner": 0.00983
+   },
+   "name rows, refiner": 0.0063,
+   "closing rows, refiner": 0.0055,
+   "first velocity": {
+    "masked against named": 0.15395,
+    "sham: the full text again": 0.0,
+    "noise in the closed rows": 0.0,
+    "closed rows cut out": 0.0087
+   }
+  },
+  "organ pipe coral": {
+   "prompt": "One red coral, specifically an organ pipe coral, on white sand with a yellow fish to its right",
+   "masked tokens": [
+    "\u0120coral"
+   ],
+   "masked rows": [
+    2,
+    3
+   ],
+   "open tokens before": [
+    "One",
+    "\u0120red"
+   ],
+   "open tokens after": [
+    ",",
+    "\u0120specifically",
+    "\u0120an",
+    "\u0120organ",
+    "\u0120pipe",
+    "\u0120coral",
+    ",",
+    "\u0120on",
+    "\u0120white",
+    "\u0120sand",
+    "\u0120with",
+    "\u0120a",
+    "\u0120yellow",
+    "\u0120fish",
+    "\u0120to",
+    "\u0120its",
+    "\u0120right"
+   ],
+   "name rows": [
+    6,
+    9
+   ],
+   "name tokens": [
+    "\u0120organ",
+    "\u0120pipe",
+    "\u0120coral"
+   ],
+   "open text rows": {
+    "named": 25,
+    "masked": 24
+   },
+   "sequence length": {
+    "named": 512,
+    "masked": 512
+   },
+   "consumers with exactly the closed mask": {
+    "refiner": "2 of 2",
+    "transformer": "28 of 28"
+   },
+   "open rows against the full text": {
+    "encoder": 0.0,
+    "projector": 0.0,
+    "refiner": 0.00918
+   },
+   "name rows, refiner": 0.0129,
+   "closing rows, refiner": 0.00535,
+   "first velocity": {
+    "masked against named": 0.09186,
+    "sham: the full text again": 0.0,
+    "noise in the closed rows": 0.0,
+    "closed rows cut out": 0.00655
+   }
+  },
+  "sea whip": {
+   "prompt": "Three yellow corals, specifically sea whips, on a dark rock with a blue starfish in front of them",
+   "masked tokens": [
+    "\u0120cor",
+    "als"
+   ],
+   "masked rows": [
+    2,
+    4
+   ],
+   "open tokens before": [
+    "Three",
+    "\u0120yellow"
+   ],
+   "open tokens after": [
+    ",",
+    "\u0120specifically",
+    "\u0120sea",
+    "\u0120wh",
+    "ips",
+    ",",
+    "\u0120on",
+    "\u0120a",
+    "\u0120dark",
+    "\u0120rock",
+    "\u0120with",
+    "\u0120a",
+    "\u0120blue",
+    "\u0120star",
+    "fish",
+    "\u0120in",
+    "\u0120front",
+    "\u0120of",
+    "\u0120them"
+   ],
+   "name rows": [
+    6,
+    9
+   ],
+   "name tokens": [
+    "\u0120sea",
+    "\u0120wh",
+    "ips"
+   ],
+   "open text rows": {
+    "named": 28,
+    "masked": 26
+   },
+   "sequence length": {
+    "named": 512,
+    "masked": 512
+   },
+   "consumers with exactly the closed mask": {
+    "refiner": "2 of 2",
+    "transformer": "28 of 28"
+   },
+   "open rows against the full text": {
+    "encoder": 0.0,
+    "projector": 0.0,
+    "refiner": 0.01784
+   },
+   "name rows, refiner": 0.02324,
+   "closing rows, refiner": 0.01061,
+   "first velocity": {
+    "masked against named": 0.3973,
+    "sham: the full text again": 0.0,
+    "noise in the closed rows": 0.0,
+    "closed rows cut out": 0.00815
+   }
+  },
+  "ballet slipper": {
+   "prompt": "Two black dancewear items, specifically ballet slippers, on a wooden chair beside a white towel",
+   "masked tokens": [
+    "\u0120dance",
+    "wear",
+    "\u0120items"
+   ],
+   "masked rows": [
+    2,
+    5
+   ],
+   "open tokens before": [
+    "Two",
+    "\u0120black"
+   ],
+   "open tokens after": [
+    ",",
+    "\u0120specifically",
+    "\u0120ballet",
+    "\u0120sl",
+    "ippers",
+    ",",
+    "\u0120on",
+    "\u0120a",
+    "\u0120wooden",
+    "\u0120chair",
+    "\u0120beside",
+    "\u0120a",
+    "\u0120white",
+    "\u0120towel"
+   ],
+   "name rows": [
+    7,
+    10
+   ],
+   "name tokens": [
+    "\u0120ballet",
+    "\u0120sl",
+    "ippers"
+   ],
+   "open text rows": {
+    "named": 24,
+    "masked": 21
+   },
+   "sequence length": {
+    "named": 512,
+    "masked": 512
+   },
+   "consumers with exactly the closed mask": {
+    "refiner": "2 of 2",
+    "transformer": "28 of 28"
+   },
+   "open rows against the full text": {
+    "encoder": 0.0,
+    "projector": 0.0,
+    "refiner": 0.0228
+   },
+   "name rows, refiner": 0.02618,
+   "closing rows, refiner": 0.01798,
+   "first velocity": {
+    "masked against named": 0.58215,
+    "sham: the full text again": 0.0,
+    "noise in the closed rows": 0.0,
+    "closed rows cut out": 0.01021
+   }
+  },
+  "pointe shoe": {
+   "prompt": "Two red dancewear items, specifically pointe shoes, hanging on a blue wall above a wooden bench",
+   "masked tokens": [
+    "\u0120dance",
+    "wear",
+    "\u0120items"
+   ],
+   "masked rows": [
+    2,
+    5
+   ],
+   "open tokens before": [
+    "Two",
+    "\u0120red"
+   ],
+   "open tokens after": [
+    ",",
+    "\u0120specifically",
+    "\u0120point",
+    "e",
+    "\u0120shoes",
+    ",",
+    "\u0120hanging",
+    "\u0120on",
+    "\u0120a",
+    "\u0120blue",
+    "\u0120wall",
+    "\u0120above",
+    "\u0120a",
+    "\u0120wooden",
+    "\u0120bench"
+   ],
+   "name rows": [
+    7,
+    10
+   ],
+   "name tokens": [
+    "\u0120point",
+    "e",
+    "\u0120shoes"
+   ],
+   "open text rows": {
+    "named": 25,
+    "masked": 22
+   },
+   "sequence length": {
+    "named": 512,
+    "masked": 512
+   },
+   "consumers with exactly the closed mask": {
+    "refiner": "2 of 2",
+    "transformer": "28 of 28"
+   },
+   "open rows against the full text": {
+    "encoder": 0.0,
+    "projector": 0.0,
+    "refiner": 0.02285
+   },
+   "name rows, refiner": 0.03343,
+   "closing rows, refiner": 0.01851,
+   "first velocity": {
+    "masked against named": 0.4785,
+    "sham: the full text again": 0.0,
+    "noise in the closed rows": 0.0,
+    "closed rows cut out": 0.01023
+   }
+  },
+  "ketchup bottle": {
+   "prompt": "One red food container, specifically a ketchup bottle, to the right of a white plate on a green tablecloth",
+   "masked tokens": [
+    "\u0120food",
+    "\u0120container"
+   ],
+   "masked rows": [
+    2,
+    4
+   ],
+   "open tokens before": [
+    "One",
+    "\u0120red"
+   ],
+   "open tokens after": [
+    ",",
+    "\u0120specifically",
+    "\u0120a",
+    "\u0120k",
+    "etchup",
+    "\u0120bottle",
+    ",",
+    "\u0120to",
+    "\u0120the",
+    "\u0120right",
+    "\u0120of",
+    "\u0120a",
+    "\u0120white",
+    "\u0120plate",
+    "\u0120on",
+    "\u0120a",
+    "\u0120green",
+    "\u0120table",
+    "cloth"
+   ],
+   "name rows": [
+    7,
+    10
+   ],
+   "name tokens": [
+    "\u0120k",
+    "etchup",
+    "\u0120bottle"
+   ],
+   "open text rows": {
+    "named": 28,
+    "masked": 26
+   },
+   "sequence length": {
+    "named": 512,
+    "masked": 512
+   },
+   "consumers with exactly the closed mask": {
+    "refiner": "2 of 2",
+    "transformer": "28 of 28"
+   },
+   "open rows against the full text": {
+    "encoder": 0.0,
+    "projector": 0.0,
+    "refiner": 0.02186
+   },
+   "name rows, refiner": 0.02205,
+   "closing rows, refiner": 0.01592,
+   "first velocity": {
+    "masked against named": 0.31057,
+    "sham: the full text again": 0.0,
+    "noise in the closed rows": 0.0,
+    "closed rows cut out": 0.01078
+   }
+  },
+  "sardine tin": {
+   "prompt": "Two blue food containers, specifically sardine tins, on a wooden table in front of a yellow lemon",
+   "masked tokens": [
+    "\u0120food",
+    "\u0120containers"
+   ],
+   "masked rows": [
+    2,
+    4
+   ],
+   "open tokens before": [
+    "Two",
+    "\u0120blue"
+   ],
+   "open tokens after": [
+    ",",
+    "\u0120specifically",
+    "\u0120s",
+    "ard",
+    "ine",
+    "\u0120t",
+    "ins",
+    ",",
+    "\u0120on",
+    "\u0120a",
+    "\u0120wooden",
+    "\u0120table",
+    "\u0120in",
+    "\u0120front",
+    "\u0120of",
+    "\u0120a",
+    "\u0120yellow",
+    "\u0120lemon"
+   ],
+   "name rows": [
+    6,
+    11
+   ],
+   "name tokens": [
+    "\u0120s",
+    "ard",
+    "ine",
+    "\u0120t",
+    "ins"
+   ],
+   "open text rows": {
+    "named": 27,
+    "masked": 25
+   },
+   "sequence length": {
+    "named": 512,
+    "masked": 512
+   },
+   "consumers with exactly the closed mask": {
+    "refiner": "2 of 2",
+    "transformer": "28 of 28"
+   },
+   "open rows against the full text": {
+    "encoder": 0.0,
+    "projector": 0.0,
+    "refiner": 0.02206
+   },
+   "name rows, refiner": 0.01965,
+   "closing rows, refiner": 0.01818,
+   "first velocity": {
+    "masked against named": 0.73419,
+    "sham: the full text again": 0.0,
+    "noise in the closed rows": 0.0,
+    "closed rows cut out": 0.01144
+   }
+  }
+ }
+}

@@ -1,0 +1,421 @@
+{
+ "flow, far": {
+  "categories": 30,
+  "pairs": 90,
+  "valid": [
+   0.156,
+   0.067,
+   0.256
+  ],
+  "sibling": [
+   0.4,
+   0.267,
+   0.544
+  ],
+  "contradiction": [
+   0.067,
+   0.0,
+   0.156
+  ],
+  "associated": [
+   0.122,
+   0.033,
+   0.222
+  ],
+  "unrelated": [
+   0.256,
+   0.144,
+   0.378
+  ]
+ },
+ "flow, near": {
+  "categories": 30,
+  "pairs": 90,
+  "valid": [
+   0.289,
+   0.167,
+   0.422
+  ],
+  "sibling": [
+   0.433,
+   0.3,
+   0.567
+  ],
+  "contradiction": [
+   0.178,
+   0.067,
+   0.311
+  ],
+  "associated": [
+   0.011,
+   0.0,
+   0.033
+  ],
+  "unrelated": [
+   0.089,
+   0.011,
+   0.189
+  ]
+ },
+ "flow, unseen": {
+  "categories": 60,
+  "pairs": 180,
+  "valid": [
+   0.222,
+   0.144,
+   0.306
+  ],
+  "sibling": [
+   0.417,
+   0.322,
+   0.517
+  ],
+  "contradiction": [
+   0.122,
+   0.056,
+   0.2
+  ],
+  "associated": [
+   0.067,
+   0.022,
+   0.122
+  ],
+  "unrelated": [
+   0.172,
+   0.1,
+   0.25
+  ]
+ },
+ "linear map, far": {
+  "categories": 30,
+  "pairs": 30,
+  "valid": [
+   0.467,
+   0.3,
+   0.633
+  ],
+  "sibling": [
+   0.3,
+   0.133,
+   0.467
+  ],
+  "contradiction": [
+   0.033,
+   0.0,
+   0.1
+  ],
+  "associated": [
+   0.167,
+   0.033,
+   0.3
+  ],
+  "unrelated": [
+   0.033,
+   0.0,
+   0.1
+  ]
+ },
+ "linear map, near": {
+  "categories": 30,
+  "pairs": 30,
+  "valid": [
+   0.467,
+   0.3,
+   0.633
+  ],
+  "sibling": [
+   0.3,
+   0.133,
+   0.467
+  ],
+  "contradiction": [
+   0.2,
+   0.067,
+   0.333
+  ],
+  "associated": [
+   0.033,
+   0.0,
+   0.1
+  ],
+  "unrelated": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "linear map, unseen": {
+  "categories": 60,
+  "pairs": 60,
+  "valid": [
+   0.467,
+   0.333,
+   0.583
+  ],
+  "sibling": [
+   0.3,
+   0.183,
+   0.417
+  ],
+  "contradiction": [
+   0.117,
+   0.033,
+   0.2
+  ],
+  "associated": [
+   0.1,
+   0.033,
+   0.183
+  ],
+  "unrelated": [
+   0.017,
+   0.0,
+   0.05
+  ]
+ },
+ "listed, far": {
+  "categories": 30,
+  "pairs": 30,
+  "valid": [
+   0.967,
+   0.9,
+   1.0
+  ],
+  "sibling": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "contradiction": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "associated": [
+   0.033,
+   0.0,
+   0.1
+  ],
+  "unrelated": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "listed, near": {
+  "categories": 30,
+  "pairs": 30,
+  "valid": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "sibling": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "contradiction": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "associated": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "unrelated": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "listed, train": {
+  "categories": 40,
+  "pairs": 40,
+  "valid": [
+   0.975,
+   0.925,
+   1.0
+  ],
+  "sibling": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "contradiction": [
+   0.025,
+   0.0,
+   0.075
+  ],
+  "associated": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "unrelated": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "listed, unseen": {
+  "categories": 60,
+  "pairs": 60,
+  "valid": [
+   0.983,
+   0.95,
+   1.0
+  ],
+  "sibling": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "contradiction": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "associated": [
+   0.017,
+   0.0,
+   0.05
+  ],
+  "unrelated": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "teacher, far": {
+  "categories": 30,
+  "pairs": 90,
+  "valid": [
+   0.078,
+   0.022,
+   0.167
+  ],
+  "sibling": [
+   0.056,
+   0.011,
+   0.1
+  ],
+  "contradiction": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "associated": [
+   0.144,
+   0.067,
+   0.233
+  ],
+  "unrelated": [
+   0.722,
+   0.611,
+   0.822
+  ]
+ },
+ "teacher, near": {
+  "categories": 30,
+  "pairs": 90,
+  "valid": [
+   0.089,
+   0.044,
+   0.144
+  ],
+  "sibling": [
+   0.1,
+   0.044,
+   0.167
+  ],
+  "contradiction": [
+   0.022,
+   0.0,
+   0.056
+  ],
+  "associated": [
+   0.089,
+   0.033,
+   0.156
+  ],
+  "unrelated": [
+   0.7,
+   0.6,
+   0.789
+  ]
+ },
+ "teacher, train": {
+  "categories": 40,
+  "pairs": 120,
+  "valid": [
+   0.217,
+   0.142,
+   0.292
+  ],
+  "sibling": [
+   0.042,
+   0.008,
+   0.083
+  ],
+  "contradiction": [
+   0.033,
+   0.008,
+   0.067
+  ],
+  "associated": [
+   0.083,
+   0.033,
+   0.15
+  ],
+  "unrelated": [
+   0.625,
+   0.525,
+   0.717
+  ]
+ },
+ "teacher, unseen": {
+  "categories": 60,
+  "pairs": 180,
+  "valid": [
+   0.083,
+   0.044,
+   0.133
+  ],
+  "sibling": [
+   0.078,
+   0.044,
+   0.117
+  ],
+  "contradiction": [
+   0.011,
+   0.0,
+   0.028
+  ],
+  "associated": [
+   0.117,
+   0.067,
+   0.178
+  ],
+  "unrelated": [
+   0.711,
+   0.639,
+   0.778
+  ]
+ },
+ "valid, teacher minus": {
+  "flow": [
+   -0.139,
+   -0.217,
+   -0.061
+  ],
+  "linear map": [
+   -0.383,
+   -0.506,
+   -0.261
+  ]
+ },
+ "verdict": "the first-token teacher is too noisy as a source of targets"
+}

@@ -1,0 +1,6594 @@
+{
+ "encoder limit": 0.12460458278656006,
+ "relations": [
+  {
+   "id": "R001",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 10.706,
+   "encoder accepts": true
+  },
+  {
+   "id": "R002",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 4.505,
+   "encoder accepts": true
+  },
+  {
+   "id": "R003",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 5.268,
+   "encoder accepts": true
+  },
+  {
+   "id": "R004",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 9.963,
+   "encoder accepts": true
+  },
+  {
+   "id": "R005",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 6.28,
+   "encoder accepts": true
+  },
+  {
+   "id": "R006",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": -11.97,
+   "encoder accepts": false
+  },
+  {
+   "id": "R007",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 5.336,
+   "encoder accepts": true
+  },
+  {
+   "id": "R008",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 9.724,
+   "encoder accepts": true
+  },
+  {
+   "id": "R009",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 19.372,
+   "encoder accepts": true
+  },
+  {
+   "id": "R010",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 11.917,
+   "encoder accepts": true
+  },
+  {
+   "id": "R011",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 11.296,
+   "encoder accepts": true
+  },
+  {
+   "id": "R012",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 11.694,
+   "encoder accepts": true
+  },
+  {
+   "id": "R013",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 7.902,
+   "encoder accepts": true
+  },
+  {
+   "id": "R014",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 11.34,
+   "encoder accepts": true
+  },
+  {
+   "id": "R015",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 14.496,
+   "encoder accepts": true
+  },
+  {
+   "id": "R016",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 7.376,
+   "encoder accepts": true
+  },
+  {
+   "id": "R017",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 6.554,
+   "encoder accepts": true
+  },
+  {
+   "id": "R018",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 9.726,
+   "encoder accepts": true
+  },
+  {
+   "id": "R019",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 6.672,
+   "encoder accepts": true
+  },
+  {
+   "id": "R020",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 10.198,
+   "encoder accepts": true
+  },
+  {
+   "id": "R021",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 13.531,
+   "encoder accepts": true
+  },
+  {
+   "id": "R022",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 6.929,
+   "encoder accepts": true
+  },
+  {
+   "id": "R023",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 3.648,
+   "encoder accepts": true
+  },
+  {
+   "id": "R024",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 12.67,
+   "encoder accepts": true
+  },
+  {
+   "id": "R025",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 6.428,
+   "encoder accepts": true
+  },
+  {
+   "id": "R026",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 8.907,
+   "encoder accepts": true
+  },
+  {
+   "id": "R027",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 17.683,
+   "encoder accepts": true
+  },
+  {
+   "id": "R028",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 15.739,
+   "encoder accepts": true
+  },
+  {
+   "id": "R029",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 12.199,
+   "encoder accepts": true
+  },
+  {
+   "id": "R030",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 10.776,
+   "encoder accepts": true
+  },
+  {
+   "id": "R031",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 5.085,
+   "encoder accepts": true
+  },
+  {
+   "id": "R032",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 12.2,
+   "encoder accepts": true
+  },
+  {
+   "id": "R033",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 10.763,
+   "encoder accepts": true
+  },
+  {
+   "id": "R034",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 10.076,
+   "encoder accepts": true
+  },
+  {
+   "id": "R035",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 14.492,
+   "encoder accepts": true
+  },
+  {
+   "id": "R036",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 8.649,
+   "encoder accepts": true
+  },
+  {
+   "id": "R037",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 13.776,
+   "encoder accepts": true
+  },
+  {
+   "id": "R038",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 10.581,
+   "encoder accepts": true
+  },
+  {
+   "id": "R039",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 13.147,
+   "encoder accepts": true
+  },
+  {
+   "id": "R040",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 3.968,
+   "encoder accepts": true
+  },
+  {
+   "id": "R041",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 9.543,
+   "encoder accepts": true
+  },
+  {
+   "id": "R042",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 13.63,
+   "encoder accepts": true
+  },
+  {
+   "id": "R043",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 10.318,
+   "encoder accepts": true
+  },
+  {
+   "id": "R044",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 10.34,
+   "encoder accepts": true
+  },
+  {
+   "id": "R045",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 9.88,
+   "encoder accepts": true
+  },
+  {
+   "id": "R046",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 5.943,
+   "encoder accepts": true
+  },
+  {
+   "id": "R047",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 12.341,
+   "encoder accepts": true
+  },
+  {
+   "id": "R048",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 9.25,
+   "encoder accepts": true
+  },
+  {
+   "id": "R049",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 13.947,
+   "encoder accepts": true
+  },
+  {
+   "id": "R050",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 15.709,
+   "encoder accepts": true
+  },
+  {
+   "id": "R051",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 8.014,
+   "encoder accepts": true
+  },
+  {
+   "id": "R052",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 13.04,
+   "encoder accepts": true
+  },
+  {
+   "id": "R053",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 11.395,
+   "encoder accepts": true
+  },
+  {
+   "id": "R054",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 8.57,
+   "encoder accepts": true
+  },
+  {
+   "id": "R055",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 16.249,
+   "encoder accepts": true
+  },
+  {
+   "id": "R056",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 13.938,
+   "encoder accepts": true
+  },
+  {
+   "id": "R057",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 5.645,
+   "encoder accepts": true
+  },
+  {
+   "id": "R058",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 10.56,
+   "encoder accepts": true
+  },
+  {
+   "id": "R059",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 12.824,
+   "encoder accepts": true
+  },
+  {
+   "id": "R060",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 8.855,
+   "encoder accepts": true
+  },
+  {
+   "id": "R061",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 16.89,
+   "encoder accepts": true
+  },
+  {
+   "id": "R062",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 13.496,
+   "encoder accepts": true
+  },
+  {
+   "id": "R063",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 14.232,
+   "encoder accepts": true
+  },
+  {
+   "id": "R064",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 11.372,
+   "encoder accepts": true
+  },
+  {
+   "id": "R065",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 4.353,
+   "encoder accepts": true
+  },
+  {
+   "id": "R066",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 12.41,
+   "encoder accepts": true
+  },
+  {
+   "id": "R067",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 10.433,
+   "encoder accepts": true
+  },
+  {
+   "id": "R068",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 5.79,
+   "encoder accepts": true
+  },
+  {
+   "id": "R069",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 15.956,
+   "encoder accepts": true
+  },
+  {
+   "id": "R070",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 16.844,
+   "encoder accepts": true
+  },
+  {
+   "id": "R071",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 4.825,
+   "encoder accepts": true
+  },
+  {
+   "id": "R072",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": -4.298,
+   "encoder accepts": false
+  },
+  {
+   "id": "R073",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 12.059,
+   "encoder accepts": true
+  },
+  {
+   "id": "R074",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 11.222,
+   "encoder accepts": true
+  },
+  {
+   "id": "R075",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 11.604,
+   "encoder accepts": true
+  },
+  {
+   "id": "R076",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 11.939,
+   "encoder accepts": true
+  },
+  {
+   "id": "R077",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 14.474,
+   "encoder accepts": true
+  },
+  {
+   "id": "R078",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 9.589,
+   "encoder accepts": true
+  },
+  {
+   "id": "R079",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 13.701,
+   "encoder accepts": true
+  },
+  {
+   "id": "R080",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 14.801,
+   "encoder accepts": true
+  },
+  {
+   "id": "R081",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": -6.048,
+   "encoder accepts": false
+  },
+  {
+   "id": "R082",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 7.748,
+   "encoder accepts": true
+  },
+  {
+   "id": "R083",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 8.722,
+   "encoder accepts": true
+  },
+  {
+   "id": "R084",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 4.99,
+   "encoder accepts": true
+  },
+  {
+   "id": "R085",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 13.796,
+   "encoder accepts": true
+  },
+  {
+   "id": "R086",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 9.964,
+   "encoder accepts": true
+  },
+  {
+   "id": "R087",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 14.625,
+   "encoder accepts": true
+  },
+  {
+   "id": "R088",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 2.874,
+   "encoder accepts": true
+  },
+  {
+   "id": "R089",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 15.376,
+   "encoder accepts": true
+  },
+  {
+   "id": "R090",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 6.975,
+   "encoder accepts": true
+  },
+  {
+   "id": "R091",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 10.087,
+   "encoder accepts": true
+  },
+  {
+   "id": "R092",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 13.35,
+   "encoder accepts": true
+  },
+  {
+   "id": "R093",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 6.885,
+   "encoder accepts": true
+  },
+  {
+   "id": "R094",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 15.285,
+   "encoder accepts": true
+  },
+  {
+   "id": "R095",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 8.305,
+   "encoder accepts": true
+  },
+  {
+   "id": "R096",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 0.987,
+   "encoder accepts": true
+  },
+  {
+   "id": "R097",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 3.354,
+   "encoder accepts": true
+  },
+  {
+   "id": "R098",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 13.361,
+   "encoder accepts": true
+  },
+  {
+   "id": "R099",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 2.883,
+   "encoder accepts": true
+  },
+  {
+   "id": "R100",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 12.405,
+   "encoder accepts": true
+  },
+  {
+   "id": "R101",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 10.016,
+   "encoder accepts": true
+  },
+  {
+   "id": "R102",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 6.171,
+   "encoder accepts": true
+  },
+  {
+   "id": "R103",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 15.946,
+   "encoder accepts": true
+  },
+  {
+   "id": "R104",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 5.759,
+   "encoder accepts": true
+  },
+  {
+   "id": "R105",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 13.188,
+   "encoder accepts": true
+  },
+  {
+   "id": "R106",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 5.532,
+   "encoder accepts": true
+  },
+  {
+   "id": "R107",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 7.044,
+   "encoder accepts": true
+  },
+  {
+   "id": "R108",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 6.24,
+   "encoder accepts": true
+  },
+  {
+   "id": "R109",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 18.079,
+   "encoder accepts": true
+  },
+  {
+   "id": "R110",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 3.573,
+   "encoder accepts": true
+  },
+  {
+   "id": "R111",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 9.912,
+   "encoder accepts": true
+  },
+  {
+   "id": "R112",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 3.396,
+   "encoder accepts": true
+  },
+  {
+   "id": "R113",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 5.956,
+   "encoder accepts": true
+  },
+  {
+   "id": "R114",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 16.648,
+   "encoder accepts": true
+  },
+  {
+   "id": "R115",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 11.546,
+   "encoder accepts": true
+  },
+  {
+   "id": "R116",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 13.464,
+   "encoder accepts": true
+  },
+  {
+   "id": "R117",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 16.048,
+   "encoder accepts": true
+  },
+  {
+   "id": "R118",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 16.368,
+   "encoder accepts": true
+  },
+  {
+   "id": "R119",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 9.204,
+   "encoder accepts": true
+  },
+  {
+   "id": "R120",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 6.978,
+   "encoder accepts": true
+  },
+  {
+   "id": "R121",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 8.73,
+   "encoder accepts": true
+  },
+  {
+   "id": "R122",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 12.877,
+   "encoder accepts": true
+  },
+  {
+   "id": "R123",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 14.245,
+   "encoder accepts": true
+  },
+  {
+   "id": "R124",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 15.028,
+   "encoder accepts": true
+  },
+  {
+   "id": "R125",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 8.166,
+   "encoder accepts": true
+  },
+  {
+   "id": "R126",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 9.493,
+   "encoder accepts": true
+  },
+  {
+   "id": "R127",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 8.396,
+   "encoder accepts": true
+  },
+  {
+   "id": "R128",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 13.033,
+   "encoder accepts": true
+  },
+  {
+   "id": "R129",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": -1.772,
+   "encoder accepts": false
+  },
+  {
+   "id": "R130",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 9.036,
+   "encoder accepts": true
+  },
+  {
+   "id": "R131",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 7.048,
+   "encoder accepts": true
+  },
+  {
+   "id": "R132",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 10.505,
+   "encoder accepts": true
+  },
+  {
+   "id": "R133",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 11.083,
+   "encoder accepts": true
+  },
+  {
+   "id": "R134",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 6.596,
+   "encoder accepts": true
+  },
+  {
+   "id": "R135",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 15.071,
+   "encoder accepts": true
+  },
+  {
+   "id": "R136",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 9.607,
+   "encoder accepts": true
+  },
+  {
+   "id": "R137",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 9.834,
+   "encoder accepts": true
+  },
+  {
+   "id": "R138",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 8.173,
+   "encoder accepts": true
+  },
+  {
+   "id": "R139",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 17.264,
+   "encoder accepts": true
+  },
+  {
+   "id": "R140",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 7.774,
+   "encoder accepts": true
+  },
+  {
+   "id": "R141",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 10.809,
+   "encoder accepts": true
+  },
+  {
+   "id": "R142",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": 2.912,
+   "encoder accepts": true
+  },
+  {
+   "id": "R143",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 13.7,
+   "encoder accepts": true
+  },
+  {
+   "id": "R144",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 13.333,
+   "encoder accepts": true
+  },
+  {
+   "id": "R145",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 9.246,
+   "encoder accepts": true
+  },
+  {
+   "id": "R146",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 4.068,
+   "encoder accepts": true
+  },
+  {
+   "id": "R147",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 3.901,
+   "encoder accepts": true
+  },
+  {
+   "id": "R148",
+   "split": "train",
+   "evidence": "known",
+   "encoder score": -2.136,
+   "encoder accepts": false
+  },
+  {
+   "id": "R149",
+   "split": "train",
+   "evidence": "written",
+   "encoder score": 10.571,
+   "encoder accepts": true
+  },
+  {
+   "id": "R150",
+   "split": "train",
+   "evidence": "member",
+   "encoder score": 0.801,
+   "encoder accepts": true
+  }
+ ],
+ "selected relations": [
+  {
+   "id": "H001",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 3.97,
+   "encoder accepts": true
+  },
+  {
+   "id": "H002",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 5.52,
+   "encoder accepts": true
+  },
+  {
+   "id": "H003",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "written",
+   "encoder score": 6.684,
+   "encoder accepts": true
+  },
+  {
+   "id": "H004",
+   "split": "near",
+   "risk": "the request has two answers only",
+   "evidence": "written",
+   "encoder score": 14.587,
+   "encoder accepts": true
+  },
+  {
+   "id": "H005",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "member",
+   "encoder score": 13.293,
+   "encoder accepts": true
+  },
+  {
+   "id": "H006",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "known",
+   "encoder score": -8.377,
+   "encoder accepts": false
+  },
+  {
+   "id": "H007",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 11.571,
+   "encoder accepts": true
+  },
+  {
+   "id": "H008",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "written",
+   "encoder score": 6.376,
+   "encoder accepts": true
+  },
+  {
+   "id": "H009",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "written",
+   "encoder score": 14.483,
+   "encoder accepts": true
+  },
+  {
+   "id": "H010",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "known",
+   "encoder score": -17.311,
+   "encoder accepts": false
+  },
+  {
+   "id": "H011",
+   "split": "far",
+   "risk": "the request has two answers only",
+   "evidence": "written",
+   "encoder score": 12.435,
+   "encoder accepts": true
+  },
+  {
+   "id": "H012",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 10.169,
+   "encoder accepts": true
+  },
+  {
+   "id": "H013",
+   "split": "near",
+   "risk": "the name stands in three categories or more",
+   "evidence": "member",
+   "encoder score": 15.393,
+   "encoder accepts": true
+  },
+  {
+   "id": "H014",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "written",
+   "encoder score": 12.302,
+   "encoder accepts": true
+  },
+  {
+   "id": "H015",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "member",
+   "encoder score": 0.056,
+   "encoder accepts": false
+  },
+  {
+   "id": "H016",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 12.391,
+   "encoder accepts": true
+  },
+  {
+   "id": "H017",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "known",
+   "encoder score": 10.219,
+   "encoder accepts": true
+  },
+  {
+   "id": "H018",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "written",
+   "encoder score": 12.488,
+   "encoder accepts": true
+  },
+  {
+   "id": "H019",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "known",
+   "encoder score": -4.847,
+   "encoder accepts": false
+  },
+  {
+   "id": "H020",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "known",
+   "encoder score": 5.437,
+   "encoder accepts": true
+  },
+  {
+   "id": "H021",
+   "split": "far",
+   "risk": "the request joins two properties",
+   "evidence": "written",
+   "encoder score": 10.568,
+   "encoder accepts": true
+  },
+  {
+   "id": "H022",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "written",
+   "encoder score": 5.757,
+   "encoder accepts": true
+  },
+  {
+   "id": "H023",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "member",
+   "encoder score": 13.062,
+   "encoder accepts": true
+  },
+  {
+   "id": "H024",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "known",
+   "encoder score": 10.166,
+   "encoder accepts": true
+  },
+  {
+   "id": "H025",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "written",
+   "encoder score": 14.795,
+   "encoder accepts": true
+  },
+  {
+   "id": "H026",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 4.77,
+   "encoder accepts": true
+  },
+  {
+   "id": "H027",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "member",
+   "encoder score": 14.759,
+   "encoder accepts": true
+  },
+  {
+   "id": "H028",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "known",
+   "encoder score": -14.518,
+   "encoder accepts": false
+  },
+  {
+   "id": "H029",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "known",
+   "encoder score": -0.819,
+   "encoder accepts": false
+  },
+  {
+   "id": "H030",
+   "split": "far",
+   "risk": "the encoder rejects the name",
+   "evidence": "known",
+   "encoder score": -0.355,
+   "encoder accepts": false
+  },
+  {
+   "id": "H031",
+   "split": "near",
+   "risk": "the request joins two properties",
+   "evidence": "written",
+   "encoder score": 11.474,
+   "encoder accepts": true
+  },
+  {
+   "id": "H032",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 3.872,
+   "encoder accepts": true
+  },
+  {
+   "id": "H033",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "member",
+   "encoder score": -0.778,
+   "encoder accepts": false
+  },
+  {
+   "id": "H034",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "written",
+   "encoder score": 9.143,
+   "encoder accepts": true
+  },
+  {
+   "id": "H035",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "written",
+   "encoder score": 16.491,
+   "encoder accepts": true
+  },
+  {
+   "id": "H036",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "written",
+   "encoder score": 10.487,
+   "encoder accepts": true
+  },
+  {
+   "id": "H037",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "written",
+   "encoder score": 9.183,
+   "encoder accepts": true
+  },
+  {
+   "id": "H038",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "member",
+   "encoder score": 11.005,
+   "encoder accepts": true
+  },
+  {
+   "id": "H039",
+   "split": "near",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 10.267,
+   "encoder accepts": true
+  },
+  {
+   "id": "H040",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "member",
+   "encoder score": 15.953,
+   "encoder accepts": true
+  },
+  {
+   "id": "H041",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "member",
+   "encoder score": -0.351,
+   "encoder accepts": false
+  },
+  {
+   "id": "H042",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "written",
+   "encoder score": 3.376,
+   "encoder accepts": true
+  },
+  {
+   "id": "H043",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "known",
+   "encoder score": -7.465,
+   "encoder accepts": false
+  },
+  {
+   "id": "H044",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "written",
+   "encoder score": 11.221,
+   "encoder accepts": true
+  },
+  {
+   "id": "H045",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 13.288,
+   "encoder accepts": true
+  },
+  {
+   "id": "H046",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 1.705,
+   "encoder accepts": true
+  },
+  {
+   "id": "H047",
+   "split": "dev",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "known",
+   "encoder score": 15.254,
+   "encoder accepts": true
+  },
+  {
+   "id": "H048",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "known",
+   "encoder score": -6.085,
+   "encoder accepts": false
+  },
+  {
+   "id": "H049",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "written",
+   "encoder score": 11.005,
+   "encoder accepts": true
+  },
+  {
+   "id": "H050",
+   "split": "dev",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 13.414,
+   "encoder accepts": true
+  },
+  {
+   "id": "H051",
+   "split": "far",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 10.21,
+   "encoder accepts": true
+  },
+  {
+   "id": "H052",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 15.348,
+   "encoder accepts": true
+  },
+  {
+   "id": "H053",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "written",
+   "encoder score": 11.229,
+   "encoder accepts": true
+  },
+  {
+   "id": "H054",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "member",
+   "encoder score": 8.089,
+   "encoder accepts": true
+  },
+  {
+   "id": "H055",
+   "split": "far",
+   "risk": "the name stands in three categories or more",
+   "evidence": "written",
+   "encoder score": 11.632,
+   "encoder accepts": true
+  },
+  {
+   "id": "H056",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 13.925,
+   "encoder accepts": true
+  },
+  {
+   "id": "H057",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "known",
+   "encoder score": 9.517,
+   "encoder accepts": true
+  },
+  {
+   "id": "H058",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 5.882,
+   "encoder accepts": true
+  },
+  {
+   "id": "H059",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 7.041,
+   "encoder accepts": true
+  },
+  {
+   "id": "H060",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 14.384,
+   "encoder accepts": true
+  },
+  {
+   "id": "H061",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "known",
+   "encoder score": -8.671,
+   "encoder accepts": false
+  },
+  {
+   "id": "H062",
+   "split": "near",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 13.476,
+   "encoder accepts": true
+  },
+  {
+   "id": "H063",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "written",
+   "encoder score": 9.031,
+   "encoder accepts": true
+  },
+  {
+   "id": "H064",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "written",
+   "encoder score": 11.837,
+   "encoder accepts": true
+  },
+  {
+   "id": "H065",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "written",
+   "encoder score": 4.189,
+   "encoder accepts": true
+  },
+  {
+   "id": "H066",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "member",
+   "encoder score": 8.33,
+   "encoder accepts": true
+  },
+  {
+   "id": "H067",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "known",
+   "encoder score": -11.97,
+   "encoder accepts": false
+  },
+  {
+   "id": "H068",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "known",
+   "encoder score": -19.25,
+   "encoder accepts": false
+  },
+  {
+   "id": "H069",
+   "split": "far",
+   "risk": "the encoder rejects the name",
+   "evidence": "member",
+   "encoder score": -17.959,
+   "encoder accepts": false
+  },
+  {
+   "id": "H070",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 3.484,
+   "encoder accepts": true
+  },
+  {
+   "id": "H071",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "member",
+   "encoder score": -9.894,
+   "encoder accepts": false
+  },
+  {
+   "id": "H072",
+   "split": "dev",
+   "risk": "the request joins two properties",
+   "evidence": "written",
+   "encoder score": 7.364,
+   "encoder accepts": true
+  },
+  {
+   "id": "H073",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "written",
+   "encoder score": 8.791,
+   "encoder accepts": true
+  },
+  {
+   "id": "H074",
+   "split": "near",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 12.989,
+   "encoder accepts": true
+  },
+  {
+   "id": "H075",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 13.608,
+   "encoder accepts": true
+  },
+  {
+   "id": "H076",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "known",
+   "encoder score": 11.043,
+   "encoder accepts": true
+  },
+  {
+   "id": "H077",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "known",
+   "encoder score": -17.508,
+   "encoder accepts": false
+  },
+  {
+   "id": "H078",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 12.652,
+   "encoder accepts": true
+  },
+  {
+   "id": "H079",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "written",
+   "encoder score": 13.422,
+   "encoder accepts": true
+  },
+  {
+   "id": "H080",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "member",
+   "encoder score": 7.024,
+   "encoder accepts": true
+  },
+  {
+   "id": "H081",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "member",
+   "encoder score": 9.173,
+   "encoder accepts": true
+  },
+  {
+   "id": "H082",
+   "split": "dev",
+   "risk": "the name stands in three categories or more",
+   "evidence": "member",
+   "encoder score": 5.426,
+   "encoder accepts": true
+  },
+  {
+   "id": "H083",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "written",
+   "encoder score": 10.387,
+   "encoder accepts": true
+  },
+  {
+   "id": "H084",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "member",
+   "encoder score": -2.92,
+   "encoder accepts": false
+  },
+  {
+   "id": "H085",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 15.444,
+   "encoder accepts": true
+  },
+  {
+   "id": "H086",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "known",
+   "encoder score": 17.774,
+   "encoder accepts": true
+  },
+  {
+   "id": "H087",
+   "split": "far",
+   "risk": "the request joins two properties",
+   "evidence": "member",
+   "encoder score": 18.122,
+   "encoder accepts": true
+  },
+  {
+   "id": "H088",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "known",
+   "encoder score": 13.247,
+   "encoder accepts": true
+  },
+  {
+   "id": "H089",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "known",
+   "encoder score": -16.034,
+   "encoder accepts": false
+  },
+  {
+   "id": "H090",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 10.271,
+   "encoder accepts": true
+  },
+  {
+   "id": "H091",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "written",
+   "encoder score": 14.545,
+   "encoder accepts": true
+  },
+  {
+   "id": "H092",
+   "split": "near",
+   "risk": "the request has two answers only",
+   "evidence": "member",
+   "encoder score": 15.935,
+   "encoder accepts": true
+  },
+  {
+   "id": "H093",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "written",
+   "encoder score": 15.108,
+   "encoder accepts": true
+  },
+  {
+   "id": "H094",
+   "split": "far",
+   "risk": "the request joins two properties",
+   "evidence": "written",
+   "encoder score": 7.311,
+   "encoder accepts": true
+  },
+  {
+   "id": "H095",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 3.897,
+   "encoder accepts": true
+  },
+  {
+   "id": "H096",
+   "split": "dev",
+   "risk": "the request has two answers only",
+   "evidence": "known",
+   "encoder score": 17.165,
+   "encoder accepts": true
+  },
+  {
+   "id": "H097",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "member",
+   "encoder score": 3.181,
+   "encoder accepts": true
+  },
+  {
+   "id": "H098",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "written",
+   "encoder score": 6.346,
+   "encoder accepts": true
+  },
+  {
+   "id": "H099",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "member",
+   "encoder score": 10.423,
+   "encoder accepts": true
+  },
+  {
+   "id": "H100",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 9.615,
+   "encoder accepts": true
+  },
+  {
+   "id": "H101",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 7.562,
+   "encoder accepts": true
+  },
+  {
+   "id": "H102",
+   "split": "dev",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 5.819,
+   "encoder accepts": true
+  },
+  {
+   "id": "H103",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "member",
+   "encoder score": 16.952,
+   "encoder accepts": true
+  },
+  {
+   "id": "H104",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "known",
+   "encoder score": 5.552,
+   "encoder accepts": true
+  },
+  {
+   "id": "H105",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 6.951,
+   "encoder accepts": true
+  },
+  {
+   "id": "H106",
+   "split": "near",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 3.317,
+   "encoder accepts": true
+  },
+  {
+   "id": "H107",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 6.075,
+   "encoder accepts": true
+  },
+  {
+   "id": "H108",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "known",
+   "encoder score": -1.516,
+   "encoder accepts": false
+  },
+  {
+   "id": "H109",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 5.385,
+   "encoder accepts": true
+  },
+  {
+   "id": "H110",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "member",
+   "encoder score": 7.49,
+   "encoder accepts": true
+  },
+  {
+   "id": "H111",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 11.623,
+   "encoder accepts": true
+  },
+  {
+   "id": "H112",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 13.266,
+   "encoder accepts": true
+  },
+  {
+   "id": "H113",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 17.481,
+   "encoder accepts": true
+  },
+  {
+   "id": "H114",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 15.435,
+   "encoder accepts": true
+  },
+  {
+   "id": "H115",
+   "split": "near",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "member",
+   "encoder score": 14.474,
+   "encoder accepts": true
+  },
+  {
+   "id": "H116",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "written",
+   "encoder score": 9.594,
+   "encoder accepts": true
+  },
+  {
+   "id": "H117",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "written",
+   "encoder score": 8.162,
+   "encoder accepts": true
+  },
+  {
+   "id": "H118",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "member",
+   "encoder score": -7.651,
+   "encoder accepts": false
+  },
+  {
+   "id": "H119",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "known",
+   "encoder score": -3.589,
+   "encoder accepts": false
+  },
+  {
+   "id": "H120",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 5.374,
+   "encoder accepts": true
+  },
+  {
+   "id": "H121",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 9.318,
+   "encoder accepts": true
+  },
+  {
+   "id": "H122",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 7.245,
+   "encoder accepts": true
+  },
+  {
+   "id": "H123",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "written",
+   "encoder score": 8.994,
+   "encoder accepts": true
+  },
+  {
+   "id": "H124",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "member",
+   "encoder score": -11.502,
+   "encoder accepts": false
+  },
+  {
+   "id": "H125",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "member",
+   "encoder score": -4.182,
+   "encoder accepts": false
+  },
+  {
+   "id": "H126",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "member",
+   "encoder score": 14.624,
+   "encoder accepts": true
+  },
+  {
+   "id": "H127",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "member",
+   "encoder score": 10.355,
+   "encoder accepts": true
+  },
+  {
+   "id": "H128",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "known",
+   "encoder score": -13.636,
+   "encoder accepts": false
+  },
+  {
+   "id": "H129",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "member",
+   "encoder score": 13.919,
+   "encoder accepts": true
+  },
+  {
+   "id": "H130",
+   "split": "near",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "member",
+   "encoder score": 10.192,
+   "encoder accepts": true
+  },
+  {
+   "id": "H131",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 15.781,
+   "encoder accepts": true
+  },
+  {
+   "id": "H132",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "member",
+   "encoder score": 16.401,
+   "encoder accepts": true
+  },
+  {
+   "id": "H133",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 6.83,
+   "encoder accepts": true
+  },
+  {
+   "id": "H134",
+   "split": "train",
+   "risk": "only the writer supports the name",
+   "evidence": "written",
+   "encoder score": 3.674,
+   "encoder accepts": true
+  },
+  {
+   "id": "H135",
+   "split": "near",
+   "risk": "the name stands in three categories or more",
+   "evidence": "known",
+   "encoder score": 8.449,
+   "encoder accepts": true
+  },
+  {
+   "id": "H136",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "written",
+   "encoder score": 1.782,
+   "encoder accepts": true
+  },
+  {
+   "id": "H137",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "known",
+   "encoder score": 6.163,
+   "encoder accepts": true
+  },
+  {
+   "id": "H138",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "written",
+   "encoder score": 9.448,
+   "encoder accepts": true
+  },
+  {
+   "id": "H139",
+   "split": "near",
+   "risk": "the name stands in three categories or more",
+   "evidence": "written",
+   "encoder score": 8.753,
+   "encoder accepts": true
+  },
+  {
+   "id": "H140",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "known",
+   "encoder score": -4.072,
+   "encoder accepts": false
+  },
+  {
+   "id": "H141",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "written",
+   "encoder score": 12.793,
+   "encoder accepts": true
+  },
+  {
+   "id": "H142",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "member",
+   "encoder score": 13.374,
+   "encoder accepts": true
+  },
+  {
+   "id": "H143",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "known",
+   "encoder score": -4.077,
+   "encoder accepts": false
+  },
+  {
+   "id": "H144",
+   "split": "train",
+   "risk": "the encoder rejects the name",
+   "evidence": "known",
+   "encoder score": -0.055,
+   "encoder accepts": false
+  },
+  {
+   "id": "H145",
+   "split": "near",
+   "risk": "the encoder rejects the name",
+   "evidence": "known",
+   "encoder score": -7.171,
+   "encoder accepts": false
+  },
+  {
+   "id": "H146",
+   "split": "train",
+   "risk": "the request has two answers only",
+   "evidence": "member",
+   "encoder score": 5.876,
+   "encoder accepts": true
+  },
+  {
+   "id": "H147",
+   "split": "train",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "known",
+   "encoder score": 10.458,
+   "encoder accepts": true
+  },
+  {
+   "id": "H148",
+   "split": "train",
+   "risk": "the name stands in three categories or more",
+   "evidence": "known",
+   "encoder score": 4.034,
+   "encoder accepts": true
+  },
+  {
+   "id": "H149",
+   "split": "near",
+   "risk": "the name holds a word for a color, size, material or age",
+   "evidence": "written",
+   "encoder score": 2.078,
+   "encoder accepts": true
+  },
+  {
+   "id": "H150",
+   "split": "train",
+   "risk": "the request joins two properties",
+   "evidence": "member",
+   "encoder score": 10.742,
+   "encoder accepts": true
+  }
+ ],
+ "inventories": [
+  {
+   "id": "L01",
+   "split": "train",
+   "names": {
+    "tablet": {
+     "evidence": "member",
+     "encoder score": 11.628,
+     "encoder accepts": true
+    },
+    "capsule": {
+     "evidence": "member",
+     "encoder score": 12.315,
+     "encoder accepts": true
+    },
+    "syrup": {
+     "evidence": "known",
+     "encoder score": 7.067,
+     "encoder accepts": true
+    },
+    "ointment": {
+     "evidence": "known",
+     "encoder score": 6.051,
+     "encoder accepts": true
+    },
+    "eye drops": {
+     "evidence": "written",
+     "encoder score": 5.098,
+     "encoder accepts": true
+    },
+    "inhaler": {
+     "evidence": "known",
+     "encoder score": 2.843,
+     "encoder accepts": true
+    },
+    "suppository": {
+     "evidence": "known",
+     "encoder score": 12.46,
+     "encoder accepts": true
+    },
+    "transdermal patch": {
+     "evidence": "known",
+     "encoder score": 10.965,
+     "encoder accepts": true
+    },
+    "injection vial": {
+     "evidence": "written",
+     "encoder score": 7.341,
+     "encoder accepts": true
+    },
+    "effervescent tablet": {
+     "evidence": "written",
+     "encoder score": 8.173,
+     "encoder accepts": true
+    },
+    "nasal spray": {
+     "evidence": "written",
+     "encoder score": 2.474,
+     "encoder accepts": true
+    },
+    "gel cap": {
+     "evidence": "written",
+     "encoder score": 8.351,
+     "encoder accepts": true
+    },
+    "cream tube": {
+     "evidence": "written",
+     "encoder score": 3.76,
+     "encoder accepts": true
+    },
+    "powder sachet": {
+     "evidence": "written",
+     "encoder score": 7.777,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L02",
+   "split": "train",
+   "names": {
+    "balance beam": {
+     "evidence": "known",
+     "encoder score": 11.419,
+     "encoder accepts": true
+    },
+    "uneven bars": {
+     "evidence": "known",
+     "encoder score": 7.028,
+     "encoder accepts": true
+    },
+    "floor exercise": {
+     "evidence": "written",
+     "encoder score": 5.474,
+     "encoder accepts": true
+    },
+    "vault": {
+     "evidence": "member",
+     "encoder score": 4.679,
+     "encoder accepts": true
+    },
+    "pommel horse": {
+     "evidence": "known",
+     "encoder score": 10.612,
+     "encoder accepts": true
+    },
+    "still rings": {
+     "evidence": "written",
+     "encoder score": 4.306,
+     "encoder accepts": true
+    },
+    "parallel bars": {
+     "evidence": "known",
+     "encoder score": 8.538,
+     "encoder accepts": true
+    },
+    "handspring": {
+     "evidence": "member",
+     "encoder score": 6.502,
+     "encoder accepts": true
+    },
+    "cartwheel": {
+     "evidence": "member",
+     "encoder score": 1.712,
+     "encoder accepts": true
+    },
+    "back flip": {
+     "evidence": "written",
+     "encoder score": 4.595,
+     "encoder accepts": true
+    },
+    "high bar": {
+     "evidence": "known",
+     "encoder score": 3.817,
+     "encoder accepts": true
+    },
+    "round-off": {
+     "evidence": "written",
+     "encoder score": 5.54,
+     "encoder accepts": true
+    },
+    "split leap": {
+     "evidence": "written",
+     "encoder score": 7.718,
+     "encoder accepts": true
+    },
+    "rhythmic ribbon": {
+     "evidence": "written",
+     "encoder score": 13.613,
+     "encoder accepts": true
+    },
+    "aerial": {
+     "evidence": "known",
+     "encoder score": -1.408,
+     "encoder accepts": false
+    }
+   }
+  },
+  {
+   "id": "L03",
+   "split": "train",
+   "names": {
+    "common octopus": {
+     "evidence": "written",
+     "encoder score": 10.776,
+     "encoder accepts": true
+    },
+    "giant pacific octopus": {
+     "evidence": "written",
+     "encoder score": 9.018,
+     "encoder accepts": true
+    },
+    "blue-ringed octopus": {
+     "evidence": "written",
+     "encoder score": 13.032,
+     "encoder accepts": true
+    },
+    "mimic octopus": {
+     "evidence": "written",
+     "encoder score": 0.697,
+     "encoder accepts": true
+    },
+    "dumbo octopus": {
+     "evidence": "written",
+     "encoder score": 4.429,
+     "encoder accepts": true
+    },
+    "giant squid": {
+     "evidence": "member",
+     "encoder score": 11.087,
+     "encoder accepts": true
+    },
+    "humboldt squid": {
+     "evidence": "written",
+     "encoder score": 11.924,
+     "encoder accepts": true
+    },
+    "vampire squid": {
+     "evidence": "written",
+     "encoder score": 6.926,
+     "encoder accepts": true
+    },
+    "common cuttlefish": {
+     "evidence": "written",
+     "encoder score": 10.375,
+     "encoder accepts": true
+    },
+    "chambered nautilus": {
+     "evidence": "member",
+     "encoder score": 13.989,
+     "encoder accepts": true
+    },
+    "bobtail squid": {
+     "evidence": "written",
+     "encoder score": 6.391,
+     "encoder accepts": true
+    },
+    "european squid": {
+     "evidence": "written",
+     "encoder score": 11.565,
+     "encoder accepts": true
+    },
+    "flamboyant cuttlefish": {
+     "evidence": "written",
+     "encoder score": 5.715,
+     "encoder accepts": true
+    },
+    "colossal squid": {
+     "evidence": "written",
+     "encoder score": 10.029,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L04",
+   "split": "far",
+   "names": {
+    "swing": {
+     "evidence": "member",
+     "encoder score": 10.968,
+     "encoder accepts": true
+    },
+    "lindy hop": {
+     "evidence": "member",
+     "encoder score": 15.166,
+     "encoder accepts": true
+    },
+    "salsa": {
+     "evidence": "known",
+     "encoder score": 15.556,
+     "encoder accepts": true
+    },
+    "bachata": {
+     "evidence": "written",
+     "encoder score": 17.311,
+     "encoder accepts": true
+    },
+    "charleston": {
+     "evidence": "member",
+     "encoder score": 17.611,
+     "encoder accepts": true
+    },
+    "breakdance": {
+     "evidence": "written",
+     "encoder score": 7.484,
+     "encoder accepts": true
+    },
+    "merengue": {
+     "evidence": "written",
+     "encoder score": 10.844,
+     "encoder accepts": true
+    },
+    "twist": {
+     "evidence": "member",
+     "encoder score": 6.671,
+     "encoder accepts": true
+    },
+    "disco": {
+     "evidence": "known",
+     "encoder score": 6.7,
+     "encoder accepts": true
+    },
+    "popping": {
+     "evidence": "known",
+     "encoder score": 16.791,
+     "encoder accepts": true
+    },
+    "kizomba": {
+     "evidence": "written",
+     "encoder score": 12.555,
+     "encoder accepts": true
+    },
+    "jitterbug": {
+     "evidence": "member",
+     "encoder score": 13.756,
+     "encoder accepts": true
+    },
+    "krumping": {
+     "evidence": "written",
+     "encoder score": 12.813,
+     "encoder accepts": true
+    },
+    "locking": {
+     "evidence": "known",
+     "encoder score": 15.356,
+     "encoder accepts": true
+    },
+    "lambada": {
+     "evidence": "written",
+     "encoder score": 14.586,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L05",
+   "split": "train",
+   "names": {
+    "receptionist": {
+     "evidence": "known",
+     "encoder score": 6.147,
+     "encoder accepts": true
+    },
+    "bellhop": {
+     "evidence": "known",
+     "encoder score": 12.298,
+     "encoder accepts": true
+    },
+    "chambermaid": {
+     "evidence": "known",
+     "encoder score": 13.554,
+     "encoder accepts": true
+    },
+    "head waiter": {
+     "evidence": "known",
+     "encoder score": 5.129,
+     "encoder accepts": true
+    },
+    "sous chef": {
+     "evidence": "written",
+     "encoder score": 8.913,
+     "encoder accepts": true
+    },
+    "concierge": {
+     "evidence": "known",
+     "encoder score": 12.19,
+     "encoder accepts": true
+    },
+    "dishwasher": {
+     "evidence": "known",
+     "encoder score": 9.113,
+     "encoder accepts": true
+    },
+    "doorman": {
+     "evidence": "known",
+     "encoder score": 11.216,
+     "encoder accepts": true
+    },
+    "sommelier": {
+     "evidence": "known",
+     "encoder score": 8.139,
+     "encoder accepts": true
+    },
+    "pastry chef": {
+     "evidence": "written",
+     "encoder score": 9.563,
+     "encoder accepts": true
+    },
+    "busboy": {
+     "evidence": "known",
+     "encoder score": 9.309,
+     "encoder accepts": true
+    },
+    "room service waiter": {
+     "evidence": "written",
+     "encoder score": 7.074,
+     "encoder accepts": true
+    },
+    "line cook": {
+     "evidence": "written",
+     "encoder score": 9.244,
+     "encoder accepts": true
+    },
+    "hostess": {
+     "evidence": "known",
+     "encoder score": 5.521,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L06",
+   "split": "near",
+   "names": {
+    "goliath grouper": {
+     "evidence": "written",
+     "encoder score": 5.012,
+     "encoder accepts": true
+    },
+    "red snapper": {
+     "evidence": "member",
+     "encoder score": 4.981,
+     "encoder accepts": true
+    },
+    "nassau grouper": {
+     "evidence": "written",
+     "encoder score": 8.601,
+     "encoder accepts": true
+    },
+    "mutton snapper": {
+     "evidence": "member",
+     "encoder score": 3.307,
+     "encoder accepts": true
+    },
+    "yellowtail snapper": {
+     "evidence": "member",
+     "encoder score": 3.32,
+     "encoder accepts": true
+    },
+    "black grouper": {
+     "evidence": "written",
+     "encoder score": 7.519,
+     "encoder accepts": true
+    },
+    "emperor red snapper": {
+     "evidence": "written",
+     "encoder score": 2.549,
+     "encoder accepts": true
+    },
+    "lane snapper": {
+     "evidence": "written",
+     "encoder score": 3.186,
+     "encoder accepts": true
+    },
+    "dusky grouper": {
+     "evidence": "written",
+     "encoder score": 9.19,
+     "encoder accepts": true
+    },
+    "cubera snapper": {
+     "evidence": "written",
+     "encoder score": 4.037,
+     "encoder accepts": true
+    },
+    "leopard grouper": {
+     "evidence": "written",
+     "encoder score": 5.263,
+     "encoder accepts": true
+    },
+    "mangrove snapper": {
+     "evidence": "member",
+     "encoder score": 3.461,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L07",
+   "split": "train",
+   "names": {
+    "rainforest": {
+     "evidence": "known",
+     "encoder score": 16.971,
+     "encoder accepts": true
+    },
+    "savanna": {
+     "evidence": "known",
+     "encoder score": 13.098,
+     "encoder accepts": true
+    },
+    "tundra": {
+     "evidence": "known",
+     "encoder score": 16.663,
+     "encoder accepts": true
+    },
+    "steppe": {
+     "evidence": "known",
+     "encoder score": 12.471,
+     "encoder accepts": true
+    },
+    "moorland": {
+     "evidence": "known",
+     "encoder score": 12.092,
+     "encoder accepts": true
+    },
+    "taiga": {
+     "evidence": "written",
+     "encoder score": 10.29,
+     "encoder accepts": true
+    },
+    "mangrove swamp": {
+     "evidence": "written",
+     "encoder score": 14.385,
+     "encoder accepts": true
+    },
+    "salt flat": {
+     "evidence": "known",
+     "encoder score": 11.594,
+     "encoder accepts": true
+    },
+    "prairie": {
+     "evidence": "known",
+     "encoder score": 12.624,
+     "encoder accepts": true
+    },
+    "wetland": {
+     "evidence": "known",
+     "encoder score": 11.245,
+     "encoder accepts": true
+    },
+    "karst plain": {
+     "evidence": "written",
+     "encoder score": 9.649,
+     "encoder accepts": true
+    },
+    "cloud forest": {
+     "evidence": "written",
+     "encoder score": 10.43,
+     "encoder accepts": true
+    },
+    "vineyard hills": {
+     "evidence": "written",
+     "encoder score": 4.0,
+     "encoder accepts": true
+    },
+    "heath": {
+     "evidence": "known",
+     "encoder score": 9.462,
+     "encoder accepts": true
+    },
+    "alpine meadow": {
+     "evidence": "written",
+     "encoder score": 14.322,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L08",
+   "split": "train",
+   "names": {
+    "steel mill": {
+     "evidence": "known",
+     "encoder score": 12.506,
+     "encoder accepts": true
+    },
+    "sawmill": {
+     "evidence": "known",
+     "encoder score": 11.306,
+     "encoder accepts": true
+    },
+    "shipyard": {
+     "evidence": "known",
+     "encoder score": 15.213,
+     "encoder accepts": true
+    },
+    "brewery": {
+     "evidence": "known",
+     "encoder score": 7.251,
+     "encoder accepts": true
+    },
+    "textile mill": {
+     "evidence": "known",
+     "encoder score": 12.384,
+     "encoder accepts": true
+    },
+    "paper mill": {
+     "evidence": "known",
+     "encoder score": 11.811,
+     "encoder accepts": true
+    },
+    "forge": {
+     "evidence": "known",
+     "encoder score": 10.126,
+     "encoder accepts": true
+    },
+    "bakery plant": {
+     "evidence": "written",
+     "encoder score": 7.661,
+     "encoder accepts": true
+    },
+    "car assembly plant": {
+     "evidence": "written",
+     "encoder score": 10.198,
+     "encoder accepts": true
+    },
+    "glassworks": {
+     "evidence": "known",
+     "encoder score": 10.998,
+     "encoder accepts": true
+    },
+    "foundry": {
+     "evidence": "known",
+     "encoder score": 14.358,
+     "encoder accepts": true
+    },
+    "cannery": {
+     "evidence": "known",
+     "encoder score": 11.068,
+     "encoder accepts": true
+    },
+    "pottery studio": {
+     "evidence": "written",
+     "encoder score": 8.954,
+     "encoder accepts": true
+    },
+    "dairy plant": {
+     "evidence": "written",
+     "encoder score": 11.436,
+     "encoder accepts": true
+    },
+    "printing press room": {
+     "evidence": "written",
+     "encoder score": 0.463,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L09",
+   "split": "far",
+   "names": {
+    "heart": {
+     "evidence": "member",
+     "encoder score": 18.056,
+     "encoder accepts": true
+    },
+    "liver": {
+     "evidence": "member",
+     "encoder score": 19.066,
+     "encoder accepts": true
+    },
+    "kidney": {
+     "evidence": "member",
+     "encoder score": 17.705,
+     "encoder accepts": true
+    },
+    "lung": {
+     "evidence": "member",
+     "encoder score": 16.44,
+     "encoder accepts": true
+    },
+    "stomach": {
+     "evidence": "member",
+     "encoder score": 16.672,
+     "encoder accepts": true
+    },
+    "brain": {
+     "evidence": "known",
+     "encoder score": 12.632,
+     "encoder accepts": true
+    },
+    "pancreas": {
+     "evidence": "member",
+     "encoder score": 16.701,
+     "encoder accepts": true
+    },
+    "spleen": {
+     "evidence": "known",
+     "encoder score": 16.652,
+     "encoder accepts": true
+    },
+    "bladder": {
+     "evidence": "known",
+     "encoder score": 12.385,
+     "encoder accepts": true
+    },
+    "small intestine": {
+     "evidence": "member",
+     "encoder score": 17.897,
+     "encoder accepts": true
+    },
+    "gallbladder": {
+     "evidence": "known",
+     "encoder score": 16.156,
+     "encoder accepts": true
+    },
+    "colon": {
+     "evidence": "member",
+     "encoder score": 14.329,
+     "encoder accepts": true
+    },
+    "uterus": {
+     "evidence": "member",
+     "encoder score": 15.966,
+     "encoder accepts": true
+    },
+    "esophagus": {
+     "evidence": "known",
+     "encoder score": 16.898,
+     "encoder accepts": true
+    },
+    "thyroid": {
+     "evidence": "member",
+     "encoder score": 18.827,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L10",
+   "split": "train",
+   "names": {
+    "brindle": {
+     "evidence": "written",
+     "encoder score": 12.712,
+     "encoder accepts": true
+    },
+    "merle": {
+     "evidence": "known",
+     "encoder score": 5.845,
+     "encoder accepts": true
+    },
+    "sable": {
+     "evidence": "known",
+     "encoder score": 9.453,
+     "encoder accepts": true
+    },
+    "harlequin": {
+     "evidence": "known",
+     "encoder score": 10.219,
+     "encoder accepts": true
+    },
+    "tricolor": {
+     "evidence": "member",
+     "encoder score": 7.122,
+     "encoder accepts": true
+    },
+    "spotted": {
+     "evidence": "written",
+     "encoder score": 6.436,
+     "encoder accepts": true
+    },
+    "saddle": {
+     "evidence": "known",
+     "encoder score": 11.965,
+     "encoder accepts": true
+    },
+    "black and tan": {
+     "evidence": "known",
+     "encoder score": 6.247,
+     "encoder accepts": true
+    },
+    "piebald": {
+     "evidence": "written",
+     "encoder score": 10.463,
+     "encoder accepts": true
+    },
+    "tuxedo": {
+     "evidence": "known",
+     "encoder score": 10.317,
+     "encoder accepts": true
+    },
+    "roan": {
+     "evidence": "known",
+     "encoder score": 9.011,
+     "encoder accepts": true
+    },
+    "ticked": {
+     "evidence": "written",
+     "encoder score": 8.765,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L11",
+   "split": "far",
+   "names": {
+    "spotlight": {
+     "evidence": "known",
+     "encoder score": 16.368,
+     "encoder accepts": true
+    },
+    "par can": {
+     "evidence": "written",
+     "encoder score": 6.936,
+     "encoder accepts": true
+    },
+    "strobe light": {
+     "evidence": "known",
+     "encoder score": 9.48,
+     "encoder accepts": true
+    },
+    "fog machine": {
+     "evidence": "written",
+     "encoder score": 6.483,
+     "encoder accepts": true
+    },
+    "gobo projector": {
+     "evidence": "written",
+     "encoder score": 5.73,
+     "encoder accepts": true
+    },
+    "fresnel": {
+     "evidence": "known",
+     "encoder score": 10.51,
+     "encoder accepts": true
+    },
+    "moving head": {
+     "evidence": "written",
+     "encoder score": 5.929,
+     "encoder accepts": true
+    },
+    "snow machine": {
+     "evidence": "written",
+     "encoder score": 2.375,
+     "encoder accepts": true
+    },
+    "footlights": {
+     "evidence": "member",
+     "encoder score": 13.444,
+     "encoder accepts": true
+    },
+    "black light": {
+     "evidence": "written",
+     "encoder score": 8.807,
+     "encoder accepts": true
+    },
+    "confetti cannon": {
+     "evidence": "written",
+     "encoder score": 8.698,
+     "encoder accepts": true
+    },
+    "bubble machine": {
+     "evidence": "written",
+     "encoder score": 6.084,
+     "encoder accepts": true
+    },
+    "flame projector": {
+     "evidence": "written",
+     "encoder score": 6.062,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L12",
+   "split": "train",
+   "names": {
+    "push-up": {
+     "evidence": "member",
+     "encoder score": 13.359,
+     "encoder accepts": true
+    },
+    "squat": {
+     "evidence": "member",
+     "encoder score": 9.505,
+     "encoder accepts": true
+    },
+    "deadlift": {
+     "evidence": "written",
+     "encoder score": 10.803,
+     "encoder accepts": true
+    },
+    "bench press": {
+     "evidence": "member",
+     "encoder score": 10.626,
+     "encoder accepts": true
+    },
+    "pull-up": {
+     "evidence": "member",
+     "encoder score": 9.834,
+     "encoder accepts": true
+    },
+    "plank": {
+     "evidence": "known",
+     "encoder score": 10.514,
+     "encoder accepts": true
+    },
+    "lunge": {
+     "evidence": "known",
+     "encoder score": 8.158,
+     "encoder accepts": true
+    },
+    "kettlebell swing": {
+     "evidence": "written",
+     "encoder score": 12.443,
+     "encoder accepts": true
+    },
+    "burpee": {
+     "evidence": "written",
+     "encoder score": 11.258,
+     "encoder accepts": true
+    },
+    "bicep curl": {
+     "evidence": "written",
+     "encoder score": 11.403,
+     "encoder accepts": true
+    },
+    "crunch": {
+     "evidence": "known",
+     "encoder score": 8.953,
+     "encoder accepts": true
+    },
+    "leg press": {
+     "evidence": "written",
+     "encoder score": 10.073,
+     "encoder accepts": true
+    },
+    "dip": {
+     "evidence": "member",
+     "encoder score": 2.977,
+     "encoder accepts": true
+    },
+    "rowing machine": {
+     "evidence": "written",
+     "encoder score": 8.931,
+     "encoder accepts": true
+    },
+    "shoulder press": {
+     "evidence": "written",
+     "encoder score": 10.697,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L13",
+   "split": "train",
+   "names": {
+    "hot stone massage": {
+     "evidence": "written",
+     "encoder score": 12.603,
+     "encoder accepts": true
+    },
+    "thai massage": {
+     "evidence": "written",
+     "encoder score": 12.197,
+     "encoder accepts": true
+    },
+    "facial mask": {
+     "evidence": "written",
+     "encoder score": 16.534,
+     "encoder accepts": true
+    },
+    "mud bath": {
+     "evidence": "known",
+     "encoder score": 13.946,
+     "encoder accepts": true
+    },
+    "sauna": {
+     "evidence": "known",
+     "encoder score": 12.847,
+     "encoder accepts": true
+    },
+    "cupping": {
+     "evidence": "member",
+     "encoder score": 9.208,
+     "encoder accepts": true
+    },
+    "foot reflexology": {
+     "evidence": "written",
+     "encoder score": 14.133,
+     "encoder accepts": true
+    },
+    "manicure": {
+     "evidence": "known",
+     "encoder score": 16.962,
+     "encoder accepts": true
+    },
+    "body wrap": {
+     "evidence": "written",
+     "encoder score": 10.571,
+     "encoder accepts": true
+    },
+    "deep tissue massage": {
+     "evidence": "written",
+     "encoder score": 14.453,
+     "encoder accepts": true
+    },
+    "whirlpool bath": {
+     "evidence": "written",
+     "encoder score": 4.827,
+     "encoder accepts": true
+    },
+    "steam bath": {
+     "evidence": "known",
+     "encoder score": 10.408,
+     "encoder accepts": true
+    },
+    "acupuncture": {
+     "evidence": "member",
+     "encoder score": 6.171,
+     "encoder accepts": true
+    },
+    "shiatsu": {
+     "evidence": "member",
+     "encoder score": 10.832,
+     "encoder accepts": true
+    },
+    "chemical peel": {
+     "evidence": "written",
+     "encoder score": 14.026,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L14",
+   "split": "near",
+   "names": {
+    "witch": {
+     "evidence": "known",
+     "encoder score": 2.442,
+     "encoder accepts": true
+    },
+    "wizard": {
+     "evidence": "known",
+     "encoder score": 5.382,
+     "encoder accepts": true
+    },
+    "druid": {
+     "evidence": "known",
+     "encoder score": 9.265,
+     "encoder accepts": true
+    },
+    "shaman": {
+     "evidence": "known",
+     "encoder score": 11.441,
+     "encoder accepts": true
+    },
+    "alchemist": {
+     "evidence": "known",
+     "encoder score": -5.352,
+     "encoder accepts": false
+    },
+    "sorceress": {
+     "evidence": "known",
+     "encoder score": 9.19,
+     "encoder accepts": true
+    },
+    "voodoo priest": {
+     "evidence": "written",
+     "encoder score": 4.294,
+     "encoder accepts": true
+    },
+    "warlock": {
+     "evidence": "known",
+     "encoder score": 0.28,
+     "encoder accepts": true
+    },
+    "fortune teller": {
+     "evidence": "known",
+     "encoder score": -6.46,
+     "encoder accepts": false
+    },
+    "medicine man": {
+     "evidence": "known",
+     "encoder score": 5.3,
+     "encoder accepts": true
+    },
+    "enchantress": {
+     "evidence": "known",
+     "encoder score": 10.898,
+     "encoder accepts": true
+    },
+    "sangoma": {
+     "evidence": "member",
+     "encoder score": 12.057,
+     "encoder accepts": true
+    },
+    "sage": {
+     "evidence": "known",
+     "encoder score": 5.915,
+     "encoder accepts": true
+    },
+    "illusionist": {
+     "evidence": "known",
+     "encoder score": 3.373,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L15",
+   "split": "train",
+   "names": {
+    "cheese fondue": {
+     "evidence": "known",
+     "encoder score": 5.709,
+     "encoder accepts": true
+    },
+    "raclette": {
+     "evidence": "written",
+     "encoder score": 10.671,
+     "encoder accepts": true
+    },
+    "rosti": {
+     "evidence": "written",
+     "encoder score": 5.41,
+     "encoder accepts": true
+    },
+    "tartiflette": {
+     "evidence": "written",
+     "encoder score": 7.893,
+     "encoder accepts": true
+    },
+    "kasespatzle": {
+     "evidence": "written",
+     "encoder score": 3.896,
+     "encoder accepts": true
+    },
+    "alplermagronen": {
+     "evidence": "written",
+     "encoder score": 2.713,
+     "encoder accepts": true
+    },
+    "speckknodel": {
+     "evidence": "written",
+     "encoder score": 2.856,
+     "encoder accepts": true
+    },
+    "polenta": {
+     "evidence": "known",
+     "encoder score": -17.979,
+     "encoder accepts": false
+    },
+    "zuger kirschtorte": {
+     "evidence": "written",
+     "encoder score": 3.784,
+     "encoder accepts": true
+    },
+    "canederli": {
+     "evidence": "written",
+     "encoder score": 8.753,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L16",
+   "split": "train",
+   "names": {
+    "tureen": {
+     "evidence": "member",
+     "encoder score": 16.631,
+     "encoder accepts": true
+    },
+    "gravy boat": {
+     "evidence": "known",
+     "encoder score": 16.947,
+     "encoder accepts": true
+    },
+    "cake stand": {
+     "evidence": "written",
+     "encoder score": 13.326,
+     "encoder accepts": true
+    },
+    "cheese board": {
+     "evidence": "known",
+     "encoder score": 6.859,
+     "encoder accepts": true
+    },
+    "butter dish": {
+     "evidence": "known",
+     "encoder score": 11.677,
+     "encoder accepts": true
+    },
+    "salad bowl": {
+     "evidence": "known",
+     "encoder score": 12.627,
+     "encoder accepts": true
+    },
+    "chafing dish": {
+     "evidence": "known",
+     "encoder score": 6.771,
+     "encoder accepts": true
+    },
+    "lazy susan": {
+     "evidence": "known",
+     "encoder score": 8.635,
+     "encoder accepts": true
+    },
+    "tiered tray": {
+     "evidence": "written",
+     "encoder score": 8.288,
+     "encoder accepts": true
+    },
+    "sugar bowl": {
+     "evidence": "known",
+     "encoder score": 11.288,
+     "encoder accepts": true
+    },
+    "chip and dip platter": {
+     "evidence": "written",
+     "encoder score": 8.019,
+     "encoder accepts": true
+    },
+    "casserole dish": {
+     "evidence": "written",
+     "encoder score": 6.369,
+     "encoder accepts": true
+    },
+    "soup terrine": {
+     "evidence": "written",
+     "encoder score": 0.657,
+     "encoder accepts": true
+    },
+    "bread basket": {
+     "evidence": "known",
+     "encoder score": 11.588,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L17",
+   "split": "train",
+   "names": {
+    "cheeseburger": {
+     "evidence": "member",
+     "encoder score": 10.928,
+     "encoder accepts": true
+    },
+    "chili dog": {
+     "evidence": "member",
+     "encoder score": 7.446,
+     "encoder accepts": true
+    },
+    "veggie burger": {
+     "evidence": "written",
+     "encoder score": 13.417,
+     "encoder accepts": true
+    },
+    "hamburger": {
+     "evidence": "known",
+     "encoder score": 8.105,
+     "encoder accepts": true
+    },
+    "corn dog": {
+     "evidence": "written",
+     "encoder score": 1.829,
+     "encoder accepts": true
+    },
+    "bacon burger": {
+     "evidence": "written",
+     "encoder score": 8.324,
+     "encoder accepts": true
+    },
+    "new york hot dog": {
+     "evidence": "written",
+     "encoder score": 3.153,
+     "encoder accepts": true
+    },
+    "chicken burger": {
+     "evidence": "written",
+     "encoder score": 10.033,
+     "encoder accepts": true
+    },
+    "slider": {
+     "evidence": "known",
+     "encoder score": 5.05,
+     "encoder accepts": true
+    },
+    "patty melt": {
+     "evidence": "written",
+     "encoder score": 6.447,
+     "encoder accepts": true
+    },
+    "sloppy joe": {
+     "evidence": "known",
+     "encoder score": 1.864,
+     "encoder accepts": true
+    },
+    "smash burger": {
+     "evidence": "written",
+     "encoder score": 9.26,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L18",
+   "split": "train",
+   "names": {
+    "round parachute": {
+     "evidence": "written",
+     "encoder score": 1.433,
+     "encoder accepts": true
+    },
+    "ram-air parachute": {
+     "evidence": "written",
+     "encoder score": 9.514,
+     "encoder accepts": true
+    },
+    "wingsuit": {
+     "evidence": "written",
+     "encoder score": 13.28,
+     "encoder accepts": true
+    },
+    "hang glider": {
+     "evidence": "known",
+     "encoder score": 16.427,
+     "encoder accepts": true
+    },
+    "reserve chute": {
+     "evidence": "written",
+     "encoder score": 8.748,
+     "encoder accepts": true
+    },
+    "drogue chute": {
+     "evidence": "known",
+     "encoder score": 11.547,
+     "encoder accepts": true
+    },
+    "altimeter": {
+     "evidence": "known",
+     "encoder score": 8.949,
+     "encoder accepts": true
+    },
+    "jumpsuit": {
+     "evidence": "known",
+     "encoder score": -7.829,
+     "encoder accepts": false
+    },
+    "skydiving helmet": {
+     "evidence": "written",
+     "encoder score": 11.741,
+     "encoder accepts": true
+    },
+    "tandem harness": {
+     "evidence": "written",
+     "encoder score": 12.24,
+     "encoder accepts": true
+    },
+    "kite": {
+     "evidence": "known",
+     "encoder score": 8.129,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L19",
+   "split": "train",
+   "names": {
+    "soybean": {
+     "evidence": "known",
+     "encoder score": 13.845,
+     "encoder accepts": true
+    },
+    "clover": {
+     "evidence": "known",
+     "encoder score": 9.5,
+     "encoder accepts": true
+    },
+    "lupin": {
+     "evidence": "known",
+     "encoder score": 9.815,
+     "encoder accepts": true
+    },
+    "wisteria": {
+     "evidence": "known",
+     "encoder score": 5.711,
+     "encoder accepts": true
+    },
+    "peanut": {
+     "evidence": "known",
+     "encoder score": 3.987,
+     "encoder accepts": true
+    },
+    "lentil": {
+     "evidence": "known",
+     "encoder score": 13.8,
+     "encoder accepts": true
+    },
+    "alfalfa": {
+     "evidence": "known",
+     "encoder score": 15.627,
+     "encoder accepts": true
+    },
+    "sweet pea": {
+     "evidence": "known",
+     "encoder score": 10.166,
+     "encoder accepts": true
+    },
+    "chickpea": {
+     "evidence": "known",
+     "encoder score": 12.593,
+     "encoder accepts": true
+    },
+    "broom": {
+     "evidence": "known",
+     "encoder score": 4.812,
+     "encoder accepts": true
+    },
+    "vetch": {
+     "evidence": "known",
+     "encoder score": 8.978,
+     "encoder accepts": true
+    },
+    "locust tree": {
+     "evidence": "known",
+     "encoder score": 2.143,
+     "encoder accepts": true
+    },
+    "mimosa tree": {
+     "evidence": "written",
+     "encoder score": 4.842,
+     "encoder accepts": true
+    },
+    "licorice": {
+     "evidence": "known",
+     "encoder score": -8.76,
+     "encoder accepts": false
+    },
+    "laburnum": {
+     "evidence": "known",
+     "encoder score": 11.171,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L20",
+   "split": "train",
+   "names": {
+    "sea otter": {
+     "evidence": "known",
+     "encoder score": 5.552,
+     "encoder accepts": true
+    },
+    "giant otter": {
+     "evidence": "written",
+     "encoder score": 10.537,
+     "encoder accepts": true
+    },
+    "river otter": {
+     "evidence": "member",
+     "encoder score": 11.021,
+     "encoder accepts": true
+    },
+    "american mink": {
+     "evidence": "member",
+     "encoder score": 4.542,
+     "encoder accepts": true
+    },
+    "eurasian otter": {
+     "evidence": "member",
+     "encoder score": 11.954,
+     "encoder accepts": true
+    },
+    "marine otter": {
+     "evidence": "written",
+     "encoder score": 5.301,
+     "encoder accepts": true
+    },
+    "african clawless otter": {
+     "evidence": "written",
+     "encoder score": 10.092,
+     "encoder accepts": true
+    },
+    "european mink": {
+     "evidence": "written",
+     "encoder score": 6.063,
+     "encoder accepts": true
+    },
+    "smooth-coated otter": {
+     "evidence": "written",
+     "encoder score": 3.268,
+     "encoder accepts": true
+    },
+    "neotropical otter": {
+     "evidence": "written",
+     "encoder score": 8.395,
+     "encoder accepts": true
+    },
+    "hairy-nosed otter": {
+     "evidence": "written",
+     "encoder score": 6.433,
+     "encoder accepts": true
+    },
+    "southern river otter": {
+     "evidence": "written",
+     "encoder score": 8.673,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L21",
+   "split": "train",
+   "names": {
+    "grand piano": {
+     "evidence": "member",
+     "encoder score": 12.377,
+     "encoder accepts": true
+    },
+    "upright piano": {
+     "evidence": "member",
+     "encoder score": 11.418,
+     "encoder accepts": true
+    },
+    "harpsichord": {
+     "evidence": "member",
+     "encoder score": 18.334,
+     "encoder accepts": true
+    },
+    "pipe organ": {
+     "evidence": "member",
+     "encoder score": 10.705,
+     "encoder accepts": true
+    },
+    "synthesizer": {
+     "evidence": "member",
+     "encoder score": 0.911,
+     "encoder accepts": true
+    },
+    "accordion": {
+     "evidence": "member",
+     "encoder score": 16.386,
+     "encoder accepts": true
+    },
+    "clavichord": {
+     "evidence": "member",
+     "encoder score": 18.439,
+     "encoder accepts": true
+    },
+    "celesta": {
+     "evidence": "member",
+     "encoder score": 18.059,
+     "encoder accepts": true
+    },
+    "hammond organ": {
+     "evidence": "member",
+     "encoder score": 11.912,
+     "encoder accepts": true
+    },
+    "melodica": {
+     "evidence": "written",
+     "encoder score": 11.03,
+     "encoder accepts": true
+    },
+    "electric piano": {
+     "evidence": "written",
+     "encoder score": 11.428,
+     "encoder accepts": true
+    },
+    "harmonium": {
+     "evidence": "member",
+     "encoder score": 14.357,
+     "encoder accepts": true
+    },
+    "keytar": {
+     "evidence": "written",
+     "encoder score": 7.112,
+     "encoder accepts": true
+    },
+    "virginal": {
+     "evidence": "member",
+     "encoder score": 14.052,
+     "encoder accepts": true
+    },
+    "toy piano": {
+     "evidence": "written",
+     "encoder score": 7.759,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L22",
+   "split": "train",
+   "names": {
+    "manta ray": {
+     "evidence": "member",
+     "encoder score": 8.509,
+     "encoder accepts": true
+    },
+    "stingray": {
+     "evidence": "member",
+     "encoder score": 11.223,
+     "encoder accepts": true
+    },
+    "eagle ray": {
+     "evidence": "member",
+     "encoder score": 8.907,
+     "encoder accepts": true
+    },
+    "electric ray": {
+     "evidence": "member",
+     "encoder score": 11.215,
+     "encoder accepts": true
+    },
+    "sawfish": {
+     "evidence": "member",
+     "encoder score": 4.849,
+     "encoder accepts": true
+    },
+    "thornback ray": {
+     "evidence": "written",
+     "encoder score": 13.318,
+     "encoder accepts": true
+    },
+    "cownose ray": {
+     "evidence": "member",
+     "encoder score": 14.125,
+     "encoder accepts": true
+    },
+    "guitarfish": {
+     "evidence": "member",
+     "encoder score": 3.388,
+     "encoder accepts": true
+    },
+    "blue-spotted stingray": {
+     "evidence": "written",
+     "encoder score": 14.174,
+     "encoder accepts": true
+    },
+    "devil ray": {
+     "evidence": "member",
+     "encoder score": 7.397,
+     "encoder accepts": true
+    },
+    "common skate": {
+     "evidence": "written",
+     "encoder score": 6.45,
+     "encoder accepts": true
+    },
+    "butterfly ray": {
+     "evidence": "member",
+     "encoder score": 12.049,
+     "encoder accepts": true
+    },
+    "round ray": {
+     "evidence": "written",
+     "encoder score": 8.077,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L23",
+   "split": "train",
+   "names": {
+    "queen conch": {
+     "evidence": "written",
+     "encoder score": 13.831,
+     "encoder accepts": true
+    },
+    "common periwinkle": {
+     "evidence": "written",
+     "encoder score": 7.104,
+     "encoder accepts": true
+    },
+    "triton's trumpet": {
+     "evidence": "written",
+     "encoder score": 6.297,
+     "encoder accepts": true
+    },
+    "money cowrie": {
+     "evidence": "known",
+     "encoder score": 10.054,
+     "encoder accepts": true
+    },
+    "tiger cowrie": {
+     "evidence": "known",
+     "encoder score": 15.523,
+     "encoder accepts": true
+    },
+    "whelk": {
+     "evidence": "known",
+     "encoder score": -1.246,
+     "encoder accepts": false
+    },
+    "common limpet": {
+     "evidence": "known",
+     "encoder score": -8.812,
+     "encoder accepts": false
+    },
+    "textile cone": {
+     "evidence": "written",
+     "encoder score": 5.554,
+     "encoder accepts": true
+    },
+    "murex": {
+     "evidence": "written",
+     "encoder score": 4.972,
+     "encoder accepts": true
+    },
+    "violet sea snail": {
+     "evidence": "written",
+     "encoder score": 1.73,
+     "encoder accepts": true
+    },
+    "auger": {
+     "evidence": "known",
+     "encoder score": 1.084,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L24",
+   "split": "near",
+   "names": {
+    "leather belt": {
+     "evidence": "written",
+     "encoder score": 7.637,
+     "encoder accepts": true
+    },
+    "obi": {
+     "evidence": "known",
+     "encoder score": 13.551,
+     "encoder accepts": true
+    },
+    "cummerbund": {
+     "evidence": "known",
+     "encoder score": 13.295,
+     "encoder accepts": true
+    },
+    "suspenders": {
+     "evidence": "known",
+     "encoder score": 7.817,
+     "encoder accepts": true
+    },
+    "garter": {
+     "evidence": "known",
+     "encoder score": 8.885,
+     "encoder accepts": true
+    },
+    "tool belt": {
+     "evidence": "written",
+     "encoder score": 6.845,
+     "encoder accepts": true
+    },
+    "utility belt": {
+     "evidence": "written",
+     "encoder score": 12.245,
+     "encoder accepts": true
+    },
+    "karate belt": {
+     "evidence": "written",
+     "encoder score": 7.989,
+     "encoder accepts": true
+    },
+    "weightlifting belt": {
+     "evidence": "written",
+     "encoder score": 10.595,
+     "encoder accepts": true
+    },
+    "webbing belt": {
+     "evidence": "written",
+     "encoder score": 7.285,
+     "encoder accepts": true
+    },
+    "champion belt": {
+     "evidence": "written",
+     "encoder score": 5.293,
+     "encoder accepts": true
+    },
+    "sash": {
+     "evidence": "known",
+     "encoder score": 9.036,
+     "encoder accepts": true
+    },
+    "cartridge belt": {
+     "evidence": "member",
+     "encoder score": 6.912,
+     "encoder accepts": true
+    },
+    "seat belt": {
+     "evidence": "member",
+     "encoder score": 12.963,
+     "encoder accepts": true
+    },
+    "sam browne belt": {
+     "evidence": "member",
+     "encoder score": 8.051,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L25",
+   "split": "train",
+   "names": {
+    "acne": {
+     "evidence": "member",
+     "encoder score": 11.471,
+     "encoder accepts": true
+    },
+    "eczema": {
+     "evidence": "member",
+     "encoder score": -1.203,
+     "encoder accepts": false
+    },
+    "psoriasis": {
+     "evidence": "member",
+     "encoder score": 12.305,
+     "encoder accepts": true
+    },
+    "freckles": {
+     "evidence": "known",
+     "encoder score": 6.205,
+     "encoder accepts": true
+    },
+    "vitiligo": {
+     "evidence": "member",
+     "encoder score": 15.637,
+     "encoder accepts": true
+    },
+    "wart": {
+     "evidence": "member",
+     "encoder score": 10.145,
+     "encoder accepts": true
+    },
+    "hives": {
+     "evidence": "member",
+     "encoder score": 8.666,
+     "encoder accepts": true
+    },
+    "birthmark": {
+     "evidence": "known",
+     "encoder score": 6.219,
+     "encoder accepts": true
+    },
+    "blister": {
+     "evidence": "known",
+     "encoder score": 3.549,
+     "encoder accepts": true
+    },
+    "sunburn": {
+     "evidence": "member",
+     "encoder score": 17.015,
+     "encoder accepts": true
+    },
+    "ringworm": {
+     "evidence": "known",
+     "encoder score": 0.556,
+     "encoder accepts": true
+    },
+    "mole": {
+     "evidence": "known",
+     "encoder score": 0.349,
+     "encoder accepts": true
+    },
+    "rosacea": {
+     "evidence": "member",
+     "encoder score": 10.72,
+     "encoder accepts": true
+    },
+    "scar": {
+     "evidence": "known",
+     "encoder score": 1.436,
+     "encoder accepts": true
+    },
+    "dandruff": {
+     "evidence": "member",
+     "encoder score": 12.475,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L26",
+   "split": "train",
+   "names": {
+    "dinner fork": {
+     "evidence": "written",
+     "encoder score": 12.153,
+     "encoder accepts": true
+    },
+    "dessert fork": {
+     "evidence": "written",
+     "encoder score": 11.153,
+     "encoder accepts": true
+    },
+    "fondue fork": {
+     "evidence": "written",
+     "encoder score": 9.2,
+     "encoder accepts": true
+    },
+    "carving fork": {
+     "evidence": "member",
+     "encoder score": 10.609,
+     "encoder accepts": true
+    },
+    "chopsticks": {
+     "evidence": "known",
+     "encoder score": 2.137,
+     "encoder accepts": true
+    },
+    "spork": {
+     "evidence": "known",
+     "encoder score": -0.512,
+     "encoder accepts": false
+    },
+    "oyster fork": {
+     "evidence": "written",
+     "encoder score": 12.412,
+     "encoder accepts": true
+    },
+    "pickle fork": {
+     "evidence": "written",
+     "encoder score": 7.64,
+     "encoder accepts": true
+    },
+    "corn holder": {
+     "evidence": "written",
+     "encoder score": 2.6,
+     "encoder accepts": true
+    },
+    "salad fork": {
+     "evidence": "member",
+     "encoder score": 12.613,
+     "encoder accepts": true
+    },
+    "snail tongs": {
+     "evidence": "written",
+     "encoder score": 3.424,
+     "encoder accepts": true
+    },
+    "cocktail fork": {
+     "evidence": "written",
+     "encoder score": 10.088,
+     "encoder accepts": true
+    },
+    "lobster pick": {
+     "evidence": "written",
+     "encoder score": 6.844,
+     "encoder accepts": true
+    },
+    "toasting fork": {
+     "evidence": "member",
+     "encoder score": 5.595,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L27",
+   "split": "train",
+   "names": {
+    "spiral galaxy": {
+     "evidence": "member",
+     "encoder score": 11.442,
+     "encoder accepts": true
+    },
+    "elliptical galaxy": {
+     "evidence": "written",
+     "encoder score": 13.399,
+     "encoder accepts": true
+    },
+    "barred spiral": {
+     "evidence": "written",
+     "encoder score": 8.451,
+     "encoder accepts": true
+    },
+    "irregular galaxy": {
+     "evidence": "written",
+     "encoder score": 8.639,
+     "encoder accepts": true
+    },
+    "lenticular galaxy": {
+     "evidence": "written",
+     "encoder score": 11.701,
+     "encoder accepts": true
+    },
+    "ring galaxy": {
+     "evidence": "written",
+     "encoder score": 9.082,
+     "encoder accepts": true
+    },
+    "dwarf galaxy": {
+     "evidence": "written",
+     "encoder score": 11.229,
+     "encoder accepts": true
+    },
+    "starburst galaxy": {
+     "evidence": "written",
+     "encoder score": 8.972,
+     "encoder accepts": true
+    },
+    "seyfert galaxy": {
+     "evidence": "written",
+     "encoder score": 11.54,
+     "encoder accepts": true
+    },
+    "radio galaxy": {
+     "evidence": "written",
+     "encoder score": 5.057,
+     "encoder accepts": true
+    },
+    "grand design spiral": {
+     "evidence": "written",
+     "encoder score": 10.028,
+     "encoder accepts": true
+    },
+    "ultra-diffuse galaxy": {
+     "evidence": "written",
+     "encoder score": 8.739,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L28",
+   "split": "far",
+   "names": {
+    "smoke alarm": {
+     "evidence": "known",
+     "encoder score": 18.547,
+     "encoder accepts": true
+    },
+    "fire alarm bell": {
+     "evidence": "written",
+     "encoder score": 11.275,
+     "encoder accepts": true
+    },
+    "fire door": {
+     "evidence": "known",
+     "encoder score": 15.929,
+     "encoder accepts": true
+    },
+    "emergency exit sign": {
+     "evidence": "written",
+     "encoder score": 14.346,
+     "encoder accepts": true
+    },
+    "heat detector": {
+     "evidence": "written",
+     "encoder score": 13.955,
+     "encoder accepts": true
+    },
+    "sprinkler system": {
+     "evidence": "known",
+     "encoder score": 12.589,
+     "encoder accepts": true
+    },
+    "escape ladder": {
+     "evidence": "written",
+     "encoder score": 15.725,
+     "encoder accepts": true
+    },
+    "pull station": {
+     "evidence": "written",
+     "encoder score": 10.3,
+     "encoder accepts": true
+    },
+    "fire curtain": {
+     "evidence": "written",
+     "encoder score": 14.524,
+     "encoder accepts": true
+    },
+    "strobe light": {
+     "evidence": "known",
+     "encoder score": -5.337,
+     "encoder accepts": false
+    },
+    "foam extinguisher": {
+     "evidence": "written",
+     "encoder score": 13.973,
+     "encoder accepts": true
+    },
+    "sand bucket": {
+     "evidence": "written",
+     "encoder score": 15.861,
+     "encoder accepts": true
+    },
+    "water mist nozzle": {
+     "evidence": "written",
+     "encoder score": 14.158,
+     "encoder accepts": true
+    },
+    "dry riser": {
+     "evidence": "written",
+     "encoder score": 14.577,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L29",
+   "split": "near",
+   "names": {
+    "cameo": {
+     "evidence": "known",
+     "encoder score": -5.479,
+     "encoder accepts": false
+    },
+    "safety pin": {
+     "evidence": "member",
+     "encoder score": 1.49,
+     "encoder accepts": true
+    },
+    "stick pin": {
+     "evidence": "member",
+     "encoder score": 2.429,
+     "encoder accepts": true
+    },
+    "lapel pin": {
+     "evidence": "written",
+     "encoder score": 6.647,
+     "encoder accepts": true
+    },
+    "penannular brooch": {
+     "evidence": "written",
+     "encoder score": 7.165,
+     "encoder accepts": true
+    },
+    "hatpin": {
+     "evidence": "member",
+     "encoder score": 7.154,
+     "encoder accepts": true
+    },
+    "enamel pin": {
+     "evidence": "written",
+     "encoder score": 4.407,
+     "encoder accepts": true
+    },
+    "fibula": {
+     "evidence": "known",
+     "encoder score": 1.739,
+     "encoder accepts": true
+    },
+    "corsage pin": {
+     "evidence": "written",
+     "encoder score": 4.099,
+     "encoder accepts": true
+    },
+    "kilt pin": {
+     "evidence": "written",
+     "encoder score": 6.154,
+     "encoder accepts": true
+    },
+    "bar brooch": {
+     "evidence": "written",
+     "encoder score": 6.467,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L30",
+   "split": "far",
+   "names": {
+    "royal crown": {
+     "evidence": "written",
+     "encoder score": 5.774,
+     "encoder accepts": true
+    },
+    "ducal coronet": {
+     "evidence": "written",
+     "encoder score": 9.001,
+     "encoder accepts": true
+    },
+    "mural crown": {
+     "evidence": "written",
+     "encoder score": 1.015,
+     "encoder accepts": true
+    },
+    "papal tiara": {
+     "evidence": "written",
+     "encoder score": 7.532,
+     "encoder accepts": true
+    },
+    "laurel crown": {
+     "evidence": "written",
+     "encoder score": 6.851,
+     "encoder accepts": true
+    },
+    "baron's coronet": {
+     "evidence": "written",
+     "encoder score": 6.347,
+     "encoder accepts": true
+    },
+    "imperial crown": {
+     "evidence": "written",
+     "encoder score": 7.209,
+     "encoder accepts": true
+    },
+    "naval crown": {
+     "evidence": "written",
+     "encoder score": 0.528,
+     "encoder accepts": true
+    },
+    "crown of thorns": {
+     "evidence": "member",
+     "encoder score": 3.145,
+     "encoder accepts": true
+    },
+    "earl's coronet": {
+     "evidence": "written",
+     "encoder score": 4.06,
+     "encoder accepts": true
+    },
+    "radiant crown": {
+     "evidence": "written",
+     "encoder score": 0.96,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L31",
+   "split": "train",
+   "names": {
+    "watercolor": {
+     "evidence": "member",
+     "encoder score": 13.742,
+     "encoder accepts": true
+    },
+    "oil painting": {
+     "evidence": "member",
+     "encoder score": 10.48,
+     "encoder accepts": true
+    },
+    "fresco": {
+     "evidence": "member",
+     "encoder score": 12.854,
+     "encoder accepts": true
+    },
+    "tempera": {
+     "evidence": "known",
+     "encoder score": 14.588,
+     "encoder accepts": true
+    },
+    "gouache": {
+     "evidence": "member",
+     "encoder score": 13.062,
+     "encoder accepts": true
+    },
+    "encaustic": {
+     "evidence": "known",
+     "encoder score": 15.73,
+     "encoder accepts": true
+    },
+    "ink wash": {
+     "evidence": "written",
+     "encoder score": 11.374,
+     "encoder accepts": true
+    },
+    "acrylic pour": {
+     "evidence": "written",
+     "encoder score": 11.678,
+     "encoder accepts": true
+    },
+    "impasto": {
+     "evidence": "member",
+     "encoder score": 14.841,
+     "encoder accepts": true
+    },
+    "glazing": {
+     "evidence": "written",
+     "encoder score": 12.124,
+     "encoder accepts": true
+    },
+    "sgraffito": {
+     "evidence": "known",
+     "encoder score": 13.757,
+     "encoder accepts": true
+    },
+    "palette knife painting": {
+     "evidence": "written",
+     "encoder score": 12.031,
+     "encoder accepts": true
+    },
+    "airbrush": {
+     "evidence": "known",
+     "encoder score": 9.604,
+     "encoder accepts": true
+    },
+    "spray paint stencil": {
+     "evidence": "written",
+     "encoder score": 7.206,
+     "encoder accepts": true
+    },
+    "grisaille": {
+     "evidence": "known",
+     "encoder score": 14.171,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L32",
+   "split": "near",
+   "names": {
+    "single malt scotch": {
+     "evidence": "written",
+     "encoder score": 6.497,
+     "encoder accepts": true
+    },
+    "bourbon": {
+     "evidence": "member",
+     "encoder score": 11.668,
+     "encoder accepts": true
+    },
+    "cognac": {
+     "evidence": "member",
+     "encoder score": 15.168,
+     "encoder accepts": true
+    },
+    "irish whiskey": {
+     "evidence": "member",
+     "encoder score": 6.047,
+     "encoder accepts": true
+    },
+    "rye whiskey": {
+     "evidence": "member",
+     "encoder score": 5.036,
+     "encoder accepts": true
+    },
+    "armagnac": {
+     "evidence": "member",
+     "encoder score": 14.984,
+     "encoder accepts": true
+    },
+    "calvados": {
+     "evidence": "member",
+     "encoder score": 12.431,
+     "encoder accepts": true
+    },
+    "japanese whisky": {
+     "evidence": "written",
+     "encoder score": 2.756,
+     "encoder accepts": true
+    },
+    "tennessee whiskey": {
+     "evidence": "written",
+     "encoder score": 9.813,
+     "encoder accepts": true
+    },
+    "grappa": {
+     "evidence": "member",
+     "encoder score": 3.688,
+     "encoder accepts": true
+    },
+    "pisco": {
+     "evidence": "written",
+     "encoder score": 7.548,
+     "encoder accepts": true
+    },
+    "blended scotch": {
+     "evidence": "written",
+     "encoder score": 1.45,
+     "encoder accepts": true
+    },
+    "slivovitz": {
+     "evidence": "member",
+     "encoder score": 10.258,
+     "encoder accepts": true
+    },
+    "kirsch": {
+     "evidence": "member",
+     "encoder score": 1.586,
+     "encoder accepts": true
+    },
+    "canadian whisky": {
+     "evidence": "written",
+     "encoder score": 8.217,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L33",
+   "split": "train",
+   "names": {
+    "berkshire": {
+     "evidence": "known",
+     "encoder score": 16.194,
+     "encoder accepts": true
+    },
+    "duroc": {
+     "evidence": "written",
+     "encoder score": 17.025,
+     "encoder accepts": true
+    },
+    "tamworth": {
+     "evidence": "written",
+     "encoder score": 18.358,
+     "encoder accepts": true
+    },
+    "hampshire": {
+     "evidence": "known",
+     "encoder score": 11.537,
+     "encoder accepts": true
+    },
+    "large white": {
+     "evidence": "known",
+     "encoder score": 9.824,
+     "encoder accepts": true
+    },
+    "landrace": {
+     "evidence": "written",
+     "encoder score": 10.664,
+     "encoder accepts": true
+    },
+    "mangalica": {
+     "evidence": "written",
+     "encoder score": 17.554,
+     "encoder accepts": true
+    },
+    "gloucestershire old spots": {
+     "evidence": "written",
+     "encoder score": 15.342,
+     "encoder accepts": true
+    },
+    "meishan": {
+     "evidence": "written",
+     "encoder score": 13.923,
+     "encoder accepts": true
+    },
+    "iberian pig": {
+     "evidence": "written",
+     "encoder score": 14.053,
+     "encoder accepts": true
+    },
+    "pietrain": {
+     "evidence": "written",
+     "encoder score": 18.1,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L34",
+   "split": "train",
+   "names": {
+    "question mark": {
+     "evidence": "member",
+     "encoder score": 13.803,
+     "encoder accepts": true
+    },
+    "exclamation mark": {
+     "evidence": "member",
+     "encoder score": 13.474,
+     "encoder accepts": true
+    },
+    "comma": {
+     "evidence": "member",
+     "encoder score": 14.819,
+     "encoder accepts": true
+    },
+    "semicolon": {
+     "evidence": "member",
+     "encoder score": 12.464,
+     "encoder accepts": true
+    },
+    "ampersand": {
+     "evidence": "member",
+     "encoder score": 8.72,
+     "encoder accepts": true
+    },
+    "asterisk": {
+     "evidence": "member",
+     "encoder score": 7.79,
+     "encoder accepts": true
+    },
+    "hashtag": {
+     "evidence": "written",
+     "encoder score": 5.878,
+     "encoder accepts": true
+    },
+    "quotation mark": {
+     "evidence": "member",
+     "encoder score": 12.601,
+     "encoder accepts": true
+    },
+    "at sign": {
+     "evidence": "written",
+     "encoder score": 6.985,
+     "encoder accepts": true
+    },
+    "ellipsis": {
+     "evidence": "known",
+     "encoder score": 13.12,
+     "encoder accepts": true
+    },
+    "colon": {
+     "evidence": "member",
+     "encoder score": 14.035,
+     "encoder accepts": true
+    },
+    "apostrophe": {
+     "evidence": "member",
+     "encoder score": 14.011,
+     "encoder accepts": true
+    },
+    "percent sign": {
+     "evidence": "member",
+     "encoder score": 12.721,
+     "encoder accepts": true
+    },
+    "period": {
+     "evidence": "member",
+     "encoder score": 13.642,
+     "encoder accepts": true
+    },
+    "slash": {
+     "evidence": "member",
+     "encoder score": 10.154,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L35",
+   "split": "train",
+   "names": {
+    "billiards": {
+     "evidence": "member",
+     "encoder score": 7.171,
+     "encoder accepts": true
+    },
+    "foosball": {
+     "evidence": "written",
+     "encoder score": 10.512,
+     "encoder accepts": true
+    },
+    "air hockey": {
+     "evidence": "written",
+     "encoder score": 15.987,
+     "encoder accepts": true
+    },
+    "ping pong": {
+     "evidence": "member",
+     "encoder score": -4.48,
+     "encoder accepts": false
+    },
+    "darts": {
+     "evidence": "known",
+     "encoder score": 9.589,
+     "encoder accepts": true
+    },
+    "snooker": {
+     "evidence": "member",
+     "encoder score": 11.211,
+     "encoder accepts": true
+    },
+    "pinball": {
+     "evidence": "known",
+     "encoder score": 9.317,
+     "encoder accepts": true
+    },
+    "shuffleboard": {
+     "evidence": "known",
+     "encoder score": 15.279,
+     "encoder accepts": true
+    },
+    "craps": {
+     "evidence": "known",
+     "encoder score": 13.447,
+     "encoder accepts": true
+    },
+    "roulette": {
+     "evidence": "known",
+     "encoder score": 13.963,
+     "encoder accepts": true
+    },
+    "bagatelle": {
+     "evidence": "member",
+     "encoder score": 13.674,
+     "encoder accepts": true
+    },
+    "carrom": {
+     "evidence": "written",
+     "encoder score": 10.675,
+     "encoder accepts": true
+    },
+    "slot machine": {
+     "evidence": "known",
+     "encoder score": 9.52,
+     "encoder accepts": true
+    },
+    "jenga": {
+     "evidence": "written",
+     "encoder score": 9.627,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L36",
+   "split": "train",
+   "names": {
+    "blt": {
+     "evidence": "member",
+     "encoder score": 9.523,
+     "encoder accepts": true
+    },
+    "reuben": {
+     "evidence": "member",
+     "encoder score": 13.313,
+     "encoder accepts": true
+    },
+    "croque monsieur": {
+     "evidence": "written",
+     "encoder score": 11.961,
+     "encoder accepts": true
+    },
+    "banh mi": {
+     "evidence": "written",
+     "encoder score": 2.714,
+     "encoder accepts": true
+    },
+    "panini": {
+     "evidence": "known",
+     "encoder score": 13.125,
+     "encoder accepts": true
+    },
+    "grilled cheese": {
+     "evidence": "written",
+     "encoder score": 15.316,
+     "encoder accepts": true
+    },
+    "cubano": {
+     "evidence": "written",
+     "encoder score": 11.678,
+     "encoder accepts": true
+    },
+    "submarine": {
+     "evidence": "member",
+     "encoder score": 8.664,
+     "encoder accepts": true
+    },
+    "muffuletta": {
+     "evidence": "written",
+     "encoder score": 10.341,
+     "encoder accepts": true
+    },
+    "pastrami on rye": {
+     "evidence": "written",
+     "encoder score": 8.278,
+     "encoder accepts": true
+    },
+    "monte cristo": {
+     "evidence": "written",
+     "encoder score": 10.927,
+     "encoder accepts": true
+    },
+    "po' boy": {
+     "evidence": "written",
+     "encoder score": 9.395,
+     "encoder accepts": true
+    },
+    "french dip": {
+     "evidence": "written",
+     "encoder score": 13.999,
+     "encoder accepts": true
+    },
+    "cucumber sandwich": {
+     "evidence": "written",
+     "encoder score": 10.111,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L37",
+   "split": "train",
+   "names": {
+    "geode": {
+     "evidence": "known",
+     "encoder score": 14.188,
+     "encoder accepts": true
+    },
+    "quartz cluster": {
+     "evidence": "written",
+     "encoder score": 7.974,
+     "encoder accepts": true
+    },
+    "salt crystal": {
+     "evidence": "written",
+     "encoder score": 4.402,
+     "encoder accepts": true
+    },
+    "bismuth crystal": {
+     "evidence": "written",
+     "encoder score": 7.741,
+     "encoder accepts": true
+    },
+    "snowflake": {
+     "evidence": "member",
+     "encoder score": -3.518,
+     "encoder accepts": false
+    },
+    "selenite blade": {
+     "evidence": "written",
+     "encoder score": 7.493,
+     "encoder accepts": true
+    },
+    "pyrite cube": {
+     "evidence": "written",
+     "encoder score": 1.62,
+     "encoder accepts": true
+    },
+    "frost flower": {
+     "evidence": "written",
+     "encoder score": 2.115,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L38",
+   "split": "train",
+   "names": {
+    "thomson's gazelle": {
+     "evidence": "member",
+     "encoder score": 13.189,
+     "encoder accepts": true
+    },
+    "impala": {
+     "evidence": "member",
+     "encoder score": 7.833,
+     "encoder accepts": true
+    },
+    "springbok": {
+     "evidence": "member",
+     "encoder score": 11.281,
+     "encoder accepts": true
+    },
+    "gerenuk": {
+     "evidence": "member",
+     "encoder score": 2.567,
+     "encoder accepts": true
+    },
+    "dik-dik": {
+     "evidence": "member",
+     "encoder score": 8.229,
+     "encoder accepts": true
+    },
+    "steenbok": {
+     "evidence": "member",
+     "encoder score": 6.743,
+     "encoder accepts": true
+    },
+    "blackbuck": {
+     "evidence": "member",
+     "encoder score": 10.396,
+     "encoder accepts": true
+    },
+    "dorcas gazelle": {
+     "evidence": "written",
+     "encoder score": 11.779,
+     "encoder accepts": true
+    },
+    "goitered gazelle": {
+     "evidence": "written",
+     "encoder score": 8.669,
+     "encoder accepts": true
+    },
+    "oribi": {
+     "evidence": "written",
+     "encoder score": 15.484,
+     "encoder accepts": true
+    },
+    "grant's gazelle": {
+     "evidence": "written",
+     "encoder score": 13.845,
+     "encoder accepts": true
+    },
+    "dama gazelle": {
+     "evidence": "written",
+     "encoder score": 9.183,
+     "encoder accepts": true
+    },
+    "suni": {
+     "evidence": "written",
+     "encoder score": 15.609,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L39",
+   "split": "train",
+   "names": {
+    "triceratops": {
+     "evidence": "member",
+     "encoder score": 14.207,
+     "encoder accepts": true
+    },
+    "ankylosaurus": {
+     "evidence": "member",
+     "encoder score": 17.726,
+     "encoder accepts": true
+    },
+    "stegosaurus": {
+     "evidence": "member",
+     "encoder score": 14.894,
+     "encoder accepts": true
+    },
+    "styracosaurus": {
+     "evidence": "member",
+     "encoder score": 12.893,
+     "encoder accepts": true
+    },
+    "protoceratops": {
+     "evidence": "member",
+     "encoder score": 9.996,
+     "encoder accepts": true
+    },
+    "pachyrhinosaurus": {
+     "evidence": "written",
+     "encoder score": 12.274,
+     "encoder accepts": true
+    },
+    "euoplocephalus": {
+     "evidence": "written",
+     "encoder score": 11.326,
+     "encoder accepts": true
+    },
+    "kentrosaurus": {
+     "evidence": "written",
+     "encoder score": 6.917,
+     "encoder accepts": true
+    },
+    "centrosaurus": {
+     "evidence": "written",
+     "encoder score": 14.373,
+     "encoder accepts": true
+    },
+    "psittacosaurus": {
+     "evidence": "member",
+     "encoder score": 7.194,
+     "encoder accepts": true
+    },
+    "sauropelta": {
+     "evidence": "written",
+     "encoder score": 9.704,
+     "encoder accepts": true
+    },
+    "torosaurus": {
+     "evidence": "written",
+     "encoder score": 3.622,
+     "encoder accepts": true
+    },
+    "nodosaurus": {
+     "evidence": "written",
+     "encoder score": 13.857,
+     "encoder accepts": true
+    },
+    "chasmosaurus": {
+     "evidence": "written",
+     "encoder score": 9.626,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L40",
+   "split": "train",
+   "names": {
+    "pine marten": {
+     "evidence": "member",
+     "encoder score": 10.815,
+     "encoder accepts": true
+    },
+    "sable": {
+     "evidence": "member",
+     "encoder score": 4.661,
+     "encoder accepts": true
+    },
+    "ferret": {
+     "evidence": "member",
+     "encoder score": -3.149,
+     "encoder accepts": false
+    },
+    "fisher": {
+     "evidence": "member",
+     "encoder score": 0.293,
+     "encoder accepts": true
+    },
+    "european polecat": {
+     "evidence": "written",
+     "encoder score": 5.882,
+     "encoder accepts": true
+    },
+    "stone marten": {
+     "evidence": "member",
+     "encoder score": 7.363,
+     "encoder accepts": true
+    },
+    "marbled polecat": {
+     "evidence": "written",
+     "encoder score": 2.77,
+     "encoder accepts": true
+    },
+    "yellow-throated marten": {
+     "evidence": "member",
+     "encoder score": 6.019,
+     "encoder accepts": true
+    },
+    "steppe polecat": {
+     "evidence": "written",
+     "encoder score": 6.675,
+     "encoder accepts": true
+    },
+    "american marten": {
+     "evidence": "member",
+     "encoder score": 7.713,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L41",
+   "split": "train",
+   "names": {
+    "duvet": {
+     "evidence": "member",
+     "encoder score": 13.351,
+     "encoder accepts": true
+    },
+    "pillow": {
+     "evidence": "member",
+     "encoder score": 15.218,
+     "encoder accepts": true
+    },
+    "mattress": {
+     "evidence": "known",
+     "encoder score": 6.16,
+     "encoder accepts": true
+    },
+    "fitted sheet": {
+     "evidence": "known",
+     "encoder score": 14.822,
+     "encoder accepts": true
+    },
+    "bolster": {
+     "evidence": "member",
+     "encoder score": 11.961,
+     "encoder accepts": true
+    },
+    "electric blanket": {
+     "evidence": "member",
+     "encoder score": 4.705,
+     "encoder accepts": true
+    },
+    "throw pillow": {
+     "evidence": "member",
+     "encoder score": 14.39,
+     "encoder accepts": true
+    },
+    "weighted blanket": {
+     "evidence": "written",
+     "encoder score": 12.007,
+     "encoder accepts": true
+    },
+    "bedspread": {
+     "evidence": "member",
+     "encoder score": 9.391,
+     "encoder accepts": true
+    },
+    "sleeping bag": {
+     "evidence": "known",
+     "encoder score": 5.06,
+     "encoder accepts": true
+    },
+    "body pillow": {
+     "evidence": "written",
+     "encoder score": 13.998,
+     "encoder accepts": true
+    },
+    "mosquito net": {
+     "evidence": "known",
+     "encoder score": 8.956,
+     "encoder accepts": true
+    },
+    "afghan": {
+     "evidence": "member",
+     "encoder score": 8.901,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L42",
+   "split": "train",
+   "names": {
+    "cardigan": {
+     "evidence": "member",
+     "encoder score": 12.81,
+     "encoder accepts": true
+    },
+    "aran sweater": {
+     "evidence": "written",
+     "encoder score": 10.951,
+     "encoder accepts": true
+    },
+    "turtleneck": {
+     "evidence": "member",
+     "encoder score": 12.176,
+     "encoder accepts": true
+    },
+    "hoodie": {
+     "evidence": "written",
+     "encoder score": 10.018,
+     "encoder accepts": true
+    },
+    "fair isle sweater": {
+     "evidence": "written",
+     "encoder score": 8.536,
+     "encoder accepts": true
+    },
+    "v-neck": {
+     "evidence": "known",
+     "encoder score": 4.031,
+     "encoder accepts": true
+    },
+    "christmas jumper": {
+     "evidence": "written",
+     "encoder score": 8.514,
+     "encoder accepts": true
+    },
+    "sweatshirt": {
+     "evidence": "member",
+     "encoder score": 5.912,
+     "encoder accepts": true
+    },
+    "crewneck": {
+     "evidence": "written",
+     "encoder score": 7.845,
+     "encoder accepts": true
+    },
+    "cable-stitch pullover": {
+     "evidence": "written",
+     "encoder score": 7.356,
+     "encoder accepts": true
+    },
+    "guernsey": {
+     "evidence": "known",
+     "encoder score": 2.05,
+     "encoder accepts": true
+    },
+    "cowichan sweater": {
+     "evidence": "written",
+     "encoder score": 7.31,
+     "encoder accepts": true
+    },
+    "twinset": {
+     "evidence": "written",
+     "encoder score": 7.468,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L43",
+   "split": "train",
+   "names": {
+    "samurai": {
+     "evidence": "member",
+     "encoder score": 10.418,
+     "encoder accepts": true
+    },
+    "viking": {
+     "evidence": "known",
+     "encoder score": 1.572,
+     "encoder accepts": true
+    },
+    "knight": {
+     "evidence": "known",
+     "encoder score": -0.233,
+     "encoder accepts": false
+    },
+    "spartan hoplite": {
+     "evidence": "written",
+     "encoder score": 5.881,
+     "encoder accepts": true
+    },
+    "roman legionary": {
+     "evidence": "written",
+     "encoder score": 6.391,
+     "encoder accepts": true
+    },
+    "ninja": {
+     "evidence": "known",
+     "encoder score": -4.761,
+     "encoder accepts": false
+    },
+    "gladiator": {
+     "evidence": "known",
+     "encoder score": 7.192,
+     "encoder accepts": true
+    },
+    "mongol horseman": {
+     "evidence": "written",
+     "encoder score": 2.426,
+     "encoder accepts": true
+    },
+    "aztec jaguar warrior": {
+     "evidence": "written",
+     "encoder score": 4.521,
+     "encoder accepts": true
+    },
+    "crusader": {
+     "evidence": "member",
+     "encoder score": -0.613,
+     "encoder accepts": false
+    },
+    "zulu warrior": {
+     "evidence": "written",
+     "encoder score": 3.829,
+     "encoder accepts": true
+    },
+    "musketeer": {
+     "evidence": "known",
+     "encoder score": -0.204,
+     "encoder accepts": false
+    },
+    "landsknecht": {
+     "evidence": "written",
+     "encoder score": 5.713,
+     "encoder accepts": true
+    },
+    "celtic warrior": {
+     "evidence": "written",
+     "encoder score": 1.081,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L44",
+   "split": "train",
+   "names": {
+    "ceramic tile": {
+     "evidence": "written",
+     "encoder score": 10.525,
+     "encoder accepts": true
+    },
+    "hardwood parquet": {
+     "evidence": "written",
+     "encoder score": 5.339,
+     "encoder accepts": true
+    },
+    "linoleum": {
+     "evidence": "known",
+     "encoder score": 12.17,
+     "encoder accepts": true
+    },
+    "wallpaper": {
+     "evidence": "known",
+     "encoder score": 10.99,
+     "encoder accepts": true
+    },
+    "wainscoting": {
+     "evidence": "known",
+     "encoder score": 8.155,
+     "encoder accepts": true
+    },
+    "terrazzo": {
+     "evidence": "written",
+     "encoder score": 4.331,
+     "encoder accepts": true
+    },
+    "cork flooring": {
+     "evidence": "written",
+     "encoder score": 5.402,
+     "encoder accepts": true
+    },
+    "mosaic tile": {
+     "evidence": "written",
+     "encoder score": 6.734,
+     "encoder accepts": true
+    },
+    "stucco": {
+     "evidence": "known",
+     "encoder score": 8.408,
+     "encoder accepts": true
+    },
+    "shiplap": {
+     "evidence": "written",
+     "encoder score": 4.873,
+     "encoder accepts": true
+    },
+    "carpet tile": {
+     "evidence": "written",
+     "encoder score": 9.912,
+     "encoder accepts": true
+    },
+    "vinyl flooring": {
+     "evidence": "written",
+     "encoder score": 9.416,
+     "encoder accepts": true
+    },
+    "zellige": {
+     "evidence": "written",
+     "encoder score": 4.097,
+     "encoder accepts": true
+    },
+    "flagstone": {
+     "evidence": "known",
+     "encoder score": 10.534,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L45",
+   "split": "train",
+   "names": {
+    "oak": {
+     "evidence": "known",
+     "encoder score": 18.946,
+     "encoder accepts": true
+    },
+    "mahogany": {
+     "evidence": "known",
+     "encoder score": 17.084,
+     "encoder accepts": true
+    },
+    "ebony": {
+     "evidence": "known",
+     "encoder score": 17.157,
+     "encoder accepts": true
+    },
+    "teak": {
+     "evidence": "known",
+     "encoder score": 17.446,
+     "encoder accepts": true
+    },
+    "walnut": {
+     "evidence": "known",
+     "encoder score": 17.358,
+     "encoder accepts": true
+    },
+    "maple": {
+     "evidence": "known",
+     "encoder score": 18.093,
+     "encoder accepts": true
+    },
+    "cedar": {
+     "evidence": "known",
+     "encoder score": 13.71,
+     "encoder accepts": true
+    },
+    "balsa": {
+     "evidence": "known",
+     "encoder score": 17.532,
+     "encoder accepts": true
+    },
+    "cherry": {
+     "evidence": "known",
+     "encoder score": 14.768,
+     "encoder accepts": true
+    },
+    "birch": {
+     "evidence": "known",
+     "encoder score": 15.088,
+     "encoder accepts": true
+    },
+    "rosewood": {
+     "evidence": "known",
+     "encoder score": 17.598,
+     "encoder accepts": true
+    },
+    "spruce": {
+     "evidence": "known",
+     "encoder score": 17.563,
+     "encoder accepts": true
+    },
+    "beech": {
+     "evidence": "known",
+     "encoder score": 19.42,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L46",
+   "split": "train",
+   "names": {
+    "fringed tulip": {
+     "evidence": "written",
+     "encoder score": 8.917,
+     "encoder accepts": true
+    },
+    "triumph tulip": {
+     "evidence": "written",
+     "encoder score": 8.905,
+     "encoder accepts": true
+    },
+    "darwin hybrid": {
+     "evidence": "written",
+     "encoder score": 8.568,
+     "encoder accepts": true
+    },
+    "double late tulip": {
+     "evidence": "written",
+     "encoder score": 6.253,
+     "encoder accepts": true
+    },
+    "kaufmanniana": {
+     "evidence": "written",
+     "encoder score": 8.942,
+     "encoder accepts": true
+    },
+    "greigii": {
+     "evidence": "written",
+     "encoder score": 8.805,
+     "encoder accepts": true
+    },
+    "fosteriana": {
+     "evidence": "written",
+     "encoder score": 9.163,
+     "encoder accepts": true
+    },
+    "single early tulip": {
+     "evidence": "written",
+     "encoder score": 6.164,
+     "encoder accepts": true
+    },
+    "rembrandt tulip": {
+     "evidence": "written",
+     "encoder score": 6.606,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L47",
+   "split": "train",
+   "names": {
+    "propeller": {
+     "evidence": "known",
+     "encoder score": 10.205,
+     "encoder accepts": true
+    },
+    "cockpit": {
+     "evidence": "known",
+     "encoder score": 10.562,
+     "encoder accepts": true
+    },
+    "landing gear": {
+     "evidence": "known",
+     "encoder score": 12.409,
+     "encoder accepts": true
+    },
+    "rudder": {
+     "evidence": "known",
+     "encoder score": 15.378,
+     "encoder accepts": true
+    },
+    "aileron": {
+     "evidence": "known",
+     "encoder score": 19.403,
+     "encoder accepts": true
+    },
+    "jet engine": {
+     "evidence": "known",
+     "encoder score": 10.054,
+     "encoder accepts": true
+    },
+    "fuselage": {
+     "evidence": "known",
+     "encoder score": 18.712,
+     "encoder accepts": true
+    },
+    "winglet": {
+     "evidence": "written",
+     "encoder score": 15.106,
+     "encoder accepts": true
+    },
+    "elevator": {
+     "evidence": "known",
+     "encoder score": 15.625,
+     "encoder accepts": true
+    },
+    "nose cone": {
+     "evidence": "known",
+     "encoder score": 17.92,
+     "encoder accepts": true
+    },
+    "tail fin": {
+     "evidence": "known",
+     "encoder score": 13.194,
+     "encoder accepts": true
+    },
+    "cargo door": {
+     "evidence": "known",
+     "encoder score": 16.443,
+     "encoder accepts": true
+    },
+    "ejection seat": {
+     "evidence": "known",
+     "encoder score": 14.067,
+     "encoder accepts": true
+    },
+    "pitot tube": {
+     "evidence": "known",
+     "encoder score": 19.975,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L48",
+   "split": "train",
+   "names": {
+    "stop sign": {
+     "evidence": "written",
+     "encoder score": 12.652,
+     "encoder accepts": true
+    },
+    "yield sign": {
+     "evidence": "written",
+     "encoder score": 16.773,
+     "encoder accepts": true
+    },
+    "traffic light": {
+     "evidence": "member",
+     "encoder score": 5.11,
+     "encoder accepts": true
+    },
+    "speed limit sign": {
+     "evidence": "written",
+     "encoder score": 8.028,
+     "encoder accepts": true
+    },
+    "no entry sign": {
+     "evidence": "written",
+     "encoder score": 7.976,
+     "encoder accepts": true
+    },
+    "railroad crossing sign": {
+     "evidence": "written",
+     "encoder score": 12.591,
+     "encoder accepts": true
+    },
+    "pedestrian crossing sign": {
+     "evidence": "written",
+     "encoder score": 14.168,
+     "encoder accepts": true
+    },
+    "one-way sign": {
+     "evidence": "written",
+     "encoder score": 6.951,
+     "encoder accepts": true
+    },
+    "detour sign": {
+     "evidence": "written",
+     "encoder score": 8.14,
+     "encoder accepts": true
+    },
+    "school zone sign": {
+     "evidence": "written",
+     "encoder score": 13.943,
+     "encoder accepts": true
+    },
+    "parking sign": {
+     "evidence": "written",
+     "encoder score": 8.69,
+     "encoder accepts": true
+    },
+    "billboard": {
+     "evidence": "member",
+     "encoder score": -3.596,
+     "encoder accepts": false
+    },
+    "milestone": {
+     "evidence": "member",
+     "encoder score": -1.023,
+     "encoder accepts": false
+    },
+    "roundabout sign": {
+     "evidence": "written",
+     "encoder score": 5.054,
+     "encoder accepts": true
+    },
+    "dead end sign": {
+     "evidence": "written",
+     "encoder score": 11.806,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L49",
+   "split": "train",
+   "names": {
+    "the fool": {
+     "evidence": "known",
+     "encoder score": 7.053,
+     "encoder accepts": true
+    },
+    "the magician": {
+     "evidence": "known",
+     "encoder score": 7.545,
+     "encoder accepts": true
+    },
+    "high priestess": {
+     "evidence": "written",
+     "encoder score": 8.18,
+     "encoder accepts": true
+    },
+    "the empress": {
+     "evidence": "known",
+     "encoder score": 8.603,
+     "encoder accepts": true
+    },
+    "the emperor": {
+     "evidence": "known",
+     "encoder score": 10.173,
+     "encoder accepts": true
+    },
+    "wheel of fortune": {
+     "evidence": "written",
+     "encoder score": 6.001,
+     "encoder accepts": true
+    },
+    "the hanged man": {
+     "evidence": "written",
+     "encoder score": 7.421,
+     "encoder accepts": true
+    },
+    "death": {
+     "evidence": "known",
+     "encoder score": 1.846,
+     "encoder accepts": true
+    },
+    "the star": {
+     "evidence": "known",
+     "encoder score": 7.022,
+     "encoder accepts": true
+    },
+    "the moon": {
+     "evidence": "known",
+     "encoder score": 5.751,
+     "encoder accepts": true
+    },
+    "the sun": {
+     "evidence": "known",
+     "encoder score": 9.129,
+     "encoder accepts": true
+    },
+    "the devil": {
+     "evidence": "known",
+     "encoder score": 4.007,
+     "encoder accepts": true
+    },
+    "the hermit": {
+     "evidence": "known",
+     "encoder score": 9.414,
+     "encoder accepts": true
+    },
+    "strength": {
+     "evidence": "known",
+     "encoder score": 0.845,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L50",
+   "split": "train",
+   "names": {
+    "van de graaff generator": {
+     "evidence": "known",
+     "encoder score": 13.445,
+     "encoder accepts": true
+    },
+    "tesla coil": {
+     "evidence": "known",
+     "encoder score": 12.786,
+     "encoder accepts": true
+    },
+    "plasma globe": {
+     "evidence": "written",
+     "encoder score": 11.819,
+     "encoder accepts": true
+    },
+    "leyden jar": {
+     "evidence": "known",
+     "encoder score": 14.461,
+     "encoder accepts": true
+    },
+    "voltaic pile": {
+     "evidence": "known",
+     "encoder score": 13.307,
+     "encoder accepts": true
+    },
+    "lemon battery": {
+     "evidence": "written",
+     "encoder score": 9.375,
+     "encoder accepts": true
+    },
+    "electromagnet": {
+     "evidence": "known",
+     "encoder score": 12.602,
+     "encoder accepts": true
+    },
+    "jacob's ladder": {
+     "evidence": "known",
+     "encoder score": 6.72,
+     "encoder accepts": true
+    },
+    "faraday cage": {
+     "evidence": "written",
+     "encoder score": 13.508,
+     "encoder accepts": true
+    },
+    "galvanometer": {
+     "evidence": "known",
+     "encoder score": 10.343,
+     "encoder accepts": true
+    },
+    "dynamo": {
+     "evidence": "known",
+     "encoder score": 9.444,
+     "encoder accepts": true
+    },
+    "crookes tube": {
+     "evidence": "known",
+     "encoder score": 14.057,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L51",
+   "split": "far",
+   "names": {
+    "eau de cologne": {
+     "evidence": "known",
+     "encoder score": -4.93,
+     "encoder accepts": false
+    },
+    "bath bomb": {
+     "evidence": "written",
+     "encoder score": 7.549,
+     "encoder accepts": true
+    },
+    "bubble bath": {
+     "evidence": "known",
+     "encoder score": 4.718,
+     "encoder accepts": true
+    },
+    "bar soap": {
+     "evidence": "known",
+     "encoder score": -1.334,
+     "encoder accepts": false
+    },
+    "essential oil": {
+     "evidence": "known",
+     "encoder score": -8.585,
+     "encoder accepts": false
+    },
+    "shower gel": {
+     "evidence": "written",
+     "encoder score": 6.093,
+     "encoder accepts": true
+    },
+    "bath salts": {
+     "evidence": "known",
+     "encoder score": 5.789,
+     "encoder accepts": true
+    },
+    "body lotion": {
+     "evidence": "known",
+     "encoder score": 8.7,
+     "encoder accepts": true
+    },
+    "solid perfume": {
+     "evidence": "written",
+     "encoder score": 4.837,
+     "encoder accepts": true
+    },
+    "body scrub": {
+     "evidence": "written",
+     "encoder score": 7.583,
+     "encoder accepts": true
+    },
+    "shampoo": {
+     "evidence": "known",
+     "encoder score": 4.928,
+     "encoder accepts": true
+    },
+    "hair conditioner": {
+     "evidence": "written",
+     "encoder score": 9.18,
+     "encoder accepts": true
+    },
+    "talcum powder": {
+     "evidence": "known",
+     "encoder score": 5.822,
+     "encoder accepts": true
+    },
+    "perfume roll-on": {
+     "evidence": "written",
+     "encoder score": 3.677,
+     "encoder accepts": true
+    },
+    "hair mask": {
+     "evidence": "written",
+     "encoder score": 7.357,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L52",
+   "split": "train",
+   "names": {
+    "goldfish": {
+     "evidence": "member",
+     "encoder score": 1.558,
+     "encoder accepts": true
+    },
+    "guppy": {
+     "evidence": "member",
+     "encoder score": 9.858,
+     "encoder accepts": true
+    },
+    "neon tetra": {
+     "evidence": "written",
+     "encoder score": 15.098,
+     "encoder accepts": true
+    },
+    "betta": {
+     "evidence": "written",
+     "encoder score": 1.401,
+     "encoder accepts": true
+    },
+    "angelfish": {
+     "evidence": "member",
+     "encoder score": -5.272,
+     "encoder accepts": false
+    },
+    "discus": {
+     "evidence": "known",
+     "encoder score": 10.03,
+     "encoder accepts": true
+    },
+    "zebra danio": {
+     "evidence": "written",
+     "encoder score": 14.406,
+     "encoder accepts": true
+    },
+    "corydoras": {
+     "evidence": "written",
+     "encoder score": 2.775,
+     "encoder accepts": true
+    },
+    "swordtail": {
+     "evidence": "member",
+     "encoder score": 5.586,
+     "encoder accepts": true
+    },
+    "common pleco": {
+     "evidence": "written",
+     "encoder score": 9.162,
+     "encoder accepts": true
+    },
+    "oscar": {
+     "evidence": "known",
+     "encoder score": 2.698,
+     "encoder accepts": true
+    },
+    "koi": {
+     "evidence": "written",
+     "encoder score": 2.043,
+     "encoder accepts": true
+    },
+    "molly": {
+     "evidence": "member",
+     "encoder score": 4.559,
+     "encoder accepts": true
+    },
+    "kuhli loach": {
+     "evidence": "written",
+     "encoder score": 10.73,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L53",
+   "split": "train",
+   "names": {
+    "boa constrictor": {
+     "evidence": "member",
+     "encoder score": 3.009,
+     "encoder accepts": true
+    },
+    "green anaconda": {
+     "evidence": "written",
+     "encoder score": 7.8,
+     "encoder accepts": true
+    },
+    "reticulated python": {
+     "evidence": "member",
+     "encoder score": -2.355,
+     "encoder accepts": false
+    },
+    "emerald tree boa": {
+     "evidence": "written",
+     "encoder score": 8.986,
+     "encoder accepts": true
+    },
+    "carpet python": {
+     "evidence": "written",
+     "encoder score": 3.484,
+     "encoder accepts": true
+    },
+    "rosy boa": {
+     "evidence": "member",
+     "encoder score": -10.186,
+     "encoder accepts": false
+    },
+    "african rock python": {
+     "evidence": "written",
+     "encoder score": 8.646,
+     "encoder accepts": true
+    },
+    "yellow anaconda": {
+     "evidence": "written",
+     "encoder score": 2.799,
+     "encoder accepts": true
+    },
+    "cuban boa": {
+     "evidence": "written",
+     "encoder score": 4.527,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L54",
+   "split": "train",
+   "names": {
+    "haleem": {
+     "evidence": "written",
+     "encoder score": 11.718,
+     "encoder accepts": true
+    },
+    "biryani": {
+     "evidence": "known",
+     "encoder score": 10.805,
+     "encoder accepts": true
+    },
+    "seekh kebab": {
+     "evidence": "written",
+     "encoder score": 7.473,
+     "encoder accepts": true
+    },
+    "macher jhol": {
+     "evidence": "written",
+     "encoder score": 9.101,
+     "encoder accepts": true
+    },
+    "chapli kebab": {
+     "evidence": "written",
+     "encoder score": 10.077,
+     "encoder accepts": true
+    },
+    "rasgulla": {
+     "evidence": "written",
+     "encoder score": 9.395,
+     "encoder accepts": true
+    },
+    "karahi": {
+     "evidence": "written",
+     "encoder score": 3.089,
+     "encoder accepts": true
+    },
+    "shorshe ilish": {
+     "evidence": "written",
+     "encoder score": 8.218,
+     "encoder accepts": true
+    },
+    "luchi": {
+     "evidence": "written",
+     "encoder score": 3.782,
+     "encoder accepts": true
+    },
+    "mishti doi": {
+     "evidence": "written",
+     "encoder score": 4.98,
+     "encoder accepts": true
+    },
+    "puchka": {
+     "evidence": "written",
+     "encoder score": 2.926,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L55",
+   "split": "near",
+   "names": {
+    "adjustable wrench": {
+     "evidence": "member",
+     "encoder score": 8.551,
+     "encoder accepts": true
+    },
+    "socket wrench": {
+     "evidence": "member",
+     "encoder score": 4.258,
+     "encoder accepts": true
+    },
+    "allen key": {
+     "evidence": "written",
+     "encoder score": 4.531,
+     "encoder accepts": true
+    },
+    "torque wrench": {
+     "evidence": "member",
+     "encoder score": 7.524,
+     "encoder accepts": true
+    },
+    "phillips screwdriver": {
+     "evidence": "member",
+     "encoder score": 10.382,
+     "encoder accepts": true
+    },
+    "flathead screwdriver": {
+     "evidence": "written",
+     "encoder score": 13.049,
+     "encoder accepts": true
+    },
+    "pipe wrench": {
+     "evidence": "member",
+     "encoder score": 8.892,
+     "encoder accepts": true
+    },
+    "impact driver": {
+     "evidence": "written",
+     "encoder score": 4.494,
+     "encoder accepts": true
+    },
+    "torx key": {
+     "evidence": "written",
+     "encoder score": 4.908,
+     "encoder accepts": true
+    },
+    "basin wrench": {
+     "evidence": "written",
+     "encoder score": 3.457,
+     "encoder accepts": true
+    },
+    "lug wrench": {
+     "evidence": "member",
+     "encoder score": 5.39,
+     "encoder accepts": true
+    },
+    "precision screwdriver": {
+     "evidence": "written",
+     "encoder score": 7.486,
+     "encoder accepts": true
+    },
+    "monkey wrench": {
+     "evidence": "member",
+     "encoder score": 3.385,
+     "encoder accepts": true
+    },
+    "strap wrench": {
+     "evidence": "written",
+     "encoder score": 5.056,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L56",
+   "split": "train",
+   "names": {
+    "painter": {
+     "evidence": "known",
+     "encoder score": 8.817,
+     "encoder accepts": true
+    },
+    "sculptor": {
+     "evidence": "known",
+     "encoder score": 9.714,
+     "encoder accepts": true
+    },
+    "ballet dancer": {
+     "evidence": "known",
+     "encoder score": 5.372,
+     "encoder accepts": true
+    },
+    "opera singer": {
+     "evidence": "written",
+     "encoder score": 8.824,
+     "encoder accepts": true
+    },
+    "street musician": {
+     "evidence": "written",
+     "encoder score": 5.5,
+     "encoder accepts": true
+    },
+    "actor": {
+     "evidence": "known",
+     "encoder score": 9.44,
+     "encoder accepts": true
+    },
+    "stand-up comedian": {
+     "evidence": "known",
+     "encoder score": 9.975,
+     "encoder accepts": true
+    },
+    "violinist": {
+     "evidence": "known",
+     "encoder score": 8.351,
+     "encoder accepts": true
+    },
+    "rapper": {
+     "evidence": "known",
+     "encoder score": 7.371,
+     "encoder accepts": true
+    },
+    "tango dancer": {
+     "evidence": "written",
+     "encoder score": 1.801,
+     "encoder accepts": true
+    },
+    "dj": {
+     "evidence": "known",
+     "encoder score": -3.772,
+     "encoder accepts": false
+    },
+    "breakdancer": {
+     "evidence": "written",
+     "encoder score": 5.364,
+     "encoder accepts": true
+    },
+    "conductor": {
+     "evidence": "known",
+     "encoder score": 8.675,
+     "encoder accepts": true
+    },
+    "poet": {
+     "evidence": "known",
+     "encoder score": 10.781,
+     "encoder accepts": true
+    },
+    "photographer": {
+     "evidence": "known",
+     "encoder score": 9.554,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L57",
+   "split": "train",
+   "names": {
+    "mercury": {
+     "evidence": "known",
+     "encoder score": 14.783,
+     "encoder accepts": true
+    },
+    "venus": {
+     "evidence": "known",
+     "encoder score": 9.661,
+     "encoder accepts": true
+    },
+    "mars": {
+     "evidence": "known",
+     "encoder score": 10.554,
+     "encoder accepts": true
+    },
+    "jupiter": {
+     "evidence": "known",
+     "encoder score": 12.284,
+     "encoder accepts": true
+    },
+    "saturn": {
+     "evidence": "known",
+     "encoder score": 7.962,
+     "encoder accepts": true
+    },
+    "uranus": {
+     "evidence": "known",
+     "encoder score": 12.06,
+     "encoder accepts": true
+    },
+    "neptune": {
+     "evidence": "known",
+     "encoder score": 13.328,
+     "encoder accepts": true
+    },
+    "titan": {
+     "evidence": "known",
+     "encoder score": 8.203,
+     "encoder accepts": true
+    },
+    "europa": {
+     "evidence": "known",
+     "encoder score": 12.317,
+     "encoder accepts": true
+    },
+    "ganymede": {
+     "evidence": "known",
+     "encoder score": 13.625,
+     "encoder accepts": true
+    },
+    "io": {
+     "evidence": "known",
+     "encoder score": 12.149,
+     "encoder accepts": true
+    },
+    "phobos": {
+     "evidence": "known",
+     "encoder score": 11.925,
+     "encoder accepts": true
+    },
+    "triton": {
+     "evidence": "known",
+     "encoder score": 10.191,
+     "encoder accepts": true
+    },
+    "pluto": {
+     "evidence": "known",
+     "encoder score": 3.246,
+     "encoder accepts": true
+    },
+    "deimos": {
+     "evidence": "known",
+     "encoder score": 12.194,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L58",
+   "split": "train",
+   "names": {
+    "upright vacuum": {
+     "evidence": "written",
+     "encoder score": 9.268,
+     "encoder accepts": true
+    },
+    "robot vacuum": {
+     "evidence": "written",
+     "encoder score": 9.197,
+     "encoder accepts": true
+    },
+    "pressure washer": {
+     "evidence": "written",
+     "encoder score": 13.588,
+     "encoder accepts": true
+    },
+    "steam cleaner": {
+     "evidence": "written",
+     "encoder score": 9.517,
+     "encoder accepts": true
+    },
+    "carpet shampooer": {
+     "evidence": "written",
+     "encoder score": 7.604,
+     "encoder accepts": true
+    },
+    "dishwasher": {
+     "evidence": "known",
+     "encoder score": 11.908,
+     "encoder accepts": true
+    },
+    "floor polisher": {
+     "evidence": "written",
+     "encoder score": 12.124,
+     "encoder accepts": true
+    },
+    "handheld vacuum": {
+     "evidence": "written",
+     "encoder score": 11.024,
+     "encoder accepts": true
+    },
+    "street sweeper": {
+     "evidence": "known",
+     "encoder score": 11.756,
+     "encoder accepts": true
+    },
+    "wet-dry vacuum": {
+     "evidence": "written",
+     "encoder score": 6.279,
+     "encoder accepts": true
+    },
+    "washing machine": {
+     "evidence": "known",
+     "encoder score": 6.122,
+     "encoder accepts": true
+    },
+    "window robot": {
+     "evidence": "written",
+     "encoder score": 6.596,
+     "encoder accepts": true
+    },
+    "ultrasonic cleaner": {
+     "evidence": "written",
+     "encoder score": 15.486,
+     "encoder accepts": true
+    },
+    "leaf vacuum": {
+     "evidence": "written",
+     "encoder score": 10.044,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L59",
+   "split": "train",
+   "names": {
+    "nine-banded armadillo": {
+     "evidence": "member",
+     "encoder score": 1.778,
+     "encoder accepts": true
+    },
+    "giant armadillo": {
+     "evidence": "member",
+     "encoder score": 2.404,
+     "encoder accepts": true
+    },
+    "three-banded armadillo": {
+     "evidence": "member",
+     "encoder score": 1.633,
+     "encoder accepts": true
+    },
+    "chinese pangolin": {
+     "evidence": "written",
+     "encoder score": 1.184,
+     "encoder accepts": true
+    },
+    "ground pangolin": {
+     "evidence": "written",
+     "encoder score": 1.412,
+     "encoder accepts": true
+    },
+    "giant pangolin": {
+     "evidence": "written",
+     "encoder score": 4.01,
+     "encoder accepts": true
+    },
+    "sunda pangolin": {
+     "evidence": "written",
+     "encoder score": 6.2,
+     "encoder accepts": true
+    },
+    "six-banded armadillo": {
+     "evidence": "written",
+     "encoder score": 4.648,
+     "encoder accepts": true
+    },
+    "indian pangolin": {
+     "evidence": "written",
+     "encoder score": 2.916,
+     "encoder accepts": true
+    },
+    "philippine pangolin": {
+     "evidence": "written",
+     "encoder score": 9.357,
+     "encoder accepts": true
+    }
+   }
+  },
+  {
+   "id": "L60",
+   "split": "train",
+   "names": {
+    "kitchen": {
+     "evidence": "member",
+     "encoder score": 15.16,
+     "encoder accepts": true
+    },
+    "bathroom": {
+     "evidence": "member",
+     "encoder score": 11.637,
+     "encoder accepts": true
+    },
+    "bedroom": {
+     "evidence": "member",
+     "encoder score": 14.419,
+     "encoder accepts": true
+    },
+    "living room": {
+     "evidence": "member",
+     "encoder score": 14.06,
+     "encoder accepts": true
+    },
+    "attic": {
+     "evidence": "known",
+     "encoder score": 14.441,
+     "encoder accepts": true
+    },
+    "basement": {
+     "evidence": "known",
+     "encoder score": 10.611,
+     "encoder accepts": true
+    },
+    "dining room": {
+     "evidence": "member",
+     "encoder score": 17.354,
+     "encoder accepts": true
+    },
+    "nursery": {
+     "evidence": "member",
+     "encoder score": 9.481,
+     "encoder accepts": true
+    },
+    "laundry room": {
+     "evidence": "written",
+     "encoder score": 13.6,
+     "encoder accepts": true
+    },
+    "walk-in closet": {
+     "evidence": "written",
+     "encoder score": 10.307,
+     "encoder accepts": true
+    },
+    "home library": {
+     "evidence": "written",
+     "encoder score": 10.02,
+     "encoder accepts": true
+    },
+    "garage": {
+     "evidence": "known",
+     "encoder score": 14.072,
+     "encoder accepts": true
+    },
+    "sunroom": {
+     "evidence": "member",
+     "encoder score": 12.696,
+     "encoder accepts": true
+    },
+    "pantry": {
+     "evidence": "member",
+     "encoder score": 18.054,
+     "encoder accepts": true
+    },
+    "game room": {
+     "evidence": "member",
+     "encoder score": 11.545,
+     "encoder accepts": true
+    }
+   }
+  }
+ ]
+}

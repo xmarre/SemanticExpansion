@@ -1,0 +1,36 @@
+{
+ "arm": "every token, T 2",
+ "all-token arm keeps validity": true,
+ "check": "whole",
+ "accept from": -1.2399,
+ "expandable from": 8.7844,
+ "on development prompts": {
+  "arms": {
+   "first token, T 2": {
+    "effective valid visual kinds": 2.9701,
+    "valid": 0.8715
+   },
+   "every token, T 1.5": {
+    "effective valid visual kinds": 3.3282,
+    "valid": 0.8707
+   },
+   "every token, T 2": {
+    "effective valid visual kinds": 3.965,
+    "valid": 0.8585
+   },
+   "falling, T 2 to 1": {
+    "effective valid visual kinds": 3.7573,
+    "valid": 0.8646
+   }
+  },
+  "separation": {
+   "whole": 0.863,
+   "lowest of member, real, specific": 0.8006
+  },
+  "expandable, right on both sides": 0.6944,
+  "seeds and draws": [
+   16,
+   48
+  ]
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "world": "shared",
+ "seed": 1,
+ "steps": 3000,
+ "categories": 40,
+ "arms": {
+  "dictionary": {
+   "seen_hit_rate": 1.0,
+   "seen_names": 15.666666666666666,
+   "seen_on_category": 1.0,
+   "verdict": "fail",
+   "hit_rate": 0.0,
+   "median_names": 0,
+   "unlisted_rate": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "p_value": 1.0,
+   "categories": 24
+  },
+  "moved residual": {
+   "seen_hit_rate": 0.7916666666666666,
+   "seen_names": 15.333333333333334,
+   "seen_on_category": 0.7916666666666666,
+   "verdict": "pass",
+   "hit_rate": 0.8131510416666666,
+   "median_names": 16,
+   "unlisted_rate": 0.0,
+   "wins": 24,
+   "losses": 0,
+   "p_value": 5.960464477539063e-08,
+   "categories": 24
+  },
+  "gaussian": {
+   "seen_hit_rate": 0.05859375,
+   "seen_names": 3.25,
+   "seen_on_category": 0.9895833333333334,
+   "verdict": "fail",
+   "hit_rate": 0.055989583333333336,
+   "median_names": 2,
+   "unlisted_rate": 0.8938802083333334,
+   "wins": 24,
+   "losses": 0,
+   "p_value": 5.960464477539063e-08,
+   "categories": 24
+  },
+  "random pairs": {
+   "seen_hit_rate": 0.0,
+   "seen_names": 0.0,
+   "seen_on_category": 1.0,
+   "verdict": "fail",
+   "hit_rate": 0.0,
+   "median_names": 0,
+   "unlisted_rate": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "p_value": 1.0,
+   "categories": 24
+  },
+  "assignment": {
+   "seen_hit_rate": 0.5989583333333334,
+   "seen_names": 14.416666666666666,
+   "seen_on_category": 0.98046875,
+   "verdict": "pass",
+   "hit_rate": 0.5032552083333334,
+   "median_names": 12,
+   "unlisted_rate": 0.0032552083333333335,
+   "wins": 24,
+   "losses": 0,
+   "p_value": 5.960464477539063e-08,
+   "categories": 24
+  },
+  "flow": {
+   "seen_hit_rate": 0.0013020833333333333,
+   "seen_names": 0.08333333333333333,
+   "seen_on_category": 0.9674479166666666,
+   "verdict": "fail",
+   "hit_rate": 0.0032552083333333335,
+   "median_names": 0,
+   "unlisted_rate": 0.740234375,
+   "wins": 4,
+   "losses": 0,
+   "p_value": 0.0625,
+   "categories": 24
+  }
+ }
+}

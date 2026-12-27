@@ -1,0 +1,428 @@
+{
+ "levels": {
+  "generic": {
+   "2109": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "-"
+   },
+   "2108": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "-"
+   }
+  },
+  "coneflower.rule-all": {
+   "2108": {
+    "coneflower": "P",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "-"
+   },
+   "2109": {
+    "coneflower": "C",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "-"
+   }
+  },
+  "clover.random": {
+   "2109": {
+    "coneflower": "-",
+    "clover": "C",
+    "smoke": "-",
+    "robin": "-"
+   },
+   "2108": {
+    "coneflower": "-",
+    "clover": "C",
+    "smoke": "-",
+    "robin": "-"
+   }
+  },
+  "clover.rows-512": {
+   "2108": {
+    "coneflower": "-",
+    "clover": "A",
+    "smoke": "-",
+    "robin": "-"
+   },
+   "2109": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "-"
+   }
+  },
+  "coneflower.rule-512": {
+   "2108": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "-"
+   },
+   "2109": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "-"
+   }
+  },
+  "clover.exact": {
+   "2109": {
+    "coneflower": "-",
+    "clover": "C",
+    "smoke": "-",
+    "robin": "-"
+   },
+   "2108": {
+    "coneflower": "-",
+    "clover": "C",
+    "smoke": "-",
+    "robin": "-"
+   }
+  },
+  "smoke.exact": {
+   "2108": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "A",
+    "robin": "-"
+   },
+   "2109": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "A",
+    "robin": "-"
+   }
+  },
+  "smoke.rows-512": {
+   "2109": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "-"
+   },
+   "2108": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "-"
+   }
+  },
+  "smoke.rule-512": {
+   "2108": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "A",
+    "robin": "-"
+   },
+   "2109": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "A",
+    "robin": "-"
+   }
+  },
+  "robin.rows-512": {
+   "2109": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "A"
+   },
+   "2108": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "A"
+   }
+  },
+  "robin.rule-all": {
+   "2108": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "C"
+   },
+   "2109": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "C"
+   }
+  },
+  "coneflower.rows-512": {
+   "2109": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "-"
+   },
+   "2108": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "-"
+   }
+  },
+  "coneflower.exact": {
+   "2108": {
+    "coneflower": "C",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "-"
+   },
+   "2109": {
+    "coneflower": "C",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "-"
+   }
+  },
+  "coneflower.random": {
+   "2109": {
+    "coneflower": "C",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "-"
+   },
+   "2108": {
+    "coneflower": "C",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "-"
+   }
+  },
+  "smoke.rule-all": {
+   "2108": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "A",
+    "robin": "-"
+   },
+   "2109": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "A",
+    "robin": "-"
+   }
+  },
+  "robin.random": {
+   "2109": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "C"
+   },
+   "2108": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "C"
+   }
+  },
+  "robin.rule-512": {
+   "2109": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "C"
+   },
+   "2108": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "C"
+   }
+  },
+  "clover.rule-all": {
+   "2108": {
+    "coneflower": "-",
+    "clover": "C",
+    "smoke": "-",
+    "robin": "-"
+   },
+   "2109": {
+    "coneflower": "-",
+    "clover": "C",
+    "smoke": "-",
+    "robin": "-"
+   }
+  },
+  "smoke.random": {
+   "2108": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "A",
+    "robin": "-"
+   },
+   "2109": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "A",
+    "robin": "-"
+   }
+  },
+  "robin.exact": {
+   "2108": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "C"
+   },
+   "2109": {
+    "coneflower": "-",
+    "clover": "-",
+    "smoke": "-",
+    "robin": "C"
+   }
+  },
+  "clover.rule-512": {
+   "2109": {
+    "coneflower": "-",
+    "clover": "C",
+    "smoke": "-",
+    "robin": "-"
+   },
+   "2108": {
+    "coneflower": "-",
+    "clover": "C",
+    "smoke": "-",
+    "robin": "-"
+   }
+  }
+ },
+ "confirmed": {
+  "plants that can be judged": [
+   "coneflower",
+   "clover",
+   "robin"
+  ],
+  "images for each arm": 6,
+  "right plant": {
+   "exact": 6,
+   "rule-all": 5,
+   "rule-512": 4,
+   "rows-512": 0,
+   "random": 6
+  },
+  "another plant of the four": {
+   "exact": 0,
+   "rule-all": 0,
+   "rule-512": 0,
+   "rows-512": 0,
+   "random": 0
+  },
+  "verdict": {
+   "exact": "draws the plant",
+   "rule-all": "draws the plant",
+   "rule-512": "undecided",
+   "rows-512": "does not draw it",
+   "random": "draws the plant"
+  },
+  "each plant": {
+   "coneflower": {
+    "exact": 2,
+    "rule-all": 1,
+    "rule-512": 0,
+    "rows-512": 0,
+    "random": 2
+   },
+   "clover": {
+    "exact": 2,
+    "rule-all": 2,
+    "rule-512": 2,
+    "rows-512": 0,
+    "random": 2
+   },
+   "smoke": {
+    "exact": 0,
+    "rule-all": 0,
+    "rule-512": 0,
+    "rows-512": 0,
+    "random": 0
+   },
+   "robin": {
+    "exact": 2,
+    "rule-all": 2,
+    "rule-512": 2,
+    "rows-512": 0,
+    "random": 2
+   }
+  },
+  "generic": {
+   "coneflower": 0,
+   "clover": 0,
+   "smoke": 0,
+   "robin": 0
+  }
+ },
+ "with probable": {
+  "plants that can be judged": [
+   "coneflower",
+   "clover",
+   "robin"
+  ],
+  "images for each arm": 6,
+  "right plant": {
+   "exact": 6,
+   "rule-all": 6,
+   "rule-512": 4,
+   "rows-512": 0,
+   "random": 6
+  },
+  "another plant of the four": {
+   "exact": 0,
+   "rule-all": 0,
+   "rule-512": 0,
+   "rows-512": 0,
+   "random": 0
+  },
+  "verdict": {
+   "exact": "draws the plant",
+   "rule-all": "draws the plant",
+   "rule-512": "undecided",
+   "rows-512": "does not draw it",
+   "random": "draws the plant"
+  },
+  "each plant": {
+   "coneflower": {
+    "exact": 2,
+    "rule-all": 2,
+    "rule-512": 0,
+    "rows-512": 0,
+    "random": 2
+   },
+   "clover": {
+    "exact": 2,
+    "rule-all": 2,
+    "rule-512": 2,
+    "rows-512": 0,
+    "random": 2
+   },
+   "smoke": {
+    "exact": 0,
+    "rule-all": 0,
+    "rule-512": 0,
+    "rows-512": 0,
+    "random": 0
+   },
+   "robin": {
+    "exact": 2,
+    "rule-all": 2,
+    "rule-512": 2,
+    "rows-512": 0,
+    "random": 2
+   }
+  },
+  "generic": {
+   "coneflower": 0,
+   "clover": 0,
+   "smoke": 0,
+   "robin": 0
+  }
+ }
+}

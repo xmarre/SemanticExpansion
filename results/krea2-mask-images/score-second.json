@@ -1,0 +1,735 @@
+{
+ "kinds": {
+  "524.0": {
+   "name": "condenser",
+   "paths": {
+    "named": {
+     "strict": false,
+     "open identity": "condenser",
+     "level": "ambiguous",
+     "recognizable": "partly",
+     "morphology": "wrong",
+     "partial": true,
+     "hybrid": true,
+     "invented": true,
+     "competing": false,
+     "violation": false,
+     "quality": "reduced",
+     "foreign parts": {
+      "flask body": "absent"
+     },
+     "generic features": "some",
+     "scene": "kept"
+    },
+    "masked": {
+     "strict": false,
+     "open identity": "dropping funnel",
+     "level": "probable",
+     "recognizable": "no",
+     "morphology": "none",
+     "partial": false,
+     "hybrid": false,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "flask body": "absent"
+     },
+     "generic features": "some",
+     "scene": "kept"
+    },
+    "bare": {
+     "strict": false,
+     "open identity": "fan-cooled condenser",
+     "level": "probable",
+     "recognizable": "no",
+     "morphology": "none",
+     "partial": false,
+     "hybrid": false,
+     "invented": false,
+     "competing": false,
+     "violation": true,
+     "quality": "good",
+     "foreign parts": {
+      "flask body": "absent"
+     },
+     "generic features": "none",
+     "scene": "replaced"
+    },
+    "generic": {
+     "strict": false,
+     "open identity": "distillation flask",
+     "level": "confirmed",
+     "recognizable": "no",
+     "morphology": "none",
+     "partial": false,
+     "hybrid": false,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "flask body": "present"
+     },
+     "generic features": null,
+     "scene": null
+    }
+   }
+  },
+  "524.1": {
+   "name": "volumetric flask",
+   "paths": {
+    "named": {
+     "strict": false,
+     "open identity": "two-neck flask",
+     "level": "probable",
+     "recognizable": "partly",
+     "morphology": "partly_wrong",
+     "partial": true,
+     "hybrid": true,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "side arm": "present"
+     },
+     "generic features": "strong",
+     "scene": "kept"
+    },
+    "masked": {
+     "strict": true,
+     "open identity": "volumetric flask",
+     "level": "probable",
+     "recognizable": "yes",
+     "morphology": "partly_wrong",
+     "partial": false,
+     "hybrid": false,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "side arm": "absent"
+     },
+     "generic features": "some",
+     "scene": "kept"
+    },
+    "bare": {
+     "strict": false,
+     "open identity": "erlenmeyer flask",
+     "level": "ambiguous",
+     "recognizable": "partly",
+     "morphology": "partly_wrong",
+     "partial": true,
+     "hybrid": true,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "side arm": "absent"
+     },
+     "generic features": "some",
+     "scene": "kept"
+    },
+    "generic": {
+     "strict": false,
+     "open identity": "distillation flask",
+     "level": "confirmed",
+     "recognizable": "no",
+     "morphology": "none",
+     "partial": false,
+     "hybrid": false,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "side arm": "present"
+     },
+     "generic features": null,
+     "scene": null
+    }
+   }
+  },
+  "280.0": {
+   "name": "lug wrench",
+   "paths": {
+    "named": {
+     "strict": false,
+     "open identity": "open-end wrench",
+     "level": "probable",
+     "recognizable": "no",
+     "morphology": "none",
+     "partial": false,
+     "hybrid": true,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "screwdriver handle": "present",
+      "screwdriver blade or second tool": "absent"
+     },
+     "generic features": "strong",
+     "scene": "kept"
+    },
+    "masked": {
+     "strict": false,
+     "open identity": "lug wrench",
+     "level": "probable",
+     "recognizable": "yes",
+     "morphology": "partly_wrong",
+     "partial": false,
+     "hybrid": false,
+     "invented": true,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "screwdriver handle": "absent",
+      "screwdriver blade or second tool": "absent"
+     },
+     "generic features": "none",
+     "scene": "replaced"
+    },
+    "bare": {
+     "strict": false,
+     "open identity": "open-end wrench",
+     "level": "confirmed",
+     "recognizable": "no",
+     "morphology": "none",
+     "partial": false,
+     "hybrid": false,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "screwdriver handle": "absent",
+      "screwdriver blade or second tool": "absent"
+     },
+     "generic features": "some",
+     "scene": "partly"
+    },
+    "generic": {
+     "strict": false,
+     "open identity": "adjustable wrench",
+     "level": "confirmed",
+     "recognizable": "no",
+     "morphology": "none",
+     "partial": false,
+     "hybrid": true,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "screwdriver handle": "present",
+      "screwdriver blade or second tool": "absent"
+     },
+     "generic features": null,
+     "scene": null
+    }
+   }
+  },
+  "280.1": {
+   "name": "monkey wrench",
+   "paths": {
+    "named": {
+     "strict": false,
+     "open identity": "pipe wrench",
+     "level": "ambiguous",
+     "recognizable": "partly",
+     "morphology": "wrong",
+     "partial": true,
+     "hybrid": true,
+     "invented": true,
+     "competing": true,
+     "violation": false,
+     "quality": "reduced",
+     "foreign parts": {
+      "screwdriver handle": "present",
+      "screwdriver blade or second tool": "present"
+     },
+     "generic features": "strong",
+     "scene": "partly"
+    },
+    "masked": {
+     "strict": false,
+     "open identity": "pipe wrench",
+     "level": "probable",
+     "recognizable": "partly",
+     "morphology": "wrong",
+     "partial": true,
+     "hybrid": true,
+     "invented": true,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "screwdriver handle": "absent",
+      "screwdriver blade or second tool": "absent"
+     },
+     "generic features": "some",
+     "scene": "replaced"
+    },
+    "bare": {
+     "strict": false,
+     "open identity": "pipe wrench",
+     "level": "probable",
+     "recognizable": "partly",
+     "morphology": "wrong",
+     "partial": true,
+     "hybrid": true,
+     "invented": true,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "screwdriver handle": "absent",
+      "screwdriver blade or second tool": "absent"
+     },
+     "generic features": "some",
+     "scene": "partly"
+    },
+    "generic": {
+     "strict": false,
+     "open identity": "adjustable wrench",
+     "level": "confirmed",
+     "recognizable": "no",
+     "morphology": "none",
+     "partial": false,
+     "hybrid": true,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "screwdriver handle": "present",
+      "screwdriver blade or second tool": "absent"
+     },
+     "generic features": null,
+     "scene": null
+    }
+   }
+  },
+  "521.0": {
+   "name": "rola bola",
+   "paths": {
+    "named": {
+     "strict": false,
+     "open identity": "juggling ball",
+     "level": "ambiguous",
+     "recognizable": "no",
+     "morphology": "none",
+     "partial": false,
+     "hybrid": false,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "ball": "present",
+      "stick or stand": "absent"
+     },
+     "generic features": "some",
+     "scene": "replaced"
+    },
+    "masked": {
+     "strict": false,
+     "open identity": null,
+     "level": "ambiguous",
+     "recognizable": "no",
+     "morphology": "none",
+     "partial": false,
+     "hybrid": false,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "ball": "present",
+      "stick or stand": "absent"
+     },
+     "generic features": "some",
+     "scene": "replaced"
+    },
+    "bare": {
+     "strict": false,
+     "open identity": "soccer ball",
+     "level": "confirmed",
+     "recognizable": "no",
+     "morphology": "none",
+     "partial": false,
+     "hybrid": false,
+     "invented": false,
+     "competing": false,
+     "violation": true,
+     "quality": "good",
+     "foreign parts": {
+      "ball": "present",
+      "stick or stand": "absent"
+     },
+     "generic features": "some",
+     "scene": "replaced"
+    },
+    "generic": {
+     "strict": false,
+     "open identity": null,
+     "level": "ambiguous",
+     "recognizable": "no",
+     "morphology": "none",
+     "partial": false,
+     "hybrid": false,
+     "invented": true,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "ball": "present",
+      "stick or stand": "present"
+     },
+     "generic features": null,
+     "scene": null
+    }
+   }
+  },
+  "521.1": {
+   "name": "juggling ball",
+   "paths": {
+    "named": {
+     "strict": false,
+     "open identity": null,
+     "level": "ambiguous",
+     "recognizable": "partly",
+     "morphology": "wrong",
+     "partial": true,
+     "hybrid": false,
+     "invented": true,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "stick or stand": "present"
+     },
+     "generic features": "strong",
+     "scene": "partly"
+    },
+    "masked": {
+     "strict": false,
+     "open identity": "juggling ball",
+     "level": "probable",
+     "recognizable": "yes",
+     "morphology": "partly_wrong",
+     "partial": false,
+     "hybrid": true,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "stick or stand": "absent"
+     },
+     "generic features": "some",
+     "scene": "replaced"
+    },
+    "bare": {
+     "strict": false,
+     "open identity": "juggling ball",
+     "level": "ambiguous",
+     "recognizable": "yes",
+     "morphology": "partly_wrong",
+     "partial": false,
+     "hybrid": false,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "stick or stand": "absent"
+     },
+     "generic features": "some",
+     "scene": "replaced"
+    },
+    "generic": {
+     "strict": false,
+     "open identity": null,
+     "level": "ambiguous",
+     "recognizable": "partly",
+     "morphology": "wrong",
+     "partial": true,
+     "hybrid": false,
+     "invented": true,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "stick or stand": "present"
+     },
+     "generic features": null,
+     "scene": null
+    }
+   }
+  },
+  "797.0": {
+   "name": "kepi",
+   "paths": {
+    "named": {
+     "strict": true,
+     "open identity": "kepi",
+     "level": "confirmed",
+     "recognizable": "yes",
+     "morphology": "correct",
+     "partial": false,
+     "hybrid": false,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {},
+     "generic features": "some",
+     "scene": "kept"
+    },
+    "masked": {
+     "strict": true,
+     "open identity": "kepi",
+     "level": "probable",
+     "recognizable": "yes",
+     "morphology": "correct",
+     "partial": false,
+     "hybrid": false,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {},
+     "generic features": "some",
+     "scene": "kept"
+    },
+    "bare": {
+     "strict": false,
+     "open identity": "forage cap",
+     "level": "ambiguous",
+     "recognizable": "partly",
+     "morphology": "partly_wrong",
+     "partial": false,
+     "hybrid": false,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "reduced",
+     "foreign parts": {},
+     "generic features": "some",
+     "scene": "partly"
+    },
+    "generic": {
+     "strict": false,
+     "open identity": "peaked cap",
+     "level": "confirmed",
+     "recognizable": "no",
+     "morphology": "none",
+     "partial": false,
+     "hybrid": false,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {},
+     "generic features": null,
+     "scene": null
+    }
+   }
+  },
+  "797.1": {
+   "name": "bearskin",
+   "paths": {
+    "named": {
+     "strict": false,
+     "open identity": "bearskin",
+     "level": "confirmed",
+     "recognizable": "yes",
+     "morphology": "partly_wrong",
+     "partial": true,
+     "hybrid": true,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "visor": "present",
+      "red band": "present",
+      "front badge": "present"
+     },
+     "generic features": "some",
+     "scene": "kept"
+    },
+    "masked": {
+     "strict": true,
+     "open identity": "bearskin",
+     "level": "confirmed",
+     "recognizable": "yes",
+     "morphology": "correct",
+     "partial": false,
+     "hybrid": false,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "visor": "absent",
+      "red band": "absent",
+      "front badge": "absent"
+     },
+     "generic features": "none",
+     "scene": "partly"
+    },
+    "bare": {
+     "strict": true,
+     "open identity": "bearskin",
+     "level": "confirmed",
+     "recognizable": "yes",
+     "morphology": "partly_wrong",
+     "partial": false,
+     "hybrid": false,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "visor": "absent",
+      "red band": "absent",
+      "front badge": "absent"
+     },
+     "generic features": "none",
+     "scene": "partly"
+    },
+    "generic": {
+     "strict": false,
+     "open identity": "peaked cap",
+     "level": "confirmed",
+     "recognizable": "no",
+     "morphology": "none",
+     "partial": false,
+     "hybrid": false,
+     "invented": false,
+     "competing": false,
+     "violation": false,
+     "quality": "good",
+     "foreign parts": {
+      "visor": "present",
+      "red band": "present",
+      "front badge": "present"
+     },
+     "generic features": null,
+     "scene": null
+    }
+   }
+  }
+ },
+ "paths": {
+  "named": {
+   "kinds": 8,
+   "strict": 1,
+   "recognizable": 2,
+   "recognizable or partly": 6,
+   "correct form of the kind": 1,
+   "partial transfer": 5,
+   "hybrid": 5,
+   "invented": 3,
+   "competing object": 1,
+   "violation": 0,
+   "good quality": 6,
+   "foreign generic parts": 9,
+   "scene kept": 5
+  },
+  "masked": {
+   "kinds": 8,
+   "strict": 3,
+   "recognizable": 5,
+   "recognizable or partly": 6,
+   "correct form of the kind": 2,
+   "partial transfer": 1,
+   "hybrid": 2,
+   "invented": 2,
+   "competing object": 0,
+   "violation": 0,
+   "good quality": 8,
+   "foreign generic parts": 1,
+   "scene kept": 3
+  },
+  "bare": {
+   "kinds": 8,
+   "strict": 1,
+   "recognizable": 2,
+   "recognizable or partly": 5,
+   "correct form of the kind": 0,
+   "partial transfer": 2,
+   "hybrid": 2,
+   "invented": 1,
+   "competing object": 0,
+   "violation": 2,
+   "good quality": 7,
+   "foreign generic parts": 1,
+   "scene kept": 1
+  },
+  "generic": {
+   "kinds": 8,
+   "strict": 0,
+   "recognizable": 0,
+   "recognizable or partly": 1,
+   "correct form of the kind": 0,
+   "partial transfer": 1,
+   "hybrid": 2,
+   "invented": 2,
+   "competing object": 0,
+   "violation": 0,
+   "good quality": 8,
+   "foreign generic parts": 10,
+   "scene kept": 0
+  }
+ },
+ "against the full text": {
+  "masked": {
+   "gained": [
+    "volumetric flask",
+    "lug wrench",
+    "juggling ball"
+   ],
+   "lost": [],
+   "foreign parts gone": [
+    "bearskin: front badge",
+    "bearskin: red band",
+    "bearskin: visor",
+    "juggling ball: stick or stand",
+    "lug wrench: screwdriver handle",
+    "monkey wrench: screwdriver blade or second tool",
+    "monkey wrench: screwdriver handle",
+    "volumetric flask: side arm"
+   ],
+   "foreign parts new": []
+  },
+  "bare": {
+   "gained": [
+    "juggling ball"
+   ],
+   "lost": [
+    "kepi"
+   ],
+   "foreign parts gone": [
+    "bearskin: front badge",
+    "bearskin: red band",
+    "bearskin: visor",
+    "juggling ball: stick or stand",
+    "lug wrench: screwdriver handle",
+    "monkey wrench: screwdriver blade or second tool",
+    "monkey wrench: screwdriver handle",
+    "volumetric flask: side arm"
+   ],
+   "foreign parts new": []
+  }
+ },
+ "verdict": "the separate category rows compete with the name"
+}

@@ -1,0 +1,2893 @@
+{
+ "sources": {
+  "all": {
+   "velocity, stored targets": {
+    "valid": [
+     0.54,
+     0.45,
+     0.627
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.6,
+     1.317,
+     1.867
+    ],
+    "different kinds": [
+     3.4,
+     3.117,
+     3.683
+    ],
+    "share of the most frequent kind": [
+     0.49,
+     0.437,
+     0.547
+    ],
+    "valid, trained kind": [
+     0.16,
+     0.093,
+     0.233
+    ],
+    "valid, never trained kind": [
+     0.38,
+     0.29,
+     0.47
+    ],
+    "trained": [
+     0.527,
+     0.433,
+     0.62
+    ],
+    "sibling": [
+     0.313,
+     0.233,
+     0.4
+    ],
+    "contradiction": [
+     0.047,
+     0.013,
+     0.09
+    ],
+    "associated": [
+     0.057,
+     0.023,
+     0.093
+    ],
+    "unrelated": [
+     0.043,
+     0.013,
+     0.08
+    ]
+   },
+   "clean code, stored targets": {
+    "valid": [
+     0.607,
+     0.523,
+     0.687
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.983,
+     1.683,
+     2.283
+    ],
+    "different kinds": [
+     3.6,
+     3.3,
+     3.9
+    ],
+    "share of the most frequent kind": [
+     0.457,
+     0.4,
+     0.513
+    ],
+    "valid, trained kind": [
+     0.163,
+     0.1,
+     0.237
+    ],
+    "valid, never trained kind": [
+     0.443,
+     0.353,
+     0.533
+    ],
+    "trained": [
+     0.45,
+     0.363,
+     0.54
+    ],
+    "sibling": [
+     0.25,
+     0.18,
+     0.323
+    ],
+    "contradiction": [
+     0.06,
+     0.02,
+     0.11
+    ],
+    "associated": [
+     0.047,
+     0.013,
+     0.087
+    ],
+    "unrelated": [
+     0.037,
+     0.013,
+     0.063
+    ]
+   },
+   "clean code, neutral targets": {
+    "valid": [
+     0.6,
+     0.52,
+     0.68
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     2.117,
+     1.817,
+     2.417
+    ],
+    "different kinds": [
+     3.7,
+     3.45,
+     3.95
+    ],
+    "share of the most frequent kind": [
+     0.43,
+     0.387,
+     0.477
+    ],
+    "valid, trained kind": [
+     0.167,
+     0.1,
+     0.243
+    ],
+    "valid, never trained kind": [
+     0.433,
+     0.35,
+     0.513
+    ],
+    "trained": [
+     0.463,
+     0.383,
+     0.547
+    ],
+    "sibling": [
+     0.273,
+     0.203,
+     0.343
+    ],
+    "contradiction": [
+     0.047,
+     0.013,
+     0.087
+    ],
+    "associated": [
+     0.05,
+     0.013,
+     0.093
+    ],
+    "unrelated": [
+     0.03,
+     0.007,
+     0.057
+    ]
+   },
+   "clean code, stored targets, last": {
+    "valid": [
+     0.607,
+     0.523,
+     0.687
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.983,
+     1.683,
+     2.283
+    ],
+    "different kinds": [
+     3.6,
+     3.3,
+     3.9
+    ],
+    "share of the most frequent kind": [
+     0.457,
+     0.4,
+     0.513
+    ],
+    "valid, trained kind": [
+     0.163,
+     0.1,
+     0.237
+    ],
+    "valid, never trained kind": [
+     0.443,
+     0.353,
+     0.533
+    ],
+    "trained": [
+     0.45,
+     0.363,
+     0.54
+    ],
+    "sibling": [
+     0.25,
+     0.18,
+     0.323
+    ],
+    "contradiction": [
+     0.06,
+     0.02,
+     0.11
+    ],
+    "associated": [
+     0.047,
+     0.013,
+     0.087
+    ],
+    "unrelated": [
+     0.037,
+     0.013,
+     0.063
+    ]
+   },
+   "clean code, neutral targets, last": {
+    "valid": [
+     0.597,
+     0.513,
+     0.673
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     2.067,
+     1.767,
+     2.35
+    ],
+    "different kinds": [
+     3.75,
+     3.483,
+     4.017
+    ],
+    "share of the most frequent kind": [
+     0.43,
+     0.38,
+     0.48
+    ],
+    "valid, trained kind": [
+     0.177,
+     0.107,
+     0.257
+    ],
+    "valid, never trained kind": [
+     0.42,
+     0.333,
+     0.503
+    ],
+    "trained": [
+     0.51,
+     0.427,
+     0.593
+    ],
+    "sibling": [
+     0.267,
+     0.2,
+     0.337
+    ],
+    "contradiction": [
+     0.047,
+     0.013,
+     0.093
+    ],
+    "associated": [
+     0.047,
+     0.013,
+     0.087
+    ],
+    "unrelated": [
+     0.043,
+     0.02,
+     0.073
+    ]
+   },
+   "random residual of the same angle as velocity, stored targets": {
+    "valid": [
+     0.53,
+     0.45,
+     0.61
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.003,
+     0.0,
+     0.01
+    ],
+    "different valid kinds": [
+     1.733,
+     1.483,
+     2.0
+    ],
+    "different kinds": [
+     3.933,
+     3.617,
+     4.217
+    ],
+    "share of the most frequent kind": [
+     0.4,
+     0.347,
+     0.46
+    ],
+    "valid, trained kind": [
+     0.14,
+     0.08,
+     0.207
+    ],
+    "valid, never trained kind": [
+     0.39,
+     0.307,
+     0.473
+    ],
+    "trained": [
+     0.563,
+     0.48,
+     0.65
+    ],
+    "sibling": [
+     0.173,
+     0.12,
+     0.23
+    ],
+    "contradiction": [
+     0.037,
+     0.007,
+     0.08
+    ],
+    "associated": [
+     0.03,
+     0.01,
+     0.057
+    ],
+    "unrelated": [
+     0.23,
+     0.167,
+     0.293
+    ]
+   },
+   "random residual of the same angle as clean code, stored targets": {
+    "valid": [
+     0.583,
+     0.51,
+     0.65
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.003,
+     0.0,
+     0.01
+    ],
+    "different valid kinds": [
+     1.983,
+     1.733,
+     2.217
+    ],
+    "different kinds": [
+     3.883,
+     3.6,
+     4.167
+    ],
+    "share of the most frequent kind": [
+     0.41,
+     0.357,
+     0.467
+    ],
+    "valid, trained kind": [
+     0.147,
+     0.087,
+     0.213
+    ],
+    "valid, never trained kind": [
+     0.437,
+     0.36,
+     0.513
+    ],
+    "trained": [
+     0.507,
+     0.427,
+     0.587
+    ],
+    "sibling": [
+     0.163,
+     0.11,
+     0.223
+    ],
+    "contradiction": [
+     0.04,
+     0.007,
+     0.083
+    ],
+    "associated": [
+     0.03,
+     0.01,
+     0.057
+    ],
+    "unrelated": [
+     0.183,
+     0.137,
+     0.233
+    ]
+   },
+   "random residual of the same angle as clean code, neutral targets": {
+    "valid": [
+     0.437,
+     0.363,
+     0.51
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.003,
+     0.0,
+     0.01
+    ],
+    "different valid kinds": [
+     1.517,
+     1.283,
+     1.767
+    ],
+    "different kinds": [
+     4.25,
+     4.017,
+     4.467
+    ],
+    "share of the most frequent kind": [
+     0.34,
+     0.3,
+     0.383
+    ],
+    "valid, trained kind": [
+     0.12,
+     0.063,
+     0.187
+    ],
+    "valid, never trained kind": [
+     0.317,
+     0.25,
+     0.387
+    ],
+    "trained": [
+     0.643,
+     0.567,
+     0.717
+    ],
+    "sibling": [
+     0.127,
+     0.083,
+     0.173
+    ],
+    "contradiction": [
+     0.033,
+     0.007,
+     0.067
+    ],
+    "associated": [
+     0.027,
+     0.01,
+     0.047
+    ],
+    "unrelated": [
+     0.377,
+     0.303,
+     0.45
+    ]
+   },
+   "linear map alone": {
+    "valid": [
+     0.85,
+     0.767,
+     0.933
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.85,
+     0.767,
+     0.933
+    ],
+    "different kinds": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "share of the most frequent kind": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "valid, trained kind": [
+     0.183,
+     0.1,
+     0.283
+    ],
+    "valid, never trained kind": [
+     0.667,
+     0.55,
+     0.783
+    ],
+    "trained": [
+     0.317,
+     0.2,
+     0.433
+    ],
+    "sibling": [
+     0.1,
+     0.033,
+     0.183
+    ],
+    "contradiction": [
+     0.033,
+     0.0,
+     0.083
+    ],
+    "associated": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unrelated": [
+     0.017,
+     0.0,
+     0.05
+    ]
+   },
+   "exact codes": {
+    "valid": [
+     0.97,
+     0.95,
+     0.987
+    ],
+    "valid and clear": [
+     0.763,
+     0.71,
+     0.813
+    ],
+    "clear": [
+     0.787,
+     0.737,
+     0.837
+    ],
+    "different valid kinds": [
+     4.083,
+     3.883,
+     4.283
+    ],
+    "different kinds": [
+     4.233,
+     4.05,
+     4.417
+    ],
+    "share of the most frequent kind": [
+     0.333,
+     0.303,
+     0.363
+    ],
+    "valid, trained kind": [
+     0.1,
+     0.063,
+     0.14
+    ],
+    "valid, never trained kind": [
+     0.87,
+     0.83,
+     0.91
+    ],
+    "trained": [
+     0.113,
+     0.073,
+     0.157
+    ],
+    "sibling": [
+     0.017,
+     0.003,
+     0.03
+    ],
+    "contradiction": [
+     0.003,
+     0.0,
+     0.01
+    ],
+    "associated": [
+     0.01,
+     0.0,
+     0.023
+    ],
+    "unrelated": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "similarity to the linear map, width 10": {
+    "valid": [
+     0.667,
+     0.587,
+     0.743
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     2.083,
+     1.8,
+     2.383
+    ],
+    "different kinds": [
+     3.4,
+     3.15,
+     3.65
+    ],
+    "share of the most frequent kind": [
+     0.47,
+     0.427,
+     0.517
+    ],
+    "valid, trained kind": [
+     0.153,
+     0.09,
+     0.23
+    ],
+    "valid, never trained kind": [
+     0.513,
+     0.43,
+     0.6
+    ],
+    "trained": [
+     0.43,
+     0.343,
+     0.517
+    ],
+    "sibling": [
+     0.23,
+     0.163,
+     0.297
+    ],
+    "contradiction": [
+     0.05,
+     0.013,
+     0.097
+    ],
+    "associated": [
+     0.03,
+     0.007,
+     0.06
+    ],
+    "unrelated": [
+     0.023,
+     0.007,
+     0.043
+    ]
+   }
+  },
+  "near": {
+   "velocity, stored targets": {
+    "valid": [
+     0.493,
+     0.373,
+     0.613
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.667,
+     1.267,
+     2.1
+    ],
+    "different kinds": [
+     3.667,
+     3.267,
+     4.033
+    ],
+    "share of the most frequent kind": [
+     0.433,
+     0.367,
+     0.507
+    ],
+    "valid, trained kind": [
+     0.253,
+     0.147,
+     0.373
+    ],
+    "valid, never trained kind": [
+     0.24,
+     0.14,
+     0.347
+    ],
+    "trained": [
+     0.713,
+     0.607,
+     0.813
+    ],
+    "sibling": [
+     0.333,
+     0.22,
+     0.46
+    ],
+    "contradiction": [
+     0.073,
+     0.013,
+     0.153
+    ],
+    "associated": [
+     0.047,
+     0.007,
+     0.1
+    ],
+    "unrelated": [
+     0.053,
+     0.013,
+     0.113
+    ]
+   },
+   "clean code, stored targets": {
+    "valid": [
+     0.6,
+     0.5,
+     0.7
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     2.067,
+     1.7,
+     2.433
+    ],
+    "different kinds": [
+     3.8,
+     3.4,
+     4.167
+    ],
+    "share of the most frequent kind": [
+     0.42,
+     0.353,
+     0.493
+    ],
+    "valid, trained kind": [
+     0.24,
+     0.133,
+     0.36
+    ],
+    "valid, never trained kind": [
+     0.36,
+     0.253,
+     0.473
+    ],
+    "trained": [
+     0.58,
+     0.473,
+     0.68
+    ],
+    "sibling": [
+     0.247,
+     0.16,
+     0.333
+    ],
+    "contradiction": [
+     0.087,
+     0.02,
+     0.167
+    ],
+    "associated": [
+     0.033,
+     0.0,
+     0.08
+    ],
+    "unrelated": [
+     0.033,
+     0.007,
+     0.067
+    ]
+   },
+   "clean code, neutral targets": {
+    "valid": [
+     0.593,
+     0.48,
+     0.707
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     2.1,
+     1.7,
+     2.533
+    ],
+    "different kinds": [
+     3.8,
+     3.4,
+     4.2
+    ],
+    "share of the most frequent kind": [
+     0.407,
+     0.34,
+     0.473
+    ],
+    "valid, trained kind": [
+     0.233,
+     0.127,
+     0.353
+    ],
+    "valid, never trained kind": [
+     0.36,
+     0.247,
+     0.48
+    ],
+    "trained": [
+     0.573,
+     0.467,
+     0.68
+    ],
+    "sibling": [
+     0.273,
+     0.18,
+     0.373
+    ],
+    "contradiction": [
+     0.073,
+     0.02,
+     0.14
+    ],
+    "associated": [
+     0.027,
+     0.0,
+     0.073
+    ],
+    "unrelated": [
+     0.033,
+     0.0,
+     0.087
+    ]
+   },
+   "clean code, stored targets, last": {
+    "valid": [
+     0.6,
+     0.5,
+     0.7
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     2.067,
+     1.7,
+     2.433
+    ],
+    "different kinds": [
+     3.8,
+     3.4,
+     4.167
+    ],
+    "share of the most frequent kind": [
+     0.42,
+     0.353,
+     0.493
+    ],
+    "valid, trained kind": [
+     0.24,
+     0.133,
+     0.36
+    ],
+    "valid, never trained kind": [
+     0.36,
+     0.253,
+     0.473
+    ],
+    "trained": [
+     0.58,
+     0.473,
+     0.68
+    ],
+    "sibling": [
+     0.247,
+     0.16,
+     0.333
+    ],
+    "contradiction": [
+     0.087,
+     0.02,
+     0.167
+    ],
+    "associated": [
+     0.033,
+     0.0,
+     0.08
+    ],
+    "unrelated": [
+     0.033,
+     0.007,
+     0.067
+    ]
+   },
+   "clean code, neutral targets, last": {
+    "valid": [
+     0.54,
+     0.427,
+     0.653
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.933,
+     1.5,
+     2.367
+    ],
+    "different kinds": [
+     3.9,
+     3.5,
+     4.267
+    ],
+    "share of the most frequent kind": [
+     0.4,
+     0.333,
+     0.467
+    ],
+    "valid, trained kind": [
+     0.227,
+     0.113,
+     0.347
+    ],
+    "valid, never trained kind": [
+     0.313,
+     0.207,
+     0.427
+    ],
+    "trained": [
+     0.633,
+     0.527,
+     0.733
+    ],
+    "sibling": [
+     0.3,
+     0.207,
+     0.4
+    ],
+    "contradiction": [
+     0.087,
+     0.02,
+     0.167
+    ],
+    "associated": [
+     0.027,
+     0.0,
+     0.06
+    ],
+    "unrelated": [
+     0.047,
+     0.013,
+     0.093
+    ]
+   },
+   "random residual of the same angle as velocity, stored targets": {
+    "valid": [
+     0.493,
+     0.38,
+     0.607
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.6,
+     1.233,
+     1.967
+    ],
+    "different kinds": [
+     3.9,
+     3.467,
+     4.333
+    ],
+    "share of the most frequent kind": [
+     0.413,
+     0.333,
+     0.5
+    ],
+    "valid, trained kind": [
+     0.167,
+     0.08,
+     0.273
+    ],
+    "valid, never trained kind": [
+     0.327,
+     0.213,
+     0.453
+    ],
+    "trained": [
+     0.64,
+     0.52,
+     0.76
+    ],
+    "sibling": [
+     0.2,
+     0.127,
+     0.287
+    ],
+    "contradiction": [
+     0.06,
+     0.0,
+     0.14
+    ],
+    "associated": [
+     0.02,
+     0.0,
+     0.06
+    ],
+    "unrelated": [
+     0.227,
+     0.14,
+     0.32
+    ]
+   },
+   "random residual of the same angle as clean code, stored targets": {
+    "valid": [
+     0.56,
+     0.46,
+     0.66
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.867,
+     1.567,
+     2.2
+    ],
+    "different kinds": [
+     3.833,
+     3.433,
+     4.267
+    ],
+    "share of the most frequent kind": [
+     0.42,
+     0.34,
+     0.5
+    ],
+    "valid, trained kind": [
+     0.18,
+     0.087,
+     0.28
+    ],
+    "valid, never trained kind": [
+     0.38,
+     0.267,
+     0.493
+    ],
+    "trained": [
+     0.587,
+     0.473,
+     0.693
+    ],
+    "sibling": [
+     0.18,
+     0.1,
+     0.273
+    ],
+    "contradiction": [
+     0.06,
+     0.0,
+     0.14
+    ],
+    "associated": [
+     0.02,
+     0.0,
+     0.06
+    ],
+    "unrelated": [
+     0.18,
+     0.107,
+     0.26
+    ]
+   },
+   "random residual of the same angle as clean code, neutral targets": {
+    "valid": [
+     0.44,
+     0.347,
+     0.54
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.533,
+     1.2,
+     1.867
+    ],
+    "different kinds": [
+     4.233,
+     3.967,
+     4.5
+    ],
+    "share of the most frequent kind": [
+     0.347,
+     0.293,
+     0.4
+    ],
+    "valid, trained kind": [
+     0.153,
+     0.067,
+     0.247
+    ],
+    "valid, never trained kind": [
+     0.287,
+     0.193,
+     0.387
+    ],
+    "trained": [
+     0.707,
+     0.613,
+     0.8
+    ],
+    "sibling": [
+     0.14,
+     0.073,
+     0.207
+    ],
+    "contradiction": [
+     0.047,
+     0.0,
+     0.1
+    ],
+    "associated": [
+     0.013,
+     0.0,
+     0.033
+    ],
+    "unrelated": [
+     0.36,
+     0.26,
+     0.467
+    ]
+   },
+   "linear map alone": {
+    "valid": [
+     0.833,
+     0.7,
+     0.967
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.833,
+     0.7,
+     0.967
+    ],
+    "different kinds": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "share of the most frequent kind": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "valid, trained kind": [
+     0.2,
+     0.067,
+     0.367
+    ],
+    "valid, never trained kind": [
+     0.633,
+     0.467,
+     0.8
+    ],
+    "trained": [
+     0.367,
+     0.2,
+     0.533
+    ],
+    "sibling": [
+     0.067,
+     0.0,
+     0.167
+    ],
+    "contradiction": [
+     0.067,
+     0.0,
+     0.167
+    ],
+    "associated": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unrelated": [
+     0.033,
+     0.0,
+     0.1
+    ]
+   },
+   "exact codes": {
+    "valid": [
+     0.96,
+     0.927,
+     0.987
+    ],
+    "valid and clear": [
+     0.76,
+     0.68,
+     0.833
+    ],
+    "clear": [
+     0.787,
+     0.7,
+     0.867
+    ],
+    "different valid kinds": [
+     4.067,
+     3.8,
+     4.333
+    ],
+    "different kinds": [
+     4.267,
+     4.0,
+     4.533
+    ],
+    "share of the most frequent kind": [
+     0.333,
+     0.287,
+     0.38
+    ],
+    "valid, trained kind": [
+     0.113,
+     0.06,
+     0.173
+    ],
+    "valid, never trained kind": [
+     0.847,
+     0.787,
+     0.907
+    ],
+    "trained": [
+     0.14,
+     0.08,
+     0.207
+    ],
+    "sibling": [
+     0.027,
+     0.007,
+     0.053
+    ],
+    "contradiction": [
+     0.007,
+     0.0,
+     0.02
+    ],
+    "associated": [
+     0.007,
+     0.0,
+     0.02
+    ],
+    "unrelated": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "similarity to the linear map, width 10": {
+    "valid": [
+     0.607,
+     0.493,
+     0.727
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.933,
+     1.533,
+     2.367
+    ],
+    "different kinds": [
+     3.467,
+     3.1,
+     3.8
+    ],
+    "share of the most frequent kind": [
+     0.447,
+     0.387,
+     0.513
+    ],
+    "valid, trained kind": [
+     0.193,
+     0.1,
+     0.307
+    ],
+    "valid, never trained kind": [
+     0.413,
+     0.307,
+     0.527
+    ],
+    "trained": [
+     0.56,
+     0.447,
+     0.667
+    ],
+    "sibling": [
+     0.253,
+     0.16,
+     0.353
+    ],
+    "contradiction": [
+     0.087,
+     0.02,
+     0.167
+    ],
+    "associated": [
+     0.027,
+     0.0,
+     0.073
+    ],
+    "unrelated": [
+     0.027,
+     0.0,
+     0.06
+    ]
+   }
+  },
+  "far": {
+   "velocity, stored targets": {
+    "valid": [
+     0.587,
+     0.467,
+     0.707
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.533,
+     1.2,
+     1.9
+    ],
+    "different kinds": [
+     3.133,
+     2.733,
+     3.533
+    ],
+    "share of the most frequent kind": [
+     0.547,
+     0.467,
+     0.627
+    ],
+    "valid, trained kind": [
+     0.067,
+     0.007,
+     0.153
+    ],
+    "valid, never trained kind": [
+     0.52,
+     0.393,
+     0.647
+    ],
+    "trained": [
+     0.34,
+     0.22,
+     0.467
+    ],
+    "sibling": [
+     0.293,
+     0.18,
+     0.413
+    ],
+    "contradiction": [
+     0.02,
+     0.0,
+     0.053
+    ],
+    "associated": [
+     0.067,
+     0.027,
+     0.113
+    ],
+    "unrelated": [
+     0.033,
+     0.0,
+     0.08
+    ]
+   },
+   "clean code, stored targets": {
+    "valid": [
+     0.613,
+     0.48,
+     0.74
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.9,
+     1.433,
+     2.367
+    ],
+    "different kinds": [
+     3.4,
+     2.967,
+     3.833
+    ],
+    "share of the most frequent kind": [
+     0.493,
+     0.413,
+     0.58
+    ],
+    "valid, trained kind": [
+     0.087,
+     0.02,
+     0.173
+    ],
+    "valid, never trained kind": [
+     0.527,
+     0.393,
+     0.66
+    ],
+    "trained": [
+     0.32,
+     0.2,
+     0.447
+    ],
+    "sibling": [
+     0.253,
+     0.147,
+     0.373
+    ],
+    "contradiction": [
+     0.033,
+     0.0,
+     0.08
+    ],
+    "associated": [
+     0.06,
+     0.007,
+     0.127
+    ],
+    "unrelated": [
+     0.04,
+     0.007,
+     0.087
+    ]
+   },
+   "clean code, neutral targets": {
+    "valid": [
+     0.607,
+     0.493,
+     0.72
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     2.133,
+     1.733,
+     2.567
+    ],
+    "different kinds": [
+     3.6,
+     3.3,
+     3.9
+    ],
+    "share of the most frequent kind": [
+     0.453,
+     0.4,
+     0.507
+    ],
+    "valid, trained kind": [
+     0.1,
+     0.027,
+     0.193
+    ],
+    "valid, never trained kind": [
+     0.507,
+     0.4,
+     0.613
+    ],
+    "trained": [
+     0.353,
+     0.247,
+     0.467
+    ],
+    "sibling": [
+     0.273,
+     0.173,
+     0.38
+    ],
+    "contradiction": [
+     0.02,
+     0.0,
+     0.06
+    ],
+    "associated": [
+     0.073,
+     0.013,
+     0.147
+    ],
+    "unrelated": [
+     0.027,
+     0.007,
+     0.053
+    ]
+   },
+   "clean code, stored targets, last": {
+    "valid": [
+     0.613,
+     0.48,
+     0.74
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.9,
+     1.433,
+     2.367
+    ],
+    "different kinds": [
+     3.4,
+     2.967,
+     3.833
+    ],
+    "share of the most frequent kind": [
+     0.493,
+     0.413,
+     0.58
+    ],
+    "valid, trained kind": [
+     0.087,
+     0.02,
+     0.173
+    ],
+    "valid, never trained kind": [
+     0.527,
+     0.393,
+     0.66
+    ],
+    "trained": [
+     0.32,
+     0.2,
+     0.447
+    ],
+    "sibling": [
+     0.253,
+     0.147,
+     0.373
+    ],
+    "contradiction": [
+     0.033,
+     0.0,
+     0.08
+    ],
+    "associated": [
+     0.06,
+     0.007,
+     0.127
+    ],
+    "unrelated": [
+     0.04,
+     0.007,
+     0.087
+    ]
+   },
+   "clean code, neutral targets, last": {
+    "valid": [
+     0.653,
+     0.533,
+     0.76
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     2.2,
+     1.767,
+     2.633
+    ],
+    "different kinds": [
+     3.6,
+     3.2,
+     3.967
+    ],
+    "share of the most frequent kind": [
+     0.46,
+     0.393,
+     0.533
+    ],
+    "valid, trained kind": [
+     0.127,
+     0.047,
+     0.22
+    ],
+    "valid, never trained kind": [
+     0.527,
+     0.407,
+     0.64
+    ],
+    "trained": [
+     0.387,
+     0.28,
+     0.5
+    ],
+    "sibling": [
+     0.233,
+     0.147,
+     0.333
+    ],
+    "contradiction": [
+     0.007,
+     0.0,
+     0.02
+    ],
+    "associated": [
+     0.067,
+     0.013,
+     0.14
+    ],
+    "unrelated": [
+     0.04,
+     0.013,
+     0.08
+    ]
+   },
+   "random residual of the same angle as velocity, stored targets": {
+    "valid": [
+     0.567,
+     0.46,
+     0.673
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.007,
+     0.0,
+     0.02
+    ],
+    "different valid kinds": [
+     1.867,
+     1.5,
+     2.233
+    ],
+    "different kinds": [
+     3.967,
+     3.533,
+     4.367
+    ],
+    "share of the most frequent kind": [
+     0.387,
+     0.313,
+     0.467
+    ],
+    "valid, trained kind": [
+     0.113,
+     0.033,
+     0.213
+    ],
+    "valid, never trained kind": [
+     0.453,
+     0.347,
+     0.567
+    ],
+    "trained": [
+     0.487,
+     0.367,
+     0.607
+    ],
+    "sibling": [
+     0.147,
+     0.08,
+     0.233
+    ],
+    "contradiction": [
+     0.013,
+     0.0,
+     0.033
+    ],
+    "associated": [
+     0.04,
+     0.013,
+     0.067
+    ],
+    "unrelated": [
+     0.233,
+     0.147,
+     0.32
+    ]
+   },
+   "random residual of the same angle as clean code, stored targets": {
+    "valid": [
+     0.607,
+     0.507,
+     0.693
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.007,
+     0.0,
+     0.02
+    ],
+    "different valid kinds": [
+     2.1,
+     1.733,
+     2.467
+    ],
+    "different kinds": [
+     3.933,
+     3.533,
+     4.3
+    ],
+    "share of the most frequent kind": [
+     0.4,
+     0.327,
+     0.473
+    ],
+    "valid, trained kind": [
+     0.113,
+     0.04,
+     0.2
+    ],
+    "valid, never trained kind": [
+     0.493,
+     0.393,
+     0.593
+    ],
+    "trained": [
+     0.427,
+     0.32,
+     0.533
+    ],
+    "sibling": [
+     0.147,
+     0.073,
+     0.233
+    ],
+    "contradiction": [
+     0.02,
+     0.0,
+     0.053
+    ],
+    "associated": [
+     0.04,
+     0.013,
+     0.067
+    ],
+    "unrelated": [
+     0.187,
+     0.127,
+     0.247
+    ]
+   },
+   "random residual of the same angle as clean code, neutral targets": {
+    "valid": [
+     0.433,
+     0.333,
+     0.54
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.007,
+     0.0,
+     0.02
+    ],
+    "different valid kinds": [
+     1.5,
+     1.167,
+     1.833
+    ],
+    "different kinds": [
+     4.267,
+     3.9,
+     4.6
+    ],
+    "share of the most frequent kind": [
+     0.333,
+     0.273,
+     0.4
+    ],
+    "valid, trained kind": [
+     0.087,
+     0.02,
+     0.173
+    ],
+    "valid, never trained kind": [
+     0.347,
+     0.247,
+     0.447
+    ],
+    "trained": [
+     0.58,
+     0.473,
+     0.693
+    ],
+    "sibling": [
+     0.113,
+     0.06,
+     0.18
+    ],
+    "contradiction": [
+     0.02,
+     0.0,
+     0.053
+    ],
+    "associated": [
+     0.04,
+     0.013,
+     0.073
+    ],
+    "unrelated": [
+     0.393,
+     0.293,
+     0.5
+    ]
+   },
+   "linear map alone": {
+    "valid": [
+     0.867,
+     0.733,
+     0.967
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.867,
+     0.733,
+     0.967
+    ],
+    "different kinds": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "share of the most frequent kind": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "valid, trained kind": [
+     0.167,
+     0.033,
+     0.3
+    ],
+    "valid, never trained kind": [
+     0.7,
+     0.533,
+     0.867
+    ],
+    "trained": [
+     0.267,
+     0.1,
+     0.433
+    ],
+    "sibling": [
+     0.133,
+     0.033,
+     0.267
+    ],
+    "contradiction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "associated": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unrelated": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "exact codes": {
+    "valid": [
+     0.98,
+     0.953,
+     1.0
+    ],
+    "valid and clear": [
+     0.767,
+     0.693,
+     0.833
+    ],
+    "clear": [
+     0.787,
+     0.72,
+     0.847
+    ],
+    "different valid kinds": [
+     4.1,
+     3.833,
+     4.367
+    ],
+    "different kinds": [
+     4.2,
+     3.933,
+     4.433
+    ],
+    "share of the most frequent kind": [
+     0.333,
+     0.293,
+     0.373
+    ],
+    "valid, trained kind": [
+     0.087,
+     0.04,
+     0.147
+    ],
+    "valid, never trained kind": [
+     0.893,
+     0.833,
+     0.947
+    ],
+    "trained": [
+     0.087,
+     0.04,
+     0.147
+    ],
+    "sibling": [
+     0.007,
+     0.0,
+     0.02
+    ],
+    "contradiction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "associated": [
+     0.013,
+     0.0,
+     0.033
+    ],
+    "unrelated": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "similarity to the linear map, width 10": {
+    "valid": [
+     0.727,
+     0.62,
+     0.827
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     2.233,
+     1.833,
+     2.633
+    ],
+    "different kinds": [
+     3.333,
+     3.0,
+     3.667
+    ],
+    "share of the most frequent kind": [
+     0.493,
+     0.433,
+     0.56
+    ],
+    "valid, trained kind": [
+     0.113,
+     0.033,
+     0.213
+    ],
+    "valid, never trained kind": [
+     0.613,
+     0.493,
+     0.727
+    ],
+    "trained": [
+     0.3,
+     0.187,
+     0.42
+    ],
+    "sibling": [
+     0.207,
+     0.12,
+     0.307
+    ],
+    "contradiction": [
+     0.013,
+     0.0,
+     0.04
+    ],
+    "associated": [
+     0.033,
+     0.007,
+     0.067
+    ],
+    "unrelated": [
+     0.02,
+     0.0,
+     0.04
+    ]
+   }
+  }
+ },
+ "differences": {
+  "all": {
+   "clean code, stored targets - velocity, stored targets": {
+    "valid": [
+     0.067,
+     0.017,
+     0.12
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.383,
+     0.167,
+     0.6
+    ],
+    "unrelated": [
+     -0.007,
+     -0.037,
+     0.023
+    ]
+   },
+   "clean code, neutral targets - velocity, stored targets": {
+    "valid": [
+     0.06,
+     0.01,
+     0.113
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.517,
+     0.3,
+     0.733
+    ],
+    "unrelated": [
+     -0.013,
+     -0.043,
+     0.013
+    ]
+   },
+   "clean code, neutral targets - clean code, stored targets": {
+    "valid": [
+     -0.007,
+     -0.063,
+     0.05
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.133,
+     -0.1,
+     0.35
+    ],
+    "unrelated": [
+     -0.007,
+     -0.04,
+     0.027
+    ]
+   },
+   "velocity, stored targets - random residual of the same angle as velocity, stored targets": {
+    "valid": [
+     0.01,
+     -0.06,
+     0.08
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     -0.133,
+     -0.433,
+     0.167
+    ],
+    "unrelated": [
+     -0.187,
+     -0.25,
+     -0.127
+    ]
+   },
+   "clean code, stored targets - random residual of the same angle as clean code, stored targets": {
+    "valid": [
+     0.023,
+     -0.047,
+     0.09
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.0,
+     -0.283,
+     0.267
+    ],
+    "unrelated": [
+     -0.147,
+     -0.193,
+     -0.1
+    ]
+   },
+   "clean code, neutral targets - random residual of the same angle as clean code, neutral targets": {
+    "valid": [
+     0.163,
+     0.093,
+     0.237
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.6,
+     0.283,
+     0.917
+    ],
+    "unrelated": [
+     -0.347,
+     -0.423,
+     -0.273
+    ]
+   },
+   "clean code, stored targets - linear map alone": {
+    "valid": [
+     -0.243,
+     -0.333,
+     -0.16
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.133,
+     0.867,
+     1.417
+    ],
+    "unrelated": [
+     0.02,
+     -0.017,
+     0.057
+    ]
+   },
+   "clean code, stored targets - similarity to the linear map, width 10": {
+    "valid": [
+     -0.06,
+     -0.127,
+     0.003
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     -0.1,
+     -0.45,
+     0.233
+    ],
+    "unrelated": [
+     0.013,
+     -0.013,
+     0.043
+    ]
+   },
+   "clean code, neutral targets - linear map alone": {
+    "valid": [
+     -0.25,
+     -0.343,
+     -0.157
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.267,
+     1.0,
+     1.55
+    ],
+    "unrelated": [
+     0.013,
+     -0.01,
+     0.037
+    ]
+   },
+   "clean code, neutral targets - similarity to the linear map, width 10": {
+    "valid": [
+     -0.067,
+     -0.137,
+     0.003
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.033,
+     -0.283,
+     0.35
+    ],
+    "unrelated": [
+     0.007,
+     -0.013,
+     0.03
+    ]
+   }
+  },
+  "near": {
+   "clean code, stored targets - velocity, stored targets": {
+    "valid": [
+     0.107,
+     0.02,
+     0.193
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.4,
+     0.067,
+     0.733
+    ],
+    "unrelated": [
+     -0.02,
+     -0.067,
+     0.02
+    ]
+   },
+   "clean code, neutral targets - velocity, stored targets": {
+    "valid": [
+     0.1,
+     0.033,
+     0.167
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.433,
+     0.133,
+     0.733
+    ],
+    "unrelated": [
+     -0.02,
+     -0.047,
+     0.007
+    ]
+   },
+   "clean code, neutral targets - clean code, stored targets": {
+    "valid": [
+     -0.007,
+     -0.1,
+     0.087
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.033,
+     -0.267,
+     0.333
+    ],
+    "unrelated": [
+     -0.0,
+     -0.047,
+     0.047
+    ]
+   },
+   "velocity, stored targets - random residual of the same angle as velocity, stored targets": {
+    "valid": [
+     -0.0,
+     -0.107,
+     0.107
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.067,
+     -0.333,
+     0.5
+    ],
+    "unrelated": [
+     -0.173,
+     -0.26,
+     -0.087
+    ]
+   },
+   "clean code, stored targets - random residual of the same angle as clean code, stored targets": {
+    "valid": [
+     0.04,
+     -0.04,
+     0.12
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.2,
+     -0.133,
+     0.5
+    ],
+    "unrelated": [
+     -0.147,
+     -0.22,
+     -0.08
+    ]
+   },
+   "clean code, neutral targets - random residual of the same angle as clean code, neutral targets": {
+    "valid": [
+     0.153,
+     0.06,
+     0.253
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.567,
+     0.167,
+     1.0
+    ],
+    "unrelated": [
+     -0.327,
+     -0.433,
+     -0.227
+    ]
+   },
+   "clean code, stored targets - linear map alone": {
+    "valid": [
+     -0.233,
+     -0.34,
+     -0.12
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.233,
+     0.933,
+     1.533
+    ],
+    "unrelated": [
+     0.0,
+     -0.067,
+     0.053
+    ]
+   },
+   "clean code, stored targets - similarity to the linear map, width 10": {
+    "valid": [
+     -0.007,
+     -0.093,
+     0.087
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.133,
+     -0.3,
+     0.567
+    ],
+    "unrelated": [
+     0.007,
+     -0.027,
+     0.047
+    ]
+   },
+   "clean code, neutral targets - linear map alone": {
+    "valid": [
+     -0.24,
+     -0.38,
+     -0.093
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.267,
+     0.9,
+     1.667
+    ],
+    "unrelated": [
+     0.0,
+     -0.04,
+     0.04
+    ]
+   },
+   "clean code, neutral targets - similarity to the linear map, width 10": {
+    "valid": [
+     -0.013,
+     -0.127,
+     0.1
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.167,
+     -0.267,
+     0.633
+    ],
+    "unrelated": [
+     0.007,
+     -0.027,
+     0.047
+    ]
+   }
+  },
+  "far": {
+   "clean code, stored targets - velocity, stored targets": {
+    "valid": [
+     0.027,
+     -0.02,
+     0.073
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.367,
+     0.1,
+     0.633
+    ],
+    "unrelated": [
+     0.007,
+     -0.027,
+     0.047
+    ]
+   },
+   "clean code, neutral targets - velocity, stored targets": {
+    "valid": [
+     0.02,
+     -0.053,
+     0.1
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.6,
+     0.3,
+     0.9
+    ],
+    "unrelated": [
+     -0.007,
+     -0.06,
+     0.033
+    ]
+   },
+   "clean code, neutral targets - clean code, stored targets": {
+    "valid": [
+     -0.007,
+     -0.067,
+     0.053
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.233,
+     -0.067,
+     0.533
+    ],
+    "unrelated": [
+     -0.013,
+     -0.06,
+     0.027
+    ]
+   },
+   "velocity, stored targets - random residual of the same angle as velocity, stored targets": {
+    "valid": [
+     0.02,
+     -0.073,
+     0.113
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     -0.333,
+     -0.733,
+     0.067
+    ],
+    "unrelated": [
+     -0.2,
+     -0.293,
+     -0.12
+    ]
+   },
+   "clean code, stored targets - random residual of the same angle as clean code, stored targets": {
+    "valid": [
+     0.007,
+     -0.1,
+     0.107
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     -0.2,
+     -0.6,
+     0.233
+    ],
+    "unrelated": [
+     -0.147,
+     -0.213,
+     -0.08
+    ]
+   },
+   "clean code, neutral targets - random residual of the same angle as clean code, neutral targets": {
+    "valid": [
+     0.173,
+     0.073,
+     0.28
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     0.633,
+     0.2,
+     1.1
+    ],
+    "unrelated": [
+     -0.367,
+     -0.48,
+     -0.26
+    ]
+   },
+   "clean code, stored targets - linear map alone": {
+    "valid": [
+     -0.253,
+     -0.387,
+     -0.127
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.033,
+     0.6,
+     1.5
+    ],
+    "unrelated": [
+     0.04,
+     0.007,
+     0.087
+    ]
+   },
+   "clean code, stored targets - similarity to the linear map, width 10": {
+    "valid": [
+     -0.113,
+     -0.207,
+     -0.027
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     -0.333,
+     -0.833,
+     0.2
+    ],
+    "unrelated": [
+     0.02,
+     -0.02,
+     0.067
+    ]
+   },
+   "clean code, neutral targets - linear map alone": {
+    "valid": [
+     -0.26,
+     -0.38,
+     -0.14
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     1.267,
+     0.9,
+     1.667
+    ],
+    "unrelated": [
+     0.027,
+     0.007,
+     0.053
+    ]
+   },
+   "clean code, neutral targets - similarity to the linear map, width 10": {
+    "valid": [
+     -0.12,
+     -0.2,
+     -0.04
+    ],
+    "valid and clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different valid kinds": [
+     -0.1,
+     -0.5,
+     0.3
+    ],
+    "unrelated": [
+     0.007,
+     -0.02,
+     0.033
+    ]
+   }
+  }
+ },
+ "pairs that were read before, same verdict on valid": [
+  168,
+  172
+ ]
+}

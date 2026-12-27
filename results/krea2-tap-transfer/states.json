@@ -1,0 +1,1050 @@
+{
+ "note": "Transcribed from the run's reports, rounded to 4 significant digits. Late taps: 26, 29, 32, 35.",
+ "natural": {
+  "names": 600,
+  "rows": 1421,
+  "tap_length_1_50_99_percent": {
+   "2": [
+    8.076,
+    11.72,
+    20.67
+   ],
+   "5": [
+    19.54,
+    26.07,
+    34.66
+   ],
+   "8": [
+    31.45,
+    39.88,
+    50.72
+   ],
+   "11": [
+    35.42,
+    45.1,
+    56.3
+   ],
+   "14": [
+    38.79,
+    51.66,
+    63.72
+   ],
+   "17": [
+    43.17,
+    58.83,
+    74.02
+   ],
+   "20": [
+    55.27,
+    74.99,
+    88.44
+   ],
+   "23": [
+    66.28,
+    89.52,
+    100.9
+   ],
+   "26": [
+    118.0,
+    138.2,
+    154.1
+   ],
+   "29": [
+    171.1,
+    197.8,
+    233.0
+   ],
+   "32": [
+    256.4,
+    300.6,
+    370.2
+   ],
+   "35": [
+    440.3,
+    525.7,
+    613.0
+   ]
+  },
+  "consistency_error_median": 0.7227
+ },
+ "margin_limit": 0.5882,
+ "mean": {
+  "name": {
+   "margin": 0.3314,
+   "reads_as_the_name": 0.8667,
+   "in_category": 0.4,
+   "along_name": 1.0,
+   "distance_to_name": 0.0,
+   "distance_to_neutral": 1.0,
+   "tap_length_rank": [
+    0.5147,
+    0.5746,
+    0.5553,
+    0.522,
+    0.4992,
+    0.4695,
+    0.4836,
+    0.4299,
+    0.4984,
+    0.5901,
+    0.5445,
+    0.4691
+   ],
+   "consistency_error": 0.8416,
+   "consistency_rank": 0.6203,
+   "fused_length_rank": 0.5418
+  },
+  "late": {
+   "margin": 0.6196,
+   "reads_as_the_name": 0.6,
+   "in_category": 0.4,
+   "along_name": 0.6323,
+   "distance_to_name": 0.5779,
+   "distance_to_neutral": 0.7742,
+   "tap_length_rank": [
+    0.5241,
+    0.2716,
+    0.1037,
+    0.1371,
+    0.1096,
+    0.09458,
+    0.1414,
+    0.1644,
+    0.4984,
+    0.5901,
+    0.5445,
+    0.4691
+   ],
+   "consistency_error": 1.114,
+   "consistency_rank": 0.8989,
+   "fused_length_rank": 0.613
+  },
+  "early": {
+   "margin": 0.8491,
+   "reads_as_the_name": 0.0,
+   "in_category": 0.4,
+   "along_name": 0.3686,
+   "distance_to_name": 0.7738,
+   "distance_to_neutral": 0.5793,
+   "tap_length_rank": [
+    0.5147,
+    0.5746,
+    0.5553,
+    0.522,
+    0.4992,
+    0.4695,
+    0.4836,
+    0.4299,
+    0.2774,
+    0.3329,
+    0.692,
+    0.6076
+   ],
+   "consistency_error": 1.024,
+   "consistency_rank": 0.8589,
+   "fused_length_rank": 0.1273
+  },
+  "neutral": {
+   "margin": 0.9895,
+   "reads_as_the_name": 0.0,
+   "in_category": 0.0,
+   "along_name": 0.0,
+   "distance_to_name": 1.0,
+   "distance_to_neutral": 0.0,
+   "tap_length_rank": [
+    0.5241,
+    0.2716,
+    0.1037,
+    0.1371,
+    0.1096,
+    0.09458,
+    0.1414,
+    0.1644,
+    0.2774,
+    0.3329,
+    0.692,
+    0.6076
+   ],
+   "consistency_error": 0.8267,
+   "consistency_rank": 0.6613,
+   "fused_length_rank": 0.4284
+  },
+  "groups": {
+   "early": {
+    "size": 0.5793,
+    "along_name": 0.3686,
+    "random_size": 0.6015,
+    "input_change": 0.7759
+   },
+   "late": {
+    "size": 0.7742,
+    "along_name": 0.6323,
+    "random_size": 0.7266,
+    "input_change": 0.2814
+   },
+   "interaction": 0.1741,
+   "one_tap_along_name": {
+    "2": 0.008181,
+    "5": -0.002265,
+    "8": 0.0294,
+    "11": 0.02458,
+    "14": 0.07117,
+    "17": 0.06895,
+    "20": 0.07959,
+    "23": 0.1788,
+    "26": 0.1037,
+    "29": 0.2952,
+    "32": 0.2778,
+    "35": -0.04307
+   }
+  }
+ },
+ "after_text_stage": {
+  "cacao": {
+   "name": {
+    "along_name": 1.0,
+    "distance_to_name": 0.0
+   },
+   "late": {
+    "along_name": 0.5867,
+    "distance_to_name": 0.5551
+   },
+   "early": {
+    "along_name": 0.3666,
+    "distance_to_name": 0.825
+   },
+   "neutral": {
+    "along_name": 0.0,
+    "distance_to_name": 1.0
+   }
+  },
+  "lantana": {
+   "name": {
+    "along_name": 1.0,
+    "distance_to_name": 0.0
+   },
+   "late": {
+    "along_name": 0.5895,
+    "distance_to_name": 0.5766
+   },
+   "early": {
+    "along_name": 0.4018,
+    "distance_to_name": 0.7507
+   },
+   "neutral": {
+    "along_name": 0.0,
+    "distance_to_name": 1.0
+   }
+  }
+ },
+ "names": {
+  "cacao": {
+   "name": {
+    "nearest_name": "cacao",
+    "margin": 0.3855,
+    "reads_as_the_name": true,
+    "nearest_category": "a conifer",
+    "in_category": false,
+    "along_name": 1.0,
+    "distance_to_name": 0.0,
+    "distance_to_neutral": 1.0,
+    "consistency_error": 0.7596,
+    "consistency_rank": 0.564,
+    "fused_length_rank": 0.513
+   },
+   "late": {
+    "nearest_name": "cacao",
+    "margin": 0.6971,
+    "reads_as_the_name": false,
+    "nearest_category": "a conifer",
+    "in_category": false,
+    "along_name": 0.5768,
+    "distance_to_name": 0.6423,
+    "distance_to_neutral": 0.7524,
+    "consistency_error": 1.115,
+    "consistency_rank": 0.9451,
+    "fused_length_rank": 0.8821
+   },
+   "early": {
+    "nearest_name": "cacao",
+    "margin": 0.8906,
+    "reads_as_the_name": false,
+    "nearest_category": "a hoofed animal",
+    "in_category": false,
+    "along_name": 0.402,
+    "distance_to_name": 0.7521,
+    "distance_to_neutral": 0.608,
+    "consistency_error": 1.037,
+    "consistency_rank": 0.8678,
+    "fused_length_rank": 0.1144
+   },
+   "groups": {
+    "early.size": 0.608,
+    "early.along_name": 0.402,
+    "early.random_size": 0.614,
+    "late.size": 0.7524,
+    "late.along_name": 0.5768,
+    "late.random_size": 0.731,
+    "early.input_change": 0.6942,
+    "late.input_change": 0.2681,
+    "interaction": 0.1486
+   }
+  },
+  "lantana": {
+   "name": {
+    "nearest_name": "lantana",
+    "margin": 0.39,
+    "reads_as_the_name": true,
+    "nearest_category": "a garden flower",
+    "in_category": false,
+    "along_name": 1.0,
+    "distance_to_name": 0.0,
+    "distance_to_neutral": 1.0,
+    "consistency_error": 0.9208,
+    "consistency_rank": 0.7126,
+    "fused_length_rank": 0.4785
+   },
+   "late": {
+    "nearest_name": "lantana",
+    "margin": 0.5694,
+    "reads_as_the_name": true,
+    "nearest_category": "a garden flower",
+    "in_category": false,
+    "along_name": 0.6671,
+    "distance_to_name": 0.5737,
+    "distance_to_neutral": 0.8144,
+    "consistency_error": 1.14,
+    "consistency_rank": 0.9325,
+    "fused_length_rank": 0.6165
+   },
+   "early": {
+    "nearest_name": "lantana",
+    "margin": 0.9089,
+    "reads_as_the_name": false,
+    "nearest_category": "fireworks and lights",
+    "in_category": false,
+    "along_name": 0.3275,
+    "distance_to_name": 0.8048,
+    "distance_to_neutral": 0.5502,
+    "consistency_error": 1.007,
+    "consistency_rank": 0.8481,
+    "fused_length_rank": 0.1159
+   },
+   "groups": {
+    "early.size": 0.5502,
+    "early.along_name": 0.3275,
+    "early.random_size": 0.5754,
+    "late.size": 0.8144,
+    "late.along_name": 0.6671,
+    "late.random_size": 0.7723,
+    "early.input_change": 0.7091,
+    "late.input_change": 0.2923,
+    "interaction": 0.1661
+   }
+  },
+  "papaya": {
+   "name": {
+    "nearest_name": "papaya",
+    "margin": 0.2522,
+    "reads_as_the_name": true,
+    "nearest_category": "a fruit",
+    "in_category": false,
+    "along_name": 1.0,
+    "distance_to_name": 0.0,
+    "distance_to_neutral": 1.0,
+    "consistency_error": 0.8056,
+    "consistency_rank": 0.5626,
+    "fused_length_rank": 0.8543
+   },
+   "late": {
+    "nearest_name": "papaya",
+    "margin": 0.7624,
+    "reads_as_the_name": false,
+    "nearest_category": "a spice",
+    "in_category": false,
+    "along_name": 0.5527,
+    "distance_to_name": 0.6419,
+    "distance_to_neutral": 0.7194,
+    "consistency_error": 1.129,
+    "consistency_rank": 0.9044,
+    "fused_length_rank": 0.8001
+   },
+   "early": {
+    "nearest_name": "papaya",
+    "margin": 0.7971,
+    "reads_as_the_name": false,
+    "nearest_category": "a hoofed animal",
+    "in_category": false,
+    "along_name": 0.4387,
+    "distance_to_name": 0.7245,
+    "distance_to_neutral": 0.6344,
+    "consistency_error": 1.068,
+    "consistency_rank": 0.8994,
+    "fused_length_rank": 0.374
+   },
+   "groups": {
+    "early.size": 0.6344,
+    "early.along_name": 0.4387,
+    "early.random_size": 0.5859,
+    "late.size": 0.7194,
+    "late.along_name": 0.5527,
+    "late.random_size": 0.677,
+    "early.input_change": 0.8109,
+    "late.input_change": 0.2768,
+    "interaction": 0.1384
+   }
+  },
+  "coconut palm": {
+   "name": {
+    "nearest_name": "coconut palm",
+    "margin": 0.2195,
+    "reads_as_the_name": true,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 1.0,
+    "distance_to_name": 0.0,
+    "distance_to_neutral": 1.0,
+    "consistency_error": 0.7092,
+    "consistency_rank": 0.4754,
+    "fused_length_rank": 0.2006
+   },
+   "late": {
+    "nearest_name": "coconut palm",
+    "margin": 0.5573,
+    "reads_as_the_name": true,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 0.5771,
+    "distance_to_name": 0.609,
+    "distance_to_neutral": 0.7246,
+    "consistency_error": 0.9999,
+    "consistency_rank": 0.8397,
+    "fused_length_rank": 0.5774
+   },
+   "early": {
+    "nearest_name": "coconut palm",
+    "margin": 0.8626,
+    "reads_as_the_name": false,
+    "nearest_category": "a uniform",
+    "in_category": false,
+    "along_name": 0.4548,
+    "distance_to_name": 0.7185,
+    "distance_to_neutral": 0.6526,
+    "consistency_error": 1.023,
+    "consistency_rank": 0.8678,
+    "fused_length_rank": 0.07882
+   },
+   "groups": {
+    "early.size": 0.6526,
+    "early.along_name": 0.4548,
+    "early.random_size": 0.6998,
+    "late.size": 0.7246,
+    "late.along_name": 0.5771,
+    "late.random_size": 0.683,
+    "early.input_change": 0.857,
+    "late.input_change": 0.25,
+    "interaction": 0.1668
+   }
+  },
+  "fan palm": {
+   "name": {
+    "nearest_name": "fan palm",
+    "margin": 0.491,
+    "reads_as_the_name": true,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 1.0,
+    "distance_to_name": 0.0,
+    "distance_to_neutral": 1.0,
+    "consistency_error": 0.7521,
+    "consistency_rank": 0.5485,
+    "fused_length_rank": 0.4402
+   },
+   "late": {
+    "nearest_name": "fan palm",
+    "margin": 0.7699,
+    "reads_as_the_name": false,
+    "nearest_category": "a deciduous tree",
+    "in_category": false,
+    "along_name": 0.5773,
+    "distance_to_name": 0.6189,
+    "distance_to_neutral": 0.7332,
+    "consistency_error": 1.006,
+    "consistency_rank": 0.8474,
+    "fused_length_rank": 0.7062
+   },
+   "early": {
+    "nearest_name": "fan palm",
+    "margin": 0.8764,
+    "reads_as_the_name": false,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 0.4236,
+    "distance_to_name": 0.7315,
+    "distance_to_neutral": 0.6182,
+    "consistency_error": 1.001,
+    "consistency_rank": 0.8446,
+    "fused_length_rank": 0.102
+   },
+   "groups": {
+    "early.size": 0.6182,
+    "early.along_name": 0.4236,
+    "early.random_size": 0.6526,
+    "late.size": 0.7332,
+    "late.along_name": 0.5773,
+    "late.random_size": 0.6876,
+    "early.input_change": 0.7888,
+    "late.input_change": 0.2579,
+    "interaction": 0.1779
+   }
+  },
+  "tree fern": {
+   "name": {
+    "nearest_name": "tree fern",
+    "margin": 0.2861,
+    "reads_as_the_name": true,
+    "nearest_category": "a jellyfish or coral",
+    "in_category": false,
+    "along_name": 1.0,
+    "distance_to_name": 0.0,
+    "distance_to_neutral": 1.0,
+    "consistency_error": 0.6834,
+    "consistency_rank": 0.4353,
+    "fused_length_rank": 0.297
+   },
+   "late": {
+    "nearest_name": "tree fern",
+    "margin": 0.7686,
+    "reads_as_the_name": false,
+    "nearest_category": "a deciduous tree",
+    "in_category": false,
+    "along_name": 0.5257,
+    "distance_to_name": 0.6627,
+    "distance_to_neutral": 0.7005,
+    "consistency_error": 0.9221,
+    "consistency_rank": 0.77,
+    "fused_length_rank": 0.5324
+   },
+   "early": {
+    "nearest_name": "tree fern",
+    "margin": 0.7898,
+    "reads_as_the_name": false,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 0.483,
+    "distance_to_name": 0.6898,
+    "distance_to_neutral": 0.6647,
+    "consistency_error": 0.9914,
+    "consistency_rank": 0.8361,
+    "fused_length_rank": 0.1967
+   },
+   "groups": {
+    "early.size": 0.6647,
+    "early.along_name": 0.483,
+    "early.random_size": 0.6808,
+    "late.size": 0.7005,
+    "late.along_name": 0.5257,
+    "late.random_size": 0.668,
+    "early.input_change": 0.7877,
+    "late.input_change": 0.2409,
+    "interaction": 0.1625
+   }
+  },
+  "croton": {
+   "name": {
+    "nearest_name": "croton",
+    "margin": 0.7229,
+    "reads_as_the_name": false,
+    "nearest_category": "a garden flower",
+    "in_category": false,
+    "along_name": 1.0,
+    "distance_to_name": 0.0,
+    "distance_to_neutral": 1.0,
+    "consistency_error": 0.6264,
+    "consistency_rank": 0.3214,
+    "fused_length_rank": 0.6175
+   },
+   "late": {
+    "nearest_name": "croton",
+    "margin": 0.9581,
+    "reads_as_the_name": false,
+    "nearest_category": "a garden flower",
+    "in_category": false,
+    "along_name": 0.6106,
+    "distance_to_name": 0.6167,
+    "distance_to_neutral": 0.7756,
+    "consistency_error": 1.194,
+    "consistency_rank": 0.9093,
+    "fused_length_rank": 0.8747
+   },
+   "early": {
+    "nearest_name": "croton",
+    "margin": 0.9116,
+    "reads_as_the_name": false,
+    "nearest_category": "a hoofed animal",
+    "in_category": false,
+    "along_name": 0.3748,
+    "distance_to_name": 0.7752,
+    "distance_to_neutral": 0.592,
+    "consistency_error": 1.173,
+    "consistency_rank": 0.9564,
+    "fused_length_rank": 0.1812
+   },
+   "groups": {
+    "early.size": 0.592,
+    "early.along_name": 0.3748,
+    "early.random_size": 0.6095,
+    "late.size": 0.7756,
+    "late.along_name": 0.6106,
+    "late.random_size": 0.7261,
+    "early.input_change": 0.8039,
+    "late.input_change": 0.2884,
+    "interaction": 0.1838
+   }
+  },
+  "monstera": {
+   "name": {
+    "nearest_name": "monstera",
+    "margin": 0.1754,
+    "reads_as_the_name": true,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 1.0,
+    "distance_to_name": 0.0,
+    "distance_to_neutral": 1.0,
+    "consistency_error": 1.069,
+    "consistency_rank": 0.894,
+    "fused_length_rank": 0.7868
+   },
+   "late": {
+    "nearest_name": "monstera",
+    "margin": 0.4046,
+    "reads_as_the_name": true,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 0.7292,
+    "distance_to_name": 0.4947,
+    "distance_to_neutral": 0.8385,
+    "consistency_error": 1.266,
+    "consistency_rank": 0.992,
+    "fused_length_rank": 0.8018
+   },
+   "early": {
+    "nearest_name": "monstera",
+    "margin": 0.8891,
+    "reads_as_the_name": false,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 0.285,
+    "distance_to_name": 0.8305,
+    "distance_to_neutral": 0.5096,
+    "consistency_error": 1.036,
+    "consistency_rank": 0.8692,
+    "fused_length_rank": 0.06076
+   },
+   "groups": {
+    "early.size": 0.5096,
+    "early.along_name": 0.285,
+    "early.random_size": 0.5718,
+    "late.size": 0.8385,
+    "late.along_name": 0.7292,
+    "late.random_size": 0.787,
+    "early.input_change": 0.7772,
+    "late.input_change": 0.3166,
+    "interaction": 0.1673
+   }
+  },
+  "alocasia": {
+   "name": {
+    "nearest_name": "alocasia",
+    "margin": 0.5905,
+    "reads_as_the_name": false,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 1.0,
+    "distance_to_name": 0.0,
+    "distance_to_neutral": 1.0,
+    "consistency_error": 0.8631,
+    "consistency_rank": 0.6864,
+    "fused_length_rank": 0.4673
+   },
+   "late": {
+    "nearest_name": "alocasia",
+    "margin": 0.7876,
+    "reads_as_the_name": false,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 0.658,
+    "distance_to_name": 0.5461,
+    "distance_to_neutral": 0.7838,
+    "consistency_error": 1.04,
+    "consistency_rank": 0.85,
+    "fused_length_rank": 0.3859
+   },
+   "early": {
+    "nearest_name": "alocasia",
+    "margin": 0.8709,
+    "reads_as_the_name": false,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 0.3415,
+    "distance_to_name": 0.7933,
+    "distance_to_neutral": 0.5589,
+    "consistency_error": 0.9794,
+    "consistency_rank": 0.8158,
+    "fused_length_rank": 0.04574
+   },
+   "groups": {
+    "early.size": 0.5589,
+    "early.along_name": 0.3415,
+    "early.random_size": 0.5924,
+    "late.size": 0.7838,
+    "late.along_name": 0.658,
+    "late.random_size": 0.7547,
+    "early.input_change": 0.7201,
+    "late.input_change": 0.2725,
+    "interaction": 0.1977
+   }
+  },
+  "anthurium": {
+   "name": {
+    "nearest_name": "anthurium",
+    "margin": 0.281,
+    "reads_as_the_name": true,
+    "nearest_category": "a garden flower",
+    "in_category": false,
+    "along_name": 1.0,
+    "distance_to_name": 0.0,
+    "distance_to_neutral": 1.0,
+    "consistency_error": 0.8544,
+    "consistency_rank": 0.6671,
+    "fused_length_rank": 0.3669
+   },
+   "late": {
+    "nearest_name": "anthurium",
+    "margin": 0.4971,
+    "reads_as_the_name": true,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 0.6742,
+    "distance_to_name": 0.5295,
+    "distance_to_neutral": 0.793,
+    "consistency_error": 1.044,
+    "consistency_rank": 0.8495,
+    "fused_length_rank": 0.3941
+   },
+   "early": {
+    "nearest_name": "anthurium",
+    "margin": 0.8425,
+    "reads_as_the_name": false,
+    "nearest_category": "fireworks and lights",
+    "in_category": false,
+    "along_name": 0.3407,
+    "distance_to_name": 0.7936,
+    "distance_to_neutral": 0.5578,
+    "consistency_error": 0.9632,
+    "consistency_rank": 0.7984,
+    "fused_length_rank": 0.05301
+   },
+   "groups": {
+    "early.size": 0.5578,
+    "early.along_name": 0.3407,
+    "early.random_size": 0.602,
+    "late.size": 0.793,
+    "late.along_name": 0.6742,
+    "late.random_size": 0.7357,
+    "early.input_change": 0.7329,
+    "late.input_change": 0.2662,
+    "interaction": 0.1538
+   }
+  },
+  "heliconia": {
+   "name": {
+    "nearest_name": "heliconia",
+    "margin": 0.2163,
+    "reads_as_the_name": true,
+    "nearest_category": "a garden flower",
+    "in_category": false,
+    "along_name": 1.0,
+    "distance_to_name": 0.0,
+    "distance_to_neutral": 1.0,
+    "consistency_error": 0.9853,
+    "consistency_rank": 0.7679,
+    "fused_length_rank": 0.7687
+   },
+   "late": {
+    "nearest_name": "heliconia",
+    "margin": 0.5735,
+    "reads_as_the_name": true,
+    "nearest_category": "a garden flower",
+    "in_category": false,
+    "along_name": 0.6829,
+    "distance_to_name": 0.5498,
+    "distance_to_neutral": 0.8174,
+    "consistency_error": 1.234,
+    "consistency_rank": 0.9592,
+    "fused_length_rank": 0.5968
+   },
+   "early": {
+    "nearest_name": "heliconia",
+    "margin": 0.7858,
+    "reads_as_the_name": false,
+    "nearest_category": "a lizard",
+    "in_category": false,
+    "along_name": 0.3121,
+    "distance_to_name": 0.8199,
+    "distance_to_neutral": 0.5444,
+    "consistency_error": 1.03,
+    "consistency_rank": 0.8669,
+    "fused_length_rank": 0.1605
+   },
+   "groups": {
+    "early.size": 0.5444,
+    "early.along_name": 0.3121,
+    "early.random_size": 0.545,
+    "late.size": 0.8174,
+    "late.along_name": 0.6829,
+    "late.random_size": 0.753,
+    "early.input_change": 0.789,
+    "late.input_change": 0.3112,
+    "interaction": 0.223
+   }
+  },
+  "bird of paradise": {
+   "name": {
+    "nearest_name": "bird of paradise",
+    "margin": 0.1447,
+    "reads_as_the_name": true,
+    "nearest_category": "a deciduous tree",
+    "in_category": false,
+    "along_name": 1.0,
+    "distance_to_name": 0.0,
+    "distance_to_neutral": 1.0,
+    "consistency_error": 0.8309,
+    "consistency_rank": 0.6128,
+    "fused_length_rank": 0.3985
+   },
+   "late": {
+    "nearest_name": "bird of paradise",
+    "margin": 0.3901,
+    "reads_as_the_name": true,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 0.6678,
+    "distance_to_name": 0.5303,
+    "distance_to_neutral": 0.7854,
+    "consistency_error": 1.077,
+    "consistency_rank": 0.895,
+    "fused_length_rank": 0.4426
+   },
+   "early": {
+    "nearest_name": "bird of paradise",
+    "margin": 0.8721,
+    "reads_as_the_name": false,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 0.3436,
+    "distance_to_name": 0.7872,
+    "distance_to_neutral": 0.5539,
+    "consistency_error": 0.9988,
+    "consistency_rank": 0.8406,
+    "fused_length_rank": 0.03706
+   },
+   "groups": {
+    "early.size": 0.5539,
+    "early.along_name": 0.3436,
+    "early.random_size": 0.593,
+    "late.size": 0.7854,
+    "late.along_name": 0.6678,
+    "late.random_size": 0.7238,
+    "early.input_change": 0.7644,
+    "late.input_change": 0.2778,
+    "interaction": 0.1648
+   }
+  },
+  "calathea": {
+   "name": {
+    "nearest_name": "calathea",
+    "margin": 0.3279,
+    "reads_as_the_name": true,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 1.0,
+    "distance_to_name": 0.0,
+    "distance_to_neutral": 1.0,
+    "consistency_error": 1.173,
+    "consistency_rank": 0.9001,
+    "fused_length_rank": 0.8567
+   },
+   "late": {
+    "nearest_name": "calathea",
+    "margin": 0.5471,
+    "reads_as_the_name": true,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 0.7329,
+    "distance_to_name": 0.4939,
+    "distance_to_neutral": 0.8424,
+    "consistency_error": 1.38,
+    "consistency_rank": 0.9887,
+    "fused_length_rank": 0.833
+   },
+   "early": {
+    "nearest_name": "calathea",
+    "margin": 0.8457,
+    "reads_as_the_name": false,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 0.2583,
+    "distance_to_name": 0.8504,
+    "distance_to_neutral": 0.4896,
+    "consistency_error": 1.02,
+    "consistency_rank": 0.8594,
+    "fused_length_rank": 0.1018
+   },
+   "groups": {
+    "early.size": 0.4896,
+    "early.along_name": 0.2583,
+    "early.random_size": 0.5065,
+    "late.size": 0.8424,
+    "late.along_name": 0.7329,
+    "late.random_size": 0.7749,
+    "early.input_change": 0.7608,
+    "late.input_change": 0.3419,
+    "interaction": 0.2075
+   }
+  },
+  "bromeliad": {
+   "name": {
+    "nearest_name": "bromeliad",
+    "margin": 0.2193,
+    "reads_as_the_name": true,
+    "nearest_category": "a flowering shrub",
+    "in_category": false,
+    "along_name": 1.0,
+    "distance_to_name": 0.0,
+    "distance_to_neutral": 1.0,
+    "consistency_error": 0.8522,
+    "consistency_rank": 0.6592,
+    "fused_length_rank": 0.468
+   },
+   "late": {
+    "nearest_name": "bromeliad",
+    "margin": 0.496,
+    "reads_as_the_name": true,
+    "nearest_category": "a flowering shrub",
+    "in_category": false,
+    "along_name": 0.6497,
+    "distance_to_name": 0.5692,
+    "distance_to_neutral": 0.7895,
+    "consistency_error": 1.113,
+    "consistency_rank": 0.9165,
+    "fused_length_rank": 0.399
+   },
+   "early": {
+    "nearest_name": "bromeliad",
+    "margin": 0.8157,
+    "reads_as_the_name": false,
+    "nearest_category": "a flowering shrub",
+    "in_category": false,
+    "along_name": 0.3522,
+    "distance_to_name": 0.7869,
+    "distance_to_neutral": 0.5689,
+    "consistency_error": 1.008,
+    "consistency_rank": 0.8495,
+    "fused_length_rank": 0.06334
+   },
+   "groups": {
+    "early.size": 0.5689,
+    "early.along_name": 0.3522,
+    "early.random_size": 0.6137,
+    "late.size": 0.7895,
+    "late.along_name": 0.6497,
+    "late.random_size": 0.7279,
+    "early.input_change": 0.8402,
+    "late.input_change": 0.2823,
+    "interaction": 0.1838
+   }
+  },
+  "moth orchid": {
+   "name": {
+    "nearest_name": "moth orchid",
+    "margin": 0.2681,
+    "reads_as_the_name": true,
+    "nearest_category": "tropical plants",
+    "in_category": true,
+    "along_name": 1.0,
+    "distance_to_name": 0.0,
+    "distance_to_neutral": 1.0,
+    "consistency_error": 0.7397,
+    "consistency_rank": 0.4974,
+    "fused_length_rank": 0.6137
+   },
+   "late": {
+    "nearest_name": "moth orchid",
+    "margin": 0.5148,
+    "reads_as_the_name": true,
+    "nearest_category": "a garden flower",
+    "in_category": false,
+    "along_name": 0.6021,
+    "distance_to_name": 0.5902,
+    "distance_to_neutral": 0.7432,
+    "consistency_error": 1.049,
+    "consistency_rank": 0.8847,
+    "fused_length_rank": 0.3521
+   },
+   "early": {
+    "nearest_name": "moth orchid",
+    "margin": 0.7771,
+    "reads_as_the_name": false,
+    "nearest_category": "a jellyfish or coral",
+    "in_category": false,
+    "along_name": 0.3911,
+    "distance_to_name": 0.7495,
+    "distance_to_neutral": 0.5864,
+    "consistency_error": 1.024,
+    "consistency_rank": 0.8636,
+    "fused_length_rank": 0.2245
+   },
+   "groups": {
+    "early.size": 0.5864,
+    "early.along_name": 0.3911,
+    "early.random_size": 0.5795,
+    "late.size": 0.7432,
+    "late.along_name": 0.6021,
+    "late.random_size": 0.6975,
+    "early.input_change": 0.8032,
+    "late.input_change": 0.2785,
+    "interaction": 0.1691
+   }
+  }
+ },
+ "neutral_phrases": {
+  "in general": {
+   "nearest_name": "bottle glass",
+   "margin": 0.9809,
+   "reads_as_the_name": false,
+   "nearest_category": "a photograph type",
+   "in_category": false,
+   "along_name": 0.0,
+   "distance_to_name": 1.0,
+   "distance_to_neutral": 0.0,
+   "consistency_error": 0.8205,
+   "consistency_rank": 0.6533,
+   "fused_length_rank": 0.6369
+  },
+  "on the whole": {
+   "nearest_name": "isometric illustration",
+   "margin": 0.9953,
+   "reads_as_the_name": false,
+   "nearest_category": "fireworks and lights",
+   "in_category": false,
+   "along_name": 0.0,
+   "distance_to_name": 1.0,
+   "distance_to_neutral": 0.0,
+   "consistency_error": 0.8308,
+   "consistency_rank": 0.6667,
+   "fused_length_rank": 0.2895
+  }
+ }
+}

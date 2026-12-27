@@ -1,0 +1,321 @@
+{
+ "generic text, own layout against the native one": 0.0,
+ "35.single1": {
+  "answer": "Peregrine",
+  "tokens": [
+   "P",
+   "ere",
+   "gr",
+   "ine"
+  ],
+  "count": 4,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 9
+ },
+ "35.single2": {
+  "answer": "Peregrine",
+  "tokens": [
+   "P",
+   "ere",
+   "gr",
+   "ine"
+  ],
+  "count": 4,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 9
+ },
+ "35.list1": {
+  "answer": "Common Raven",
+  "tokens": [
+   "Common",
+   "ĠRaven"
+  ],
+  "count": 2,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 7
+ },
+ "35.list2": {
+  "answer": "Peregrine Falcon",
+  "tokens": [
+   "P",
+   "ere",
+   "gr",
+   "ine",
+   "ĠFalcon"
+  ],
+  "count": 5,
+  "over four": true,
+  "cut": false,
+  "rows before the padding": 10
+ },
+ "35.list3": {
+  "answer": "Common Raven",
+  "tokens": [
+   "Common",
+   "ĠRaven"
+  ],
+  "count": 2,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 7
+ },
+ "135.single1": {
+  "answer": "Coq au vin",
+  "tokens": [
+   "Co",
+   "q",
+   "Ġau",
+   "Ġvin"
+  ],
+  "count": 4,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 9
+ },
+ "135.single2": {
+  "answer": "Coq au vin",
+  "tokens": [
+   "Co",
+   "q",
+   "Ġau",
+   "Ġvin"
+  ],
+  "count": 4,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 9
+ },
+ "135.list1": {
+  "answer": "Poulet à la crème",
+  "tokens": [
+   "P",
+   "ou",
+   "let",
+   "ĠÃł",
+   "Ġla",
+   "Ġcr",
+   "Ã¨me"
+  ],
+  "count": 7,
+  "over four": true,
+  "cut": false,
+  "rows before the padding": 12
+ },
+ "135.list2": {
+  "answer": "Ratatouille",
+  "tokens": [
+   "R",
+   "atat",
+   "ou",
+   "ille"
+  ],
+  "count": 4,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 9
+ },
+ "135.list3": {
+  "answer": "Poulet à la crème",
+  "tokens": [
+   "P",
+   "ou",
+   "let",
+   "ĠÃł",
+   "Ġla",
+   "Ġcr",
+   "Ã¨me"
+  ],
+  "count": 7,
+  "over four": true,
+  "cut": false,
+  "rows before the padding": 12
+ },
+ "390.single1": {
+  "answer": "Impressionism",
+  "tokens": [
+   "Imp",
+   "ression",
+   "ism"
+  ],
+  "count": 3,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 8
+ },
+ "390.single2": {
+  "answer": "Impressionism",
+  "tokens": [
+   "Imp",
+   "ression",
+   "ism"
+  ],
+  "count": 3,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 8
+ },
+ "390.list1": {
+  "answer": "Surrealism",
+  "tokens": [
+   "S",
+   "urre",
+   "al",
+   "ism"
+  ],
+  "count": 4,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 9
+ },
+ "390.list2": {
+  "answer": "Dadaism",
+  "tokens": [
+   "D",
+   "ada",
+   "ism"
+  ],
+  "count": 3,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 8
+ },
+ "390.list3": {
+  "answer": "Surrealism",
+  "tokens": [
+   "S",
+   "urre",
+   "al",
+   "ism"
+  ],
+  "count": 4,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 9
+ },
+ "542.single1": {
+  "answer": "String puppet",
+  "tokens": [
+   "String",
+   "Ġpuppet"
+  ],
+  "count": 2,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 6
+ },
+ "542.single2": {
+  "answer": "String puppet",
+  "tokens": [
+   "String",
+   "Ġpuppet"
+  ],
+  "count": 2,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 6
+ },
+ "542.list1": {
+  "answer": "Claymation figure",
+  "tokens": [
+   "Cl",
+   "ay",
+   "m",
+   "ation",
+   "Ġfigure"
+  ],
+  "count": 5,
+  "over four": true,
+  "cut": false,
+  "rows before the padding": 9
+ },
+ "542.list2": {
+  "answer": "Cloth puppet",
+  "tokens": [
+   "Clo",
+   "th",
+   "Ġpuppet"
+  ],
+  "count": 3,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 7
+ },
+ "542.list3": {
+  "answer": "Wooden puppet",
+  "tokens": [
+   "Wood",
+   "en",
+   "Ġpuppet"
+  ],
+  "count": 3,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 7
+ },
+ "196.single1": {
+  "answer": "Frying pan",
+  "tokens": [
+   "F",
+   "rying",
+   "Ġpan"
+  ],
+  "count": 3,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 9
+ },
+ "196.single2": {
+  "answer": "Frying pan",
+  "tokens": [
+   "F",
+   "rying",
+   "Ġpan"
+  ],
+  "count": 3,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 9
+ },
+ "196.list1": {
+  "answer": "Steel wok",
+  "tokens": [
+   "Steel",
+   "Ġw",
+   "ok"
+  ],
+  "count": 3,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 9
+ },
+ "196.list2": {
+  "answer": "Non-stick frying pan",
+  "tokens": [
+   "Non",
+   "-st",
+   "ick",
+   "Ġfrying",
+   "Ġpan"
+  ],
+  "count": 5,
+  "over four": true,
+  "cut": false,
+  "rows before the padding": 11
+ },
+ "196.list3": {
+  "answer": "Induction-compatible pan",
+  "tokens": [
+   "Ind",
+   "uction",
+   "-compatible",
+   "Ġpan"
+  ],
+  "count": 4,
+  "over four": false,
+  "cut": false,
+  "rows before the padding": 10
+ }
+}

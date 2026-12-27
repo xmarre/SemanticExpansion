@@ -1,0 +1,20 @@
+{
+ "code": [
+  "83349889c6683506c7c9ba346de29e6f08f24c0c",
+  false
+ ],
+ "limit in seconds, from the start of the process": 110.0,
+ "stopped": "the time limit",
+ "seconds": {
+  "started": 1.5,
+  "encoder loaded": 5.9,
+  "strengths of 24 prompts": 11.8,
+  "91 prompts, all arms": 94.3,
+  "end": 94.3
+ },
+ "parts": {
+  "unseen": 132,
+  "development": 24
+ },
+ "peak allocated gb": 17.48
+}

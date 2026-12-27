@@ -1,0 +1,80 @@
+{"category": 797, "prompt": "a military hat", "split": "near", "kind before the reader": "beret", "listed": true, "relation": "valid kind", "kind after the reader": "beret"}
+{"category": 1147, "prompt": "a sheep breed type", "split": "near", "kind before the reader": "belted galloway", "listed": false, "relation": "sibling or related object", "kind after the reader": "boer"}
+{"category": 1005, "prompt": "a column or pillar", "split": "near", "kind before the reader": "hurdy gurdy", "listed": false, "relation": "unrelated", "kind after the reader": "flying buttress"}
+{"category": 596, "prompt": "a perfume note", "split": "far", "kind before the reader": "ylang ylang", "listed": false, "relation": "valid kind", "kind after the reader": "honeybush"}
+{"category": 591, "prompt": "a makeup look", "split": "far", "kind before the reader": "face glitter", "listed": false, "relation": "component, accessory, occupant or source", "kind after the reader": "lock pick"}
+{"category": 1, "prompt": "a hunting dog", "split": "near", "kind before the reader": "scottish deerhound", "listed": false, "relation": "valid kind", "kind after the reader": "leonberger"}
+{"category": 149, "prompt": "a german or austrian dish", "split": "near", "kind before the reader": "latke", "listed": false, "relation": "sibling or related object", "kind after the reader": "holubtsi"}
+{"category": 529, "prompt": "a chemical compound or substance", "split": "far", "kind before the reader": "rosin", "listed": false, "relation": "valid kind", "kind after the reader": "brake bleeder"}
+{"category": 539, "prompt": "a heraldic or ceremonial flag", "split": "far", "kind before the reader": "nautical signal flag", "listed": false, "relation": "sibling or related object", "kind after the reader": "windsock"}
+{"category": 547, "prompt": "a kind of mine", "split": "far", "kind before the reader": "wheelwright", "listed": false, "relation": "unrelated", "kind after the reader": "wheelwright"}
+{"category": 112, "prompt": "a legume", "split": "near", "kind before the reader": "tamarind", "listed": false, "relation": "valid kind", "kind after the reader": "buckwheat"}
+{"category": 777, "prompt": "a cut of beef", "split": "near", "kind before the reader": "biltong", "listed": false, "relation": "sibling or related object", "kind after the reader": "pastrami"}
+{"category": 101, "prompt": "a moss or lichen", "split": "near", "kind before the reader": "dwarf mistletoe", "listed": false, "relation": "sibling or related object", "kind after the reader": "saltbush"}
+{"category": 561, "prompt": "a medical specialty or doctor", "split": "far", "kind before the reader": "lighting designer", "listed": false, "relation": "sibling or related object", "kind after the reader": "wheelwright"}
+{"category": 945, "prompt": "a magic user or healer", "split": "near", "kind before the reader": "wheelwright", "listed": false, "relation": "unrelated", "kind after the reader": "wheelwright"}
+{"category": 122, "prompt": "a flatbread", "split": "near", "kind before the reader": "gozleme", "listed": false, "relation": "valid kind", "kind after the reader": "paratha"}
+{"category": 624, "prompt": "a wild cattle species", "split": "near", "kind before the reader": "musk ox", "listed": true, "relation": "valid kind", "kind after the reader": "musk ox"}
+{"category": 567, "prompt": "a bee colony member", "split": "far", "kind before the reader": "potter wasp", "listed": false, "relation": "sibling or related object", "kind after the reader": "wool carder bee"}
+{"category": 534, "prompt": "a heraldic tincture", "split": "far", "kind before the reader": "shekere", "listed": false, "relation": "unrelated", "kind after the reader": "shekere"}
+{"category": 521, "prompt": "a juggling or balancing prop", "split": "far", "kind before the reader": "aerial hoop", "listed": false, "relation": "sibling or related object", "kind after the reader": "jump rope"}
+{"category": 794, "prompt": "a heel or shoe shape", "split": "near", "kind before the reader": "zori", "listed": false, "relation": "sibling or related object", "kind after the reader": "mary jane"}
+{"category": 210, "prompt": "a food container", "split": "near", "kind before the reader": "tackle box", "listed": false, "relation": "sibling or related object", "kind after the reader": "lunch box"}
+{"category": 1051, "prompt": "a wheel or rim", "split": "near", "kind before the reader": "brake bleeder", "listed": false, "relation": "component, accessory, occupant or source", "kind after the reader": "brake bleeder"}
+{"category": 525, "prompt": "a piece of lab equipment", "split": "far", "kind before the reader": "hygrometer", "listed": false, "relation": "valid kind", "kind after the reader": "wire stripper"}
+{"category": 558, "prompt": "an internal organ", "split": "far", "kind before the reader": "optic nerve", "listed": false, "relation": "component, accessory, occupant or source", "kind after the reader": "brainstem"}
+{"category": 35, "prompt": "a running bird", "split": "near", "kind before the reader": "bearded vulture", "listed": false, "relation": "sibling or related object", "kind after the reader": "golden pheasant"}
+{"category": 587, "prompt": "a scenery element", "split": "far", "kind before the reader": "aerial silk", "listed": false, "relation": "sibling or related object", "kind after the reader": "wire stripper"}
+{"category": 942, "prompt": "an aztec or maya god", "split": "near", "kind before the reader": "cere", "listed": false, "relation": "sibling or related object", "kind after the reader": "apollo"}
+{"category": 932, "prompt": "a photography prop or support", "split": "near", "kind before the reader": "armature wire", "listed": false, "relation": "unrelated", "kind after the reader": "memory wire"}
+{"category": 446, "prompt": "a burial place", "split": "near", "kind before the reader": "stone circle", "listed": false, "relation": "sibling or related object", "kind after the reader": "stone circle"}
+{"category": 898, "prompt": "a snow crystal", "split": "near", "kind before the reader": "frost flower", "listed": false, "relation": "sibling or related object", "kind after the reader": "frost flower"}
+{"category": 595, "prompt": "a hair product or treatment", "split": "far", "kind before the reader": "shampoo bar", "listed": false, "relation": "valid kind", "kind after the reader": "shampoo bar"}
+{"category": 460, "prompt": "a norse mythology figure", "split": "near", "kind before the reader": "theseu", "listed": false, "relation": "sibling or related object", "kind after the reader": "herme"}
+{"category": 526, "prompt": "a lab tool", "split": "far", "kind before the reader": "marking gauge", "listed": false, "relation": "sibling or related object", "kind after the reader": "wire stripper"}
+{"category": 140, "prompt": "a chinese dish", "split": "near", "kind before the reader": "siu mai", "listed": false, "relation": "valid kind", "kind after the reader": "har gow"}
+{"category": 77, "prompt": "an animal home", "split": "near", "kind before the reader": "bird hide", "listed": false, "relation": "sibling or related object", "kind after the reader": "tool hut"}
+{"category": 390, "prompt": "a painting style", "split": "near", "kind before the reader": "encaustic", "listed": false, "relation": "valid kind", "kind after the reader": "drypoint"}
+{"category": 135, "prompt": "a french dish", "split": "near", "kind before the reader": "welsh rarebit", "listed": false, "relation": "sibling or related object", "kind after the reader": "rogan josh"}
+{"category": 856, "prompt": "an outdoor cooking appliance", "split": "near", "kind before the reader": "camp stove", "listed": true, "relation": "valid kind", "kind after the reader": "camp stove"}
+{"category": 570, "prompt": "a fire safety device", "split": "far", "kind before the reader": "glass break detector", "listed": false, "relation": "sibling or related object", "kind after the reader": "door alarm"}
+{"category": 569, "prompt": "a piece of firefighting equipment", "split": "far", "kind before the reader": "brake bleeder", "listed": false, "relation": "unrelated", "kind after the reader": "wire stripper"}
+{"category": 584, "prompt": "a type of stage", "split": "far", "kind before the reader": "aerial silk", "listed": false, "relation": "component, accessory, occupant or source", "kind after the reader": "grinding stone"}
+{"category": 592, "prompt": "a nail style", "split": "far", "kind before the reader": "rosin", "listed": false, "relation": "unrelated", "kind after the reader": "boomerang"}
+{"category": 564, "prompt": "a bee product", "split": "far", "kind before the reader": "palm sugar", "listed": false, "relation": "sibling or related object", "kind after the reader": "wool carder bee"}
+{"category": 353, "prompt": "a part of a fortress", "split": "near", "kind before the reader": "blockhouse", "listed": false, "relation": "valid kind", "kind after the reader": "blockhouse"}
+{"category": 772, "prompt": "a blue cheese", "split": "near", "kind before the reader": "beaufort", "listed": false, "relation": "sibling or related object", "kind after the reader": "beaufort"}
+{"category": 551, "prompt": "a cave animal", "split": "far", "kind before the reader": "sunda flying lemur", "listed": false, "relation": "sibling or related object", "kind after the reader": "honey possum"}
+{"category": 1082, "prompt": "a blacksmith's tool", "split": "near", "kind before the reader": "marking gauge", "listed": false, "relation": "sibling or related object", "kind after the reader": "wire stripper"}
+{"category": 588, "prompt": "a theater worker or role", "split": "far", "kind before the reader": "costume designer", "listed": false, "relation": "valid kind", "kind after the reader": "costume designer"}
+{"category": 555, "prompt": "a dental treatment or device", "split": "far", "kind before the reader": "wire stripper", "listed": false, "relation": "unrelated", "kind after the reader": "wire stripper"}
+{"category": 998, "prompt": "an historic european dance", "split": "near", "kind before the reader": "hurdy gurdy", "listed": false, "relation": "component, accessory, occupant or source", "kind after the reader": "berimbau"}
+{"category": 546, "prompt": "a piece of mining equipment", "split": "far", "kind before the reader": "engine hoist", "listed": false, "relation": "sibling or related object", "kind after the reader": "wire stripper"}
+{"category": 656, "prompt": "a tuna or mackerel", "split": "near", "kind before the reader": "opah", "listed": false, "relation": "sibling or related object", "kind after the reader": "hagfish"}
+{"category": 679, "prompt": "a coral species", "split": "near", "kind before the reader": "feather star", "listed": false, "relation": "sibling or related object", "kind after the reader": "feather star"}
+{"category": 531, "prompt": "a chemistry demonstration", "split": "far", "kind before the reader": "jacob ladder", "listed": false, "relation": "sibling or related object", "kind after the reader": "spinning wheel"}
+{"category": 280, "prompt": "a screwdriver or wrench", "split": "near", "kind before the reader": "wire stripper", "listed": false, "relation": "sibling or related object", "kind after the reader": "wire stripper"}
+{"category": 1149, "prompt": "a prairie or meadow wildflower", "split": "near", "kind before the reader": "sweet woodruff", "listed": false, "relation": "sibling or related object", "kind after the reader": "monkshood"}
+{"category": 594, "prompt": "a skin care product", "split": "far", "kind before the reader": "shampoo bar", "listed": false, "relation": "sibling or related object", "kind after the reader": "shampoo bar"}
+{"category": 486, "prompt": "a parade element", "split": "near", "kind before the reader": "hurdy gurdy", "listed": false, "relation": "unrelated", "kind after the reader": "aerial hoop"}
+{"category": 1133, "prompt": "an origami model", "split": "near", "kind before the reader": "paper marbling", "listed": false, "relation": "sibling or related object", "kind after the reader": "paper cutting"}
+{"category": 803, "prompt": "a men's formal accessory", "split": "near", "kind before the reader": "bow tie", "listed": true, "relation": "valid kind", "kind after the reader": "bow tie"}
+{"category": 579, "prompt": "a historical handwriting style", "split": "far", "kind before the reader": "thuluth", "listed": false, "relation": "valid kind", "kind after the reader": "oracle bone"}
+{"category": 575, "prompt": "a calligraphy tool", "split": "far", "kind before the reader": "dip pen", "listed": false, "relation": "valid kind", "kind after the reader": "dip pen"}
+{"category": 513, "prompt": "a ballet step", "split": "far", "kind before the reader": "death spiral", "listed": false, "relation": "sibling or related object", "kind after the reader": "death spiral"}
+{"category": 581, "prompt": "a book cover finish", "split": "far", "kind before the reader": "paper marbling", "listed": false, "relation": "valid kind", "kind after the reader": "wire stripper"}
+{"category": 465, "prompt": "a board game", "split": "near", "kind before the reader": "yahtzee", "listed": false, "relation": "sibling or related object", "kind after the reader": "carrom"}
+{"category": 563, "prompt": "a honey", "split": "far", "kind before the reader": "wool carder bee", "listed": false, "relation": "component, accessory, occupant or source", "kind after the reader": "wool carder bee"}
+{"category": 1047, "prompt": "a home security item", "split": "near", "kind before the reader": "burglar alarm", "listed": false, "relation": "valid kind", "kind after the reader": "motion sensor"}
+{"category": 593, "prompt": "a bathroom cosmetic", "split": "far", "kind before the reader": "pumice stone", "listed": false, "relation": "valid kind", "kind after the reader": "nail file"}
+{"category": 978, "prompt": "a horse coat color", "split": "near", "kind before the reader": "haflinger", "listed": false, "relation": "sibling or related object", "kind after the reader": "haflinger"}
+{"category": 515, "prompt": "a stage dance", "split": "far", "kind before the reader": "aerial hoop", "listed": false, "relation": "sibling or related object", "kind after the reader": "ice dance"}
+{"category": 553, "prompt": "a quarried product", "split": "far", "kind before the reader": "soapstone", "listed": false, "relation": "valid kind", "kind after the reader": "soapstone"}
+{"category": 554, "prompt": "a dental instrument", "split": "far", "kind before the reader": "wire stripper", "listed": false, "relation": "unrelated", "kind after the reader": "wire stripper"}
+{"category": 824, "prompt": "a light bulb", "split": "near", "kind before the reader": "string light", "listed": false, "relation": "valid kind", "kind after the reader": "wire stripper"}
+{"category": 597, "prompt": "a lipstick or lip product", "split": "far", "kind before the reader": "hair wax", "listed": false, "relation": "sibling or related object", "kind after the reader": "hair wax"}
+{"category": 459, "prompt": "an egyptian god", "split": "near", "kind before the reader": "cere", "listed": false, "relation": "sibling or related object", "kind after the reader": "herme"}
+{"category": 552, "prompt": "a type of cave", "split": "far", "kind before the reader": "ventifact", "listed": false, "relation": "sibling or related object", "kind after the reader": "ventifact"}
+{"category": 557, "prompt": "an operation", "split": "far", "kind before the reader": "rosin", "listed": false, "relation": "unrelated", "kind after the reader": "brake bleeder"}
+{"category": 590, "prompt": "a makeup tool", "split": "far", "kind before the reader": "nail file", "listed": false, "relation": "sibling or related object", "kind after the reader": "nail file"}
+{"category": 261, "prompt": "a belt or strap", "split": "near", "kind before the reader": "dynamic rope", "listed": false, "relation": "sibling or related object", "kind after the reader": "climbing rope"}

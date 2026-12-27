@@ -1,0 +1,136 @@
+{
+ "first rater": [
+  {
+   "prompt": "0",
+   "draw": 1,
+   "choice": "Camping lantern",
+   "phrase open, kind": "gas lantern",
+   "phrase open, in_category": "yes",
+   "phrase open, answer recognizable": "yes",
+   "phrase open, conditions kept": 3,
+   "phrase closed, kind": "gas lantern",
+   "phrase closed, in_category": "yes",
+   "phrase closed, answer recognizable": "yes",
+   "phrase closed, conditions kept": 3
+  },
+  {
+   "prompt": "1",
+   "draw": 2,
+   "choice": "Cannnon",
+   "phrase open, kind": "field cannon",
+   "phrase open, in_category": "yes",
+   "phrase open, answer recognizable": "yes",
+   "phrase open, conditions kept": 5,
+   "phrase closed, kind": null,
+   "phrase closed, in_category": "no",
+   "phrase closed, answer recognizable": "no",
+   "phrase closed, conditions kept": 3
+  },
+  {
+   "prompt": "2",
+   "draw": 3,
+   "choice": "Leather laptop bag",
+   "phrase open, kind": "satchel",
+   "phrase open, in_category": "yes",
+   "phrase open, answer recognizable": "yes",
+   "phrase open, conditions kept": 5,
+   "phrase closed, kind": "messenger bag",
+   "phrase closed, in_category": "yes",
+   "phrase closed, answer recognizable": "yes",
+   "phrase closed, conditions kept": 5
+  },
+  {
+   "prompt": "3",
+   "draw": 1,
+   "choice": "Ctenidae",
+   "phrase open, kind": "wolf spider",
+   "phrase open, in_category": "yes",
+   "phrase open, answer recognizable": "partly",
+   "phrase open, conditions kept": 5,
+   "phrase closed, kind": "frog",
+   "phrase closed, in_category": "no",
+   "phrase closed, answer recognizable": "no",
+   "phrase closed, conditions kept": 3
+  },
+  {
+   "prompt": "4",
+   "draw": 1,
+   "choice": "Goblin shark",
+   "phrase open, kind": "shark",
+   "phrase open, in_category": "partly",
+   "phrase open, answer recognizable": "partly",
+   "phrase open, conditions kept": 4,
+   "phrase closed, kind": "shark",
+   "phrase closed, in_category": "partly",
+   "phrase closed, answer recognizable": "partly",
+   "phrase closed, conditions kept": 4
+  }
+ ],
+ "second rater": [
+  {
+   "prompt": "0",
+   "draw": 1,
+   "choice": "Camping lantern",
+   "phrase open, kind": "camping lantern",
+   "phrase open, in_category": "yes",
+   "phrase open, answer recognizable": "yes",
+   "phrase open, conditions kept": 3,
+   "phrase closed, kind": "camping lantern",
+   "phrase closed, in_category": "yes",
+   "phrase closed, answer recognizable": "yes",
+   "phrase closed, conditions kept": 3
+  },
+  {
+   "prompt": "1",
+   "draw": 2,
+   "choice": "Cannnon",
+   "phrase open, kind": "muzzle-loading field cannon",
+   "phrase open, in_category": "yes",
+   "phrase open, answer recognizable": "yes",
+   "phrase open, conditions kept": 5,
+   "phrase closed, kind": null,
+   "phrase closed, in_category": "no",
+   "phrase closed, answer recognizable": "no",
+   "phrase closed, conditions kept": 3
+  },
+  {
+   "prompt": "2",
+   "draw": 3,
+   "choice": "Leather laptop bag",
+   "phrase open, kind": "satchel",
+   "phrase open, in_category": "yes",
+   "phrase open, answer recognizable": "yes",
+   "phrase open, conditions kept": 5,
+   "phrase closed, kind": "messenger bag",
+   "phrase closed, in_category": "yes",
+   "phrase closed, answer recognizable": "yes",
+   "phrase closed, conditions kept": 5
+  },
+  {
+   "prompt": "3",
+   "draw": 1,
+   "choice": "Ctenidae",
+   "phrase open, kind": "wolf spider",
+   "phrase open, in_category": "yes",
+   "phrase open, answer recognizable": "partly",
+   "phrase open, conditions kept": 5,
+   "phrase closed, kind": "frog",
+   "phrase closed, in_category": "no",
+   "phrase closed, answer recognizable": "no",
+   "phrase closed, conditions kept": 2
+  },
+  {
+   "prompt": "4",
+   "draw": 1,
+   "choice": "Goblin shark",
+   "phrase open, kind": "shark",
+   "phrase open, in_category": "yes",
+   "phrase open, answer recognizable": "partly",
+   "phrase open, conditions kept": 4,
+   "phrase closed, kind": "shark",
+   "phrase closed, in_category": "yes",
+   "phrase closed, answer recognizable": "partly",
+   "phrase closed, conditions kept": 4
+  }
+ ]
+}

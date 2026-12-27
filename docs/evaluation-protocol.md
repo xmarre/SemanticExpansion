@@ -142,16 +142,26 @@ A control can be weak and damaging at once. One label such as `weak` that replac
 | Seeds | Purpose | State |
 |---|---|---|
 | 0 to 39 | Development | Used, outcomes known |
-| 40 to 47 | Calibration | Used for activations, no images |
+| 40 to 47 | Calibration | Used for activations. Images exist for 42 only, from the first campaign of the ComfyUI node |
 | 48 to 63 | Development | Claimed by the full baseline profile, not run |
+| 101 to 102 | Development | Used by the first campaign of the ComfyUI node |
 | 1000 to 1015 | Calibration | Used for activations, no images |
 | 2000 to 2015 | Confirmatory | Reserved for Stage 0, first stage |
 | 2016 to 2047 | Confirmatory | Reserved for Stage 0, confirmation of selected arms |
 | 2048 to 2099 | Confirmatory | Reserved for later tests |
 | 2100 to 2103 | Calibration | Reserved for Stage 0 setup and strength |
-| 2104 to 2119 | Development | Reserved for the image panel of semantic slots |
-| 2120 to 2199 | Development | Reserved for later runs |
+| 2104 to 2107 | Development | Used by the encoder-layer test of semantic slots |
+| 2108 to 2110 | Development | Used by the image tests with rebuilt states |
+| 2111 to 2115 | Development | Used by image tests of slots, selectors and encoder choices |
+| 2116 to 2119 | Development | Reserved for semantic slots |
+| 2120 to 2122 | Development | Used by the three-arm test of named kinds and neutral insertion |
+| 2123 to 2124 | Development | Used by the test of prompts with many marked phrases |
+| 2125 to 2199 | Development | Reserved for later runs |
+| 2200 to 2203 | Development | Used by the checks of the ComfyUI node, its anchored seeds, inserted names and the patterns at 2048x2048 |
 | 3000 to 3127 | Held-out | Reserved for one frozen candidate |
+| 3301 to 3302 | Development | Used by non-square images at high resolution |
+| 4105 to 5007, with gaps | Development | Used by image tests of candidate checks. The registry lists the exact seeds |
+| 5501 to 5502 | Development | Used by images at 4096x4096 |
 
 - A seed outside the table is not free. Register it first.
 - Arms of one experiment share seeds on purpose, so that they can be compared as pairs. A development run may also pair with the seeds of an earlier experiment, and names it in `paired_with`.
@@ -160,6 +170,7 @@ A control can be weak and damaging at once. One label such as `weak` that replac
 - New seeds alone do not make a test independent. Prompts, concepts, thresholds and the choice of site were developed on the older seeds, and a result with the same plants says nothing about other plants.
 - The registry holds the seeds that committed files name. A run that was never committed is not visible to it.
 - Seeds of added states and random directions are a separate namespace. Record them beside the image seed.
+- A seed for random draws of an analysis, a training or a language model gets the field name `draw_seed`. The check reads every field `seed`, `diffusion_seed` or `diff_seed` as an image seed. The registry lists the older files that used `seed` for draws, each with its exact value. Every other value in these files is still checked.
 
 ## Acceptance of a mechanism
 

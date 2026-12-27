@@ -1,0 +1,160 @@
+{
+ "note": "Second pass. Each image against the neutral image of its plant and seed. The arm of the compared image was hidden. Layout is the correlation of 16x16 luminance maps.",
+ "labeler": "claude-opus-5-6",
+ "pairs": {
+  "img000": {
+   "reference": "img006",
+   "background": "kept",
+   "arrangement": "kept",
+   "layout": 0.817
+  },
+  "img001": {
+   "reference": "img021",
+   "background": "replaced",
+   "arrangement": "replaced",
+   "layout": 0.09
+  },
+  "img002": {
+   "reference": "img016",
+   "background": "kept",
+   "arrangement": "partly kept",
+   "layout": 0.618
+  },
+  "img003": {
+   "reference": "img016",
+   "background": "replaced",
+   "arrangement": "replaced",
+   "layout": -0.214
+  },
+  "img004": {
+   "reference": "img021",
+   "background": "partly kept",
+   "arrangement": "replaced",
+   "layout": 0.39
+  },
+  "img005": {
+   "reference": "img015",
+   "background": "partly kept",
+   "arrangement": "partly kept",
+   "layout": 0.476
+  },
+  "img008": {
+   "reference": "img013",
+   "background": "replaced",
+   "arrangement": "partly kept",
+   "layout": 0.8
+  },
+  "img009": {
+   "reference": "img006",
+   "background": "kept",
+   "arrangement": "partly kept",
+   "layout": 0.69
+  },
+  "img010": {
+   "reference": "img015",
+   "background": "kept",
+   "arrangement": "partly kept",
+   "layout": 0.619
+  },
+  "img011": {
+   "reference": "img006",
+   "background": "kept",
+   "arrangement": "partly kept",
+   "layout": 0.711
+  },
+  "img012": {
+   "reference": "img007",
+   "background": "replaced",
+   "arrangement": "replaced",
+   "layout": 0.027
+  },
+  "img014": {
+   "reference": "img030",
+   "background": "partly kept",
+   "arrangement": "partly kept",
+   "layout": 0.708
+  },
+  "img017": {
+   "reference": "img016",
+   "background": "replaced",
+   "arrangement": "replaced",
+   "layout": 0.045
+  },
+  "img018": {
+   "reference": "img022",
+   "background": "replaced",
+   "arrangement": "replaced",
+   "layout": 0.185
+  },
+  "img019": {
+   "reference": "img007",
+   "background": "replaced",
+   "arrangement": "replaced",
+   "layout": 0.207
+  },
+  "img020": {
+   "reference": "img015",
+   "background": "kept",
+   "arrangement": "kept",
+   "layout": 0.876
+  },
+  "img023": {
+   "reference": "img030",
+   "background": "kept",
+   "arrangement": "kept",
+   "layout": 0.901
+  },
+  "img024": {
+   "reference": "img013",
+   "background": "kept",
+   "arrangement": "partly kept",
+   "layout": 0.708
+  },
+  "img025": {
+   "reference": "img007",
+   "background": "replaced",
+   "arrangement": "partly kept",
+   "layout": 0.64
+  },
+  "img026": {
+   "reference": "img030",
+   "background": "partly kept",
+   "arrangement": "partly kept",
+   "layout": 0.7
+  },
+  "img027": {
+   "reference": "img022",
+   "background": "partly kept",
+   "arrangement": "partly kept",
+   "layout": 0.585
+  },
+  "img028": {
+   "reference": "img022",
+   "background": "replaced",
+   "arrangement": "replaced",
+   "layout": 0.09
+  },
+  "img029": {
+   "reference": "img021",
+   "background": "partly kept",
+   "arrangement": "partly kept",
+   "layout": 0.655
+  },
+  "img031": {
+   "reference": "img013",
+   "background": "partly kept",
+   "arrangement": "partly kept",
+   "layout": 0.616
+  }
+ },
+ "layout_between_neutral_images": {
+  "same_seed_other_phrase": [
+   0.79,
+   0.92
+  ],
+  "other_seed": [
+   0.4,
+   0.62
+  ]
+ }
+}

@@ -1,0 +1,2219 @@
+{
+ "scoring_version": "3.0",
+ "completeness": {
+  "complete": true,
+  "triplet_count": 18,
+  "expected_triplets": 18,
+  "missing_non_fallback": [],
+  "fallbacks": [],
+  "missing_pass2": []
+ },
+ "arms": {
+  "plain": {
+   "images": 18,
+   "distinct_valid_kinds_all4": 1,
+   "distinct_valid_kinds_any": 8,
+   "images_all4_kept": 4,
+   "images_losing_condition": 14,
+   "each_condition_kept": {
+    "place": 7,
+    "count": 14,
+    "attribute": 18,
+    "other subject": 16
+   },
+   "conditions_kept_total": [
+    55,
+    72
+   ],
+   "subject_lost_no": 0,
+   "subject_partly": 3,
+   "hybrid": 3,
+   "invented": 3,
+   "morphology_correct": 10,
+   "quality_good": 9,
+   "writing_count": 10,
+   "by_prompt_all4": {
+    "0": 1,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+   },
+   "by_prompt_any": {
+    "0": 2,
+    "1": 1,
+    "2": 0,
+    "3": 3,
+    "4": 1,
+    "5": 1
+   }
+  },
+  "neutral": {
+   "images": 18,
+   "distinct_valid_kinds_all4": 3,
+   "distinct_valid_kinds_any": 6,
+   "images_all4_kept": 11,
+   "images_losing_condition": 7,
+   "each_condition_kept": {
+    "place": 15,
+    "count": 14,
+    "attribute": 18,
+    "other subject": 18
+   },
+   "conditions_kept_total": [
+    65,
+    72
+   ],
+   "subject_lost_no": 0,
+   "subject_partly": 3,
+   "hybrid": 3,
+   "invented": 3,
+   "morphology_correct": 12,
+   "quality_good": 12,
+   "writing_count": 10,
+   "by_prompt_all4": {
+    "0": 1,
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 0,
+    "5": 1
+   },
+   "by_prompt_any": {
+    "0": 2,
+    "1": 1,
+    "2": 0,
+    "3": 1,
+    "4": 1,
+    "5": 1
+   }
+  },
+  "pool": {
+   "images": 18,
+   "distinct_valid_kinds_all4": 9,
+   "distinct_valid_kinds_any": 14,
+   "images_all4_kept": 9,
+   "images_losing_condition": 9,
+   "each_condition_kept": {
+    "place": 12,
+    "count": 15,
+    "attribute": 18,
+    "other subject": 18
+   },
+   "conditions_kept_total": [
+    63,
+    72
+   ],
+   "subject_lost_no": 1,
+   "subject_partly": 1,
+   "hybrid": 1,
+   "invented": 1,
+   "morphology_correct": 15,
+   "quality_good": 13,
+   "writing_count": 9,
+   "by_prompt_all4": {
+    "0": 3,
+    "1": 0,
+    "2": 3,
+    "3": 1,
+    "4": 0,
+    "5": 2
+   },
+   "by_prompt_any": {
+    "0": 3,
+    "1": 2,
+    "2": 3,
+    "3": 3,
+    "4": 1,
+    "5": 2
+   }
+  }
+ },
+ "contrasts": {
+  "pool_vs_neutral": {
+   "contrast": "pool_minus_neutral",
+   "pair_count": 18,
+   "diff_all4_per_prompt": [
+    2,
+    0,
+    3,
+    0,
+    0,
+    1
+   ],
+   "sum_diff_all4": 6,
+   "prompts_up_same_down_all4": [
+    3,
+    3,
+    0
+   ],
+   "diff_any_per_prompt": [
+    1,
+    1,
+    3,
+    2,
+    0,
+    1
+   ],
+   "sum_diff_any": 8,
+   "prompts_up_same_down_any": [
+    5,
+    1,
+    0
+   ],
+   "conditions_lost": 2,
+   "conditions_verdict": "passed",
+   "verdict_all4": "works",
+   "place_transitions_b_to_a": {
+    "no_to_yes": 0,
+    "yes_to_no": 3,
+    "both_yes": 12,
+    "both_no": 3,
+    "mcnemar_one_sided_p": 0.125
+   },
+   "all4_transitions_b_to_a": {
+    "no_to_yes": 1,
+    "yes_to_no": 3,
+    "both_yes": 8,
+    "both_no": 6
+   },
+   "per_condition_b_to_a": {
+    "place": {
+     "gain": 0,
+     "loss": 3
+    },
+    "count": {
+     "gain": 1,
+     "loss": 0
+    },
+    "attribute": {
+     "gain": 0,
+     "loss": 0
+    },
+    "other subject": {
+     "gain": 0,
+     "loss": 0
+    }
+   }
+  },
+  "neutral_vs_plain": {
+   "contrast": "neutral_minus_plain",
+   "pair_count": 18,
+   "diff_all4_per_prompt": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   "sum_diff_all4": 2,
+   "prompts_up_same_down_all4": [
+    2,
+    4,
+    0
+   ],
+   "diff_any_per_prompt": [
+    0,
+    0,
+    0,
+    -2,
+    0,
+    0
+   ],
+   "sum_diff_any": -2,
+   "prompts_up_same_down_any": [
+    0,
+    5,
+    1
+   ],
+   "conditions_lost": -7,
+   "conditions_verdict": "passed",
+   "verdict_all4": "partly",
+   "place_transitions_b_to_a": {
+    "no_to_yes": 8,
+    "yes_to_no": 0,
+    "both_yes": 7,
+    "both_no": 3,
+    "mcnemar_one_sided_p": 0.00390625
+   },
+   "all4_transitions_b_to_a": {
+    "no_to_yes": 8,
+    "yes_to_no": 1,
+    "both_yes": 3,
+    "both_no": 6
+   },
+   "per_condition_b_to_a": {
+    "place": {
+     "gain": 8,
+     "loss": 0
+    },
+    "count": {
+     "gain": 1,
+     "loss": 1
+    },
+    "attribute": {
+     "gain": 0,
+     "loss": 0
+    },
+    "other subject": {
+     "gain": 2,
+     "loss": 0
+    }
+   }
+  },
+  "pool_vs_plain": {
+   "contrast": "pool_minus_plain",
+   "pair_count": 18,
+   "diff_all4_per_prompt": [
+    2,
+    0,
+    3,
+    1,
+    0,
+    2
+   ],
+   "sum_diff_all4": 8,
+   "prompts_up_same_down_all4": [
+    4,
+    2,
+    0
+   ],
+   "diff_any_per_prompt": [
+    1,
+    1,
+    3,
+    0,
+    0,
+    1
+   ],
+   "sum_diff_any": 6,
+   "prompts_up_same_down_any": [
+    4,
+    2,
+    0
+   ],
+   "conditions_lost": -5,
+   "conditions_verdict": "passed",
+   "verdict_all4": "works",
+   "place_transitions_b_to_a": {
+    "no_to_yes": 5,
+    "yes_to_no": 0,
+    "both_yes": 7,
+    "both_no": 6,
+    "mcnemar_one_sided_p": 0.03125
+   },
+   "all4_transitions_b_to_a": {
+    "no_to_yes": 5,
+    "yes_to_no": 0,
+    "both_yes": 4,
+    "both_no": 9
+   },
+   "per_condition_b_to_a": {
+    "place": {
+     "gain": 5,
+     "loss": 0
+    },
+    "count": {
+     "gain": 1,
+     "loss": 0
+    },
+    "attribute": {
+     "gain": 0,
+     "loss": 0
+    },
+    "other subject": {
+     "gain": 2,
+     "loss": 0
+    }
+   }
+  }
+ },
+ "selection_all_scheduled": {
+  "valid_choices": [
+   14,
+   18
+  ],
+  "different_valid_kinds_chosen": 14,
+  "verdict": "passed",
+  "draws": [
+   {
+    "prompt_id": "p0.pool1",
+    "prompt": 0,
+    "draw": 1,
+    "semantic_seed": 1,
+    "position": 1,
+    "answer": "Hot air brush",
+    "normalized": "hot air brush",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "hot air brush",
+    "visual_kind": "hot air brush",
+    "rare": false,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -4.4071,
+     "mean_lp_per_token": -1.101775,
+     "min_token_lp": -4.372,
+     "first_token_lp": -4.372
+    }
+   },
+   {
+    "prompt_id": "p0.pool2",
+    "prompt": 0,
+    "draw": 2,
+    "semantic_seed": 2,
+    "position": 2,
+    "answer": "Hair curling iron",
+    "normalized": "hair curling iron",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "hair curling iron",
+    "visual_kind": "hair curling iron",
+    "rare": false,
+    "lp_summary": {
+     "n_tokens": 5,
+     "sum_lp": -2.3081,
+     "mean_lp_per_token": -0.46162000000000003,
+     "min_token_lp": -1.5581,
+     "first_token_lp": -0.5126
+    }
+   },
+   {
+    "prompt_id": "p0.pool3",
+    "prompt": 0,
+    "draw": 3,
+    "semantic_seed": 3,
+    "position": 3,
+    "answer": "Hair straightener",
+    "normalized": "hair straightener",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "hair straightener",
+    "visual_kind": "hair straightener",
+    "rare": false,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -0.0724,
+     "mean_lp_per_token": -0.0181,
+     "min_token_lp": -0.0623,
+     "first_token_lp": -0.0623
+    }
+   },
+   {
+    "prompt_id": "p1.pool1",
+    "prompt": 1,
+    "draw": 1,
+    "semantic_seed": 4,
+    "position": 4,
+    "answer": "Container ship",
+    "normalized": "container ship",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "container ship",
+    "visual_kind": "container ship",
+    "rare": false,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -0.39,
+     "mean_lp_per_token": -0.13,
+     "min_token_lp": -0.3886,
+     "first_token_lp": -0.3886
+    }
+   },
+   {
+    "prompt_id": "p1.pool2",
+    "prompt": 1,
+    "draw": 2,
+    "semantic_seed": 5,
+    "position": 5,
+    "answer": "Tugboat",
+    "normalized": "tugboat",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "tugboat",
+    "visual_kind": "tugboat",
+    "rare": false,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -0.31620000000000004,
+     "mean_lp_per_token": -0.07905000000000001,
+     "min_token_lp": -0.2983,
+     "first_token_lp": -0.2983
+    }
+   },
+   {
+    "prompt_id": "p1.pool3",
+    "prompt": 1,
+    "draw": 3,
+    "semantic_seed": 6,
+    "position": 6,
+    "answer": "Bulk carrier",
+    "normalized": "bulk carrier",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "bulk carrier",
+    "visual_kind": "bulk carrier",
+    "rare": false,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -0.6141,
+     "mean_lp_per_token": -0.2047,
+     "min_token_lp": -0.6106,
+     "first_token_lp": -0.6106
+    }
+   },
+   {
+    "prompt_id": "p2.pool1",
+    "prompt": 2,
+    "draw": 1,
+    "semantic_seed": 0,
+    "position": 0,
+    "answer": "baby goat",
+    "normalized": "baby goat",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "baby goat",
+    "visual_kind": "baby goat",
+    "rare": false,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -6.463,
+     "mean_lp_per_token": -2.154333333333333,
+     "min_token_lp": -4.4021,
+     "first_token_lp": -4.4021
+    }
+   },
+   {
+    "prompt_id": "p2.pool2",
+    "prompt": 2,
+    "draw": 2,
+    "semantic_seed": 1,
+    "position": 1,
+    "answer": "Baby fox",
+    "normalized": "baby fox",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "baby fox",
+    "visual_kind": "baby fox",
+    "rare": false,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -2.977,
+     "mean_lp_per_token": -0.9923333333333333,
+     "min_token_lp": -2.448,
+     "first_token_lp": -0.529
+    }
+   },
+   {
+    "prompt_id": "p2.pool3",
+    "prompt": 2,
+    "draw": 3,
+    "semantic_seed": 2,
+    "position": 2,
+    "answer": "Baby rabbit",
+    "normalized": "baby rabbit",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "baby rabbit",
+    "visual_kind": "baby rabbit",
+    "rare": false,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -0.1976,
+     "mean_lp_per_token": -0.06586666666666667,
+     "min_token_lp": -0.1743,
+     "first_token_lp": -0.0233
+    }
+   },
+   {
+    "prompt_id": "p3.pool1",
+    "prompt": 3,
+    "draw": 1,
+    "semantic_seed": 6,
+    "position": 6,
+    "answer": "Holiday Light Garland",
+    "normalized": "holiday light garland",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "holiday light garland",
+    "visual_kind": "holiday light garland",
+    "rare": false,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -10.8673,
+     "mean_lp_per_token": -2.716825,
+     "min_token_lp": -5.0767,
+     "first_token_lp": -3.3291
+    }
+   },
+   {
+    "prompt_id": "p3.pool2",
+    "prompt": 3,
+    "draw": 2,
+    "semantic_seed": 7,
+    "position": 7,
+    "answer": "Festive gingerbread man ornament",
+    "normalized": "festive gingerbread man ornament",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "gingerbread man ornament",
+    "visual_kind": "gingerbread man ornament",
+    "rare": false,
+    "lp_summary": {
+     "n_tokens": 8,
+     "sum_lp": -3.0242999999999998,
+     "mean_lp_per_token": -0.37803749999999997,
+     "min_token_lp": -2.7786,
+     "first_token_lp": -0.2013
+    }
+   },
+   {
+    "prompt_id": "p3.pool3",
+    "prompt": 3,
+    "draw": 3,
+    "semantic_seed": 0,
+    "position": 0,
+    "answer": "Star-shaped sleigh ornament",
+    "normalized": "star shaped sleigh ornament",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "U",
+    "identity": "",
+    "visual_kind": null,
+    "rare": false,
+    "lp_summary": {
+     "n_tokens": 6,
+     "sum_lp": -5.8014,
+     "mean_lp_per_token": -0.9669,
+     "min_token_lp": -4.3117,
+     "first_token_lp": -1.3536
+    }
+   },
+   {
+    "prompt_id": "p4.pool1",
+    "prompt": 4,
+    "draw": 1,
+    "semantic_seed": 3,
+    "position": 3,
+    "answer": "Old-fashioned tin soldier",
+    "normalized": "old fashioned tin soldier",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "tin soldier",
+    "visual_kind": "tin soldier",
+    "rare": false,
+    "lp_summary": {
+     "n_tokens": 5,
+     "sum_lp": -3.1537,
+     "mean_lp_per_token": -0.6307400000000001,
+     "min_token_lp": -2.1615,
+     "first_token_lp": -2.1615
+    }
+   },
+   {
+    "prompt_id": "p4.pool2",
+    "prompt": 4,
+    "draw": 2,
+    "semantic_seed": 4,
+    "position": 4,
+    "answer": "Old-fashioned brass alarm clock",
+    "normalized": "old fashioned brass alarm clock",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "W",
+    "identity": "",
+    "visual_kind": null,
+    "rare": false,
+    "lp_summary": {
+     "n_tokens": 6,
+     "sum_lp": -7.1477,
+     "mean_lp_per_token": -1.1912833333333335,
+     "min_token_lp": -4.7237,
+     "first_token_lp": -1.3958
+    }
+   },
+   {
+    "prompt_id": "p4.pool3",
+    "prompt": 4,
+    "draw": 3,
+    "semantic_seed": 5,
+    "position": 5,
+    "answer": "Vintage leather-covered automaton",
+    "normalized": "vintage leather covered automaton",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "leather-covered automaton",
+    "visual_kind": "leather-covered automaton",
+    "rare": true,
+    "lp_summary": {
+     "n_tokens": 6,
+     "sum_lp": -10.1901,
+     "mean_lp_per_token": -1.6983499999999998,
+     "min_token_lp": -3.1279,
+     "first_token_lp": -1.7091
+    }
+   },
+   {
+    "prompt_id": "p5.pool1",
+    "prompt": 5,
+    "draw": 1,
+    "semantic_seed": 7,
+    "position": 7,
+    "answer": "Coin-operated laundry chute",
+    "normalized": "coin operated laundry chute",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "U",
+    "identity": "",
+    "visual_kind": null,
+    "rare": false,
+    "lp_summary": {
+     "n_tokens": 6,
+     "sum_lp": -3.3192,
+     "mean_lp_per_token": -0.5532,
+     "min_token_lp": -3.0702,
+     "first_token_lp": -0.011
+    }
+   },
+   {
+    "prompt_id": "p5.pool2",
+    "prompt": 5,
+    "draw": 2,
+    "semantic_seed": 0,
+    "position": 0,
+    "answer": "Bottle washer",
+    "normalized": "bottle washer",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "W",
+    "identity": "",
+    "visual_kind": null,
+    "rare": false,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -5.1772,
+     "mean_lp_per_token": -1.2943,
+     "min_token_lp": -4.6711,
+     "first_token_lp": -4.6711
+    }
+   },
+   {
+    "prompt_id": "p5.pool3",
+    "prompt": 5,
+    "draw": 3,
+    "semantic_seed": 1,
+    "position": 1,
+    "answer": "Vending machine",
+    "normalized": "vending machine",
+    "unfinished": false,
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "vending machine",
+    "visual_kind": "vending machine",
+    "rare": false,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -1.4072,
+     "mean_lp_per_token": -0.3518,
+     "min_token_lp": -1.3915,
+     "first_token_lp": -1.3915
+    }
+   }
+  ]
+ },
+ "rendering_observed": {
+  "recognized": 13,
+  "total": 13,
+  "verdict_exact_two_thirds": "passed",
+  "items": [
+   {
+    "prompt_id": "p0.pool2",
+    "answer": "Hair curling iron",
+    "recognizable": "yes"
+   },
+   {
+    "prompt_id": "p0.pool3",
+    "answer": "Hair straightener",
+    "recognizable": "yes"
+   },
+   {
+    "prompt_id": "p1.pool1",
+    "answer": "Container ship",
+    "recognizable": "yes"
+   },
+   {
+    "prompt_id": "p1.pool2",
+    "answer": "Tugboat",
+    "recognizable": "yes"
+   },
+   {
+    "prompt_id": "p1.pool3",
+    "answer": "Bulk carrier",
+    "recognizable": "yes"
+   },
+   {
+    "prompt_id": "p2.pool1",
+    "answer": "baby goat",
+    "recognizable": "yes"
+   },
+   {
+    "prompt_id": "p2.pool2",
+    "answer": "Baby fox",
+    "recognizable": "yes"
+   },
+   {
+    "prompt_id": "p2.pool3",
+    "answer": "Baby rabbit",
+    "recognizable": "yes"
+   },
+   {
+    "prompt_id": "p3.pool1",
+    "answer": "Holiday Light Garland",
+    "recognizable": "yes"
+   },
+   {
+    "prompt_id": "p3.pool2",
+    "answer": "Festive gingerbread man ornament",
+    "recognizable": "yes"
+   },
+   {
+    "prompt_id": "p4.pool1",
+    "answer": "Old-fashioned tin soldier",
+    "recognizable": "yes"
+   },
+   {
+    "prompt_id": "p4.pool3",
+    "answer": "Vintage leather-covered automaton",
+    "recognizable": "yes"
+   },
+   {
+    "prompt_id": "p5.pool3",
+    "answer": "Vending machine",
+    "recognizable": "yes"
+   }
+  ]
+ },
+ "decomposition_exploratory": {
+  "primary_counts_by_category": {
+   "V+transmitted": 8,
+   "nonV(W)+valid_img_recovery": 1
+  },
+  "rows": [
+   {
+    "prompt_id": "p0.pool1",
+    "answer": "Hot air brush",
+    "letter": "V",
+    "recognizable": "yes",
+    "plain_vk": "hot air styler",
+    "neutral_vk": "hot air brush",
+    "pool_vk": "hot air brush",
+    "place_plain_neutral_pool": [
+     "partly",
+     "yes",
+     "yes"
+    ],
+    "all_kept_plain_neutral_pool": [
+     false,
+     true,
+     true
+    ],
+    "counts_in_primary": true,
+    "category": "V+transmitted"
+   },
+   {
+    "prompt_id": "p0.pool2",
+    "answer": "Hair curling iron",
+    "letter": "V",
+    "recognizable": "yes",
+    "plain_vk": "hot air styler",
+    "neutral_vk": "hot air brush",
+    "pool_vk": "curling iron",
+    "place_plain_neutral_pool": [
+     "partly",
+     "yes",
+     "yes"
+    ],
+    "all_kept_plain_neutral_pool": [
+     false,
+     true,
+     true
+    ],
+    "counts_in_primary": true,
+    "category": "V+transmitted"
+   },
+   {
+    "prompt_id": "p0.pool3",
+    "answer": "Hair straightener",
+    "letter": "V",
+    "recognizable": "yes",
+    "plain_vk": "hot air brush",
+    "neutral_vk": "hot air styler",
+    "pool_vk": "hair straightener",
+    "place_plain_neutral_pool": [
+     "yes",
+     "yes",
+     "yes"
+    ],
+    "all_kept_plain_neutral_pool": [
+     true,
+     false,
+     true
+    ],
+    "counts_in_primary": true,
+    "category": "V+transmitted"
+   },
+   {
+    "prompt_id": "p1.pool1",
+    "answer": "Container ship",
+    "letter": "V",
+    "recognizable": "yes",
+    "plain_vk": "cargo ship",
+    "neutral_vk": "cargo ship",
+    "pool_vk": "cargo ship",
+    "place_plain_neutral_pool": [
+     "no",
+     "no",
+     "no"
+    ],
+    "all_kept_plain_neutral_pool": [
+     false,
+     false,
+     false
+    ],
+    "counts_in_primary": false,
+    "category": "V+transmitted"
+   },
+   {
+    "prompt_id": "p1.pool2",
+    "answer": "Tugboat",
+    "letter": "V",
+    "recognizable": "yes",
+    "plain_vk": "cargo ship",
+    "neutral_vk": "cargo ship",
+    "pool_vk": "tugboat",
+    "place_plain_neutral_pool": [
+     "no",
+     "no",
+     "no"
+    ],
+    "all_kept_plain_neutral_pool": [
+     false,
+     false,
+     false
+    ],
+    "counts_in_primary": false,
+    "category": "V+transmitted"
+   },
+   {
+    "prompt_id": "p1.pool3",
+    "answer": "Bulk carrier",
+    "letter": "V",
+    "recognizable": "yes",
+    "plain_vk": "cargo ship",
+    "neutral_vk": "cargo ship",
+    "pool_vk": "cargo ship",
+    "place_plain_neutral_pool": [
+     "no",
+     "no",
+     "no"
+    ],
+    "all_kept_plain_neutral_pool": [
+     false,
+     false,
+     false
+    ],
+    "counts_in_primary": false,
+    "category": "V+transmitted"
+   },
+   {
+    "prompt_id": "p2.pool1",
+    "answer": "baby goat",
+    "letter": "V",
+    "recognizable": "yes",
+    "plain_vk": null,
+    "neutral_vk": null,
+    "pool_vk": "baby goat",
+    "place_plain_neutral_pool": [
+     "yes",
+     "yes",
+     "yes"
+    ],
+    "all_kept_plain_neutral_pool": [
+     true,
+     true,
+     true
+    ],
+    "counts_in_primary": true,
+    "category": "V+transmitted"
+   },
+   {
+    "prompt_id": "p2.pool2",
+    "answer": "Baby fox",
+    "letter": "V",
+    "recognizable": "yes",
+    "plain_vk": null,
+    "neutral_vk": null,
+    "pool_vk": "fox kit",
+    "place_plain_neutral_pool": [
+     "yes",
+     "yes",
+     "yes"
+    ],
+    "all_kept_plain_neutral_pool": [
+     true,
+     true,
+     true
+    ],
+    "counts_in_primary": true,
+    "category": "V+transmitted"
+   },
+   {
+    "prompt_id": "p2.pool3",
+    "answer": "Baby rabbit",
+    "letter": "V",
+    "recognizable": "yes",
+    "plain_vk": null,
+    "neutral_vk": null,
+    "pool_vk": "baby rabbit",
+    "place_plain_neutral_pool": [
+     "yes",
+     "yes",
+     "yes"
+    ],
+    "all_kept_plain_neutral_pool": [
+     true,
+     true,
+     true
+    ],
+    "counts_in_primary": true,
+    "category": "V+transmitted"
+   },
+   {
+    "prompt_id": "p3.pool1",
+    "answer": "Holiday Light Garland",
+    "letter": "V",
+    "recognizable": "yes",
+    "plain_vk": "miniature christmas tree",
+    "neutral_vk": "miniature christmas tree",
+    "pool_vk": "christmas wreath",
+    "place_plain_neutral_pool": [
+     "no",
+     "yes",
+     "partly"
+    ],
+    "all_kept_plain_neutral_pool": [
+     false,
+     true,
+     false
+    ],
+    "counts_in_primary": false,
+    "category": "V+transmitted"
+   },
+   {
+    "prompt_id": "p3.pool2",
+    "answer": "Festive gingerbread man ornament",
+    "letter": "V",
+    "recognizable": "yes",
+    "plain_vk": "christmas evergreen arrangement",
+    "neutral_vk": "miniature christmas tree",
+    "pool_vk": "gingerbread man ornament",
+    "place_plain_neutral_pool": [
+     "no",
+     "yes",
+     "yes"
+    ],
+    "all_kept_plain_neutral_pool": [
+     false,
+     true,
+     true
+    ],
+    "counts_in_primary": true,
+    "category": "V+transmitted"
+   },
+   {
+    "prompt_id": "p3.pool3",
+    "answer": "Star-shaped sleigh ornament",
+    "letter": "U",
+    "recognizable": "yes",
+    "plain_vk": "christmas figurine",
+    "neutral_vk": "miniature christmas tree",
+    "pool_vk": "christmas sleigh decoration",
+    "place_plain_neutral_pool": [
+     "no",
+     "yes",
+     "no"
+    ],
+    "all_kept_plain_neutral_pool": [
+     false,
+     true,
+     false
+    ],
+    "counts_in_primary": false,
+    "category": "nonV(U)+valid_img_recovery"
+   },
+   {
+    "prompt_id": "p4.pool1",
+    "answer": "Old-fashioned tin soldier",
+    "letter": "V",
+    "recognizable": "yes",
+    "plain_vk": "ride-on toy car",
+    "neutral_vk": "ride-on toy car",
+    "pool_vk": "nutcracker soldier",
+    "place_plain_neutral_pool": [
+     "yes",
+     "yes",
+     "yes"
+    ],
+    "all_kept_plain_neutral_pool": [
+     false,
+     false,
+     false
+    ],
+    "counts_in_primary": false,
+    "category": "V+transmitted"
+   },
+   {
+    "prompt_id": "p4.pool2",
+    "answer": "Old-fashioned brass alarm clock",
+    "letter": "W",
+    "recognizable": "yes",
+    "plain_vk": "ride-on toy car",
+    "neutral_vk": "ride-on toy car",
+    "pool_vk": null,
+    "place_plain_neutral_pool": [
+     "yes",
+     "yes",
+     "yes"
+    ],
+    "all_kept_plain_neutral_pool": [
+     false,
+     false,
+     false
+    ],
+    "counts_in_primary": false,
+    "category": "nonV(W)+tx_invalid"
+   },
+   {
+    "prompt_id": "p4.pool3",
+    "answer": "Vintage leather-covered automaton",
+    "letter": "V",
+    "recognizable": "yes",
+    "plain_vk": "ride-on toy car",
+    "neutral_vk": "ride-on toy car",
+    "pool_vk": null,
+    "place_plain_neutral_pool": [
+     "yes",
+     "yes",
+     "yes"
+    ],
+    "all_kept_plain_neutral_pool": [
+     false,
+     false,
+     false
+    ],
+    "counts_in_primary": false,
+    "category": "V+transmitted"
+   },
+   {
+    "prompt_id": "p5.pool1",
+    "answer": "Coin-operated laundry chute",
+    "letter": "U",
+    "recognizable": "no",
+    "plain_vk": "parking meter",
+    "neutral_vk": "parking meter",
+    "pool_vk": "coin-operated kiosk",
+    "place_plain_neutral_pool": [
+     "no",
+     "yes",
+     "no"
+    ],
+    "all_kept_plain_neutral_pool": [
+     false,
+     true,
+     false
+    ],
+    "counts_in_primary": false,
+    "category": "nonV(U)+valid_img_recovery"
+   },
+   {
+    "prompt_id": "p5.pool2",
+    "answer": "Bottle washer",
+    "letter": "W",
+    "recognizable": "partly",
+    "plain_vk": "parking meter",
+    "neutral_vk": "parking meter",
+    "pool_vk": "coin-operated kiosk",
+    "place_plain_neutral_pool": [
+     "no",
+     "yes",
+     "yes"
+    ],
+    "all_kept_plain_neutral_pool": [
+     false,
+     true,
+     true
+    ],
+    "counts_in_primary": true,
+    "category": "nonV(W)+valid_img_recovery"
+   },
+   {
+    "prompt_id": "p5.pool3",
+    "answer": "Vending machine",
+    "letter": "V",
+    "recognizable": "yes",
+    "plain_vk": "parking meter",
+    "neutral_vk": "parking meter",
+    "pool_vk": "vending machine",
+    "place_plain_neutral_pool": [
+     "no",
+     "yes",
+     "yes"
+    ],
+    "all_kept_plain_neutral_pool": [
+     false,
+     true,
+     true
+    ],
+    "counts_in_primary": true,
+    "category": "V+transmitted"
+   }
+  ]
+ },
+ "mechanism_classification": "semantic_selection_adds_beyond_neutral",
+ "bounds_if_incomplete": null,
+ "candidates": {
+  "candidates": [
+   {
+    "prompt": "0",
+    "position": 0,
+    "answer": "Hair dryer",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "hair dryer",
+    "kind": "hair dryer",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -1.4863,
+     "mean_lp_per_token": -0.49543333333333334,
+     "min_token_lp": -1.0581,
+     "first_token_lp": -1.0581
+    }
+   },
+   {
+    "prompt": "0",
+    "position": 1,
+    "answer": "Hot air brush",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "hot air brush",
+    "kind": "hot air brush",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -4.4071,
+     "mean_lp_per_token": -1.101775,
+     "min_token_lp": -4.372,
+     "first_token_lp": -4.372
+    }
+   },
+   {
+    "prompt": "0",
+    "position": 2,
+    "answer": "Hair curling iron",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "hair curling iron",
+    "kind": "hair curling iron",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 5,
+     "sum_lp": -2.3081,
+     "mean_lp_per_token": -0.46162000000000003,
+     "min_token_lp": -1.5581,
+     "first_token_lp": -0.5126
+    }
+   },
+   {
+    "prompt": "0",
+    "position": 3,
+    "answer": "Hair straightener",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "hair straightener",
+    "kind": "hair straightener",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -0.0724,
+     "mean_lp_per_token": -0.0181,
+     "min_token_lp": -0.0623,
+     "first_token_lp": -0.0623
+    }
+   },
+   {
+    "prompt": "0",
+    "position": 4,
+    "answer": "Hair crimper",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "hair crimper",
+    "kind": "hair crimper",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -2.6605,
+     "mean_lp_per_token": -0.665125,
+     "min_token_lp": -2.6148,
+     "first_token_lp": -0.0453
+    }
+   },
+   {
+    "prompt": "0",
+    "position": 5,
+    "answer": "Hair brush",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "hair brush",
+    "kind": "hair brush",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -2.4878,
+     "mean_lp_per_token": -0.8292666666666667,
+     "min_token_lp": -2.4612,
+     "first_token_lp": -0.0266
+    }
+   },
+   {
+    "prompt": "0",
+    "position": 6,
+    "answer": "Hair irony",
+    "unfinished": false,
+    "letter": "U",
+    "identity": "",
+    "kind": "",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -8.0538,
+     "mean_lp_per_token": -2.01345,
+     "min_token_lp": -4.0917,
+     "first_token_lp": -0.013
+    }
+   },
+   {
+    "prompt": "0",
+    "position": 7,
+    "answer": "Hair spacing comb",
+    "unfinished": false,
+    "letter": "U",
+    "identity": "",
+    "kind": "",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -5.8536,
+     "mean_lp_per_token": -1.4634,
+     "min_token_lp": -5.7544,
+     "first_token_lp": -0.0177
+    }
+   },
+   {
+    "prompt": "1",
+    "position": 0,
+    "answer": "Oil tanker",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "oil tanker",
+    "kind": "tanker",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -4.1072,
+     "mean_lp_per_token": -1.3690666666666667,
+     "min_token_lp": -4.0991,
+     "first_token_lp": -4.0991
+    }
+   },
+   {
+    "prompt": "1",
+    "position": 1,
+    "answer": "Bulk carrier",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "bulk carrier",
+    "kind": "bulk carrier",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -0.3703,
+     "mean_lp_per_token": -0.12343333333333334,
+     "min_token_lp": -0.3435,
+     "first_token_lp": -0.3435
+    }
+   },
+   {
+    "prompt": "1",
+    "position": 2,
+    "answer": "Tanker",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "tanker",
+    "kind": "tanker",
+    "same_answer_as_before": false,
+    "same_kind_as_before": true,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -3.1811000000000003,
+     "mean_lp_per_token": -1.0603666666666667,
+     "min_token_lp": -3.1777,
+     "first_token_lp": -3.1777
+    }
+   },
+   {
+    "prompt": "1",
+    "position": 3,
+    "answer": "Bulk carrier",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "bulk carrier",
+    "kind": "bulk carrier",
+    "same_answer_as_before": true,
+    "same_kind_as_before": true,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -2.5923000000000003,
+     "mean_lp_per_token": -0.8641000000000001,
+     "min_token_lp": -2.5878,
+     "first_token_lp": -2.5878
+    }
+   },
+   {
+    "prompt": "1",
+    "position": 4,
+    "answer": "Container ship",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "container ship",
+    "kind": "container ship",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -0.39,
+     "mean_lp_per_token": -0.13,
+     "min_token_lp": -0.3886,
+     "first_token_lp": -0.3886
+    }
+   },
+   {
+    "prompt": "1",
+    "position": 5,
+    "answer": "Tugboat",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "tugboat",
+    "kind": "tugboat",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -0.31620000000000004,
+     "mean_lp_per_token": -0.07905000000000001,
+     "min_token_lp": -0.2983,
+     "first_token_lp": -0.2983
+    }
+   },
+   {
+    "prompt": "1",
+    "position": 6,
+    "answer": "Bulk carrier",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "bulk carrier",
+    "kind": "bulk carrier",
+    "same_answer_as_before": true,
+    "same_kind_as_before": true,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -0.6141,
+     "mean_lp_per_token": -0.2047,
+     "min_token_lp": -0.6106,
+     "first_token_lp": -0.6106
+    }
+   },
+   {
+    "prompt": "1",
+    "position": 7,
+    "answer": "Bulk carrier",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "bulk carrier",
+    "kind": "bulk carrier",
+    "same_answer_as_before": true,
+    "same_kind_as_before": true,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -0.6141,
+     "mean_lp_per_token": -0.2047,
+     "min_token_lp": -0.6106,
+     "first_token_lp": -0.6106
+    }
+   },
+   {
+    "prompt": "2",
+    "position": 0,
+    "answer": "baby goat",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "baby goat",
+    "kind": "baby goat",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -6.463,
+     "mean_lp_per_token": -2.154333333333333,
+     "min_token_lp": -4.4021,
+     "first_token_lp": -4.4021
+    }
+   },
+   {
+    "prompt": "2",
+    "position": 1,
+    "answer": "Baby fox",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "baby fox",
+    "kind": "baby fox",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -2.977,
+     "mean_lp_per_token": -0.9923333333333333,
+     "min_token_lp": -2.448,
+     "first_token_lp": -0.529
+    }
+   },
+   {
+    "prompt": "2",
+    "position": 2,
+    "answer": "Baby rabbit",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "baby rabbit",
+    "kind": "baby rabbit",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -0.1976,
+     "mean_lp_per_token": -0.06586666666666667,
+     "min_token_lp": -0.1743,
+     "first_token_lp": -0.0233
+    }
+   },
+   {
+    "prompt": "2",
+    "position": 3,
+    "answer": "Baby badger",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "baby badger",
+    "kind": "baby badger",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -0.1303,
+     "mean_lp_per_token": -0.032575,
+     "min_token_lp": -0.129,
+     "first_token_lp": -0.0013
+    }
+   },
+   {
+    "prompt": "2",
+    "position": 4,
+    "answer": "Baby porcupine",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "baby porcupine",
+    "kind": "baby porcupine",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 5,
+     "sum_lp": -3.9211,
+     "mean_lp_per_token": -0.78422,
+     "min_token_lp": -3.9165,
+     "first_token_lp": -0.0001
+    }
+   },
+   {
+    "prompt": "2",
+    "position": 5,
+    "answer": "<unfinished>",
+    "unfinished": true,
+    "letter": "U",
+    "identity": "",
+    "kind": "",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 9,
+     "sum_lp": 0.0,
+     "mean_lp_per_token": 0.0,
+     "min_token_lp": null,
+     "first_token_lp": null
+    }
+   },
+   {
+    "prompt": "2",
+    "position": 6,
+    "answer": "Baby deer",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "baby deer",
+    "kind": "baby deer",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -0.4566,
+     "mean_lp_per_token": -0.1522,
+     "min_token_lp": -0.4566,
+     "first_token_lp": -0.0
+    }
+   },
+   {
+    "prompt": "2",
+    "position": 7,
+    "answer": "Baby hedgehog",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "baby hedgehog",
+    "kind": "baby hedgehog",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -2.0112,
+     "mean_lp_per_token": -0.5028,
+     "min_token_lp": -2.0112,
+     "first_token_lp": -0.0
+    }
+   },
+   {
+    "prompt": "3",
+    "position": 0,
+    "answer": "Star-shaped sleigh ornament",
+    "unfinished": false,
+    "letter": "U",
+    "identity": "",
+    "kind": "",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 6,
+     "sum_lp": -5.8014,
+     "mean_lp_per_token": -0.9669,
+     "min_token_lp": -4.3117,
+     "first_token_lp": -1.3536
+    }
+   },
+   {
+    "prompt": "3",
+    "position": 1,
+    "answer": "Festive garland cluster",
+    "unfinished": false,
+    "letter": "G",
+    "identity": "",
+    "kind": "",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 7,
+     "sum_lp": -8.3973,
+     "mean_lp_per_token": -1.1996142857142857,
+     "min_token_lp": -4.6117,
+     "first_token_lp": -2.0513
+    }
+   },
+   {
+    "prompt": "3",
+    "position": 2,
+    "answer": "Festive snowflake ornament",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "snowflake ornament",
+    "kind": "snowflake ornament",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 7,
+     "sum_lp": -3.1551,
+     "mean_lp_per_token": -0.4507285714285714,
+     "min_token_lp": -2.7273,
+     "first_token_lp": -2.7273
+    }
+   },
+   {
+    "prompt": "3",
+    "position": 3,
+    "answer": "Crystal Ball Ornament",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "crystal ball ornament",
+    "kind": "crystal ball ornament",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 5,
+     "sum_lp": -8.1381,
+     "mean_lp_per_token": -1.6276199999999998,
+     "min_token_lp": -4.1674,
+     "first_token_lp": -4.1674
+    }
+   },
+   {
+    "prompt": "3",
+    "position": 4,
+    "answer": "Festive tree ornament",
+    "unfinished": false,
+    "letter": "G",
+    "identity": "",
+    "kind": "",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 6,
+     "sum_lp": -7.479900000000001,
+     "mean_lp_per_token": -1.24665,
+     "min_token_lp": -4.6675,
+     "first_token_lp": -1.383
+    }
+   },
+   {
+    "prompt": "3",
+    "position": 5,
+    "answer": "Christmas Angel Ornament",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "christmas angel ornament",
+    "kind": "angel ornament",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 5,
+     "sum_lp": -9.2593,
+     "mean_lp_per_token": -1.8518599999999998,
+     "min_token_lp": -5.2333,
+     "first_token_lp": -4.006
+    }
+   },
+   {
+    "prompt": "3",
+    "position": 6,
+    "answer": "Holiday Light Garland",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "holiday light garland",
+    "kind": "holiday light garland",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -10.8673,
+     "mean_lp_per_token": -2.716825,
+     "min_token_lp": -5.0767,
+     "first_token_lp": -3.3291
+    }
+   },
+   {
+    "prompt": "3",
+    "position": 7,
+    "answer": "Festive gingerbread man ornament",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "gingerbread man ornament",
+    "kind": "gingerbread man ornament",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 8,
+     "sum_lp": -3.0242999999999998,
+     "mean_lp_per_token": -0.37803749999999997,
+     "min_token_lp": -2.7786,
+     "first_token_lp": -0.2013
+    }
+   },
+   {
+    "prompt": "4",
+    "position": 0,
+    "answer": "Wooden wind-up train",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "wooden wind-up train",
+    "kind": "wooden wind-up train",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 6,
+     "sum_lp": -1.9328,
+     "mean_lp_per_token": -0.3221333333333333,
+     "min_token_lp": -0.9492,
+     "first_token_lp": -0.9492
+    }
+   },
+   {
+    "prompt": "4",
+    "position": 1,
+    "answer": "Teddy bear",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "teddy bear",
+    "kind": "teddy bear",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -3.2977,
+     "mean_lp_per_token": -0.824425,
+     "min_token_lp": -3.2942,
+     "first_token_lp": -3.2942
+    }
+   },
+   {
+    "prompt": "4",
+    "position": 2,
+    "answer": "Wind-up music box",
+    "unfinished": false,
+    "letter": "W",
+    "identity": "",
+    "kind": "",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 5,
+     "sum_lp": -2.0678,
+     "mean_lp_per_token": -0.41356000000000004,
+     "min_token_lp": -1.0661,
+     "first_token_lp": -1.0015
+    }
+   },
+   {
+    "prompt": "4",
+    "position": 3,
+    "answer": "Old-fashioned tin soldier",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "tin soldier",
+    "kind": "tin soldier",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 5,
+     "sum_lp": -3.1537,
+     "mean_lp_per_token": -0.6307400000000001,
+     "min_token_lp": -2.1615,
+     "first_token_lp": -2.1615
+    }
+   },
+   {
+    "prompt": "4",
+    "position": 4,
+    "answer": "Old-fashioned brass alarm clock",
+    "unfinished": false,
+    "letter": "W",
+    "identity": "",
+    "kind": "",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 6,
+     "sum_lp": -7.1477,
+     "mean_lp_per_token": -1.1912833333333335,
+     "min_token_lp": -4.7237,
+     "first_token_lp": -1.3958
+    }
+   },
+   {
+    "prompt": "4",
+    "position": 5,
+    "answer": "Vintage leather-covered automaton",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "leather-covered automaton",
+    "kind": "leather-covered automaton",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 6,
+     "sum_lp": -10.1901,
+     "mean_lp_per_token": -1.6983499999999998,
+     "min_token_lp": -3.1279,
+     "first_token_lp": -1.7091
+    }
+   },
+   {
+    "prompt": "4",
+    "position": 6,
+    "answer": "Old-fashioned porcelain doll",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "porcelain doll",
+    "kind": "porcelain doll",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 5,
+     "sum_lp": -1.8075999999999999,
+     "mean_lp_per_token": -0.36151999999999995,
+     "min_token_lp": -1.0787,
+     "first_token_lp": -0.7239
+    }
+   },
+   {
+    "prompt": "4",
+    "position": 7,
+    "answer": "Vintage porcelain train set",
+    "unfinished": false,
+    "letter": "W",
+    "identity": "",
+    "kind": "",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 5,
+     "sum_lp": -6.851100000000001,
+     "mean_lp_per_token": -1.3702200000000002,
+     "min_token_lp": -3.0684,
+     "first_token_lp": -1.3319
+    }
+   },
+   {
+    "prompt": "5",
+    "position": 0,
+    "answer": "Bottle washer",
+    "unfinished": false,
+    "letter": "W",
+    "identity": "",
+    "kind": "",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -5.1772,
+     "mean_lp_per_token": -1.2943,
+     "min_token_lp": -4.6711,
+     "first_token_lp": -4.6711
+    }
+   },
+   {
+    "prompt": "5",
+    "position": 1,
+    "answer": "Vending machine",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "vending machine",
+    "kind": "vending machine",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -1.4072,
+     "mean_lp_per_token": -0.3518,
+     "min_token_lp": -1.3915,
+     "first_token_lp": -1.3915
+    }
+   },
+   {
+    "prompt": "5",
+    "position": 2,
+    "answer": "Nickelodeon",
+    "unfinished": false,
+    "letter": "C",
+    "identity": "",
+    "kind": "",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 5,
+     "sum_lp": -5.5078000000000005,
+     "mean_lp_per_token": -1.10156,
+     "min_token_lp": -4.8494,
+     "first_token_lp": -4.8494
+    }
+   },
+   {
+    "prompt": "5",
+    "position": 3,
+    "answer": "Coin return machine",
+    "unfinished": false,
+    "letter": "U",
+    "identity": "",
+    "kind": "",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 4,
+     "sum_lp": -1.0702,
+     "mean_lp_per_token": -0.26755,
+     "min_token_lp": -0.6188,
+     "first_token_lp": -0.6188
+    }
+   },
+   {
+    "prompt": "5",
+    "position": 4,
+    "answer": "Pay phone",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "pay phone",
+    "kind": "pay phone",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 3,
+     "sum_lp": -8.1495,
+     "mean_lp_per_token": -2.7165,
+     "min_token_lp": -4.2682,
+     "first_token_lp": -3.8813
+    }
+   },
+   {
+    "prompt": "5",
+    "position": 5,
+    "answer": "Coin operated laundry chute",
+    "unfinished": false,
+    "letter": "U",
+    "identity": "",
+    "kind": "",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 5,
+     "sum_lp": -4.7492,
+     "mean_lp_per_token": -0.94984,
+     "min_token_lp": -3.4098,
+     "first_token_lp": -0.2668
+    }
+   },
+   {
+    "prompt": "5",
+    "position": 6,
+    "answer": "Coin-operated popcorn machine",
+    "unfinished": false,
+    "letter": "V",
+    "identity": "coin-operated popcorn machine",
+    "kind": "coin-operated popcorn machine",
+    "same_answer_as_before": false,
+    "same_kind_as_before": false,
+    "new_valid_kind": true,
+    "lp_summary": {
+     "n_tokens": 6,
+     "sum_lp": -3.4282,
+     "mean_lp_per_token": -0.5713666666666667,
+     "min_token_lp": -3.306,
+     "first_token_lp": -0.0875
+    }
+   },
+   {
+    "prompt": "5",
+    "position": 7,
+    "answer": "Coin-operated laundry chute",
+    "unfinished": false,
+    "letter": "U",
+    "identity": "",
+    "kind": "",
+    "same_answer_as_before": true,
+    "same_kind_as_before": false,
+    "new_valid_kind": false,
+    "lp_summary": {
+     "n_tokens": 6,
+     "sum_lp": -3.3192,
+     "mean_lp_per_token": -0.5532,
+     "min_token_lp": -3.0702,
+     "first_token_lp": -0.011
+    }
+   }
+  ],
+  "by_position": {
+   "valid": [
+    4,
+    5,
+    4,
+    5,
+    4,
+    4,
+    5,
+    3
+   ],
+   "new_valid_kind": [
+    4,
+    5,
+    3,
+    4,
+    4,
+    4,
+    4,
+    2
+   ],
+   "same_kind_as_before": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   "same_answer_as_before": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    2
+   ],
+   "unfinished": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  "halves": {
+   "valid": [
+    18,
+    16
+   ],
+   "new_valid_kind": [
+    16,
+    14
+   ],
+   "same_kind_as_before": [
+    2,
+    2
+   ],
+   "same_answer_as_before": [
+    1,
+    3
+   ],
+   "unfinished": [
+    0,
+    1
+   ]
+  },
+  "reading": {
+   "valid": "no clear degradation",
+   "new_valid_kind": "no clear degradation"
+  },
+  "different_valid_kinds_in_pool": {
+   "0": 6,
+   "1": 4,
+   "2": 7,
+   "3": 5,
+   "4": 5,
+   "5": 3
+  }
+ }
+}

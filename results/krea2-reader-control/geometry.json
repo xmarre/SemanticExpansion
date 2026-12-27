@@ -1,0 +1,188 @@
+{
+ "code": [
+  "fdb2cad1cce0acebd82f55ce30882908e9bd85a7",
+  false
+ ],
+ "states": {
+  "39.reader-0": {
+   "name": "corn snake",
+   "tokens": 2,
+   "nearest after the reader": "corn snake",
+   "ratio": 0.442,
+   "distance to its exact state": 0.1988
+  },
+  "39.reader-1": {
+   "name": "milk snake",
+   "tokens": 2,
+   "nearest after the reader": "milk snake",
+   "ratio": 0.4235,
+   "distance to its exact state": 0.2045
+  },
+  "39.near-0": {
+   "name": "common krait",
+   "read after": "a venomous snake",
+   "codes": [
+    0,
+    1
+   ],
+   "distance": 0.5808
+  },
+  "39.near-1": {
+   "name": "green mamba",
+   "read after": "an elapid snake",
+   "codes": [
+    2
+   ],
+   "distance": 0.6581
+  },
+  "1058.reader-0": {
+   "name": "hay loader",
+   "tokens": 2,
+   "nearest after the reader": "hay loader",
+   "ratio": 0.4257,
+   "distance to its exact state": 0.1891
+  },
+  "1058.reader-1": {
+   "name": "grain truck",
+   "tokens": 2,
+   "nearest after the reader": "grain truck",
+   "ratio": 0.3972,
+   "distance to its exact state": 0.1607
+  },
+  "1058.near-0": {
+   "name": "hay rake",
+   "read after": "a farm machine",
+   "codes": [
+    0
+   ],
+   "distance": 0.5639
+  },
+  "1058.near-1": {
+   "name": "seed drill",
+   "read after": "a farm machine",
+   "codes": [
+    1
+   ],
+   "distance": 0.5756
+  },
+  "1058.near-2": {
+   "name": "disc harrow",
+   "read after": "a farm machine",
+   "codes": [
+    2
+   ],
+   "distance": 0.6052
+  },
+  "542.reader-0": {
+   "name": "muppet",
+   "tokens": 2,
+   "nearest after the reader": "muppet",
+   "ratio": 0.3564,
+   "distance to its exact state": 0.2076
+  },
+  "542.reader-1": {
+   "name": "bunraku doll",
+   "tokens": 4,
+   "nearest after the reader": "bunraku doll",
+   "ratio": 0.7089,
+   "distance to its exact state": 0.4652
+  },
+  "542.near-0": {
+   "name": "paper doll",
+   "read after": "an old-fashioned toy",
+   "codes": [
+    0
+   ],
+   "distance": 0.6902
+  },
+  "542.near-1": {
+   "name": "porcelain doll",
+   "read after": "a doll",
+   "codes": [
+    1,
+    2
+   ],
+   "distance": 0.5689
+  },
+  "565.reader-0": {
+   "name": "flow hive",
+   "tokens": 2,
+   "nearest after the reader": "flow hive",
+   "ratio": 0.5617,
+   "distance to its exact state": 0.2493
+  },
+  "565.reader-1": {
+   "name": "bumblebee box",
+   "tokens": 4,
+   "nearest after the reader": "bumblebee box",
+   "ratio": 0.6288,
+   "distance to its exact state": 0.4104
+  },
+  "565.near-0": {
+   "name": "wool carder bee",
+   "read after": "a bee species",
+   "codes": [
+    0
+   ],
+   "distance": 0.5733
+  },
+  "565.near-1": {
+   "name": "western honey bee",
+   "read after": "a bee species",
+   "codes": [
+    1
+   ],
+   "distance": 0.4423
+  },
+  "565.near-2": {
+   "name": "common carder bee",
+   "read after": "a bee species",
+   "codes": [
+    2
+   ],
+   "distance": 0.5583
+  }
+ },
+ "known": {
+  "39.near-0": [
+   "a venomous snake",
+   "common krait"
+  ],
+  "39.near-1": [
+   "an elapid snake",
+   "green mamba"
+  ],
+  "1058.near-0": [
+   "a farm machine",
+   "hay rake"
+  ],
+  "1058.near-1": [
+   "a farm machine",
+   "seed drill"
+  ],
+  "1058.near-2": [
+   "a farm machine",
+   "disc harrow"
+  ],
+  "542.near-0": [
+   "an old-fashioned toy",
+   "paper doll"
+  ],
+  "542.near-1": [
+   "a doll",
+   "porcelain doll"
+  ],
+  "565.near-0": [
+   "a bee species",
+   "wool carder bee"
+  ],
+  "565.near-1": [
+   "a bee species",
+   "western honey bee"
+  ],
+  "565.near-2": [
+   "a bee species",
+   "common carder bee"
+  ]
+ }
+}

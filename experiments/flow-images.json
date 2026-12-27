@@ -1,0 +1,69 @@
+{
+ "evaluation": {
+  "contract": "2.7",
+  "experiment": "krea2-semantic-slots",
+  "purpose": "development",
+  "hierarchies": [],
+  "image_seeds": [
+   2111,
+   2112,
+   2113,
+   2114,
+   2115
+  ]
+ },
+ "matched_seeds": [
+  2111,
+  2112
+ ],
+ "codes": [
+  0,
+  1,
+  2
+ ],
+ "used": [
+  1005,
+  516,
+  679,
+  570,
+  210
+ ],
+ "categories": {
+  "39": {
+   "domain": "living things",
+   "split": "near",
+   "prompt": "a harmless snake",
+   "exact": [
+    "corn snake",
+    "milk snake"
+   ]
+  },
+  "1058": {
+   "domain": "tools and machines",
+   "split": "near",
+   "prompt": "a tractor or field vehicle",
+   "exact": [
+    "hay loader",
+    "grain truck"
+   ]
+  },
+  "542": {
+   "domain": "culture and buildings",
+   "split": "far",
+   "prompt": "a puppet",
+   "exact": [
+    "muppet",
+    "bunraku doll"
+   ]
+  },
+  "565": {
+   "domain": "natural structures",
+   "split": "far",
+   "prompt": "a bee dwelling",
+   "exact": [
+    "flow hive",
+    "bumblebee box"
+   ]
+  }
+ }
+}

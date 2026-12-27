@@ -1,0 +1,145 @@
+{
+ "scenes": {
+  "A": "Soft natural daylight inside a modern conservatory filled with lush tropical plants beside a terracotta pot and one wooden bench.",
+  "B": "Golden morning light in a forest clearing. Perched on a mossy branch is a bird beside two pink wildflowers and a wooden signpost.",
+  "C": "Sunlit wooden living room floor with a chair beside a red ceramic mug on a low stool and an open paperback book.",
+  "D": "On a weathered wooden table sits a ceramic vessel beside a piece of fruit, next to a folded blue linen napkin and a brass spoon."
+ },
+ "items": [
+  {
+   "id": "p01",
+   "file": "p01.png",
+   "scene": "A"
+  },
+  {
+   "id": "p02",
+   "file": "p02.png",
+   "scene": "B"
+  },
+  {
+   "id": "p03",
+   "file": "p03.png",
+   "scene": "C"
+  },
+  {
+   "id": "p04",
+   "file": "p04.png",
+   "scene": "B"
+  },
+  {
+   "id": "p05",
+   "file": "p05.png",
+   "scene": "C"
+  },
+  {
+   "id": "p06",
+   "file": "p06.png",
+   "scene": "B"
+  },
+  {
+   "id": "p07",
+   "file": "p07.png",
+   "scene": "B"
+  },
+  {
+   "id": "p08",
+   "file": "p08.png",
+   "scene": "B"
+  },
+  {
+   "id": "p09",
+   "file": "p09.png",
+   "scene": "A"
+  },
+  {
+   "id": "p10",
+   "file": "p10.png",
+   "scene": "A"
+  },
+  {
+   "id": "p11",
+   "file": "p11.png",
+   "scene": "A"
+  },
+  {
+   "id": "p12",
+   "file": "p12.png",
+   "scene": "A"
+  },
+  {
+   "id": "p13",
+   "file": "p13.png",
+   "scene": "D"
+  },
+  {
+   "id": "p14",
+   "file": "p14.png",
+   "scene": "C"
+  },
+  {
+   "id": "p15",
+   "file": "p15.png",
+   "scene": "C"
+  },
+  {
+   "id": "p16",
+   "file": "p16.png",
+   "scene": "A"
+  },
+  {
+   "id": "p17",
+   "file": "p17.png",
+   "scene": "A"
+  },
+  {
+   "id": "p18",
+   "file": "p18.png",
+   "scene": "D"
+  },
+  {
+   "id": "p19",
+   "file": "p19.png",
+   "scene": "B"
+  },
+  {
+   "id": "p20",
+   "file": "p20.png",
+   "scene": "D"
+  },
+  {
+   "id": "p21",
+   "file": "p21.png",
+   "scene": "B"
+  },
+  {
+   "id": "p22",
+   "file": "p22.png",
+   "scene": "A"
+  },
+  {
+   "id": "p23",
+   "file": "p23.png",
+   "scene": "B"
+  },
+  {
+   "id": "p24",
+   "file": "p24.png",
+   "scene": "A"
+  },
+  {
+   "id": "p25",
+   "file": "p25.png",
+   "scene": "B"
+  },
+  {
+   "id": "p26",
+   "file": "p26.png",
+   "scene": "A"
+  },
+  {
+   "id": "p27",
+   "file": "p27.png",
+   "scene": "D"
+  }
+ ]
+}

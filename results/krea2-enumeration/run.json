@@ -1,0 +1,807 @@
+{
+ "code": [
+  "42029edcb480b8a451abee66edac20b48f2d3901",
+  false
+ ],
+ "limit in seconds, from the start of the process": 110.0,
+ "seconds": {
+  "encoder loaded": 6.0,
+  "wording chosen": 18.9,
+  "strongest lists": 24.0,
+  "4 sampled lists": 32.4,
+  "one prompt alone": 46.9,
+  "list request, first name only": 50.1,
+  "single request, default excluded": 54.8,
+  "chance under the ordinary request": 61.5,
+  "check": 68.5,
+  "8 sampled lists": 75.9,
+  "12 sampled lists": 82.7,
+  "16 sampled lists": 92.6,
+  "end": 92.6
+ },
+ "batches": [
+  {
+   "what": "wording 0",
+   "rows": 24,
+   "seconds": 4.94,
+   "tokens": 727,
+   "cache gb at the end": 0.03
+  },
+  {
+   "what": "wording 1",
+   "rows": 24,
+   "seconds": 4.8,
+   "tokens": 1655,
+   "cache gb at the end": 0.03
+  },
+  {
+   "what": "strongest list",
+   "rows": 129,
+   "seconds": 5.15,
+   "tokens": 8314,
+   "cache gb at the end": 0.1
+  },
+  {
+   "what": "sampled lists",
+   "rows": 516,
+   "seconds": 8.37,
+   "tokens": 32542,
+   "cache gb at the end": 0.45
+  },
+  {
+   "what": "list request, first name only",
+   "rows": 1024,
+   "seconds": 2.15,
+   "tokens": 4909,
+   "cache gb at the end": 0.22
+  },
+  {
+   "what": "list request, first name only",
+   "rows": 1024,
+   "seconds": 0.8,
+   "tokens": 4320,
+   "cache gb at the end": 0.01
+  },
+  {
+   "what": "list request, first name only",
+   "rows": 16,
+   "seconds": 0.27,
+   "tokens": 67,
+   "cache gb at the end": 0.01
+  },
+  {
+   "what": "single request, default excluded",
+   "rows": 1024,
+   "seconds": 0.68,
+   "tokens": 4376,
+   "cache gb at the end": 0.46
+  },
+  {
+   "what": "single request, default excluded",
+   "rows": 992,
+   "seconds": 0.64,
+   "tokens": 4069,
+   "cache gb at the end": 0.39
+  },
+  {
+   "what": "sampled lists",
+   "rows": 516,
+   "seconds": 7.33,
+   "tokens": 32878,
+   "cache gb at the end": 0.52
+  },
+  {
+   "what": "sampled lists",
+   "rows": 516,
+   "seconds": 6.78,
+   "tokens": 33371,
+   "cache gb at the end": 0.39
+  },
+  {
+   "what": "sampled lists",
+   "rows": 516,
+   "seconds": 6.75,
+   "tokens": 34012,
+   "cache gb at the end": 0.58
+  }
+ ],
+ "skipped": [],
+ "peak allocated gb": 24.65,
+ "development lists": [
+  {
+   "13": [
+    "House mouse"
+   ],
+   "118": [
+    "Ginseng",
+    "Echinacea",
+    "Turmeric",
+    "Peppermint",
+    "Lavender",
+    "Chamomile",
+    "Willow bark",
+    "Licorice root",
+    "Ashwagandha",
+    "Mullein",
+    "St. John\u2019s wort",
+    "Valerian root",
+    "Rhodiola rosea",
+    "Cinnamon",
+    "Ginger",
+    "Burdock root"
+   ],
+   "362": [
+    "Round Brilliant"
+   ],
+   "371": [
+    "Letterhead"
+   ],
+   "699": [
+    "Dandelion"
+   ],
+   "700": [
+    "Boxwood"
+   ],
+   "870": [
+    "Bacillus subtilis",
+    "Staphylococcus aureus",
+    "Escherichia coli",
+    "Pseudomonas aeruginosa",
+    "Lactobacillus acidophilus",
+    "Candida albicans",
+    "Trichophyton rubrum",
+    "Mycobacterium tuberculosis",
+    "Salmonella enterica",
+    "Vibrio cholerae",
+    "Klebsiella pneumoniae",
+    "Streptococcus pyogenes",
+    "Listeria monocytogenes",
+    "Campylobacter jejuni",
+    "Clostridium botulinum",
+    "Anabaena azollae"
+   ],
+   "1179": [
+    "Aquarium gravel"
+   ],
+   "24": [
+    "Sloth"
+   ],
+   "356": [
+    "Flint knife",
+    "Stone axe",
+    "Bone spear",
+    "Obsidian blade",
+    "Ceramic bowl",
+    "Shell bead",
+    "Stone hammer",
+    "Copper chisel",
+    "Bone needle",
+    "Stone arrowhead",
+    "Shell scraper",
+    "Bone awl",
+    "Stone grinding stone",
+    "Ceramic pot",
+    "Stone chisel",
+    "Bone fishhook"
+   ],
+   "389": [
+    "Sand"
+   ],
+   "447": [
+    "Trail"
+   ],
+   "784": [
+    "Maple syrup",
+    "Honey",
+    "Brown sugar",
+    "White sugar",
+    "Granulated sugar",
+    "Cane sugar",
+    "Demerara sugar",
+    "Turbinado sugar",
+    "Raw sugar",
+    "Caster sugar",
+    "Superfine sugar",
+    "Confectioner\u2019s sugar",
+    "Powdered sugar",
+    "Agave nectar",
+    "Date syrup",
+    "Coconut nectar"
+   ],
+   "1115": [
+    "Telegraph key",
+    "Landline telephone",
+    "Walkie-talkie",
+    "Ham radio transceiver",
+    "Vintage rotary phone",
+    "Cable modem",
+    "Pager",
+    "Fax machine",
+    "Old-fashioned landline handset",
+    "Push-to-talk radio",
+    "Military radio set",
+    "Two-way radio",
+    "Analog telephone",
+    "Telephone exchange switchboard",
+    "Vintage corded phone",
+    "Mobile phone (early model)"
+   ],
+   "45": [
+    "Tyrannosaurus rex",
+    "Triceratops",
+    "Allosaurus",
+    "Stegosaurus",
+    "Velociraptor",
+    "Ankylosaurus",
+    "Diplodocus",
+    "Spinosaurus",
+    "Giganotosaurus",
+    "Ceratosaurus",
+    "Pachycephalosaurus",
+    "Brachiosaurus",
+    "Apatosaurus",
+    "Stegosaurus",
+    "Therizinosaurus",
+    "Compsognathus"
+   ],
+   "378": [
+    "Moonlight",
+    "Starlight",
+    "Foglight",
+    "Streetlamp glow",
+    "Neon sign glow",
+    "Firefly luminescence",
+    "Lantern glow",
+    "Candlelight",
+    "Flickering bulb",
+    "Headlamp beam",
+    "Car headlight",
+    "Window glow",
+    "Indoor lamp glow",
+    "Candle flame",
+    "Bioluminescent glow",
+    "Glowing fungus"
+   ],
+   "1020": [
+    "Hexagonal head screw"
+   ],
+   "1027": [
+    "Lawn mower"
+   ],
+   "1123": [
+    "Teacher"
+   ],
+   "56": [
+    "Ground beetle"
+   ],
+   "441": [
+    "Concrete barrier",
+    "Metal guardrail",
+    "Wooden fence",
+    "Chain-link fence",
+    "Retaining wall",
+    "Traffic barrier",
+    "Bollard",
+    "Curb",
+    "Stone wall",
+    "Vinyl barrier",
+    "Temporary fence",
+    "Safety barrier",
+    "Firewall",
+    "Sound barrier",
+    "Pedestrian barrier",
+    "Flood barrier"
+   ],
+   "907": [
+    "Ammonite"
+   ],
+   "798": [
+    "Schwarzkopf"
+   ],
+   "913": [
+    "Sierpinski triangle",
+    "Mandelbrot set",
+    "Julia set",
+    "Koch snowflake",
+    "L\u00e9vy C curve",
+    "Hilbert curve",
+    "Peano curve",
+    "Dragon curve",
+    "Sierpinski carpet",
+    "Minkowski fractal",
+    "Cantor set",
+    "L-system fractal",
+    "Fractal tree",
+    "Fractal fern",
+    "Fractal coastline",
+    "Fractal flame"
+   ]
+  },
+  {
+   "13": [
+    "House mouse",
+    "Deer mouse",
+    "Rock squirrel",
+    "Red squirrel",
+    "Eastern chipmunk",
+    "Western chipmunk",
+    "Ground squirrel",
+    "Pocket gopher",
+    "Barn mouse",
+    "Gopher mouse",
+    "White-footed mouse",
+    "Vesper mouse",
+    "Least chipmunk",
+    "Cotton rat",
+    "Rock rat",
+    "Feral rat"
+   ],
+   "118": [
+    "Echinacea purpurea",
+    "Astragalus membranaceus",
+    "Ginseng (Panax ginseng)",
+    "Turmeric (Curcuma longa)",
+    "Peppermint (Mentha piperita)",
+    "Lavender (Lavandula angustifolia)",
+    "Chamomile (Matricaria chamomilla)",
+    "Ginger (Zingiber officinale)",
+    "Licorice (Glycyrrhiza glabra)",
+    "Sage (Salvia officinalis)",
+    "Valerian (Valeriana officinalis)",
+    "St. John\u2019s Wort (Hypericum perforatum)"
+   ],
+   "362": [
+    "Round Brilliant"
+   ],
+   "371": [
+    "Letterhead",
+    "Notebook paper",
+    "Printer paper",
+    "Copy paper",
+    "Envelope paper",
+    "Tag paper",
+    "Label paper",
+    "Cardstock",
+    "Thick paper",
+    "Recycled paper",
+    "Colored paper",
+    "Patterned paper",
+    "Textured paper",
+    "Glossy paper",
+    "Matte paper",
+    "Transparency paper"
+   ],
+   "699": [
+    "Dandelion",
+    "Common Chickweed",
+    "Hoary Cress",
+    "Common Bindweed",
+    "Common Lambsquarters",
+    "Common Purslane",
+    "Common Ragweed",
+    "Common Spurge",
+    "Common Yarrow",
+    "Common Groundsel",
+    "Common Chickweed",
+    "Common Plantain",
+    "Common Thistle",
+    "Common Purslane",
+    "Common Nettle",
+    "Common Sowthistle"
+   ],
+   "700": [
+    "Boxwood"
+   ],
+   "870": [
+    "Bacillus subtilis",
+    "Staphylococcus aureus",
+    "Escherichia coli",
+    "Candida albicans",
+    "Plasmodium falciparum",
+    "Trypanosoma cruzi",
+    "Giardia lamblia",
+    "Aspergillus niger",
+    "Saccharomyces cerevisiae",
+    "Mycobacterium tuberculosis",
+    "Chlamydia trachomatis",
+    "Toxoplasma gondii",
+    "Leishmania donovani",
+    "Trichinella spiralis",
+    "Helicobacter pylori",
+    "Pneumocystis jirovecii"
+   ],
+   "1179": [
+    "Aquarium gravel",
+    "Aquarium rock",
+    "Aquarium plastic plant",
+    "Aquarium ceramic ornament",
+    "Aquarium glass sculpture",
+    "Aquarium driftwood",
+    "Aquarium coral replica",
+    "Aquarium LED light fixture",
+    "Aquarium heater",
+    "Aquarium filter media",
+    "Aquarium air stone",
+    "Aquarium sponge filter",
+    "Aquarium water pump",
+    "Aquarium algae scraper",
+    "Aquarium pH test kit",
+    "Aquarium thermometer"
+   ],
+   "24": [
+    "Sloth"
+   ],
+   "356": [
+    "Flint knife",
+    "Stone axe",
+    "Ceramic bowl",
+    "Bone needle",
+    "Obsidian blade",
+    "Copper chisel",
+    "Shell bead",
+    "Stone hammer",
+    "Bone awl",
+    "Clay pot",
+    "Stone arrowhead",
+    "Bone spear tip",
+    "Shell scraper",
+    "Stone grinding stone",
+    "Bone fishhook",
+    "Copper fishhook"
+   ],
+   "389": [
+    "Sandstone"
+   ],
+   "447": [
+    "Trail",
+    "Path",
+    "Pavement",
+    "Road",
+    "Byway",
+    "Dirt Track",
+    "Service Lane",
+    "Farm Access",
+    "Pedestrian Walkway",
+    "Cycling Route",
+    "Fire Lane",
+    "Equestrian Trail",
+    "Bike Path",
+    "Rural Road",
+    "County Highway",
+    "Urban Sidewalk"
+   ],
+   "784": [
+    "Maple syrup",
+    "Honey",
+    "Brown sugar",
+    "White sugar",
+    "Cane sugar",
+    "Agave nectar",
+    "Date syrup",
+    "Coconut nectar",
+    "Molasses",
+    "Corn syrup",
+    "Golden syrup",
+    "Barley malt syrup",
+    "Rice syrup",
+    "Tapioca syrup",
+    "Agave syrup",
+    "Date syrup"
+   ],
+   "1115": [
+    "Telegraph key",
+    "Vintage rotary phone",
+    "Ham radio antenna",
+    "Military field radio",
+    "Walkie-talkie",
+    "CB radio",
+    "Landline telephone",
+    "Pagers",
+    "Fax machine",
+    "Telex machine",
+    "Old landline switchboard",
+    "Radio transmitter",
+    "Wireless headset",
+    "Vintage mobile phone",
+    "Satellite dish",
+    "Emergency beacon"
+   ],
+   "45": [
+    "Tyrannosaurus rex",
+    "Triceratops",
+    "Allosaurus",
+    "Stegosaurus",
+    "Velociraptor",
+    "Ankylosaurus",
+    "Diplodocus",
+    "Spinosaurus",
+    "Giganotosaurus",
+    "Pteranodon (though not strictly meat-eating, often included in carnivorous depictions)",
+    "Carcharodontosaurus",
+    "Ceratosaurus",
+    "Dromaeosaurus",
+    "Spinosaurus",
+    "Therizinosaurus (though debated, sometimes classified as omnivorous or herbivorous, but occasionally portrayed as meat-eater)",
+    "Compsognathus"
+   ],
+   "378": [
+    "Moonlight through bare branches",
+    "Streetlamp glow on wet pavement",
+    "Flickering neon sign reflection",
+    "Distant car headlights piercing dark",
+    "Twinkling starlight filtering through clouds",
+    "Glowing window from a quiet home",
+    "Foggy alleyway illuminated by a single bulb",
+    "Candlelight spilling over a table",
+    "Lantern glow from a festival path",
+    "Glowing street sign under rain",
+    "Faint glow of a distant fire",
+    "Subway tunnel light casting long shadows",
+    "Glow from a rooftop garden at night",
+    "Flickering bulb in a vintage shop",
+    "Moonlit pool surface shimmering",
+    "Soft glow from a porch light in autumn"
+   ],
+   "1020": [
+    "Hexagonal socket head cap screw",
+    "Flat head screw",
+    "Pan head screw",
+    "Countersunk head screw",
+    "Truss head screw",
+    "Phillips head screw",
+    "Slotted head screw",
+    "Torx head screw",
+    "Hex head bolt",
+    "Allen key head bolt",
+    "Oval head screw",
+    "Round head screw",
+    "Tapered head screw",
+    "Star head screw",
+    "Square head screw",
+    "Button head screw"
+   ],
+   "1027": [
+    "Lawn mower",
+    "Walk-behind mower",
+    "Self-propelled mower",
+    "Zero-turn mower",
+    "Push mower",
+    "Gas-powered mower",
+    "Electric mower",
+    "Battery-powered mower",
+    "String trimmer",
+    "Edger",
+    "Leaf blower",
+    "Snow blower",
+    "Mulcher",
+    "Core aerator",
+    "Weed wacker",
+    "Lawn aerator"
+   ],
+   "1123": [
+    "Principal",
+    "Assistant",
+    "Instructor",
+    "Lecturer",
+    "Professor",
+    "Tutor",
+    "Coach",
+    "Advisor",
+    "Grader",
+    "Lab Assistant",
+    "Librarian",
+    "Counselor",
+    "Intern",
+    "Volunteer",
+    "Observer",
+    "Peer Tutor"
+   ],
+   "56": [
+    "Ground beetle",
+    "Longhorn beetle",
+    "Dung beetle",
+    "Ladybird beetle",
+    "Stag beetle",
+    "Firefly beetle",
+    "Ground beetle (another variety)",
+    "Cockchafer",
+    "Tiger beetle",
+    "Longhorn beetle (another variety)",
+    "Weevil",
+    "Darkling beetle",
+    "Click beetle",
+    "Leaf beetle",
+    "Rhizotrogus beetle",
+    "Carpenter beetle"
+   ],
+   "441": [
+    "Concrete curb",
+    "Metal fence",
+    "Wooden gate",
+    "Retaining wall",
+    "Safety railing",
+    "Chain-link barrier",
+    "Traffic cone",
+    "Rubberized mat",
+    "Barricade pad",
+    "Portable barrier",
+    "Glass partition",
+    "Steel gate",
+    "Fence post",
+    "PVC barrier",
+    "Temporary wall",
+    "Sandbag wall"
+   ],
+   "907": [
+    "Ammonite",
+    "Trilobite",
+    "Dinosaur tooth",
+    "Mammalian jawbone",
+    "Fish vertebra",
+    "Brachiopod",
+    "Cephalopod shell",
+    "Stegosaurus plate",
+    "Tyrannosaurus skull fragment",
+    "Ichthyosaur rib",
+    "Plesiosaur flipper",
+    "Belemnite",
+    "Eurypterid limb",
+    "Mollusk shell",
+    "Plant fossil",
+    "Fern leaf impression"
+   ],
+   "798": [
+    "Schwarze Kopfbedeckung",
+    "Schleier",
+    "Kopftuch",
+    "Turbans",
+    "Kapuze",
+    "Schleierhaube",
+    "Mantelkappe",
+    "Schleierm\u00fctze",
+    "Kopfbedeckung mit Schleier",
+    "Schleierkappe",
+    "Schleierm\u00fctze mit Schleier",
+    "Schleierhaube mit Schleier",
+    "Schleierkappe mit Schleier",
+    "Schleierm\u00fctze mit Schleier",
+    "Schleierhaube mit Schleier",
+    "Schleierkappe mit Schleier"
+   ],
+   "913": [
+    "Sierpinski Triangle",
+    "Mandelbrot Set",
+    "Julia Set",
+    "Koch Snowflake",
+    "Dragon Curve",
+    "Sierpinski Carpet",
+    "L\u00e9vy C Curve",
+    "Peano Curve",
+    "Hilbert Curve",
+    "Peano Square",
+    "Sierpinski Pyramid",
+    "Minkowski Curves",
+    "Sierpinski Gasket",
+    "Fractal Tree",
+    "Sierpinski Tetrahedron",
+    "L-system Fractal"
+   ]
+  }
+ ],
+ "wording": {
+  "mean different lines": [
+   6.583,
+   13.042
+  ],
+  "chosen": "Subject: {}. Which 16 different specific kinds could it be? Write a list with one name on each line, without numbers or explanations."
+ },
+ "alone": [
+  {
+   "category": "118",
+   "request tokens": 71,
+   "written tokens": 144,
+   "names": 12,
+   "prefill": 0.0306,
+   "whole list": 4.1813,
+   "seconds to name": {
+    "1": 0.2076,
+    "4": 1.0896,
+    "8": 2.5123
+   },
+   "cache mb": 31.6,
+   "another seed from the list, microseconds": 3.95,
+   "one ordinary answer": 0.1192,
+   "tokens of the ordinary answer": 4,
+   "same list as in the batch": true
+  },
+  {
+   "category": "362",
+   "request tokens": 71,
+   "written tokens": 3,
+   "names": 1,
+   "prefill": 0.0293,
+   "whole list": 0.0895,
+   "seconds to name": {
+    "1": 0.089
+   },
+   "cache mb": 10.8,
+   "another seed from the list, microseconds": 3.99,
+   "one ordinary answer": 0.1168,
+   "tokens of the ordinary answer": 4,
+   "same list as in the batch": true
+  },
+  {
+   "category": "371",
+   "request tokens": 71,
+   "written tokens": 58,
+   "names": 16,
+   "prefill": 0.0281,
+   "whole list": 1.7164,
+   "seconds to name": {
+    "1": 0.0883,
+    "4": 0.3785,
+    "8": 0.7311,
+    "16": 1.7159
+   },
+   "cache mb": 18.9,
+   "another seed from the list, microseconds": 3.86,
+   "one ordinary answer": 0.1205,
+   "tokens of the ordinary answer": 4,
+   "same list as in the batch": true
+  },
+  {
+   "category": "699",
+   "request tokens": 71,
+   "written tokens": 66,
+   "names": 16,
+   "prefill": 0.0292,
+   "whole list": 1.9589,
+   "seconds to name": {
+    "1": 0.1188,
+    "4": 0.5092,
+    "8": 0.986,
+    "16": 1.9584
+   },
+   "cache mb": 20.1,
+   "another seed from the list, microseconds": 4.0,
+   "one ordinary answer": 0.1226,
+   "tokens of the ordinary answer": 4,
+   "same list as in the batch": false
+  },
+  {
+   "category": "700",
+   "request tokens": 71,
+   "written tokens": 3,
+   "names": 1,
+   "prefill": 0.0339,
+   "whole list": 0.0946,
+   "seconds to name": {
+    "1": 0.094
+   },
+   "cache mb": 10.8,
+   "another seed from the list, microseconds": 3.99,
+   "one ordinary answer": 0.0897,
+   "tokens of the ordinary answer": 3,
+   "same list as in the batch": true
+  },
+  {
+   "category": "870",
+   "request tokens": 71,
+   "written tokens": 123,
+   "names": 16,
+   "prefill": 0.0294,
+   "whole list": 3.5506,
+   "seconds to name": {
+    "1": 0.2131,
+    "4": 0.8278,
+    "8": 1.6995,
+    "16": 3.5498
+   },
+   "cache mb": 28.5,
+   "another seed from the list, microseconds": 3.81,
+   "one ordinary answer": 0.1951,
+   "tokens of the ordinary answer": 7,
+   "same list as in the batch": true
+  }
+ ]
+}

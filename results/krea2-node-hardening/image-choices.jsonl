@@ -1,0 +1,24 @@
+{"scene": 0, "semantic_seed": 0, "diffusion_seed": 2200, "phrase": "A", "chosen": "Crape Myrtle", "seen": "crape myrtle", "sure": "confirmed", "match": "exact"}
+{"scene": 0, "semantic_seed": 0, "diffusion_seed": 2200, "phrase": "B", "chosen": "Wren", "seen": "wren", "sure": "confirmed", "match": "exact"}
+{"scene": 0, "semantic_seed": 1, "diffusion_seed": 2201, "phrase": "A", "chosen": "Azalea", "seen": "azalea", "sure": "confirmed", "match": "exact"}
+{"scene": 0, "semantic_seed": 1, "diffusion_seed": 2201, "phrase": "B", "chosen": "Nuthatch", "seen": "nuthatch", "sure": "confirmed", "match": "exact"}
+{"scene": 0, "semantic_seed": 2, "diffusion_seed": 2202, "phrase": "A", "chosen": "Pussywillow", "seen": "pussy willow", "sure": "ambiguous", "match": "exact"}
+{"scene": 0, "semantic_seed": 2, "diffusion_seed": 2202, "phrase": "B", "chosen": "Chaffinch", "seen": "chaffinch", "sure": "confirmed", "match": "exact"}
+{"scene": 0, "semantic_seed": 3, "diffusion_seed": 2203, "phrase": "A", "chosen": "Spirea", "seen": "spirea", "sure": "confirmed", "match": "exact"}
+{"scene": 0, "semantic_seed": 3, "diffusion_seed": 2203, "phrase": "B", "chosen": "Eurasian sparrowhawk", "seen": "sparrowhawk", "sure": "confirmed", "match": "exact"}
+{"scene": 1, "semantic_seed": 0, "diffusion_seed": 2200, "phrase": "A", "chosen": "Croissant", "seen": "croissant", "sure": "confirmed", "match": "exact"}
+{"scene": 1, "semantic_seed": 0, "diffusion_seed": 2200, "phrase": "B", "chosen": "Toaster", "seen": "toaster", "sure": "confirmed", "match": "exact"}
+{"scene": 1, "semantic_seed": 1, "diffusion_seed": 2201, "phrase": "A", "chosen": "Lavash pastry", "seen": "strudel", "sure": "confirmed", "match": "other"}
+{"scene": 1, "semantic_seed": 1, "diffusion_seed": 2201, "phrase": "B", "chosen": "Kettle", "seen": "electric kettle", "sure": "confirmed", "match": "exact"}
+{"scene": 1, "semantic_seed": 2, "diffusion_seed": 2202, "phrase": "A", "chosen": "Apple Fritter", "seen": "apple fritter", "sure": "probable", "match": "exact"}
+{"scene": 1, "semantic_seed": 2, "diffusion_seed": 2202, "phrase": "B", "chosen": "Mixing Bowls", "seen": "stand mixer", "sure": "ambiguous", "match": "other"}
+{"scene": 1, "semantic_seed": 3, "diffusion_seed": 2203, "phrase": "A", "chosen": "Brioche", "seen": "brioche", "sure": "probable", "match": "exact"}
+{"scene": 1, "semantic_seed": 3, "diffusion_seed": 2203, "phrase": "B", "chosen": "Cannoli Maker", "seen": "pasta machine", "sure": "ambiguous", "match": "other"}
+{"scene": 2, "semantic_seed": 0, "diffusion_seed": 2200, "phrase": "A", "chosen": "War Memorial", "seen": "obelisk", "sure": "confirmed", "match": "compatible"}
+{"scene": 2, "semantic_seed": 0, "diffusion_seed": 2200, "phrase": "B", "chosen": "Motorcycle", "seen": "motorcycle", "sure": "confirmed", "match": "exact"}
+{"scene": 2, "semantic_seed": 1, "diffusion_seed": 2201, "phrase": "A", "chosen": "Statue of a local patron saint", "seen": "saint statue", "sure": "probable", "match": "exact"}
+{"scene": 2, "semantic_seed": 1, "diffusion_seed": 2201, "phrase": "B", "chosen": "Bus", "seen": "bus", "sure": "confirmed", "match": "exact"}
+{"scene": 2, "semantic_seed": 2, "diffusion_seed": 2202, "phrase": "A", "chosen": "Time Capsule Monument", "seen": "obelisk", "sure": "probable", "match": "other"}
+{"scene": 2, "semantic_seed": 2, "diffusion_seed": 2202, "phrase": "B", "chosen": "Truck", "seen": "truck", "sure": "confirmed", "match": "exact"}
+{"scene": 2, "semantic_seed": 3, "diffusion_seed": 2203, "phrase": "A", "chosen": "Windmill Memorial", "seen": "windmill", "sure": "confirmed", "match": "exact"}
+{"scene": 2, "semantic_seed": 3, "diffusion_seed": 2203, "phrase": "B", "chosen": "VAN", "seen": "van", "sure": "confirmed", "match": "exact"}

@@ -1,0 +1,77 @@
+{
+ "salt": "e5c40b4e26e7bbd7b3c715b44b691394",
+ "images": {
+  "img000": {
+   "prompt_id": "542.reader-1",
+   "seed": 2111
+  },
+  "img001": {
+   "prompt_id": "542.reader-0",
+   "seed": 2111
+  },
+  "img002": {
+   "prompt_id": "565.near-1",
+   "seed": 2111
+  },
+  "img003": {
+   "prompt_id": "1058.reader-1",
+   "seed": 2111
+  },
+  "img004": {
+   "prompt_id": "39.reader-0",
+   "seed": 2111
+  },
+  "img005": {
+   "prompt_id": "1058.near-0",
+   "seed": 2111
+  },
+  "img006": {
+   "prompt_id": "565.near-2",
+   "seed": 2111
+  },
+  "img007": {
+   "prompt_id": "39.near-0",
+   "seed": 2111
+  },
+  "img008": {
+   "prompt_id": "39.near-1",
+   "seed": 2111
+  },
+  "img009": {
+   "prompt_id": "1058.near-2",
+   "seed": 2111
+  },
+  "img010": {
+   "prompt_id": "39.reader-1",
+   "seed": 2111
+  },
+  "img011": {
+   "prompt_id": "542.near-0",
+   "seed": 2111
+  },
+  "img012": {
+   "prompt_id": "565.reader-0",
+   "seed": 2111
+  },
+  "img013": {
+   "prompt_id": "542.near-1",
+   "seed": 2111
+  },
+  "img014": {
+   "prompt_id": "565.reader-1",
+   "seed": 2111
+  },
+  "img015": {
+   "prompt_id": "565.near-0",
+   "seed": 2111
+  },
+  "img016": {
+   "prompt_id": "1058.reader-0",
+   "seed": 2111
+  },
+  "img017": {
+   "prompt_id": "1058.near-1",
+   "seed": 2111
+  }
+ }
+}

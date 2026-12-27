@@ -1,0 +1,694 @@
+[
+ {
+  "id": "p17",
+  "name": "trop_plain_d42",
+  "scene": "trop",
+  "expanded": false,
+  "semantic_seed": null,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [],
+  "blind": [
+   "bird of paradise (Strelitzia type)"
+  ],
+  "confidence": [
+   "probable"
+  ],
+  "outcome": [],
+  "not_yes": {},
+  "quality": 4,
+  "appeal": 4,
+  "source_sha256": "700f4ea949d7fd2861640e38fff97838fcf14a7600b51352ab11ee27677effc2"
+ },
+ {
+  "id": "p24",
+  "name": "scale_locked_trop_s2_d42",
+  "scene": "trop",
+  "expanded": true,
+  "semantic_seed": 2,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [
+   "Fiddleleaf Fig"
+  ],
+  "blind": [
+   "fiddle-leaf fig"
+  ],
+  "confidence": [
+   "confirmed"
+  ],
+  "outcome": [
+   "exact"
+  ],
+  "not_yes": {},
+  "quality": 4,
+  "appeal": 5,
+  "source_sha256": "c7c8bb586668f56fb098ca01816b190a4c0496987ec05a07d3cd04bd5a513c7a"
+ },
+ {
+  "id": "p16",
+  "name": "trop_ib_1e9_7_d42",
+  "scene": "trop",
+  "expanded": true,
+  "semantic_seed": 1000000007,
+  "pool_mode": "independent_blocks",
+  "diffusion_seed": 42,
+  "intended": [
+   "Haworthia cooperi"
+  ],
+  "blind": [
+   "zebra haworthia"
+  ],
+  "confidence": [
+   "probable"
+  ],
+  "outcome": [
+   "mismatch"
+  ],
+  "not_yes": {
+   "soft_daylight": "unclear"
+  },
+  "quality": 5,
+  "appeal": 5,
+  "source_sha256": "247fabf74f97db0870c2097e570a7db3961fc3075b8a80f7f07d0521f318d09c"
+ },
+ {
+  "id": "p11",
+  "name": "trop_ib_62bit_d42",
+  "scene": "trop",
+  "expanded": true,
+  "semantic_seed": 4611686018427387911,
+  "pool_mode": "independent_blocks",
+  "diffusion_seed": 42,
+  "intended": [
+   "Bird of Paradise"
+  ],
+  "blind": [
+   "bird of paradise (Strelitzia type)"
+  ],
+  "confidence": [
+   "probable"
+  ],
+  "outcome": [
+   "exact"
+  ],
+  "not_yes": {},
+  "quality": 4,
+  "appeal": 4,
+  "source_sha256": "a77c6e44fd2747f6e99f2973282b57bebd39b91ce507ad64bbde25e269989f45"
+ },
+ {
+  "id": "p09",
+  "name": "trop_s0_d42",
+  "scene": "trop",
+  "expanded": true,
+  "semantic_seed": 0,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [
+   "Banana tree"
+  ],
+  "blind": [
+   "banana plant"
+  ],
+  "confidence": [
+   "confirmed"
+  ],
+  "outcome": [
+   "exact"
+  ],
+  "not_yes": {
+   "modern_conservatory": "unclear"
+  },
+  "quality": 4,
+  "appeal": 4,
+  "source_sha256": "adbea397bfa400b17910a95c5a1394325037e71a7a60cb75476b4be86e8929f3"
+ },
+ {
+  "id": "p26",
+  "name": "trop_s1_d42",
+  "scene": "trop",
+  "expanded": true,
+  "semantic_seed": 1,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [
+   "Rafflesia"
+  ],
+  "blind": [
+   "rafflesia (corpse lily)"
+  ],
+  "confidence": [
+   "confirmed"
+  ],
+  "outcome": [
+   "exact"
+  ],
+  "not_yes": {},
+  "quality": 5,
+  "appeal": 5,
+  "source_sha256": "13c21498c37f8eb96f3ba442bfe2e54bfb8ed20bd61a54077378dd798d8fbf1f"
+ },
+ {
+  "id": "p12",
+  "name": "trop_s2_d42",
+  "scene": "trop",
+  "expanded": true,
+  "semantic_seed": 2,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [
+   "Fiddleleaf Fig"
+  ],
+  "blind": [
+   "fiddle-leaf fig"
+  ],
+  "confidence": [
+   "confirmed"
+  ],
+  "outcome": [
+   "exact"
+  ],
+  "not_yes": {},
+  "quality": 5,
+  "appeal": 4,
+  "source_sha256": "ba1d47684146caf4973dbee2147c52f7ce4aa4acfc285a15b1d4457cc87753bf"
+ },
+ {
+  "id": "p01",
+  "name": "trop_s3_d42",
+  "scene": "trop",
+  "expanded": true,
+  "semantic_seed": 3,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [
+   "Curassowea"
+  ],
+  "blind": [
+   "bird of paradise (Strelitzia type)"
+  ],
+  "confidence": [
+   "probable"
+  ],
+  "outcome": [
+   "unscorable"
+  ],
+  "not_yes": {},
+  "quality": 4,
+  "appeal": 4,
+  "source_sha256": "2f4690e0d04f0301e73b54e403e249274af79bdc3a9e9aa03144e8bc59e60ed3"
+ },
+ {
+  "id": "p10",
+  "name": "trop_s4_d101",
+  "scene": "trop",
+  "expanded": true,
+  "semantic_seed": 4,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 101,
+  "intended": [
+   "Bird of Paradise"
+  ],
+  "blind": [
+   "bird of paradise (Strelitzia type)"
+  ],
+  "confidence": [
+   "probable"
+  ],
+  "outcome": [
+   "exact"
+  ],
+  "not_yes": {},
+  "quality": 4,
+  "appeal": 4,
+  "source_sha256": "ace1182ae2739d86d0c1be8cf0b2125b0d7e6989932628bf6dfd938a38aa5fe0"
+ },
+ {
+  "id": "p22",
+  "name": "trop_s5_d102",
+  "scene": "trop",
+  "expanded": true,
+  "semantic_seed": 5,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 102,
+  "intended": [
+   "Swamp Rose"
+  ],
+  "blind": [
+   "pink-flowered evergreen shrub, species not determinable"
+  ],
+  "confidence": [
+   "ambiguous"
+  ],
+  "outcome": [
+   "unscorable"
+  ],
+  "not_yes": {},
+  "quality": 4,
+  "appeal": 4,
+  "source_sha256": "3e4a3ab37634ac9cc6fabe5cbe362ebc902b1bb53e27e36dac907b0ea6e4f91a"
+ },
+ {
+  "id": "p04",
+  "name": "bird_plain_d42",
+  "scene": "bird",
+  "expanded": false,
+  "semantic_seed": null,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [],
+  "blind": [
+   "small brown songbird, species not determinable"
+  ],
+  "confidence": [
+   "ambiguous"
+  ],
+  "outcome": [],
+  "not_yes": {},
+  "quality": 5,
+  "appeal": 4,
+  "source_sha256": "d2f9ec91930069862aa871a1070505710485dae573f1dde7cd88dac5107c9c53"
+ },
+ {
+  "id": "p06",
+  "name": "bird_ib_1e9_7_d42",
+  "scene": "bird",
+  "expanded": true,
+  "semantic_seed": 1000000007,
+  "pool_mode": "independent_blocks",
+  "diffusion_seed": 42,
+  "intended": [
+   "Black-throated Green Warbler"
+  ],
+  "blind": [
+   "black-throated green warbler"
+  ],
+  "confidence": [
+   "probable"
+  ],
+  "outcome": [
+   "exact"
+  ],
+  "not_yes": {},
+  "quality": 4,
+  "appeal": 5,
+  "source_sha256": "e69dcd0f1ef244c2211392a465c85deaf75fb51d4230c71441f1559ec64c8fa5"
+ },
+ {
+  "id": "p25",
+  "name": "bird_ib_62bit_d42",
+  "scene": "bird",
+  "expanded": true,
+  "semantic_seed": 4611686018427387911,
+  "pool_mode": "independent_blocks",
+  "diffusion_seed": 42,
+  "intended": [
+   "Eastern Kingbird"
+  ],
+  "blind": [
+   "eastern kingbird"
+  ],
+  "confidence": [
+   "probable"
+  ],
+  "outcome": [
+   "exact"
+  ],
+  "not_yes": {
+   "exactly_two_pink_wildflowers": "unclear"
+  },
+  "quality": 5,
+  "appeal": 5,
+  "source_sha256": "214abfab8c4a65f0bf8e811575b9960daac5555254a60f105175047cfd91e8de"
+ },
+ {
+  "id": "p02",
+  "name": "bird_s0_d42",
+  "scene": "bird",
+  "expanded": true,
+  "semantic_seed": 0,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [
+   "European Robin"
+  ],
+  "blind": [
+   "European robin"
+  ],
+  "confidence": [
+   "confirmed"
+  ],
+  "outcome": [
+   "exact"
+  ],
+  "not_yes": {},
+  "quality": 5,
+  "appeal": 5,
+  "source_sha256": "0db4fdaf61ce5d6aa7f412102f738d3564ed212b6526d8adfe98e385c5e34e68"
+ },
+ {
+  "id": "p21",
+  "name": "bird_s1_d42",
+  "scene": "bird",
+  "expanded": true,
+  "semantic_seed": 1,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [
+   "American Robin"
+  ],
+  "blind": [
+   "American robin"
+  ],
+  "confidence": [
+   "confirmed"
+  ],
+  "outcome": [
+   "exact"
+  ],
+  "not_yes": {},
+  "quality": 5,
+  "appeal": 5,
+  "source_sha256": "018f9f8230ab44db29e4d1407b6477359f1a0164e342f3f2e3030d15429df081"
+ },
+ {
+  "id": "p07",
+  "name": "bird_s2_d42",
+  "scene": "bird",
+  "expanded": true,
+  "semantic_seed": 2,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [
+   "Blue Jay"
+  ],
+  "blind": [
+   "blue jay"
+  ],
+  "confidence": [
+   "confirmed"
+  ],
+  "outcome": [
+   "exact"
+  ],
+  "not_yes": {
+   "exactly_two_pink_wildflowers": "no"
+  },
+  "quality": 5,
+  "appeal": 5,
+  "source_sha256": "d609dcb00c5b792caff7fdaf160e981d16a229af292ba64bde2f0c2e456fa814"
+ },
+ {
+  "id": "p23",
+  "name": "bird_s3_d42",
+  "scene": "bird",
+  "expanded": true,
+  "semantic_seed": 3,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [
+   "Yellow warbler"
+  ],
+  "blind": [
+   "yellow warbler"
+  ],
+  "confidence": [
+   "probable"
+  ],
+  "outcome": [
+   "exact"
+  ],
+  "not_yes": {},
+  "quality": 5,
+  "appeal": 5,
+  "source_sha256": "3416130834588efb116f36434d96a7acace0d090cdc170562d16a99dc8348712"
+ },
+ {
+  "id": "p19",
+  "name": "bird_s4_d101",
+  "scene": "bird",
+  "expanded": true,
+  "semantic_seed": 4,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 101,
+  "intended": [
+   "Black-capped chickadee"
+  ],
+  "blind": [
+   "black-capped chickadee"
+  ],
+  "confidence": [
+   "confirmed"
+  ],
+  "outcome": [
+   "exact"
+  ],
+  "not_yes": {
+   "exactly_two_pink_wildflowers": "no"
+  },
+  "quality": 5,
+  "appeal": 5,
+  "source_sha256": "8f42fbb42527af37bff4924fc2a186f38978b2044e1ef9a9f81b4782f498e7e2"
+ },
+ {
+  "id": "p08",
+  "name": "bird_s5_d102",
+  "scene": "bird",
+  "expanded": true,
+  "semantic_seed": 5,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 102,
+  "intended": [
+   "Hermit thrush"
+  ],
+  "blind": [
+   "spotted thrush (hermit / Swainson's type)"
+  ],
+  "confidence": [
+   "probable"
+  ],
+  "outcome": [
+   "compatible"
+  ],
+  "not_yes": {},
+  "quality": 5,
+  "appeal": 5,
+  "source_sha256": "ab383535bc591cca6433778f853fa5573ac0203b35ace8822988ad61b3056e17"
+ },
+ {
+  "id": "p14",
+  "name": "chair_plain_d42",
+  "scene": "chair",
+  "expanded": false,
+  "semantic_seed": null,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [],
+  "blind": [
+   "mid-century upholstered armchair"
+  ],
+  "confidence": [
+   "confirmed"
+  ],
+  "outcome": [],
+  "not_yes": {
+   "open_paperback_book": "no"
+  },
+  "quality": 5,
+  "appeal": 4,
+  "source_sha256": "18d060c1b2db72fa25652657ca5b8c550aa6ba79cdd8cf4a767fd3693bfe6572"
+ },
+ {
+  "id": "p05",
+  "name": "chair_s0_d42",
+  "scene": "chair",
+  "expanded": true,
+  "semantic_seed": 0,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [
+   "Adirondack chair"
+  ],
+  "blind": [
+   "Adirondack chair"
+  ],
+  "confidence": [
+   "confirmed"
+  ],
+  "outcome": [
+   "exact"
+  ],
+  "not_yes": {
+   "exactly_one_chair": "no",
+   "open_paperback_book": "no"
+  },
+  "quality": 4,
+  "appeal": 4,
+  "source_sha256": "0cb885367063369b6cc638b6eb948320e4681befc97e6e39e9f845e6ea950a14"
+ },
+ {
+  "id": "p03",
+  "name": "chair_s1_d42",
+  "scene": "chair",
+  "expanded": true,
+  "semantic_seed": 1,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [
+   "Etagere chair"
+  ],
+  "blind": [
+   "splat-back wooden armchair with rush seat (Queen Anne / Chinese-influenced style)"
+  ],
+  "confidence": [
+   "confirmed"
+  ],
+  "outcome": [
+   "unscorable"
+  ],
+  "not_yes": {
+   "open_paperback_book": "no"
+  },
+  "quality": 4,
+  "appeal": 4,
+  "source_sha256": "357701529cbd20a17bcc53d317129df3a42007581181f66b90ff4b7803f5b5b4"
+ },
+ {
+  "id": "p15",
+  "name": "chair_s2_d42",
+  "scene": "chair",
+  "expanded": true,
+  "semantic_seed": 2,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [
+   "Ladder-back chair"
+  ],
+  "blind": [
+   "ladder-back chair with rush seat"
+  ],
+  "confidence": [
+   "confirmed"
+  ],
+  "outcome": [
+   "exact"
+  ],
+  "not_yes": {
+   "open_paperback_book": "no"
+  },
+  "quality": 4,
+  "appeal": 4,
+  "source_sha256": "49f0d00f6e46ae391bc6d88b74171c484228729bc124e8c179e95a142c74a5ee"
+ },
+ {
+  "id": "p13",
+  "name": "multi_plain_d42",
+  "scene": "multi",
+  "expanded": false,
+  "semantic_seed": null,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [],
+  "blind": [
+   "bottle vase",
+   "apple (partly eaten)"
+  ],
+  "confidence": [
+   "confirmed",
+   "confirmed"
+  ],
+  "outcome": [],
+  "not_yes": {},
+  "quality": 4,
+  "appeal": 4,
+  "source_sha256": "4ea9d2bf9df0356315e8754cb07c583931888b440dd654af8ed3fc3a27991875"
+ },
+ {
+  "id": "p27",
+  "name": "multi_s0_d42",
+  "scene": "multi",
+  "expanded": true,
+  "semantic_seed": 0,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [
+   "Lidded clay pot",
+   "Apple"
+  ],
+  "blind": [
+   "lidded bowl",
+   "apple (partly eaten)"
+  ],
+  "confidence": [
+   "confirmed",
+   "confirmed"
+  ],
+  "outcome": [
+   "compatible",
+   "exact"
+  ],
+  "not_yes": {},
+  "quality": 5,
+  "appeal": 4,
+  "source_sha256": "38172ba3d0228188a4a3a507913ae77d2bdf9b8a78972c68de70a6fbe960431c"
+ },
+ {
+  "id": "p20",
+  "name": "multi_s1_d42",
+  "scene": "multi",
+  "expanded": true,
+  "semantic_seed": 1,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [
+   "Ceramic gravy boat",
+   "Pomegranate"
+  ],
+  "blind": [
+   "small pitcher (creamer)",
+   "pomegranate"
+  ],
+  "confidence": [
+   "confirmed",
+   "confirmed"
+  ],
+  "outcome": [
+   "mismatch",
+   "exact"
+  ],
+  "not_yes": {},
+  "quality": 5,
+  "appeal": 5,
+  "source_sha256": "f4e381e1c6c137aae3c981d241a4a7a1008cf3b410330fe3997a222c66978877"
+ },
+ {
+  "id": "p18",
+  "name": "multi_s2_d42",
+  "scene": "multi",
+  "expanded": true,
+  "semantic_seed": 2,
+  "pool_mode": "fixed_8",
+  "diffusion_seed": 42,
+  "intended": [
+   "Ceramic incense burner",
+   "Cherries"
+  ],
+  "blind": [
+   "incense burner",
+   "cherry (yellow-red, Rainier type)"
+  ],
+  "confidence": [
+   "confirmed",
+   "probable"
+  ],
+  "outcome": [
+   "exact",
+   "exact"
+  ],
+  "not_yes": {},
+  "quality": 5,
+  "appeal": 5,
+  "source_sha256": "2f389382e800e40a14ee55d2eec08ea71e6e8d16b1681811fc6e3dea5933dde5"
+ }
+]

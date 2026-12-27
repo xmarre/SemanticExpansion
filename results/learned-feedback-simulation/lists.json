@@ -1,0 +1,1460 @@
+{
+ "source": "semantic_expansion/slots/selection_simulation.py at commit e610f8a, world overlap",
+ "rows": [
+  {
+   "world": "overlap",
+   "seed": 0,
+   "categories": 128,
+   "objective": "assignment",
+   "steps": 2000,
+   "exposures": 500,
+   "blind": false,
+   "reference": {
+    "valid": 0.907,
+    "unlisted": 0.479,
+    "kinds": 8.25,
+    "effective": 4.918,
+    "unclear": 0.042,
+    "in_category": 0.907
+   },
+   "seen": {
+    "valid": 0.682,
+    "unlisted": 0.0,
+    "kinds": 7.958,
+    "effective": 7.227,
+    "unclear": 0.318,
+    "in_category": 1.0
+   },
+   "unseen": {
+    "valid": 0.039,
+    "unlisted": 0.016,
+    "kinds": 0.625,
+    "effective": 0.575,
+    "unclear": 0.93,
+    "in_category": 0.469
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.974,
+    "in_category": 0.0
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 1,
+   "categories": 128,
+   "objective": "assignment",
+   "steps": 2000,
+   "exposures": 500,
+   "blind": false,
+   "reference": {
+    "valid": 0.914,
+    "unlisted": 0.452,
+    "kinds": 8.208,
+    "effective": 4.864,
+    "unclear": 0.051,
+    "in_category": 0.914
+   },
+   "seen": {
+    "valid": 0.651,
+    "unlisted": 0.0,
+    "kinds": 7.938,
+    "effective": 7.243,
+    "unclear": 0.349,
+    "in_category": 1.0
+   },
+   "unseen": {
+    "valid": 0.03,
+    "unlisted": 0.01,
+    "kinds": 0.542,
+    "effective": 0.498,
+    "unclear": 0.944,
+    "in_category": 0.408
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.974,
+    "in_category": 0.005
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 0,
+   "categories": 128,
+   "objective": "energy",
+   "steps": 2000,
+   "exposures": 500,
+   "blind": false,
+   "reference": {
+    "valid": 0.907,
+    "unlisted": 0.479,
+    "kinds": 8.25,
+    "effective": 4.918,
+    "unclear": 0.042,
+    "in_category": 0.907
+   },
+   "seen": {
+    "valid": 0.042,
+    "unlisted": 0.001,
+    "kinds": 1.792,
+    "effective": 1.723,
+    "unclear": 0.957,
+    "in_category": 0.753
+   },
+   "unseen": {
+    "valid": 0.009,
+    "unlisted": 0.006,
+    "kinds": 0.396,
+    "effective": 0.391,
+    "unclear": 0.989,
+    "in_category": 0.463
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.997,
+    "in_category": 0.003
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 1,
+   "categories": 128,
+   "objective": "energy",
+   "steps": 2000,
+   "exposures": 500,
+   "blind": false,
+   "reference": {
+    "valid": 0.914,
+    "unlisted": 0.452,
+    "kinds": 8.208,
+    "effective": 4.864,
+    "unclear": 0.051,
+    "in_category": 0.914
+   },
+   "seen": {
+    "valid": 0.037,
+    "unlisted": 0.0,
+    "kinds": 1.729,
+    "effective": 1.669,
+    "unclear": 0.963,
+    "in_category": 0.774
+   },
+   "unseen": {
+    "valid": 0.006,
+    "unlisted": 0.001,
+    "kinds": 0.354,
+    "effective": 0.354,
+    "unclear": 0.993,
+    "in_category": 0.424
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.996,
+    "in_category": 0.007
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 0,
+   "categories": 128,
+   "objective": "energy+critic",
+   "steps": 2000,
+   "exposures": 500,
+   "blind": false,
+   "reference": {
+    "valid": 0.907,
+    "unlisted": 0.479,
+    "kinds": 8.25,
+    "effective": 4.918,
+    "unclear": 0.042,
+    "in_category": 0.907
+   },
+   "seen": {
+    "valid": 0.068,
+    "unlisted": 0.001,
+    "kinds": 2.104,
+    "effective": 1.972,
+    "unclear": 0.931,
+    "in_category": 0.828
+   },
+   "unseen": {
+    "valid": 0.006,
+    "unlisted": 0.003,
+    "kinds": 0.271,
+    "effective": 0.269,
+    "unclear": 0.993,
+    "in_category": 0.505
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.996,
+    "in_category": 0.003
+   },
+   "critic": {
+    "listed": {
+     "real": 0.999,
+     "fits": 0.995
+    },
+    "unlisted kinds": {
+     "real": 0.596,
+     "fits": 0.946
+    },
+    "unseen categories": {
+     "real": 0.603,
+     "fits": 0.905
+    }
+   },
+   "degenerate": {
+    "good, unlisted": {
+     "assignment": 0.406,
+     "energy": 0.01,
+     "real": 4.264,
+     "fits": 1.466,
+     "sum": 0.583,
+     "worse_than_good": {
+      "assignment": 0.0,
+      "energy": 0.0,
+      "real": 0.0,
+      "fits": 0.0,
+      "sum": 0.0
+     }
+    },
+    "listed kinds": {
+     "assignment": 0.0,
+     "energy": -0.257,
+     "real": 3.169,
+     "fits": 1.42,
+     "sum": 0.202,
+     "worse_than_good": {
+      "assignment": 0.0,
+      "energy": 0.0,
+      "real": 0.4,
+      "fits": 0.54,
+      "sum": 0.06
+     }
+    },
+    "average": {
+     "assignment": 0.278,
+     "energy": 0.436,
+     "real": 5.281,
+     "fits": 0.462,
+     "sum": 1.01,
+     "worse_than_good": {
+      "assignment": 0.0,
+      "energy": 1.0,
+      "real": 0.52,
+      "fits": 0.0,
+      "sum": 0.85
+     }
+    },
+    "one kind repeated": {
+     "assignment": 0.478,
+     "energy": 0.778,
+     "real": 2.59,
+     "fits": 1.664,
+     "sum": 1.203,
+     "worse_than_good": {
+      "assignment": 0.81,
+      "energy": 1.0,
+      "real": 0.27,
+      "fits": 0.5,
+      "sum": 0.96
+     }
+    },
+    "blends of two": {
+     "assignment": 0.164,
+     "energy": -0.054,
+     "real": 4.248,
+     "fits": 0.954,
+     "sum": 0.466,
+     "worse_than_good": {
+      "assignment": 0.0,
+      "energy": 0.08,
+      "real": 0.52,
+      "fits": 0.15,
+      "sum": 0.33
+     }
+    },
+    "random, usual spread": {
+     "assignment": 0.371,
+     "energy": -0.062,
+     "real": 4.693,
+     "fits": 1.419,
+     "sum": 0.549,
+     "worse_than_good": {
+      "assignment": 0.21,
+      "energy": 0.02,
+      "real": 0.56,
+      "fits": 0.54,
+      "sum": 0.48
+     }
+    },
+    "another category": {
+     "assignment": 0.858,
+     "energy": 0.713,
+     "real": 3.169,
+     "fits": 3.894,
+     "sum": 1.419,
+     "worse_than_good": {
+      "assignment": 1.0,
+      "energy": 1.0,
+      "real": 0.27,
+      "fits": 1.0,
+      "sum": 1.0
+     }
+    },
+    "noise without a change of kind": {
+     "assignment": 0.458,
+     "energy": 0.498,
+     "real": 2.862,
+     "fits": 1.765,
+     "sum": 0.961,
+     "worse_than_good": {
+      "assignment": 0.81,
+      "energy": 1.0,
+      "real": 0.27,
+      "fits": 0.52,
+      "sum": 0.9
+     }
+    }
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 1,
+   "categories": 128,
+   "objective": "energy+critic",
+   "steps": 2000,
+   "exposures": 500,
+   "blind": false,
+   "reference": {
+    "valid": 0.914,
+    "unlisted": 0.452,
+    "kinds": 8.208,
+    "effective": 4.864,
+    "unclear": 0.051,
+    "in_category": 0.914
+   },
+   "seen": {
+    "valid": 0.053,
+    "unlisted": 0.001,
+    "kinds": 1.833,
+    "effective": 1.725,
+    "unclear": 0.947,
+    "in_category": 0.82
+   },
+   "unseen": {
+    "valid": 0.011,
+    "unlisted": 0.007,
+    "kinds": 0.333,
+    "effective": 0.32,
+    "unclear": 0.987,
+    "in_category": 0.48
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.996,
+    "in_category": 0.008
+   },
+   "critic": {
+    "listed": {
+     "real": 0.997,
+     "fits": 1.0
+    },
+    "unlisted kinds": {
+     "real": 0.628,
+     "fits": 0.963
+    },
+    "unseen categories": {
+     "real": 0.588,
+     "fits": 0.883
+    }
+   },
+   "degenerate": {
+    "good, unlisted": {
+     "assignment": 0.416,
+     "energy": -0.006,
+     "real": 4.179,
+     "fits": 1.549,
+     "sum": 0.567,
+     "worse_than_good": {
+      "assignment": 0.0,
+      "energy": 0.0,
+      "real": 0.0,
+      "fits": 0.0,
+      "sum": 0.0
+     }
+    },
+    "listed kinds": {
+     "assignment": 0.0,
+     "energy": -0.264,
+     "real": 3.594,
+     "fits": 1.604,
+     "sum": 0.256,
+     "worse_than_good": {
+      "assignment": 0.0,
+      "energy": 0.0,
+      "real": 0.42,
+      "fits": 0.5,
+      "sum": 0.08
+     }
+    },
+    "average": {
+     "assignment": 0.295,
+     "energy": 0.455,
+     "real": 5.336,
+     "fits": 0.73,
+     "sum": 1.062,
+     "worse_than_good": {
+      "assignment": 0.0,
+      "energy": 1.0,
+      "real": 0.58,
+      "fits": 0.06,
+      "sum": 0.96
+     }
+    },
+    "one kind repeated": {
+     "assignment": 0.499,
+     "energy": 0.786,
+     "real": 4.038,
+     "fits": 1.456,
+     "sum": 1.335,
+     "worse_than_good": {
+      "assignment": 0.83,
+      "energy": 1.0,
+      "real": 0.44,
+      "fits": 0.4,
+      "sum": 0.94
+     }
+    },
+    "blends of two": {
+     "assignment": 0.177,
+     "energy": -0.051,
+     "real": 4.191,
+     "fits": 1.172,
+     "sum": 0.485,
+     "worse_than_good": {
+      "assignment": 0.0,
+      "energy": 0.21,
+      "real": 0.48,
+      "fits": 0.21,
+      "sum": 0.38
+     }
+    },
+    "random, usual spread": {
+     "assignment": 0.38,
+     "energy": -0.062,
+     "real": 4.756,
+     "fits": 1.689,
+     "sum": 0.583,
+     "worse_than_good": {
+      "assignment": 0.17,
+      "energy": 0.08,
+      "real": 0.6,
+      "fits": 0.67,
+      "sum": 0.46
+     }
+    },
+    "another category": {
+     "assignment": 0.856,
+     "energy": 0.668,
+     "real": 3.594,
+     "fits": 3.89,
+     "sum": 1.417,
+     "worse_than_good": {
+      "assignment": 1.0,
+      "energy": 1.0,
+      "real": 0.42,
+      "fits": 1.0,
+      "sum": 0.92
+     }
+    },
+    "noise without a change of kind": {
+     "assignment": 0.475,
+     "energy": 0.502,
+     "real": 3.954,
+     "fits": 1.573,
+     "sum": 1.054,
+     "worse_than_good": {
+      "assignment": 0.73,
+      "energy": 1.0,
+      "real": 0.42,
+      "fits": 0.5,
+      "sum": 0.81
+     }
+    }
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 0,
+   "categories": 128,
+   "objective": "codes",
+   "steps": 2000,
+   "exposures": 500,
+   "blind": false,
+   "reference": {
+    "valid": 0.907,
+    "unlisted": 0.479,
+    "kinds": 8.25,
+    "effective": 4.918,
+    "unclear": 0.042,
+    "in_category": 0.907
+   },
+   "seen": {
+    "valid": 0.96,
+    "unlisted": 0.0,
+    "kinds": 7.729,
+    "effective": 7.305,
+    "unclear": 0.04,
+    "in_category": 1.0
+   },
+   "unseen": {
+    "valid": 0.082,
+    "unlisted": 0.027,
+    "kinds": 0.875,
+    "effective": 0.816,
+    "unclear": 0.859,
+    "in_category": 0.461
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.934,
+    "in_category": 0.001
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 1,
+   "categories": 128,
+   "objective": "codes",
+   "steps": 2000,
+   "exposures": 500,
+   "blind": false,
+   "reference": {
+    "valid": 0.914,
+    "unlisted": 0.452,
+    "kinds": 8.208,
+    "effective": 4.864,
+    "unclear": 0.051,
+    "in_category": 0.914
+   },
+   "seen": {
+    "valid": 0.97,
+    "unlisted": 0.0,
+    "kinds": 7.812,
+    "effective": 7.401,
+    "unclear": 0.03,
+    "in_category": 1.0
+   },
+   "unseen": {
+    "valid": 0.069,
+    "unlisted": 0.023,
+    "kinds": 0.938,
+    "effective": 0.814,
+    "unclear": 0.873,
+    "in_category": 0.427
+   },
+   "unseen, other context": {
+    "valid": 0.001,
+    "unlisted": 0.001,
+    "kinds": 0.021,
+    "effective": 0.021,
+    "unclear": 0.944,
+    "in_category": 0.002
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 0,
+   "categories": 2048,
+   "objective": "assignment",
+   "steps": 2000,
+   "exposures": 31,
+   "blind": false,
+   "reference": {
+    "valid": 0.831,
+    "unlisted": 0.389,
+    "kinds": 7.875,
+    "effective": 4.792,
+    "unclear": 0.111,
+    "in_category": 0.864
+   },
+   "seen": {
+    "valid": 0.056,
+    "unlisted": 0.004,
+    "kinds": 0.854,
+    "effective": 0.813,
+    "unclear": 0.944,
+    "in_category": 0.955
+   },
+   "unseen": {
+    "valid": 0.049,
+    "unlisted": 0.017,
+    "kinds": 0.625,
+    "effective": 0.603,
+    "unclear": 0.951,
+    "in_category": 0.913
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.021,
+    "effective": 0.021,
+    "unclear": 0.968,
+    "in_category": 0.004
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 1,
+   "categories": 2048,
+   "objective": "assignment",
+   "steps": 2000,
+   "exposures": 31,
+   "blind": false,
+   "reference": {
+    "valid": 0.813,
+    "unlisted": 0.396,
+    "kinds": 8.062,
+    "effective": 4.949,
+    "unclear": 0.116,
+    "in_category": 0.853
+   },
+   "seen": {
+    "valid": 0.079,
+    "unlisted": 0.007,
+    "kinds": 0.896,
+    "effective": 0.839,
+    "unclear": 0.921,
+    "in_category": 0.958
+   },
+   "unseen": {
+    "valid": 0.043,
+    "unlisted": 0.007,
+    "kinds": 0.625,
+    "effective": 0.604,
+    "unclear": 0.956,
+    "in_category": 0.898
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.979,
+    "in_category": 0.0
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 0,
+   "categories": 2048,
+   "objective": "energy",
+   "steps": 2000,
+   "exposures": 31,
+   "blind": false,
+   "reference": {
+    "valid": 0.831,
+    "unlisted": 0.389,
+    "kinds": 7.875,
+    "effective": 4.792,
+    "unclear": 0.111,
+    "in_category": 0.864
+   },
+   "seen": {
+    "valid": 0.008,
+    "unlisted": 0.002,
+    "kinds": 0.438,
+    "effective": 0.438,
+    "unclear": 0.991,
+    "in_category": 0.661
+   },
+   "unseen": {
+    "valid": 0.011,
+    "unlisted": 0.003,
+    "kinds": 0.562,
+    "effective": 0.562,
+    "unclear": 0.988,
+    "in_category": 0.582
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.995,
+    "in_category": 0.006
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 1,
+   "categories": 2048,
+   "objective": "energy",
+   "steps": 2000,
+   "exposures": 31,
+   "blind": false,
+   "reference": {
+    "valid": 0.813,
+    "unlisted": 0.396,
+    "kinds": 8.062,
+    "effective": 4.949,
+    "unclear": 0.116,
+    "in_category": 0.853
+   },
+   "seen": {
+    "valid": 0.008,
+    "unlisted": 0.001,
+    "kinds": 0.375,
+    "effective": 0.373,
+    "unclear": 0.991,
+    "in_category": 0.658
+   },
+   "unseen": {
+    "valid": 0.008,
+    "unlisted": 0.004,
+    "kinds": 0.458,
+    "effective": 0.456,
+    "unclear": 0.991,
+    "in_category": 0.605
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.994,
+    "in_category": 0.001
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 0,
+   "categories": 2048,
+   "objective": "energy+critic",
+   "steps": 2000,
+   "exposures": 31,
+   "blind": false,
+   "reference": {
+    "valid": 0.831,
+    "unlisted": 0.389,
+    "kinds": 7.875,
+    "effective": 4.792,
+    "unclear": 0.111,
+    "in_category": 0.864
+   },
+   "seen": {
+    "valid": 0.011,
+    "unlisted": 0.002,
+    "kinds": 0.583,
+    "effective": 0.579,
+    "unclear": 0.988,
+    "in_category": 0.727
+   },
+   "unseen": {
+    "valid": 0.007,
+    "unlisted": 0.002,
+    "kinds": 0.375,
+    "effective": 0.375,
+    "unclear": 0.992,
+    "in_category": 0.673
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.993,
+    "in_category": 0.003
+   },
+   "critic": {
+    "listed": {
+     "real": 0.887,
+     "fits": 0.999
+    },
+    "unlisted kinds": {
+     "real": 0.752,
+     "fits": 0.994
+    },
+    "unseen categories": {
+     "real": 0.769,
+     "fits": 0.985
+    }
+   },
+   "degenerate": {
+    "good, unlisted": {
+     "assignment": 0.416,
+     "energy": 0.005,
+     "real": 0.889,
+     "fits": 0.228,
+     "sum": 0.117,
+     "worse_than_good": {
+      "assignment": 0.0,
+      "energy": 0.0,
+      "real": 0.0,
+      "fits": 0.0,
+      "sum": 0.0
+     }
+    },
+    "listed kinds": {
+     "assignment": 0.0,
+     "energy": -0.256,
+     "real": 0.421,
+     "fits": 0.218,
+     "sum": -0.192,
+     "worse_than_good": {
+      "assignment": 0.0,
+      "energy": 0.0,
+      "real": 0.15,
+      "fits": 0.5,
+      "sum": 0.0
+     }
+    },
+    "average": {
+     "assignment": 0.275,
+     "energy": 0.433,
+     "real": 3.07,
+     "fits": 0.021,
+     "sum": 0.742,
+     "worse_than_good": {
+      "assignment": 0.0,
+      "energy": 1.0,
+      "real": 0.9,
+      "fits": 0.0,
+      "sum": 1.0
+     }
+    },
+    "one kind repeated": {
+     "assignment": 0.463,
+     "energy": 0.75,
+     "real": 0.368,
+     "fits": 0.285,
+     "sum": 0.816,
+     "worse_than_good": {
+      "assignment": 0.69,
+      "energy": 1.0,
+      "real": 0.08,
+      "fits": 0.31,
+      "sum": 1.0
+     }
+    },
+    "blends of two": {
+     "assignment": 0.17,
+     "energy": -0.046,
+     "real": 1.491,
+     "fits": 0.09,
+     "sum": 0.112,
+     "worse_than_good": {
+      "assignment": 0.0,
+      "energy": 0.15,
+      "real": 0.69,
+      "fits": 0.08,
+      "sum": 0.44
+     }
+    },
+    "random, usual spread": {
+     "assignment": 0.36,
+     "energy": -0.067,
+     "real": 1.424,
+     "fits": 0.138,
+     "sum": 0.089,
+     "worse_than_good": {
+      "assignment": 0.1,
+      "energy": 0.02,
+      "real": 0.77,
+      "fits": 0.31,
+      "sum": 0.35
+     }
+    },
+    "another category": {
+     "assignment": 0.864,
+     "energy": 0.731,
+     "real": 0.421,
+     "fits": 3.135,
+     "sum": 1.087,
+     "worse_than_good": {
+      "assignment": 1.0,
+      "energy": 1.0,
+      "real": 0.17,
+      "fits": 1.0,
+      "sum": 1.0
+     }
+    },
+    "noise without a change of kind": {
+     "assignment": 0.441,
+     "energy": 0.47,
+     "real": 0.627,
+     "fits": 0.309,
+     "sum": 0.564,
+     "worse_than_good": {
+      "assignment": 0.6,
+      "energy": 1.0,
+      "real": 0.25,
+      "fits": 0.38,
+      "sum": 1.0
+     }
+    }
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 1,
+   "categories": 2048,
+   "objective": "energy+critic",
+   "steps": 2000,
+   "exposures": 31,
+   "blind": false,
+   "reference": {
+    "valid": 0.813,
+    "unlisted": 0.396,
+    "kinds": 8.062,
+    "effective": 4.949,
+    "unclear": 0.116,
+    "in_category": 0.853
+   },
+   "seen": {
+    "valid": 0.012,
+    "unlisted": 0.002,
+    "kinds": 0.562,
+    "effective": 0.552,
+    "unclear": 0.988,
+    "in_category": 0.748
+   },
+   "unseen": {
+    "valid": 0.007,
+    "unlisted": 0.002,
+    "kinds": 0.375,
+    "effective": 0.373,
+    "unclear": 0.992,
+    "in_category": 0.684
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.995,
+    "in_category": 0.001
+   },
+   "critic": {
+    "listed": {
+     "real": 0.859,
+     "fits": 0.992
+    },
+    "unlisted kinds": {
+     "real": 0.716,
+     "fits": 0.991
+    },
+    "unseen categories": {
+     "real": 0.775,
+     "fits": 0.996
+    }
+   },
+   "degenerate": {
+    "good, unlisted": {
+     "assignment": 0.407,
+     "energy": 0.005,
+     "real": 0.788,
+     "fits": 0.192,
+     "sum": 0.103,
+     "worse_than_good": {
+      "assignment": 0.0,
+      "energy": 0.0,
+      "real": 0.0,
+      "fits": 0.0,
+      "sum": 0.0
+     }
+    },
+    "listed kinds": {
+     "assignment": 0.0,
+     "energy": -0.254,
+     "real": 0.391,
+     "fits": 0.158,
+     "sum": -0.199,
+     "worse_than_good": {
+      "assignment": 0.0,
+      "energy": 0.0,
+      "real": 0.15,
+      "fits": 0.42,
+      "sum": 0.0
+     }
+    },
+    "average": {
+     "assignment": 0.269,
+     "energy": 0.427,
+     "real": 3.436,
+     "fits": 0.016,
+     "sum": 0.772,
+     "worse_than_good": {
+      "assignment": 0.0,
+      "energy": 1.0,
+      "real": 0.94,
+      "fits": 0.0,
+      "sum": 1.0
+     }
+    },
+    "one kind repeated": {
+     "assignment": 0.458,
+     "energy": 0.752,
+     "real": 0.393,
+     "fits": 0.157,
+     "sum": 0.807,
+     "worse_than_good": {
+      "assignment": 0.75,
+      "energy": 1.0,
+      "real": 0.21,
+      "fits": 0.25,
+      "sum": 1.0
+     }
+    },
+    "blends of two": {
+     "assignment": 0.168,
+     "energy": -0.047,
+     "real": 1.391,
+     "fits": 0.052,
+     "sum": 0.098,
+     "worse_than_good": {
+      "assignment": 0.0,
+      "energy": 0.15,
+      "real": 0.79,
+      "fits": 0.08,
+      "sum": 0.42
+     }
+    },
+    "random, usual spread": {
+     "assignment": 0.36,
+     "energy": -0.064,
+     "real": 1.253,
+     "fits": 0.124,
+     "sum": 0.073,
+     "worse_than_good": {
+      "assignment": 0.17,
+      "energy": 0.06,
+      "real": 0.77,
+      "fits": 0.44,
+      "sum": 0.35
+     }
+    },
+    "another category": {
+     "assignment": 0.908,
+     "energy": 0.81,
+     "real": 0.391,
+     "fits": 3.307,
+     "sum": 1.179,
+     "worse_than_good": {
+      "assignment": 1.0,
+      "energy": 1.0,
+      "real": 0.17,
+      "fits": 1.0,
+      "sum": 1.0
+     }
+    },
+    "noise without a change of kind": {
+     "assignment": 0.437,
+     "energy": 0.472,
+     "real": 0.632,
+     "fits": 0.175,
+     "sum": 0.553,
+     "worse_than_good": {
+      "assignment": 0.62,
+      "energy": 1.0,
+      "real": 0.35,
+      "fits": 0.31,
+      "sum": 1.0
+     }
+    }
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 0,
+   "categories": 2048,
+   "objective": "codes",
+   "steps": 2000,
+   "exposures": 31,
+   "blind": false,
+   "reference": {
+    "valid": 0.831,
+    "unlisted": 0.389,
+    "kinds": 7.875,
+    "effective": 4.792,
+    "unclear": 0.111,
+    "in_category": 0.864
+   },
+   "seen": {
+    "valid": 0.109,
+    "unlisted": 0.005,
+    "kinds": 2.958,
+    "effective": 2.549,
+    "unclear": 0.89,
+    "in_category": 0.891
+   },
+   "unseen": {
+    "valid": 0.034,
+    "unlisted": 0.008,
+    "kinds": 1.188,
+    "effective": 1.142,
+    "unclear": 0.962,
+    "in_category": 0.786
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.983,
+    "in_category": 0.003
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 1,
+   "categories": 2048,
+   "objective": "codes",
+   "steps": 2000,
+   "exposures": 31,
+   "blind": false,
+   "reference": {
+    "valid": 0.813,
+    "unlisted": 0.396,
+    "kinds": 8.062,
+    "effective": 4.949,
+    "unclear": 0.116,
+    "in_category": 0.853
+   },
+   "seen": {
+    "valid": 0.11,
+    "unlisted": 0.006,
+    "kinds": 2.875,
+    "effective": 2.549,
+    "unclear": 0.889,
+    "in_category": 0.894
+   },
+   "unseen": {
+    "valid": 0.037,
+    "unlisted": 0.017,
+    "kinds": 1.188,
+    "effective": 1.111,
+    "unclear": 0.959,
+    "in_category": 0.815
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.974,
+    "in_category": 0.001
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 0,
+   "categories": 128,
+   "objective": "codes",
+   "steps": 4000,
+   "exposures": 1000,
+   "blind": false,
+   "reference": {
+    "valid": 0.907,
+    "unlisted": 0.479,
+    "kinds": 8.25,
+    "effective": 4.918,
+    "unclear": 0.042,
+    "in_category": 0.907
+   },
+   "seen": {
+    "valid": 0.961,
+    "unlisted": 0.0,
+    "kinds": 7.688,
+    "effective": 7.267,
+    "unclear": 0.039,
+    "in_category": 1.0
+   },
+   "unseen": {
+    "valid": 0.102,
+    "unlisted": 0.024,
+    "kinds": 0.917,
+    "effective": 0.847,
+    "unclear": 0.806,
+    "in_category": 0.412
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.902,
+    "in_category": 0.002
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 1,
+   "categories": 128,
+   "objective": "codes",
+   "steps": 4000,
+   "exposures": 1000,
+   "blind": false,
+   "reference": {
+    "valid": 0.914,
+    "unlisted": 0.452,
+    "kinds": 8.208,
+    "effective": 4.864,
+    "unclear": 0.051,
+    "in_category": 0.914
+   },
+   "seen": {
+    "valid": 0.977,
+    "unlisted": 0.0,
+    "kinds": 7.812,
+    "effective": 7.399,
+    "unclear": 0.023,
+    "in_category": 1.0
+   },
+   "unseen": {
+    "valid": 0.082,
+    "unlisted": 0.027,
+    "kinds": 0.896,
+    "effective": 0.774,
+    "unclear": 0.826,
+    "in_category": 0.373
+   },
+   "unseen, other context": {
+    "valid": 0.002,
+    "unlisted": 0.002,
+    "kinds": 0.042,
+    "effective": 0.033,
+    "unclear": 0.908,
+    "in_category": 0.002
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 0,
+   "categories": 512,
+   "objective": "codes",
+   "steps": 4000,
+   "exposures": 250,
+   "blind": false,
+   "reference": {
+    "valid": 0.872,
+    "unlisted": 0.489,
+    "kinds": 7.708,
+    "effective": 4.614,
+    "unclear": 0.086,
+    "in_category": 0.893
+   },
+   "seen": {
+    "valid": 0.861,
+    "unlisted": 0.0,
+    "kinds": 6.958,
+    "effective": 6.581,
+    "unclear": 0.139,
+    "in_category": 0.997
+   },
+   "unseen": {
+    "valid": 0.102,
+    "unlisted": 0.047,
+    "kinds": 1.271,
+    "effective": 1.106,
+    "unclear": 0.874,
+    "in_category": 0.681
+   },
+   "unseen, other context": {
+    "valid": 0.002,
+    "unlisted": 0.002,
+    "kinds": 0.021,
+    "effective": 0.021,
+    "unclear": 0.929,
+    "in_category": 0.011
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 1,
+   "categories": 512,
+   "objective": "codes",
+   "steps": 4000,
+   "exposures": 250,
+   "blind": false,
+   "reference": {
+    "valid": 0.823,
+    "unlisted": 0.375,
+    "kinds": 8.208,
+    "effective": 5.116,
+    "unclear": 0.104,
+    "in_category": 0.845
+   },
+   "seen": {
+    "valid": 0.888,
+    "unlisted": 0.0,
+    "kinds": 7.208,
+    "effective": 6.836,
+    "unclear": 0.112,
+    "in_category": 0.998
+   },
+   "unseen": {
+    "valid": 0.092,
+    "unlisted": 0.02,
+    "kinds": 1.125,
+    "effective": 0.998,
+    "unclear": 0.869,
+    "in_category": 0.612
+   },
+   "unseen, other context": {
+    "valid": 0.005,
+    "unlisted": 0.0,
+    "kinds": 0.021,
+    "effective": 0.021,
+    "unclear": 0.931,
+    "in_category": 0.012
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 0,
+   "categories": 2048,
+   "objective": "codes",
+   "steps": 4000,
+   "exposures": 62,
+   "blind": false,
+   "reference": {
+    "valid": 0.831,
+    "unlisted": 0.389,
+    "kinds": 7.875,
+    "effective": 4.792,
+    "unclear": 0.111,
+    "in_category": 0.864
+   },
+   "seen": {
+    "valid": 0.508,
+    "unlisted": 0.001,
+    "kinds": 5.958,
+    "effective": 5.295,
+    "unclear": 0.491,
+    "in_category": 0.96
+   },
+   "unseen": {
+    "valid": 0.043,
+    "unlisted": 0.012,
+    "kinds": 1.0,
+    "effective": 0.92,
+    "unclear": 0.954,
+    "in_category": 0.766
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.977,
+    "in_category": 0.008
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 1,
+   "categories": 2048,
+   "objective": "codes",
+   "steps": 4000,
+   "exposures": 62,
+   "blind": false,
+   "reference": {
+    "valid": 0.813,
+    "unlisted": 0.396,
+    "kinds": 8.062,
+    "effective": 4.949,
+    "unclear": 0.116,
+    "in_category": 0.853
+   },
+   "seen": {
+    "valid": 0.513,
+    "unlisted": 0.001,
+    "kinds": 5.812,
+    "effective": 5.153,
+    "unclear": 0.487,
+    "in_category": 0.973
+   },
+   "unseen": {
+    "valid": 0.062,
+    "unlisted": 0.021,
+    "kinds": 1.167,
+    "effective": 1.051,
+    "unclear": 0.937,
+    "in_category": 0.757
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.967,
+    "in_category": 0.0
+   }
+  },
+  {
+   "world": "overlap",
+   "seed": 0,
+   "categories": 2048,
+   "objective": "codes",
+   "steps": 16000,
+   "exposures": 250,
+   "blind": false,
+   "reference": {
+    "valid": 0.831,
+    "unlisted": 0.389,
+    "kinds": 7.875,
+    "effective": 4.792,
+    "unclear": 0.111,
+    "in_category": 0.864
+   },
+   "seen": {
+    "valid": 0.787,
+    "unlisted": 0.001,
+    "kinds": 6.417,
+    "effective": 6.027,
+    "unclear": 0.213,
+    "in_category": 0.996
+   },
+   "unseen": {
+    "valid": 0.061,
+    "unlisted": 0.018,
+    "kinds": 0.917,
+    "effective": 0.821,
+    "unclear": 0.934,
+    "in_category": 0.761
+   },
+   "unseen, other context": {
+    "valid": 0.0,
+    "unlisted": 0.0,
+    "kinds": 0.0,
+    "effective": 0.0,
+    "unclear": 0.954,
+    "in_category": 0.012
+   }
+  }
+ ]
+}

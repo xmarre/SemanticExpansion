@@ -1,0 +1,5 @@
+{"id": "bicubic_pre", "file": "~/semantic-expansion-runs/cycle6-eval/p1_enlargement/bicubic_pre.png", "upscale_s": 0.0, "decode_s": 2.509, "host_s": 82.53}
+{"id": "nearest_pre", "file": "~/semantic-expansion-runs/cycle6-eval/p1_enlargement/nearest_pre.png", "upscale_s": 0.0, "decode_s": 2.409, "host_s": 89.6}
+{"id": "sesqui_pre", "file": "~/semantic-expansion-runs/cycle6-eval/p1_enlargement/sesqui_pre.png", "upscale_s": 1.766, "decode_s": 2.666, "host_s": 97.25}
+{"id": "pixlanc_pre", "file": "~/semantic-expansion-runs/cycle6-eval/p1_enlargement/pixlanc_pre.png", "upscale_s": 11.999, "decode_s": 2.513, "host_s": 104.88}
+{"id": "G_pixlanc_060_3", "file": "~/semantic-expansion-runs/cycle6-eval/p1_enlargement/G_pixlanc_060_3.png", "lock_sigma": 0.6, "upscale_s": 11.999, "sample_s": 129.289, "decode_s": 3.954, "peak_alloc_mb": 39942.5, "peak_res_mb": 45501.9, "host_s": 244.13}

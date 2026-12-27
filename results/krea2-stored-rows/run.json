@@ -1,0 +1,102 @@
+{
+ "code": [
+  "6466161dd9e105e660474e730e96b4572615bc33",
+  false
+ ],
+ "limit in seconds, from the start of the process": 110.0,
+ "seconds": {
+  "encoder loaded": 5.6,
+  "temperature chosen": 15.7,
+  "stored rows checked": 19.9,
+  "primary comparison": 41.9,
+  "answers": 52.1,
+  "histories": 79.3,
+  "raised and lowered tokens": 86.4,
+  "end": 86.6
+ },
+ "skipped": [],
+ "prompts": {
+  "open": 100,
+  "constrained": 30,
+  "fixed": 20
+ },
+ "peak allocated gb": 27.55,
+ "neutral sentence": "Read the subject with great care and then answer the short question that comes right after it.",
+ "tokens of the sentences": {
+  "wish": 17,
+  "neutral": 18
+ },
+ "temperature": {
+  "different texts, stored rows": 8.875,
+  "different texts, ordinary": {
+   "0.01": {
+    "2.0": 6.167,
+    "2.5": 7.0,
+    "3.0": 7.25,
+    "4.0": 7.333,
+    "5.0": 7.375,
+    "7.0": 7.5,
+    "10.0": 7.542
+   },
+   "0.001": {
+    "2.0": 8.208,
+    "2.5": 9.125,
+    "3.0": 9.625,
+    "4.0": 10.042,
+    "5.0": 10.708,
+    "7.0": 11.25,
+    "10.0": 11.375
+   }
+  },
+  "chosen": {
+   "0.01": 10.0,
+   "0.001": 2.5
+  },
+  "close enough": {
+   "0.01": false,
+   "0.001": true
+  },
+  "main heat arm": "ordinary, hotter, wider gate"
+ },
+ "rows": {
+  "stored, wish and neutral": [
+   51,
+   52
+  ],
+  "of them the chat start": 34,
+  "mean tokens of the requests": {
+   "ordinary": 58.9,
+   "ordinary, default excluded": 65.5,
+   "wish after the subject, text": 75.9,
+   "wish before the subject, text": 75.9,
+   "neutral stored rows": 76.9,
+   "wish as stored rows, default excluded": 82.5
+  },
+  "bytes": 7520256
+ },
+ "text against stored rows, first token": {
+  "text, stored rows": {
+   "mean total variation": 0.0176,
+   "largest": 0.08995,
+   "same favorite": 0.9867
+  },
+  "text again in other batches": {
+   "mean total variation": 0.01236,
+   "largest": 0.08278,
+   "same favorite": 1.0
+  },
+  "one prompt alone, text and stored rows": {
+   "mean total variation": 0.01793,
+   "largest": 0.03685,
+   "same favorite": 1.0
+  },
+  "moved: after and before": {
+   "mean total variation": 0.27958,
+   "largest": 0.98044,
+   "same favorite": 0.7133
+  }
+ },
+ "text against stored rows, answers": {
+  "same tokens, share of all seeds": 0.9313
+ }
+}

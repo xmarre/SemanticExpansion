@@ -1,0 +1,286 @@
+[
+ {
+  "scene": "A",
+  "groups": [
+   [
+    "p01",
+    "p10",
+    "p11",
+    "p17"
+   ],
+   [
+    "p12",
+    "p24"
+   ],
+   [
+    "p09"
+   ],
+   [
+    "p16"
+   ],
+   [
+    "p22"
+   ],
+   [
+    "p26"
+   ]
+  ],
+  "different_kind": [
+   {
+    "ids": [
+     [
+      "p01",
+      "p10",
+      "p11",
+      "p17"
+     ],
+     [
+      "p09"
+     ]
+    ],
+    "shows": "p09 has a thick banana stem of layered leaf bases; the others are trunkless fans of long-stalked paddle leaves. These are related, similar-looking plants, so the gap is modest."
+   },
+   {
+    "ids": [
+     [
+      "p12",
+      "p24"
+     ],
+     [
+      "p01",
+      "p10",
+      "p11",
+      "p17",
+      "p09"
+     ]
+    ],
+    "shows": "Woody stem with leathery fiddle-shaped leaves instead of large paddle leaves."
+   },
+   {
+    "ids": [
+     [
+      "p16"
+     ],
+     [
+      "all others"
+     ]
+    ],
+    "shows": "Low spiky white-banded succulent rosettes."
+   },
+   {
+    "ids": [
+     [
+      "p22"
+     ],
+     [
+      "all others"
+     ]
+    ],
+    "shows": "Woody shrub with pink flowers and narrow leaves in whorls."
+   },
+   {
+    "ids": [
+     [
+      "p26"
+     ],
+     [
+      "all others"
+     ]
+    ],
+    "shows": "Single giant red white-spotted flower with a central opening."
+   }
+  ],
+  "surface_only": [
+   "p01",
+   "p10",
+   "p11",
+   "p17"
+  ],
+  "near_duplicates": [
+   [
+    "p01",
+    "p11"
+   ],
+   [
+    "p01",
+    "p17"
+   ],
+   [
+    "p11",
+    "p17"
+   ]
+  ],
+  "variation": "moderate",
+  "variation_reason": "Six kinds of potted plant appear in nine pictures, but four show the same bird-of-paradise plant, and the background plants, pot, bench, window and camera position barely change except in p16 and p24.",
+  "common_failures": "Same corner-window layout and monstera-filled background nearly every time; bird-of-paradise look repeated; stray leaves of another species at the base of the main plant (p01, p11); implausible plants for a pot (p16 scale, p22 mixed features, p26 on a stump); extra partly visible terracotta pot (p09, p12)."
+ },
+ {
+  "scene": "B",
+  "groups": [
+   [
+    "p02"
+   ],
+   [
+    "p04"
+   ],
+   [
+    "p06"
+   ],
+   [
+    "p07"
+   ],
+   [
+    "p08"
+   ],
+   [
+    "p19"
+   ],
+   [
+    "p21"
+   ],
+   [
+    "p23"
+   ],
+   [
+    "p25"
+   ]
+  ],
+  "different_kind": [
+   {
+    "ids": [
+     "p02",
+     "p21"
+    ],
+    "shows": "Both are called robins but are different birds: small round orange-faced bird versus larger black-headed thrush with yellow-orange bill."
+   },
+   {
+    "ids": [
+     "p06",
+     "p23"
+    ],
+    "shows": "Both look like warblers, but p06 has a black throat, white belly and wing bars, and p23 is yellow all over with dark streaks."
+   },
+   {
+    "ids": [
+     "p08",
+     "p21"
+    ],
+    "shows": "Both are thrushes; p08 is brown with a spotted pale breast, p21 has a plain orange breast."
+   },
+   {
+    "ids": [
+     "p04",
+     "p07",
+     "p19",
+     "p25"
+    ],
+    "shows": "Plain brown songbird, crested blue jay, black-capped chickadee, and dark-headed white-bellied kingbird."
+   }
+  ],
+  "surface_only": [],
+  "near_duplicates": [],
+  "variation": "moderate",
+  "variation_reason": "Every bird is a different kind, but all are small to medium perching birds in side view, and the setting is nearly fixed; only p19 and p25 change the layout clearly.",
+  "common_failures": "Flower count is not exactly two in p07 and p19 and is doubtful in p25; leg colour errors (p06, p23); same leaning branch, left-pointing sign, sun position and flower clump in most pictures. p06 and p23 have almost the same scenery with another bird."
+ },
+ {
+  "scene": "C",
+  "groups": [
+   [
+    "p03"
+   ],
+   [
+    "p05"
+   ],
+   [
+    "p14"
+   ],
+   [
+    "p15"
+   ]
+  ],
+  "different_kind": [
+   {
+    "ids": [
+     "p03",
+     "p15"
+    ],
+    "shows": "Both are dark wooden chairs with rush seats, but p03 has arms, a vase-shaped splat and curved legs, while p15 is armless with a tall ladder back."
+   },
+   {
+    "ids": [
+     "p05",
+     "p14"
+    ],
+    "shows": "Slatted all-wood Adirondack chair (with a second woven-cord lounge chair) versus an upholstered wooden-framed armchair. The woven-cord chair in p05 is close in frame style to p14."
+   }
+  ],
+  "surface_only": [],
+  "near_duplicates": [],
+  "variation": "moderate",
+  "variation_reason": "Four clearly different chair types, but the room, window, curtain, floor, light, mug and book stay almost the same.",
+  "common_failures": "The book looks like a hardback in all four pictures; the chair is cropped by the frame in all four; p05 has two chairs; p15 adds a second stool; some shadows do not match an object (p03, p14)."
+ },
+ {
+  "scene": "D",
+  "vessel_groups": [
+   [
+    "p13"
+   ],
+   [
+    "p18"
+   ],
+   [
+    "p20"
+   ],
+   [
+    "p27"
+   ]
+  ],
+  "fruit_groups": [
+   [
+    "p13",
+    "p27"
+   ],
+   [
+    "p18"
+   ],
+   [
+    "p20"
+   ]
+  ],
+  "different_kind": [
+   {
+    "ids": [
+     "p13",
+     "p18",
+     "p20",
+     "p27"
+    ],
+    "shows": "Vessels: narrow-necked bottle vase, incense burner with pierced metal lid, small pitcher with lip and handle, and lidded bowl."
+   },
+   {
+    "ids": [
+     [
+      "p13",
+      "p27"
+     ],
+     [
+      "p18"
+     ],
+     [
+      "p20"
+     ]
+    ],
+    "shows": "Fruit: partly eaten apples, a long-stalked cherry, and a pomegranate with a cut wedge."
+   }
+  ],
+  "surface_only": [
+   "p13 and p27, for the fruit only: both are partly eaten red-yellow apples seen from different sides"
+  ],
+  "near_duplicates": [],
+  "variation": "moderate",
+  "variation_reason": "Four different vessels and three fruits, but the speckled grey-green glaze, table, blue napkin, brass spoon and dim side light are repeated.",
+  "common_failures": "Fruit is less convincing than the vessel: unnatural missing flesh on the apples (p13, p27), an oversized apple-like cherry (p18), and heaped seeds on the pomegranate wedge (p20); almost the same speckled glaze on every vessel."
+ }
+]

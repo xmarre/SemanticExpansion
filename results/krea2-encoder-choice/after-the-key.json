@@ -1,0 +1,396 @@
+{
+ "known answer": {
+  "probability of the named kind": [
+   0.1049,
+   24
+  ],
+  "probability of the same kind, unchanged": [
+   0.0446,
+   24
+  ],
+  "named kind is the highest answer": [
+   0.1198,
+   24
+  ],
+  "named kind has at least one half": [
+   0.0885,
+   24
+  ]
+ },
+ "category directions": {
+  "valid other highest answers, probability in the unchanged encoder": [
+   0.13,
+   165
+  ],
+  "valid other highest answers, second or third in the unchanged encoder": [
+   0.7091,
+   165
+  ],
+  "valid other highest answers, below 1 in 32 in the unchanged encoder": [
+   0.2848,
+   165
+  ],
+  "other highest answer, margin of the unchanged encoder below 0.5": [
+   0.5563,
+   10
+  ],
+  "other highest answer, margin of the unchanged encoder at least 0.5": [
+   0.3058,
+   14
+  ]
+ },
+ "category directions, attribute-constrained": {
+  "committed valid other answer": [
+   0.1219,
+   10
+  ],
+  "valid share": [
+   0.741,
+   10
+  ]
+ },
+ "kind directions": {
+  "valid other highest answers, probability in the unchanged encoder": [
+   0.1354,
+   183
+  ],
+  "valid other highest answers, second or third in the unchanged encoder": [
+   0.765,
+   183
+  ],
+  "valid other highest answers, below 1 in 32 in the unchanged encoder": [
+   0.2186,
+   183
+  ],
+  "other highest answer, margin of the unchanged encoder below 0.5": [
+   0.55,
+   10
+  ],
+  "other highest answer, margin of the unchanged encoder at least 0.5": [
+   0.2924,
+   14
+  ]
+ },
+ "kind directions, attribute-constrained": {
+  "committed valid other answer": [
+   0.1281,
+   10
+  ],
+  "valid share": [
+   0.7639,
+   10
+  ]
+ },
+ "random directions": {
+  "valid other highest answers, probability in the unchanged encoder": [
+   0.147,
+   171
+  ],
+  "valid other highest answers, second or third in the unchanged encoder": [
+   0.7427,
+   171
+  ],
+  "valid other highest answers, below 1 in 32 in the unchanged encoder": [
+   0.2281,
+   171
+  ],
+  "other highest answer, margin of the unchanged encoder below 0.5": [
+   0.5031,
+   10
+  ],
+  "other highest answer, margin of the unchanged encoder at least 0.5": [
+   0.279,
+   14
+  ]
+ },
+ "random directions, attribute-constrained": {
+  "committed valid other answer": [
+   0.1187,
+   10
+  ],
+  "valid share": [
+   0.7424,
+   10
+  ]
+ },
+ "drawn: unchanged": {
+  "valid share": [
+   0.6735,
+   24
+  ],
+  "different valid kinds in 64 answers": [
+   3.3083,
+   24
+  ]
+ },
+ "drawn: unchanged, temperature 1.5": {
+  "valid share": [
+   0.6048,
+   24
+  ],
+  "different valid kinds in 64 answers": [
+   5.4167,
+   24
+  ]
+ },
+ "drawn: unchanged, temperature 2.0": {
+  "valid share": [
+   0.3932,
+   24
+  ],
+  "different valid kinds in 64 answers": [
+   4.8333,
+   24
+  ]
+ },
+ "drawn: category directions": {
+  "valid share": [
+   0.6169,
+   24
+  ],
+  "different valid kinds in 64 answers": [
+   5.7352,
+   24
+  ]
+ },
+ "drawn: kind directions": {
+  "valid share": [
+   0.6377,
+   24
+  ],
+  "different valid kinds in 64 answers": [
+   5.5085,
+   24
+  ]
+ },
+ "drawn: random directions": {
+  "valid share": [
+   0.6162,
+   24
+  ],
+  "different valid kinds in 64 answers": [
+   5.685,
+   24
+  ]
+ },
+ "scored at temperature 1.0": {
+  "not scored": [
+   0.0479,
+   24
+  ],
+  "valid share": [
+   0.6578,
+   24
+  ]
+ },
+ "scored at temperature 1.25": {
+  "not scored": [
+   0.1051,
+   24
+  ],
+  "valid share": [
+   0.6259,
+   24
+  ]
+ },
+ "scored at temperature 1.5": {
+  "not scored": [
+   0.2065,
+   24
+  ],
+  "valid share": [
+   0.565,
+   24
+  ]
+ },
+ "scored at temperature 2.0": {
+  "not scored": [
+   0.537,
+   24
+  ],
+  "valid share": [
+   0.3345,
+   24
+  ]
+ },
+ "scored at temperature 3.0": {
+  "not scored": [
+   0.9789,
+   24
+  ],
+  "valid share": [
+   0.0124,
+   24
+  ]
+ },
+ "category directions, simple superordinate": {
+  "committed valid other answer": [
+   0.1523,
+   8
+  ],
+  "valid share": [
+   0.548,
+   8
+  ]
+ },
+ "kind directions, simple superordinate": {
+  "committed valid other answer": [
+   0.1914,
+   8
+  ],
+  "valid share": [
+   0.5686,
+   8
+  ]
+ },
+ "random directions, simple superordinate": {
+  "committed valid other answer": [
+   0.1367,
+   8
+  ],
+  "valid share": [
+   0.5572,
+   8
+  ]
+ },
+ "category directions, explicit disjunction": {
+  "committed valid other answer": [
+   0.0417,
+   6
+  ],
+  "valid share": [
+   0.3524,
+   6
+  ]
+ },
+ "kind directions, explicit disjunction": {
+  "committed valid other answer": [
+   0.0365,
+   6
+  ],
+  "valid share": [
+   0.3595,
+   6
+  ]
+ },
+ "random directions, explicit disjunction": {
+  "committed valid other answer": [
+   0.0365,
+   6
+  ],
+  "valid share": [
+   0.3548,
+   6
+  ]
+ },
+ "paired differences of drawn answers": {
+  "category directions - drawn: unchanged": {
+   "valid share": [
+    -0.057,
+    -0.107,
+    0.002
+   ],
+   "different valid kinds in 64 answers": [
+    2.427,
+    1.866,
+    3.042
+   ]
+  },
+  "category directions - drawn: unchanged, temperature 1.5": {
+   "valid share": [
+    0.012,
+    -0.031,
+    0.056
+   ],
+   "different valid kinds in 64 answers": [
+    0.319,
+    -0.487,
+    1.184
+   ]
+  },
+  "category directions - drawn: unchanged, temperature 2.0": {
+   "valid share": [
+    0.224,
+    0.135,
+    0.321
+   ],
+   "different valid kinds in 64 answers": [
+    0.902,
+    -0.35,
+    2.311
+   ]
+  },
+  "kind directions - drawn: unchanged": {
+   "valid share": [
+    -0.036,
+    -0.09,
+    0.022
+   ],
+   "different valid kinds in 64 answers": [
+    2.2,
+    1.511,
+    2.957
+   ]
+  },
+  "kind directions - drawn: unchanged, temperature 1.5": {
+   "valid share": [
+    0.033,
+    -0.015,
+    0.08
+   ],
+   "different valid kinds in 64 answers": [
+    0.092,
+    -0.859,
+    1.048
+   ]
+  },
+  "kind directions - drawn: unchanged, temperature 2.0": {
+   "valid share": [
+    0.244,
+    0.156,
+    0.335
+   ],
+   "different valid kinds in 64 answers": [
+    0.675,
+    -0.593,
+    2.125
+   ]
+  },
+  "random directions - drawn: unchanged": {
+   "valid share": [
+    -0.057,
+    -0.107,
+    -0.009
+   ],
+   "different valid kinds in 64 answers": [
+    2.377,
+    1.657,
+    3.175
+   ]
+  },
+  "random directions - drawn: unchanged, temperature 1.5": {
+   "valid share": [
+    0.011,
+    -0.034,
+    0.055
+   ],
+   "different valid kinds in 64 answers": [
+    0.268,
+    -0.625,
+    1.241
+   ]
+  },
+  "random directions - drawn: unchanged, temperature 2.0": {
+   "valid share": [
+    0.223,
+    0.133,
+    0.317
+   ],
+   "different valid kinds in 64 answers": [
+    0.852,
+    -0.518,
+    2.291
+   ]
+  }
+ }
+}

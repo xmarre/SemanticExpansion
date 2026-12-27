@@ -1,0 +1,139 @@
+{
+ "commit": "d9b4f858996d8679d9c41f7f5e6bbbdd87d19bdd",
+ "uncommitted_changes": false,
+ "settings": {
+  "form": "joint",
+  "rows": 4,
+  "steps": 2000,
+  "categories": 8,
+  "names": 8,
+  "rate": 0.0003,
+  "noise": 0.15,
+  "requests": 12,
+  "answers": 8,
+  "levels": [
+   6,
+   12,
+   24
+  ],
+  "keeps": 0.9,
+  "entries": 64,
+  "sizes": [
+   512
+  ],
+  "select_steps": 12000,
+  "select_minutes": 7.0,
+  "select_batch": 128,
+  "targets": 8,
+  "select_rate": 0.001,
+  "dropout": 0.3,
+  "width": 1024,
+  "temperatures": [
+   1.0,
+   0.7,
+   0.5
+  ],
+  "seeds": 32,
+  "judged": 48,
+  "share": 0.5,
+  "kinds": 4,
+  "seed": 0
+ },
+ "limit_minutes": 24.5,
+ "limits": {
+  "ratio": {
+   "limit": 0.1671,
+   "real names": 0.9947,
+   "mixtures": {
+    "0.5": 0.0,
+    "0.65": 0.05,
+    "0.8": 0.9962
+   },
+   "usable": true
+  },
+  "distance": {
+   "limit": 0.0588,
+   "real names": 0.9858,
+   "mixtures": {
+    "0.5": 0.0019,
+    "0.65": 0.05,
+    "0.8": 1.0
+   },
+   "usable": true
+  },
+  "code ratio": {
+   "limit": 0.4174,
+   "real names": 0.9965,
+   "mixtures": {
+    "0.5": 0.0,
+    "0.65": 0.05,
+    "0.8": 0.9481
+   },
+   "usable": true
+  }
+ },
+ "stopped": null,
+ "phases": {
+  "loaded": 8.6,
+  "construction needs 0.165 s for a step and gets 2000 steps": 20.7,
+  "construction step 200 of 2000": 379.0,
+  "construction step 400 of 2000": 412.5,
+  "construction step 600 of 2000": 447.1,
+  "construction step 800 of 2000": 480.8,
+  "construction step 1000 of 2000": 515.0,
+  "construction step 1200 of 2000": 548.8,
+  "construction step 1400 of 2000": 582.9,
+  "construction step 1600 of 2000": 616.5,
+  "construction step 1800 of 2000": 650.7,
+  "construction step 2000 of 2000": 684.6,
+  "constructor trained: 512": 344.5,
+  "construction needs 0.164 s for a step and gets 2000 steps": 354.9,
+  "constructor trained: all": 685.2,
+  "states judged": 720.7,
+  "reader asked": 807.9,
+  "end": 807.9
+ },
+ "arms": {
+  "512": {
+   "seconds": 334.7,
+   "steps": 2000,
+   "input values": 512,
+   "trained values": 6312448,
+   "of these in the first layer": 525312
+  },
+  "all": {
+   "seconds": 340.6,
+   "steps": 2000,
+   "input values": 5120,
+   "trained values": 11031040,
+   "of these in the first layer": 5243904
+  },
+  "128": {
+   "input values": 128,
+   "trained values": 5919232,
+   "of these in the first layer": 132096
+  }
+ },
+ "runtime": {
+  "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "software": {
+   "python": "3.12.13",
+   "torch": "2.16.0+cu132",
+   "cuda": "13.2",
+   "transformers": "5.27.1"
+  },
+  "encoder precision": "torch.bfloat16",
+  "fusion precision": "torch.bfloat16",
+  "encoder attention": "sdpa",
+  "sdpa kernels": {
+   "flash": true,
+   "mem_efficient": true,
+   "math": true
+  },
+  "trainable values in encoder and fusion": 0,
+  "fixed prompt length": 14,
+  "activation checkpointing": false
+ },
+ "bank difference": 0.0001220703125,
+ "peak_reserved_gb": 29.38
+}

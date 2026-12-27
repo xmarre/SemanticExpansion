@@ -1,0 +1,47 @@
+{"kind": "start", "host_s": 1.561, "images": 0, "limit_s": 1070.0, "max_images": 40, "torch": "2.15.0+cu134"}
+{"kind": "loaded_clip", "host_s": 3.07, "images": 0, "clip_s": 1.76, "alloc_mb": 5271.4, "res_mb": 5496.6, "peak_mb": 5415.7}
+{"kind": "stage_a_start", "host_s": 3.585, "images": 0, "n_items": 174, "yes_ids": [7414, 9454, 9693, 9834], "no_ids": [902, 2152, 2308, 2753], "alloc_mb": 5279.3, "res_mb": 5498.7, "peak_mb": 5415.7}
+{"kind": "stage_a_done", "host_s": 47.517, "images": 0, "n_items": 174, "wall_s": 42.0, "alloc_mb": 5279.3, "res_mb": 5528.1, "peak_mb": 5415.7}
+{"kind": "loaded_turbo_vae", "host_s": 71.307, "images": 0, "turbo_vae_s": 22.64, "alloc_mb": 5271.7, "res_mb": 5528.1, "peak_mb": 5415.7}
+{"kind": "stage_b_tok_check", "host_s": 71.307, "images": 0, "scones": 3, "toaster": 2, "lemon_glazed": 6, "pastry_blender": 3, "plain_item": 2, "standard_unit": 2, "simple_baked_item": 4, "ordinary_device": 2}
+{"kind": "stage_b_img", "host_s": 87.477, "images": 1, "id": "repro_d2_anch1", "seconds": 14.14, "repro_mae": 0.0, "n_ids": 97}
+{"kind": "stage_b_img", "host_s": 92.006, "images": 2, "id": "repro_d2_exp", "seconds": 3.85, "repro_mae": 0.0, "n_ids": 100}
+{"kind": "stage_b_img", "host_s": 96.534, "images": 3, "id": "rev_scones_d0", "seconds": 3.87, "repro_mae": null, "n_ids": 97}
+{"kind": "stage_b_img", "host_s": 100.561, "images": 4, "id": "rev_scones_d1", "seconds": 3.88, "repro_mae": null, "n_ids": 97}
+{"kind": "stage_b_img", "host_s": 105.115, "images": 5, "id": "rev_lemon_d0", "seconds": 3.89, "repro_mae": null, "n_ids": 101}
+{"kind": "stage_b_img", "host_s": 109.645, "images": 6, "id": "rev_lemon_d1", "seconds": 3.91, "repro_mae": null, "n_ids": 101}
+{"kind": "stage_b_img", "host_s": 114.179, "images": 7, "id": "fwd_crois_d2", "seconds": 3.94, "repro_mae": null, "n_ids": 96}
+{"kind": "stage_b_img", "host_s": 118.714, "images": 8, "id": "fwd_danpat_d3", "seconds": 3.89, "repro_mae": null, "n_ids": 97}
+{"kind": "stage_b_img", "host_s": 123.244, "images": 9, "id": "neut_d2", "seconds": 3.91, "repro_mae": null, "n_ids": 94}
+{"kind": "stage_b_img", "host_s": 127.778, "images": 10, "id": "neut_d3", "seconds": 3.94, "repro_mae": null, "n_ids": 99}
+{"kind": "stage_b_img", "host_s": 132.334, "images": 11, "id": "text_scones_d2", "seconds": 3.94, "repro_mae": null, "n_ids": 95}
+{"kind": "stage_b_img", "host_s": 136.87, "images": 12, "id": "text_ltart_d3", "seconds": 3.98, "repro_mae": null, "n_ids": 95}
+{"kind": "stage_b_img", "host_s": 141.394, "images": 13, "id": "photo_d2_anch0", "seconds": 3.98, "repro_mae": null, "n_ids": 99}
+{"kind": "stage_b_img", "host_s": 145.934, "images": 14, "id": "photo_d2_anch1", "seconds": 4.04, "repro_mae": null, "n_ids": 100}
+{"kind": "stage_b_img", "host_s": 150.48, "images": 15, "id": "photo_d3_anch0", "seconds": 3.94, "repro_mae": null, "n_ids": 104}
+{"kind": "stage_b_img", "host_s": 155.509, "images": 16, "id": "photo_d3_anch1", "seconds": 3.9, "repro_mae": null, "n_ids": 102}
+{"kind": "stage_c_img", "host_s": 172.638, "images": 17, "id": "s0_d2201_indep_33", "seconds": 14.45, "nyq_x": 1.069, "nyq_y": 1.088}
+{"kind": "stage_c_img", "host_s": 193.317, "images": 18, "id": "s0_d2201_indep_44", "seconds": 18.13, "nyq_x": 1.087, "nyq_y": 1.083}
+{"kind": "stage_c_img", "host_s": 206.429, "images": 19, "id": "s0_d2201_white_22", "seconds": 10.86, "nyq_x": 1.038, "nyq_y": 1.03}
+{"kind": "stage_c_img", "host_s": 227.093, "images": 20, "id": "s0_d2201_white_44", "seconds": 18.19, "nyq_x": 1.024, "nyq_y": 1.003}
+{"kind": "stage_c_img", "host_s": 240.235, "images": 21, "id": "s0_d2202_coup_22", "seconds": 10.83, "nyq_x": 1.074, "nyq_y": 1.125}
+{"kind": "stage_c_img", "host_s": 260.885, "images": 22, "id": "s0_d2202_coup_44", "seconds": 18.32, "nyq_x": 1.112, "nyq_y": 1.095}
+{"kind": "stage_c_img", "host_s": 273.999, "images": 23, "id": "s0_d2202_indep_22", "seconds": 10.87, "nyq_x": 1.088, "nyq_y": 1.016}
+{"kind": "stage_c_img", "host_s": 291.161, "images": 24, "id": "s0_d2202_indep_33", "seconds": 14.5, "nyq_x": 1.08, "nyq_y": 0.998}
+{"kind": "stage_c_img", "host_s": 311.803, "images": 25, "id": "s0_d2202_indep_44", "seconds": 18.37, "nyq_x": 1.083, "nyq_y": 0.986}
+{"kind": "stage_c_img", "host_s": 323.394, "images": 26, "id": "s0_d2202_105mp_2", "seconds": 9.3, "nyq_x": 1.071, "nyq_y": 1.032}
+{"kind": "stage_c_img", "host_s": 340.532, "images": 27, "id": "s0_d2202_066_33", "seconds": 14.27, "nyq_x": 1.075, "nyq_y": 1.112}
+{"kind": "stage_c_img", "host_s": 354.107, "images": 28, "id": "sG_d2201_coup_22", "seconds": 11.19, "nyq_x": 1.205, "nyq_y": 1.151}
+{"kind": "stage_c_img", "host_s": 374.783, "images": 29, "id": "sG_d2201_coup_44", "seconds": 17.93, "nyq_x": 1.202, "nyq_y": 1.084}
+{"kind": "stage_c_img", "host_s": 388.38, "images": 30, "id": "sG_d2201_indep_22", "seconds": 11.13, "nyq_x": 1.312, "nyq_y": 1.129}
+{"kind": "stage_c_img", "host_s": 404.994, "images": 31, "id": "sG_d2201_indep_33", "seconds": 14.42, "nyq_x": 1.26, "nyq_y": 1.126}
+{"kind": "stage_c_img", "host_s": 426.202, "images": 32, "id": "sG_d2201_indep_44", "seconds": 18.19, "nyq_x": 1.257, "nyq_y": 1.116}
+{"kind": "stage_c_img", "host_s": 446.854, "images": 33, "id": "sG_d2201_white_44", "seconds": 18.38, "nyq_x": 1.179, "nyq_y": 1.136}
+{"kind": "stage_c_img", "host_s": 458.459, "images": 34, "id": "sG_d2201_105mp_2", "seconds": 8.94, "nyq_x": 1.157, "nyq_y": 1.194}
+{"kind": "stage_c_img", "host_s": 475.563, "images": 35, "id": "sG_d2201_066_33", "seconds": 14.67, "nyq_x": 1.01, "nyq_y": 1.124}
+{"kind": "stage_c_img", "host_s": 496.796, "images": 36, "id": "sG_d2202_coup_44", "seconds": 18.29, "nyq_x": 1.159, "nyq_y": 1.208}
+{"kind": "stage_c_img", "host_s": 509.891, "images": 37, "id": "sG_d2202_indep_22", "seconds": 10.94, "nyq_x": 1.157, "nyq_y": 1.195}
+{"kind": "stage_c_img", "host_s": 530.567, "images": 38, "id": "sG_d2202_indep_44", "seconds": 18.22, "nyq_x": 1.134, "nyq_y": 1.138}
+{"kind": "stage_c_img", "host_s": 542.173, "images": 39, "id": "sG_d2202_105mp_2", "seconds": 9.13, "nyq_x": 1.225, "nyq_y": 1.229}
+{"kind": "stage_c_img", "host_s": 558.866, "images": 40, "id": "sG_d2202_066_33", "seconds": 14.54, "nyq_x": 1.134, "nyq_y": 1.256}
+{"kind": "complete", "host_s": 558.866, "images": 40, "total_images": 40, "alloc_mb": 31173.2, "res_mb": 41288.7, "peak_mb": 36462.6}

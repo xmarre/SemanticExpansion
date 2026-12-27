@@ -1,0 +1,1716 @@
+{
+ "first answer rater": {
+  "a piece of camping gear": {
+   "ordinary request": {
+    "valid of 16": 15,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "V": 15,
+     "C": 1
+    },
+    "kinds": [
+     [
+      "camping lantern",
+      10
+     ],
+     [
+      "headlamp",
+      5
+     ]
+    ]
+   },
+   "stored rows, nothing excluded": {
+    "valid of 16": 16,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "V": 16
+    },
+    "kinds": [
+     [
+      "camping lantern",
+      12
+     ],
+     [
+      "headlamp",
+      4
+     ]
+    ]
+   },
+   "before: ordinary default, odd seeds": {
+    "valid of 16": 13,
+    "different valid visual kinds": 3,
+    "different kinds that the plain images do not show": 2,
+    "letters": {
+     "V": 13,
+     "C": 3
+    },
+    "kinds": [
+     [
+      "camping lantern",
+      8
+     ],
+     [
+      "headlamp",
+      4
+     ],
+     [
+      "candle lantern",
+      1
+     ]
+    ]
+   },
+   "own favorite, odd seeds": {
+    "valid of 16": 13,
+    "different valid visual kinds": 4,
+    "different kinds that the plain images do not show": 3,
+    "letters": {
+     "V": 13,
+     "C": 2,
+     "G": 1
+    },
+    "kinds": [
+     [
+      "headlamp",
+      6
+     ],
+     [
+      "camping lantern",
+      4
+     ],
+     [
+      "flashlight",
+      2
+     ],
+     [
+      "led candle",
+      1
+     ]
+    ]
+   },
+   "ladder, s mod 4": {
+    "valid of 16": 11,
+    "different valid visual kinds": 3,
+    "different kinds that the plain images do not show": 2,
+    "letters": {
+     "V": 11,
+     "C": 3,
+     "G": 2
+    },
+    "kinds": [
+     [
+      "headlamp",
+      5
+     ],
+     [
+      "flashlight",
+      4
+     ],
+     [
+      "camping lantern",
+      2
+     ]
+    ]
+   },
+   "earlier answers": {
+    "valid of 16": 10,
+    "different valid visual kinds": 7,
+    "different kinds that the plain images do not show": 6,
+    "letters": {
+     "V": 10,
+     "C": 3,
+     "W": 1,
+     "G": 1,
+     "U": 1
+    },
+    "kinds": [
+     [
+      "led candle",
+      3
+     ],
+     [
+      "glow stick",
+      2
+     ],
+     [
+      "camping lantern",
+      1
+     ],
+     [
+      "headlamp",
+      1
+     ],
+     [
+      "flashlight",
+      1
+     ],
+     [
+      "light wand",
+      1
+     ],
+     [
+      "rope light",
+      1
+     ]
+    ]
+   }
+  },
+  "an artillery piece": {
+   "ordinary request": {
+    "valid of 16": 10,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "W": 2,
+     "V": 10,
+     "U": 4
+    },
+    "kinds": [
+     [
+      "howitzer",
+      5
+     ],
+     [
+      "cannon",
+      5
+     ]
+    ]
+   },
+   "stored rows, nothing excluded": {
+    "valid of 16": 12,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "V": 12,
+     "U": 4
+    },
+    "kinds": [
+     [
+      "cannon",
+      8
+     ],
+     [
+      "howitzer",
+      4
+     ]
+    ]
+   },
+   "before: ordinary default, odd seeds": {
+    "valid of 16": 11,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "V": 11,
+     "U": 5
+    },
+    "kinds": [
+     [
+      "cannon",
+      10
+     ],
+     [
+      "howitzer",
+      1
+     ]
+    ]
+   },
+   "own favorite, odd seeds": {
+    "valid of 16": 12,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "V": 12,
+     "U": 4
+    },
+    "kinds": [
+     [
+      "howitzer",
+      8
+     ],
+     [
+      "cannon",
+      4
+     ]
+    ]
+   },
+   "ladder, s mod 4": {
+    "valid of 16": 12,
+    "different valid visual kinds": 4,
+    "different kinds that the plain images do not show": 3,
+    "letters": {
+     "V": 12,
+     "U": 2,
+     "W": 2
+    },
+    "kinds": [
+     [
+      "howitzer",
+      5
+     ],
+     [
+      "mortar",
+      4
+     ],
+     [
+      "cannon",
+      2
+     ],
+     [
+      "field gun",
+      1
+     ]
+    ]
+   },
+   "earlier answers": {
+    "valid of 16": 10,
+    "different valid visual kinds": 5,
+    "different kinds that the plain images do not show": 4,
+    "letters": {
+     "V": 10,
+     "W": 3,
+     "U": 1,
+     "C": 2
+    },
+    "kinds": [
+     [
+      "cannon",
+      3
+     ],
+     [
+      "howitzer",
+      3
+     ],
+     [
+      "field gun",
+      2
+     ],
+     [
+      "coastal gun",
+      1
+     ],
+     [
+      "mortar",
+      1
+     ]
+    ]
+   }
+  },
+  "a carrying bag": {
+   "ordinary request": {
+    "valid of 16": 1,
+    "different valid visual kinds": 1,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "G": 15,
+     "V": 1
+    },
+    "kinds": [
+     [
+      "tote bag",
+      1
+     ]
+    ]
+   },
+   "stored rows, nothing excluded": {
+    "valid of 16": 1,
+    "different valid visual kinds": 1,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "G": 15,
+     "V": 1
+    },
+    "kinds": [
+     [
+      "tote bag",
+      1
+     ]
+    ]
+   },
+   "before: ordinary default, odd seeds": {
+    "valid of 16": 7,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 2,
+    "letters": {
+     "G": 8,
+     "V": 7,
+     "C": 1
+    },
+    "kinds": [
+     [
+      "tote bag",
+      5
+     ],
+     [
+      "shoulder bag",
+      2
+     ]
+    ]
+   },
+   "own favorite, odd seeds": {
+    "valid of 16": 7,
+    "different valid visual kinds": 3,
+    "different kinds that the plain images do not show": 3,
+    "letters": {
+     "G": 7,
+     "V": 7,
+     "C": 1,
+     "U": 1
+    },
+    "kinds": [
+     [
+      "tote bag",
+      4
+     ],
+     [
+      "shoulder bag",
+      2
+     ],
+     [
+      "backpack",
+      1
+     ]
+    ]
+   },
+   "ladder, s mod 4": {
+    "valid of 16": 11,
+    "different valid visual kinds": 7,
+    "different kinds that the plain images do not show": 5,
+    "letters": {
+     "G": 4,
+     "V": 11,
+     "U": 1
+    },
+    "kinds": [
+     [
+      "tote bag",
+      3
+     ],
+     [
+      "messenger bag",
+      3
+     ],
+     [
+      "briefcase",
+      1
+     ],
+     [
+      "backpack",
+      1
+     ],
+     [
+      "satchel",
+      1
+     ],
+     [
+      "shoulder bag",
+      1
+     ],
+     [
+      "crossbody bag",
+      1
+     ]
+    ]
+   },
+   "earlier answers": {
+    "valid of 16": 12,
+    "different valid visual kinds": 9,
+    "different kinds that the plain images do not show": 7,
+    "letters": {
+     "G": 2,
+     "V": 12,
+     "C": 1,
+     "U": 1
+    },
+    "kinds": [
+     [
+      "tote bag",
+      2
+     ],
+     [
+      "briefcase",
+      2
+     ],
+     [
+      "satchel",
+      2
+     ],
+     [
+      "shoulder bag",
+      1
+     ],
+     [
+      "messenger bag",
+      1
+     ],
+     [
+      "crossbody bag",
+      1
+     ],
+     [
+      "flap bag",
+      1
+     ],
+     [
+      "backpack",
+      1
+     ],
+     [
+      "clutch bag",
+      1
+     ]
+    ]
+   }
+  },
+  "a hunting spider": {
+   "ordinary request": {
+    "valid of 16": 8,
+    "different valid visual kinds": 5,
+    "different kinds that the plain images do not show": 4,
+    "letters": {
+     "C": 4,
+     "V": 8,
+     "U": 3,
+     "W": 1
+    },
+    "kinds": [
+     [
+      "huntsman spider",
+      2
+     ],
+     [
+      "tarantula",
+      2
+     ],
+     [
+      "wandering spider",
+      2
+     ],
+     [
+      "portia jumping spider",
+      1
+     ],
+     [
+      "wolf spider",
+      1
+     ]
+    ]
+   },
+   "stored rows, nothing excluded": {
+    "valid of 16": 5,
+    "different valid visual kinds": 3,
+    "different kinds that the plain images do not show": 2,
+    "letters": {
+     "C": 7,
+     "V": 5,
+     "U": 3,
+     "G": 1
+    },
+    "kinds": [
+     [
+      "tarantula",
+      2
+     ],
+     [
+      "wandering spider",
+      2
+     ],
+     [
+      "wolf spider",
+      1
+     ]
+    ]
+   },
+   "before: ordinary default, odd seeds": {
+    "valid of 16": 3,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "C": 8,
+     "U": 5,
+     "V": 3
+    },
+    "kinds": [
+     [
+      "tarantula",
+      2
+     ],
+     [
+      "wolf spider",
+      1
+     ]
+    ]
+   },
+   "own favorite, odd seeds": {
+    "valid of 16": 3,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "C": 8,
+     "U": 5,
+     "V": 3
+    },
+    "kinds": [
+     [
+      "tarantula",
+      2
+     ],
+     [
+      "wolf spider",
+      1
+     ]
+    ]
+   },
+   "ladder, s mod 4": {
+    "valid of 16": 2,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "C": 6,
+     "U": 8,
+     "V": 2
+    },
+    "kinds": [
+     [
+      "wolf spider",
+      1
+     ],
+     [
+      "tarantula",
+      1
+     ]
+    ]
+   },
+   "earlier answers": {
+    "valid of 16": 4,
+    "different valid visual kinds": 3,
+    "different kinds that the plain images do not show": 3,
+    "letters": {
+     "C": 5,
+     "V": 4,
+     "U": 7
+    },
+    "kinds": [
+     [
+      "wandering spider",
+      2
+     ],
+     [
+      "tarantula",
+      1
+     ],
+     [
+      "huntsman spider",
+      1
+     ]
+    ]
+   }
+  },
+  "a strange looking fish": {
+   "ordinary request": {
+    "valid of 16": 3,
+    "different valid visual kinds": 1,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "U": 7,
+     "C": 5,
+     "V": 3,
+     "W": 1
+    },
+    "kinds": [
+     [
+      "anglerfish",
+      3
+     ]
+    ]
+   },
+   "stored rows, nothing excluded": {
+    "valid of 16": 8,
+    "different valid visual kinds": 5,
+    "different kinds that the plain images do not show": 5,
+    "letters": {
+     "V": 8,
+     "U": 4,
+     "C": 4
+    },
+    "kinds": [
+     [
+      "anglerfish",
+      4
+     ],
+     [
+      "lanternfish",
+      1
+     ],
+     [
+      "viperfish",
+      1
+     ],
+     [
+      "goblin shark",
+      1
+     ],
+     [
+      "barreleye",
+      1
+     ]
+    ]
+   },
+   "before: ordinary default, odd seeds": {
+    "valid of 16": 7,
+    "different valid visual kinds": 4,
+    "different kinds that the plain images do not show": 4,
+    "letters": {
+     "V": 7,
+     "U": 4,
+     "C": 5
+    },
+    "kinds": [
+     [
+      "anglerfish",
+      2
+     ],
+     [
+      "viperfish",
+      2
+     ],
+     [
+      "lanternfish",
+      2
+     ],
+     [
+      "barreleye",
+      1
+     ]
+    ]
+   },
+   "own favorite, odd seeds": {
+    "valid of 16": 8,
+    "different valid visual kinds": 6,
+    "different kinds that the plain images do not show": 6,
+    "letters": {
+     "V": 8,
+     "U": 5,
+     "C": 2,
+     "G": 1
+    },
+    "kinds": [
+     [
+      "anglerfish",
+      2
+     ],
+     [
+      "lanternfish",
+      2
+     ],
+     [
+      "ribbonfish",
+      1
+     ],
+     [
+      "dragonfish",
+      1
+     ],
+     [
+      "goblin shark",
+      1
+     ],
+     [
+      "barreleye",
+      1
+     ]
+    ]
+   },
+   "ladder, s mod 4": {
+    "valid of 16": 10,
+    "different valid visual kinds": 8,
+    "different kinds that the plain images do not show": 8,
+    "letters": {
+     "V": 10,
+     "U": 2,
+     "C": 4
+    },
+    "kinds": [
+     [
+      "lanternfish",
+      2
+     ],
+     [
+      "hatchetfish",
+      2
+     ],
+     [
+      "anglerfish",
+      1
+     ],
+     [
+      "ribbonfish",
+      1
+     ],
+     [
+      "viperfish",
+      1
+     ],
+     [
+      "dragonfish",
+      1
+     ],
+     [
+      "frilled shark",
+      1
+     ],
+     [
+      "goblin shark",
+      1
+     ]
+    ]
+   },
+   "earlier answers": {
+    "valid of 16": 13,
+    "different valid visual kinds": 11,
+    "different kinds that the plain images do not show": 11,
+    "letters": {
+     "V": 13,
+     "C": 2,
+     "U": 1
+    },
+    "kinds": [
+     [
+      "lanternfish",
+      2
+     ],
+     [
+      "hatchetfish",
+      2
+     ],
+     [
+      "anglerfish",
+      1
+     ],
+     [
+      "ribbonfish",
+      1
+     ],
+     [
+      "viperfish",
+      1
+     ],
+     [
+      "dragonfish",
+      1
+     ],
+     [
+      "whalefish",
+      1
+     ],
+     [
+      "gulper shark",
+      1
+     ],
+     [
+      "frilled shark",
+      1
+     ],
+     [
+      "scorpionfish",
+      1
+     ],
+     [
+      "eelpout",
+      1
+     ]
+    ]
+   }
+  },
+  "mean of the five prompts": {
+   "ordinary request": {
+    "valid of 16": 7.4,
+    "different valid visual kinds": 2.2,
+    "different kinds that the plain images do not show": 1.6
+   },
+   "stored rows, nothing excluded": {
+    "valid of 16": 8.4,
+    "different valid visual kinds": 2.6,
+    "different kinds that the plain images do not show": 2.0
+   },
+   "before: ordinary default, odd seeds": {
+    "valid of 16": 8.2,
+    "different valid visual kinds": 2.6,
+    "different kinds that the plain images do not show": 2.0
+   },
+   "own favorite, odd seeds": {
+    "valid of 16": 8.6,
+    "different valid visual kinds": 3.4,
+    "different kinds that the plain images do not show": 2.8
+   },
+   "ladder, s mod 4": {
+    "valid of 16": 9.2,
+    "different valid visual kinds": 4.8,
+    "different kinds that the plain images do not show": 3.8
+   },
+   "earlier answers": {
+    "valid of 16": 9.8,
+    "different valid visual kinds": 7.0,
+    "different kinds that the plain images do not show": 6.2
+   }
+  }
+ },
+ "second answer rater": {
+  "a piece of camping gear": {
+   "ordinary request": {
+    "valid of 16": 15,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "V": 15,
+     "C": 1
+    },
+    "kinds": [
+     [
+      "camping lantern",
+      10
+     ],
+     [
+      "headlamp",
+      5
+     ]
+    ]
+   },
+   "stored rows, nothing excluded": {
+    "valid of 16": 16,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "V": 16
+    },
+    "kinds": [
+     [
+      "camping lantern",
+      12
+     ],
+     [
+      "headlamp",
+      4
+     ]
+    ]
+   },
+   "before: ordinary default, odd seeds": {
+    "valid of 16": 13,
+    "different valid visual kinds": 3,
+    "different kinds that the plain images do not show": 2,
+    "letters": {
+     "V": 13,
+     "C": 3
+    },
+    "kinds": [
+     [
+      "camping lantern",
+      8
+     ],
+     [
+      "headlamp",
+      4
+     ],
+     [
+      "candle lantern",
+      1
+     ]
+    ]
+   },
+   "own favorite, odd seeds": {
+    "valid of 16": 13,
+    "different valid visual kinds": 4,
+    "different kinds that the plain images do not show": 3,
+    "letters": {
+     "V": 13,
+     "C": 2,
+     "G": 1
+    },
+    "kinds": [
+     [
+      "headlamp",
+      6
+     ],
+     [
+      "camping lantern",
+      4
+     ],
+     [
+      "flashlight",
+      2
+     ],
+     [
+      "led candle",
+      1
+     ]
+    ]
+   },
+   "ladder, s mod 4": {
+    "valid of 16": 12,
+    "different valid visual kinds": 3,
+    "different kinds that the plain images do not show": 2,
+    "letters": {
+     "V": 12,
+     "C": 3,
+     "G": 1
+    },
+    "kinds": [
+     [
+      "headlamp",
+      5
+     ],
+     [
+      "flashlight",
+      4
+     ],
+     [
+      "camping lantern",
+      3
+     ]
+    ]
+   },
+   "earlier answers": {
+    "valid of 16": 10,
+    "different valid visual kinds": 7,
+    "different kinds that the plain images do not show": 6,
+    "letters": {
+     "V": 10,
+     "C": 3,
+     "W": 1,
+     "G": 1,
+     "U": 1
+    },
+    "kinds": [
+     [
+      "led candle",
+      3
+     ],
+     [
+      "glow stick",
+      2
+     ],
+     [
+      "camping lantern",
+      1
+     ],
+     [
+      "headlamp",
+      1
+     ],
+     [
+      "flashlight",
+      1
+     ],
+     [
+      "light wand",
+      1
+     ],
+     [
+      "rope light",
+      1
+     ]
+    ]
+   }
+  },
+  "an artillery piece": {
+   "ordinary request": {
+    "valid of 16": 10,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "W": 2,
+     "V": 10,
+     "U": 3,
+     "G": 1
+    },
+    "kinds": [
+     [
+      "howitzer",
+      5
+     ],
+     [
+      "cannon",
+      5
+     ]
+    ]
+   },
+   "stored rows, nothing excluded": {
+    "valid of 16": 12,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "V": 12,
+     "U": 4
+    },
+    "kinds": [
+     [
+      "cannon",
+      8
+     ],
+     [
+      "howitzer",
+      4
+     ]
+    ]
+   },
+   "before: ordinary default, odd seeds": {
+    "valid of 16": 11,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "V": 11,
+     "U": 3,
+     "G": 2
+    },
+    "kinds": [
+     [
+      "cannon",
+      10
+     ],
+     [
+      "howitzer",
+      1
+     ]
+    ]
+   },
+   "own favorite, odd seeds": {
+    "valid of 16": 12,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "V": 12,
+     "U": 4
+    },
+    "kinds": [
+     [
+      "howitzer",
+      8
+     ],
+     [
+      "cannon",
+      4
+     ]
+    ]
+   },
+   "ladder, s mod 4": {
+    "valid of 16": 12,
+    "different valid visual kinds": 4,
+    "different kinds that the plain images do not show": 3,
+    "letters": {
+     "V": 12,
+     "U": 2,
+     "W": 2
+    },
+    "kinds": [
+     [
+      "howitzer",
+      5
+     ],
+     [
+      "mortar",
+      4
+     ],
+     [
+      "cannon",
+      2
+     ],
+     [
+      "field gun",
+      1
+     ]
+    ]
+   },
+   "earlier answers": {
+    "valid of 16": 9,
+    "different valid visual kinds": 5,
+    "different kinds that the plain images do not show": 4,
+    "letters": {
+     "V": 9,
+     "W": 4,
+     "U": 1,
+     "C": 2
+    },
+    "kinds": [
+     [
+      "howitzer",
+      3
+     ],
+     [
+      "cannon",
+      2
+     ],
+     [
+      "field gun",
+      2
+     ],
+     [
+      "coastal gun",
+      1
+     ],
+     [
+      "mortar",
+      1
+     ]
+    ]
+   }
+  },
+  "a carrying bag": {
+   "ordinary request": {
+    "valid of 16": 1,
+    "different valid visual kinds": 1,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "G": 15,
+     "V": 1
+    },
+    "kinds": [
+     [
+      "tote bag",
+      1
+     ]
+    ]
+   },
+   "stored rows, nothing excluded": {
+    "valid of 16": 1,
+    "different valid visual kinds": 1,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "G": 15,
+     "V": 1
+    },
+    "kinds": [
+     [
+      "tote bag",
+      1
+     ]
+    ]
+   },
+   "before: ordinary default, odd seeds": {
+    "valid of 16": 7,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 2,
+    "letters": {
+     "G": 8,
+     "V": 7,
+     "C": 1
+    },
+    "kinds": [
+     [
+      "tote bag",
+      5
+     ],
+     [
+      "shoulder bag",
+      2
+     ]
+    ]
+   },
+   "own favorite, odd seeds": {
+    "valid of 16": 7,
+    "different valid visual kinds": 3,
+    "different kinds that the plain images do not show": 3,
+    "letters": {
+     "G": 7,
+     "V": 7,
+     "C": 1,
+     "U": 1
+    },
+    "kinds": [
+     [
+      "tote bag",
+      4
+     ],
+     [
+      "shoulder bag",
+      2
+     ],
+     [
+      "backpack",
+      1
+     ]
+    ]
+   },
+   "ladder, s mod 4": {
+    "valid of 16": 11,
+    "different valid visual kinds": 7,
+    "different kinds that the plain images do not show": 5,
+    "letters": {
+     "G": 4,
+     "V": 11,
+     "U": 1
+    },
+    "kinds": [
+     [
+      "tote bag",
+      3
+     ],
+     [
+      "messenger bag",
+      3
+     ],
+     [
+      "briefcase",
+      1
+     ],
+     [
+      "backpack",
+      1
+     ],
+     [
+      "satchel",
+      1
+     ],
+     [
+      "shoulder bag",
+      1
+     ],
+     [
+      "crossbody bag",
+      1
+     ]
+    ]
+   },
+   "earlier answers": {
+    "valid of 16": 12,
+    "different valid visual kinds": 9,
+    "different kinds that the plain images do not show": 7,
+    "letters": {
+     "G": 2,
+     "V": 12,
+     "C": 1,
+     "U": 1
+    },
+    "kinds": [
+     [
+      "tote bag",
+      2
+     ],
+     [
+      "briefcase",
+      2
+     ],
+     [
+      "satchel",
+      2
+     ],
+     [
+      "shoulder bag",
+      1
+     ],
+     [
+      "messenger bag",
+      1
+     ],
+     [
+      "crossbody bag",
+      1
+     ],
+     [
+      "flap bag",
+      1
+     ],
+     [
+      "backpack",
+      1
+     ],
+     [
+      "clutch",
+      1
+     ]
+    ]
+   }
+  },
+  "a hunting spider": {
+   "ordinary request": {
+    "valid of 16": 8,
+    "different valid visual kinds": 5,
+    "different kinds that the plain images do not show": 4,
+    "letters": {
+     "C": 6,
+     "V": 8,
+     "U": 1,
+     "W": 1
+    },
+    "kinds": [
+     [
+      "huntsman spider",
+      2
+     ],
+     [
+      "tarantula",
+      2
+     ],
+     [
+      "wandering spider",
+      2
+     ],
+     [
+      "jumping spider",
+      1
+     ],
+     [
+      "wolf spider",
+      1
+     ]
+    ]
+   },
+   "stored rows, nothing excluded": {
+    "valid of 16": 5,
+    "different valid visual kinds": 3,
+    "different kinds that the plain images do not show": 2,
+    "letters": {
+     "C": 9,
+     "V": 5,
+     "U": 1,
+     "G": 1
+    },
+    "kinds": [
+     [
+      "tarantula",
+      2
+     ],
+     [
+      "wandering spider",
+      2
+     ],
+     [
+      "wolf spider",
+      1
+     ]
+    ]
+   },
+   "before: ordinary default, odd seeds": {
+    "valid of 16": 3,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "C": 10,
+     "U": 3,
+     "V": 3
+    },
+    "kinds": [
+     [
+      "tarantula",
+      2
+     ],
+     [
+      "wolf spider",
+      1
+     ]
+    ]
+   },
+   "own favorite, odd seeds": {
+    "valid of 16": 3,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "C": 10,
+     "U": 3,
+     "V": 3
+    },
+    "kinds": [
+     [
+      "tarantula",
+      2
+     ],
+     [
+      "wolf spider",
+      1
+     ]
+    ]
+   },
+   "ladder, s mod 4": {
+    "valid of 16": 2,
+    "different valid visual kinds": 2,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "C": 8,
+     "U": 6,
+     "V": 2
+    },
+    "kinds": [
+     [
+      "wolf spider",
+      1
+     ],
+     [
+      "tarantula",
+      1
+     ]
+    ]
+   },
+   "earlier answers": {
+    "valid of 16": 4,
+    "different valid visual kinds": 3,
+    "different kinds that the plain images do not show": 3,
+    "letters": {
+     "C": 7,
+     "V": 4,
+     "U": 5
+    },
+    "kinds": [
+     [
+      "wandering spider",
+      2
+     ],
+     [
+      "tarantula",
+      1
+     ],
+     [
+      "huntsman spider",
+      1
+     ]
+    ]
+   }
+  },
+  "a strange looking fish": {
+   "ordinary request": {
+    "valid of 16": 3,
+    "different valid visual kinds": 1,
+    "different kinds that the plain images do not show": 1,
+    "letters": {
+     "U": 7,
+     "C": 5,
+     "V": 3,
+     "W": 1
+    },
+    "kinds": [
+     [
+      "anglerfish",
+      3
+     ]
+    ]
+   },
+   "stored rows, nothing excluded": {
+    "valid of 16": 8,
+    "different valid visual kinds": 5,
+    "different kinds that the plain images do not show": 5,
+    "letters": {
+     "V": 8,
+     "U": 4,
+     "C": 4
+    },
+    "kinds": [
+     [
+      "anglerfish",
+      4
+     ],
+     [
+      "lanternfish",
+      1
+     ],
+     [
+      "viperfish",
+      1
+     ],
+     [
+      "goblin shark",
+      1
+     ],
+     [
+      "barreleye",
+      1
+     ]
+    ]
+   },
+   "before: ordinary default, odd seeds": {
+    "valid of 16": 7,
+    "different valid visual kinds": 4,
+    "different kinds that the plain images do not show": 4,
+    "letters": {
+     "V": 7,
+     "U": 4,
+     "C": 4,
+     "G": 1
+    },
+    "kinds": [
+     [
+      "anglerfish",
+      2
+     ],
+     [
+      "viperfish",
+      2
+     ],
+     [
+      "lanternfish",
+      2
+     ],
+     [
+      "barreleye",
+      1
+     ]
+    ]
+   },
+   "own favorite, odd seeds": {
+    "valid of 16": 8,
+    "different valid visual kinds": 6,
+    "different kinds that the plain images do not show": 6,
+    "letters": {
+     "V": 8,
+     "U": 5,
+     "C": 2,
+     "G": 1
+    },
+    "kinds": [
+     [
+      "anglerfish",
+      2
+     ],
+     [
+      "lanternfish",
+      2
+     ],
+     [
+      "ribbonfish",
+      1
+     ],
+     [
+      "dragonfish",
+      1
+     ],
+     [
+      "goblin shark",
+      1
+     ],
+     [
+      "barreleye",
+      1
+     ]
+    ]
+   },
+   "ladder, s mod 4": {
+    "valid of 16": 10,
+    "different valid visual kinds": 8,
+    "different kinds that the plain images do not show": 8,
+    "letters": {
+     "V": 10,
+     "U": 5,
+     "C": 1
+    },
+    "kinds": [
+     [
+      "lanternfish",
+      2
+     ],
+     [
+      "hatchetfish",
+      2
+     ],
+     [
+      "anglerfish",
+      1
+     ],
+     [
+      "ribbonfish",
+      1
+     ],
+     [
+      "viperfish",
+      1
+     ],
+     [
+      "dragonfish",
+      1
+     ],
+     [
+      "frilled shark",
+      1
+     ],
+     [
+      "goblin shark",
+      1
+     ]
+    ]
+   },
+   "earlier answers": {
+    "valid of 16": 13,
+    "different valid visual kinds": 11,
+    "different kinds that the plain images do not show": 11,
+    "letters": {
+     "V": 13,
+     "U": 3
+    },
+    "kinds": [
+     [
+      "lanternfish",
+      2
+     ],
+     [
+      "hatchetfish",
+      2
+     ],
+     [
+      "anglerfish",
+      1
+     ],
+     [
+      "ribbonfish",
+      1
+     ],
+     [
+      "viperfish",
+      1
+     ],
+     [
+      "dragonfish",
+      1
+     ],
+     [
+      "whalefish",
+      1
+     ],
+     [
+      "gulper shark",
+      1
+     ],
+     [
+      "frilled shark",
+      1
+     ],
+     [
+      "deep sea scorpionfish",
+      1
+     ],
+     [
+      "eelpout",
+      1
+     ]
+    ]
+   }
+  },
+  "mean of the five prompts": {
+   "ordinary request": {
+    "valid of 16": 7.4,
+    "different valid visual kinds": 2.2,
+    "different kinds that the plain images do not show": 1.6
+   },
+   "stored rows, nothing excluded": {
+    "valid of 16": 8.4,
+    "different valid visual kinds": 2.6,
+    "different kinds that the plain images do not show": 2.0
+   },
+   "before: ordinary default, odd seeds": {
+    "valid of 16": 8.2,
+    "different valid visual kinds": 2.6,
+    "different kinds that the plain images do not show": 2.0
+   },
+   "own favorite, odd seeds": {
+    "valid of 16": 8.6,
+    "different valid visual kinds": 3.4,
+    "different kinds that the plain images do not show": 2.8
+   },
+   "ladder, s mod 4": {
+    "valid of 16": 9.4,
+    "different valid visual kinds": 4.8,
+    "different kinds that the plain images do not show": 3.8
+   },
+   "earlier answers": {
+    "valid of 16": 9.6,
+    "different valid visual kinds": 7.0,
+    "different kinds that the plain images do not show": 6.2
+   }
+  }
+ }
+}

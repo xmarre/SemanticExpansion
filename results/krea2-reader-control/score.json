@@ -1,0 +1,86 @@
+{
+ "assignment": {
+  "after the reader": {
+   "all": {
+    "right": 9,
+    "of": 24,
+    "expected": 11.333,
+    "p, one-sided": 0.8519
+   },
+   "39": {
+    "right": 4,
+    "of": 6,
+    "expected": 4.0,
+    "p, one-sided": 1.0
+   },
+   "1058": {
+    "right": 2,
+    "of": 6,
+    "expected": 2.0,
+    "p, one-sided": 0.6667
+   },
+   "542": {
+    "right": 2,
+    "of": 6,
+    "expected": 3.333,
+    "p, one-sided": 1.0
+   },
+   "565": {
+    "right": 1,
+    "of": 6,
+    "expected": 2.0,
+    "p, one-sided": 0.8333
+   },
+   "codes with a drawn neighbor": 12
+  },
+  "before the reader": {
+   "all": {
+    "right": 5,
+    "of": 24,
+    "expected": 6.0,
+    "p, one-sided": 0.6296
+   },
+   "39": {
+    "right": 0,
+    "of": 6,
+    "expected": 0.0,
+    "p, one-sided": 1.0
+   },
+   "1058": {
+    "right": 2,
+    "of": 6,
+    "expected": 1.333,
+    "p, one-sided": 0.3333
+   },
+   "542": {
+    "right": 2,
+    "of": 6,
+    "expected": 3.333,
+    "p, one-sided": 1.0
+   },
+   "565": {
+    "right": 1,
+    "of": 6,
+    "expected": 1.333,
+    "p, one-sided": 0.6667
+   },
+   "codes with a drawn neighbor": 7
+  }
+ },
+ "reader": {
+  "same kind as its exact picture": {
+   "39.reader-1": "yes",
+   "39.reader-0": "yes",
+   "565.reader-1": "yes",
+   "542.reader-1": "yes",
+   "565.reader-0": "no",
+   "1058.reader-0": "partly",
+   "1058.reader-1": "partly",
+   "542.reader-0": "yes"
+  },
+  "usable": 6,
+  "kept": 5,
+  "verdict": "the reader keeps exact kinds"
+ },
+ "verdict of the assignment": "not shown"
+}

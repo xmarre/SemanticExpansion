@@ -1,0 +1,106 @@
+{
+ "experiment": "krea2-marked-phrases",
+ "model": "turbo",
+ "steps": 8,
+ "width": 1536,
+ "height": 1024,
+ "pool_mode": "anchored",
+ "optional_checks": {
+  "reject_duplicates": false,
+  "member_check": false
+ },
+ "arms": [
+  {
+   "id": "plain",
+   "markers": "none",
+   "semantic_seeds": []
+  },
+  {
+   "id": "first-four",
+   "markers": 4,
+   "names_from": "all",
+   "semantic_seeds": [
+    0
+   ]
+  },
+  {
+   "id": "all",
+   "markers": "all",
+   "semantic_seeds": [
+    0,
+    1
+   ]
+  }
+ ],
+ "note": "semantic_seeds of an arm are positions in the list of the scene",
+ "images": 24,
+ "scenes": [
+  {
+   "id": "garden",
+   "prompt": "A cinematic photograph of a young woman wearing [[a summer dress]] and [[a piece of jewelry]], carrying [[a handbag]] while walking through [[a tropical garden]] filled with [[tropical plants]], [[flowering shrubs]], [[palm trees]], [[climbing plants]] and [[exotic flowers]]. A [[small tropical bird]] sits on [[a garden ornament]] beside [[a water feature]]. Behind her stands [[a traditional building]] with [[a roofing material]], [[an architectural feature]] and [[a decorative window]]. A nearby [[outdoor table]] holds [[a tropical fruit]], [[a local beverage]], [[a ceramic vessel]] and [[a flower arrangement]]. In the distance, [[a mountain formation]] rises above [[a coastal settlement]], with [[a small boat]] visible on the water. Exactly two red paper lanterns hang from a rope above the table. Warm late afternoon sunlight comes from the left.",
+   "conditions": [
+    "A young woman is the main person",
+    "She is walking",
+    "Exactly two red paper lanterns",
+    "The lanterns hang above the table",
+    "The building stands behind the woman",
+    "Water with a boat is in the distance",
+    "Warm sunlight comes from the left",
+    "It looks like a photograph"
+   ],
+   "markers": 24,
+   "semantic_seeds": [
+    561592189087560,
+    802937507469997
+   ]
+  },
+  {
+   "id": "study",
+   "prompt": "A detailed interior photograph of a quiet study at dusk. An elderly man in [[a knitted garment]] and [[a pair of glasses]] sits in [[an armchair]] and reads a blue book. [[A dog]] sleeps on [[a patterned rug]] in front of [[a fireplace]]. On the mantelpiece stand [[an antique clock]], [[a small sculpture]] and exactly three white candles. Above it hangs [[a painting]] in [[an ornate frame]]. To the right, [[a writing desk]] carries [[a desk lamp]], [[a scientific instrument]], [[a writing tool]], [[a hot drink]] and [[a baked snack]]. [[A houseplant]] grows in [[a decorative pot]] beside [[a tall cabinet]], and [[a houseplant]] stands on the window sill. [[A string instrument]] leans against [[a wall covering]]. Through [[a window]] with [[a curtain fabric]], [[a garden tree]] is visible in the rain. [[A ceiling light]] hangs above [[a side table]] with [[a bowl of fruit]].",
+   "conditions": [
+    "An elderly man is the only person",
+    "He reads a blue book",
+    "Exactly three white candles",
+    "The candles stand on the mantelpiece",
+    "The dog or animal sleeps on the rug",
+    "The desk is to the right",
+    "It rains outside",
+    "It looks like a photograph"
+   ],
+   "markers": 28,
+   "semantic_seeds": [
+    275781412158293,
+    804487411430809
+   ]
+  },
+  {
+   "id": "market",
+   "prompt": "A documentary photograph of a busy open-air market on an autumn morning. In front, a woman with a green headscarf sells [[a root vegetable]], [[a leafy vegetable]], [[an edible mushroom]] and [[a regional cheese]] from [[a wooden cart]]. To her left, a bearded man in [[a work jacket]] and [[a hat]] repairs [[a bicycle]] with [[a hand tool]]. To her right, a boy in a yellow raincoat holds [[a toy]] and [[a street snack]]. [[A farm animal]] stands beside [[a woven basket]] and exactly two blue milk cans. Behind them, a musician plays [[a wind instrument]] under [[a street lamp]], near a stall with [[a handmade textile]], [[a piece of pottery]], [[a kitchen utensil]] and [[a bunch of flowers]]. [[A delivery vehicle]] is parked in front of [[a historic facade]] with [[a shop sign]]. [[A deciduous tree]] rises above [[a public monument]], [[a bird]] sits on [[a stone wall]], and [[a church tower]] is visible in the mist.",
+   "conditions": [
+    "A woman with a green headscarf sells food in front",
+    "A bearded man is to her left",
+    "A boy in a yellow raincoat is to her right",
+    "Exactly two blue milk cans",
+    "A musician plays behind them",
+    "A vehicle is parked at the back",
+    "Morning mist",
+    "It looks like a photograph"
+   ],
+   "markers": 27,
+   "semantic_seeds": [
+    1023314438252472,
+    353647100558037
+   ]
+  }
+ ],
+ "evaluation": {
+  "contract": "2.11",
+  "experiment": "krea2-marked-phrases",
+  "purpose": "development",
+  "hierarchies": [],
+  "image_seeds": [
+   2123,
+   2124
+  ]
+ }
+}

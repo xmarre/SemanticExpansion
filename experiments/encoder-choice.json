@@ -1,0 +1,27 @@
+{
+ "categories": [1, 101, 149, 353, 446, 465, 656, 772, 776, 777, 1051, 1120, 511, 516, 539, 542, 544, 545, 547, 548, 552, 570, 575, 580],
+ "types": {
+  "simple superordinate": [446, 465, 511, 542, 547, 552, 776, 1120],
+  "attribute-constrained": [1, 353, 516, 544, 545, 548, 570, 575, 772, 777],
+  "explicit disjunction": [101, 149, 539, 580, 656, 1051]
+ },
+ "seed": 20251232,
+ "layers": [13, 17, 21, 25],
+ "layer_categories": 16,
+ "carries": 0.5,
+ "rank": 32,
+ "kind_categories": 400,
+ "seeds": 32,
+ "factors": [0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.65, 0.8, 1.0, 1.25, 1.5],
+ "levels": [0.25, 0.5],
+ "draws": 4,
+ "plain_draws": 128,
+ "hot_draws": [1.5, 2.0],
+ "answer_tokens": 12,
+ "answers": 40,
+ "listed": 12,
+ "controls": 8,
+ "heats": [1.0, 1.25, 1.5, 2.0, 3.0],
+ "committed": 0.5,
+ "rule": {"control": 0.5, "divergence_ratio": 1.25, "different": 2, "valid": 0.8}
+}

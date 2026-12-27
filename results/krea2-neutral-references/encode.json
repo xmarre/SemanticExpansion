@@ -1,0 +1,1564 @@
+{
+ "code": [
+  "56bd5d1a6f85d70ed08c251c9ccb46949789a8ed",
+  false
+ ],
+ "step": "encode",
+ "limit in minutes": 4.6,
+ "stopped": null,
+ "seconds": {
+  "stored codes loaded": 8.4,
+  "stored readings repeated": 14.0,
+  "neutral readings": 26.7,
+  "second wording": 28.3,
+  "neutral codes saved": 28.5,
+  "exact codes judged": 28.7,
+  "codes and prompts compared": 31.1,
+  "selectors judged": 40.3,
+  "end": 40.3
+ },
+ "reserved categories, not used": [
+  157,
+  454,
+  518,
+  519,
+  527,
+  530,
+  533,
+  535,
+  538,
+  541,
+  543,
+  549,
+  550,
+  556,
+  560,
+  566,
+  568,
+  571,
+  578,
+  582,
+  586,
+  589,
+  850,
+  1074,
+  1114
+ ],
+ "template": "something,",
+ "second wording": "an example,",
+ "peak allocated gb": 13.63,
+ "stored readings repeated": {
+  "names": 256,
+  "mean cosine": 0.99997,
+  "lowest": 0.99984,
+  "largest error of the rebuilt compression": 0.00039,
+  "passed": true
+ },
+ "recovery": {
+  "exact codes": {
+   "all": {
+    "near": {
+     "codes": 150,
+     "right": 0.9533,
+     "among the first five": 0.9867,
+     "clear": 0.7867,
+     "right and clear": 0.7867,
+     "median ratio": 0.599,
+     "median distance to the own kind": 0.5127,
+     "median distance to the nearest kind": 0.5127
+    },
+    "far": {
+     "codes": 150,
+     "right": 0.96,
+     "among the first five": 0.98,
+     "clear": 0.7867,
+     "right and clear": 0.7867,
+     "median ratio": 0.6149,
+     "median distance to the own kind": 0.551,
+     "median distance to the nearest kind": 0.551
+    },
+    "all": {
+     "codes": 300,
+     "right": 0.9567,
+     "among the first five": 0.9833,
+     "clear": 0.7867,
+     "right and clear": 0.7867,
+     "median ratio": 0.6078,
+     "median distance to the own kind": 0.5359,
+     "median distance to the nearest kind": 0.5359
+    },
+    "trained kinds": {
+     "codes": 33,
+     "right": 0.9394,
+     "among the first five": 0.9394,
+     "clear": 0.6667,
+     "right and clear": 0.6667,
+     "median ratio": 0.5498,
+     "median distance to the own kind": 0.4873,
+     "median distance to the nearest kind": 0.4873
+    },
+    "kinds that never trained": {
+     "codes": 267,
+     "right": 0.9588,
+     "among the first five": 0.9888,
+     "clear": 0.8015,
+     "right and clear": 0.8015,
+     "median ratio": 0.611,
+     "median distance to the own kind": 0.5381,
+     "median distance to the nearest kind": 0.5381
+    },
+    "1 tokens": {
+     "codes": 28,
+     "right": 0.8571,
+     "among the first five": 0.9286,
+     "clear": 0.6071,
+     "right and clear": 0.6071,
+     "median ratio": 0.6714,
+     "median distance to the own kind": 0.6638,
+     "median distance to the nearest kind": 0.6638
+    },
+    "2 tokens": {
+     "codes": 137,
+     "right": 0.9562,
+     "among the first five": 0.9854,
+     "clear": 0.7591,
+     "right and clear": 0.7591,
+     "median ratio": 0.6255,
+     "median distance to the own kind": 0.5536,
+     "median distance to the nearest kind": 0.5536
+    },
+    "3 tokens": {
+     "codes": 91,
+     "right": 0.967,
+     "among the first five": 0.989,
+     "clear": 0.8791,
+     "right and clear": 0.8791,
+     "median ratio": 0.5752,
+     "median distance to the own kind": 0.5053,
+     "median distance to the nearest kind": 0.5053
+    },
+    "4 tokens": {
+     "codes": 29,
+     "right": 1.0,
+     "among the first five": 1.0,
+     "clear": 0.7931,
+     "right and clear": 0.7931,
+     "median ratio": 0.5938,
+     "median distance to the own kind": 0.5112,
+     "median distance to the nearest kind": 0.5112
+    },
+    "5 or more tokens": {
+     "codes": 15,
+     "right": 1.0,
+     "among the first five": 1.0,
+     "clear": 0.8,
+     "right and clear": 0.8,
+     "median ratio": 0.4959,
+     "median distance to the own kind": 0.4412,
+     "median distance to the nearest kind": 0.4412
+    },
+    "unseen categories, trained kinds": {
+     "codes": 33,
+     "right": 0.9394,
+     "among the first five": 0.9394,
+     "clear": 0.6667,
+     "right and clear": 0.6667,
+     "median ratio": 0.5498,
+     "median distance to the own kind": 0.4873,
+     "median distance to the nearest kind": 0.4873
+    },
+    "unseen categories, kinds that never trained": {
+     "codes": 267,
+     "right": 0.9588,
+     "among the first five": 0.9888,
+     "clear": 0.8015,
+     "right and clear": 0.8015,
+     "median ratio": 0.611,
+     "median distance to the own kind": 0.5381,
+     "median distance to the nearest kind": 0.5381
+    }
+   },
+   "categories": 60
+  },
+  "every stored code of a listed kind": {
+   "train": {
+    "codes": 13845,
+    "right": 0.9629,
+    "among the first five": 0.9891,
+    "clear": 0.7927,
+    "right and clear": 0.7915,
+    "median ratio": 0.5809,
+    "median distance to the own kind": 0.4962,
+    "median distance to the nearest kind": 0.4959
+   },
+   "dev": {
+    "codes": 564,
+    "right": 0.9645,
+    "among the first five": 0.9947,
+    "clear": 0.8191,
+    "right and clear": 0.8174,
+    "median ratio": 0.5779,
+    "median distance to the own kind": 0.4858,
+    "median distance to the nearest kind": 0.4844
+   },
+   "near": {
+    "codes": 867,
+    "right": 0.9585,
+    "among the first five": 0.9839,
+    "clear": 0.7451,
+    "right and clear": 0.7439,
+    "median ratio": 0.621,
+    "median distance to the own kind": 0.5259,
+    "median distance to the nearest kind": 0.5259
+   },
+   "far": {
+    "codes": 917,
+    "right": 0.9313,
+    "among the first five": 0.9749,
+    "clear": 0.7143,
+    "right and clear": 0.7121,
+    "median ratio": 0.6373,
+    "median distance to the own kind": 0.5449,
+    "median distance to the nearest kind": 0.5439
+   },
+   "trained kinds": {
+    "codes": 12156,
+    "right": 0.9636,
+    "among the first five": 0.9891,
+    "clear": 0.7937,
+    "right and clear": 0.7924,
+    "median ratio": 0.5798,
+    "median distance to the own kind": 0.4948,
+    "median distance to the nearest kind": 0.4943
+   },
+   "kinds that never trained": {
+    "codes": 4037,
+    "right": 0.9529,
+    "among the first five": 0.9856,
+    "clear": 0.7654,
+    "right and clear": 0.7642,
+    "median ratio": 0.6024,
+    "median distance to the own kind": 0.5165,
+    "median distance to the nearest kind": 0.5161
+   },
+   "1 tokens": {
+    "codes": 1222,
+    "right": 0.8879,
+    "among the first five": 0.9607,
+    "clear": 0.6203,
+    "right and clear": 0.6137,
+    "median ratio": 0.6747,
+    "median distance to the own kind": 0.61,
+    "median distance to the nearest kind": 0.6057
+   },
+   "2 tokens": {
+    "codes": 7803,
+    "right": 0.9576,
+    "among the first five": 0.9859,
+    "clear": 0.7838,
+    "right and clear": 0.7826,
+    "median ratio": 0.5916,
+    "median distance to the own kind": 0.5131,
+    "median distance to the nearest kind": 0.513
+   },
+   "3 tokens": {
+    "codes": 4747,
+    "right": 0.9747,
+    "among the first five": 0.9937,
+    "clear": 0.8197,
+    "right and clear": 0.8193,
+    "median ratio": 0.5662,
+    "median distance to the own kind": 0.4821,
+    "median distance to the nearest kind": 0.4819
+   },
+   "4 tokens": {
+    "codes": 1741,
+    "right": 0.9822,
+    "among the first five": 0.9989,
+    "clear": 0.8173,
+    "right and clear": 0.8173,
+    "median ratio": 0.5692,
+    "median distance to the own kind": 0.4609,
+    "median distance to the nearest kind": 0.4606
+   },
+   "5 or more tokens": {
+    "codes": 680,
+    "right": 0.9794,
+    "among the first five": 0.9985,
+    "clear": 0.8088,
+    "right and clear": 0.8074,
+    "median ratio": 0.5531,
+    "median distance to the own kind": 0.4328,
+    "median distance to the nearest kind": 0.4327
+   },
+   "unseen categories, trained kinds": {
+    "codes": 213,
+    "right": 0.9671,
+    "among the first five": 0.9812,
+    "clear": 0.7559,
+    "right and clear": 0.7559,
+    "median ratio": 0.5927,
+    "median distance to the own kind": 0.5096,
+    "median distance to the nearest kind": 0.5096
+   },
+   "unseen categories, kinds that never trained": {
+    "codes": 1571,
+    "right": 0.9414,
+    "among the first five": 0.979,
+    "clear": 0.7257,
+    "right and clear": 0.7237,
+    "median ratio": 0.6339,
+    "median distance to the own kind": 0.5394,
+    "median distance to the nearest kind": 0.5388
+   }
+  }
+ },
+ "gate": {
+  "right": 0.9567,
+  "needed": 0.8,
+  "passed": true
+ },
+ "where a kind is lost": {
+  "code": 0.9567,
+  "code, without the mean of each side": 0.9567,
+  "code, without the mean shift of the other kinds of the category (control)": 0.9667,
+  "complete pooled state, one common mean": 0.9733,
+  "complete pooled state, without the mean of each side": 0.9767,
+  "mean over the tokens only": 0.99,
+  "last token only": 0.9233,
+  "wording, the same candidates": {
+   "candidates": 1756,
+   "first wording": 0.9633,
+   "second wording": 0.9833,
+   "second wording as the question to the first": 0.9977,
+   "mean angle between both wordings": 15.83
+  }
+ },
+ "codes and prompts": {
+  "kinds": 13754,
+  "kinds stored after several categories": 2102,
+  "the same kinds as candidates, code after one prompt as the question": {
+   "codes": 4541,
+   "right, codes after other prompts": 0.9892,
+   "right, neutral codes": 0.9874,
+   "right among the kinds of the own category, codes after other prompts": 0.9938,
+   "right among the kinds of the own category, neutral codes": 0.989
+  },
+  "mean angles, degrees": {
+   "same kind, other prompts": 22.15,
+   "same kind, neutral": 29.56,
+   "nearest other kind after the same prompt": 53.53,
+   "nearest other kind after other prompts": 57.18,
+   "nearest other kind, neutral": 59.43
+  },
+  "category in a code": {
+   "codes": 16193,
+   "categories": 1197,
+   "own category found from the stored code": 0.6727,
+   "from the neutral code": 0.4795,
+   "from the difference of both": 0.7006,
+   "share of the difference that the other kinds of the category forecast": 0.2065,
+   "share of the difference that is the same for all codes": 0.1667
+  },
+  "neutral codes among themselves": {
+   "angle to the nearest other kind, quantiles 0.01 0.05 0.25 0.5 0.75": [
+    21.38,
+    27.97,
+    39.16,
+    48.84,
+    56.63
+   ],
+   "share with another kind closer than": {
+    "5": 0.0,
+    "10": 0.0001,
+    "20": 0.0069,
+    "30": 0.0702
+   }
+  },
+  "closest pairs of neutral codes": [
+   [
+    "three toed sloth",
+    "two toed sloth",
+    9.75
+   ],
+   [
+    "three banded armadillo",
+    "six banded armadillo",
+    12.8
+   ],
+   [
+    "western honey bee",
+    "eastern honey bee",
+    12.9
+   ],
+   [
+    "gray tree frog",
+    "green tree frog",
+    13.32
+   ],
+   [
+    "art deco poster",
+    "art nouveau poster",
+    13.7
+   ],
+   [
+    "twelve string guitar",
+    "seven string guitar",
+    14.54
+   ],
+   [
+    "small tortoiseshell",
+    "tortoiseshell",
+    14.62
+   ],
+   [
+    "black figure pottery",
+    "red figure pottery",
+    14.69
+   ],
+   [
+    "neon tetra",
+    "black neon tetra",
+    15.47
+   ],
+   [
+    "back flip",
+    "backflip",
+    15.7
+   ],
+   [
+    "yellowfin tuna",
+    "bluefin tuna",
+    15.83
+   ],
+   [
+    "false mustache",
+    "fake mustache",
+    15.86
+   ],
+   [
+    "common spadefoot",
+    "spadefoot",
+    15.88
+   ],
+   [
+    "green anaconda",
+    "yellow anaconda",
+    16.09
+   ],
+   [
+    "red wine glass",
+    "white wine glass",
+    16.26
+   ],
+   [
+    "brown long eared bat",
+    "long eared bat",
+    16.35
+   ],
+   [
+    "pearl gourami",
+    "honey gourami",
+    16.39
+   ],
+   [
+    "short beaked echidna",
+    "long beaked echidna",
+    16.41
+   ],
+   [
+    "palla cat",
+    "pallass cat",
+    16.92
+   ],
+   [
+    "common pipistrelle",
+    "pipistrelle",
+    17.18
+   ],
+   [
+    "eastern tiger swallowtail",
+    "tiger swallowtail",
+    17.19
+   ],
+   [
+    "movie poster",
+    "film poster",
+    17.36
+   ],
+   [
+    "kissing gourami",
+    "honey gourami",
+    17.37
+   ],
+   [
+    "dwarf gourami",
+    "pearl gourami",
+    17.45
+   ],
+   [
+    "strawberry jam",
+    "raspberry jam",
+    17.45
+   ],
+   [
+    "pekin duck",
+    "peking duck",
+    17.48
+   ],
+   [
+    "little red riding hood",
+    "red riding hood",
+    17.56
+   ],
+   [
+    "softneck garlic",
+    "hardneck garlic",
+    18.12
+   ],
+   [
+    "over ear headphone",
+    "on ear headphone",
+    18.28
+   ],
+   [
+    "nine banded armadillo",
+    "three banded armadillo",
+    18.33
+   ],
+   [
+    "hot pot",
+    "hotpot",
+    18.38
+   ],
+   [
+    "yellow onion",
+    "white onion",
+    18.6
+   ],
+   [
+    "red mangrove",
+    "black mangrove",
+    18.67
+   ],
+   [
+    "gold ink",
+    "silver ink",
+    18.67
+   ],
+   [
+    "rotary phone",
+    "rotary telephone",
+    18.69
+   ],
+   [
+    "chinese pangolin",
+    "indian pangolin",
+    18.77
+   ],
+   [
+    "dodecahedron",
+    "icosahedron",
+    18.86
+   ],
+   [
+    "chocolate milkshake",
+    "strawberry milkshake",
+    18.96
+   ],
+   [
+    "notched lapel",
+    "peaked lapel",
+    19.0
+   ],
+   [
+    "figure skating",
+    "pair figure skating",
+    19.17
+   ],
+   [
+    "african elephant",
+    "african bush elephant",
+    19.2
+   ],
+   [
+    "boeuf bourguignon",
+    "beef bourguignon",
+    19.27
+   ],
+   [
+    "grey mangrove",
+    "black mangrove",
+    19.36
+   ],
+   [
+    "bottlebrush",
+    "bottle brush",
+    19.38
+   ],
+   [
+    "white rhinocero",
+    "black rhinocero",
+    19.43
+   ],
+   [
+    "king scallop",
+    "queen scallop",
+    19.81
+   ],
+   [
+    "western capercaillie",
+    "capercaillie",
+    19.86
+   ],
+   [
+    "collared peccary",
+    "white lipped peccary",
+    19.89
+   ],
+   [
+    "orange marmalade",
+    "lime marmalade",
+    19.91
+   ],
+   [
+    "octahedron",
+    "icosahedron",
+    19.95
+   ],
+   [
+    "asian elephant",
+    "african elephant",
+    20.07
+   ],
+   [
+    "blue marlin",
+    "black marlin",
+    20.13
+   ],
+   [
+    "wooden rib",
+    "metal rib",
+    20.27
+   ],
+   [
+    "white mangrove",
+    "black mangrove",
+    20.38
+   ],
+   [
+    "telephoto len",
+    "super telephoto len",
+    20.38
+   ],
+   [
+    "common clothe moth",
+    "clothe moth",
+    20.49
+   ],
+   [
+    "chacoan peccary",
+    "collared peccary",
+    20.51
+   ],
+   [
+    "wonton soup",
+    "wonton noodle soup",
+    20.56
+   ],
+   [
+    "mexican free tailed bat",
+    "free tailed bat",
+    20.62
+   ],
+   [
+    "chainmail glove",
+    "chain mail glove",
+    20.65
+   ]
+  ],
+  "training targets": {
+   "kinds": 10067,
+   "kinds with several codes": 1561,
+   "share of (category, kind) pairs whose kind has several codes": 0.2818,
+   "mean angle between two targets of one category": {
+    "stored": 64.96,
+    "neutral": 67.66
+   }
+  }
+ },
+ "categories": {
+  "train": 48,
+  "dev": 41,
+  "near": 65,
+  "far": 67
+ },
+ "arms": {
+  "present flow": {
+   "train": {
+    "listed": 0.873,
+    "listed and clear": 0.0117,
+    "clear": 0.0117,
+    "median ratio": 0.9572,
+    "distance": 0.9065,
+    "different listed kinds": 6.9583,
+    "different kinds": 8.5208,
+    "share of the most frequent kind": 0.3535,
+    "trained": 0.9785,
+    "angle to the nearest trained kind": 54.0276,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.2826,
+    "earlier judgment": {
+     "listed": 0.5007,
+     "trained": 0.873,
+     "clear": 0.0228
+    }
+   },
+   "dev": {
+    "listed": 0.1265,
+    "listed and clear": 0.0,
+    "clear": 0.0015,
+    "median ratio": 0.9754,
+    "distance": 0.9836,
+    "different listed kinds": 1.2683,
+    "different kinds": 13.0,
+    "share of the most frequent kind": 0.3293,
+    "trained": 0.891,
+    "angle to the nearest trained kind": 59.2581,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.516,
+    "earlier judgment": {
+     "listed": 0.0892,
+     "trained": 0.9489,
+     "clear": 0.0114
+    }
+   },
+   "near": {
+    "listed": 0.1404,
+    "listed and clear": 0.0,
+    "clear": 0.0014,
+    "median ratio": 0.9742,
+    "distance": 0.9846,
+    "different listed kinds": 1.3846,
+    "different kinds": 12.0923,
+    "share of the most frequent kind": 0.325,
+    "trained": 0.8572,
+    "angle to the nearest trained kind": 59.2918,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.5274,
+    "earlier judgment": {
+     "listed": 0.0904,
+     "trained": 0.9466,
+     "clear": 0.0058
+    }
+   },
+   "far": {
+    "listed": 0.0541,
+    "listed and clear": 0.0005,
+    "clear": 0.0028,
+    "median ratio": 0.9775,
+    "distance": 1.0478,
+    "different listed kinds": 0.7313,
+    "different kinds": 15.1642,
+    "share of the most frequent kind": 0.2985,
+    "trained": 0.8591,
+    "angle to the nearest trained kind": 63.5834,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.486,
+    "earlier judgment": {
+     "listed": 0.0266,
+     "trained": 0.9049,
+     "clear": 0.0056
+    }
+   }
+  },
+  "residual flow": {
+   "train": {
+    "listed": 0.8568,
+    "listed and clear": 0.0046,
+    "clear": 0.0046,
+    "median ratio": 0.9706,
+    "distance": 0.9545,
+    "different listed kinds": 6.2917,
+    "different kinds": 7.9792,
+    "share of the most frequent kind": 0.3932,
+    "trained": 0.9655,
+    "angle to the nearest trained kind": 57.1226,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.2585,
+    "earlier judgment": {
+     "listed": 0.4798,
+     "trained": 0.8535,
+     "clear": 0.0059
+    }
+   },
+   "dev": {
+    "listed": 0.4078,
+    "listed and clear": 0.0,
+    "clear": 0.0008,
+    "median ratio": 0.9809,
+    "distance": 1.0392,
+    "different listed kinds": 2.3171,
+    "different kinds": 9.3171,
+    "share of the most frequent kind": 0.4482,
+    "trained": 0.6296,
+    "angle to the nearest trained kind": 63.6034,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.3872,
+    "earlier judgment": {
+     "listed": 0.1098,
+     "trained": 0.9017,
+     "clear": 0.0008
+    }
+   },
+   "near": {
+    "listed": 0.4062,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9832,
+    "distance": 1.0424,
+    "different listed kinds": 2.6154,
+    "different kinds": 8.8308,
+    "share of the most frequent kind": 0.4183,
+    "trained": 0.5716,
+    "angle to the nearest trained kind": 63.9534,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.3365,
+    "earlier judgment": {
+     "listed": 0.125,
+     "trained": 0.8572,
+     "clear": 0.0
+    }
+   },
+   "far": {
+    "listed": 0.4426,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9837,
+    "distance": 1.0713,
+    "different listed kinds": 2.597,
+    "different kinds": 8.0896,
+    "share of the most frequent kind": 0.4655,
+    "trained": 0.4277,
+    "angle to the nearest trained kind": 66.639,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.2971,
+    "earlier judgment": {
+     "listed": 0.0854,
+     "trained": 0.6553,
+     "clear": 0.0
+    }
+   }
+  },
+  "present flow, last": {
+   "train": {
+    "listed": 0.873,
+    "listed and clear": 0.0117,
+    "clear": 0.0117,
+    "median ratio": 0.9572,
+    "distance": 0.9065,
+    "different listed kinds": 6.9583,
+    "different kinds": 8.5208,
+    "share of the most frequent kind": 0.3535,
+    "trained": 0.9785,
+    "angle to the nearest trained kind": 54.0276,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.2826,
+    "earlier judgment": {
+     "listed": 0.5007,
+     "trained": 0.873,
+     "clear": 0.0228
+    }
+   },
+   "dev": {
+    "listed": 0.1265,
+    "listed and clear": 0.0,
+    "clear": 0.0015,
+    "median ratio": 0.9754,
+    "distance": 0.9836,
+    "different listed kinds": 1.2683,
+    "different kinds": 13.0,
+    "share of the most frequent kind": 0.3293,
+    "trained": 0.891,
+    "angle to the nearest trained kind": 59.2581,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.516,
+    "earlier judgment": {
+     "listed": 0.0892,
+     "trained": 0.9489,
+     "clear": 0.0114
+    }
+   },
+   "near": {
+    "listed": 0.1404,
+    "listed and clear": 0.0,
+    "clear": 0.0014,
+    "median ratio": 0.9742,
+    "distance": 0.9846,
+    "different listed kinds": 1.3846,
+    "different kinds": 12.0923,
+    "share of the most frequent kind": 0.325,
+    "trained": 0.8572,
+    "angle to the nearest trained kind": 59.2918,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.5274,
+    "earlier judgment": {
+     "listed": 0.0904,
+     "trained": 0.9466,
+     "clear": 0.0058
+    }
+   },
+   "far": {
+    "listed": 0.0541,
+    "listed and clear": 0.0005,
+    "clear": 0.0028,
+    "median ratio": 0.9775,
+    "distance": 1.0478,
+    "different listed kinds": 0.7313,
+    "different kinds": 15.1642,
+    "share of the most frequent kind": 0.2985,
+    "trained": 0.8591,
+    "angle to the nearest trained kind": 63.5834,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.486,
+    "earlier judgment": {
+     "listed": 0.0266,
+     "trained": 0.9049,
+     "clear": 0.0056
+    }
+   }
+  },
+  "residual flow, last": {
+   "train": {
+    "listed": 0.8574,
+    "listed and clear": 0.0046,
+    "clear": 0.0046,
+    "median ratio": 0.9696,
+    "distance": 0.9501,
+    "different listed kinds": 6.4792,
+    "different kinds": 8.1875,
+    "share of the most frequent kind": 0.3802,
+    "trained": 0.9674,
+    "angle to the nearest trained kind": 56.8366,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.2565,
+    "earlier judgment": {
+     "listed": 0.4772,
+     "trained": 0.8568,
+     "clear": 0.0065
+    }
+   },
+   "dev": {
+    "listed": 0.4078,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9804,
+    "distance": 1.0355,
+    "different listed kinds": 2.2683,
+    "different kinds": 9.0244,
+    "share of the most frequent kind": 0.4558,
+    "trained": 0.6258,
+    "angle to the nearest trained kind": 63.3608,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.3841,
+    "earlier judgment": {
+     "listed": 0.109,
+     "trained": 0.9032,
+     "clear": 0.0008
+    }
+   },
+   "near": {
+    "listed": 0.4087,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9824,
+    "distance": 1.0375,
+    "different listed kinds": 2.5385,
+    "different kinds": 8.6769,
+    "share of the most frequent kind": 0.4332,
+    "trained": 0.574,
+    "angle to the nearest trained kind": 63.6695,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.3399,
+    "earlier judgment": {
+     "listed": 0.1221,
+     "trained": 0.8582,
+     "clear": 0.0
+    }
+   },
+   "far": {
+    "listed": 0.445,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9836,
+    "distance": 1.0677,
+    "different listed kinds": 2.6418,
+    "different kinds": 8.0448,
+    "share of the most frequent kind": 0.4692,
+    "trained": 0.4254,
+    "angle to the nearest trained kind": 66.4301,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.2971,
+    "earlier judgment": {
+     "listed": 0.0872,
+     "trained": 0.6553,
+     "clear": 0.0
+    }
+   }
+  },
+  "present flow, strength 0.5": {
+   "train": {
+    "listed": 0.765,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9671,
+    "distance": 0.8609,
+    "different listed kinds": 4.3125,
+    "different kinds": 5.6875,
+    "share of the most frequent kind": 0.5319,
+    "trained": 0.9688,
+    "angle to the nearest trained kind": 51.0792,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.2624,
+    "earlier judgment": {
+     "listed": 0.4434,
+     "trained": 0.8724,
+     "clear": 0.0085
+    }
+   },
+   "dev": {
+    "listed": 0.2515,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9718,
+    "distance": 0.8899,
+    "different listed kinds": 1.4146,
+    "different kinds": 6.4146,
+    "share of the most frequent kind": 0.5503,
+    "trained": 0.7561,
+    "angle to the nearest trained kind": 53.5936,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.4024,
+    "earlier judgment": {
+     "listed": 0.0861,
+     "trained": 0.9177,
+     "clear": 0.0008
+    }
+   },
+   "near": {
+    "listed": 0.3764,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9726,
+    "distance": 0.8863,
+    "different listed kinds": 1.6154,
+    "different kinds": 5.3077,
+    "share of the most frequent kind": 0.574,
+    "trained": 0.6255,
+    "angle to the nearest trained kind": 53.5244,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.3885,
+    "earlier judgment": {
+     "listed": 0.1303,
+     "trained": 0.8822,
+     "clear": 0.0014
+    }
+   },
+   "far": {
+    "listed": 0.3358,
+    "listed and clear": 0.0,
+    "clear": 0.0005,
+    "median ratio": 0.9749,
+    "distance": 0.9484,
+    "different listed kinds": 1.4925,
+    "different kinds": 5.6866,
+    "share of the most frequent kind": 0.5947,
+    "trained": 0.5583,
+    "angle to the nearest trained kind": 58.1004,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.3307,
+    "earlier judgment": {
+     "listed": 0.0686,
+     "trained": 0.8251,
+     "clear": 0.0009
+    }
+   }
+  },
+  "present flow, strength 1.5": {
+   "train": {
+    "listed": 0.8809,
+    "listed and clear": 0.0111,
+    "clear": 0.0111,
+    "median ratio": 0.9607,
+    "distance": 0.9983,
+    "different listed kinds": 7.6458,
+    "different kinds": 9.5833,
+    "share of the most frequent kind": 0.3021,
+    "trained": 0.974,
+    "angle to the nearest trained kind": 60.0324,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.2982,
+    "earlier judgment": {
+     "listed": 0.472,
+     "trained": 0.8548,
+     "clear": 0.0104
+    }
+   },
+   "dev": {
+    "listed": 0.0899,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9787,
+    "distance": 1.073,
+    "different listed kinds": 0.8537,
+    "different kinds": 17.0,
+    "share of the most frequent kind": 0.2317,
+    "trained": 0.8994,
+    "angle to the nearest trained kind": 65.1653,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.5564,
+    "earlier judgment": {
+     "listed": 0.0831,
+     "trained": 0.9284,
+     "clear": 0.0069
+    }
+   },
+   "near": {
+    "listed": 0.0856,
+    "listed and clear": 0.0,
+    "clear": 0.0005,
+    "median ratio": 0.9798,
+    "distance": 1.0787,
+    "different listed kinds": 0.9231,
+    "different kinds": 15.8,
+    "share of the most frequent kind": 0.2553,
+    "trained": 0.8913,
+    "angle to the nearest trained kind": 65.5029,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.5399,
+    "earlier judgment": {
+     "listed": 0.0736,
+     "trained": 0.9452,
+     "clear": 0.0014
+    }
+   },
+   "far": {
+    "listed": 0.0159,
+    "listed and clear": 0.0005,
+    "clear": 0.0005,
+    "median ratio": 0.9817,
+    "distance": 1.1206,
+    "different listed kinds": 0.2985,
+    "different kinds": 19.1493,
+    "share of the most frequent kind": 0.2155,
+    "trained": 0.8876,
+    "angle to the nearest trained kind": 68.4181,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.507,
+    "earlier judgment": {
+     "listed": 0.0173,
+     "trained": 0.8913,
+     "clear": 0.0033
+    }
+   }
+  },
+  "residual flow, strength 0.5": {
+   "train": {
+    "listed": 0.75,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9705,
+    "distance": 0.8794,
+    "different listed kinds": 3.3333,
+    "different kinds": 4.6875,
+    "share of the most frequent kind": 0.6055,
+    "trained": 0.9499,
+    "angle to the nearest trained kind": 52.2634,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.2285,
+    "earlier judgment": {
+     "listed": 0.4427,
+     "trained": 0.875,
+     "clear": 0.0026
+    }
+   },
+   "dev": {
+    "listed": 0.5168,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9708,
+    "distance": 0.9211,
+    "different listed kinds": 1.1707,
+    "different kinds": 3.3659,
+    "share of the most frequent kind": 0.7409,
+    "trained": 0.5412,
+    "angle to the nearest trained kind": 56.4493,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.2995,
+    "earlier judgment": {
+     "listed": 0.1105,
+     "trained": 0.862,
+     "clear": 0.0
+    }
+   },
+   "near": {
+    "listed": 0.5332,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9751,
+    "distance": 0.9242,
+    "different listed kinds": 1.6615,
+    "different kinds": 3.6,
+    "share of the most frequent kind": 0.7154,
+    "trained": 0.4615,
+    "angle to the nearest trained kind": 56.8891,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.2812,
+    "earlier judgment": {
+     "listed": 0.1649,
+     "trained": 0.8101,
+     "clear": 0.0
+    }
+   },
+   "far": {
+    "listed": 0.5382,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9764,
+    "distance": 0.9687,
+    "different listed kinds": 1.403,
+    "different kinds": 3.1343,
+    "share of the most frequent kind": 0.7253,
+    "trained": 0.3643,
+    "angle to the nearest trained kind": 60.9399,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.2467,
+    "earlier judgment": {
+     "listed": 0.1115,
+     "trained": 0.5914,
+     "clear": 0.0
+    }
+   }
+  },
+  "residual flow, strength 1.5": {
+   "train": {
+    "listed": 0.8561,
+    "listed and clear": 0.0033,
+    "clear": 0.0033,
+    "median ratio": 0.9732,
+    "distance": 1.0526,
+    "different listed kinds": 7.2708,
+    "different kinds": 10.1042,
+    "share of the most frequent kind": 0.3138,
+    "trained": 0.9544,
+    "angle to the nearest trained kind": 63.6449,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.2754,
+    "earlier judgment": {
+     "listed": 0.4518,
+     "trained": 0.8327,
+     "clear": 0.002
+    }
+   },
+   "dev": {
+    "listed": 0.2355,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9859,
+    "distance": 1.1399,
+    "different listed kinds": 2.4634,
+    "different kinds": 17.1707,
+    "share of the most frequent kind": 0.2713,
+    "trained": 0.7363,
+    "angle to the nearest trained kind": 69.9734,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.4062,
+    "earlier judgment": {
+     "listed": 0.0953,
+     "trained": 0.8918,
+     "clear": 0.0
+    }
+   },
+   "near": {
+    "listed": 0.2346,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9873,
+    "distance": 1.1433,
+    "different listed kinds": 2.6923,
+    "different kinds": 16.2154,
+    "share of the most frequent kind": 0.2687,
+    "trained": 0.701,
+    "angle to the nearest trained kind": 70.2581,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.3966,
+    "earlier judgment": {
+     "listed": 0.0808,
+     "trained": 0.8625,
+     "clear": 0.0
+    }
+   },
+   "far": {
+    "listed": 0.2365,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9895,
+    "distance": 1.1606,
+    "different listed kinds": 2.7164,
+    "different kinds": 17.209,
+    "share of the most frequent kind": 0.2724,
+    "trained": 0.5751,
+    "angle to the nearest trained kind": 71.8026,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.3559,
+    "earlier judgment": {
+     "listed": 0.0527,
+     "trained": 0.694,
+     "clear": 0.0
+    }
+   }
+  },
+  "random residual of the same angle": {
+   "train": {
+    "listed": 0.1986,
+    "listed and clear": 0.0007,
+    "clear": 0.0026,
+    "median ratio": 0.9656,
+    "distance": 1.0785,
+    "different listed kinds": 2.4583,
+    "different kinds": 23.9167,
+    "share of the most frequent kind": 0.1621,
+    "trained": 0.9219,
+    "angle to the nearest trained kind": 65.4078,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.5931,
+    "earlier judgment": {
+     "listed": 0.1211,
+     "trained": 0.9375,
+     "clear": 0.0078
+    }
+   },
+   "dev": {
+    "listed": 0.2973,
+    "listed and clear": 0.0,
+    "clear": 0.0008,
+    "median ratio": 0.9825,
+    "distance": 1.0525,
+    "different listed kinds": 2.7073,
+    "different kinds": 16.1463,
+    "share of the most frequent kind": 0.3216,
+    "trained": 0.6684,
+    "angle to the nearest trained kind": 64.1587,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.4139,
+    "earlier judgment": {
+     "listed": 0.0671,
+     "trained": 0.8803,
+     "clear": 0.0038
+    }
+   },
+   "near": {
+    "listed": 0.3923,
+    "listed and clear": 0.0,
+    "clear": 0.001,
+    "median ratio": 0.9841,
+    "distance": 1.0545,
+    "different listed kinds": 3.1077,
+    "different kinds": 14.5077,
+    "share of the most frequent kind": 0.3534,
+    "trained": 0.5707,
+    "angle to the nearest trained kind": 64.6647,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.3587,
+    "earlier judgment": {
+     "listed": 0.1091,
+     "trained": 0.8438,
+     "clear": 0.0043
+    }
+   },
+   "far": {
+    "listed": 0.3848,
+    "listed and clear": 0.0,
+    "clear": 0.0009,
+    "median ratio": 0.9809,
+    "distance": 1.0682,
+    "different listed kinds": 2.5075,
+    "different kinds": 14.0746,
+    "share of the most frequent kind": 0.3787,
+    "trained": 0.5005,
+    "angle to the nearest trained kind": 66.2131,
+    "answers": 32.0,
+    "same kind as in the earlier judgment": 0.3596,
+    "earlier judgment": {
+     "listed": 0.0518,
+     "trained": 0.7099,
+     "clear": 0.0019
+    }
+   }
+  },
+  "linear map alone": {
+   "train": {
+    "listed": 0.5417,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9779,
+    "distance": 0.9066,
+    "different listed kinds": 0.5417,
+    "different kinds": 1.0,
+    "share of the most frequent kind": 1.0,
+    "trained": 0.8333,
+    "angle to the nearest trained kind": 54.1075,
+    "answers": 1.0,
+    "same kind as in the earlier judgment": 0.1875,
+    "earlier judgment": {
+     "listed": 0.3125,
+     "trained": 0.875,
+     "clear": 0.0
+    }
+   },
+   "dev": {
+    "listed": 0.4634,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9717,
+    "distance": 0.8798,
+    "different listed kinds": 0.4634,
+    "different kinds": 1.0,
+    "share of the most frequent kind": 1.0,
+    "trained": 0.6098,
+    "angle to the nearest trained kind": 53.7236,
+    "answers": 1.0,
+    "same kind as in the earlier judgment": 0.2683,
+    "earlier judgment": {
+     "listed": 0.0976,
+     "trained": 0.8537,
+     "clear": 0.0
+    }
+   },
+   "near": {
+    "listed": 0.6154,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9715,
+    "distance": 0.8787,
+    "different listed kinds": 0.6154,
+    "different kinds": 1.0,
+    "share of the most frequent kind": 1.0,
+    "trained": 0.4,
+    "angle to the nearest trained kind": 54.3451,
+    "answers": 1.0,
+    "same kind as in the earlier judgment": 0.2308,
+    "earlier judgment": {
+     "listed": 0.1846,
+     "trained": 0.7538,
+     "clear": 0.0
+    }
+   },
+   "far": {
+    "listed": 0.597,
+    "listed and clear": 0.0,
+    "clear": 0.0,
+    "median ratio": 0.9721,
+    "distance": 0.9288,
+    "different listed kinds": 0.597,
+    "different kinds": 1.0,
+    "share of the most frequent kind": 1.0,
+    "trained": 0.3433,
+    "angle to the nearest trained kind": 58.8519,
+    "answers": 1.0,
+    "same kind as in the earlier judgment": 0.2687,
+    "earlier judgment": {
+     "listed": 0.1343,
+     "trained": 0.5672,
+     "clear": 0.0
+    }
+   }
+  },
+  "exact codes": {
+   "train": {
+    "listed": 0.9694,
+    "listed and clear": 0.7392,
+    "clear": 0.7392,
+    "median ratio": 0.5991,
+    "distance": 0.528,
+    "different listed kinds": 12.6667,
+    "different kinds": 13.0833,
+    "share of the most frequent kind": 0.0988,
+    "trained": 0.8464,
+    "angle to the nearest trained kind": 34.187,
+    "answers": 13.4375,
+    "same kind as in the earlier judgment": 0.3147,
+    "earlier judgment": {
+     "listed": 0.4202,
+     "trained": 0.7767,
+     "clear": 0.3504
+    }
+   },
+   "dev": {
+    "listed": 0.9818,
+    "listed and clear": 0.8133,
+    "clear": 0.8158,
+    "median ratio": 0.5751,
+    "distance": 0.5214,
+    "different listed kinds": 13.2683,
+    "different kinds": 13.5122,
+    "share of the most frequent kind": 0.0863,
+    "trained": 0.1817,
+    "angle to the nearest trained kind": 53.2983,
+    "answers": 13.7561,
+    "same kind as in the earlier judgment": 0.2145,
+    "earlier judgment": {
+     "listed": 0.2677,
+     "trained": 0.7837,
+     "clear": 0.2145
+    }
+   },
+   "near": {
+    "listed": 0.983,
+    "listed and clear": 0.741,
+    "clear": 0.7425,
+    "median ratio": 0.6126,
+    "distance": 0.5563,
+    "different listed kinds": 12.7846,
+    "different kinds": 13.0154,
+    "share of the most frequent kind": 0.0992,
+    "trained": 0.1522,
+    "angle to the nearest trained kind": 54.6437,
+    "answers": 13.3385,
+    "same kind as in the earlier judgment": 0.1961,
+    "earlier judgment": {
+     "listed": 0.2907,
+     "trained": 0.7151,
+     "clear": 0.2203
+    }
+   },
+   "far": {
+    "listed": 0.9808,
+    "listed and clear": 0.7119,
+    "clear": 0.7119,
+    "median ratio": 0.6361,
+    "distance": 0.5808,
+    "different listed kinds": 12.7463,
+    "different kinds": 12.9851,
+    "share of the most frequent kind": 0.1154,
+    "trained": 0.1017,
+    "angle to the nearest trained kind": 58.2964,
+    "answers": 13.6866,
+    "same kind as in the earlier judgment": 0.1429,
+    "earlier judgment": {
+     "listed": 0.1843,
+     "trained": 0.5027,
+     "clear": 0.1527
+    }
+   }
+  }
+ },
+ "earlier answers repeated": [
+  4752,
+  4752
+ ],
+ "references": {
+  "trained": 0.7319,
+  "stored after several categories": 0.1528
+ }
+}

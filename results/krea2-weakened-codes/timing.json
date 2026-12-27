@@ -1,0 +1,17 @@
+{
+ "loaded": 20.2,
+ "states ready": 20.6,
+ "paths compared": 64.1,
+ "images: 5 of 36, 1.7 min in total": 99.1,
+ "images: 7 of 36, 1.9 min in total": 111.5,
+ "images: 9 of 36, 2.1 min in total": 124.0,
+ "images: 14 of 36, 2.6 min in total": 154.9,
+ "images: 16 of 36, 2.8 min in total": 167.3,
+ "images: 18 of 36, 3.0 min in total": 179.9,
+ "images: 23 of 36, 3.5 min in total": 211.6,
+ "images: 25 of 36, 3.7 min in total": 223.9,
+ "images: 27 of 36, 3.9 min in total": 236.6,
+ "images: 32 of 36, 4.5 min in total": 268.3,
+ "stopped after 32 of 36 images: the time limit is near": 268.3,
+ "done: 32 images": 268.3
+}

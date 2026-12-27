@@ -1,0 +1,100 @@
+866 a skin condition: acne | blister | kelvin | freckles
+545 a traditional mask: ngoni | oni mask | indy grab | african tribal mask | macuahuitl | mudstone | gramophone | kea
+388 some smoke: pile driver | wildfire haze | streamer | trail mix
+725 a chili pepper: haboob | red delicious | habotai | sumac | piri piri | currant tomato | sambal oelek
+932 a photography prop or support: light box | weighted blanket | floral tape | ganymede | microphone stand | sleeve board | music stand | retro runner
+532 a heraldic animal: minotaur | hindu priest | double-headed eagle | griffin | kirin | lion's head | phoenix | azure dragon
+460 a norse mythology figure: fenrir | figure-eight knot | artemis | ugly duckling | felucca | theseus
+366 a kind of timber: bark | scaffolding | douglas fir | beech
+459 an egyptian god: aphrodite | mary jane | hera | thoth | godwit | nyckelharpa | poseidon
+564 a bee product: western honey bee | manuka honey | digestive biscuit | brandy snifter | honey | creamed honey | rusty patched bumblebee
+147 an african dish: sou'wester | cezve | injera | waakye
+39 a harmless snake: king cobra | gaboon viper | corned beef | common european adder | rat tail cactus | smooth green snake
+1008 a ceiling or wall treatment: vaulted ceiling | popcorn | hanging basket | wallaby
+558 an internal organ: hypothalamus | cerebellum | oviraptor | organ pipe | gluteus maximus | hippocampus | brain | heart monitor
+1161 an italian dessert: biscuit joint | espresso cup | affogato | affenpinscher
+35 a running bird: swift fox | collared dove | migratory locust | indian runner duck | takahe | canada goose | maggot | peregrine falcon
+521 a juggling or balancing prop: medicine ball | uncial | poi | stunt performer | revolving platform | cake topper figure | unicycle | aerial hoop
+887 a glacial landform: cirque | tarnish | polynesian | erratic boulder
+102 a seaweed: marine iguana | kombu | algae scraper | tide pool
+23 a tundra animal: migratory locust | collared lemming | ptarmigan | snowy owl
+1064 a leisure or motor boat: center console boat | dhow | rowboat | lobster boat | dock | motor grader | airboat | patrol boat
+149 a german or austrian dish: chicken paprikash | stamppot | pretzel | stuff sack | golabki | boilermaker | frazil ice | moussaka
+590 a makeup tool: lip plate | kabuto | curling iron | makeup remover | straight razor | beauty sponge | tint brush
+1116 a currency of the past: twelve-string guitar | roman denarius | exchange student | doubanjiang
+522 an aerial or acrobatic apparatus: tightrope | high bar | loop station | stuff sack | balance beam | uneven bars | floor exercise | high wire
+1057 a car repair tool: bumper sticker | wire cutter | grease pencil | crimping pliers | steering wheel controller | wire stripper | slip-joint pliers | brake bleeder
+203 a serving dish: rectangular frame | oval frame | square bale | gravy boat
+1001 a temporary shelter: emergency foil blanket | dropped ceiling | storm cellar | canvas
+536 an emblem: white flag | shield bug | herald | silver star | kite shield | military insignia | state coach | baron's coronet
+606 a small wild feline: kitten heel | canada lynx | young girl old woman | kitten
+1111 a wartime object: propaganda leaflet | explosive sign | debris hut | artilleryman
+797 a military hat: beret | bertha collar | wedge pillow | combat helmet | peaked cap | flat cap | forage cap
+262 a necklace: belcher chain | pendant light | bib necklace | ball chain | figaro chain | link bracelet | friendship bracelet
+528 a chemical element: mercury | homing pigeon | coloratura | noble pen shell | carbon | turquoise | argon | malbec
+372 a polymer: hydroelectric dam | epoxy resin | powder coating | duralumin | linear dune | nitinol | pvc | memory wire
+988 an african musical instrument: sgian-dubh | djembe | talking drum | mbira
+574 a kind of book: cookbook | self-help book | romance novel | bible | pop-up book | picture book
+656 a tuna or mackerel: atlantic mackerel | tuna salad | skip | chub mackerel | atlantic herring
+1082 a blacksmith's tool: hammerhead | grafting knife | forge | tack hammer | backing hammer | toothed chisel | coal rake | cobbler's hammer
+561 a medical specialty or doctor: assembly line worker | kidney dish | lighting designer | imam | cardioid | pod machine | orthopedic surgeon | botanist
+531 a chemistry demonstration: foucault pendulum | juggling ball | chemical peel | osmanthus jelly | calorimetry | heliograph | flame color test | acid rain
+512 a folk dance: mexican redknee | bossa nova | zapfino | hora | bammy | paso doble | kizomba | pavane
+679 a coral species: flame angelfish | mushroom coral | feather star | softshell jacket | leafy scorpionfish | brainstem | sheep sea slug
+591 a makeup look: kohl | lipstick | geisha makeup | charcoal drawing | rosin | coolibah | bridal bouquet | airbrush
+895 a lightning or electrical phenomenon: forked lightning | stroopwafel | bolt-action rifle
+210 a food container: washtub | lunch box | microraptor | takeout box | rectangular frame
+576 a writing system: carolingian minuscule | cipher disk | papyrus scroll | insular script | alphorn | cuneiform | murex
+1051 a wheel or rim: tire swing | spoked wheel | bedroom slipper | chain sprocket | unicycle | aileron | bicycle u-lock | hubcap
+804 a women's shoe: slingback | sole meuniere | minimalist poster | high striker
+577 a part of a book: book | address book | comic book | title page | upside-down jellyfish | magazine cover | dictionary | passage tomb
+367 an engineered board or veneer: luxury resort | birch | oriented strand board | plywood
+280 a screwdriver or wrench: pipe wrench | cable cutter | pipe cutter | twisting wrench | combination lock | strap wrench | crescent and star | slicker
+329 a computer: laptop bag | workstation | netbook
+187 a whisky or brandy: proofing basket | amaretto | malted milk | calvados | sherwani | marsala
+450 a water structure: houri | cistern | aqueduct | reservoir
+903 a horned or armored dinosaur: hornbill | st john's wort | stoa | pachyrhinosaurus
+1180 an animal shelter or enclosure: aviary | cage trap | rabbit hutch | aquarium | fosteriana | storm cellar | grisaille | kennel
+135 a french dish: flammkuchen | bouillabaisse | profiterole | dauphinoise | gratin dauphinois | grilled cheese | helping hands | chicken paprikash
+782 a vinegar or acid seasoning: product photography | vatapa | harissa | dijon mustard | cider press | whole grain mustard | soy sauce | raspberry vinegar
+1016 a railway structure: station wagon | tunnel tent | railroad switch | buffer stop
+581 a book cover finish: cover-up dress | embden goose | vellum | tin ceiling | flip book | foil sheets | checkerboard tile | quarter leather binding
+881 a metamorphic rock: goulash soup | schist | slate board | hornfels
+919 a punctuation mark or character: quotation mark | percent sign | ellipsoid | semicircle
+79 a seashell: congee | conical roof | abalone shell
+771 a bread roll or bun: pretzel roll | steamed bun | fraisier
+751 a pakistani or bengali dish: rasgulla | mi quang | pakol | coursing
+1101 a surveyor's or sailor's instrument: surveyor's wheel | theodolite | the sickener | torpedo bomber
+544 a protective face covering: surgical mask | safety goggles | surgical robot | beekeeper's veil | rosin | asbestos sign | fire blanket
+525 a piece of lab equipment: dial indicator | spectrometer | burek | magnetic stirrer | seismograph | pipa
+921 a map type: satellite phone | topographic map | gps satellite | tourist train
+122 a flatbread: naan | empanada | noose | arepa | focaccia | rotella | panini | kofta
+948 a halloween item: jack-in-the-pulpit | barrage balloon | buttercream rose | jack-o'-lantern | sterile drape | illuminated manuscript | fake mustache | skeleton costume
+534 a heraldic tincture: azure dragon | red cross flag | rosin | argentinosaurus | arrabbiata | counter-ermine | griffin segreant
+511 a ballroom dance: salsa verde | trance | foal | foxtail millet | minuet | paso doble | waltz
+569 a piece of firefighting equipment: sprinkler head | foam extinguisher | oxygen tank | bilge pump | grease gun | fire hose | rescue diver | firefly
+573 a bookbinding style: blind stamping | bindings | letterpress | hand proofing press | spiral binding | uintatherium | movement holder | trade wind
+301 a pump or compressor: centrifugal pump | pneumococcus | unity candle | hydraulic ram
+776 a ham: coppa | delphinium | canadian eskimo dog | prosciutto | black forest ham | saltbush | biltong | york ham
+523 a comic performer: superhero cape | pierrot | violinist | stand mixer | opera singer | stand-up comedian | mimeograph
+412 a food worker: entrenching tool | miner | mascot suit | waiter
+766 an ice cream flavor: single-board computer | brandy snifter | rocky road | chocolatier
+524 a piece of laboratory glassware: swing-top bottle | evaporated milk | spray bottle | burek | teapot | hip flask | separatory funnel | belemnite
+803 a men's formal accessory: cuff | bolo tie | regimental tie | sterling silver | suspenders | tie-dye | clip-on tie | bow tie
+721 a lettuce or salad leaf: lovage | arugula | butter pecan | brussels sprouts | endler's livebearer | mache | kale
+592 a nail style: phone case | ducktail beard | acrylic nails | manicure | norway maple | handlebar mustache
+241 a shoe: sneer | derby
+559 a tooth problem: blister | dislocated shoulder | toothed chisel | gum recession | decoupage | broken arm | absinthe spoon | torn ligament
+868 a bacterium: streptococcus | bacchus | mylonite | anthrax bacillus
+984 a bowed string instrument: fenghuang | violin mantis | cel animation | double bass
+548 a cave formation: pinnacle | soda straw | ventifact | cave bear skull | limestone cave | salt crystal | cave bear
+112 a legume: lentil | kidney dish | pea soup | pistachio | leg-of-mutton | chickpea
+346 a blunt weapon: tom collins | butcher block | quarterstaff | axe kick
+526 a lab tool: measuring cup | nitinol | piped border | pipistrelle | spatula | spectrometer | stitching awl | sliding bevel
+816 a wool or warm fabric: wool felt | swedish meatballs | polar fleece | felt
+41 a turtle: terrazzo | galapagos tortoise | loggerhead | painted fresco
+584 a type of stage: theater in the round | studio headphones | revolving stage | wakeboarding | bossa nova | operating room | milk paint | stage curtain
+78 a shelter for farm animals: pony car | tool hut | sheepfold | chicken coop | beach hut | livestock ship | garden shed | livestock trailer
+131 a japanese sweet: sukuma wiki | partisan | taiyaki | senegal parrot
+446 a burial place: pyramid | cave painting | crypt | burying beetle | dolmen | mausoleum | obelisk
+1220 a rainwear or beachwear item: ponzu | water shoes | swimsuit

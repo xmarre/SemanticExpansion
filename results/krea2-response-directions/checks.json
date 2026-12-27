@@ -1,0 +1,26 @@
+{
+ "copies count as exact": true,
+ "seconds of one pass": 0.613,
+ "categories": {
+  "plants": {
+   "text rows": 8,
+   "category rows": 3,
+   "effective weight of each half": 0.500871,
+   "padding removed": 0.008735,
+   "mask of zeros, other attention kernel": 0.009381,
+   "copies with split weight, against the mask of zeros": 0.009348,
+   "copies with split weight, against the unmodified model": 0.010742,
+   "copies without the split, against the mask of zeros": 0.103859
+  },
+  "hat": {
+   "text rows": 8,
+   "category rows": 3,
+   "effective weight of each half": 0.500871,
+   "padding removed": 0.014206,
+   "mask of zeros, other attention kernel": 0.011898,
+   "copies with split weight, against the mask of zeros": 0.014588,
+   "copies with split weight, against the unmodified model": 0.010434,
+   "copies without the split, against the mask of zeros": 0.096973
+  }
+ }
+}

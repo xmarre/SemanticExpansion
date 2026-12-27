@@ -1,0 +1,123 @@
+{
+ "evaluation": {
+  "contract": "2.7",
+  "experiment": "krea2-semantic-slots",
+  "purpose": "development",
+  "hierarchies": [],
+  "image_seeds": [
+   2111
+  ]
+ },
+ "seed": 2111,
+ "codes": [
+  0,
+  1,
+  2
+ ],
+ "categories": {
+  "39": {
+   "domain": "living things",
+   "split": "near",
+   "prompt": "a harmless snake",
+   "exact": [
+    "corn snake",
+    "milk snake"
+   ],
+   "after the reader": [
+    "common krait",
+    "common krait",
+    "green mamba"
+   ],
+   "before the reader": [
+    "death adder",
+    "common european adder",
+    "common european adder"
+   ],
+   "neighbors": [
+    "common krait",
+    "green mamba"
+   ]
+  },
+  "1058": {
+   "domain": "tools and machines",
+   "split": "near",
+   "prompt": "a tractor or field vehicle",
+   "exact": [
+    "hay loader",
+    "grain truck"
+   ],
+   "after the reader": [
+    "hay rake",
+    "seed drill",
+    "disc harrow"
+   ],
+   "before the reader": [
+    "disc harrow",
+    "motor grader",
+    "moldboard plow"
+   ],
+   "neighbors": [
+    "hay rake",
+    "seed drill",
+    "disc harrow"
+   ]
+  },
+  "542": {
+   "domain": "culture and buildings",
+   "split": "far",
+   "prompt": "a puppet",
+   "exact": [
+    "muppet",
+    "bunraku doll"
+   ],
+   "after the reader": [
+    "paper doll",
+    "porcelain doll",
+    "porcelain doll"
+   ],
+   "before the reader": [
+    "paper doll",
+    "porcelain doll",
+    "porcelain doll"
+   ],
+   "neighbors": [
+    "paper doll",
+    "porcelain doll"
+   ]
+  },
+  "565": {
+   "domain": "natural structures",
+   "split": "far",
+   "prompt": "a bee dwelling",
+   "exact": [
+    "flow hive",
+    "bumblebee box"
+   ],
+   "after the reader": [
+    "wool carder bee",
+    "western honey bee",
+    "common carder bee"
+   ],
+   "before the reader": [
+    "wool carder bee",
+    "western honey bee",
+    "wool carder bee"
+   ],
+   "neighbors": [
+    "wool carder bee",
+    "western honey bee",
+    "common carder bee"
+   ]
+  }
+ },
+ "shown": {
+  "39.exact-0": true,
+  "39.exact-1": true,
+  "1058.exact-0": true,
+  "1058.exact-1": false,
+  "542.exact-0": true,
+  "542.exact-1": true,
+  "565.exact-0": false,
+  "565.exact-1": true
+ }
+}

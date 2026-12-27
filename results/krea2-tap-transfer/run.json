@@ -1,0 +1,266 @@
+{
+ "run_id": "krea2-tap-transfer.turbo",
+ "code_commit": "40acd38d1c5675b3afd35a9e05d38af265cf622e",
+ "started": "2026-12-24T12:53:48Z",
+ "ended": "2026-12-24T12:58:53Z",
+ "exit_code": 0,
+ "process_seconds": {
+  "models_loaded": 56.4,
+  "states_done": 88.1,
+  "images_done": 294.1,
+  "process": 305
+ },
+ "batch_seconds": {
+  "median": 24.69,
+  "min": 23.94,
+  "max": 26.98
+ },
+ "peak_allocated_gb": 52.04,
+ "whole_card_peak_mib": 61530,
+ "whole_card_before_mib": 1960,
+ "model": {
+  "transformer": {
+   "file": "krea2_turbo_bf16.safetensors",
+   "sha256": "78bbf8f4165eda19cea3cb06c78089221932a39e2eed8af9da741f942c47ffb3"
+  },
+  "text_encoder": {
+   "file": "qwen3vl_4b_fp8_scaled.safetensors",
+   "sha256": "54bd5144df0bbc25dd6ccadfcb826b521445a1b06ae5a42570bdd2974ca87094",
+   "compute": "bfloat16"
+  },
+  "vae": {
+   "file": "qwen_image_vae.safetensors",
+   "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f"
+  }
+ },
+ "sampling": {
+  "sampler": "euler",
+  "steps": 8,
+  "guidance": 0.0,
+  "mu": 1.15,
+  "width": 1024,
+  "height": 1024,
+  "sigmas": [
+   1.0,
+   0.9567237496376038,
+   0.9045307636260986,
+   0.8403487801551819,
+   0.7595109343528748,
+   0.6545668244361877,
+   0.5128440856933594,
+   0.31090104579925537,
+   0.0
+  ]
+ },
+ "runtime": {
+  "torch": "2.16.0+cu132",
+  "diffusers": "0.43.0",
+  "transformers": "5.27.1",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "driver": "621.40",
+  "noise_device": "cpu"
+ },
+ "blind_archive_sha256": "81ab9273cd3fda6ce74095ec4fcdaf92c7f9f49c46e729df0f68e845d42c6cd5",
+ "key_sha256": "bca20b512fe52e3aa332afc1c010fde3340f677239f466850982f7432f428cd8",
+ "seeds": [
+  2104,
+  2105,
+  2106,
+  2107
+ ],
+ "images": [
+  {
+   "file": "img000.png",
+   "prompt_id": "cacao.early",
+   "seed": 2104,
+   "sha256": "bbe34ed4aa724195649c1c93eac37de3e9874c6c802c305a5fac2978b897de54"
+  },
+  {
+   "file": "img001.png",
+   "prompt_id": "lantana.late",
+   "seed": 2106,
+   "sha256": "60dcc8f291aaa8a2bb2c2b04476d93001bade22562b09be3c1dd285b36896dd2"
+  },
+  {
+   "file": "img002.png",
+   "prompt_id": "lantana.early",
+   "seed": 2107,
+   "sha256": "a5856450346931c868a04db8b2690cd698f0d4e22fc33f3f416eafced62db05e"
+  },
+  {
+   "file": "img003.png",
+   "prompt_id": "lantana.name",
+   "seed": 2107,
+   "sha256": "51aba8732dff5ab8280eb01e5b99fa329971b4de69742e7e694e39febe07bc9f"
+  },
+  {
+   "file": "img004.png",
+   "prompt_id": "lantana.name",
+   "seed": 2106,
+   "sha256": "f26f7804b038ca33be2ca2c28df3f653ed3f84859c2a2de77ca524dc8ffd0c7f"
+  },
+  {
+   "file": "img005.png",
+   "prompt_id": "cacao.late",
+   "seed": 2107,
+   "sha256": "2320b883a28aab41e2633d1c43764a4dc9f38bafb96eae9dd800546320354b0b"
+  },
+  {
+   "file": "img006.png",
+   "prompt_id": "cacao.neutral",
+   "seed": 2104,
+   "sha256": "932b0110ef2d06d9d59030053605dad7c2db62b26caee70b67f9739da950dfd6"
+  },
+  {
+   "file": "img007.png",
+   "prompt_id": "lantana.neutral",
+   "seed": 2105,
+   "sha256": "1dd286eaebc239668cfd41d1e87cc3b8e40b573742b64fbc18ccf46595b8e33d"
+  },
+  {
+   "file": "img008.png",
+   "prompt_id": "cacao.early",
+   "seed": 2105,
+   "sha256": "8c2a26c526485c2331e06e46a16d0ddf31730c8b150172311e946c22fdd3c696"
+  },
+  {
+   "file": "img009.png",
+   "prompt_id": "cacao.late",
+   "seed": 2104,
+   "sha256": "499f93b28a9dc0402e14b3336bface3a508896187dcf82a54fa5eed65bd021ec"
+  },
+  {
+   "file": "img010.png",
+   "prompt_id": "cacao.name",
+   "seed": 2107,
+   "sha256": "e01f087071ddff5d07baca8ce04e99472cc0fbdc5c4c75285f7638f504ff997b"
+  },
+  {
+   "file": "img011.png",
+   "prompt_id": "cacao.name",
+   "seed": 2104,
+   "sha256": "072e395125d17a0605194883d8d1f8b5d2763544be34128e72c371986edbbd26"
+  },
+  {
+   "file": "img012.png",
+   "prompt_id": "lantana.late",
+   "seed": 2105,
+   "sha256": "77bbff79db97f1214148ee819d8d49da4cfd8d7f8a38e79a56d72613a9a20371"
+  },
+  {
+   "file": "img013.png",
+   "prompt_id": "cacao.neutral",
+   "seed": 2105,
+   "sha256": "7276575fdb3786df2657501e10323b60965782f32511a300ddee0b32089e4744"
+  },
+  {
+   "file": "img014.png",
+   "prompt_id": "cacao.late",
+   "seed": 2106,
+   "sha256": "a314fb1ce922d7a9fdc7d736e0a30a44edbacca59f78d8abae21cbaab46513aa"
+  },
+  {
+   "file": "img015.png",
+   "prompt_id": "cacao.neutral",
+   "seed": 2107,
+   "sha256": "0fc02df2ae97532d7de58099b14bc1bddaf4f0a67ccd6235efd9d274ccadd56e"
+  },
+  {
+   "file": "img016.png",
+   "prompt_id": "lantana.neutral",
+   "seed": 2107,
+   "sha256": "1ffa6a974b88f6633b989ba448365d0e9e9087b554694b21c546c4d6e609f089"
+  },
+  {
+   "file": "img017.png",
+   "prompt_id": "lantana.late",
+   "seed": 2107,
+   "sha256": "6aca4e190e502983d9aeaee501dbf05189501e4ac400068f3fadaf1f5daf92cf"
+  },
+  {
+   "file": "img018.png",
+   "prompt_id": "lantana.name",
+   "seed": 2104,
+   "sha256": "b4466b8032e1b729d1906384f7ed908ebe095f42a55bd692ca9b2acbdcfbca0a"
+  },
+  {
+   "file": "img019.png",
+   "prompt_id": "lantana.name",
+   "seed": 2105,
+   "sha256": "e3ef8542c5a35adf10abebc3f4d117593ac1a79412240120da08a44b87bcf49d"
+  },
+  {
+   "file": "img020.png",
+   "prompt_id": "cacao.early",
+   "seed": 2107,
+   "sha256": "b64991ed12971a5ad50c38de32c2045f05ce4390a6cc54993e1265fed0b41429"
+  },
+  {
+   "file": "img021.png",
+   "prompt_id": "lantana.neutral",
+   "seed": 2106,
+   "sha256": "002d843fc475934b8efddbca1975efc9df39d4bdf30ba0836e3ee13b75354883"
+  },
+  {
+   "file": "img022.png",
+   "prompt_id": "lantana.neutral",
+   "seed": 2104,
+   "sha256": "dd9c0c517d54bb2a375adedf297be789115620ddca2672f6ee4f5181089d6715"
+  },
+  {
+   "file": "img023.png",
+   "prompt_id": "cacao.early",
+   "seed": 2106,
+   "sha256": "e5e3467bf936939e681a4d505b35a5d22bf5af796553450825475d8487e1bbb5"
+  },
+  {
+   "file": "img024.png",
+   "prompt_id": "cacao.name",
+   "seed": 2105,
+   "sha256": "6c0ce0df45b80441be7a67a849ae11ed4106ee1d2e675d874b1b12044a21e2cf"
+  },
+  {
+   "file": "img025.png",
+   "prompt_id": "lantana.early",
+   "seed": 2105,
+   "sha256": "4d6e73e34ebaadef54ff96dbcc28adb660faeec70b4b895df87ee5f6f78a78fe"
+  },
+  {
+   "file": "img026.png",
+   "prompt_id": "cacao.name",
+   "seed": 2106,
+   "sha256": "fc501bbd83d0c9e6e9153af9b0f731415707c70ef0090019a72420eaf354d06b"
+  },
+  {
+   "file": "img027.png",
+   "prompt_id": "lantana.early",
+   "seed": 2104,
+   "sha256": "682321048962598962759b4decdb877cfb1bddfc31d94ec8b85b6c8e8b102312"
+  },
+  {
+   "file": "img028.png",
+   "prompt_id": "lantana.late",
+   "seed": 2104,
+   "sha256": "9ec710b5de34d077ec7b59af1964be2b2d30c47a53bd7bf73929f6fd1361a2d7"
+  },
+  {
+   "file": "img029.png",
+   "prompt_id": "lantana.early",
+   "seed": 2106,
+   "sha256": "cffc4d2fcf049ca031512648cd38194137ec4f2408d26e01a18e0ed12c526eb4"
+  },
+  {
+   "file": "img030.png",
+   "prompt_id": "cacao.neutral",
+   "seed": 2106,
+   "sha256": "5d87dbffd8913b593b6e0ab88e19cabdbde6947541b34c1856b43e6ed9165082"
+  },
+  {
+   "file": "img031.png",
+   "prompt_id": "cacao.late",
+   "seed": 2105,
+   "sha256": "e7aee42b04211ef437ae7d67c19016349a8cea4ac61560097d5242d63d0c3098"
+  }
+ ],
+ "images_note": "SHA-256 of the image files in the blind archive, computed from the archive. Hashes of the runner's own output files are not recorded here."
+}

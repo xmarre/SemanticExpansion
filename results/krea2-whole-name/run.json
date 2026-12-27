@@ -1,0 +1,31 @@
+{
+ "code": [
+  "e6f81487f1427bff9fb1210370fe0b92ad1d2bb4",
+  false
+ ],
+ "limit in minutes": 4.5,
+ "stopped": null,
+ "seconds": {
+  "encoder loaded": 4.1,
+  "names split into tokens": 4.9,
+  "checked": 10.8,
+  "candidates scored": 19.1,
+  "first reference prompt scored": 21.1,
+  "end": 147.1
+ },
+ "peak allocated gb": 17.73,
+ "check against the plain way": {
+  "names": 24,
+  "mean difference of a name": 0.0634,
+  "largest": 0.303,
+  "rank correlation": 0.99913,
+  "largest difference of a token": 0.2836,
+  "passed": true
+ },
+ "speed": {
+  "names each second": 4072,
+  "names": 7901,
+  "seconds for one reference prompt": 1.94
+ },
+ "reference prompts": 64
+}

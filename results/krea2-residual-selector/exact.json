@@ -1,0 +1,2402 @@
+[
+{
+"category": 280,
+"split": "near",
+"intended": "flathead screwdriver",
+"kind": "insulated screwdriver",
+"listed": false,
+"ratio": 0.8324
+},
+{
+"category": 280,
+"split": "near",
+"intended": "lug wrench",
+"kind": "tire iron",
+"listed": false,
+"ratio": 0.9576
+},
+{
+"category": 280,
+"split": "near",
+"intended": "allen key",
+"kind": "hex key",
+"listed": false,
+"ratio": 0.7307
+},
+{
+"category": 280,
+"split": "near",
+"intended": "flathead screwdriver",
+"kind": "insulated screwdriver",
+"listed": false,
+"ratio": 0.8324
+},
+{
+"category": 280,
+"split": "near",
+"intended": "flathead screwdriver",
+"kind": "insulated screwdriver",
+"listed": false,
+"ratio": 0.8324
+},
+{
+"category": 1082,
+"split": "near",
+"intended": "coal rake",
+"kind": "roof rake",
+"listed": false,
+"ratio": 0.9878
+},
+{
+"category": 1082,
+"split": "near",
+"intended": "bellow",
+"kind": "bellow",
+"listed": true,
+"ratio": 0.3482
+},
+{
+"category": 1082,
+"split": "near",
+"intended": "forge blower",
+"kind": "bellow",
+"listed": true,
+"ratio": 0.9504
+},
+{
+"category": 1082,
+"split": "near",
+"intended": "punch",
+"kind": "knockout punch",
+"listed": false,
+"ratio": 0.9805
+},
+{
+"category": 1082,
+"split": "near",
+"intended": "leg vise",
+"kind": "bench vise",
+"listed": false,
+"ratio": 0.8997
+},
+{
+"category": 679,
+"split": "near",
+"intended": "sun coral",
+"kind": "flame angelfish",
+"listed": false,
+"ratio": 0.9379
+},
+{
+"category": 679,
+"split": "near",
+"intended": "sea fan",
+"kind": "sea lily",
+"listed": false,
+"ratio": 0.9471
+},
+{
+"category": 679,
+"split": "near",
+"intended": "pillar coral",
+"kind": "giant clam",
+"listed": false,
+"ratio": 0.9768
+},
+{
+"category": 679,
+"split": "near",
+"intended": "brain coral",
+"kind": "coral",
+"listed": false,
+"ratio": 0.9798
+},
+{
+"category": 679,
+"split": "near",
+"intended": "pillar coral",
+"kind": "giant clam",
+"listed": false,
+"ratio": 0.9768
+},
+{
+"category": 149,
+"split": "near",
+"intended": "germknodel",
+"kind": "speckknodel",
+"listed": false,
+"ratio": 0.8757
+},
+{
+"category": 149,
+"split": "near",
+"intended": "currywurst",
+"kind": "currywurst",
+"listed": true,
+"ratio": 0.4019
+},
+{
+"category": 149,
+"split": "near",
+"intended": "spaetzle",
+"kind": "spaetzle",
+"listed": true,
+"ratio": 0.6159
+},
+{
+"category": 149,
+"split": "near",
+"intended": "kartoffelpuffer",
+"kind": "poffertje",
+"listed": false,
+"ratio": 0.986
+},
+{
+"category": 149,
+"split": "near",
+"intended": "wiener schnitzel",
+"kind": "tonkatsu",
+"listed": false,
+"ratio": 0.951
+},
+{
+"category": 459,
+"split": "near",
+"intended": "bes",
+"kind": "bacchu",
+"listed": false,
+"ratio": 0.99
+},
+{
+"category": 459,
+"split": "near",
+"intended": "khnum",
+"kind": "ixchel",
+"listed": false,
+"ratio": 0.9855
+},
+{
+"category": 459,
+"split": "near",
+"intended": "hathor",
+"kind": "aphrodite",
+"listed": false,
+"ratio": 0.9817
+},
+{
+"category": 459,
+"split": "near",
+"intended": "ra",
+"kind": "indra",
+"listed": false,
+"ratio": 0.9682
+},
+{
+"category": 459,
+"split": "near",
+"intended": "bes",
+"kind": "bacchu",
+"listed": false,
+"ratio": 0.99
+},
+{
+"category": 122,
+"split": "near",
+"intended": "barbari",
+"kind": "ghraybeh",
+"listed": false,
+"ratio": 0.9895
+},
+{
+"category": 122,
+"split": "near",
+"intended": "lefse",
+"kind": "latke",
+"listed": false,
+"ratio": 0.9785
+},
+{
+"category": 122,
+"split": "near",
+"intended": "lefse",
+"kind": "latke",
+"listed": false,
+"ratio": 0.9785
+},
+{
+"category": 122,
+"split": "near",
+"intended": "matzo",
+"kind": "matzo ball",
+"listed": false,
+"ratio": 0.9451
+},
+{
+"category": 122,
+"split": "near",
+"intended": "bannock",
+"kind": "johnnycake",
+"listed": false,
+"ratio": 0.9483
+},
+{
+"category": 932,
+"split": "near",
+"intended": "tripod",
+"kind": "tripod",
+"listed": true,
+"ratio": 0.5394
+},
+{
+"category": 932,
+"split": "near",
+"intended": "light stand",
+"kind": "microphone stand",
+"listed": false,
+"ratio": 0.7875
+},
+{
+"category": 932,
+"split": "near",
+"intended": "reflector disc",
+"kind": "angle grinder disc",
+"listed": false,
+"ratio": 0.97
+},
+{
+"category": 932,
+"split": "near",
+"intended": "selfie stick",
+"kind": "microphone stand",
+"listed": false,
+"ratio": 0.9362
+},
+{
+"category": 932,
+"split": "near",
+"intended": "copy stand",
+"kind": "modeling stand",
+"listed": false,
+"ratio": 0.9965
+},
+{
+"category": 135,
+"split": "near",
+"intended": "duck confit",
+"kind": "osso buco",
+"listed": false,
+"ratio": 0.9828
+},
+{
+"category": 135,
+"split": "near",
+"intended": "boeuf bourguignon",
+"kind": "beef bourguignon",
+"listed": false,
+"ratio": 0.4784
+},
+{
+"category": 135,
+"split": "near",
+"intended": "croque monsieur",
+"kind": "croque monsieur",
+"listed": true,
+"ratio": 0.4047
+},
+{
+"category": 135,
+"split": "near",
+"intended": "cassoulet",
+"kind": "cassoulet",
+"listed": true,
+"ratio": 0.3589
+},
+{
+"category": 135,
+"split": "near",
+"intended": "moule mariniere",
+"kind": "moule mariniere",
+"listed": true,
+"ratio": 0.3005
+},
+{
+"category": 39,
+"split": "near",
+"intended": "rough earth snake",
+"kind": "slow worm",
+"listed": false,
+"ratio": 0.9894
+},
+{
+"category": 39,
+"split": "near",
+"intended": "aesculapian snake",
+"kind": "russell viper",
+"listed": false,
+"ratio": 0.9778
+},
+{
+"category": 39,
+"split": "near",
+"intended": "ringneck snake",
+"kind": "five lined skink",
+"listed": false,
+"ratio": 0.9724
+},
+{
+"category": 39,
+"split": "near",
+"intended": "common kingsnake",
+"kind": "common european adder",
+"listed": false,
+"ratio": 0.9764
+},
+{
+"category": 39,
+"split": "near",
+"intended": "common kingsnake",
+"kind": "common european adder",
+"listed": false,
+"ratio": 0.9764
+},
+{
+"category": 210,
+"split": "near",
+"intended": "ice bucket",
+"kind": "ice bucket",
+"listed": true,
+"ratio": 0.519
+},
+{
+"category": 210,
+"split": "near",
+"intended": "yogurt tub",
+"kind": "soda cup",
+"listed": false,
+"ratio": 0.9578
+},
+{
+"category": 210,
+"split": "near",
+"intended": "sardine tin",
+"kind": "canned sardine",
+"listed": false,
+"ratio": 0.9243
+},
+{
+"category": 210,
+"split": "near",
+"intended": "milk jug",
+"kind": "milk bottle",
+"listed": false,
+"ratio": 0.9197
+},
+{
+"category": 210,
+"split": "near",
+"intended": "bread bin",
+"kind": "bread basket",
+"listed": false,
+"ratio": 0.9708
+},
+{
+"category": 187,
+"split": "near",
+"intended": "grappa",
+"kind": "cava",
+"listed": false,
+"ratio": 0.998
+},
+{
+"category": 187,
+"split": "near",
+"intended": "pisco",
+"kind": "cava",
+"listed": false,
+"ratio": 0.9213
+},
+{
+"category": 187,
+"split": "near",
+"intended": "single malt scotch",
+"kind": "scotch ale",
+"listed": false,
+"ratio": 0.9216
+},
+{
+"category": 187,
+"split": "near",
+"intended": "cognac",
+"kind": "cava",
+"listed": false,
+"ratio": 0.9971
+},
+{
+"category": 187,
+"split": "near",
+"intended": "kirsch",
+"kind": "ketchup",
+"listed": false,
+"ratio": 0.999
+},
+{
+"category": 112,
+"split": "near",
+"intended": "edamame",
+"kind": "edamame",
+"listed": true,
+"ratio": 0.2984
+},
+{
+"category": 112,
+"split": "near",
+"intended": "cannellini",
+"kind": "carnaroli",
+"listed": false,
+"ratio": 0.9798
+},
+{
+"category": 112,
+"split": "near",
+"intended": "mung bean",
+"kind": "soybean",
+"listed": true,
+"ratio": 0.9573
+},
+{
+"category": 112,
+"split": "near",
+"intended": "lima bean",
+"kind": "lentil",
+"listed": false,
+"ratio": 0.9949
+},
+{
+"category": 112,
+"split": "near",
+"intended": "mung bean",
+"kind": "soybean",
+"listed": true,
+"ratio": 0.9573
+},
+{
+"category": 446,
+"split": "near",
+"intended": "columbarium",
+"kind": "mausoleum",
+"listed": true,
+"ratio": 0.933
+},
+{
+"category": 446,
+"split": "near",
+"intended": "crypt",
+"kind": "crypt",
+"listed": true,
+"ratio": 0.4815
+},
+{
+"category": 446,
+"split": "near",
+"intended": "catacomb",
+"kind": "crypt",
+"listed": true,
+"ratio": 0.8659
+},
+{
+"category": 446,
+"split": "near",
+"intended": "burial mound",
+"kind": "passage tomb",
+"listed": false,
+"ratio": 0.9386
+},
+{
+"category": 446,
+"split": "near",
+"intended": "war grave",
+"kind": "war memorial",
+"listed": false,
+"ratio": 0.8494
+},
+{
+"category": 797,
+"split": "near",
+"intended": "bearskin",
+"kind": "sheepskin",
+"listed": false,
+"ratio": 0.9763
+},
+{
+"category": 797,
+"split": "near",
+"intended": "bicorne",
+"kind": "biretta",
+"listed": false,
+"ratio": 0.9271
+},
+{
+"category": 797,
+"split": "near",
+"intended": "kepi",
+"kind": "fez",
+"listed": false,
+"ratio": 0.9881
+},
+{
+"category": 797,
+"split": "near",
+"intended": "beret",
+"kind": "beret",
+"listed": true,
+"ratio": 0.4234
+},
+{
+"category": 797,
+"split": "near",
+"intended": "bearskin",
+"kind": "sheepskin",
+"listed": false,
+"ratio": 0.9763
+},
+{
+"category": 35,
+"split": "near",
+"intended": "greater rhea",
+"kind": "tasmanian emu",
+"listed": false,
+"ratio": 0.9456
+},
+{
+"category": 35,
+"split": "near",
+"intended": "weka",
+"kind": "kea",
+"listed": false,
+"ratio": 0.9245
+},
+{
+"category": 35,
+"split": "near",
+"intended": "kakapo",
+"kind": "kakapo",
+"listed": true,
+"ratio": 0.2354
+},
+{
+"category": 35,
+"split": "near",
+"intended": "greater roadrunner",
+"kind": "northern mockingbird",
+"listed": false,
+"ratio": 0.9292
+},
+{
+"category": 35,
+"split": "near",
+"intended": "greater rhea",
+"kind": "tasmanian emu",
+"listed": false,
+"ratio": 0.9456
+},
+{
+"category": 460,
+"split": "near",
+"intended": "tyr",
+"kind": "tar",
+"listed": false,
+"ratio": 0.9878
+},
+{
+"category": 460,
+"split": "near",
+"intended": "jormungandr",
+"kind": "zmey gorynych",
+"listed": false,
+"ratio": 0.9726
+},
+{
+"category": 460,
+"split": "near",
+"intended": "tyr",
+"kind": "tar",
+"listed": false,
+"ratio": 0.9878
+},
+{
+"category": 460,
+"split": "near",
+"intended": "jormungandr",
+"kind": "zmey gorynych",
+"listed": false,
+"ratio": 0.9726
+},
+{
+"category": 460,
+"split": "near",
+"intended": "tyr",
+"kind": "tar",
+"listed": false,
+"ratio": 0.9878
+},
+{
+"category": 656,
+"split": "near",
+"intended": "bigeye tuna",
+"kind": "yellowfin tuna",
+"listed": true,
+"ratio": 0.7287
+},
+{
+"category": 656,
+"split": "near",
+"intended": "bonito",
+"kind": "wahoo",
+"listed": true,
+"ratio": 0.9867
+},
+{
+"category": 656,
+"split": "near",
+"intended": "king mackerel",
+"kind": "goliath grouper",
+"listed": false,
+"ratio": 0.986
+},
+{
+"category": 656,
+"split": "near",
+"intended": "bonito",
+"kind": "wahoo",
+"listed": true,
+"ratio": 0.9867
+},
+{
+"category": 656,
+"split": "near",
+"intended": "little tunny",
+"kind": "yellowtail snapper",
+"listed": false,
+"ratio": 0.9921
+},
+{
+"category": 803,
+"split": "near",
+"intended": "walking cane",
+"kind": "walking cane",
+"listed": true,
+"ratio": 0.5726
+},
+{
+"category": 803,
+"split": "near",
+"intended": "pocket square",
+"kind": "cufflink",
+"listed": true,
+"ratio": 0.9403
+},
+{
+"category": 803,
+"split": "near",
+"intended": "white glove",
+"kind": "leather glove",
+"listed": false,
+"ratio": 0.9934
+},
+{
+"category": 803,
+"split": "near",
+"intended": "top hat",
+"kind": "top hat",
+"listed": true,
+"ratio": 0.337
+},
+{
+"category": 803,
+"split": "near",
+"intended": "bow tie",
+"kind": "bow tie",
+"listed": true,
+"ratio": 0.9022
+},
+{
+"category": 1051,
+"split": "near",
+"intended": "spoked wheel",
+"kind": "spinning wheel",
+"listed": false,
+"ratio": 0.9978
+},
+{
+"category": 1051,
+"split": "near",
+"intended": "wire wheel",
+"kind": "wire wheel",
+"listed": true,
+"ratio": 0.936
+},
+{
+"category": 1051,
+"split": "near",
+"intended": "solid wooden wheel",
+"kind": "round shield",
+"listed": false,
+"ratio": 0.9465
+},
+{
+"category": 1051,
+"split": "near",
+"intended": "disc wheel",
+"kind": "reflector disc",
+"listed": false,
+"ratio": 0.9801
+},
+{
+"category": 1051,
+"split": "near",
+"intended": "caster",
+"kind": "landing gear",
+"listed": false,
+"ratio": 0.9805
+},
+{
+"category": 721,
+"split": "near",
+"intended": "watercress",
+"kind": "watercress",
+"listed": true,
+"ratio": 0.299
+},
+{
+"category": 721,
+"split": "near",
+"intended": "butterhead",
+"kind": "pattypan",
+"listed": false,
+"ratio": 0.9944
+},
+{
+"category": 721,
+"split": "near",
+"intended": "lamb lettuce",
+"kind": "chickweed",
+"listed": false,
+"ratio": 0.9431
+},
+{
+"category": 721,
+"split": "near",
+"intended": "lollo rosso",
+"kind": "pesto rosso",
+"listed": false,
+"ratio": 0.8501
+},
+{
+"category": 721,
+"split": "near",
+"intended": "watercress",
+"kind": "watercress",
+"listed": true,
+"ratio": 0.299
+},
+{
+"category": 948,
+"split": "near",
+"intended": "jack o lantern",
+"kind": "jack o lantern",
+"listed": true,
+"ratio": 0.1783
+},
+{
+"category": 948,
+"split": "near",
+"intended": "vampire fang",
+"kind": "vampire teeth",
+"listed": false,
+"ratio": 0.5503
+},
+{
+"category": 948,
+"split": "near",
+"intended": "plastic pumpkin bucket",
+"kind": "kindling bucket",
+"listed": false,
+"ratio": 0.9284
+},
+{
+"category": 948,
+"split": "near",
+"intended": "ghost costume",
+"kind": "skeleton costume",
+"listed": false,
+"ratio": 0.8851
+},
+{
+"category": 948,
+"split": "near",
+"intended": "jack o lantern",
+"kind": "jack o lantern",
+"listed": true,
+"ratio": 0.1783
+},
+{
+"category": 372,
+"split": "near",
+"intended": "silicone",
+"kind": "silk",
+"listed": false,
+"ratio": 0.9842
+},
+{
+"category": 372,
+"split": "near",
+"intended": "polyethylene",
+"kind": "methane",
+"listed": false,
+"ratio": 0.95
+},
+{
+"category": 372,
+"split": "near",
+"intended": "polystyrene",
+"kind": "polystyrene panel",
+"listed": false,
+"ratio": 0.912
+},
+{
+"category": 372,
+"split": "near",
+"intended": "polycarbonate",
+"kind": "borosilicate glass",
+"listed": false,
+"ratio": 0.9933
+},
+{
+"category": 372,
+"split": "near",
+"intended": "neoprene",
+"kind": "nylon",
+"listed": true,
+"ratio": 0.9432
+},
+{
+"category": 725,
+"split": "near",
+"intended": "carolina reaper",
+"kind": "tabasco",
+"listed": false,
+"ratio": 0.9998
+},
+{
+"category": 725,
+"split": "near",
+"intended": "chipotle",
+"kind": "chorizo",
+"listed": false,
+"ratio": 0.9491
+},
+{
+"category": 725,
+"split": "near",
+"intended": "padron",
+"kind": "gordal",
+"listed": false,
+"ratio": 0.9999
+},
+{
+"category": 725,
+"split": "near",
+"intended": "aji amarillo",
+"kind": "gamba al ajillo",
+"listed": false,
+"ratio": 0.9953
+},
+{
+"category": 725,
+"split": "near",
+"intended": "bird eye chili",
+"kind": "chili pepper",
+"listed": false,
+"ratio": 0.939
+},
+{
+"category": 776,
+"split": "near",
+"intended": "jinhua ham",
+"kind": "black forest ham",
+"listed": true,
+"ratio": 0.8172
+},
+{
+"category": 776,
+"split": "near",
+"intended": "bayonne ham",
+"kind": "black forest ham",
+"listed": true,
+"ratio": 0.7576
+},
+{
+"category": 776,
+"split": "near",
+"intended": "honey baked ham",
+"kind": "glazed ham",
+"listed": false,
+"ratio": 0.7585
+},
+{
+"category": 776,
+"split": "near",
+"intended": "jamon iberico",
+"kind": "jamon iberico",
+"listed": true,
+"ratio": 0.4362
+},
+{
+"category": 776,
+"split": "near",
+"intended": "bayonne ham",
+"kind": "black forest ham",
+"listed": true,
+"ratio": 0.7576
+},
+{
+"category": 78,
+"split": "near",
+"intended": "chicken coop",
+"kind": "chicken coop",
+"listed": true,
+"ratio": 0.3516
+},
+{
+"category": 78,
+"split": "near",
+"intended": "cowshed",
+"kind": "pigsty",
+"listed": true,
+"ratio": 0.9452
+},
+{
+"category": 78,
+"split": "near",
+"intended": "chicken coop",
+"kind": "chicken coop",
+"listed": true,
+"ratio": 0.3516
+},
+{
+"category": 78,
+"split": "near",
+"intended": "goat shed",
+"kind": "bike shed",
+"listed": false,
+"ratio": 0.8868
+},
+{
+"category": 78,
+"split": "near",
+"intended": "chicken coop",
+"kind": "chicken coop",
+"listed": true,
+"ratio": 0.3516
+},
+{
+"category": 1064,
+"split": "near",
+"intended": "houseboat",
+"kind": "motorhome",
+"listed": false,
+"ratio": 0.977
+},
+{
+"category": 1064,
+"split": "near",
+"intended": "yacht",
+"kind": "racing yacht",
+"listed": false,
+"ratio": 0.8003
+},
+{
+"category": 1064,
+"split": "near",
+"intended": "superyacht",
+"kind": "racing yacht",
+"listed": false,
+"ratio": 0.9322
+},
+{
+"category": 1064,
+"split": "near",
+"intended": "wakeboard boat",
+"kind": "bass boat",
+"listed": false,
+"ratio": 0.9941
+},
+{
+"category": 1064,
+"split": "near",
+"intended": "jet ski",
+"kind": "kayak",
+"listed": false,
+"ratio": 0.994
+},
+{
+"category": 1180,
+"split": "near",
+"intended": "aquarium",
+"kind": "aquarium",
+"listed": true,
+"ratio": 0.5466
+},
+{
+"category": 1180,
+"split": "near",
+"intended": "terrarium",
+"kind": "terrarium",
+"listed": true,
+"ratio": 0.5814
+},
+{
+"category": 1180,
+"split": "near",
+"intended": "rabbit hutch",
+"kind": "rabbit hutch",
+"listed": true,
+"ratio": 0.3161
+},
+{
+"category": 1180,
+"split": "near",
+"intended": "paddock",
+"kind": "stable",
+"listed": false,
+"ratio": 0.9953
+},
+{
+"category": 1180,
+"split": "near",
+"intended": "paddock",
+"kind": "stable",
+"listed": false,
+"ratio": 0.9953
+},
+{
+"category": 262,
+"split": "near",
+"intended": "collar necklace",
+"kind": "link bracelet",
+"listed": false,
+"ratio": 0.9323
+},
+{
+"category": 262,
+"split": "near",
+"intended": "dog tag",
+"kind": "dog tag",
+"listed": true,
+"ratio": 0.4441
+},
+{
+"category": 262,
+"split": "near",
+"intended": "pearl strand",
+"kind": "pearl bead",
+"listed": false,
+"ratio": 0.9654
+},
+{
+"category": 262,
+"split": "near",
+"intended": "dog tag",
+"kind": "dog tag",
+"listed": true,
+"ratio": 0.4441
+},
+{
+"category": 262,
+"split": "near",
+"intended": "amulet",
+"kind": "amulet",
+"listed": true,
+"ratio": 0.6168
+},
+{
+"category": 782,
+"split": "near",
+"intended": "black vinegar",
+"kind": "soy sauce",
+"listed": false,
+"ratio": 0.9471
+},
+{
+"category": 782,
+"split": "near",
+"intended": "verjuice",
+"kind": "pomegranate juice",
+"listed": false,
+"ratio": 0.9996
+},
+{
+"category": 782,
+"split": "near",
+"intended": "black vinegar",
+"kind": "soy sauce",
+"listed": false,
+"ratio": 0.9471
+},
+{
+"category": 782,
+"split": "near",
+"intended": "champagne vinegar",
+"kind": "honey mustard",
+"listed": false,
+"ratio": 0.9926
+},
+{
+"category": 782,
+"split": "near",
+"intended": "raspberry vinegar",
+"kind": "date syrup",
+"listed": false,
+"ratio": 0.9948
+},
+{
+"category": 1057,
+"split": "near",
+"intended": "torque wrench",
+"kind": "torque wrench",
+"listed": true,
+"ratio": 0.6392
+},
+{
+"category": 1057,
+"split": "near",
+"intended": "tire iron",
+"kind": "lug wrench",
+"listed": false,
+"ratio": 0.9538
+},
+{
+"category": 1057,
+"split": "near",
+"intended": "oil filter wrench",
+"kind": "hydrant wrench",
+"listed": false,
+"ratio": 0.8186
+},
+{
+"category": 1057,
+"split": "near",
+"intended": "tire gauge",
+"kind": "hem gauge",
+"listed": false,
+"ratio": 0.9906
+},
+{
+"category": 1057,
+"split": "near",
+"intended": "diagnostic scanner",
+"kind": "laser distance meter",
+"listed": false,
+"ratio": 0.9867
+},
+{
+"category": 569,
+"split": "far",
+"intended": "halligan bar",
+"kind": "crowbar",
+"listed": false,
+"ratio": 0.9788
+},
+{
+"category": 569,
+"split": "far",
+"intended": "pike pole",
+"kind": "pike",
+"listed": false,
+"ratio": 0.9963
+},
+{
+"category": 569,
+"split": "far",
+"intended": "foam nozzle",
+"kind": "water mist nozzle",
+"listed": false,
+"ratio": 0.8652
+},
+{
+"category": 569,
+"split": "far",
+"intended": "fire hose",
+"kind": "fire hose",
+"listed": true,
+"ratio": 0.7166
+},
+{
+"category": 569,
+"split": "far",
+"intended": "sprinkler head",
+"kind": "water mist nozzle",
+"listed": false,
+"ratio": 0.9949
+},
+{
+"category": 590,
+"split": "far",
+"intended": "beauty sponge",
+"kind": "sponge",
+"listed": false,
+"ratio": 0.821
+},
+{
+"category": 590,
+"split": "far",
+"intended": "eyelash curler",
+"kind": "eyelash curler",
+"listed": true,
+"ratio": 0.1188
+},
+{
+"category": 590,
+"split": "far",
+"intended": "beauty sponge",
+"kind": "sponge",
+"listed": false,
+"ratio": 0.821
+},
+{
+"category": 590,
+"split": "far",
+"intended": "beauty sponge",
+"kind": "sponge",
+"listed": false,
+"ratio": 0.821
+},
+{
+"category": 590,
+"split": "far",
+"intended": "compact mirror",
+"kind": "compact mirror",
+"listed": true,
+"ratio": 0.8611
+},
+{
+"category": 564,
+"split": "far",
+"intended": "mead",
+"kind": "spiced cider",
+"listed": false,
+"ratio": 0.9999
+},
+{
+"category": 564,
+"split": "far",
+"intended": "comb honey",
+"kind": "forest honey",
+"listed": false,
+"ratio": 0.9276
+},
+{
+"category": 564,
+"split": "far",
+"intended": "comb honey",
+"kind": "forest honey",
+"listed": false,
+"ratio": 0.9276
+},
+{
+"category": 564,
+"split": "far",
+"intended": "beeswax",
+"kind": "beeswax candle",
+"listed": false,
+"ratio": 0.9298
+},
+{
+"category": 564,
+"split": "far",
+"intended": "beeswax",
+"kind": "beeswax candle",
+"listed": false,
+"ratio": 0.9298
+},
+{
+"category": 591,
+"split": "far",
+"intended": "sugar skull makeup",
+"kind": "skeleton costume",
+"listed": false,
+"ratio": 0.9979
+},
+{
+"category": 591,
+"split": "far",
+"intended": "kabuki makeup",
+"kind": "kabuki mask",
+"listed": false,
+"ratio": 0.8373
+},
+{
+"category": 591,
+"split": "far",
+"intended": "glitter eye",
+"kind": "eyeshadow",
+"listed": false,
+"ratio": 0.911
+},
+{
+"category": 591,
+"split": "far",
+"intended": "cat eye",
+"kind": "cat eye",
+"listed": true,
+"ratio": 0.7164
+},
+{
+"category": 591,
+"split": "far",
+"intended": "sugar skull makeup",
+"kind": "skeleton costume",
+"listed": false,
+"ratio": 0.9979
+},
+{
+"category": 573,
+"split": "far",
+"intended": "limp vellum binding",
+"kind": "vellum",
+"listed": false,
+"ratio": 0.999
+},
+{
+"category": 573,
+"split": "far",
+"intended": "saddle stitch",
+"kind": "overlock stitch",
+"listed": false,
+"ratio": 1.0
+},
+{
+"category": 573,
+"split": "far",
+"intended": "spiral binding",
+"kind": "hinge",
+"listed": false,
+"ratio": 0.9714
+},
+{
+"category": 573,
+"split": "far",
+"intended": "quarter leather binding",
+"kind": "leather",
+"listed": false,
+"ratio": 0.9679
+},
+{
+"category": 573,
+"split": "far",
+"intended": "coptic stitch",
+"kind": "blind stitch",
+"listed": false,
+"ratio": 0.9755
+},
+{
+"category": 526,
+"split": "far",
+"intended": "wire gauze",
+"kind": "fine mesh strainer",
+"listed": false,
+"ratio": 0.9468
+},
+{
+"category": 526,
+"split": "far",
+"intended": "spatula",
+"kind": "spatula",
+"listed": true,
+"ratio": 0.5572
+},
+{
+"category": 526,
+"split": "far",
+"intended": "clamp",
+"kind": "toggle clamp",
+"listed": false,
+"ratio": 0.8943
+},
+{
+"category": 526,
+"split": "far",
+"intended": "crucible",
+"kind": "crucible",
+"listed": true,
+"ratio": 0.455
+},
+{
+"category": 526,
+"split": "far",
+"intended": "mortar and pestle",
+"kind": "muddler",
+"listed": false,
+"ratio": 0.9884
+},
+{
+"category": 525,
+"split": "far",
+"intended": "microscope",
+"kind": "microscope",
+"listed": true,
+"ratio": 0.2219
+},
+{
+"category": 525,
+"split": "far",
+"intended": "hot plate",
+"kind": "induction cooktop",
+"listed": false,
+"ratio": 0.9576
+},
+{
+"category": 525,
+"split": "far",
+"intended": "ph meter",
+"kind": "glucose meter",
+"listed": false,
+"ratio": 0.9924
+},
+{
+"category": 525,
+"split": "far",
+"intended": "spectrophotometer",
+"kind": "spectrometer",
+"listed": false,
+"ratio": 0.7656
+},
+{
+"category": 525,
+"split": "far",
+"intended": "spectrophotometer",
+"kind": "spectrometer",
+"listed": false,
+"ratio": 0.7656
+},
+{
+"category": 531,
+"split": "far",
+"intended": "magnesium ribbon burning",
+"kind": "fire breathing",
+"listed": false,
+"ratio": 0.9881
+},
+{
+"category": 531,
+"split": "far",
+"intended": "iodine clock",
+"kind": "litmu test",
+"listed": false,
+"ratio": 0.9943
+},
+{
+"category": 531,
+"split": "far",
+"intended": "iodine clock",
+"kind": "litmu test",
+"listed": false,
+"ratio": 0.9943
+},
+{
+"category": 531,
+"split": "far",
+"intended": "crystal garden",
+"kind": "moss garden",
+"listed": false,
+"ratio": 0.9268
+},
+{
+"category": 531,
+"split": "far",
+"intended": "brigg rauscher reaction",
+"kind": "ebbinghau illusion",
+"listed": false,
+"ratio": 0.9826
+},
+{
+"category": 558,
+"split": "far",
+"intended": "brain",
+"kind": "brainstem",
+"listed": false,
+"ratio": 0.9042
+},
+{
+"category": 558,
+"split": "far",
+"intended": "gallbladder",
+"kind": "pituitary gland",
+"listed": false,
+"ratio": 0.9222
+},
+{
+"category": 558,
+"split": "far",
+"intended": "colon",
+"kind": "retina",
+"listed": false,
+"ratio": 0.9605
+},
+{
+"category": 558,
+"split": "far",
+"intended": "stomach",
+"kind": "sternum",
+"listed": false,
+"ratio": 0.9833
+},
+{
+"category": 558,
+"split": "far",
+"intended": "stomach",
+"kind": "sternum",
+"listed": false,
+"ratio": 0.9833
+},
+{
+"category": 524,
+"split": "far",
+"intended": "beaker",
+"kind": "measuring cup",
+"listed": false,
+"ratio": 0.9759
+},
+{
+"category": 524,
+"split": "far",
+"intended": "graduated cylinder",
+"kind": "measuring cup",
+"listed": false,
+"ratio": 0.8697
+},
+{
+"category": 524,
+"split": "far",
+"intended": "volumetric flask",
+"kind": "measuring cup",
+"listed": false,
+"ratio": 0.9923
+},
+{
+"category": 524,
+"split": "far",
+"intended": "retort",
+"kind": "distillation",
+"listed": false,
+"ratio": 0.9791
+},
+{
+"category": 524,
+"split": "far",
+"intended": "beaker",
+"kind": "measuring cup",
+"listed": false,
+"ratio": 0.9759
+},
+{
+"category": 528,
+"split": "far",
+"intended": "helium",
+"kind": "helium",
+"listed": true,
+"ratio": 0.4856
+},
+{
+"category": 528,
+"split": "far",
+"intended": "phosphoru",
+"kind": "phosphate",
+"listed": false,
+"ratio": 0.9093
+},
+{
+"category": 528,
+"split": "far",
+"intended": "chlorine",
+"kind": "chlorine",
+"listed": true,
+"ratio": 0.5305
+},
+{
+"category": 528,
+"split": "far",
+"intended": "argon",
+"kind": "argon",
+"listed": true,
+"ratio": 0.3506
+},
+{
+"category": 528,
+"split": "far",
+"intended": "mercury",
+"kind": "mercury",
+"listed": true,
+"ratio": 0.6992
+},
+{
+"category": 521,
+"split": "far",
+"intended": "contact ball",
+"kind": "soft ball",
+"listed": false,
+"ratio": 0.9859
+},
+{
+"category": 521,
+"split": "far",
+"intended": "contact ball",
+"kind": "soft ball",
+"listed": false,
+"ratio": 0.9859
+},
+{
+"category": 521,
+"split": "far",
+"intended": "juggling ring",
+"kind": "dive ring",
+"listed": false,
+"ratio": 0.9991
+},
+{
+"category": 521,
+"split": "far",
+"intended": "fire fan",
+"kind": "fan",
+"listed": false,
+"ratio": 0.9458
+},
+{
+"category": 521,
+"split": "far",
+"intended": "juggling ring",
+"kind": "dive ring",
+"listed": false,
+"ratio": 0.9991
+},
+{
+"category": 584,
+"split": "far",
+"intended": "black box theater",
+"kind": "puppet theater",
+"listed": false,
+"ratio": 0.9812
+},
+{
+"category": 584,
+"split": "far",
+"intended": "bandshell",
+"kind": "bandstand",
+"listed": false,
+"ratio": 0.7678
+},
+{
+"category": 584,
+"split": "far",
+"intended": "thrust stage",
+"kind": "revolving stage",
+"listed": true,
+"ratio": 0.8994
+},
+{
+"category": 584,
+"split": "far",
+"intended": "thrust stage",
+"kind": "revolving stage",
+"listed": true,
+"ratio": 0.8994
+},
+{
+"category": 584,
+"split": "far",
+"intended": "elizabethan playhouse",
+"kind": "open air theater",
+"listed": false,
+"ratio": 0.9843
+},
+{
+"category": 561,
+"split": "far",
+"intended": "neurosurgeon",
+"kind": "astrophysicist",
+"listed": false,
+"ratio": 0.9177
+},
+{
+"category": 561,
+"split": "far",
+"intended": "dermatologist",
+"kind": "entomologist",
+"listed": false,
+"ratio": 0.9725
+},
+{
+"category": 561,
+"split": "far",
+"intended": "orthopedic surgeon",
+"kind": "astrophysicist",
+"listed": false,
+"ratio": 0.9898
+},
+{
+"category": 561,
+"split": "far",
+"intended": "neurosurgeon",
+"kind": "astrophysicist",
+"listed": false,
+"ratio": 0.9177
+},
+{
+"category": 561,
+"split": "far",
+"intended": "pediatrician",
+"kind": "kindergarten teacher",
+"listed": false,
+"ratio": 0.9817
+},
+{
+"category": 592,
+"split": "far",
+"intended": "dip powder nail",
+"kind": "nail polish",
+"listed": false,
+"ratio": 0.9012
+},
+{
+"category": 592,
+"split": "far",
+"intended": "stiletto nail",
+"kind": "stiletto heel",
+"listed": false,
+"ratio": 0.9929
+},
+{
+"category": 592,
+"split": "far",
+"intended": "press on nail",
+"kind": "nail polish",
+"listed": false,
+"ratio": 0.9854
+},
+{
+"category": 592,
+"split": "far",
+"intended": "gel nail",
+"kind": "nail polish",
+"listed": false,
+"ratio": 0.9134
+},
+{
+"category": 592,
+"split": "far",
+"intended": "almond nail",
+"kind": "manicure",
+"listed": false,
+"ratio": 0.9895
+},
+{
+"category": 534,
+"split": "far",
+"intended": "vair",
+"kind": "fess",
+"listed": false,
+"ratio": 0.9955
+},
+{
+"category": 534,
+"split": "far",
+"intended": "purpure",
+"kind": "cinnabar",
+"listed": false,
+"ratio": 0.9771
+},
+{
+"category": 534,
+"split": "far",
+"intended": "murrey",
+"kind": "griffin segreant",
+"listed": false,
+"ratio": 0.9679
+},
+{
+"category": 534,
+"split": "far",
+"intended": "vair",
+"kind": "fess",
+"listed": false,
+"ratio": 0.9955
+},
+{
+"category": 534,
+"split": "far",
+"intended": "sanguine",
+"kind": "cinnabar",
+"listed": false,
+"ratio": 0.9999
+},
+{
+"category": 581,
+"split": "far",
+"intended": "cloth",
+"kind": "silk",
+"listed": false,
+"ratio": 0.995
+},
+{
+"category": 581,
+"split": "far",
+"intended": "goatskin",
+"kind": "calfskin",
+"listed": false,
+"ratio": 0.898
+},
+{
+"category": 581,
+"split": "far",
+"intended": "embossing",
+"kind": "glass etching",
+"listed": false,
+"ratio": 0.9415
+},
+{
+"category": 581,
+"split": "far",
+"intended": "dust jacket",
+"kind": "dust jacket",
+"listed": true,
+"ratio": 0.3758
+},
+{
+"category": 581,
+"split": "far",
+"intended": "faux leather",
+"kind": "patent leather",
+"listed": false,
+"ratio": 0.8733
+},
+{
+"category": 522,
+"split": "far",
+"intended": "trapeze",
+"kind": "trapeze",
+"listed": true,
+"ratio": 0.4768
+},
+{
+"category": 522,
+"split": "far",
+"intended": "balance ladder",
+"kind": "scaling ladder",
+"listed": false,
+"ratio": 0.9748
+},
+{
+"category": 522,
+"split": "far",
+"intended": "cyr wheel",
+"kind": "catherine wheel",
+"listed": false,
+"ratio": 0.9669
+},
+{
+"category": 522,
+"split": "far",
+"intended": "balance ladder",
+"kind": "scaling ladder",
+"listed": false,
+"ratio": 0.9748
+},
+{
+"category": 522,
+"split": "far",
+"intended": "trapeze",
+"kind": "trapeze",
+"listed": true,
+"ratio": 0.4768
+},
+{
+"category": 523,
+"split": "far",
+"intended": "stand up comedian",
+"kind": "stand up comedian",
+"listed": true,
+"ratio": 0.3626
+},
+{
+"category": 523,
+"split": "far",
+"intended": "rodeo clown",
+"kind": "clown",
+"listed": false,
+"ratio": 0.7705
+},
+{
+"category": 523,
+"split": "far",
+"intended": "rodeo clown",
+"kind": "clown",
+"listed": false,
+"ratio": 0.7705
+},
+{
+"category": 523,
+"split": "far",
+"intended": "mime",
+"kind": "mime",
+"listed": true,
+"ratio": 0.224
+},
+{
+"category": 523,
+"split": "far",
+"intended": "improv actor",
+"kind": "actor",
+"listed": false,
+"ratio": 0.9036
+},
+{
+"category": 544,
+"split": "far",
+"intended": "plague mask",
+"kind": "plague doctor mask",
+"listed": false,
+"ratio": 0.8499
+},
+{
+"category": 544,
+"split": "far",
+"intended": "catcher mask",
+"kind": "batting helmet",
+"listed": false,
+"ratio": 0.9428
+},
+{
+"category": 544,
+"split": "far",
+"intended": "full face snorkel mask",
+"kind": "dive mask",
+"listed": false,
+"ratio": 0.8745
+},
+{
+"category": 544,
+"split": "far",
+"intended": "gas mask",
+"kind": "gas mask",
+"listed": true,
+"ratio": 0.6141
+},
+{
+"category": 544,
+"split": "far",
+"intended": "surgical mask",
+"kind": "surgical mask",
+"listed": true,
+"ratio": 0.5479
+},
+{
+"category": 532,
+"split": "far",
+"intended": "stag",
+"kind": "red deer",
+"listed": false,
+"ratio": 0.9699
+},
+{
+"category": 532,
+"split": "far",
+"intended": "cockatrice",
+"kind": "basilisk",
+"listed": false,
+"ratio": 0.9546
+},
+{
+"category": 532,
+"split": "far",
+"intended": "talbot",
+"kind": "norland",
+"listed": false,
+"ratio": 0.9935
+},
+{
+"category": 532,
+"split": "far",
+"intended": "talbot",
+"kind": "norland",
+"listed": false,
+"ratio": 0.9935
+},
+{
+"category": 532,
+"split": "far",
+"intended": "double headed eagle",
+"kind": "golden eagle",
+"listed": false,
+"ratio": 0.9613
+},
+{
+"category": 559,
+"split": "far",
+"intended": "crooked teeth",
+"kind": "brace",
+"listed": false,
+"ratio": 0.9853
+},
+{
+"category": 559,
+"split": "far",
+"intended": "plaque",
+"kind": "candida",
+"listed": false,
+"ratio": 0.9983
+},
+{
+"category": 559,
+"split": "far",
+"intended": "worn enamel",
+"kind": "root canal",
+"listed": false,
+"ratio": 0.9747
+},
+{
+"category": 559,
+"split": "far",
+"intended": "crossbite",
+"kind": "root canal",
+"listed": false,
+"ratio": 0.9975
+},
+{
+"category": 559,
+"split": "far",
+"intended": "abscess",
+"kind": "blister",
+"listed": false,
+"ratio": 0.9774
+},
+{
+"category": 577,
+"split": "far",
+"intended": "endpaper",
+"kind": "dust jacket",
+"listed": true,
+"ratio": 0.9636
+},
+{
+"category": 577,
+"split": "far",
+"intended": "title page",
+"kind": "calendar page",
+"listed": false,
+"ratio": 0.9638
+},
+{
+"category": 577,
+"split": "far",
+"intended": "frontispiece",
+"kind": "dust jacket",
+"listed": true,
+"ratio": 0.9953
+},
+{
+"category": 577,
+"split": "far",
+"intended": "dust jacket",
+"kind": "dust jacket",
+"listed": true,
+"ratio": 0.3795
+},
+{
+"category": 577,
+"split": "far",
+"intended": "frontispiece",
+"kind": "dust jacket",
+"listed": true,
+"ratio": 0.9953
+},
+{
+"category": 545,
+"split": "far",
+"intended": "mapiko mask",
+"kind": "african tribal mask",
+"listed": false,
+"ratio": 0.9657
+},
+{
+"category": 545,
+"split": "far",
+"intended": "venetian bauta",
+"kind": "algaita",
+"listed": false,
+"ratio": 0.9938
+},
+{
+"category": 545,
+"split": "far",
+"intended": "barong mask",
+"kind": "oni mask",
+"listed": true,
+"ratio": 0.8914
+},
+{
+"category": 545,
+"split": "far",
+"intended": "diablada mask",
+"kind": "oni mask",
+"listed": true,
+"ratio": 0.8551
+},
+{
+"category": 545,
+"split": "far",
+"intended": "noh mask",
+"kind": "noh mask",
+"listed": true,
+"ratio": 0.5775
+},
+{
+"category": 548,
+"split": "far",
+"intended": "boxwork",
+"kind": "capped column",
+"listed": false,
+"ratio": 0.9986
+},
+{
+"category": 548,
+"split": "far",
+"intended": "cave curtain",
+"kind": "fly curtain",
+"listed": false,
+"ratio": 0.959
+},
+{
+"category": 548,
+"split": "far",
+"intended": "stalagmite",
+"kind": "stromatolite",
+"listed": false,
+"ratio": 0.9863
+},
+{
+"category": 548,
+"split": "far",
+"intended": "rimstone dam",
+"kind": "dam",
+"listed": false,
+"ratio": 0.9695
+},
+{
+"category": 548,
+"split": "far",
+"intended": "helictite",
+"kind": "ventifact",
+"listed": false,
+"ratio": 0.9981
+},
+{
+"category": 512,
+"split": "far",
+"intended": "polka",
+"kind": "polka",
+"listed": true,
+"ratio": 0.4401
+},
+{
+"category": 512,
+"split": "far",
+"intended": "morri dance",
+"kind": "kabuki dance",
+"listed": false,
+"ratio": 0.9889
+},
+{
+"category": 512,
+"split": "far",
+"intended": "hora",
+"kind": "salsa",
+"listed": false,
+"ratio": 0.9725
+},
+{
+"category": 512,
+"split": "far",
+"intended": "highland fling",
+"kind": "farandole",
+"listed": false,
+"ratio": 0.9915
+},
+{
+"category": 512,
+"split": "far",
+"intended": "square dance",
+"kind": "jazz dance",
+"listed": false,
+"ratio": 0.9939
+},
+{
+"category": 536,
+"split": "far",
+"intended": "sheriff star",
+"kind": "garter star",
+"listed": false,
+"ratio": 0.9857
+},
+{
+"category": 536,
+"split": "far",
+"intended": "national emblem",
+"kind": "national flag",
+"listed": false,
+"ratio": 0.8187
+},
+{
+"category": 536,
+"split": "far",
+"intended": "car emblem",
+"kind": "car radio",
+"listed": false,
+"ratio": 0.9872
+},
+{
+"category": 536,
+"split": "far",
+"intended": "coat of arm",
+"kind": "banner of arm",
+"listed": false,
+"ratio": 0.7965
+},
+{
+"category": 536,
+"split": "far",
+"intended": "military insignia",
+"kind": "rank insignia",
+"listed": false,
+"ratio": 0.6611
+},
+{
+"category": 576,
+"split": "far",
+"intended": "cuneiform",
+"kind": "cuneiform tablet",
+"listed": false,
+"ratio": 0.8204
+},
+{
+"category": 576,
+"split": "far",
+"intended": "arabic script",
+"kind": "insular script",
+"listed": false,
+"ratio": 0.967
+},
+{
+"category": 576,
+"split": "far",
+"intended": "cuneiform",
+"kind": "cuneiform tablet",
+"listed": false,
+"ratio": 0.8204
+},
+{
+"category": 576,
+"split": "far",
+"intended": "tamil script",
+"kind": "insular script",
+"listed": false,
+"ratio": 0.9367
+},
+{
+"category": 576,
+"split": "far",
+"intended": "chinese character",
+"kind": "chinese brush",
+"listed": false,
+"ratio": 0.9721
+},
+{
+"category": 574,
+"split": "far",
+"intended": "dictionary",
+"kind": "dictionary",
+"listed": true,
+"ratio": 0.416
+},
+{
+"category": 574,
+"split": "far",
+"intended": "coffee table book",
+"kind": "coffee table",
+"listed": false,
+"ratio": 0.9323
+},
+{
+"category": 574,
+"split": "far",
+"intended": "comic book",
+"kind": "comic book",
+"listed": true,
+"ratio": 0.7117
+},
+{
+"category": 574,
+"split": "far",
+"intended": "comic book",
+"kind": "comic book",
+"listed": true,
+"ratio": 0.7117
+},
+{
+"category": 574,
+"split": "far",
+"intended": "coffee table book",
+"kind": "coffee table",
+"listed": false,
+"ratio": 0.9323
+},
+{
+"category": 511,
+"split": "far",
+"intended": "tango",
+"kind": "tango dancer",
+"listed": false,
+"ratio": 0.994
+},
+{
+"category": 511,
+"split": "far",
+"intended": "cha cha cha",
+"kind": "charleston",
+"listed": false,
+"ratio": 0.9906
+},
+{
+"category": 511,
+"split": "far",
+"intended": "waltz",
+"kind": "waltz",
+"listed": true,
+"ratio": 0.4823
+},
+{
+"category": 511,
+"split": "far",
+"intended": "paso doble",
+"kind": "bachata",
+"listed": false,
+"ratio": 0.9962
+},
+{
+"category": 511,
+"split": "far",
+"intended": "cha cha cha",
+"kind": "charleston",
+"listed": false,
+"ratio": 0.9906
+}
+]

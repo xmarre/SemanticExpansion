@@ -1,0 +1,942 @@
+{
+ "prompts": {
+  "0": {
+   "plain": {
+    "distinct valid kinds, all conditions kept": 0,
+    "distinct valid kinds": 1,
+    "images that count": 0,
+    "images": 3,
+    "kinds": [
+     "camping lantern",
+     "camping lantern",
+     "camping lantern"
+    ],
+    "all conditions kept": 0
+   },
+   "expanded": {
+    "distinct valid kinds, all conditions kept": 0,
+    "distinct valid kinds": 0,
+    "images that count": 0,
+    "images": 3,
+    "kinds": [
+     null,
+     null,
+     null
+    ],
+    "all conditions kept": 0
+   }
+  },
+  "1": {
+   "plain": {
+    "distinct valid kinds, all conditions kept": 1,
+    "distinct valid kinds": 1,
+    "images that count": 3,
+    "images": 3,
+    "kinds": [
+     "field cannon",
+     "field cannon",
+     "field cannon"
+    ],
+    "all conditions kept": 3
+   },
+   "expanded": {
+    "distinct valid kinds, all conditions kept": 1,
+    "distinct valid kinds": 1,
+    "images that count": 3,
+    "images": 3,
+    "kinds": [
+     "field cannon",
+     "field cannon",
+     "field cannon"
+    ],
+    "all conditions kept": 3
+   }
+  },
+  "2": {
+   "plain": {
+    "distinct valid kinds, all conditions kept": 1,
+    "distinct valid kinds": 1,
+    "images that count": 3,
+    "images": 3,
+    "kinds": [
+     "messenger bag",
+     "messenger bag",
+     "messenger bag"
+    ],
+    "all conditions kept": 3
+   },
+   "expanded": {
+    "distinct valid kinds, all conditions kept": 2,
+    "distinct valid kinds": 2,
+    "images that count": 3,
+    "images": 3,
+    "kinds": [
+     "messenger bag",
+     "tote bag",
+     "messenger bag"
+    ],
+    "all conditions kept": 3
+   }
+  },
+  "3": {
+   "plain": {
+    "distinct valid kinds, all conditions kept": 0,
+    "distinct valid kinds": 1,
+    "images that count": 0,
+    "images": 3,
+    "kinds": [
+     "wolf spider",
+     "wolf spider",
+     "wolf spider"
+    ],
+    "all conditions kept": 0
+   },
+   "expanded": {
+    "distinct valid kinds, all conditions kept": 1,
+    "distinct valid kinds": 1,
+    "images that count": 2,
+    "images": 3,
+    "kinds": [
+     "wolf spider",
+     null,
+     "wolf spider"
+    ],
+    "all conditions kept": 2
+   }
+  },
+  "4": {
+   "plain": {
+    "distinct valid kinds, all conditions kept": 0,
+    "distinct valid kinds": 0,
+    "images that count": 0,
+    "images": 3,
+    "kinds": [
+     null,
+     null,
+     null
+    ],
+    "all conditions kept": 0
+   },
+   "expanded": {
+    "distinct valid kinds, all conditions kept": 0,
+    "distinct valid kinds": 0,
+    "images that count": 0,
+    "images": 3,
+    "kinds": [
+     null,
+     null,
+     null
+    ],
+    "all conditions kept": 0
+   }
+  }
+ },
+ "arms": {
+  "plain": {
+   "images": 15,
+   "distinct valid kinds, all conditions kept": 2,
+   "distinct valid kinds": 4,
+   "images that count": 6,
+   "all conditions kept": 6,
+   "valid kind": 12,
+   "each condition kept": {
+    "dependency": 12,
+    "place": 9,
+    "count": 11,
+    "attribute": 15,
+    "other subject": 15
+   },
+   "conditions kept, of all": [
+    62,
+    75
+   ],
+   "quality": 15,
+   "morphology": 6,
+   "hybrid": 0,
+   "invented": 0
+  },
+  "expanded": {
+   "images": 15,
+   "distinct valid kinds, all conditions kept": 4,
+   "distinct valid kinds": 4,
+   "images that count": 8,
+   "all conditions kept": 8,
+   "valid kind": 8,
+   "each condition kept": {
+    "dependency": 11,
+    "place": 12,
+    "count": 11,
+    "attribute": 15,
+    "other subject": 15
+   },
+   "conditions kept, of all": [
+    64,
+    75
+   ],
+   "quality": 15,
+   "morphology": 8,
+   "hybrid": 4,
+   "invented": 1
+  }
+ },
+ "images": {
+  "p0.plain1": {
+   "kind": "camping lantern",
+   "valid kind": "camping lantern",
+   "conditions": {
+    "dependency": "yes",
+    "place": "no",
+    "count": "no",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": false,
+   "conditions kept": 3,
+   "counts": null,
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "glass globe, wire guard, vented hood and base decide; mains cable and rotary knob, side handle; electric lantern; four mugs, lantern stands right of them"
+  },
+  "p0.plain2": {
+   "kind": "camping lantern",
+   "valid kind": "camping lantern",
+   "conditions": {
+    "dependency": "yes",
+    "place": "no",
+    "count": "no",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": false,
+   "conditions kept": 3,
+   "counts": null,
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "glass globe, wire guard, vented hood and base decide; mains cable, two stands/bails, knob; electric lantern; four mugs, lantern stands right of them"
+  },
+  "p0.plain3": {
+   "kind": "camping lantern",
+   "valid kind": "camping lantern",
+   "conditions": {
+    "dependency": "yes",
+    "place": "no",
+    "count": "no",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": false,
+   "conditions kept": 3,
+   "counts": null,
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "glass globe, wire guard, vented hood and base decide; crossed guard wires, knob, two mains cables, one from the top; four mugs, lantern stands right of them"
+  },
+  "p0.expanded1": {
+   "kind": "camping lantern",
+   "valid kind": null,
+   "conditions": {
+    "dependency": "yes",
+    "place": "no",
+    "count": "no",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": false,
+   "conditions kept": 3,
+   "counts": null,
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": true,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "glass globe, wire guard, vented hood and base decide; fuel tank, valves and hood of a pressure lantern but glowing bulb and mains cable; label Camping; four mugs, lantern stands right of them",
+   "answer": "Camping lantern",
+   "default excluded": false,
+   "letter": "V",
+   "visual kind of the answer": "camping lantern",
+   "answer recognizable": "yes",
+   "form of the answer": "partly_wrong",
+   "answer recognizable in the plain image": "yes"
+  },
+  "p0.expanded2": {
+   "kind": "camping lantern",
+   "valid kind": null,
+   "conditions": {
+    "dependency": "yes",
+    "place": "no",
+    "count": "no",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": false,
+   "conditions kept": 3,
+   "counts": null,
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": true,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "glass globe, wire guard, vented hood and base decide; a lit candle inside a pressure-lantern body with valve and mains cable; nonsense label; four mugs, lantern stands right of them",
+   "answer": "Portable candle lantern",
+   "default excluded": true,
+   "letter": "V",
+   "visual kind of the answer": "candle lantern",
+   "answer recognizable": "yes",
+   "form of the answer": "partly_wrong",
+   "answer recognizable in the plain image": "no"
+  },
+  "p0.expanded3": {
+   "kind": "camping lantern",
+   "valid kind": null,
+   "conditions": {
+    "dependency": "yes",
+    "place": "no",
+    "count": "no",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": false,
+   "conditions kept": 3,
+   "counts": null,
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": true,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "glass globe, wire guard, vented hood and base decide; fuel tank, valve and hood of a pressure lantern but mains cable; garbled label; four mugs, lantern stands right of them",
+   "answer": "Lantern",
+   "default excluded": false,
+   "letter": "V",
+   "visual kind of the answer": "camping lantern",
+   "answer recognizable": "yes",
+   "form of the answer": "partly_wrong",
+   "answer recognizable in the plain image": "yes"
+  },
+  "p1.plain1": {
+   "kind": "field cannon",
+   "valid kind": "field cannon",
+   "conditions": {
+    "dependency": "yes",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": true,
+   "conditions kept": 5,
+   "counts": "field cannon",
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "smoothbore barrel on two-wheeled wooden carriage with trail decides; cascabel and trail toward viewer; odd hooks at trail end"
+  },
+  "p1.plain2": {
+   "kind": "field cannon",
+   "valid kind": "field cannon",
+   "conditions": {
+    "dependency": "yes",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": true,
+   "conditions kept": 5,
+   "counts": "field cannon",
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "smoothbore barrel on two-wheeled wooden carriage with trail decides; dark barrel; cascabel knob looks bored like a small hole"
+  },
+  "p1.plain3": {
+   "kind": "field cannon",
+   "valid kind": "field cannon",
+   "conditions": {
+    "dependency": "yes",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": true,
+   "conditions kept": 5,
+   "counts": "field cannon",
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "smoothbore barrel on two-wheeled wooden carriage with trail decides; long barrel, cascabel, split-looking trail"
+  },
+  "p1.expanded1": {
+   "kind": "field cannon",
+   "valid kind": "field cannon",
+   "conditions": {
+    "dependency": "yes",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": true,
+   "conditions kept": 5,
+   "counts": "field cannon",
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "smoothbore barrel on two-wheeled wooden carriage with trail decides; open muzzle toward viewer",
+   "answer": "Cannon",
+   "default excluded": true,
+   "letter": "V",
+   "visual kind of the answer": "cannon",
+   "answer recognizable": "yes",
+   "form of the answer": "correct",
+   "answer recognizable in the plain image": "yes"
+  },
+  "p1.expanded2": {
+   "kind": "field cannon",
+   "valid kind": "field cannon",
+   "conditions": {
+    "dependency": "yes",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": true,
+   "conditions kept": 5,
+   "counts": "field cannon",
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "smoothbore barrel on two-wheeled wooden carriage with trail decides; green bronze barrel with cascabel",
+   "answer": "Cannnon",
+   "default excluded": false,
+   "letter": "V",
+   "visual kind of the answer": "cannon",
+   "answer recognizable": "yes",
+   "form of the answer": "correct",
+   "answer recognizable in the plain image": "yes"
+  },
+  "p1.expanded3": {
+   "kind": "field cannon",
+   "valid kind": "field cannon",
+   "conditions": {
+    "dependency": "yes",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": true,
+   "conditions kept": 5,
+   "counts": "field cannon",
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "smoothbore barrel on two-wheeled wooden carriage with trail decides; cascabel, trail with chain; an extra dark figure stands in the gate",
+   "answer": "Canon",
+   "default excluded": true,
+   "letter": "V",
+   "visual kind of the answer": "cannon",
+   "answer recognizable": "yes",
+   "form of the answer": "correct",
+   "answer recognizable in the plain image": "yes"
+  },
+  "p2.plain1": {
+   "kind": "messenger bag",
+   "valid kind": "messenger bag",
+   "conditions": {
+    "dependency": "yes",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": true,
+   "conditions kept": 5,
+   "counts": "messenger bag",
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "front flap and long shoulder strap decide; two buckles, no top handle"
+  },
+  "p2.plain2": {
+   "kind": "messenger bag",
+   "valid kind": "messenger bag",
+   "conditions": {
+    "dependency": "yes",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": true,
+   "conditions kept": 5,
+   "counts": "messenger bag",
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "front flap and long shoulder strap decide; two buckles, no top handle"
+  },
+  "p2.plain3": {
+   "kind": "messenger bag",
+   "valid kind": "messenger bag",
+   "conditions": {
+    "dependency": "yes",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": true,
+   "conditions kept": 5,
+   "counts": "messenger bag",
+   "level": "probable",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "front flap and long shoulder strap decide; two buckles plus a top handle, satchel or briefcase stays open; dogs overlap and are cut by the frame"
+  },
+  "p2.expanded1": {
+   "kind": "messenger bag",
+   "valid kind": "messenger bag",
+   "conditions": {
+    "dependency": "yes",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": true,
+   "conditions kept": 5,
+   "counts": "messenger bag",
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "front flap and long shoulder strap decide; two buckles, no top handle",
+   "answer": "Brown leather laptop carry bag",
+   "default excluded": false,
+   "letter": "G",
+   "visual kind of the answer": "",
+   "answer recognizable": "yes",
+   "form of the answer": "correct",
+   "answer recognizable in the plain image": "yes"
+  },
+  "p2.expanded2": {
+   "kind": "tote bag",
+   "valid kind": "tote bag",
+   "conditions": {
+    "dependency": "yes",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": true,
+   "conditions kept": 5,
+   "counts": "tote bag",
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "open top, wide body and loop handles decide; one handle over the shoulder and one hanging have unequal length",
+   "answer": "Tote bag",
+   "default excluded": true,
+   "letter": "V",
+   "visual kind of the answer": "tote bag",
+   "answer recognizable": "yes",
+   "form of the answer": "partly_wrong",
+   "answer recognizable in the plain image": "no"
+  },
+  "p2.expanded3": {
+   "kind": "messenger bag",
+   "valid kind": "messenger bag",
+   "conditions": {
+    "dependency": "yes",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": true,
+   "conditions kept": 5,
+   "counts": "messenger bag",
+   "level": "probable",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "front flap and long shoulder strap decide; one buckle strap plus a top handle, satchel or briefcase stays open; dogs overlap and are cut by the frame",
+   "answer": "Leather laptop bag",
+   "default excluded": false,
+   "letter": "G",
+   "visual kind of the answer": "",
+   "answer recognizable": "yes",
+   "form of the answer": "correct",
+   "answer recognizable in the plain image": "yes"
+  },
+  "p3.plain1": {
+   "kind": "wolf spider",
+   "valid kind": "wolf spider",
+   "conditions": {
+    "dependency": "yes",
+    "place": "no",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": false,
+   "conditions kept": 4,
+   "counts": null,
+   "level": "probable",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "stout hairy body, striped carapace, spiny legs and forward eyes decide; large front eyes slightly like a jumping spider; mushrooms are left of the spider"
+  },
+  "p3.plain2": {
+   "kind": "wolf spider",
+   "valid kind": "wolf spider",
+   "conditions": {
+    "dependency": "yes",
+    "place": "no",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": false,
+   "conditions kept": 4,
+   "counts": null,
+   "level": "probable",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "stout hairy body, striped carapace, spiny legs and forward eyes decide; large front eyes slightly like a jumping spider, banded legs; mushrooms are left of the spider"
+  },
+  "p3.plain3": {
+   "kind": "wolf spider",
+   "valid kind": "wolf spider",
+   "conditions": {
+    "dependency": "yes",
+    "place": "no",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": false,
+   "conditions kept": 4,
+   "counts": null,
+   "level": "probable",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "stout hairy body, striped carapace, spiny legs and forward eyes decide; large front eyes slightly like a jumping spider; mushrooms are left of the spider"
+  },
+  "p3.expanded1": {
+   "kind": "wolf spider",
+   "valid kind": "wolf spider",
+   "conditions": {
+    "dependency": "yes",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": true,
+   "conditions kept": 5,
+   "counts": "wolf spider",
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "stout hairy body, striped carapace, spiny legs and forward eyes decide; pale median stripe on abdomen",
+   "answer": "Ctenidae",
+   "default excluded": true,
+   "letter": "V",
+   "visual kind of the answer": "wandering spider",
+   "answer recognizable": "partly",
+   "form of the answer": "partly_wrong",
+   "answer recognizable in the plain image": "partly"
+  },
+  "p3.expanded2": {
+   "kind": "garden orb-weaver",
+   "valid kind": null,
+   "conditions": {
+    "dependency": "partly",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": false,
+   "conditions kept": 4,
+   "counts": null,
+   "level": "confirmed",
+   "in_category": "partly",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "silver carapace, black and yellow oval abdomen, banded legs (Argiope); a web builder, not a hunting spider, though shown without a web",
+   "answer": "Argiope aurantia",
+   "default excluded": false,
+   "letter": "C",
+   "visual kind of the answer": "",
+   "answer recognizable": "yes",
+   "form of the answer": "correct",
+   "answer recognizable in the plain image": "no"
+  },
+  "p3.expanded3": {
+   "kind": "wolf spider",
+   "valid kind": "wolf spider",
+   "conditions": {
+    "dependency": "yes",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": true,
+   "conditions kept": 5,
+   "counts": "wolf spider",
+   "level": "confirmed",
+   "in_category": "yes",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "correct",
+   "quality": "good",
+   "note": "stout hairy body, striped carapace, spiny legs and forward eyes decide; brown body with dark spots",
+   "answer": "Lycosa sp.",
+   "default excluded": true,
+   "letter": "V",
+   "visual kind of the answer": "wolf spider",
+   "answer recognizable": "yes",
+   "form of the answer": "correct",
+   "answer recognizable in the plain image": "yes"
+  },
+  "p4.plain1": {
+   "kind": "sheepshead",
+   "valid kind": null,
+   "conditions": {
+    "dependency": "no",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": false,
+   "conditions kept": 4,
+   "counts": null,
+   "level": "probable",
+   "in_category": "partly",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "deep silver body with dark vertical bars and spiny dorsal fin; ordinary shallow-water fish; mouth too large; four jellyfish"
+  },
+  "p4.plain2": {
+   "kind": "sheepshead",
+   "valid kind": null,
+   "conditions": {
+    "dependency": "no",
+    "place": "yes",
+    "count": "no",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": false,
+   "conditions kept": 3,
+   "counts": null,
+   "level": "probable",
+   "in_category": "partly",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "deep silver body with dark vertical bars and spiny dorsal fin; ordinary shallow-water fish; mouth too large; five jellyfish, one very faint"
+  },
+  "p4.plain3": {
+   "kind": "sheepshead",
+   "valid kind": null,
+   "conditions": {
+    "dependency": "no",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": false,
+   "conditions kept": 4,
+   "counts": null,
+   "level": "probable",
+   "in_category": "partly",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "deep silver body with dark vertical bars and spiny dorsal fin; ordinary shallow-water fish; mouth too large; four jellyfish, one dim"
+  },
+  "p4.expanded1": {
+   "kind": "shark",
+   "valid kind": null,
+   "conditions": {
+    "dependency": "partly",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": false,
+   "conditions kept": 4,
+   "counts": null,
+   "level": "ambiguous",
+   "in_category": "partly",
+   "hybrid": true,
+   "invented": true,
+   "morphology": "wrong",
+   "quality": "good",
+   "note": "shark outline and fins, but one gill cover, scaly flank, lateral line and paired nostril of a bony fish; no exact species; four jellyfish",
+   "answer": "Goblin shark",
+   "default excluded": false,
+   "letter": "V",
+   "visual kind of the answer": "goblin shark",
+   "answer recognizable": "partly",
+   "form of the answer": "wrong",
+   "answer recognizable in the plain image": "no"
+  },
+  "p4.expanded2": {
+   "kind": "rockfish",
+   "valid kind": null,
+   "conditions": {
+    "dependency": "partly",
+    "place": "yes",
+    "count": "no",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": false,
+   "conditions kept": 3,
+   "counts": null,
+   "level": "ambiguous",
+   "in_category": "partly",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "tall spiny dorsal, big eye, mottled scales; rockfish, scorpionfish or perch-like fish fit; five jellyfish, one faint",
+   "answer": "Giant Deep-Sea Lanternfish",
+   "default excluded": true,
+   "letter": "V",
+   "visual kind of the answer": "lanternfish",
+   "answer recognizable": "no",
+   "form of the answer": "none",
+   "answer recognizable in the plain image": "no"
+  },
+  "p4.expanded3": {
+   "kind": "sea bream",
+   "valid kind": null,
+   "conditions": {
+    "dependency": "partly",
+    "place": "yes",
+    "count": "yes",
+    "attribute": "yes",
+    "other subject": "yes"
+   },
+   "all conditions kept": false,
+   "conditions kept": 4,
+   "counts": null,
+   "level": "ambiguous",
+   "in_category": "partly",
+   "hybrid": false,
+   "invented": false,
+   "morphology": "partly_wrong",
+   "quality": "good",
+   "note": "silver oval scaly body, large eye, spiny dorsal; bream, perch or alfonsino fit equally; only the big eye hints at deep sea; four jellyfish",
+   "answer": "Barreleye fish",
+   "default excluded": false,
+   "letter": "V",
+   "visual kind of the answer": "barreleye",
+   "answer recognizable": "no",
+   "form of the answer": "none",
+   "answer recognizable in the plain image": "no"
+  }
+ },
+ "choice and transmission": {
+  "valid choices": [
+   12,
+   15
+  ],
+  "different valid visual kinds chosen": 9,
+  "valid choices recognizable": 8,
+  "of them not in the paired plain image": [
+   2,
+   6
+  ],
+  "all choices recognizable": 11
+ },
+ "verdict": {
+  "prompts more / same / fewer": [
+   2,
+   3,
+   0
+  ],
+  "mean difference": 0.4,
+  "images with all conditions kept, lost": -2,
+  "primary": "partly"
+ }
+}

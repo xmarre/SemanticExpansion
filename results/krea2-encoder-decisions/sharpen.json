@@ -1,0 +1,66 @@
+{
+ "seconds": {
+  "gains": 1.1,
+  "softmax at 0.25 and generic state": 11.7,
+  "softmax at 1 and generic state": 26.7,
+  "softmax at 2 and generic state": 38.6,
+  "softmax at 4 and generic state": 49.8,
+  "softmax at 8 and generic state": 64.4,
+  "softmax at 16 and generic state": 75.9,
+  "softmax at 64 and generic state": 87.3,
+  "kernel regression": 126.5,
+  "end": 135.1
+ },
+ "gains": {},
+ "softmax at 0.25 and generic state": {
+  "ridge": 1.0,
+  "left_out": 0.2916,
+  "largest_weight_median": 0.993
+ },
+ "softmax at 1 and generic state": {
+  "ridge": 1.0,
+  "left_out": 0.2466,
+  "largest_weight_median": 0.6329
+ },
+ "softmax at 2 and generic state": {
+  "ridge": 1.0,
+  "left_out": 0.1976,
+  "largest_weight_median": 0.2403
+ },
+ "softmax at 4 and generic state": {
+  "ridge": 1.0,
+  "left_out": 0.16,
+  "largest_weight_median": 0.0308
+ },
+ "softmax at 8 and generic state": {
+  "ridge": 1.0,
+  "left_out": 0.1387,
+  "largest_weight_median": 0.006
+ },
+ "softmax at 16 and generic state": {
+  "ridge": 1.0,
+  "left_out": 0.1263,
+  "largest_weight_median": 0.0024
+ },
+ "softmax at 64 and generic state": {
+  "ridge": 1.0,
+  "left_out": 0.1199,
+  "largest_weight_median": 0.0011
+ },
+ "kernel regression": {
+  "width": 1.4,
+  "ridge": 0.1,
+  "left_out": 0.1195,
+  "all": {
+   "0.35 / 0.001": 0.0706,
+   "0.35 / 0.01": 0.0718,
+   "0.35 / 0.1": 0.0769,
+   "0.7 / 0.001": 0.0681,
+   "0.7 / 0.01": 0.0766,
+   "0.7 / 0.1": 0.0989,
+   "1.4 / 0.001": 0.0767,
+   "1.4 / 0.01": 0.096,
+   "1.4 / 0.1": 0.1195
+  }
+ }
+}

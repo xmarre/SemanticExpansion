@@ -1,0 +1,343 @@
+[
+ {
+  "id": "R005",
+  "category": "a caribbean dish",
+  "request": "a caribbean dish from Jamaica",
+  "name": "bammy",
+  "all_answers": [
+   "jerk chicken",
+   "ackee and saltfish",
+   "curry goat",
+   "rice and peas",
+   "bammy"
+  ]
+ },
+ {
+  "id": "R015",
+  "category": "a martial arts strike",
+  "request": "a martial arts strike allowed in boxing",
+  "name": "uppercut",
+  "all_answers": [
+   "uppercut",
+   "jab",
+   "hook",
+   "cross"
+  ]
+ },
+ {
+  "id": "R022",
+  "category": "a macaque or baboon",
+  "request": "a macaque or baboon that lives in cold mountains",
+  "name": "japanese macaque",
+  "all_answers": [
+   "japanese macaque",
+   "barbary macaque"
+  ]
+ },
+ {
+  "id": "R024",
+  "category": "a skewer or kebab",
+  "request": "a skewer or kebab usually made with poultry",
+  "name": "yakitori",
+  "all_answers": [
+   "yakitori",
+   "satay skewer",
+   "chicken tikka"
+  ]
+ },
+ {
+  "id": "R025",
+  "category": "a mirror",
+  "request": "a mirror small enough to hold",
+  "name": "shaving mirror",
+  "all_answers": [
+   "hand mirror",
+   "shaving mirror",
+   "compact mirror"
+  ]
+ },
+ {
+  "id": "R034",
+  "category": "a crocodilian",
+  "request": "a crocodilian from Africa or from Asia",
+  "name": "chinese alligator",
+  "all_answers": [
+   "saltwater crocodile",
+   "gharial",
+   "chinese alligator",
+   "mugger crocodile",
+   "dwarf crocodile",
+   "slender-snouted crocodile"
+  ]
+ },
+ {
+  "id": "R039",
+  "category": "a hindu deity",
+  "request": "a hindu deity linked with the sky and weather",
+  "name": "surya",
+  "all_answers": [
+   "indra",
+   "surya"
+  ]
+ },
+ {
+  "id": "R040",
+  "category": "a wine glass",
+  "request": "a wine glass that is small for strong sweet drinks",
+  "name": "port glass",
+  "all_answers": [
+   "port glass",
+   "sherry copita",
+   "dessert wine glass"
+  ]
+ },
+ {
+  "id": "R049",
+  "category": "a butcher's tool",
+  "request": "a butcher's tool used by hand to cut a carcass",
+  "name": "bone saw",
+  "all_answers": [
+   "cleaver",
+   "boning knife",
+   "bone saw",
+   "skinning knife"
+  ]
+ },
+ {
+  "id": "R058",
+  "category": "a herbal infusion",
+  "request": "a herbal infusion from South Africa",
+  "name": "honeybush",
+  "all_answers": [
+   "rooibos",
+   "honeybush"
+  ]
+ },
+ {
+  "id": "R062",
+  "category": "a christmas food",
+  "request": "a christmas food served as the main course",
+  "name": "roast goose",
+  "all_answers": [
+   "roast turkey",
+   "glazed ham",
+   "roast goose"
+  ]
+ },
+ {
+  "id": "R072",
+  "category": "a quartz variety",
+  "request": "a quartz variety with bands or eyes",
+  "name": "onyx",
+  "all_answers": [
+   "agate",
+   "onyx"
+  ]
+ },
+ {
+  "id": "R080",
+  "category": "a marsupial",
+  "request": "a marsupial that moves in great leaps",
+  "name": "wallaroo",
+  "all_answers": [
+   "red kangaroo",
+   "wallaroo"
+  ]
+ },
+ {
+  "id": "R081",
+  "category": "a paintbrush",
+  "request": "a paintbrush used by artists",
+  "name": "rigger",
+  "all_answers": [
+   "flat brush",
+   "round brush",
+   "filbert",
+   "fan brush",
+   "rigger",
+   "mop brush",
+   "liner brush"
+  ]
+ },
+ {
+  "id": "R091",
+  "category": "an arachnid",
+  "request": "an arachnid of warm humid forests",
+  "name": "tailless whip scorpion",
+  "all_answers": [
+   "emperor scorpion",
+   "whip scorpion",
+   "tailless whip scorpion"
+  ]
+ },
+ {
+  "id": "R094",
+  "category": "a jewish dish",
+  "request": "a jewish dish that is sweet",
+  "name": "sufganiyot",
+  "all_answers": [
+   "rugelach",
+   "babka",
+   "hamantaschen",
+   "sufganiyot"
+  ]
+ },
+ {
+  "id": "R095",
+  "category": "a crab",
+  "request": "a crab with very long legs",
+  "name": "king crab",
+  "all_answers": [
+   "king crab",
+   "snow crab",
+   "japanese spider crab"
+  ]
+ },
+ {
+  "id": "R100",
+  "category": "a yoga pose",
+  "request": "a yoga pose done sitting",
+  "name": "lotus pose",
+  "all_answers": [
+   "lotus pose",
+   "boat pose"
+  ]
+ },
+ {
+  "id": "R101",
+  "category": "a sewing stitch",
+  "request": "a sewing stitch made by a machine",
+  "name": "overlock stitch",
+  "all_answers": [
+   "zigzag stitch",
+   "overlock stitch",
+   "lock stitch"
+  ]
+ },
+ {
+  "id": "R109",
+  "category": "a craftsperson",
+  "request": "a craftsperson who shapes wood or who works with fire",
+  "name": "blacksmith",
+  "all_answers": [
+   "blacksmith",
+   "potter",
+   "glassblower",
+   "luthier",
+   "cooper",
+   "wheelwright"
+  ]
+ },
+ {
+  "id": "R113",
+  "category": "a handbag type",
+  "request": "a handbag type on a long strap",
+  "name": "crossbody bag",
+  "all_answers": [
+   "crossbody bag",
+   "saddlebag",
+   "chain bag"
+  ]
+ },
+ {
+  "id": "R121",
+  "category": "a wind",
+  "request": "a wind hot or dusty from a desert",
+  "name": "haboob",
+  "all_answers": [
+   "harmattan",
+   "haboob",
+   "khamsin"
+  ]
+ },
+ {
+  "id": "R124",
+  "category": "a stage of life",
+  "request": "a stage of life who cannot yet speak in full sentences",
+  "name": "infant",
+  "all_answers": [
+   "newborn",
+   "toddler",
+   "infant"
+  ]
+ },
+ {
+  "id": "R126",
+  "category": "a bed",
+  "request": "a bed for children",
+  "name": "bunk bed",
+  "all_answers": [
+   "bunk bed",
+   "cradle",
+   "crib",
+   "loft bed"
+  ]
+ },
+ {
+  "id": "R127",
+  "category": "a mushroom sold as food",
+  "request": "a mushroom sold as food that grows underground",
+  "name": "white truffle",
+  "all_answers": [
+   "black truffle",
+   "white truffle"
+  ]
+ },
+ {
+  "id": "R130",
+  "category": "a classical music form",
+  "request": "a classical music form based on a dance",
+  "name": "gigue",
+  "all_answers": [
+   "waltz",
+   "minuet",
+   "gigue"
+  ]
+ },
+ {
+  "id": "R131",
+  "category": "a type of ground",
+  "request": "a type of ground with loose grains",
+  "name": "gravel",
+  "all_answers": [
+   "sand",
+   "gravel",
+   "silt",
+   "quicksand"
+  ]
+ },
+ {
+  "id": "R135",
+  "category": "a scientific instrument",
+  "request": "a scientific instrument based on light or the sky",
+  "name": "telescope",
+  "all_answers": [
+   "microscope",
+   "telescope",
+   "astrolabe",
+   "interferometer"
+  ]
+ },
+ {
+  "id": "R146",
+  "category": "a personal mobility device",
+  "request": "a personal mobility device with an electric motor",
+  "name": "hoverboard",
+  "all_answers": [
+   "segway",
+   "hoverboard",
+   "mobility scooter",
+   "golf cart"
+  ]
+ },
+ {
+  "id": "R147",
+  "category": "a dumpling",
+  "request": "a dumpling from Eastern Europe",
+  "name": "pierogi",
+  "all_answers": [
+   "pierogi",
+   "pelmeni"
+  ]
+ }
+]

@@ -1,0 +1,243 @@
+{
+ "code": [
+  "e8ea123116a8ffb874dc984c309a17aec79d3e28",
+  false
+ ],
+ "dev categories, listed kinds above unlisted kinds of the four nearest lists": {
+  "linear map": 0.503,
+  "nearest lists": 0.31,
+  "contrast 4 lists, 0.25": 0.5017,
+  "contrast 4 lists, 0.5": 0.495,
+  "contrast 4 lists, 1.0": 0.5232,
+  "contrast 16 lists, 0.25": 0.5018,
+  "contrast 16 lists, 0.5": 0.4868,
+  "contrast 16 lists, 1.0": 0.51
+ },
+ "chosen contrast": "contrast 4 lists, 1.0",
+ "read pairs": {
+  "sibling": {
+   "categories": 45,
+   "linear map": [
+    0.535,
+    0.431,
+    0.63
+   ],
+   "nearest lists": [
+    0.322,
+    0.23,
+    0.419
+   ],
+   "contrast 4 lists, 1.0": [
+    0.553,
+    0.455,
+    0.652
+   ],
+   "mean of the other valid kinds": [
+    0.679,
+    0.579,
+    0.779
+   ],
+   "linear map, other categories": [
+    0.504,
+    0.471,
+    0.536
+   ],
+   "linear map - nearest lists": [
+    0.213,
+    0.107,
+    0.323
+   ],
+   "contrast 4 lists, 1.0 - linear map": [
+    0.018,
+    -0.078,
+    0.114
+   ],
+   "linear map - linear map, other categories": [
+    0.031,
+    -0.081,
+    0.133
+   ]
+  },
+  "related, all": {
+   "categories": 55,
+   "linear map": [
+    0.505,
+    0.413,
+    0.599
+   ],
+   "nearest lists": [
+    0.309,
+    0.234,
+    0.386
+   ],
+   "contrast 4 lists, 1.0": [
+    0.53,
+    0.435,
+    0.627
+   ],
+   "mean of the other valid kinds": [
+    0.68,
+    0.583,
+    0.769
+   ],
+   "linear map, other categories": [
+    0.516,
+    0.488,
+    0.544
+   ],
+   "linear map - nearest lists": [
+    0.196,
+    0.105,
+    0.294
+   ],
+   "contrast 4 lists, 1.0 - linear map": [
+    0.025,
+    -0.06,
+    0.116
+   ],
+   "linear map - linear map, other categories": [
+    -0.011,
+    -0.111,
+    0.092
+   ]
+  },
+  "contradiction": {
+   "categories": 5,
+   "linear map": [
+    0.178,
+    0.044,
+    0.311
+   ],
+   "nearest lists": [
+    0.138,
+    0.0,
+    0.36
+   ],
+   "contrast 4 lists, 1.0": [
+    0.013,
+    0.0,
+    0.04
+   ],
+   "mean of the other valid kinds": [
+    0.72,
+    0.333,
+    0.987
+   ],
+   "linear map, other categories": [
+    0.539,
+    0.458,
+    0.616
+   ],
+   "linear map - nearest lists": [
+    0.04,
+    -0.16,
+    0.213
+   ],
+   "contrast 4 lists, 1.0 - linear map": [
+    -0.164,
+    -0.284,
+    -0.044
+   ],
+   "linear map - linear map, other categories": [
+    -0.361,
+    -0.549,
+    -0.174
+   ]
+  },
+  "associated": {
+   "categories": 12,
+   "linear map": [
+    0.573,
+    0.375,
+    0.767
+   ],
+   "nearest lists": [
+    0.352,
+    0.176,
+    0.542
+   ],
+   "contrast 4 lists, 1.0": [
+    0.59,
+    0.375,
+    0.801
+   ],
+   "mean of the other valid kinds": [
+    0.578,
+    0.396,
+    0.759
+   ],
+   "linear map, other categories": [
+    0.55,
+    0.491,
+    0.605
+   ],
+   "linear map - nearest lists": [
+    0.221,
+    0.021,
+    0.45
+   ],
+   "contrast 4 lists, 1.0 - linear map": [
+    0.017,
+    -0.244,
+    0.286
+   ],
+   "linear map - linear map, other categories": [
+    0.023,
+    -0.211,
+    0.234
+   ]
+  }
+ },
+ "all unseen categories, against the four nearest lists": {
+  "near": {
+   "linear map": [
+    0.599,
+    0.526,
+    0.672
+   ],
+   "nearest lists": [
+    0.38,
+    0.309,
+    0.455
+   ],
+   "contrast 4 lists, 1.0": [
+    0.531,
+    0.472,
+    0.589
+   ],
+   "contrast 4 lists, 1.0 - linear map": [
+    -0.069,
+    -0.137,
+    -0.002
+   ]
+  },
+  "far": {
+   "linear map": [
+    0.611,
+    0.542,
+    0.68
+   ],
+   "nearest lists": [
+    0.264,
+    0.211,
+    0.318
+   ],
+   "contrast 4 lists, 1.0": [
+    0.598,
+    0.538,
+    0.658
+   ],
+   "contrast 4 lists, 1.0 - linear map": [
+    -0.014,
+    -0.074,
+    0.048
+   ]
+  }
+ },
+ "verdict": "no test: the code space itself does not separate the kinds",
+ "contrast": "no clear gain",
+ "seconds": {
+  "loading": 7.5,
+  "all": 17.2
+ }
+}

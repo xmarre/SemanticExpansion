@@ -1,0 +1,53 @@
+{
+ "salt": "55069084083a6719fb931c1af22435cd",
+ "images": {
+  "img000": {
+   "prompt_id": "i3.short",
+   "seed": 2111
+  },
+  "img001": {
+   "prompt_id": "i3.replaced",
+   "seed": 2111
+  },
+  "img002": {
+   "prompt_id": "i2.short",
+   "seed": 2111
+  },
+  "img003": {
+   "prompt_id": "i2.replaced",
+   "seed": 2111
+  },
+  "img004": {
+   "prompt_id": "i0.short",
+   "seed": 2111
+  },
+  "img005": {
+   "prompt_id": "i5.replaced",
+   "seed": 2111
+  },
+  "img006": {
+   "prompt_id": "i0.replaced",
+   "seed": 2111
+  },
+  "img007": {
+   "prompt_id": "i4.short",
+   "seed": 2111
+  },
+  "img008": {
+   "prompt_id": "i5.short",
+   "seed": 2111
+  },
+  "img009": {
+   "prompt_id": "i4.replaced",
+   "seed": 2111
+  },
+  "img010": {
+   "prompt_id": "i1.replaced",
+   "seed": 2111
+  },
+  "img011": {
+   "prompt_id": "i1.short",
+   "seed": 2111
+  }
+ }
+}

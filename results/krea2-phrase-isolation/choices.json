@@ -1,0 +1,2582 @@
+{
+ "own layout against the native one": 0.0,
+ "stored rows": 51,
+ "prompts": {
+  "0": {
+   "prompt": "Soft daylight in a tidy bathroom. On a wooden vanity counter lies a hair styling tool, next to exactly two folded blue towels. A young woman in a white bathrobe stands at the mirror and brushes her teeth.",
+   "phrase": "a hair styling tool",
+   "pool": [
+    {
+     "position": 0,
+     "answer": "Hair dryer",
+     "ids": [
+      69693,
+      46622
+     ],
+     "log chance": -1.486,
+     "token_log_probs": [
+      -1.0581,
+      -0.4282,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -1.0581,
+      -0.4282
+     ],
+     "strongest first token": 0.3471,
+     "excluded": [],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.6621
+    },
+    {
+     "position": 1,
+     "answer": "Hot air brush",
+     "ids": [
+      20170,
+      3720,
+      15625
+     ],
+     "log chance": -4.407,
+     "token_log_probs": [
+      -4.372,
+      -0.0297,
+      -0.0054,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -4.372,
+      -0.0297,
+      -0.0054
+     ],
+     "strongest first token": 0.5325,
+     "excluded": [
+      "Hair dryer"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.2143
+    },
+    {
+     "position": 2,
+     "answer": "Hair curling iron",
+     "ids": [
+      69693,
+      13957,
+      287,
+      11001
+     ],
+     "log chance": -2.308,
+     "token_log_probs": [
+      -0.5126,
+      -0.2277,
+      -1.5581,
+      -0.0097,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.5126,
+      -0.2277,
+      -1.5581,
+      -0.0097
+     ],
+     "strongest first token": 0.5989,
+     "excluded": [
+      "Hair dryer",
+      "Hot air brush"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1991
+    },
+    {
+     "position": 3,
+     "answer": "Hair straightener",
+     "ids": [
+      69693,
+      7678,
+      798
+     ],
+     "log chance": -0.072,
+     "token_log_probs": [
+      -0.0623,
+      -0.0087,
+      -0.0014,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.0623,
+      -0.0087,
+      -0.0014
+     ],
+     "strongest first token": 0.9396,
+     "excluded": [
+      "Hair dryer",
+      "Hot air brush",
+      "Hair curling iron"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1592
+    },
+    {
+     "position": 4,
+     "answer": "Hair crimper",
+     "ids": [
+      69693,
+      84932,
+      712
+     ],
+     "log chance": -2.66,
+     "token_log_probs": [
+      -0.0453,
+      -2.6148,
+      -0.0004,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.0453,
+      -2.6148,
+      -0.0004
+     ],
+     "strongest first token": 0.9558,
+     "excluded": [
+      "Hair dryer",
+      "Hot air brush",
+      "Hair curling iron",
+      "Hair straightener"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.2214
+    },
+    {
+     "position": 5,
+     "answer": "Hair brush",
+     "ids": [
+      69693,
+      15625
+     ],
+     "log chance": -2.488,
+     "token_log_probs": [
+      -0.0266,
+      -2.4612,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -0.0266,
+      -2.4612
+     ],
+     "strongest first token": 0.9737,
+     "excluded": [
+      "Hair dryer",
+      "Hot air brush",
+      "Hair curling iron",
+      "Hair straightener",
+      "Hair crimper"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.2727
+    },
+    {
+     "position": 6,
+     "answer": "Hair irony",
+     "ids": [
+      69693,
+      6216,
+      3549
+     ],
+     "log chance": -8.054,
+     "token_log_probs": [
+      -0.013,
+      -4.0917,
+      -3.9491,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -0.013,
+      -4.0917,
+      -3.9491
+     ],
+     "strongest first token": 0.9871,
+     "excluded": [
+      "Hair dryer",
+      "Hot air brush",
+      "Hair curling iron",
+      "Hair straightener",
+      "Hair crimper",
+      "Hair brush"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1442
+    },
+    {
+     "position": 7,
+     "answer": "Hair spacing comb",
+     "ids": [
+      69693,
+      25943,
+      3614
+     ],
+     "log chance": -5.854,
+     "token_log_probs": [
+      -0.0177,
+      -5.7544,
+      -0.0815,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.0177,
+      -5.7544,
+      -0.0815
+     ],
+     "strongest first token": 0.9824,
+     "excluded": [
+      "Hair dryer",
+      "Hot air brush",
+      "Hair curling iron",
+      "Hair straightener",
+      "Hair crimper",
+      "Hair brush",
+      "Hair irony"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1567
+    }
+   ],
+   "draws": [
+    {
+     "draw": 1,
+     "semantic seed": 1,
+     "position": 1,
+     "answer": "Hot air brush",
+     "ids": [
+      20170,
+      3720,
+      15625
+     ],
+     "log chance": -4.407,
+     "token_log_probs": [
+      -4.372,
+      -0.0297,
+      -0.0054,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -4.372,
+      -0.0297,
+      -0.0054
+     ],
+     "strongest first token": 0.5325,
+     "excluded": [
+      "Hair dryer"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.2143,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "there in view",
+      "ids": [
+       18532,
+       304,
+       1651
+      ],
+      "neutral_token_count": 3,
+      "target_token_count": 3,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Soft daylight in a tidy bathroom. On a wooden vanity counter lies a hair styling tool, there in view, next to exactly two folded blue towels. A young woman in a white bathrobe stands at the mirror and brushes her teeth.",
+      "expanded_token_count": 48
+     },
+     "text": "Soft daylight in a tidy bathroom. On a wooden vanity counter lies a hair styling tool, Hot air brush, next to exactly two folded blue towels. A young woman in a white bathrobe stands at the mirror and brushes her teeth.",
+     "expanded_token_count": 48,
+     "plain_token_count": 43,
+     "actual_added_delta_pool_minus_neutral": 0
+    },
+    {
+     "draw": 2,
+     "semantic seed": 2,
+     "position": 2,
+     "answer": "Hair curling iron",
+     "ids": [
+      69693,
+      13957,
+      287,
+      11001
+     ],
+     "log chance": -2.308,
+     "token_log_probs": [
+      -0.5126,
+      -0.2277,
+      -1.5581,
+      -0.0097,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.5126,
+      -0.2277,
+      -1.5581,
+      -0.0097
+     ],
+     "strongest first token": 0.5989,
+     "excluded": [
+      "Hair dryer",
+      "Hot air brush"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1991,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "that is right here",
+      "ids": [
+       9033,
+       374,
+       1290,
+       1588
+      ],
+      "neutral_token_count": 4,
+      "target_token_count": 4,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Soft daylight in a tidy bathroom. On a wooden vanity counter lies a hair styling tool, that is right here, next to exactly two folded blue towels. A young woman in a white bathrobe stands at the mirror and brushes her teeth.",
+      "expanded_token_count": 49
+     },
+     "text": "Soft daylight in a tidy bathroom. On a wooden vanity counter lies a hair styling tool, Hair curling iron, next to exactly two folded blue towels. A young woman in a white bathrobe stands at the mirror and brushes her teeth.",
+     "expanded_token_count": 49,
+     "plain_token_count": 43,
+     "actual_added_delta_pool_minus_neutral": 0
+    },
+    {
+     "draw": 3,
+     "semantic seed": 3,
+     "position": 3,
+     "answer": "Hair straightener",
+     "ids": [
+      69693,
+      7678,
+      798
+     ],
+     "log chance": -0.072,
+     "token_log_probs": [
+      -0.0623,
+      -0.0087,
+      -0.0014,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.0623,
+      -0.0087,
+      -0.0014
+     ],
+     "strongest first token": 0.9396,
+     "excluded": [
+      "Hair dryer",
+      "Hot air brush",
+      "Hair curling iron"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1592,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "there as seen",
+      "ids": [
+       18532,
+       438,
+       3884
+      ],
+      "neutral_token_count": 3,
+      "target_token_count": 3,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Soft daylight in a tidy bathroom. On a wooden vanity counter lies a hair styling tool, there as seen, next to exactly two folded blue towels. A young woman in a white bathrobe stands at the mirror and brushes her teeth.",
+      "expanded_token_count": 48
+     },
+     "text": "Soft daylight in a tidy bathroom. On a wooden vanity counter lies a hair styling tool, Hair straightener, next to exactly two folded blue towels. A young woman in a white bathrobe stands at the mirror and brushes her teeth.",
+     "expanded_token_count": 48,
+     "plain_token_count": 43,
+     "actual_added_delta_pool_minus_neutral": 0
+    }
+   ]
+  },
+  "1": {
+   "prompt": "Clear afternoon in a wide harbor. On the calm water is a cargo or working ship, to the left of exactly one red buoy. In the foreground a dockworker in an orange vest stands on a concrete pier holding a clipboard.",
+   "phrase": "a cargo or working ship",
+   "pool": [
+    {
+     "position": 0,
+     "answer": "Oil tanker",
+     "ids": [
+      76909,
+      92394
+     ],
+     "log chance": -4.107,
+     "token_log_probs": [
+      -4.0991,
+      -0.0081,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -4.0991,
+      -0.0081
+     ],
+     "strongest first token": 0.444,
+     "excluded": [],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.0961
+    },
+    {
+     "position": 1,
+     "answer": "Bulk carrier",
+     "ids": [
+      88194,
+      18602
+     ],
+     "log chance": -0.37,
+     "token_log_probs": [
+      -0.3435,
+      -0.0268,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.3435,
+      -0.0268
+     ],
+     "strongest first token": 0.7093,
+     "excluded": [
+      "Oil tanker"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.0945
+    },
+    {
+     "position": 2,
+     "answer": "Tanker",
+     "ids": [
+      66033,
+      261
+     ],
+     "log chance": -3.181,
+     "token_log_probs": [
+      -3.1777,
+      -0.0,
+      -0.0034
+     ],
+     "content_token_log_probs": [
+      -3.1777,
+      -0.0
+     ],
+     "strongest first token": 0.7004,
+     "excluded": [
+      "Oil tanker",
+      "Bulk carrier"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.0989
+    },
+    {
+     "position": 3,
+     "answer": "Bulk carrier",
+     "ids": [
+      88194,
+      18602
+     ],
+     "log chance": -2.592,
+     "token_log_probs": [
+      -2.5878,
+      -0.0045,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -2.5878,
+      -0.0045
+     ],
+     "strongest first token": 0.678,
+     "excluded": [
+      "Oil tanker",
+      "Bulk carrier",
+      "Tanker"
+     ],
+     "duplicate_of_position": 1,
+     "unfinished": false,
+     "seconds": 0.189
+    },
+    {
+     "position": 4,
+     "answer": "Container ship",
+     "ids": [
+      4502,
+      8284
+     ],
+     "log chance": -0.39,
+     "token_log_probs": [
+      -0.3886,
+      -0.0014,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.3886,
+      -0.0014
+     ],
+     "strongest first token": 0.678,
+     "excluded": [
+      "Oil tanker",
+      "Bulk carrier",
+      "Tanker"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1718
+    },
+    {
+     "position": 5,
+     "answer": "Tugboat",
+     "ids": [
+      51,
+      768,
+      37765
+     ],
+     "log chance": -0.316,
+     "token_log_probs": [
+      -0.2983,
+      -0.0178,
+      -0.0001,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.2983,
+      -0.0178,
+      -0.0001
+     ],
+     "strongest first token": 0.7421,
+     "excluded": [
+      "Oil tanker",
+      "Bulk carrier",
+      "Tanker",
+      "Container ship"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1864
+    },
+    {
+     "position": 6,
+     "answer": "Bulk carrier",
+     "ids": [
+      88194,
+      18602
+     ],
+     "log chance": -0.614,
+     "token_log_probs": [
+      -0.6106,
+      -0.0035,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -0.6106,
+      -0.0035
+     ],
+     "strongest first token": 0.543,
+     "excluded": [
+      "Oil tanker",
+      "Bulk carrier",
+      "Tanker",
+      "Container ship",
+      "Tugboat"
+     ],
+     "duplicate_of_position": 1,
+     "unfinished": false,
+     "seconds": 0.1112
+    },
+    {
+     "position": 7,
+     "answer": "Bulk carrier",
+     "ids": [
+      88194,
+      18602
+     ],
+     "log chance": -0.614,
+     "token_log_probs": [
+      -0.6106,
+      -0.0035,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -0.6106,
+      -0.0035
+     ],
+     "strongest first token": 0.543,
+     "excluded": [
+      "Oil tanker",
+      "Bulk carrier",
+      "Tanker",
+      "Container ship",
+      "Tugboat"
+     ],
+     "duplicate_of_position": 1,
+     "unfinished": false,
+     "seconds": 0.1054
+    }
+   ],
+   "draws": [
+    {
+     "draw": 1,
+     "semantic seed": 4,
+     "position": 4,
+     "answer": "Container ship",
+     "ids": [
+      4502,
+      8284
+     ],
+     "log chance": -0.39,
+     "token_log_probs": [
+      -0.3886,
+      -0.0014,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.3886,
+      -0.0014
+     ],
+     "strongest first token": 0.678,
+     "excluded": [
+      "Oil tanker",
+      "Bulk carrier",
+      "Tanker"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1718,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "in view",
+      "ids": [
+       258,
+       1651
+      ],
+      "neutral_token_count": 2,
+      "target_token_count": 2,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Clear afternoon in a wide harbor. On the calm water is a cargo or working ship, in view, to the left of exactly one red buoy. In the foreground a dockworker in an orange vest stands on a concrete pier holding a clipboard.",
+      "expanded_token_count": 50
+     },
+     "text": "Clear afternoon in a wide harbor. On the calm water is a cargo or working ship, Container ship, to the left of exactly one red buoy. In the foreground a dockworker in an orange vest stands on a concrete pier holding a clipboard.",
+     "expanded_token_count": 50,
+     "plain_token_count": 46,
+     "actual_added_delta_pool_minus_neutral": 0
+    },
+    {
+     "draw": 2,
+     "semantic seed": 5,
+     "position": 5,
+     "answer": "Tugboat",
+     "ids": [
+      51,
+      768,
+      37765
+     ],
+     "log chance": -0.316,
+     "token_log_probs": [
+      -0.2983,
+      -0.0178,
+      -0.0001,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.2983,
+      -0.0178,
+      -0.0001
+     ],
+     "strongest first token": 0.7421,
+     "excluded": [
+      "Oil tanker",
+      "Bulk carrier",
+      "Tanker",
+      "Container ship"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1864,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "here in view",
+      "ids": [
+       6739,
+       304,
+       1651
+      ],
+      "neutral_token_count": 3,
+      "target_token_count": 3,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Clear afternoon in a wide harbor. On the calm water is a cargo or working ship, here in view, to the left of exactly one red buoy. In the foreground a dockworker in an orange vest stands on a concrete pier holding a clipboard.",
+      "expanded_token_count": 51
+     },
+     "text": "Clear afternoon in a wide harbor. On the calm water is a cargo or working ship, Tugboat, to the left of exactly one red buoy. In the foreground a dockworker in an orange vest stands on a concrete pier holding a clipboard.",
+     "expanded_token_count": 51,
+     "plain_token_count": 46,
+     "actual_added_delta_pool_minus_neutral": 0
+    },
+    {
+     "draw": 3,
+     "semantic seed": 6,
+     "position": 6,
+     "answer": "Bulk carrier",
+     "ids": [
+      88194,
+      18602
+     ],
+     "log chance": -0.614,
+     "token_log_probs": [
+      -0.6106,
+      -0.0035,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -0.6106,
+      -0.0035
+     ],
+     "strongest first token": 0.543,
+     "excluded": [
+      "Oil tanker",
+      "Bulk carrier",
+      "Tanker",
+      "Container ship",
+      "Tugboat"
+     ],
+     "duplicate_of_position": 1,
+     "unfinished": false,
+     "seconds": 0.1112,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "on hand",
+      "ids": [
+       263,
+       1424
+      ],
+      "neutral_token_count": 2,
+      "target_token_count": 2,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Clear afternoon in a wide harbor. On the calm water is a cargo or working ship, on hand, to the left of exactly one red buoy. In the foreground a dockworker in an orange vest stands on a concrete pier holding a clipboard.",
+      "expanded_token_count": 50
+     },
+     "text": "Clear afternoon in a wide harbor. On the calm water is a cargo or working ship, Bulk carrier, to the left of exactly one red buoy. In the foreground a dockworker in an orange vest stands on a concrete pier holding a clipboard.",
+     "expanded_token_count": 50,
+     "plain_token_count": 46,
+     "actual_added_delta_pool_minus_neutral": 0
+    }
+   ]
+  },
+  "2": {
+   "prompt": "Warm morning sun on a green meadow beside a farm fence. On the grass sits a baby animal, beside exactly one yellow wooden bucket. A farmer in a denim cap leans on the fence and watches from behind.",
+   "phrase": "a baby animal",
+   "pool": [
+    {
+     "position": 0,
+     "answer": "baby goat",
+     "ids": [
+      77964,
+      53292
+     ],
+     "log chance": -6.463,
+     "token_log_probs": [
+      -4.4021,
+      -2.0609,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -4.4021,
+      -2.0609
+     ],
+     "strongest first token": 0.7484,
+     "excluded": [],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1064
+    },
+    {
+     "position": 1,
+     "answer": "Baby fox",
+     "ids": [
+      59760,
+      38835
+     ],
+     "log chance": -2.977,
+     "token_log_probs": [
+      -0.529,
+      -2.448,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -0.529,
+      -2.448
+     ],
+     "strongest first token": 0.5892,
+     "excluded": [
+      "baby goat"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1011
+    },
+    {
+     "position": 2,
+     "answer": "Baby rabbit",
+     "ids": [
+      59760,
+      38724
+     ],
+     "log chance": -0.198,
+     "token_log_probs": [
+      -0.0233,
+      -0.1743,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.0233,
+      -0.1743
+     ],
+     "strongest first token": 0.977,
+     "excluded": [
+      "baby goat",
+      "Baby fox"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.0989
+    },
+    {
+     "position": 3,
+     "answer": "Baby badger",
+     "ids": [
+      59760,
+      3873,
+      1389
+     ],
+     "log chance": -0.13,
+     "token_log_probs": [
+      -0.0013,
+      -0.129,
+      -0.0,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.0013,
+      -0.129,
+      -0.0
+     ],
+     "strongest first token": 0.9987,
+     "excluded": [
+      "baby goat",
+      "Baby fox",
+      "Baby rabbit"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1282
+    },
+    {
+     "position": 4,
+     "answer": "Baby porcupine",
+     "ids": [
+      59760,
+      4154,
+      36665,
+      482
+     ],
+     "log chance": -3.921,
+     "token_log_probs": [
+      -0.0001,
+      -3.9165,
+      -0.0015,
+      -0.003,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.0001,
+      -3.9165,
+      -0.0015,
+      -0.003
+     ],
+     "strongest first token": 0.9999,
+     "excluded": [
+      "baby goat",
+      "Baby fox",
+      "Baby rabbit",
+      "Baby badger"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1682
+    },
+    {
+     "position": 5,
+     "answer": "<unfinished>",
+     "ids": [
+      59760,
+      3873,
+      1389,
+      320,
+      8088,
+      498,
+      1053,
+      537,
+      311
+     ],
+     "log chance": 0.0,
+     "token_log_probs": [],
+     "content_token_log_probs": [],
+     "strongest first token": 0.0,
+     "excluded": [
+      "baby goat",
+      "Baby fox",
+      "Baby rabbit",
+      "Baby badger",
+      "Baby porcupine"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": true,
+     "seconds": 0.2791
+    },
+    {
+     "position": 6,
+     "answer": "Baby deer",
+     "ids": [
+      59760,
+      38049
+     ],
+     "log chance": -0.457,
+     "token_log_probs": [
+      -0.0,
+      -0.4566,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -0.0,
+      -0.4566
+     ],
+     "strongest first token": 1.0,
+     "excluded": [
+      "baby goat",
+      "Baby fox",
+      "Baby rabbit",
+      "Baby badger",
+      "Baby porcupine"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1021
+    },
+    {
+     "position": 7,
+     "answer": "Baby hedgehog",
+     "ids": [
+      59760,
+      41666,
+      60622
+     ],
+     "log chance": -2.011,
+     "token_log_probs": [
+      -0.0,
+      -2.0112,
+      -0.0,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.0,
+      -2.0112,
+      -0.0
+     ],
+     "strongest first token": 1.0,
+     "excluded": [
+      "baby goat",
+      "Baby fox",
+      "Baby rabbit",
+      "Baby badger",
+      "Baby porcupine",
+      "Baby deer"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1333
+    }
+   ],
+   "draws": [
+    {
+     "draw": 1,
+     "semantic seed": 0,
+     "position": 0,
+     "answer": "baby goat",
+     "ids": [
+      77964,
+      53292
+     ],
+     "log chance": -6.463,
+     "token_log_probs": [
+      -4.4021,
+      -2.0609,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -4.4021,
+      -2.0609
+     ],
+     "strongest first token": 0.7484,
+     "excluded": [],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1064,
+     "default excluded": false,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "as seen",
+      "ids": [
+       300,
+       3884
+      ],
+      "neutral_token_count": 2,
+      "target_token_count": 2,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Warm morning sun on a green meadow beside a farm fence. On the grass sits a baby animal, as seen, beside exactly one yellow wooden bucket. A farmer in a denim cap leans on the fence and watches from behind.",
+      "expanded_token_count": 47
+     },
+     "text": "Warm morning sun on a green meadow beside a farm fence. On the grass sits a baby animal, baby goat, beside exactly one yellow wooden bucket. A farmer in a denim cap leans on the fence and watches from behind.",
+     "expanded_token_count": 47,
+     "plain_token_count": 43,
+     "actual_added_delta_pool_minus_neutral": 0
+    },
+    {
+     "draw": 2,
+     "semantic seed": 1,
+     "position": 1,
+     "answer": "Baby fox",
+     "ids": [
+      59760,
+      38835
+     ],
+     "log chance": -2.977,
+     "token_log_probs": [
+      -0.529,
+      -2.448,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -0.529,
+      -2.448
+     ],
+     "strongest first token": 0.5892,
+     "excluded": [
+      "baby goat"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1011,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "in place",
+      "ids": [
+       258,
+       1992
+      ],
+      "neutral_token_count": 2,
+      "target_token_count": 2,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Warm morning sun on a green meadow beside a farm fence. On the grass sits a baby animal, in place, beside exactly one yellow wooden bucket. A farmer in a denim cap leans on the fence and watches from behind.",
+      "expanded_token_count": 47
+     },
+     "text": "Warm morning sun on a green meadow beside a farm fence. On the grass sits a baby animal, Baby fox, beside exactly one yellow wooden bucket. A farmer in a denim cap leans on the fence and watches from behind.",
+     "expanded_token_count": 47,
+     "plain_token_count": 43,
+     "actual_added_delta_pool_minus_neutral": 0
+    },
+    {
+     "draw": 3,
+     "semantic seed": 2,
+     "position": 2,
+     "answer": "Baby rabbit",
+     "ids": [
+      59760,
+      38724
+     ],
+     "log chance": -0.198,
+     "token_log_probs": [
+      -0.0233,
+      -0.1743,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.0233,
+      -0.1743
+     ],
+     "strongest first token": 0.977,
+     "excluded": [
+      "baby goat",
+      "Baby fox"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.0989,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "in sight",
+      "ids": [
+       258,
+       13929
+      ],
+      "neutral_token_count": 2,
+      "target_token_count": 2,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Warm morning sun on a green meadow beside a farm fence. On the grass sits a baby animal, in sight, beside exactly one yellow wooden bucket. A farmer in a denim cap leans on the fence and watches from behind.",
+      "expanded_token_count": 47
+     },
+     "text": "Warm morning sun on a green meadow beside a farm fence. On the grass sits a baby animal, Baby rabbit, beside exactly one yellow wooden bucket. A farmer in a denim cap leans on the fence and watches from behind.",
+     "expanded_token_count": 47,
+     "plain_token_count": 43,
+     "actual_added_delta_pool_minus_neutral": 0
+    }
+   ]
+  },
+  "3": {
+   "prompt": "Evening light in a cozy living room. On a dark oak fireplace mantel sits a holiday decoration, to the right of exactly two white pillar candles. A child in a green sweater sits on the floor in front holding a wrapped gift.",
+   "phrase": "a holiday decoration",
+   "pool": [
+    {
+     "position": 0,
+     "answer": "Star-shaped sleigh ornament",
+     "ids": [
+      12699,
+      34731,
+      19747,
+      1090,
+      78660
+     ],
+     "log chance": -5.801,
+     "token_log_probs": [
+      -1.3536,
+      -0.0551,
+      -4.3117,
+      -0.0005,
+      -0.0805,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -1.3536,
+      -0.0551,
+      -4.3117,
+      -0.0005,
+      -0.0805
+     ],
+     "strongest first token": 0.2583,
+     "excluded": [],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.217
+    },
+    {
+     "position": 1,
+     "answer": "Festive garland cluster",
+     "ids": [
+      37,
+      477,
+      533,
+      7364,
+      1933,
+      10652
+     ],
+     "log chance": -8.397,
+     "token_log_probs": [
+      -2.0513,
+      -0.4092,
+      -0.0007,
+      -4.6117,
+      -0.0,
+      -1.3224,
+      -0.002
+     ],
+     "content_token_log_probs": [
+      -2.0513,
+      -0.4092,
+      -0.0007,
+      -4.6117,
+      -0.0,
+      -1.3224
+     ],
+     "strongest first token": 0.6223,
+     "excluded": [
+      "Star-shaped sleigh ornament"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.2294
+    },
+    {
+     "position": 2,
+     "answer": "Festive snowflake ornament",
+     "ids": [
+      37,
+      477,
+      533,
+      11794,
+      63456,
+      78660
+     ],
+     "log chance": -3.155,
+     "token_log_probs": [
+      -2.7273,
+      -0.2175,
+      -0.0001,
+      -0.185,
+      -0.0102,
+      -0.015,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -2.7273,
+      -0.2175,
+      -0.0001,
+      -0.185,
+      -0.0102,
+      -0.015
+     ],
+     "strongest first token": 0.7443,
+     "excluded": [
+      "Star-shaped sleigh ornament",
+      "Festive garland cluster"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.2274
+    },
+    {
+     "position": 3,
+     "answer": "Crystal Ball Ornament",
+     "ids": [
+      80938,
+      12836,
+      87839,
+      2838
+     ],
+     "log chance": -8.138,
+     "token_log_probs": [
+      -4.1674,
+      -3.9336,
+      -0.0371,
+      -0.0,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -4.1674,
+      -3.9336,
+      -0.0371,
+      -0.0
+     ],
+     "strongest first token": 0.2925,
+     "excluded": [
+      "Star-shaped sleigh ornament",
+      "Festive garland cluster",
+      "Festive snowflake ornament"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1681
+    },
+    {
+     "position": 4,
+     "answer": "Festive tree ornament",
+     "ids": [
+      37,
+      477,
+      533,
+      4916,
+      78660
+     ],
+     "log chance": -7.48,
+     "token_log_probs": [
+      -1.383,
+      -0.0205,
+      -0.0,
+      -4.6675,
+      -1.4088,
+      -0.0001
+     ],
+     "content_token_log_probs": [
+      -1.383,
+      -0.0205,
+      -0.0,
+      -4.6675,
+      -1.4088
+     ],
+     "strongest first token": 0.2508,
+     "excluded": [
+      "Star-shaped sleigh ornament",
+      "Festive garland cluster",
+      "Festive snowflake ornament",
+      "Crystal Ball Ornament"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.2006
+    },
+    {
+     "position": 5,
+     "answer": "Christmas Angel Ornament",
+     "ids": [
+      58603,
+      23080,
+      87839,
+      2838
+     ],
+     "log chance": -9.259,
+     "token_log_probs": [
+      -4.006,
+      -5.2333,
+      -0.02,
+      -0.0,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -4.006,
+      -5.2333,
+      -0.02,
+      -0.0
+     ],
+     "strongest first token": 0.6138,
+     "excluded": [
+      "Star-shaped sleigh ornament",
+      "Festive garland cluster",
+      "Festive snowflake ornament",
+      "Crystal Ball Ornament",
+      "Festive tree ornament"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1684
+    },
+    {
+     "position": 6,
+     "answer": "Holiday Light Garland",
+     "ids": [
+      76558,
+      8658,
+      78974
+     ],
+     "log chance": -10.867,
+     "token_log_probs": [
+      -3.3291,
+      -5.0767,
+      -2.4005,
+      -0.061
+     ],
+     "content_token_log_probs": [
+      -3.3291,
+      -5.0767,
+      -2.4005
+     ],
+     "strongest first token": 0.8755,
+     "excluded": [
+      "Star-shaped sleigh ornament",
+      "Festive garland cluster",
+      "Festive snowflake ornament",
+      "Crystal Ball Ornament",
+      "Festive tree ornament",
+      "Christmas Angel Ornament"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1364
+    },
+    {
+     "position": 7,
+     "answer": "Festive gingerbread man ornament",
+     "ids": [
+      37,
+      477,
+      533,
+      43668,
+      47516,
+      883,
+      78660
+     ],
+     "log chance": -3.024,
+     "token_log_probs": [
+      -0.2013,
+      -0.0035,
+      -0.0,
+      -2.7786,
+      -0.0,
+      -0.0408,
+      -0.0001,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.2013,
+      -0.0035,
+      -0.0,
+      -2.7786,
+      -0.0,
+      -0.0408,
+      -0.0001
+     ],
+     "strongest first token": 0.8177,
+     "excluded": [
+      "Star-shaped sleigh ornament",
+      "Festive garland cluster",
+      "Festive snowflake ornament",
+      "Crystal Ball Ornament",
+      "Festive tree ornament",
+      "Christmas Angel Ornament",
+      "Holiday Light Garland"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.2618
+    }
+   ],
+   "draws": [
+    {
+     "draw": 1,
+     "semantic seed": 6,
+     "position": 6,
+     "answer": "Holiday Light Garland",
+     "ids": [
+      76558,
+      8658,
+      78974
+     ],
+     "log chance": -10.867,
+     "token_log_probs": [
+      -3.3291,
+      -5.0767,
+      -2.4005,
+      -0.061
+     ],
+     "content_token_log_probs": [
+      -3.3291,
+      -5.0767,
+      -2.4005
+     ],
+     "strongest first token": 0.8755,
+     "excluded": [
+      "Star-shaped sleigh ornament",
+      "Festive garland cluster",
+      "Festive snowflake ornament",
+      "Crystal Ball Ornament",
+      "Festive tree ornament",
+      "Christmas Angel Ornament"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1364,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "as seen there",
+      "ids": [
+       300,
+       3884,
+       1052
+      ],
+      "neutral_token_count": 3,
+      "target_token_count": 3,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Evening light in a cozy living room. On a dark oak fireplace mantel sits a holiday decoration, as seen there, to the right of exactly two white pillar candles. A child in a green sweater sits on the floor in front holding a wrapped gift.",
+      "expanded_token_count": 53
+     },
+     "text": "Evening light in a cozy living room. On a dark oak fireplace mantel sits a holiday decoration, Holiday Light Garland, to the right of exactly two white pillar candles. A child in a green sweater sits on the floor in front holding a wrapped gift.",
+     "expanded_token_count": 53,
+     "plain_token_count": 48,
+     "actual_added_delta_pool_minus_neutral": 0
+    },
+    {
+     "draw": 2,
+     "semantic seed": 7,
+     "position": 7,
+     "answer": "Festive gingerbread man ornament",
+     "ids": [
+      37,
+      477,
+      533,
+      43668,
+      47516,
+      883,
+      78660
+     ],
+     "log chance": -3.024,
+     "token_log_probs": [
+      -0.2013,
+      -0.0035,
+      -0.0,
+      -2.7786,
+      -0.0,
+      -0.0408,
+      -0.0001,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.2013,
+      -0.0035,
+      -0.0,
+      -2.7786,
+      -0.0,
+      -0.0408,
+      -0.0001
+     ],
+     "strongest first token": 0.8177,
+     "excluded": [
+      "Star-shaped sleigh ornament",
+      "Festive garland cluster",
+      "Festive snowflake ornament",
+      "Crystal Ball Ornament",
+      "Festive tree ornament",
+      "Christmas Angel Ornament",
+      "Holiday Light Garland"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.2618,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "one that is seen here in view",
+      "ids": [
+       603,
+       429,
+       374,
+       3884,
+       1588,
+       304,
+       1651
+      ],
+      "neutral_token_count": 7,
+      "target_token_count": 7,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Evening light in a cozy living room. On a dark oak fireplace mantel sits a holiday decoration, one that is seen here in view, to the right of exactly two white pillar candles. A child in a green sweater sits on the floor in front holding a wrapped gift.",
+      "expanded_token_count": 57
+     },
+     "text": "Evening light in a cozy living room. On a dark oak fireplace mantel sits a holiday decoration, Festive gingerbread man ornament, to the right of exactly two white pillar candles. A child in a green sweater sits on the floor in front holding a wrapped gift.",
+     "expanded_token_count": 57,
+     "plain_token_count": 48,
+     "actual_added_delta_pool_minus_neutral": 0
+    },
+    {
+     "draw": 3,
+     "semantic seed": 0,
+     "position": 0,
+     "answer": "Star-shaped sleigh ornament",
+     "ids": [
+      12699,
+      34731,
+      19747,
+      1090,
+      78660
+     ],
+     "log chance": -5.801,
+     "token_log_probs": [
+      -1.3536,
+      -0.0551,
+      -4.3117,
+      -0.0005,
+      -0.0805,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -1.3536,
+      -0.0551,
+      -4.3117,
+      -0.0005,
+      -0.0805
+     ],
+     "strongest first token": 0.2583,
+     "excluded": [],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.217,
+     "default excluded": false,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "one which is shown there",
+      "ids": [
+       603,
+       892,
+       374,
+       6839,
+       1052
+      ],
+      "neutral_token_count": 5,
+      "target_token_count": 5,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Evening light in a cozy living room. On a dark oak fireplace mantel sits a holiday decoration, one which is shown there, to the right of exactly two white pillar candles. A child in a green sweater sits on the floor in front holding a wrapped gift.",
+      "expanded_token_count": 55
+     },
+     "text": "Evening light in a cozy living room. On a dark oak fireplace mantel sits a holiday decoration, Star-shaped sleigh ornament, to the right of exactly two white pillar candles. A child in a green sweater sits on the floor in front holding a wrapped gift.",
+     "expanded_token_count": 55,
+     "plain_token_count": 48,
+     "actual_added_delta_pool_minus_neutral": 0
+    }
+   ]
+  },
+  "4": {
+   "prompt": "Afternoon sun in a bright nursery with cream walls. On a round blue wool rug rests an old-fashioned toy, beside exactly two wicker baskets. A grandmother in a yellow cardigan sits in a rocking chair reading a book.",
+   "phrase": "an old-fashioned toy",
+   "pool": [
+    {
+     "position": 0,
+     "answer": "Wooden wind-up train",
+     "ids": [
+      48392,
+      268,
+      9956,
+      5239,
+      5426
+     ],
+     "log chance": -1.933,
+     "token_log_probs": [
+      -0.9492,
+      -0.0,
+      -0.7351,
+      -0.0011,
+      -0.2474,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -0.9492,
+      -0.0,
+      -0.7351,
+      -0.0011,
+      -0.2474
+     ],
+     "strongest first token": 0.5383,
+     "excluded": [],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.2053
+    },
+    {
+     "position": 1,
+     "answer": "Teddy bear",
+     "ids": [
+      78653,
+      10258,
+      11722
+     ],
+     "log chance": -3.298,
+     "token_log_probs": [
+      -3.2942,
+      -0.0,
+      -0.0035,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -3.2942,
+      -0.0,
+      -0.0035
+     ],
+     "strongest first token": 0.5416,
+     "excluded": [
+      "Wooden wind-up train"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1556
+    },
+    {
+     "position": 2,
+     "answer": "Wind-up music box",
+     "ids": [
+      58818,
+      5239,
+      4627,
+      3745
+     ],
+     "log chance": -2.068,
+     "token_log_probs": [
+      -1.0015,
+      -0.0001,
+      -1.0661,
+      -0.0001,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -1.0015,
+      -0.0001,
+      -1.0661,
+      -0.0001
+     ],
+     "strongest first token": 0.3673,
+     "excluded": [
+      "Wooden wind-up train",
+      "Teddy bear"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1641
+    },
+    {
+     "position": 3,
+     "answer": "Old-fashioned tin soldier",
+     "ids": [
+      18284,
+      63269,
+      24790,
+      26110
+     ],
+     "log chance": -3.154,
+     "token_log_probs": [
+      -2.1615,
+      -0.0,
+      -0.8553,
+      -0.1369,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -2.1615,
+      -0.0,
+      -0.8553,
+      -0.1369
+     ],
+     "strongest first token": 0.3992,
+     "excluded": [
+      "Wooden wind-up train",
+      "Teddy bear",
+      "Wind-up music box"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1849
+    },
+    {
+     "position": 4,
+     "answer": "Old-fashioned brass alarm clock",
+     "ids": [
+      18284,
+      63269,
+      36038,
+      16624,
+      8866
+     ],
+     "log chance": -7.148,
+     "token_log_probs": [
+      -1.3958,
+      -0.0,
+      -1.0282,
+      -4.7237,
+      -0.0,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -1.3958,
+      -0.0,
+      -1.0282,
+      -4.7237,
+      -0.0
+     ],
+     "strongest first token": 0.3819,
+     "excluded": [
+      "Wooden wind-up train",
+      "Teddy bear",
+      "Wind-up music box",
+      "Old-fashioned tin soldier"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1967
+    },
+    {
+     "position": 5,
+     "answer": "Vintage leather-covered automaton",
+     "ids": [
+      88467,
+      17553,
+      83308,
+      5006,
+      23535
+     ],
+     "log chance": -10.19,
+     "token_log_probs": [
+      -1.7091,
+      -3.1279,
+      -2.5037,
+      -2.7185,
+      -0.0034,
+      -0.1275
+     ],
+     "content_token_log_probs": [
+      -1.7091,
+      -3.1279,
+      -2.5037,
+      -2.7185,
+      -0.0034
+     ],
+     "strongest first token": 0.6962,
+     "excluded": [
+      "Wooden wind-up train",
+      "Teddy bear",
+      "Wind-up music box",
+      "Old-fashioned tin soldier",
+      "Old-fashioned brass alarm clock"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.2096
+    },
+    {
+     "position": 6,
+     "answer": "Old-fashioned porcelain doll",
+     "ids": [
+      18284,
+      63269,
+      77642,
+      7649
+     ],
+     "log chance": -1.808,
+     "token_log_probs": [
+      -0.7239,
+      -0.0,
+      -1.0787,
+      -0.0036,
+      -0.0014
+     ],
+     "content_token_log_probs": [
+      -0.7239,
+      -0.0,
+      -1.0787,
+      -0.0036
+     ],
+     "strongest first token": 0.4848,
+     "excluded": [
+      "Wooden wind-up train",
+      "Teddy bear",
+      "Wind-up music box",
+      "Old-fashioned tin soldier",
+      "Old-fashioned brass alarm clock",
+      "Vintage leather-covered automaton"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1681
+    },
+    {
+     "position": 7,
+     "answer": "Vintage porcelain train set",
+     "ids": [
+      88467,
+      77642,
+      5426,
+      738
+     ],
+     "log chance": -6.851,
+     "token_log_probs": [
+      -1.3319,
+      -3.0684,
+      -2.3536,
+      -0.0972,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -1.3319,
+      -3.0684,
+      -2.3536,
+      -0.0972
+     ],
+     "strongest first token": 0.673,
+     "excluded": [
+      "Wooden wind-up train",
+      "Teddy bear",
+      "Wind-up music box",
+      "Old-fashioned tin soldier",
+      "Old-fashioned brass alarm clock",
+      "Vintage leather-covered automaton",
+      "Old-fashioned porcelain doll"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1705
+    }
+   ],
+   "draws": [
+    {
+     "draw": 1,
+     "semantic seed": 3,
+     "position": 3,
+     "answer": "Old-fashioned tin soldier",
+     "ids": [
+      18284,
+      63269,
+      24790,
+      26110
+     ],
+     "log chance": -3.154,
+     "token_log_probs": [
+      -2.1615,
+      -0.0,
+      -0.8553,
+      -0.1369,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -2.1615,
+      -0.0,
+      -0.8553,
+      -0.1369
+     ],
+     "strongest first token": 0.3992,
+     "excluded": [
+      "Wooden wind-up train",
+      "Teddy bear",
+      "Wind-up music box"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1849,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "which is right there",
+      "ids": [
+       8206,
+       374,
+       1290,
+       1052
+      ],
+      "neutral_token_count": 4,
+      "target_token_count": 4,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Afternoon sun in a bright nursery with cream walls. On a round blue wool rug rests an old-fashioned toy, which is right there, beside exactly two wicker baskets. A grandmother in a yellow cardigan sits in a rocking chair reading a book.",
+      "expanded_token_count": 52
+     },
+     "text": "Afternoon sun in a bright nursery with cream walls. On a round blue wool rug rests an old-fashioned toy, Old-fashioned tin soldier, beside exactly two wicker baskets. A grandmother in a yellow cardigan sits in a rocking chair reading a book.",
+     "expanded_token_count": 52,
+     "plain_token_count": 46,
+     "actual_added_delta_pool_minus_neutral": 0
+    },
+    {
+     "draw": 2,
+     "semantic seed": 4,
+     "position": 4,
+     "answer": "Old-fashioned brass alarm clock",
+     "ids": [
+      18284,
+      63269,
+      36038,
+      16624,
+      8866
+     ],
+     "log chance": -7.148,
+     "token_log_probs": [
+      -1.3958,
+      -0.0,
+      -1.0282,
+      -4.7237,
+      -0.0,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -1.3958,
+      -0.0,
+      -1.0282,
+      -4.7237,
+      -0.0
+     ],
+     "strongest first token": 0.3819,
+     "excluded": [
+      "Wooden wind-up train",
+      "Teddy bear",
+      "Wind-up music box",
+      "Old-fashioned tin soldier"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1967,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "one that is seen there",
+      "ids": [
+       603,
+       429,
+       374,
+       3884,
+       1052
+      ],
+      "neutral_token_count": 5,
+      "target_token_count": 5,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Afternoon sun in a bright nursery with cream walls. On a round blue wool rug rests an old-fashioned toy, one that is seen there, beside exactly two wicker baskets. A grandmother in a yellow cardigan sits in a rocking chair reading a book.",
+      "expanded_token_count": 53
+     },
+     "text": "Afternoon sun in a bright nursery with cream walls. On a round blue wool rug rests an old-fashioned toy, Old-fashioned brass alarm clock, beside exactly two wicker baskets. A grandmother in a yellow cardigan sits in a rocking chair reading a book.",
+     "expanded_token_count": 53,
+     "plain_token_count": 46,
+     "actual_added_delta_pool_minus_neutral": 0
+    },
+    {
+     "draw": 3,
+     "semantic seed": 5,
+     "position": 5,
+     "answer": "Vintage leather-covered automaton",
+     "ids": [
+      88467,
+      17553,
+      83308,
+      5006,
+      23535
+     ],
+     "log chance": -10.19,
+     "token_log_probs": [
+      -1.7091,
+      -3.1279,
+      -2.5037,
+      -2.7185,
+      -0.0034,
+      -0.1275
+     ],
+     "content_token_log_probs": [
+      -1.7091,
+      -3.1279,
+      -2.5037,
+      -2.7185,
+      -0.0034
+     ],
+     "strongest first token": 0.6962,
+     "excluded": [
+      "Wooden wind-up train",
+      "Teddy bear",
+      "Wind-up music box",
+      "Old-fashioned tin soldier",
+      "Old-fashioned brass alarm clock"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.2096,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "the one that is shown",
+      "ids": [
+       1782,
+       825,
+       429,
+       374,
+       6839
+      ],
+      "neutral_token_count": 5,
+      "target_token_count": 5,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Afternoon sun in a bright nursery with cream walls. On a round blue wool rug rests an old-fashioned toy, the one that is shown, beside exactly two wicker baskets. A grandmother in a yellow cardigan sits in a rocking chair reading a book.",
+      "expanded_token_count": 53
+     },
+     "text": "Afternoon sun in a bright nursery with cream walls. On a round blue wool rug rests an old-fashioned toy, Vintage leather-covered automaton, beside exactly two wicker baskets. A grandmother in a yellow cardigan sits in a rocking chair reading a book.",
+     "expanded_token_count": 53,
+     "plain_token_count": 46,
+     "actual_added_delta_pool_minus_neutral": 0
+    }
+   ]
+  },
+  "5": {
+   "prompt": "Late afternoon on a quiet tiled sidewalk outside a corner shop. Against the brick wall stands a coin-operated machine, to the left of exactly one wooden bench. A teenage boy in a striped red shirt walks past carrying a canvas backpack.",
+   "phrase": "a coin-operated machine",
+   "pool": [
+    {
+     "position": 0,
+     "answer": "Bottle washer",
+     "ids": [
+      33,
+      62118,
+      52892
+     ],
+     "log chance": -5.177,
+     "token_log_probs": [
+      -4.6711,
+      -0.17,
+      -0.336,
+      -0.0001
+     ],
+     "content_token_log_probs": [
+      -4.6711,
+      -0.17,
+      -0.336
+     ],
+     "strongest first token": 0.4167,
+     "excluded": [],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1356
+    },
+    {
+     "position": 1,
+     "answer": "Vending machine",
+     "ids": [
+      53,
+      2459,
+      5662
+     ],
+     "log chance": -1.407,
+     "token_log_probs": [
+      -1.3915,
+      -0.0,
+      -0.0157,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -1.3915,
+      -0.0,
+      -0.0157
+     ],
+     "strongest first token": 0.2487,
+     "excluded": [
+      "Bottle washer"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1332
+    },
+    {
+     "position": 2,
+     "answer": "Nickelodeon",
+     "ids": [
+      30356,
+      301,
+      534,
+      263
+     ],
+     "log chance": -5.508,
+     "token_log_probs": [
+      -4.8494,
+      -0.0002,
+      -0.022,
+      0.0,
+      -0.6362
+     ],
+     "content_token_log_probs": [
+      -4.8494,
+      -0.0002,
+      -0.022,
+      0.0
+     ],
+     "strongest first token": 0.4948,
+     "excluded": [
+      "Bottle washer",
+      "Vending machine"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1697
+    },
+    {
+     "position": 3,
+     "answer": "Coin return machine",
+     "ids": [
+      41180,
+      470,
+      5662
+     ],
+     "log chance": -1.07,
+     "token_log_probs": [
+      -0.6188,
+      -0.4395,
+      -0.0119,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.6188,
+      -0.4395,
+      -0.0119
+     ],
+     "strongest first token": 0.5386,
+     "excluded": [
+      "Bottle washer",
+      "Vending machine",
+      "Nickelodeon"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1331
+    },
+    {
+     "position": 4,
+     "answer": "Pay phone",
+     "ids": [
+      20595,
+      4540
+     ],
+     "log chance": -8.15,
+     "token_log_probs": [
+      -3.8813,
+      -4.2682,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -3.8813,
+      -4.2682
+     ],
+     "strongest first token": 0.645,
+     "excluded": [
+      "Bottle washer",
+      "Vending machine",
+      "Nickelodeon",
+      "Coin return machine"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1111
+    },
+    {
+     "position": 5,
+     "answer": "Coin operated laundry chute",
+     "ids": [
+      41180,
+      23151,
+      34089,
+      94380
+     ],
+     "log chance": -4.749,
+     "token_log_probs": [
+      -0.2668,
+      -3.4098,
+      -0.1915,
+      -0.8811,
+      -0.0
+     ],
+     "content_token_log_probs": [
+      -0.2668,
+      -3.4098,
+      -0.1915,
+      -0.8811
+     ],
+     "strongest first token": 0.7659,
+     "excluded": [
+      "Bottle washer",
+      "Vending machine",
+      "Nickelodeon",
+      "Coin return machine",
+      "Pay phone"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1687
+    },
+    {
+     "position": 6,
+     "answer": "Coin-operated popcorn machine",
+     "ids": [
+      41180,
+      58555,
+      657,
+      69705,
+      5662
+     ],
+     "log chance": -3.428,
+     "token_log_probs": [
+      -0.0875,
+      -0.0332,
+      0.0,
+      -3.306,
+      -0.0015,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -0.0875,
+      -0.0332,
+      0.0,
+      -3.306,
+      -0.0015
+     ],
+     "strongest first token": 0.9162,
+     "excluded": [
+      "Bottle washer",
+      "Vending machine",
+      "Nickelodeon",
+      "Coin return machine",
+      "Pay phone",
+      "Coin operated laundry chute"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.216
+    },
+    {
+     "position": 7,
+     "answer": "Coin-operated laundry chute",
+     "ids": [
+      41180,
+      58555,
+      657,
+      34089,
+      94380
+     ],
+     "log chance": -3.319,
+     "token_log_probs": [
+      -0.011,
+      -0.0055,
+      0.0,
+      -3.0702,
+      -0.2277,
+      -0.0048
+     ],
+     "content_token_log_probs": [
+      -0.011,
+      -0.0055,
+      0.0,
+      -3.0702,
+      -0.2277
+     ],
+     "strongest first token": 0.989,
+     "excluded": [
+      "Bottle washer",
+      "Vending machine",
+      "Nickelodeon",
+      "Coin return machine",
+      "Pay phone",
+      "Coin operated laundry chute",
+      "Coin-operated popcorn machine"
+     ],
+     "duplicate_of_position": 5,
+     "unfinished": false,
+     "seconds": 0.2142
+    }
+   ],
+   "draws": [
+    {
+     "draw": 1,
+     "semantic seed": 7,
+     "position": 7,
+     "answer": "Coin-operated laundry chute",
+     "ids": [
+      41180,
+      58555,
+      657,
+      34089,
+      94380
+     ],
+     "log chance": -3.319,
+     "token_log_probs": [
+      -0.011,
+      -0.0055,
+      0.0,
+      -3.0702,
+      -0.2277,
+      -0.0048
+     ],
+     "content_token_log_probs": [
+      -0.011,
+      -0.0055,
+      0.0,
+      -3.0702,
+      -0.2277
+     ],
+     "strongest first token": 0.989,
+     "excluded": [
+      "Bottle washer",
+      "Vending machine",
+      "Nickelodeon",
+      "Coin return machine",
+      "Pay phone",
+      "Coin operated laundry chute",
+      "Coin-operated popcorn machine"
+     ],
+     "duplicate_of_position": 5,
+     "unfinished": false,
+     "seconds": 0.2142,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "one that is in view",
+      "ids": [
+       603,
+       429,
+       374,
+       304,
+       1651
+      ],
+      "neutral_token_count": 5,
+      "target_token_count": 5,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Late afternoon on a quiet tiled sidewalk outside a corner shop. Against the brick wall stands a coin-operated machine, one that is in view, to the left of exactly one wooden bench. A teenage boy in a striped red shirt walks past carrying a canvas backpack.",
+      "expanded_token_count": 54
+     },
+     "text": "Late afternoon on a quiet tiled sidewalk outside a corner shop. Against the brick wall stands a coin-operated machine, Coin-operated laundry chute, to the left of exactly one wooden bench. A teenage boy in a striped red shirt walks past carrying a canvas backpack.",
+     "expanded_token_count": 54,
+     "plain_token_count": 47,
+     "actual_added_delta_pool_minus_neutral": 0
+    },
+    {
+     "draw": 2,
+     "semantic seed": 0,
+     "position": 0,
+     "answer": "Bottle washer",
+     "ids": [
+      33,
+      62118,
+      52892
+     ],
+     "log chance": -5.177,
+     "token_log_probs": [
+      -4.6711,
+      -0.17,
+      -0.336,
+      -0.0001
+     ],
+     "content_token_log_probs": [
+      -4.6711,
+      -0.17,
+      -0.336
+     ],
+     "strongest first token": 0.4167,
+     "excluded": [],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1356,
+     "default excluded": false,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "as shown here",
+      "ids": [
+       300,
+       6839,
+       1588
+      ],
+      "neutral_token_count": 3,
+      "target_token_count": 3,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Late afternoon on a quiet tiled sidewalk outside a corner shop. Against the brick wall stands a coin-operated machine, as shown here, to the left of exactly one wooden bench. A teenage boy in a striped red shirt walks past carrying a canvas backpack.",
+      "expanded_token_count": 52
+     },
+     "text": "Late afternoon on a quiet tiled sidewalk outside a corner shop. Against the brick wall stands a coin-operated machine, Bottle washer, to the left of exactly one wooden bench. A teenage boy in a striped red shirt walks past carrying a canvas backpack.",
+     "expanded_token_count": 52,
+     "plain_token_count": 47,
+     "actual_added_delta_pool_minus_neutral": 0
+    },
+    {
+     "draw": 3,
+     "semantic seed": 1,
+     "position": 1,
+     "answer": "Vending machine",
+     "ids": [
+      53,
+      2459,
+      5662
+     ],
+     "log chance": -1.407,
+     "token_log_probs": [
+      -1.3915,
+      -0.0,
+      -0.0157,
+      0.0
+     ],
+     "content_token_log_probs": [
+      -1.3915,
+      -0.0,
+      -0.0157
+     ],
+     "strongest first token": 0.2487,
+     "excluded": [
+      "Bottle washer"
+     ],
+     "duplicate_of_position": null,
+     "unfinished": false,
+     "seconds": 0.1332,
+     "default excluded": true,
+     "falls back to the plain prompt": false,
+     "neutral": {
+      "phrase": "which is shown",
+      "ids": [
+       8206,
+       374,
+       6839
+      ],
+      "neutral_token_count": 3,
+      "target_token_count": 3,
+      "token_count_diff": 0,
+      "exact_match": true,
+      "text": "Late afternoon on a quiet tiled sidewalk outside a corner shop. Against the brick wall stands a coin-operated machine, which is shown, to the left of exactly one wooden bench. A teenage boy in a striped red shirt walks past carrying a canvas backpack.",
+      "expanded_token_count": 52
+     },
+     "text": "Late afternoon on a quiet tiled sidewalk outside a corner shop. Against the brick wall stands a coin-operated machine, Vending machine, to the left of exactly one wooden bench. A teenage boy in a striped red shirt walks past carrying a canvas backpack.",
+     "expanded_token_count": 52,
+     "plain_token_count": 47,
+     "actual_added_delta_pool_minus_neutral": 0
+    }
+   ]
+  }
+ },
+ "seconds for each candidate": [
+  0.6621,
+  0.2143,
+  0.1991,
+  0.1592,
+  0.2214,
+  0.2727,
+  0.1442,
+  0.1567,
+  0.0961,
+  0.0945,
+  0.0989,
+  0.189,
+  0.1718,
+  0.1864,
+  0.1112,
+  0.1054,
+  0.1064,
+  0.1011,
+  0.0989,
+  0.1282,
+  0.1682,
+  0.2791,
+  0.1021,
+  0.1333,
+  0.217,
+  0.2294,
+  0.2274,
+  0.1681,
+  0.2006,
+  0.1684,
+  0.1364,
+  0.2618,
+  0.2053,
+  0.1556,
+  0.1641,
+  0.1849,
+  0.1967,
+  0.2096,
+  0.1681,
+  0.1705,
+  0.1356,
+  0.1332,
+  0.1697,
+  0.1331,
+  0.1111,
+  0.1687,
+  0.216,
+  0.2142
+ ],
+ "neutral_bank_version": "1.0"
+}

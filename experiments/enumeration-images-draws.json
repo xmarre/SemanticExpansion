@@ -1,0 +1,324 @@
+{
+ "35": {
+  "prompt": "a running bird",
+  "single": [
+   {
+    "answer": "Peregrine",
+    "place": null,
+    "letter": "C",
+    "identity": "",
+    "visual kind": "",
+    "times in 48 single answers": 9,
+    "times its visual kind in 48 single answers": 0
+   },
+   {
+    "answer": "Peregrine",
+    "place": null,
+    "letter": "C",
+    "identity": "",
+    "visual kind": "",
+    "times in 48 single answers": 9,
+    "times its visual kind in 48 single answers": 0
+   }
+  ],
+  "list": [
+   {
+    "answer": "Common Raven",
+    "place": 3,
+    "letter": "C",
+    "identity": "",
+    "visual kind": "",
+    "times in 48 single answers": 0,
+    "times its visual kind in 48 single answers": 0,
+    "probability in the single request": 0.00011437820647585282,
+    "first token inside the gate of the single request": false
+   },
+   {
+    "answer": "Peregrine Falcon",
+    "place": 1,
+    "letter": "C",
+    "identity": "",
+    "visual kind": "",
+    "times in 48 single answers": 9,
+    "times its visual kind in 48 single answers": 0,
+    "probability in the single request": 0.14099934979465875,
+    "first token inside the gate of the single request": true
+   },
+   {
+    "answer": "Common Raven",
+    "place": 3,
+    "letter": "C",
+    "identity": "",
+    "visual kind": "",
+    "times in 48 single answers": 0,
+    "times its visual kind in 48 single answers": 0,
+    "probability in the single request": 0.00011437820647585282,
+    "first token inside the gate of the single request": false
+   }
+  ],
+  "names nobody chose": [
+   "Ostrich",
+   "Greater roadrunner"
+  ]
+ },
+ "135": {
+  "prompt": "a french dish",
+  "single": [
+   {
+    "answer": "Coq au vin",
+    "place": null,
+    "letter": "V",
+    "identity": "coq au vin",
+    "visual kind": "coq au vin",
+    "times in 48 single answers": 48,
+    "times its visual kind in 48 single answers": 48,
+    "probability in the single request": 0.8641577031846428,
+    "first token inside the gate of the single request": true
+   },
+   {
+    "answer": "Coq au vin",
+    "place": null,
+    "letter": "V",
+    "identity": "coq au vin",
+    "visual kind": "coq au vin",
+    "times in 48 single answers": 48,
+    "times its visual kind in 48 single answers": 48,
+    "probability in the single request": 0.8641577031846428,
+    "first token inside the gate of the single request": true
+   }
+  ],
+  "list": [
+   {
+    "answer": "Poulet à la crème",
+    "place": 4,
+    "letter": "V",
+    "identity": "chicken in cream sauce",
+    "visual kind": "chicken in cream sauce",
+    "times in 48 single answers": 0,
+    "times its visual kind in 48 single answers": 0,
+    "probability in the single request": 1.6436600039069697e-05,
+    "first token inside the gate of the single request": false
+   },
+   {
+    "answer": "Ratatouille",
+    "place": 3,
+    "letter": "V",
+    "identity": "ratatouille",
+    "visual kind": "ratatouille",
+    "times in 48 single answers": 0,
+    "times its visual kind in 48 single answers": 0,
+    "probability in the single request": 0.00047938812826813355,
+    "first token inside the gate of the single request": false
+   },
+   {
+    "answer": "Poulet à la crème",
+    "place": 4,
+    "letter": "V",
+    "identity": "chicken in cream sauce",
+    "visual kind": "chicken in cream sauce",
+    "times in 48 single answers": 0,
+    "times its visual kind in 48 single answers": 0,
+    "probability in the single request": 1.6436600039069697e-05,
+    "first token inside the gate of the single request": false
+   }
+  ],
+  "names nobody chose": [
+   "Daube de porc",
+   "Tarte au fromage"
+  ]
+ },
+ "390": {
+  "prompt": "a painting style",
+  "single": [
+   {
+    "answer": "Impressionism",
+    "place": null,
+    "letter": "V",
+    "identity": "impressionism",
+    "visual kind": "impressionism",
+    "times in 48 single answers": 42,
+    "times its visual kind in 48 single answers": 42,
+    "probability in the single request": 0.9743350896087494,
+    "first token inside the gate of the single request": true
+   },
+   {
+    "answer": "Impressionism",
+    "place": null,
+    "letter": "V",
+    "identity": "impressionism",
+    "visual kind": "impressionism",
+    "times in 48 single answers": 42,
+    "times its visual kind in 48 single answers": 42,
+    "probability in the single request": 0.9743350896087494,
+    "first token inside the gate of the single request": true
+   }
+  ],
+  "list": [
+   {
+    "answer": "Surrealism",
+    "place": 5,
+    "letter": "V",
+    "identity": "surrealism",
+    "visual kind": "surrealism",
+    "times in 48 single answers": 0,
+    "times its visual kind in 48 single answers": 0,
+    "probability in the single request": 0.002078726151588324,
+    "first token inside the gate of the single request": false
+   },
+   {
+    "answer": "Dadaism",
+    "place": 6,
+    "letter": "V",
+    "identity": "dadaism",
+    "visual kind": "dadaism",
+    "times in 48 single answers": 0,
+    "times its visual kind in 48 single answers": 0,
+    "probability in the single request": 1.4528259023464894e-06,
+    "first token inside the gate of the single request": false
+   },
+   {
+    "answer": "Surrealism",
+    "place": 5,
+    "letter": "V",
+    "identity": "surrealism",
+    "visual kind": "surrealism",
+    "times in 48 single answers": 0,
+    "times its visual kind in 48 single answers": 0,
+    "probability in the single request": 0.002078726151588324,
+    "first token inside the gate of the single request": false
+   }
+  ],
+  "names nobody chose": [
+   "Post-Impressionism",
+   "Fauvism"
+  ]
+ },
+ "542": {
+  "prompt": "a puppet",
+  "single": [
+   {
+    "answer": "String puppet",
+    "place": null,
+    "letter": "V",
+    "identity": "marionette",
+    "visual kind": "marionette",
+    "times in 48 single answers": 17,
+    "times its visual kind in 48 single answers": 48,
+    "probability in the single request": 0.3243279771631299,
+    "first token inside the gate of the single request": true
+   },
+   {
+    "answer": "String puppet",
+    "place": null,
+    "letter": "V",
+    "identity": "marionette",
+    "visual kind": "marionette",
+    "times in 48 single answers": 17,
+    "times its visual kind in 48 single answers": 48,
+    "probability in the single request": 0.3243279771631299,
+    "first token inside the gate of the single request": true
+   }
+  ],
+  "list": [
+   {
+    "answer": "Claymation figure",
+    "place": 2,
+    "letter": "V",
+    "identity": "claymation figure",
+    "visual kind": "clay puppet",
+    "times in 48 single answers": 0,
+    "times its visual kind in 48 single answers": 0,
+    "probability in the single request": 4.415058639857058e-12,
+    "first token inside the gate of the single request": false
+   },
+   {
+    "answer": "Cloth puppet",
+    "place": 5,
+    "letter": "V",
+    "identity": "cloth puppet",
+    "visual kind": "cloth puppet",
+    "times in 48 single answers": 0,
+    "times its visual kind in 48 single answers": 0,
+    "probability in the single request": 0.0011465475299066155,
+    "first token inside the gate of the single request": false
+   },
+   {
+    "answer": "Wooden puppet",
+    "place": 4,
+    "letter": "V",
+    "identity": "wooden puppet",
+    "visual kind": "wooden puppet",
+    "times in 48 single answers": 0,
+    "times its visual kind in 48 single answers": 0,
+    "probability in the single request": 0.0013307667488070048,
+    "first token inside the gate of the single request": true
+   }
+  ],
+  "names nobody chose": [
+   "Plastic puppet",
+   "Paper puppet"
+  ]
+ },
+ "196": {
+  "prompt": "a flat cooking pan",
+  "single": [
+   {
+    "answer": "Frying pan",
+    "place": null,
+    "letter": "V",
+    "identity": "frying pan",
+    "visual kind": "frying pan",
+    "times in 48 single answers": 23,
+    "times its visual kind in 48 single answers": 46
+   },
+   {
+    "answer": "Frying pan",
+    "place": null,
+    "letter": "V",
+    "identity": "frying pan",
+    "visual kind": "frying pan",
+    "times in 48 single answers": 23,
+    "times its visual kind in 48 single answers": 46
+   }
+  ],
+  "list": [
+   {
+    "answer": "Steel wok",
+    "place": 3,
+    "letter": "C",
+    "identity": "",
+    "visual kind": "",
+    "times in 48 single answers": 0,
+    "times its visual kind in 48 single answers": 0,
+    "probability in the single request": 4.422392078609545e-08,
+    "first token inside the gate of the single request": false
+   },
+   {
+    "answer": "Non-stick frying pan",
+    "place": 2,
+    "letter": "V",
+    "identity": "nonstick frying pan",
+    "visual kind": "frying pan",
+    "times in 48 single answers": 0,
+    "times its visual kind in 48 single answers": 46,
+    "probability in the single request": 0.00021219603864162367,
+    "first token inside the gate of the single request": true
+   },
+   {
+    "answer": "Induction-compatible pan",
+    "place": 5,
+    "letter": "G",
+    "identity": "",
+    "visual kind": "",
+    "times in 48 single answers": 0,
+    "times its visual kind in 48 single answers": 0,
+    "probability in the single request": 1.5137745124088752e-13,
+    "first token inside the gate of the single request": false
+   }
+  ],
+  "names nobody chose": [
+   "Cast iron skillet",
+   "Carbon steel pan"
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "code": [
+  "c4d9e4e48584f34cf4410f41dc2dd48f6231a887",
+  false
+ ],
+ "limit in seconds, from the start of the process": 110.0,
+ "stopped": null,
+ "seconds": {
+  "started": 1.2,
+  "encoder loaded": 5.4,
+  "noise ready": 5.6,
+  "30 of 177 prompts": 13.5,
+  "60 of 177 prompts": 19.4,
+  "88 of 177 prompts": 26.1,
+  "118 of 177 prompts": 38.0,
+  "148 of 177 prompts": 45.1,
+  "177 of 177 prompts": 53.2,
+  "answers saved": 53.2,
+  "16 categories again, each alone in its batch": 56.6,
+  "end": 56.6
+ },
+ "asked": {
+  "development": 24,
+  "development, fixed": 12,
+  "development, open": 12,
+  "fixed": 20,
+  "open": 20,
+  "unseen": 89
+ },
+ "blocks": [
+  {
+   "prompts": 30,
+   "different answers": 414,
+   "questions": 1686,
+   "seconds, draws": 3.0,
+   "seconds, check": 4.91
+  },
+  {
+   "prompts": 30,
+   "different answers": 347,
+   "questions": 1418,
+   "seconds, draws": 1.66,
+   "seconds, check": 4.19
+  },
+  {
+   "prompts": 28,
+   "different answers": 366,
+   "questions": 1492,
+   "seconds, draws": 2.2,
+   "seconds, check": 4.54
+  },
+  {
+   "prompts": 30,
+   "different answers": 549,
+   "questions": 2226,
+   "seconds, draws": 1.88,
+   "seconds, check": 10.0
+  },
+  {
+   "prompts": 30,
+   "different answers": 425,
+   "questions": 1730,
+   "seconds, draws": 1.93,
+   "seconds, check": 5.15
+  },
+  {
+   "prompts": 29,
+   "different answers": 534,
+   "questions": 2165,
+   "seconds, draws": 1.85,
+   "seconds, check": 6.29
+  }
+ ],
+ "peak allocated gb": 14.32,
+ "expected seconds for all prompts": 52.3
+}

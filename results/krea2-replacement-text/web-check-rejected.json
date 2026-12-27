@@ -1,0 +1,383 @@
+{
+ "rule": "60 names of the class \"written\" that the encoder rejects, drawn by a hash. If more than 10% lack support, all such names leave the text.",
+ "names rejected by the encoder": 730,
+ "checked": 60,
+ "without support": 7,
+ "share": 0.1167,
+ "result": "all 730 names leave the text",
+ "reader": "a language model, the writer of the text",
+ "rows": [
+  {
+   "category": "a railway or airport object",
+   "name": "water column",
+   "page": "https://en.wikipedia.org/wiki/Water_crane",
+   "supported": true
+  },
+  {
+   "category": "a hand signal or sign",
+   "name": "rock horns",
+   "page": "https://en.wikipedia.org/wiki/Sign_of_the_horns",
+   "supported": true
+  },
+  {
+   "category": "a wheel or rim",
+   "name": "mag wheel",
+   "page": "https://en.wikipedia.org/wiki/Alloy_wheel",
+   "supported": true
+  },
+  {
+   "category": "an olive or pickle",
+   "name": "nicoise",
+   "page": "https://en.wikipedia.org/wiki/List_of_olive_cultivars",
+   "supported": true
+  },
+  {
+   "category": "a metal finish",
+   "name": "sandblasting",
+   "page": "https://en.wikipedia.org/wiki/Surface_finishing",
+   "supported": true
+  },
+  {
+   "category": "a curry",
+   "name": "katsu curry",
+   "page": "https://en.wikipedia.org/wiki/Japanese_curry",
+   "supported": true
+  },
+  {
+   "category": "a wild pig",
+   "name": "giant forest hog",
+   "page": "https://en.wikipedia.org/wiki/Suidae",
+   "supported": true
+  },
+  {
+   "category": "an animation type",
+   "name": "lego film",
+   "page": "https://en.wikipedia.org/wiki/Brickfilm",
+   "supported": true
+  },
+  {
+   "category": "a bee species",
+   "name": "stingless bee",
+   "page": "https://en.wikipedia.org/wiki/Stingless_bee",
+   "supported": true
+  },
+  {
+   "category": "an african musical instrument",
+   "name": "oud",
+   "page": "https://en.wikipedia.org/wiki/Oud",
+   "supported": true
+  },
+  {
+   "category": "a column or pillar",
+   "name": "obelisk pillar",
+   "page": null,
+   "supported": false,
+   "note": "no page opened, a free composition"
+  },
+  {
+   "category": "a lager or pale beer",
+   "name": "doppelbock",
+   "page": "https://en.wikipedia.org/wiki/Bock",
+   "supported": true
+  },
+  {
+   "category": "a beer glass",
+   "name": "boot glass",
+   "page": "https://en.wikipedia.org/wiki/Beer_glassware",
+   "supported": true
+  },
+  {
+   "category": "a scarab or stag beetle",
+   "name": "giraffe stag beetle",
+   "page": "https://en.wikipedia.org/wiki/Prosopocoilus_giraffa",
+   "supported": true
+  },
+  {
+   "category": "a rain or wet weather",
+   "name": "hail shower",
+   "page": "https://en.wikipedia.org/wiki/Shower_(precipitation)",
+   "supported": true
+  },
+  {
+   "category": "a balcony or porch",
+   "name": "roof terrace",
+   "page": "https://en.wikipedia.org/wiki/Terrace_(building)",
+   "supported": true
+  },
+  {
+   "category": "a coral or sea anemone",
+   "name": "table coral",
+   "page": "https://en.wikipedia.org/wiki/Acropora",
+   "supported": true
+  },
+  {
+   "category": "a triggerfish or puffer",
+   "name": "dog-faced puffer",
+   "page": "https://en.wikipedia.org/wiki/Arothron_nigropunctatus",
+   "supported": true
+  },
+  {
+   "category": "a peach or apricot type",
+   "name": "moorpark",
+   "page": "https://www.rhs.org.uk/plants/126376/moorpark/details",
+   "supported": true,
+   "note": "only the title of a search result was read"
+  },
+  {
+   "category": "a latin american dish",
+   "name": "jerk chicken",
+   "page": "https://en.wikipedia.org/wiki/Jerk_(cooking)",
+   "supported": false,
+   "note": "the page names Jamaica and no text calls the dish Latin American"
+  },
+  {
+   "category": "a scarab or stag beetle",
+   "name": "atlas beetle",
+   "page": "https://en.wikipedia.org/wiki/Chalcosoma_atlas",
+   "supported": true
+  },
+  {
+   "category": "a puppet",
+   "name": "punch and judy",
+   "page": "https://en.wikipedia.org/wiki/Punch_and_Judy",
+   "supported": true
+  },
+  {
+   "category": "a hare or rabbit species",
+   "name": "volcano rabbit",
+   "page": "https://en.wikipedia.org/wiki/Volcano_rabbit",
+   "supported": true
+  },
+  {
+   "category": "a samurai object",
+   "name": "menpo",
+   "page": "https://en.wikipedia.org/wiki/Men-yoroi",
+   "supported": true
+  },
+  {
+   "category": "a scandinavian dish",
+   "name": "flaeskesteg",
+   "page": "https://en.wikipedia.org/wiki/Danish_cuisine",
+   "supported": true
+  },
+  {
+   "category": "a roofing material",
+   "name": "glass pane",
+   "page": null,
+   "supported": false,
+   "note": "no page opened that names it as a roofing material"
+  },
+  {
+   "category": "some smoke",
+   "name": "smoke signal",
+   "page": "https://en.wikipedia.org/wiki/Smoke_signal",
+   "supported": true
+  },
+  {
+   "category": "a salad",
+   "name": "larb",
+   "page": "https://en.wikipedia.org/wiki/Larb",
+   "supported": true
+  },
+  {
+   "category": "a bartender's item",
+   "name": "channel knife",
+   "page": "https://www.thedailymeal.com/1276716/channel-knife-cocktail/",
+   "supported": true,
+   "note": "only the title of a search result was read"
+  },
+  {
+   "category": "a reef butterfly or angelfish",
+   "name": "gray angelfish",
+   "page": "https://en.wikipedia.org/wiki/Gray_angelfish",
+   "supported": true
+  },
+  {
+   "category": "a bee product",
+   "name": "furniture polish",
+   "page": "https://en.wikipedia.org/wiki/Beeswax",
+   "supported": false,
+   "note": "beeswax can be a component, so this is no product of bees"
+  },
+  {
+   "category": "a body of water",
+   "name": "oasis pool",
+   "page": null,
+   "supported": false,
+   "note": "no page opened, a free composition"
+  },
+  {
+   "category": "a glassblower's tool",
+   "name": "wooden block",
+   "page": "https://en.wikipedia.org/wiki/Glassblowing",
+   "supported": true
+  },
+  {
+   "category": "a sea gastropod",
+   "name": "sea bunny",
+   "page": "https://en.wikipedia.org/wiki/Jorunna_parva",
+   "supported": true
+  },
+  {
+   "category": "a salamander species",
+   "name": "mudpuppy",
+   "page": "https://en.wikipedia.org/wiki/Common_mudpuppy",
+   "supported": true
+  },
+  {
+   "category": "a toad or ground frog",
+   "name": "green toad",
+   "page": "https://en.wikipedia.org/wiki/European_green_toad",
+   "supported": true
+  },
+  {
+   "category": "a tuna or mackerel",
+   "name": "frigate mackerel",
+   "page": "https://fishesofaustralia.net.au/Home/species/718",
+   "supported": true,
+   "note": "only the title of a search result was read"
+  },
+  {
+   "category": "a dancewear item",
+   "name": "character shoe",
+   "page": "https://en.wikipedia.org/wiki/Character_shoe",
+   "supported": true
+  },
+  {
+   "category": "a rake or soil tool",
+   "name": "lawn aerator",
+   "page": "https://en.wikipedia.org/wiki/Lawn_aerator",
+   "supported": true
+  },
+  {
+   "category": "a swiss or alpine dish",
+   "name": "capuns",
+   "page": "https://en.wikipedia.org/wiki/Capuns",
+   "supported": true
+  },
+  {
+   "category": "a constrictor snake",
+   "name": "burmese python",
+   "page": "https://en.wikipedia.org/wiki/Burmese_python",
+   "supported": true
+  },
+  {
+   "category": "a telephone",
+   "name": "princess phone",
+   "page": "https://en.wikipedia.org/wiki/Princess_telephone",
+   "supported": true
+  },
+  {
+   "category": "a web spider",
+   "name": "wasp spider",
+   "page": "https://en.wikipedia.org/wiki/Argiope_bruennichi",
+   "supported": true
+  },
+  {
+   "category": "an octopus or cuttlefish",
+   "name": "mimic octopus",
+   "page": "https://en.wikipedia.org/wiki/Mimic_octopus",
+   "supported": true
+  },
+  {
+   "category": "a doughnut or fried dough",
+   "name": "churro",
+   "page": "https://en.wikipedia.org/wiki/Churro",
+   "supported": true
+  },
+  {
+   "category": "a fortified or sweet wine",
+   "name": "beerenauslese",
+   "page": "https://en.wikipedia.org/wiki/Beerenauslese",
+   "supported": true
+  },
+  {
+   "category": "a toad or ground frog",
+   "name": "american bullfrog",
+   "page": "https://en.wikipedia.org/wiki/American_bullfrog",
+   "supported": false,
+   "note": "a true frog that lives in water, no toad or ground frog"
+  },
+  {
+   "category": "a lipstick or lip product",
+   "name": "glitter topper",
+   "page": "https://www.beautybay.com/p/nimya-by-nikkietutorials/discophere-glitter-lip-topper",
+   "supported": true,
+   "note": "only the title of a search result was read"
+  },
+  {
+   "category": "a longhorn or jewel beetle",
+   "name": "great capricorn beetle",
+   "page": "https://en.wikipedia.org/wiki/Cerambyx_cerdo",
+   "supported": true
+  },
+  {
+   "category": "a trash or recycling container",
+   "name": "paper basket",
+   "page": "https://en.wikipedia.org/wiki/Waste_container",
+   "supported": false,
+   "note": "the page has only \"wastebasket\""
+  },
+  {
+   "category": "an iguanian lizard",
+   "name": "common chameleon",
+   "page": "https://en.wikipedia.org/wiki/Common_chameleon",
+   "supported": true
+  },
+  {
+   "category": "a telephone",
+   "name": "slider phone",
+   "page": "https://en.wikipedia.org/wiki/Form_factor_(mobile_phones)",
+   "supported": true
+  },
+  {
+   "category": "a florist's supply",
+   "name": "pin frog",
+   "page": "https://en.wikipedia.org/wiki/Kenzan",
+   "supported": true
+  },
+  {
+   "category": "an echinoderm",
+   "name": "slate pencil urchin",
+   "page": "https://en.wikipedia.org/wiki/Heterocentrotus_mamillatus",
+   "supported": true
+  },
+  {
+   "category": "a column or pillar",
+   "name": "cluster pier",
+   "page": "https://en.wikipedia.org/wiki/Compound_pier",
+   "supported": true
+  },
+  {
+   "category": "a colombian or venezuelan dish",
+   "name": "bunuelos",
+   "page": "https://en.wikipedia.org/wiki/Buñuelo",
+   "supported": true
+  },
+  {
+   "category": "a frog",
+   "name": "cane toad",
+   "page": "https://en.wikipedia.org/wiki/Cane_toad",
+   "supported": true
+  },
+  {
+   "category": "a large household appliance",
+   "name": "wood-fired oven",
+   "page": "https://en.wikipedia.org/wiki/Wood-fired_oven",
+   "supported": true
+  },
+  {
+   "category": "a fire extinguisher or agent",
+   "name": "water extinguisher",
+   "page": "https://en.wikipedia.org/wiki/Fire_extinguisher",
+   "supported": true
+  },
+  {
+   "category": "a natural light at night",
+   "name": "bioluminescent bay",
+   "page": "https://www.smithsonianmag.com/travel/puerto-ricos-bioluminescent-bays-are-brighter-than-ever-180979874/",
+   "supported": true,
+   "note": "only the title of a search result was read"
+  }
+ ]
+}

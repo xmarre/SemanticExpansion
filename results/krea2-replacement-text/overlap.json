@@ -1,0 +1,1847 @@
+{
+ "names of the evaluation": {
+  "withheld in training categories": {
+   "related": 506,
+   "absent": 1226,
+   "absent, but WordNet gives a trained second name": [],
+   "absent, but one word is part of a trained word or holds one": 490
+  },
+  "dev": {
+   "absent": 336,
+   "related": 127,
+   "seen": 100,
+   "absent, but WordNet gives a trained second name": [],
+   "absent, but one word is part of a trained word or holds one": 117
+  },
+  "near": {
+   "absent": 585,
+   "seen": 137,
+   "related": 197,
+   "absent, but WordNet gives a trained second name": [],
+   "absent, but one word is part of a trained word or holds one": 218
+  },
+  "far": {
+   "absent": 747,
+   "related": 280,
+   "seen": 126,
+   "absent, but WordNet gives a trained second name": [],
+   "absent, but one word is part of a trained word or holds one": 295
+  }
+ },
+ "requests and their own answers": {
+  "relations": 16779,
+  "the text repeats": {
+   "a word": [],
+   "a part of a word": [],
+   "a synonym": []
+  },
+  "requests with fewer than two answers that train": []
+ },
+ "categories": {
+  "rows": [
+   {
+    "split": "near",
+    "category": "a hunting dog",
+    "largest share of common names": 0.143,
+    "with": "a terrier breed",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a horse breed",
+    "largest share of common names": 0.214,
+    "with": "a pony breed",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a marine mammal",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a small night mammal",
+    "largest share of common names": 0.167,
+    "with": "an insect-eating mammal",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a running bird",
+    "largest share of common names": 0.125,
+    "with": "an auk or cormorant",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a harmless snake",
+    "largest share of common names": 0.111,
+    "with": "a constrictor snake",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "an animal home",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a shelter for farm animals",
+    "largest share of common names": 0.1,
+    "with": "a small pet accessory",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a moss or lichen",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "dev",
+    "category": "a melon or squash fruit",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a legume",
+    "largest share of common names": 0.133,
+    "with": "a pea family plant",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a flatbread",
+    "largest share of common names": 0.091,
+    "with": "a latin american dish",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a french dish",
+    "largest share of common names": 0.214,
+    "with": "a stew",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a spanish or portuguese dish",
+    "largest share of common names": 0.077,
+    "with": "a soup",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a chinese dish",
+    "largest share of common names": 0.214,
+    "with": "a cantonese dish",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "an american dish",
+    "largest share of common names": 0.083,
+    "with": "a burger or hot dog",
+    "phrase in a training text": true,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a german or austrian dish",
+    "largest share of common names": 0.154,
+    "with": "a german sausage",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a cut of meat",
+    "largest share of common names": 0.214,
+    "with": "a barbecue meat",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a whisky or brandy",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a flat cooking pan",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a food container",
+    "largest share of common names": 0.091,
+    "with": "a bartender's item",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a protective garment",
+    "largest share of common names": 0.143,
+    "with": "a workwear item",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "an african or american garment",
+    "largest share of common names": 0.077,
+    "with": "a rainwear or beachwear item",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a belt or strap",
+    "largest share of common names": 0.071,
+    "with": "a workwear item",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a necklace",
+    "largest share of common names": 0.077,
+    "with": "a label or tag",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a brooch or pin",
+    "largest share of common names": 0.182,
+    "with": "a fastener for clothes",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a screwdriver or wrench",
+    "largest share of common names": 0.143,
+    "with": "a plumber's tool",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a metal fastener",
+    "largest share of common names": 0.077,
+    "with": "a stationery item",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "dev",
+    "category": "a railway wagon",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "dev",
+    "category": "a siege weapon",
+    "largest share of common names": 0.2,
+    "with": "an artillery piece",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a part of a fortress",
+    "largest share of common names": 0.071,
+    "with": "a tall structure",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "dev",
+    "category": "a roman thing",
+    "largest share of common names": 0.071,
+    "with": "an award",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "an animal hide",
+    "largest share of common names": 0.1,
+    "with": "a hamster or pet rodent",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a polymer",
+    "largest share of common names": 0.067,
+    "with": "a textile",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "dev",
+    "category": "a cloud",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": true,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "dev",
+    "category": "a deep-sky object",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a painting style",
+    "largest share of common names": 0.2,
+    "with": "an architectural style",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a scientist",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a burial place",
+    "largest share of common names": 0.154,
+    "with": "an egyptian thing",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a sports place",
+    "largest share of common names": 0.067,
+    "with": "a water structure",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a monster",
+    "largest share of common names": 0.077,
+    "with": "a rum or tequila cocktail",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "an egyptian god",
+    "largest share of common names": 0.071,
+    "with": "a basketball or volleyball skill",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a norse mythology figure",
+    "largest share of common names": 0.091,
+    "with": "an angel or heavenly being",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a board game",
+    "largest share of common names": 0.071,
+    "with": "a tile or dice game",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a parade element",
+    "largest share of common names": 0.067,
+    "with": "a music ensemble",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a music accessory",
+    "largest share of common names": 0.091,
+    "with": "a leatherworker's tool",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a ballroom dance",
+    "largest share of common names": 0.083,
+    "with": "a jacket",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a folk dance",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a ballet step",
+    "largest share of common names": 0.077,
+    "with": "a pattern",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a modern social dance",
+    "largest share of common names": 0.071,
+    "with": "a music genre",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a stage dance",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a dancewear item",
+    "largest share of common names": 0.182,
+    "with": "a skirt type",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a hip hop dance move",
+    "largest share of common names": 0.125,
+    "with": "a way of greeting",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a circus act",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a stage magic trick",
+    "largest share of common names": 0.077,
+    "with": "an old-fashioned toy",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a circus performer",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a juggling or balancing prop",
+    "largest share of common names": 0.083,
+    "with": "a hawaiian or pacific dish",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "an aerial or acrobatic apparatus",
+    "largest share of common names": 0.067,
+    "with": "a piece of playground equipment",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a comic performer",
+    "largest share of common names": 0.083,
+    "with": "a historical person at court",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a piece of laboratory glassware",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a piece of lab equipment",
+    "largest share of common names": 0.133,
+    "with": "a scientific instrument",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a lab tool",
+    "largest share of common names": 0.133,
+    "with": "a kitchen hand tool",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a laboratory procedure",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a chemical element",
+    "largest share of common names": 0.067,
+    "with": "a solar system body",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a chemical compound or substance",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a gas",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a chemistry demonstration",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a heraldic animal",
+    "largest share of common names": 0.067,
+    "with": "a wild cat",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a heraldic charge",
+    "largest share of common names": 0.154,
+    "with": "a pattern",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a heraldic tincture",
+    "largest share of common names": 0.1,
+    "with": "a marten or polecat",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a cross shape",
+    "largest share of common names": 0.077,
+    "with": "a religious symbol",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "an emblem",
+    "largest share of common names": 0.071,
+    "with": "a police or prison item",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a heraldic component",
+    "largest share of common names": 0.1,
+    "with": "a ceremonial headdress",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a decoration of honor",
+    "largest share of common names": 0.143,
+    "with": "an award",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a heraldic or ceremonial flag",
+    "largest share of common names": 0.154,
+    "with": "a flag",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a crown shape",
+    "largest share of common names": 0.182,
+    "with": "a ceremonial headdress",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a mask",
+    "largest share of common names": 0.071,
+    "with": "an egyptian thing",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a puppet",
+    "largest share of common names": 0.083,
+    "with": "a stuffed or soft toy",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a masked theater character",
+    "largest share of common names": 0.083,
+    "with": "a pattern",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a protective face covering",
+    "largest share of common names": 0.071,
+    "with": "a wartime object",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a traditional mask",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a piece of mining equipment",
+    "largest share of common names": 0.091,
+    "with": "a work hat",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a kind of mine",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a cave formation",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a mined raw material",
+    "largest share of common names": 0.071,
+    "with": "a metamorphic rock",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a caving item",
+    "largest share of common names": 0.083,
+    "with": "a backpack or outdoor bag",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a cave animal",
+    "largest share of common names": 0.125,
+    "with": "a salamander species",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a type of cave",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a quarried product",
+    "largest share of common names": 0.143,
+    "with": "a type of ground",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a dental instrument",
+    "largest share of common names": 0.091,
+    "with": "a lifting or moving device",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a dental treatment or device",
+    "largest share of common names": 0.077,
+    "with": "a royal object",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a surgical instrument",
+    "largest share of common names": 0.077,
+    "with": "a saw",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "an operation",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "an internal organ",
+    "largest share of common names": 0.067,
+    "with": "a punctuation mark or character",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a tooth problem",
+    "largest share of common names": 0.071,
+    "with": "an award",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "an operating room item",
+    "largest share of common names": 0.091,
+    "with": "a work hat",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a medical specialty or doctor",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a beekeeping item",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a honey",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a bee product",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a bee dwelling",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a plant visited for nectar",
+    "largest share of common names": 0.231,
+    "with": "a mint family plant",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a bee colony member",
+    "largest share of common names": 0.083,
+    "with": "a royal or noble person",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a firefighting vehicle",
+    "largest share of common names": 0.083,
+    "with": "an emergency vehicle",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a piece of firefighting equipment",
+    "largest share of common names": 0.071,
+    "with": "a pipe or hose",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a fire safety device",
+    "largest share of common names": 0.071,
+    "with": "a water or beach toy",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a firefighter's clothing item",
+    "largest share of common names": 0.077,
+    "with": "a rainwear or beachwear item",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a fire extinguisher or agent",
+    "largest share of common names": 0.091,
+    "with": "a type of ground",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a bookbinding style",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a kind of book",
+    "largest share of common names": 0.231,
+    "with": "a book genre",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a calligraphy tool",
+    "largest share of common names": 0.091,
+    "with": "a writing tool",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a writing system",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a part of a book",
+    "largest share of common names": 0.077,
+    "with": "a hair accessory",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a bookbinding tool",
+    "largest share of common names": 0.182,
+    "with": "a shoemaker's tool",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a historical handwriting style",
+    "largest share of common names": 0.143,
+    "with": "a style of lettering",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "an ink or writing fluid",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a book cover finish",
+    "largest share of common names": 0.077,
+    "with": "a paper type",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a piece of stage equipment",
+    "largest share of common names": 0.077,
+    "with": "a loudspeaker or amplifier",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a part of a theater",
+    "largest share of common names": 0.077,
+    "with": "a small outdoor building",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a type of stage",
+    "largest share of common names": 0.071,
+    "with": "an ancient building type",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a theater genre",
+    "largest share of common names": 0.071,
+    "with": "a music genre",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a stage light or effect",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a scenery element",
+    "largest share of common names": 0.083,
+    "with": "a pest control item",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a theater worker or role",
+    "largest share of common names": 0.071,
+    "with": "a creative professional",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a makeup product",
+    "largest share of common names": 0.071,
+    "with": "a body decoration",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a makeup tool",
+    "largest share of common names": 0.143,
+    "with": "a personal care tool",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a makeup look",
+    "largest share of common names": 0.091,
+    "with": "an eyeglass frame",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a nail style",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a bathroom cosmetic",
+    "largest share of common names": 0.077,
+    "with": "a soap or washing product",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a skin care product",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a hair product or treatment",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "far",
+    "category": "a perfume note",
+    "largest share of common names": 0.214,
+    "with": "a citrus fruit",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "far",
+    "category": "a lipstick or lip product",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a large antelope",
+    "largest share of common names": 0.067,
+    "with": "a latin american musical instrument",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a wild cattle species",
+    "largest share of common names": 0.083,
+    "with": "a tundra animal",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a small garden songbird",
+    "largest share of common names": 0.077,
+    "with": "a songbird",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a swallow or swift",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a tuna or mackerel",
+    "largest share of common names": 0.154,
+    "with": "a fish caught for food",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a coral species",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a maple species",
+    "largest share of common names": 0.167,
+    "with": "a tree with autumn color",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a pine species",
+    "largest share of common names": 0.083,
+    "with": "a tree with edible nuts",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a fragrant garden plant",
+    "largest share of common names": 0.2,
+    "with": "a climbing plant",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a dye plant",
+    "largest share of common names": 0.143,
+    "with": "a spice",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a lettuce or salad leaf",
+    "largest share of common names": 0.167,
+    "with": "a cabbage family plant",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a chili pepper",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a blue cheese",
+    "largest share of common names": 0.083,
+    "with": "a goat or sheep cheese",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a ham",
+    "largest share of common names": 0.167,
+    "with": "a cured or cold meat",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a cut of beef",
+    "largest share of common names": 0.071,
+    "with": "a jewish dish",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a vinegar or acid seasoning",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a heel or shoe shape",
+    "largest share of common names": 0.083,
+    "with": "a women's shoe",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a pocket type",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a military hat",
+    "largest share of common names": 0.111,
+    "with": "a traditional head covering",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a period dress",
+    "largest share of common names": 0.083,
+    "with": "a wedding dress style",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a men's formal accessory",
+    "largest share of common names": 0.091,
+    "with": "a necktie",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a lamp type",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a light bulb",
+    "largest share of common names": 0.077,
+    "with": "a light source",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "dev",
+    "category": "a household cleaner",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a pair of scissors",
+    "largest share of common names": 0.077,
+    "with": "an old farm tool",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "an outdoor cooking appliance",
+    "largest share of common names": 0.067,
+    "with": "a piece of camping gear",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a pencil or drawing tool",
+    "largest share of common names": 0.231,
+    "with": "a writing tool",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a virus",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a snow crystal",
+    "largest share of common names": 0.1,
+    "with": "a form of ice",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "dev",
+    "category": "a good luck charm",
+    "largest share of common names": 0.077,
+    "with": "a religious symbol",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "dev",
+    "category": "a statue type",
+    "largest share of common names": 0.231,
+    "with": "a sculpture",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a photography prop or support",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "an aztec or maya god",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a magic user or healer",
+    "largest share of common names": 0.143,
+    "with": "a religious person",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "dev",
+    "category": "a fairy tale object",
+    "largest share of common names": 0.167,
+    "with": "a magic object",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a halloween item",
+    "largest share of common names": 0.083,
+    "with": "a poisonous mushroom",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a funeral or memorial object",
+    "largest share of common names": 0.071,
+    "with": "an egyptian thing",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a sports position",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a horse coat color",
+    "largest share of common names": 0.167,
+    "with": "a dog coat pattern",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "an historic european dance",
+    "largest share of common names": 0.143,
+    "with": "a classical music form",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a column or pillar",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "dev",
+    "category": "a balcony or porch",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "dev",
+    "category": "a pocket or outdoor knife",
+    "largest share of common names": 0.083,
+    "with": "a ranged weapon",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a home security item",
+    "largest share of common names": 0.143,
+    "with": "a door hardware item",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a kitchen gadget",
+    "largest share of common names": 0.222,
+    "with": "a corkscrew or opener",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a wheel or rim",
+    "largest share of common names": 0.091,
+    "with": "a watering device",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a car repair tool",
+    "largest share of common names": 0.091,
+    "with": "a lifting or moving device",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a tractor or field vehicle",
+    "largest share of common names": 0.133,
+    "with": "a farm machine",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a leisure or motor boat",
+    "largest share of common names": 0.0,
+    "with": null,
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a ship part",
+    "largest share of common names": 0.143,
+    "with": "an aircraft part",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a helicopter or drone type",
+    "largest share of common names": 0.077,
+    "with": "an emergency vehicle",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a blacksmith's tool",
+    "largest share of common names": 0.077,
+    "with": "a kitchen hand tool",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a carpenter's tool",
+    "largest share of common names": 0.214,
+    "with": "a measuring tool",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "an old household gadget",
+    "largest share of common names": 0.154,
+    "with": "a laundry item",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a transport worker",
+    "largest share of common names": 0.067,
+    "with": "a sailor or traveler",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "an origami model",
+    "largest share of common names": 0.091,
+    "with": "a flying toy",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a grouper or snapper",
+    "largest share of common names": 0.083,
+    "with": "a fish caught for food",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "a sheep breed type",
+    "largest share of common names": 0.091,
+    "with": "a pig breed",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a prairie or meadow wildflower",
+    "largest share of common names": 0.143,
+    "with": "a daisy family flower",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a latin american sweet",
+    "largest share of common names": 0.077,
+    "with": "a cake type",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a kids meal item",
+    "largest share of common names": 0.143,
+    "with": "a fast food item",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "near",
+    "category": "a jump or flip",
+    "largest share of common names": 0.154,
+    "with": "a gymnastics skill or event",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "near",
+    "category": "an animal shelter or enclosure",
+    "largest share of common names": 0.083,
+    "with": "a vase or planter",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": false
+   },
+   {
+    "split": "dev",
+    "category": "a fireplace or hearth accessory",
+    "largest share of common names": 0.071,
+    "with": "a kitchen hand tool",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   },
+   {
+    "split": "dev",
+    "category": "a birthday or party food",
+    "largest share of common names": 0.133,
+    "with": "a snack",
+    "phrase in a training text": false,
+    "same words in another order": null,
+    "last word is that of a training category": true
+   }
+  ],
+  "dev": {
+   "categories": 41,
+   "largest share of common names": 0.231,
+   "phrase in a training text": 2,
+   "same words in another order": 0,
+   "last word is that of a training category": 31
+  },
+  "near": {
+   "categories": 70,
+   "largest share of common names": 0.214,
+   "phrase in a training text": 0,
+   "same words in another order": 0,
+   "last word is that of a training category": 40
+  },
+  "far": {
+   "categories": 87,
+   "largest share of common names": 0.231,
+   "phrase in a training text": 0,
+   "same words in another order": 0,
+   "last word is that of a training category": 45
+  }
+ }
+}

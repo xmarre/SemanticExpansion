@@ -1,0 +1,325 @@
+{
+ "salt": "2da8f58c9a06ee647410cb0c67411f70",
+ "images": {
+  "img000": {
+   "prompt_id": "280.generic.s2112.full",
+   "seed": 2111
+  },
+  "img001": {
+   "prompt_id": "797.flow-1.s2112.full",
+   "seed": 2111
+  },
+  "img002": {
+   "prompt_id": "280.flow-2.s2113.weak",
+   "seed": 2111
+  },
+  "img003": {
+   "prompt_id": "521.linear.s2111.full",
+   "seed": 2111
+  },
+  "img004": {
+   "prompt_id": "521.random-2.s2113.full",
+   "seed": 2111
+  },
+  "img005": {
+   "prompt_id": "524.random-1.s2112.full",
+   "seed": 2111
+  },
+  "img006": {
+   "prompt_id": "521.flow-0.s2111.full",
+   "seed": 2111
+  },
+  "img007": {
+   "prompt_id": "521.flow-2.s2113.full",
+   "seed": 2111
+  },
+  "img008": {
+   "prompt_id": "524.random-2.s2113.full",
+   "seed": 2111
+  },
+  "img009": {
+   "prompt_id": "797.random-2.s2113.full",
+   "seed": 2111
+  },
+  "img010": {
+   "prompt_id": "521.random-1.s2112.full",
+   "seed": 2111
+  },
+  "img011": {
+   "prompt_id": "521.flow-2.s2113.weak",
+   "seed": 2111
+  },
+  "img012": {
+   "prompt_id": "797.linear.s2111.full",
+   "seed": 2111
+  },
+  "img013": {
+   "prompt_id": "797.flow-0.s2111.full",
+   "seed": 2111
+  },
+  "img014": {
+   "prompt_id": "521.flow-0.s2111.weak",
+   "seed": 2111
+  },
+  "img015": {
+   "prompt_id": "280.flow-2.s2113.full",
+   "seed": 2111
+  },
+  "img016": {
+   "prompt_id": "524.flow-2.s2113.weak",
+   "seed": 2111
+  },
+  "img017": {
+   "prompt_id": "797.flow-0.s2111.weak",
+   "seed": 2111
+  },
+  "img018": {
+   "prompt_id": "280.exact-0.s2111.full",
+   "seed": 2111
+  },
+  "img019": {
+   "prompt_id": "524.random-0.s2111.weak",
+   "seed": 2111
+  },
+  "img020": {
+   "prompt_id": "521.exact-0.s2111.weak",
+   "seed": 2111
+  },
+  "img021": {
+   "prompt_id": "280.random-0.s2111.weak",
+   "seed": 2111
+  },
+  "img022": {
+   "prompt_id": "797.flow-2.s2113.full",
+   "seed": 2111
+  },
+  "img023": {
+   "prompt_id": "524.exact-0.s2111.weak",
+   "seed": 2111
+  },
+  "img024": {
+   "prompt_id": "521.flow-1.s2112.weak",
+   "seed": 2111
+  },
+  "img025": {
+   "prompt_id": "524.linear.s2111.weak",
+   "seed": 2111
+  },
+  "img026": {
+   "prompt_id": "524.flow-0.s2111.full",
+   "seed": 2111
+  },
+  "img027": {
+   "prompt_id": "797.random-1.s2112.full",
+   "seed": 2111
+  },
+  "img028": {
+   "prompt_id": "521.exact-0.s2111.full",
+   "seed": 2111
+  },
+  "img029": {
+   "prompt_id": "524.flow-1.s2112.weak",
+   "seed": 2111
+  },
+  "img030": {
+   "prompt_id": "524.generic.s2112.full",
+   "seed": 2111
+  },
+  "img031": {
+   "prompt_id": "524.exact-1.s2111.weak",
+   "seed": 2111
+  },
+  "img032": {
+   "prompt_id": "521.generic.s2112.full",
+   "seed": 2111
+  },
+  "img033": {
+   "prompt_id": "521.exact-1.s2111.weak",
+   "seed": 2111
+  },
+  "img034": {
+   "prompt_id": "280.flow-1.s2112.full",
+   "seed": 2111
+  },
+  "img035": {
+   "prompt_id": "280.flow-1.s2112.weak",
+   "seed": 2111
+  },
+  "img036": {
+   "prompt_id": "280.generic.s2111.full",
+   "seed": 2111
+  },
+  "img037": {
+   "prompt_id": "797.generic.s2113.full",
+   "seed": 2111
+  },
+  "img038": {
+   "prompt_id": "280.random-2.s2113.full",
+   "seed": 2111
+  },
+  "img039": {
+   "prompt_id": "797.exact-0.s2111.full",
+   "seed": 2111
+  },
+  "img040": {
+   "prompt_id": "524.generic.s2111.full",
+   "seed": 2111
+  },
+  "img041": {
+   "prompt_id": "524.flow-0.s2111.weak",
+   "seed": 2111
+  },
+  "img042": {
+   "prompt_id": "280.generic.s2113.full",
+   "seed": 2111
+  },
+  "img043": {
+   "prompt_id": "521.flow-1.s2112.full",
+   "seed": 2111
+  },
+  "img044": {
+   "prompt_id": "797.exact-0.s2111.weak",
+   "seed": 2111
+  },
+  "img045": {
+   "prompt_id": "280.exact-1.s2111.full",
+   "seed": 2111
+  },
+  "img046": {
+   "prompt_id": "280.random-2.s2113.weak",
+   "seed": 2111
+  },
+  "img047": {
+   "prompt_id": "797.exact-1.s2111.weak",
+   "seed": 2111
+  },
+  "img048": {
+   "prompt_id": "797.generic.s2111.full",
+   "seed": 2111
+  },
+  "img049": {
+   "prompt_id": "521.random-1.s2112.weak",
+   "seed": 2111
+  },
+  "img050": {
+   "prompt_id": "524.random-1.s2112.weak",
+   "seed": 2111
+  },
+  "img051": {
+   "prompt_id": "521.linear.s2111.weak",
+   "seed": 2111
+  },
+  "img052": {
+   "prompt_id": "797.generic.s2112.full",
+   "seed": 2111
+  },
+  "img053": {
+   "prompt_id": "524.flow-1.s2112.full",
+   "seed": 2111
+  },
+  "img054": {
+   "prompt_id": "280.exact-0.s2111.weak",
+   "seed": 2111
+  },
+  "img055": {
+   "prompt_id": "280.linear.s2111.weak",
+   "seed": 2111
+  },
+  "img056": {
+   "prompt_id": "797.random-0.s2111.full",
+   "seed": 2111
+  },
+  "img057": {
+   "prompt_id": "524.random-2.s2113.weak",
+   "seed": 2111
+  },
+  "img058": {
+   "prompt_id": "797.random-0.s2111.weak",
+   "seed": 2111
+  },
+  "img059": {
+   "prompt_id": "524.random-0.s2111.full",
+   "seed": 2111
+  },
+  "img060": {
+   "prompt_id": "521.random-0.s2111.full",
+   "seed": 2111
+  },
+  "img061": {
+   "prompt_id": "521.random-0.s2111.weak",
+   "seed": 2111
+  },
+  "img062": {
+   "prompt_id": "524.exact-1.s2111.full",
+   "seed": 2111
+  },
+  "img063": {
+   "prompt_id": "797.exact-1.s2111.full",
+   "seed": 2111
+  },
+  "img064": {
+   "prompt_id": "280.flow-0.s2111.weak",
+   "seed": 2111
+  },
+  "img065": {
+   "prompt_id": "280.linear.s2111.full",
+   "seed": 2111
+  },
+  "img066": {
+   "prompt_id": "797.linear.s2111.weak",
+   "seed": 2111
+  },
+  "img067": {
+   "prompt_id": "524.flow-2.s2113.full",
+   "seed": 2111
+  },
+  "img068": {
+   "prompt_id": "524.generic.s2113.full",
+   "seed": 2111
+  },
+  "img069": {
+   "prompt_id": "524.linear.s2111.full",
+   "seed": 2111
+  },
+  "img070": {
+   "prompt_id": "521.generic.s2111.full",
+   "seed": 2111
+  },
+  "img071": {
+   "prompt_id": "280.flow-0.s2111.full",
+   "seed": 2111
+  },
+  "img072": {
+   "prompt_id": "280.random-1.s2112.full",
+   "seed": 2111
+  },
+  "img073": {
+   "prompt_id": "280.random-0.s2111.full",
+   "seed": 2111
+  },
+  "img074": {
+   "prompt_id": "280.exact-1.s2111.weak",
+   "seed": 2111
+  },
+  "img075": {
+   "prompt_id": "521.generic.s2113.full",
+   "seed": 2111
+  },
+  "img076": {
+   "prompt_id": "280.random-1.s2112.weak",
+   "seed": 2111
+  },
+  "img077": {
+   "prompt_id": "524.exact-0.s2111.full",
+   "seed": 2111
+  },
+  "img078": {
+   "prompt_id": "521.exact-1.s2111.full",
+   "seed": 2111
+  },
+  "img079": {
+   "prompt_id": "521.random-2.s2113.weak",
+   "seed": 2111
+  }
+ }
+}

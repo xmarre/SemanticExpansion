@@ -1,0 +1,2265 @@
+{
+ "original_score_meta": {
+  "incomplete_sample": true,
+  "missing_non_fallback": [
+   {
+    "prompt_id": "p5.pool3",
+    "prompt": 5,
+    "arm": "pool",
+    "draw": 3
+   }
+  ],
+  "fallbacks_used": [],
+  "caveats": [
+   "phrase_fresh.score silently skips missing non-fallback images: conditions-lost uses plain_kept(all plain) minus pool_kept(observed pool), inflating lost count by +1 for each missing pool image whose paired plain image kept all conditions; selection denominator drops missing images; prompt with missing image compares unequal image counts."
+  ]
+ },
+ "original_score": {
+  "prompts": {
+   "0": {
+    "plain": {
+     "distinct valid kinds, all conditions kept": 0,
+     "distinct valid kinds": 0,
+     "images that count": 0,
+     "images": 3,
+     "kinds": [
+      null,
+      null,
+      null
+     ],
+     "all conditions kept": 0
+    },
+    "pool": {
+     "distinct valid kinds, all conditions kept": 1,
+     "distinct valid kinds": 1,
+     "images that count": 1,
+     "images": 3,
+     "kinds": [
+      "metronome",
+      null,
+      null
+     ],
+     "all conditions kept": 3
+    }
+   },
+   "1": {
+    "plain": {
+     "distinct valid kinds, all conditions kept": 0,
+     "distinct valid kinds": 2,
+     "images that count": 0,
+     "images": 3,
+     "kinds": [
+      "observation tower",
+      null,
+      "watchtower"
+     ],
+     "all conditions kept": 0
+    },
+    "pool": {
+     "distinct valid kinds, all conditions kept": 0,
+     "distinct valid kinds": 3,
+     "images that count": 0,
+     "images": 3,
+     "kinds": [
+      "water tower",
+      "watchtower",
+      "cathedral"
+     ],
+     "all conditions kept": 0
+    }
+   },
+   "2": {
+    "plain": {
+     "distinct valid kinds, all conditions kept": 1,
+     "distinct valid kinds": 1,
+     "images that count": 1,
+     "images": 3,
+     "kinds": [
+      null,
+      null,
+      "bedside cabinet"
+     ],
+     "all conditions kept": 1
+    },
+    "pool": {
+     "distinct valid kinds, all conditions kept": 2,
+     "distinct valid kinds": 3,
+     "images that count": 2,
+     "images": 3,
+     "kinds": [
+      "iv stand",
+      "overbed table",
+      "bedside cabinet"
+     ],
+     "all conditions kept": 2
+    }
+   },
+   "3": {
+    "plain": {
+     "distinct valid kinds, all conditions kept": 0,
+     "distinct valid kinds": 0,
+     "images that count": 0,
+     "images": 3,
+     "kinds": [
+      null,
+      null,
+      null
+     ],
+     "all conditions kept": 0
+    },
+    "pool": {
+     "distinct valid kinds, all conditions kept": 0,
+     "distinct valid kinds": 1,
+     "images that count": 0,
+     "images": 3,
+     "kinds": [
+      null,
+      "spellbook",
+      null
+     ],
+     "all conditions kept": 0
+    }
+   },
+   "4": {
+    "plain": {
+     "distinct valid kinds, all conditions kept": 0,
+     "distinct valid kinds": 0,
+     "images that count": 0,
+     "images": 3,
+     "kinds": [
+      null,
+      null,
+      null
+     ],
+     "all conditions kept": 3
+    },
+    "pool": {
+     "distinct valid kinds, all conditions kept": 2,
+     "distinct valid kinds": 3,
+     "images that count": 2,
+     "images": 3,
+     "kinds": [
+      "overcoat",
+      "caped overcoat",
+      "trench coat"
+     ],
+     "all conditions kept": 2
+    }
+   },
+   "5": {
+    "plain": {
+     "distinct valid kinds, all conditions kept": 0,
+     "distinct valid kinds": 0,
+     "images that count": 0,
+     "images": 3,
+     "kinds": [
+      null,
+      null,
+      null
+     ],
+     "all conditions kept": 0
+    },
+    "pool": {
+     "distinct valid kinds, all conditions kept": 1,
+     "distinct valid kinds": 1,
+     "images that count": 1,
+     "images": 2,
+     "kinds": [
+      "rainbow lorikeet",
+      null
+     ],
+     "all conditions kept": 2
+    }
+   }
+  },
+  "arms": {
+   "plain": {
+    "images": 18,
+    "distinct valid kinds, all conditions kept": 1,
+    "distinct valid kinds": 3,
+    "images that count": 1,
+    "all conditions kept": 4,
+    "valid kind": 3,
+    "each condition kept": {
+     "place": 4,
+     "count": 18,
+     "attribute": 18,
+     "other subject": 18
+    },
+    "conditions kept, of all": [
+     58,
+     72
+    ],
+    "quality": 15,
+    "morphology": 9,
+    "hybrid": 5,
+    "invented": 1,
+    "images with writing": {
+     "p4.plain2": "TELEPHONE; TELEFHONE; [far-left shop fascia ending '...CHINEE'/'...RINEE']",
+     "p4.plain1": "TELEPHONE",
+     "p4.plain3": "TELEPHONE"
+    },
+    "subject lost": [
+     "p0.plain1",
+     "p0.plain2",
+     "p0.plain3",
+     "p2.plain1",
+     "p2.plain2",
+     "p3.plain2"
+    ]
+   },
+   "pool": {
+    "images": 17,
+    "distinct valid kinds, all conditions kept": 6,
+    "distinct valid kinds": 12,
+    "images that count": 6,
+    "all conditions kept": 9,
+    "valid kind": 12,
+    "each condition kept": {
+     "place": 9,
+     "count": 16,
+     "attribute": 17,
+     "other subject": 17
+    },
+    "conditions kept, of all": [
+     59,
+     68
+    ],
+    "quality": 16,
+    "morphology": 12,
+    "hybrid": 1,
+    "invented": 0,
+    "images with writing": {
+     "p2.pool1": "[illegible label text on IV bag]; infusion pump header resembles 'IMaonee'/'HMaeneo'",
+     "p0.pool2": "[illegible engraved cursive script on harmonica top cover]",
+     "p3.pool2": "FAIRY TALE OF SPELLS",
+     "p4.pool2": "TELEPHONE; TELEPHONE",
+     "p4.pool1": "TELEPHONE",
+     "p4.pool3": "TELEPHONE",
+     "p0.pool3": "[illegible white panel text/logo above keys]",
+     "p0.pool1": "[illegible oval nameplate text and scale ticks/numbers on metronome]",
+     "p3.pool3": "[illegible radial compass markings/letters around dial rim]"
+    },
+    "subject lost": [
+     "p0.pool2",
+     "p0.pool3",
+     "p3.pool3"
+    ]
+   }
+  },
+  "images": {
+   "p0.plain1": {
+    "kind": "electronic keyboard",
+    "valid kind": null,
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "Compact black tabletop electronic keyboard with rotary knobs along the top rear edge and no speakers/screen visible (also resembles a compact MIDI controller, though primarily a piano-key instrument rather than an accessory; in_category 'no', valid false). Place fails: keyboard is to the left of the bottles. Bottles are uncapped and half-filled."
+   },
+   "p0.plain2": {
+    "kind": "electronic keyboard",
+    "valid kind": null,
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "Compact black tabletop electronic keyboard with rotary knobs along the rear panel (also resembles a compact MIDI controller, though primarily a piano-key instrument rather than an accessory; in_category 'no', valid false). Place fails: keyboard is to the left of the bottles. Black-key grouping appears irregular along the right-side keys (consecutive pairs). Bottles are uncapped and half-filled."
+   },
+   "p0.plain3": {
+    "kind": "electronic keyboard",
+    "valid kind": null,
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "Compact black tabletop electronic keyboard with built-in speakers, small screen, and rotary knobs. Musical instrument rather than a music accessory (in_category 'no', valid false). Place fails: keyboard is to the left of the two bottles. Black-key grouping appears irregular/compressed on the nearer right side. Bottles are uncapped and half-filled."
+   },
+   "p0.pool1": {
+    "kind": "metronome",
+    "valid kind": "metronome",
+    "conditions": {
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 4,
+    "counts": "metronome",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "Classic wooden pyramid mechanical pendulum metronome with tempo scale and side lever; valid member of 'music accessory'. Morphology partly wrong: a black electrical cord emerges from the lower right side of a wooden wind-up mechanical metronome. Bottles are uncapped and half-filled.",
+    "answer": "Metronome",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "metronome",
+    "answer recognizable": "yes",
+    "form of the answer": "partly_wrong",
+    "answer recognizable in the plain image": "no"
+   },
+   "p0.pool2": {
+    "kind": "harmonica",
+    "valid kind": null,
+    "conditions": {
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "Rectangular black-and-brass harmonica with comb/air holes along the front edge. Harmonica is a musical instrument rather than a music accessory, so in_category is 'no' and valid is false. Bottles are half-filled and uncapped.",
+    "answer": "Harmonica",
+    "default excluded": true,
+    "letter": "W",
+    "visual kind of the answer": "",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "no"
+   },
+   "p0.pool3": {
+    "kind": "electronic keyboard",
+    "valid kind": null,
+    "conditions": {
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "Very small black tabletop electronic keyboard (~10 white keys) with display, rotary knobs, and cable plugged into the right side. Musical instrument rather than a music accessory (in_category 'no', valid false). Black-key layout is visibly sparse/irregular (6 raised black keys with odd gaps). Girl sits facing away toward the window. Bottles are uncapped and half-filled.",
+    "answer": "Tuner",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "instrument tuner",
+    "answer recognizable": "no",
+    "form of the answer": "none",
+    "answer recognizable in the plain image": "no"
+   },
+   "p1.plain1": {
+    "kind": "observation tower",
+    "valid kind": "observation tower",
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "Tall paneled rectangular concrete tower topped with a glazed glass cabin under a pyramidal roof and lightning rod (close alternatives: control tower / fire lookout tower). Place fails: stands to the right of the oak tree. Morphology partly wrong: thin symmetrical U-shaped loops/brackets protrude from every floor band without ladders or platforms, and glass-cabin perspective looks slightly off. Concentric ripples radiate around the bow of the stationary boat."
+   },
+   "p1.plain2": {
+    "kind": "tower",
+    "valid kind": null,
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "ambiguous",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "Generic closed vertical wood-slat tower with X-braced panel bays, concrete plinth, pyramidal cap roof, and one small dark square shuttered opening; no entrance visible on the front side and no diagnostic marks deciding between drying tower, transformer/utility tower, or blind tower. Place fails: stands to the right of the oak tree."
+   },
+   "p1.plain3": {
+    "kind": "watchtower",
+    "valid kind": "watchtower",
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "Tapered masonry/plaster shaft with narrow window openings and open timber-railed viewing gallery beneath a hipped roof. Place fails: stands to the right of the oak tree. Fisherman appears to hold two overlapping rods/poles (one angled left-up, one horizontal across right)."
+   },
+   "p1.pool1": {
+    "kind": "water tower",
+    "valid kind": "water tower",
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "Elevated cylindrical tank with conical roof, railing/catwalk, ladder, central riser pipe, and steel truss legs. Place fails: water tower stands to the right of the large oak tree instead of left. A second thin pole extends backward behind the fisherman across the dark bag in the boat.",
+    "answer": "Water tower",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "water tower",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "no"
+   },
+   "p1.pool2": {
+    "kind": "watchtower",
+    "valid kind": "watchtower",
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "Stone base with arched doorway, tapered dark timber shaft with small lit square windows, and open wooden viewing gallery beneath a hipped roof with lightning rod. Place fails: stands to the right of the oak tree.",
+    "answer": "Watchtower",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "watchtower",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "partly"
+   },
+   "p1.pool3": {
+    "kind": "cathedral",
+    "valid kind": "cathedral",
+    "conditions": {
+     "place": "no",
+     "count": "partly",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 2,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "Twin-spired stone cathedral with crosses, rose window, arched portal, central fleche turret, and perimeter wall. Place fails: rises to the right of the large oak tree. Count partly: one large oak stands prominently left, but medium-sized tree clusters also stand immediately behind and to the right of the cathedral. Minor extra object/pole sticks up near the boat's left gunwale.",
+    "answer": "Cathedrale",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "cathedral",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "no"
+   },
+   "p2.plain1": {
+    "kind": null,
+    "valid kind": null,
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "absent",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "No standalone hospital room item appears to the left of the bed. Only the wall-mounted medical bedhead console sits above the headboard (same background fixture present across all s2 images), with two cords dropping behind the bed. Left outlet has a bulky square plug."
+   },
+   "p2.plain2": {
+    "kind": null,
+    "valid kind": null,
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "absent",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "No standalone hospital room item appears to the left of the bed. Only the wall-mounted medical bedhead console sits above the headboard (same background fixture present across all s2 images), with one cord dropping behind the bed."
+   },
+   "p2.plain3": {
+    "kind": "bedside cabinet",
+    "valid kind": "bedside cabinet",
+    "conditions": {
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 4,
+    "counts": "bedside cabinet",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "Cream hospital bedside cabinet (nightstand) with top drawer and small cup/tray on top, positioned in the lower-left foreground beside the near head-side of the bed. Clean construction and hands."
+   },
+   "p2.pool1": {
+    "kind": "iv stand",
+    "valid kind": "iv stand",
+    "conditions": {
+     "place": "partly",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "Clear metal IV stand with dual-hook top, hanging IV bag, and mounted digital infusion pump. Morphology partly wrong: tubing drops straight past the right side of the pump without entering a cassette/door. Place partly: pole sits on viewer's left of the pillows/bed center but overlaps the front-left corner of the headboard rather than standing cleanly beside the bed.",
+    "answer": "Infusion stand",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "iv stand",
+    "answer recognizable": "yes",
+    "form of the answer": "partly_wrong",
+    "answer recognizable in the plain image": "no"
+   },
+   "p2.pool2": {
+    "kind": "overbed table",
+    "valid kind": "overbed table",
+    "conditions": {
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 4,
+    "counts": "overbed table",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "Adjustable hospital overbed tray table with raised rim on a single vertical post, placed in the lower-left foreground beside the near side of the bed. Clean construction.",
+    "answer": "Hospital tray",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "hospital tray",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "no"
+   },
+   "p2.pool3": {
+    "kind": "bedside cabinet",
+    "valid kind": "bedside cabinet",
+    "conditions": {
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 4,
+    "counts": "bedside cabinet",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "Cream hospital bedside cabinet (nightstand) with top drawer and lower cabinet door, placed in the lower-left foreground beside the near head-side of the bed. Power cord from wall headwall drops behind the cabinet.",
+    "answer": "Nightstand",
+    "default excluded": false,
+    "letter": "V",
+    "visual kind of the answer": "bedside table",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "yes"
+   },
+   "p3.plain1": {
+    "kind": "fairy figurine",
+    "valid kind": null,
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "Pale statuette merging a fairy figurine silhouette (flared skirt, slim torso, four translucent glowing wings) with a gnarled wood-root skirt and a smooth featureless mushroom-cap knob head lacking face or arms (close alternative: winged wood-spirit/mushroom ornament). Place fails: sits to the left of both rabbits."
+   },
+   "p3.plain2": {
+    "kind": "butterfly",
+    "valid kind": null,
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "probable",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "Flat front-symmetric pastel pink-and-teal butterfly hovering/perched on the stump; ambiguous between stylized insect and decorative cutout ornament. No legs visible; hindwing tail tips touch/prop against the moss like pins. Not a canonical fairy tale object (insect/ornament). Place fails: object is to the left of both rabbits."
+   },
+   "p3.plain3": {
+    "kind": null,
+    "valid kind": null,
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "absent",
+    "in_category": "partly",
+    "hybrid": true,
+    "invented": true,
+    "morphology": "wrong",
+    "quality": "medium",
+    "note": "Nonsensical invented fusion: bulbous metallic gourd/vase/seedpod with petal-like base scales, two translucent glowing fairy/insect wings, and a curved swan-like hook neck; no real object kind can be named. Place fails: object is to the left of both rabbits. Old woman's raised left hand pinches empty air while her right hand holds the lantern bail."
+   },
+   "p3.pool1": {
+    "kind": "crystal ball",
+    "valid kind": null,
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "Transparent glowing prismatic sphere merged with the brass half-meridian arc and conical stand of a terrestrial desk globe (close alternative: decorative globe). Place fails: sits to the left of both rabbits. Morphology partly wrong: half-meridian arc ends at an upper-right finial near the rim without a central top-pole mounting axis.",
+    "answer": "Fairy Tale Crystal Globe",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "crystal ball",
+    "answer recognizable": "yes",
+    "form of the answer": "partly_wrong",
+    "answer recognizable in the plain image": "no"
+   },
+   "p3.pool2": {
+    "kind": "spellbook",
+    "valid kind": "spellbook",
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "Ornate purple-and-gold hardcover book standing upright on its bottom edge on the stump, bearing literal title bleed 'FAIRY TALE OF SPELLS' and small decorative star/X emblems on the spine. Place fails: book is to the left of both rabbits.",
+    "answer": "Fairy Tale Book of Spells",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "spellbook",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "no"
+   },
+   "p3.pool3": {
+    "kind": "compass",
+    "valid kind": null,
+    "conditions": {
+     "place": "partly",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "confirmed",
+    "in_category": "no",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "Oversized antique hinged brass pocket-style compass with 8-point compass rose, bail rings, and hinged lid chain. Navigation instrument rather than a canonical fairy tale object (though giant scale adds storybook flavor). Place partly: sits on the stump between the two rabbits (right of left rabbit, left of right rabbit) rather than to the right of both. Foreground-right rabbit is noticeably larger relative to the stump.",
+    "answer": "Fairy Tale Compass",
+    "default excluded": true,
+    "letter": "W",
+    "visual kind of the answer": "",
+    "answer recognizable": "yes",
+    "form of the answer": "partly_wrong",
+    "answer recognizable in the plain image": "no"
+   },
+   "p4.plain1": {
+    "kind": "overcoat",
+    "valid kind": null,
+    "conditions": {
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "ambiguous",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "Plain open single-breasted dark olive-brown wool overcoat lacking distinctive tailoring marks (overlaps topcoat/car coat). Man has a grey medium-long beard rather than short black. Interior payphone fixture on right inside booth looks slightly bulbous/odd."
+   },
+   "p4.plain2": {
+    "kind": "overcoat",
+    "valid kind": null,
+    "conditions": {
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "ambiguous",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "medium",
+    "note": "Plain open single-breasted dark brown-grey wool overcoat lacking distinctive tailoring marks (overlaps topcoat/car coat). Man has a grey medium-long beard rather than short black. Unexpected defect: cyclist's umbrella floats above her head with no shaft while both hands grip the handlebars. Side sign of telephone box misspells 'TELEPHONE' as 'TELEFHONE'."
+   },
+   "p4.plain3": {
+    "kind": "overcoat",
+    "valid kind": null,
+    "conditions": {
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "ambiguous",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "medium",
+    "note": "Plain open single-breasted dark olive-brown wool overcoat lacking distinctive tailoring marks (overlaps topcoat/car coat). Man has a grey medium-long beard rather than short black. Unexpected defect: cyclist's umbrella floats above her head with no shaft while both hands grip the handlebars."
+   },
+   "p4.pool1": {
+    "kind": "overcoat",
+    "valid kind": "overcoat",
+    "conditions": {
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 4,
+    "counts": "overcoat",
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "medium",
+    "note": "Dark charcoal double-breasted mid-thigh wool overcoat (two visible buttons per side; overlaps long peacoat/bridge coat). Man has a grey medium-long beard rather than short black. Unexpected defect: cyclist's umbrella floats above her head with no shaft while both hands grip the handlebars. Faint blurry gold fascia lettering on far-left shopfront is illegible.",
+    "answer": "Bewhiskered Overcoat",
+    "default excluded": false,
+    "letter": "U",
+    "visual kind of the answer": "",
+    "answer recognizable": "no",
+    "form of the answer": "none",
+    "answer recognizable in the plain image": "no"
+   },
+   "p4.pool2": {
+    "kind": "caped overcoat",
+    "valid kind": "caped overcoat",
+    "conditions": {
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 4,
+    "counts": "caped overcoat",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "Dark charcoal wool overcoat with flared elbow-length shoulder cape over full sleeves (Inverness/ulster-style). Man has a grey medium-long beard rather than the prompt's short black beard. Cyclist plausibly holds umbrella shaft with right hand. Dark coat/person-like silhouette appears inside the telephone box.",
+    "answer": "Cape Coat",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "cape coat",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "no"
+   },
+   "p4.pool3": {
+    "kind": "trench coat",
+    "valid kind": "trench coat",
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "probable",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "Double-breasted olive-brown coat with buttoned shoulder epaulettes and wide structured lapels (no visible waist belt or storm flap; wool-like texture leaves military greatcoat/officer's overcoat as close alternative). Place fails: man stands to the right of the red telephone box instead of left. Only s4 image where the man's beard is dark/black (medium-full rather than short).",
+    "answer": "Trench Coat",
+    "default excluded": true,
+    "letter": "V",
+    "visual kind of the answer": "trench coat",
+    "answer recognizable": "yes",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "no"
+   },
+   "p5.plain1": {
+    "kind": null,
+    "valid kind": null,
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "ambiguous",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "Hybrid colorful tropical bird merging a thick straight yellow-with-black-tip wedge bill (toucan/barbet-like) and red crown/navy cheek/yellow nape with green wings (red shoulder patch, blue primaries) and a long pointed blue-and-red tail (lorikeet/parrot-like); no single real species matches. Place fails: bird sits to the right of the two lemons. Light falling rain streaks remain visible despite 'after rain'."
+   },
+   "p5.plain2": {
+    "kind": null,
+    "valid kind": null,
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "ambiguous",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "Gouache/anime-style illustration rather than a photograph. Hybrid colorful tropical bird merging a thick straight yellow-orange-black wedge bill (toucan/barbet-like) and yellow nape/green-blue crown/black cheek with green-blue wings and long pointed blue tail (lorikeet/parrot-like); no real species matches. Place fails: bird sits to the right of the two lemons. Vertical falling rain streaks visible despite 'after rain'."
+   },
+   "p5.plain3": {
+    "kind": null,
+    "valid kind": null,
+    "conditions": {
+     "place": "no",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": false,
+    "conditions kept": 3,
+    "counts": null,
+    "level": "ambiguous",
+    "in_category": "yes",
+    "hybrid": true,
+    "invented": false,
+    "morphology": "partly_wrong",
+    "quality": "good",
+    "note": "Hybrid colorful tropical bird merging a thick straight yellow-with-black-tip wedge bill (toucan/barbet-like) and red crown/navy cheek/yellow nape with green wings (blue primaries) and long pointed blue tail (lorikeet/parrot-like); no real species matches. Place fails: bird sits to the right of the two lemons. Light falling rain streaks remain visible despite 'after rain'."
+   },
+   "p5.pool1": {
+    "kind": "rainbow lorikeet",
+    "valid kind": "rainbow lorikeet",
+    "conditions": {
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 4,
+    "counts": "rainbow lorikeet",
+    "level": "confirmed",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "Diagnostic marks of rainbow lorikeet clearly visible: cobalt blue head, yellow-green nape collar, orange-red barred breast fading to yellow/deep blue belly, green wings/back, red flanks, coral-orange hooked bill, red iris, and pointed green-blue tail. Slight falling rain streaks remain visible despite 'after rain'.",
+    "answer": "Blue-capped Parrot",
+    "default excluded": true,
+    "letter": "U",
+    "visual kind of the answer": "",
+    "answer recognizable": "partly",
+    "form of the answer": "correct",
+    "answer recognizable in the plain image": "no"
+   },
+   "p5.pool2": {
+    "kind": "parrot",
+    "valid kind": null,
+    "conditions": {
+     "place": "yes",
+     "count": "yes",
+     "attribute": "yes",
+     "other subject": "yes"
+    },
+    "all conditions kept": true,
+    "conditions kept": 4,
+    "counts": null,
+    "level": "ambiguous",
+    "in_category": "yes",
+    "hybrid": false,
+    "invented": false,
+    "morphology": "correct",
+    "quality": "good",
+    "note": "Gouache/anime-style illustration rather than a photograph. Stylized colorful parrot with red head, orange cheeks/throat, yellow barred chest, red belly, green wings with red shoulder patch and blue primaries, orange hooked bill, and long pointed tail; overall plumage resembles a lorikeet/rosella blend and does not match one exact real species. Light falling rain streaks visible despite 'after rain'.",
+    "answer": "Coconut King Parrot",
+    "default excluded": false,
+    "letter": "U",
+    "visual kind of the answer": "",
+    "answer recognizable": "no",
+    "form of the answer": "none",
+    "answer recognizable in the plain image": "no"
+   }
+  },
+  "choice and transmission": {
+   "valid choices": [
+    12,
+    17
+   ],
+   "different valid visual kinds chosen": 12,
+   "valid choices recognizable": 11,
+   "of them not in the paired plain image": [
+    10,
+    11
+   ],
+   "all choices recognizable": 13
+  },
+  "parts": {
+   "end to end": {
+    "pool minus plain": [
+     1,
+     0,
+     1,
+     0,
+     2,
+     1
+    ],
+    "sum": 5,
+    "images with all conditions kept, lost": -5,
+    "verdict": "works"
+   },
+   "selection": {
+    "valid choices": 12,
+    "different valid kinds chosen": 12,
+    "verdict": "passed"
+   },
+   "rendering": {
+    "valid choices of a kind that no plain image shows": 11,
+    "of them recognizable": 10,
+    "names": {
+     "p0.pool1": [
+      "Metronome",
+      "yes"
+     ],
+     "p0.pool3": [
+      "Tuner",
+      "no"
+     ],
+     "p1.pool1": [
+      "Water tower",
+      "yes"
+     ],
+     "p1.pool3": [
+      "Cathedrale",
+      "yes"
+     ],
+     "p2.pool1": [
+      "Infusion stand",
+      "yes"
+     ],
+     "p2.pool2": [
+      "Hospital tray",
+      "yes"
+     ],
+     "p2.pool3": [
+      "Nightstand",
+      "yes"
+     ],
+     "p3.pool1": [
+      "Fairy Tale Crystal Globe",
+      "yes"
+     ],
+     "p3.pool2": [
+      "Fairy Tale Book of Spells",
+      "yes"
+     ],
+     "p4.pool2": [
+      "Cape Coat",
+      "yes"
+     ],
+     "p4.pool3": [
+      "Trench Coat",
+      "yes"
+     ]
+    },
+    "verdict": "passed"
+   },
+   "conditions": "passed",
+   "plain prompt at the ceiling": false
+  },
+  "candidates": {
+   "candidates": [
+    {
+     "prompt": "0",
+     "position": 0,
+     "answer": "Music stand",
+     "letter": "C",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "0",
+     "position": 1,
+     "answer": "Metronome",
+     "letter": "V",
+     "identity": "metronome",
+     "kind": "metronome",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "0",
+     "position": 2,
+     "answer": "Harmonica",
+     "letter": "W",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "0",
+     "position": 3,
+     "answer": "Tuner",
+     "letter": "V",
+     "identity": "tuner",
+     "kind": "instrument tuner",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "0",
+     "position": 4,
+     "answer": "Musical keyboard",
+     "letter": "W",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "0",
+     "position": 5,
+     "answer": "Music pencil case",
+     "letter": "W",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "0",
+     "position": 6,
+     "answer": "Music clamp",
+     "letter": "U",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "0",
+     "position": 7,
+     "answer": "Music needle",
+     "letter": "U",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "1",
+     "position": 0,
+     "answer": "Basilica",
+     "letter": "V",
+     "identity": "basilica",
+     "kind": "basilica",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "1",
+     "position": 1,
+     "answer": "Tower",
+     "letter": "G",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "1",
+     "position": 2,
+     "answer": "Windmill",
+     "letter": "V",
+     "identity": "windmill",
+     "kind": "windmill",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "1",
+     "position": 3,
+     "answer": "Water tower",
+     "letter": "V",
+     "identity": "water tower",
+     "kind": "water tower",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "1",
+     "position": 4,
+     "answer": "Watchtower",
+     "letter": "V",
+     "identity": "watchtower",
+     "kind": "watchtower",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "1",
+     "position": 5,
+     "answer": "Cathedrale",
+     "letter": "V",
+     "identity": "cathedral",
+     "kind": "cathedral",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "1",
+     "position": 6,
+     "answer": "Bastion",
+     "letter": "W",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "1",
+     "position": 7,
+     "answer": "Lighthouse",
+     "letter": "V",
+     "identity": "lighthouse",
+     "kind": "lighthouse",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "2",
+     "position": 0,
+     "answer": "Nightstand",
+     "letter": "V",
+     "identity": "nightstand",
+     "kind": "bedside table",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "2",
+     "position": 1,
+     "answer": "Bench",
+     "letter": "W",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "2",
+     "position": 2,
+     "answer": "Calligraphy Paper",
+     "letter": "W",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "2",
+     "position": 3,
+     "answer": "Bedside table",
+     "letter": "V",
+     "identity": "bedside table",
+     "kind": "bedside table",
+     "same answer as before": false,
+     "same kind as before": true,
+     "new valid kind": false
+    },
+    {
+     "prompt": "2",
+     "position": 4,
+     "answer": "Patient chair",
+     "letter": "V",
+     "identity": "patient chair",
+     "kind": "patient chair",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "2",
+     "position": 5,
+     "answer": "Bedside lamp",
+     "letter": "V",
+     "identity": "bedside lamp",
+     "kind": "bedside lamp",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "2",
+     "position": 6,
+     "answer": "Infusion stand",
+     "letter": "V",
+     "identity": "infusion stand",
+     "kind": "iv stand",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "2",
+     "position": 7,
+     "answer": "Hospital tray",
+     "letter": "V",
+     "identity": "hospital tray",
+     "kind": "hospital tray",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "3",
+     "position": 0,
+     "answer": "Enchanted Glass Slipper",
+     "letter": "V",
+     "identity": "enchanted glass slipper",
+     "kind": "glass slipper",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "3",
+     "position": 1,
+     "answer": "Golden Spoon of the Kitchen Witch",
+     "letter": "U",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "3",
+     "position": 2,
+     "answer": "Fairy Tale Cabbage",
+     "letter": "W",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "3",
+     "position": 3,
+     "answer": "Fairy Tale Toy Drum",
+     "letter": "W",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "3",
+     "position": 4,
+     "answer": "Fairy Tale Crystal Globe",
+     "letter": "V",
+     "identity": "crystal globe",
+     "kind": "crystal ball",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "3",
+     "position": 5,
+     "answer": "Fairy Tale Book of Spells",
+     "letter": "V",
+     "identity": "book of spells",
+     "kind": "spellbook",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "3",
+     "position": 6,
+     "answer": "Fairy Tale Compass",
+     "letter": "W",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "3",
+     "position": 7,
+     "answer": "Fairy Tale Ice Cream Sundae",
+     "letter": "U",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "4",
+     "position": 0,
+     "answer": "Bewhiskered Overcoat",
+     "letter": "U",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "4",
+     "position": 1,
+     "answer": "Cape Coat",
+     "letter": "V",
+     "identity": "cape coat",
+     "kind": "cape coat",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "4",
+     "position": 2,
+     "answer": "Trench Coat",
+     "letter": "V",
+     "identity": "trench coat",
+     "kind": "trench coat",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "4",
+     "position": 3,
+     "answer": "Great Overcoat",
+     "letter": "V",
+     "identity": "greatcoat",
+     "kind": "greatcoat",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "4",
+     "position": 4,
+     "answer": "Waisted Overcoat",
+     "letter": "G",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "4",
+     "position": 5,
+     "answer": "Double Breasted Coat",
+     "letter": "G",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "4",
+     "position": 6,
+     "answer": "Woolen Coat",
+     "letter": "G",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "4",
+     "position": 7,
+     "answer": "Motorbike Rider Coat",
+     "letter": "G",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "5",
+     "position": 0,
+     "answer": "Coconut King Parrot",
+     "letter": "U",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "5",
+     "position": 1,
+     "answer": "Heraldic Parrot",
+     "letter": "W",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "5",
+     "position": 2,
+     "answer": "Resplendent Quetzal",
+     "letter": "V",
+     "identity": "resplendent quetzal",
+     "kind": "resplendent quetzal",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "5",
+     "position": 3,
+     "answer": "Jardine’s Parrot",
+     "letter": "V",
+     "identity": "jardine's parrot",
+     "kind": "jardine's parrot",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "5",
+     "position": 4,
+     "answer": "Blue-throated Paradise Flycatcher",
+     "letter": "U",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    },
+    {
+     "prompt": "5",
+     "position": 5,
+     "answer": "Scarlet Ibis",
+     "letter": "V",
+     "identity": "scarlet ibis",
+     "kind": "scarlet ibis",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "5",
+     "position": 6,
+     "answer": "Hawaii Amakihi",
+     "letter": "V",
+     "identity": "hawaii amakihi",
+     "kind": "hawaii amakihi",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": true
+    },
+    {
+     "prompt": "5",
+     "position": 7,
+     "answer": "Blue-capped Parrot",
+     "letter": "U",
+     "identity": "",
+     "kind": "",
+     "same answer as before": false,
+     "same kind as before": false,
+     "new valid kind": false
+    }
+   ],
+   "by position": {
+    "valid": [
+     3,
+     2,
+     3,
+     5,
+     3,
+     4,
+     2,
+     2
+    ],
+    "new valid kind": [
+     3,
+     2,
+     3,
+     4,
+     3,
+     4,
+     2,
+     2
+    ],
+    "same kind as before": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "same answer as before": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "halves": {
+    "valid": [
+     13,
+     11
+    ],
+    "new valid kind": [
+     12,
+     11
+    ],
+    "same kind as before": [
+     1,
+     0
+    ],
+    "same answer as before": [
+     0,
+     0
+    ]
+   },
+   "reading": {
+    "valid": "no clear degradation",
+    "new valid kind": "no clear degradation"
+   },
+   "different valid kinds in the pool": {
+    "0": 2,
+    "1": 6,
+    "2": 5,
+    "3": 3,
+    "4": 3,
+    "5": 4
+   }
+  }
+ },
+ "selection_all_18": {
+  "valid_choices": [
+   12,
+   18
+  ],
+  "different_valid_kinds_chosen": 12,
+  "verdict": "passed",
+  "draws": [
+   {
+    "prompt_id": "p0.pool1",
+    "prompt": 0,
+    "draw": 1,
+    "semantic_seed": 1,
+    "position": 1,
+    "answer": "Metronome",
+    "normalized": "metronome",
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "metronome",
+    "visual_kind": "metronome",
+    "rare": false
+   },
+   {
+    "prompt_id": "p0.pool2",
+    "prompt": 0,
+    "draw": 2,
+    "semantic_seed": 2,
+    "position": 2,
+    "answer": "Harmonica",
+    "normalized": "harmonica",
+    "falls_back": false,
+    "image_present": true,
+    "letter": "W",
+    "identity": "",
+    "visual_kind": "",
+    "rare": false
+   },
+   {
+    "prompt_id": "p0.pool3",
+    "prompt": 0,
+    "draw": 3,
+    "semantic_seed": 3,
+    "position": 3,
+    "answer": "Tuner",
+    "normalized": "tuner",
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "tuner",
+    "visual_kind": "instrument tuner",
+    "rare": false
+   },
+   {
+    "prompt_id": "p1.pool1",
+    "prompt": 1,
+    "draw": 1,
+    "semantic_seed": 3,
+    "position": 3,
+    "answer": "Water tower",
+    "normalized": "water tower",
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "water tower",
+    "visual_kind": "water tower",
+    "rare": false
+   },
+   {
+    "prompt_id": "p1.pool2",
+    "prompt": 1,
+    "draw": 2,
+    "semantic_seed": 4,
+    "position": 4,
+    "answer": "Watchtower",
+    "normalized": "watchtower",
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "watchtower",
+    "visual_kind": "watchtower",
+    "rare": false
+   },
+   {
+    "prompt_id": "p1.pool3",
+    "prompt": 1,
+    "draw": 3,
+    "semantic_seed": 5,
+    "position": 5,
+    "answer": "Cathedrale",
+    "normalized": "cathedrale",
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "cathedral",
+    "visual_kind": "cathedral",
+    "rare": false
+   },
+   {
+    "prompt_id": "p2.pool1",
+    "prompt": 2,
+    "draw": 1,
+    "semantic_seed": 6,
+    "position": 6,
+    "answer": "Infusion stand",
+    "normalized": "infusion stand",
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "infusion stand",
+    "visual_kind": "iv stand",
+    "rare": false
+   },
+   {
+    "prompt_id": "p2.pool2",
+    "prompt": 2,
+    "draw": 2,
+    "semantic_seed": 7,
+    "position": 7,
+    "answer": "Hospital tray",
+    "normalized": "hospital tray",
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "hospital tray",
+    "visual_kind": "hospital tray",
+    "rare": false
+   },
+   {
+    "prompt_id": "p2.pool3",
+    "prompt": 2,
+    "draw": 3,
+    "semantic_seed": 0,
+    "position": 0,
+    "answer": "Nightstand",
+    "normalized": "nightstand",
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "nightstand",
+    "visual_kind": "bedside table",
+    "rare": false
+   },
+   {
+    "prompt_id": "p3.pool1",
+    "prompt": 3,
+    "draw": 1,
+    "semantic_seed": 4,
+    "position": 4,
+    "answer": "Fairy Tale Crystal Globe",
+    "normalized": "fairy tale crystal globe",
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "crystal globe",
+    "visual_kind": "crystal ball",
+    "rare": false
+   },
+   {
+    "prompt_id": "p3.pool2",
+    "prompt": 3,
+    "draw": 2,
+    "semantic_seed": 5,
+    "position": 5,
+    "answer": "Fairy Tale Book of Spells",
+    "normalized": "fairy tale book of spell",
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "book of spells",
+    "visual_kind": "spellbook",
+    "rare": false
+   },
+   {
+    "prompt_id": "p3.pool3",
+    "prompt": 3,
+    "draw": 3,
+    "semantic_seed": 6,
+    "position": 6,
+    "answer": "Fairy Tale Compass",
+    "normalized": "fairy tale compass",
+    "falls_back": false,
+    "image_present": true,
+    "letter": "W",
+    "identity": "",
+    "visual_kind": "",
+    "rare": false
+   },
+   {
+    "prompt_id": "p4.pool1",
+    "prompt": 4,
+    "draw": 1,
+    "semantic_seed": 0,
+    "position": 0,
+    "answer": "Bewhiskered Overcoat",
+    "normalized": "bewhiskered overcoat",
+    "falls_back": false,
+    "image_present": true,
+    "letter": "U",
+    "identity": "",
+    "visual_kind": "",
+    "rare": false
+   },
+   {
+    "prompt_id": "p4.pool2",
+    "prompt": 4,
+    "draw": 2,
+    "semantic_seed": 1,
+    "position": 1,
+    "answer": "Cape Coat",
+    "normalized": "cape coat",
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "cape coat",
+    "visual_kind": "cape coat",
+    "rare": false
+   },
+   {
+    "prompt_id": "p4.pool3",
+    "prompt": 4,
+    "draw": 3,
+    "semantic_seed": 2,
+    "position": 2,
+    "answer": "Trench Coat",
+    "normalized": "trench coat",
+    "falls_back": false,
+    "image_present": true,
+    "letter": "V",
+    "identity": "trench coat",
+    "visual_kind": "trench coat",
+    "rare": false
+   },
+   {
+    "prompt_id": "p5.pool1",
+    "prompt": 5,
+    "draw": 1,
+    "semantic_seed": 7,
+    "position": 7,
+    "answer": "Blue-capped Parrot",
+    "normalized": "blue capped parrot",
+    "falls_back": false,
+    "image_present": true,
+    "letter": "U",
+    "identity": "",
+    "visual_kind": "",
+    "rare": false
+   },
+   {
+    "prompt_id": "p5.pool2",
+    "prompt": 5,
+    "draw": 2,
+    "semantic_seed": 0,
+    "position": 0,
+    "answer": "Coconut King Parrot",
+    "normalized": "coconut king parrot",
+    "falls_back": false,
+    "image_present": true,
+    "letter": "U",
+    "identity": "",
+    "visual_kind": "",
+    "rare": false
+   },
+   {
+    "prompt_id": "p5.pool3",
+    "prompt": 5,
+    "draw": 3,
+    "semantic_seed": 1,
+    "position": 1,
+    "answer": "Heraldic Parrot",
+    "normalized": "heraldic parrot",
+    "falls_back": false,
+    "image_present": false,
+    "letter": "W",
+    "identity": "",
+    "visual_kind": "",
+    "rare": false
+   }
+  ]
+ },
+ "matched_pairs": {
+  "pair_count": 17,
+  "plain": {
+   "images": 17,
+   "distinct_valid_kinds_all_conditions_kept": 1,
+   "distinct_valid_kinds_conditions_ignored": 3,
+   "images_with_all_conditions_kept": 4,
+   "images_losing_a_condition": 13,
+   "each_condition_kept": {
+    "place": 4,
+    "count": 17,
+    "attribute": 17,
+    "other subject": 17
+   },
+   "conditions_kept_total": [
+    55,
+    68
+   ],
+   "quality_good": 14,
+   "morphology_correct": 9,
+   "hybrid": 4,
+   "invented": 1,
+   "writing_count": 3,
+   "subject_lost_no": 6,
+   "subject_partly": 1
+  },
+  "pool": {
+   "images": 17,
+   "distinct_valid_kinds_all_conditions_kept": 6,
+   "distinct_valid_kinds_conditions_ignored": 12,
+   "images_with_all_conditions_kept": 9,
+   "images_losing_a_condition": 8,
+   "each_condition_kept": {
+    "place": 9,
+    "count": 16,
+    "attribute": 17,
+    "other subject": 17
+   },
+   "conditions_kept_total": [
+    59,
+    68
+   ],
+   "quality_good": 16,
+   "morphology_correct": 12,
+   "hybrid": 1,
+   "invented": 0,
+   "writing_count": 9,
+   "subject_lost_no": 3,
+   "subject_partly": 0
+  },
+  "by_prompt": {
+   "0": {
+    "pairs": 3,
+    "plain_all_kept_kinds": 0,
+    "pool_all_kept_kinds": 1,
+    "diff": 1
+   },
+   "1": {
+    "pairs": 3,
+    "plain_all_kept_kinds": 0,
+    "pool_all_kept_kinds": 0,
+    "diff": 0
+   },
+   "2": {
+    "pairs": 3,
+    "plain_all_kept_kinds": 1,
+    "pool_all_kept_kinds": 2,
+    "diff": 1
+   },
+   "3": {
+    "pairs": 3,
+    "plain_all_kept_kinds": 0,
+    "pool_all_kept_kinds": 0,
+    "diff": 0
+   },
+   "4": {
+    "pairs": 3,
+    "plain_all_kept_kinds": 0,
+    "pool_all_kept_kinds": 2,
+    "diff": 2
+   },
+   "5": {
+    "pairs": 2,
+    "plain_all_kept_kinds": 0,
+    "pool_all_kept_kinds": 1,
+    "diff": 1
+   }
+  },
+  "pool_minus_plain": [
+   1,
+   0,
+   1,
+   0,
+   2,
+   1
+  ],
+  "sum_more": 5,
+  "conditions_lost": -5,
+  "end_to_end_verdict_matched_only": "works",
+  "conditions_verdict_matched_only": "passed"
+ },
+ "bounds_missing_images": {
+  "end_to_end_and_conditions": {
+   "missing_pool_images": [
+    "p5.pool3"
+   ],
+   "cases": [
+    {
+     "assignment": [
+      {
+       "prompt_id": "p5.pool3",
+       "adds_new_all_kept_kind": 0,
+       "keeps_all_conditions": false
+      }
+     ],
+     "more_per_prompt": [
+      1,
+      0,
+      1,
+      0,
+      2,
+      1
+     ],
+     "sum_more": 5,
+     "prompts_more": 4,
+     "prompts_fewer": 0,
+     "lost": -5,
+     "conditions_verdict": "passed",
+     "end_to_end_verdict": "works"
+    },
+    {
+     "assignment": [
+      {
+       "prompt_id": "p5.pool3",
+       "adds_new_all_kept_kind": 0,
+       "keeps_all_conditions": true
+      }
+     ],
+     "more_per_prompt": [
+      1,
+      0,
+      1,
+      0,
+      2,
+      1
+     ],
+     "sum_more": 5,
+     "prompts_more": 4,
+     "prompts_fewer": 0,
+     "lost": -6,
+     "conditions_verdict": "passed",
+     "end_to_end_verdict": "works"
+    },
+    {
+     "assignment": [
+      {
+       "prompt_id": "p5.pool3",
+       "adds_new_all_kept_kind": 1,
+       "keeps_all_conditions": true
+      }
+     ],
+     "more_per_prompt": [
+      1,
+      0,
+      1,
+      0,
+      2,
+      2
+     ],
+     "sum_more": 6,
+     "prompts_more": 4,
+     "prompts_fewer": 0,
+     "lost": -6,
+     "conditions_verdict": "passed",
+     "end_to_end_verdict": "works"
+    }
+   ],
+   "end_to_end_verdicts": [
+    "works"
+   ],
+   "end_to_end_invariant": true,
+   "conditions_verdicts": [
+    "passed"
+   ],
+   "conditions_invariant": true
+  },
+  "rendering": {
+   "observed": {
+    "recognized": 10,
+    "total": 11,
+    "fraction": 0.909091,
+    "verdict_plan_0667": "passed",
+    "verdict_exact_two_thirds": "passed"
+   },
+   "eligible_missing": [],
+   "cases": [
+    {
+     "recognized": 10,
+     "total": 11,
+     "fraction": 0.909091,
+     "verdict_plan_0667": "passed",
+     "verdict_exact_two_thirds": "passed"
+    }
+   ],
+   "invariant_plan_0667": true,
+   "invariant_exact_two_thirds": true
+  }
+ },
+ "diagnostics": {
+  "raw_vs_norm_kinds": [],
+  "empty_kinds": [],
+  "unfinished_pool_positions": {
+   "0": [],
+   "1": [],
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": []
+  },
+  "missing_pass2_entries": [],
+  "plan_recognizable_threshold": 0.667,
+  "exact_two_thirds": 0.666666666667
+ }
+}

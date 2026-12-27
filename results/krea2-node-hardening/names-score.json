@@ -1,0 +1,147 @@
+{
+ "pool, seeds 0-7": {
+  "valid": 0.635,
+  "valid_by_prompt": [
+   3,
+   7,
+   7,
+   2,
+   5,
+   4,
+   6,
+   5,
+   7,
+   6,
+   5,
+   4
+  ],
+  "kinds8": 4.917,
+  "kinds_by_prompt": [
+   3,
+   7,
+   6,
+   2,
+   5,
+   4,
+   6,
+   4,
+   7,
+   6,
+   5,
+   4
+  ],
+  "kinds3": 1.888
+ },
+ "anchored": {
+  "valid": 0.719,
+  "valid_by_prompt": [
+   4,
+   7,
+   7,
+   1,
+   8,
+   5,
+   8,
+   5,
+   8,
+   7,
+   5,
+   4
+  ],
+  "kinds8": 4.167,
+  "kinds_by_prompt": [
+   4,
+   4,
+   4,
+   1,
+   5,
+   4,
+   6,
+   4,
+   4,
+   6,
+   5,
+   3
+  ],
+  "kinds3": 1.951,
+  "valid slot 0": [
+   9,
+   10
+  ],
+  "valid slots 1-7": [
+   60,
+   86
+  ]
+ },
+ "independent_blocks": {
+  "valid": 0.76,
+  "valid_by_prompt": [
+   6,
+   5,
+   7,
+   3,
+   7,
+   4,
+   6,
+   7,
+   8,
+   8,
+   8,
+   4
+  ],
+  "kinds8": 4.583,
+  "kinds_by_prompt": [
+   3,
+   4,
+   4,
+   3,
+   6,
+   3,
+   4,
+   3,
+   6,
+   7,
+   8,
+   4
+  ],
+  "kinds3": 2.075,
+  "valid slot 0": [
+   10,
+   10
+  ],
+  "valid slots 1-7": [
+   63,
+   86
+  ]
+ },
+ "fixed_8, random seeds (expected)": {
+  "kinds8": 3.268,
+  "kinds3": 1.664
+ },
+ "two markers": {
+  "a flowering shrub": [
+   7,
+   8
+  ],
+  "a small bird": [
+   5,
+   7
+  ],
+  "a pastry": [
+   5,
+   8
+  ],
+  "a kitchen appliance": [
+   2,
+   8
+  ],
+  "a monument": [
+   6,
+   8
+  ],
+  "a road vehicle": [
+   8,
+   8
+  ]
+ }
+}

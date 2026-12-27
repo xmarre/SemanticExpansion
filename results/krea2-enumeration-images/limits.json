@@ -1,0 +1,99 @@
+{
+ "a": {
+  "encoder-valid and recognizable, different answers in two draws: single, list": {
+   "35": [
+    0,
+    0.0
+   ],
+   "135": [
+    0,
+    1.667
+   ],
+   "390": [
+    1,
+    1.0
+   ],
+   "542": [
+    1,
+    2.0
+   ],
+   "196": [
+    1,
+    0.667
+   ],
+   "mean": [
+    0.6,
+    1.067
+   ]
+  },
+  "fixed coverage without a running bird": [
+   0.75,
+   1.417
+  ],
+  "wrong choices drawn anyway": [
+   "Peregrine",
+   "Peregrine",
+   "Common Raven",
+   "Peregrine Falcon",
+   "Common Raven",
+   "Steel wok"
+  ]
+ },
+ "b": {
+  "encoder-valid and recognizable, different answers in two draws: single, list": {
+   "35": [
+    0,
+    0.0
+   ],
+   "135": [
+    0,
+    1.667
+   ],
+   "390": [
+    1,
+    0.667
+   ],
+   "542": [
+    1,
+    2.0
+   ],
+   "196": [
+    1,
+    0.667
+   ],
+   "mean": [
+    0.6,
+    1.0
+   ]
+  },
+  "fixed coverage without a running bird": [
+   0.75,
+   1.167
+  ],
+  "wrong choices drawn anyway": [
+   "Peregrine",
+   "Peregrine",
+   "Common Raven",
+   "Peregrine Falcon",
+   "Common Raven"
+  ]
+ },
+ "agreement": {
+  "valid": [
+   27,
+   30
+  ],
+  "form": [
+   25,
+   30
+  ],
+  "recognizable, all names": [
+   154,
+   162
+  ],
+  "main object against generic": [
+   24,
+   25
+  ]
+ }
+}

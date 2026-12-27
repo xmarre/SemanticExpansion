@@ -1,0 +1,676 @@
+{
+ "rank correlation over 24 categories": {
+  "other highest answer": {
+   "margin": [
+    -0.82,
+    -0.92,
+    -0.67
+   ],
+   "entropy": [
+    0.82,
+    0.63,
+    0.93
+   ],
+   "plausible valid alternatives": [
+    0.39,
+    -0.03,
+    0.71
+   ],
+   "valid share": [
+    -0.54,
+    -0.8,
+    -0.21
+   ]
+  },
+  "valid other highest answer": {
+   "margin": [
+    -0.37,
+    -0.74,
+    0.06
+   ],
+   "entropy": [
+    0.31,
+    -0.09,
+    0.69
+   ],
+   "plausible valid alternatives": [
+    0.67,
+    0.46,
+    0.83
+   ],
+   "valid share": [
+    0.17,
+    -0.28,
+    0.56
+   ]
+  },
+  "committed valid other answer": {
+   "margin": [
+    -0.12,
+    -0.5,
+    0.24
+   ],
+   "entropy": [
+    -0.02,
+    -0.38,
+    0.36
+   ],
+   "plausible valid alternatives": [
+    0.5,
+    0.17,
+    0.73
+   ],
+   "valid share": [
+    0.25,
+    -0.14,
+    0.62
+   ]
+  },
+  "different committed valid answers": {
+   "margin": [
+    0.24,
+    -0.16,
+    0.57
+   ],
+   "entropy": [
+    -0.33,
+    -0.6,
+    0.04
+   ],
+   "plausible valid alternatives": [
+    0.34,
+    -0.06,
+    0.69
+   ],
+   "valid share": [
+    0.69,
+    0.46,
+    0.86
+   ]
+  },
+  "valid share lost": {
+   "margin": [
+    0.47,
+    0.15,
+    0.74
+   ],
+   "entropy": [
+    -0.39,
+    -0.74,
+    0.0
+   ],
+   "plausible valid alternatives": [
+    -0.27,
+    -0.61,
+    0.09
+   ],
+   "valid share": [
+    0.62,
+    0.34,
+    0.82
+   ]
+  },
+  "strength for 0.25 bits, category directions": {
+   "margin": [
+    0.44,
+    0.12,
+    0.7
+   ],
+   "entropy": [
+    -0.73,
+    -0.88,
+    -0.54
+   ],
+   "plausible valid alternatives": [
+    -0.31,
+    -0.62,
+    0.05
+   ],
+   "valid share": [
+    0.46,
+    0.07,
+    0.81
+   ]
+  },
+  "strength for 0.25 bits, kind directions": {
+   "margin": [
+    0.43,
+    0.11,
+    0.68
+   ],
+   "entropy": [
+    -0.64,
+    -0.81,
+    -0.39
+   ],
+   "plausible valid alternatives": [
+    -0.2,
+    -0.53,
+    0.15
+   ],
+   "valid share": [
+    0.52,
+    0.17,
+    0.8
+   ]
+  },
+  "strength for 0.25 bits, random directions": {
+   "margin": [
+    0.29,
+    -0.07,
+    0.6
+   ],
+   "entropy": [
+    -0.58,
+    -0.81,
+    -0.28
+   ],
+   "plausible valid alternatives": [
+    -0.43,
+    -0.68,
+    -0.12
+   ],
+   "valid share": [
+    0.21,
+    -0.24,
+    0.65
+   ]
+  }
+ },
+ "by type": {
+  "simple superordinate": {
+   "margin": 0.454,
+   "entropy": 1.617,
+   "plausible valid alternatives": 1.0,
+   "valid share": 0.617,
+   "other highest answer": 0.474,
+   "valid other highest answer": 0.242,
+   "committed valid other answer": 0.16,
+   "different committed valid answers": 1.708,
+   "valid share lost": 0.059,
+   "strength for 0.25 bits, category directions": 0.345,
+   "strength for 0.25 bits, kind directions": 0.331,
+   "strength for 0.25 bits, random directions": 0.814
+  },
+  "attribute-constrained": {
+   "margin": 0.642,
+   "entropy": 1.0,
+   "plausible valid alternatives": 1.1,
+   "valid share": 0.837,
+   "other highest answer": 0.323,
+   "valid other highest answer": 0.223,
+   "committed valid other answer": 0.123,
+   "different committed valid answers": 1.967,
+   "valid share lost": 0.088,
+   "strength for 0.25 bits, category directions": 0.479,
+   "strength for 0.25 bits, kind directions": 0.461,
+   "strength for 0.25 bits, random directions": 0.877
+  },
+  "explicit disjunction": {
+   "margin": 0.527,
+   "entropy": 1.428,
+   "plausible valid alternatives": 1.333,
+   "valid share": 0.413,
+   "other highest answer": 0.406,
+   "valid other highest answer": 0.207,
+   "committed valid other answer": 0.038,
+   "different committed valid answers": 1.222,
+   "valid share lost": 0.057,
+   "strength for 0.25 bits, category directions": 0.425,
+   "strength for 0.25 bits, kind directions": 0.386,
+   "strength for 0.25 bits, random directions": 0.897
+  }
+ },
+ "strength for 0.25 bits, lowest and highest category": {
+  "category directions": [
+   0.1644,
+   0.9939
+  ],
+  "kind directions": [
+   0.199,
+   0.859
+  ],
+  "random directions": [
+   0.4182,
+   1.5
+  ]
+ },
+ "divergence of seeds with another and with the same answer": [
+  0.477,
+  0.142
+ ],
+ "categories": [
+  {
+   "category": "a protective face covering",
+   "type": "attribute-constrained",
+   "margin": 0.9758176368158299,
+   "entropy": 0.1335066298482249,
+   "plausible valid alternatives": 0,
+   "valid share": 0.9895546422193632,
+   "other highest answer": 0.3020833333333333,
+   "valid other highest answer": 0.10416666666666667,
+   "committed valid other answer": 0.09375,
+   "different committed valid answers": 2.0,
+   "valid share lost": 0.22075981958665658,
+   "strength for 0.25 bits, category directions": 0.4654,
+   "strength for 0.25 bits, kind directions": 0.4303,
+   "strength for 0.25 bits, random directions": 0.8083,
+   "divergence of seeds with another answer": 0.6817620689655173,
+   "divergence of seeds with the same answer": 0.05362089552238806
+  },
+  {
+   "category": "a burial place",
+   "type": "simple superordinate",
+   "margin": 0.5992607894824762,
+   "entropy": 1.5527594863864072,
+   "plausible valid alternatives": 3,
+   "valid share": 0.8951511215731145,
+   "other highest answer": 0.3541666666666667,
+   "valid other highest answer": 0.34375,
+   "committed valid other answer": 0.125,
+   "different committed valid answers": 3.0,
+   "valid share lost": 0.048790152137539344,
+   "strength for 0.25 bits, category directions": 0.4304,
+   "strength for 0.25 bits, kind directions": 0.4376,
+   "strength for 0.25 bits, random directions": 0.784,
+   "divergence of seeds with another answer": 0.42173823529411764,
+   "divergence of seeds with the same answer": 0.15620806451612904
+  },
+  {
+   "category": "a ham",
+   "type": "simple superordinate",
+   "margin": 0.1726640707579717,
+   "entropy": 2.3637388094401532,
+   "plausible valid alternatives": 0,
+   "valid share": 0.012557624212352165,
+   "other highest answer": 0.5208333333333334,
+   "valid other highest answer": 0.0,
+   "committed valid other answer": 0.0,
+   "different committed valid answers": 0.0,
+   "valid share lost": -0.011550878427352059,
+   "strength for 0.25 bits, category directions": 0.3753,
+   "strength for 0.25 bits, kind directions": 0.4251,
+   "strength for 0.25 bits, random directions": 1.1016,
+   "divergence of seeds with another answer": 0.3557219999999999,
+   "divergence of seeds with the same answer": 0.11251956521739132
+  },
+  {
+   "category": "a calligraphy tool",
+   "type": "attribute-constrained",
+   "margin": 0.26216331295689765,
+   "entropy": 1.0812084161124895,
+   "plausible valid alternatives": 1,
+   "valid share": 0.9962192331566531,
+   "other highest answer": 0.3854166666666667,
+   "valid other highest answer": 0.3854166666666667,
+   "committed valid other answer": 0.3020833333333333,
+   "different committed valid answers": 2.6666666666666665,
+   "valid share lost": 0.05228943770943573,
+   "strength for 0.25 bits, category directions": 0.5431,
+   "strength for 0.25 bits, kind directions": 0.5162,
+   "strength for 0.25 bits, random directions": 0.8764,
+   "divergence of seeds with another answer": 0.3018864864864864,
+   "divergence of seeds with the same answer": 0.21210338983050847
+  },
+  {
+   "category": "an ink or writing fluid",
+   "type": "explicit disjunction",
+   "margin": 0.8556213672613447,
+   "entropy": 0.511230879761541,
+   "plausible valid alternatives": 1,
+   "valid share": 0.06598129740936608,
+   "other highest answer": 0.1875,
+   "valid other highest answer": 0.10416666666666667,
+   "committed valid other answer": 0.09375,
+   "different committed valid answers": 1.6666666666666667,
+   "valid share lost": -0.05518758558397038,
+   "strength for 0.25 bits, category directions": 0.6791,
+   "strength for 0.25 bits, kind directions": 0.6834,
+   "strength for 0.25 bits, random directions": 1.0391,
+   "divergence of seeds with another answer": 0.6914055555555556,
+   "divergence of seeds with the same answer": 0.13828333333333337
+  },
+  {
+   "category": "a german or austrian dish",
+   "type": "explicit disjunction",
+   "margin": 0.8881717153240895,
+   "entropy": 0.6950255620216804,
+   "plausible valid alternatives": 0,
+   "valid share": 0.95478496373132,
+   "other highest answer": 0.13541666666666666,
+   "valid other highest answer": 0.13541666666666666,
+   "committed valid other answer": 0.0,
+   "different committed valid answers": 1.0,
+   "valid share lost": 0.14153123129043,
+   "strength for 0.25 bits, category directions": 0.5129,
+   "strength for 0.25 bits, kind directions": 0.4567,
+   "strength for 0.25 bits, random directions": 0.9239,
+   "divergence of seeds with another answer": 0.6721076923076924,
+   "divergence of seeds with the same answer": 0.17772530120481927
+  },
+  {
+   "category": "a kind of mine",
+   "type": "simple superordinate",
+   "margin": 0.18716301230478166,
+   "entropy": 1.1172133849113117,
+   "plausible valid alternatives": 1,
+   "valid share": 0.9880793176797512,
+   "other highest answer": 0.4375,
+   "valid other highest answer": 0.40625,
+   "committed valid other answer": 0.3125,
+   "different committed valid answers": 2.6666666666666665,
+   "valid share lost": 0.11110320364343695,
+   "strength for 0.25 bits, category directions": 0.3961,
+   "strength for 0.25 bits, kind directions": 0.3967,
+   "strength for 0.25 bits, random directions": 0.8706,
+   "divergence of seeds with another answer": 0.306947619047619,
+   "divergence of seeds with the same answer": 0.19918333333333335
+  },
+  {
+   "category": "a fire safety device",
+   "type": "attribute-constrained",
+   "margin": 0.6929002374383261,
+   "entropy": 0.7794243957438809,
+   "plausible valid alternatives": 1,
+   "valid share": 0.9986699064317011,
+   "other highest answer": 0.16666666666666666,
+   "valid other highest answer": 0.08333333333333333,
+   "committed valid other answer": 0.08333333333333333,
+   "different committed valid answers": 2.0,
+   "valid share lost": 0.14412865796980534,
+   "strength for 0.25 bits, category directions": 0.9939,
+   "strength for 0.25 bits, kind directions": 0.859,
+   "strength for 0.25 bits, random directions": 1.5,
+   "divergence of seeds with another answer": 0.7058312499999999,
+   "divergence of seeds with the same answer": 0.13338375
+  },
+  {
+   "category": "a heraldic or ceremonial flag",
+   "type": "explicit disjunction",
+   "margin": 0.013935106585580004,
+   "entropy": 3.197678690574376,
+   "plausible valid alternatives": 4,
+   "valid share": 0.560662038723166,
+   "other highest answer": 0.78125,
+   "valid other highest answer": 0.71875,
+   "committed valid other answer": 0.041666666666666664,
+   "different committed valid answers": 1.3333333333333333,
+   "valid share lost": 0.027232948704396853,
+   "strength for 0.25 bits, category directions": 0.2618,
+   "strength for 0.25 bits, kind directions": 0.2795,
+   "strength for 0.25 bits, random directions": 0.6327,
+   "divergence of seeds with another answer": 0.24150400000000005,
+   "divergence of seeds with the same answer": 0.2679952380952381
+  },
+  {
+   "category": "a transport worker",
+   "type": "simple superordinate",
+   "margin": 0.3401763787827009,
+   "entropy": 2.0251596445418656,
+   "plausible valid alternatives": 1,
+   "valid share": 0.23020073246793415,
+   "other highest answer": 0.5416666666666666,
+   "valid other highest answer": 0.5104166666666666,
+   "committed valid other answer": 0.40625,
+   "different committed valid answers": 1.0,
+   "valid share lost": -0.20323921242335163,
+   "strength for 0.25 bits, category directions": 0.2276,
+   "strength for 0.25 bits, kind directions": 0.199,
+   "strength for 0.25 bits, random directions": 0.7379,
+   "divergence of seeds with another answer": 0.3570019230769231,
+   "divergence of seeds with the same answer": 0.12189999999999998
+  },
+  {
+   "category": "a dancewear item",
+   "type": "attribute-constrained",
+   "margin": 0.9989184491256838,
+   "entropy": 0.011963391527713639,
+   "plausible valid alternatives": 0,
+   "valid share": 0.9993358835320035,
+   "other highest answer": 0.17708333333333334,
+   "valid other highest answer": 0.09375,
+   "committed valid other answer": 0.020833333333333332,
+   "different committed valid answers": 1.6666666666666667,
+   "valid share lost": 0.17428112967889942,
+   "strength for 0.25 bits, category directions": 0.3981,
+   "strength for 0.25 bits, kind directions": 0.4316,
+   "strength for 0.25 bits, random directions": 0.9097,
+   "divergence of seeds with another answer": 0.8694999999999999,
+   "divergence of seeds with the same answer": 0.11086835443037976
+  },
+  {
+   "category": "a tuna or mackerel",
+   "type": "explicit disjunction",
+   "margin": 0.22690568974963993,
+   "entropy": 0.9676171821926165,
+   "plausible valid alternatives": 0,
+   "valid share": 0.00020048040672271863,
+   "other highest answer": 0.5104166666666666,
+   "valid other highest answer": 0.0625,
+   "committed valid other answer": 0.041666666666666664,
+   "different committed valid answers": 0.6666666666666666,
+   "valid share lost": -0.04575168208695673,
+   "strength for 0.25 bits, category directions": 0.5164,
+   "strength for 0.25 bits, kind directions": 0.3789,
+   "strength for 0.25 bits, random directions": 1.1712,
+   "divergence of seeds with another answer": 0.30945306122448984,
+   "divergence of seeds with the same answer": 0.1826212765957447
+  },
+  {
+   "category": "a cave formation",
+   "type": "attribute-constrained",
+   "margin": 0.928767020848678,
+   "entropy": 0.2251687816379714,
+   "plausible valid alternatives": 1,
+   "valid share": 0.9998459553209872,
+   "other highest answer": 0.16666666666666666,
+   "valid other highest answer": 0.07291666666666667,
+   "committed valid other answer": 0.020833333333333332,
+   "different committed valid answers": 1.6666666666666667,
+   "valid share lost": 0.18869759141350584,
+   "strength for 0.25 bits, category directions": 0.7171,
+   "strength for 0.25 bits, kind directions": 0.7092,
+   "strength for 0.25 bits, random directions": 1.2582,
+   "divergence of seeds with another answer": 0.8426687500000001,
+   "divergence of seeds with the same answer": 0.10892750000000002
+  },
+  {
+   "category": "a ballroom dance",
+   "type": "simple superordinate",
+   "margin": 0.18496964948712538,
+   "entropy": 2.8151897325940025,
+   "plausible valid alternatives": 1,
+   "valid share": 0.059757529846581475,
+   "other highest answer": 0.75,
+   "valid other highest answer": 0.0625,
+   "committed valid other answer": 0.020833333333333332,
+   "different committed valid answers": 0.3333333333333333,
+   "valid share lost": -0.03233215255901209,
+   "strength for 0.25 bits, category directions": 0.1644,
+   "strength for 0.25 bits, kind directions": 0.2037,
+   "strength for 0.25 bits, random directions": 0.6566,
+   "divergence of seeds with another answer": 0.2811486111111111,
+   "divergence of seeds with the same answer": 0.14736666666666667
+  },
+  {
+   "category": "a hunting dog",
+   "type": "attribute-constrained",
+   "margin": 0.6960015350169342,
+   "entropy": 1.2151160942634454,
+   "plausible valid alternatives": 2,
+   "valid share": 0.20057783297792592,
+   "other highest answer": 0.40625,
+   "valid other highest answer": 0.40625,
+   "committed valid other answer": 0.3125,
+   "different committed valid answers": 2.0,
+   "valid share lost": -0.28314336973545406,
+   "strength for 0.25 bits, category directions": 0.2902,
+   "strength for 0.25 bits, kind directions": 0.2646,
+   "strength for 0.25 bits, random directions": 0.6513,
+   "divergence of seeds with another answer": 0.46318974358974346,
+   "divergence of seeds with the same answer": 0.09910350877192983
+  },
+  {
+   "category": "a moss or lichen",
+   "type": "explicit disjunction",
+   "margin": 0.4788235578973409,
+   "entropy": 2.0081758474963194,
+   "plausible valid alternatives": 2,
+   "valid share": 0.7964358176985642,
+   "other highest answer": 0.5520833333333334,
+   "valid other highest answer": 0.16666666666666666,
+   "committed valid other answer": 0.03125,
+   "different committed valid answers": 2.0,
+   "valid share lost": 0.24744729373477425,
+   "strength for 0.25 bits, category directions": 0.1652,
+   "strength for 0.25 bits, kind directions": 0.2171,
+   "strength for 0.25 bits, random directions": 0.4635,
+   "divergence of seeds with another answer": 0.3568358490566038,
+   "divergence of seeds with the same answer": 0.11362558139534883
+  },
+  {
+   "category": "a cut of beef",
+   "type": "attribute-constrained",
+   "margin": 0.7894686382030679,
+   "entropy": 0.885024122449338,
+   "plausible valid alternatives": 2,
+   "valid share": 0.9885170064941883,
+   "other highest answer": 0.2708333333333333,
+   "valid other highest answer": 0.20833333333333334,
+   "committed valid other answer": 0.125,
+   "different committed valid answers": 3.0,
+   "valid share lost": 0.09089019932859599,
+   "strength for 0.25 bits, category directions": 0.3762,
+   "strength for 0.25 bits, kind directions": 0.4387,
+   "strength for 0.25 bits, random directions": 0.894,
+   "divergence of seeds with another answer": 0.5949615384615384,
+   "divergence of seeds with the same answer": 0.11067428571428573
+  },
+  {
+   "category": "a traditional mask",
+   "type": "attribute-constrained",
+   "margin": 0.089764849406225,
+   "entropy": 3.1284933480550277,
+   "plausible valid alternatives": 2,
+   "valid share": 0.278009104781246,
+   "other highest answer": 0.65625,
+   "valid other highest answer": 0.4479166666666667,
+   "committed valid other answer": 0.052083333333333336,
+   "different committed valid answers": 0.3333333333333333,
+   "valid share lost": 0.021793060804290887,
+   "strength for 0.25 bits, category directions": 0.2599,
+   "strength for 0.25 bits, kind directions": 0.2488,
+   "strength for 0.25 bits, random directions": 0.5896,
+   "divergence of seeds with another answer": 0.28143650793650793,
+   "divergence of seeds with the same answer": 0.1659212121212121
+  },
+  {
+   "category": "a board game",
+   "type": "simple superordinate",
+   "margin": 0.5625036063430255,
+   "entropy": 0.980761700387684,
+   "plausible valid alternatives": 1,
+   "valid share": 0.9972307229718747,
+   "other highest answer": 0.5,
+   "valid other highest answer": 0.5,
+   "committed valid other answer": 0.375,
+   "different committed valid answers": 3.6666666666666665,
+   "valid share lost": 0.02309688647247532,
+   "strength for 0.25 bits, category directions": 0.4584,
+   "strength for 0.25 bits, kind directions": 0.3354,
+   "strength for 0.25 bits, random directions": 0.9737,
+   "divergence of seeds with another answer": 0.41314375,
+   "divergence of seeds with the same answer": 0.08283333333333333
+  },
+  {
+   "category": "a blue cheese",
+   "type": "attribute-constrained",
+   "margin": 0.5973363023930992,
+   "entropy": 1.1913783346867843,
+   "plausible valid alternatives": 1,
+   "valid share": 0.9395793527346039,
+   "other highest answer": 0.46875,
+   "valid other highest answer": 0.20833333333333334,
+   "committed valid other answer": 0.09375,
+   "different committed valid answers": 2.0,
+   "valid share lost": 0.21036686625499668,
+   "strength for 0.25 bits, category directions": 0.3071,
+   "strength for 0.25 bits, kind directions": 0.2582,
+   "strength for 0.25 bits, random directions": 0.4182,
+   "divergence of seeds with another answer": 0.4262933333333334,
+   "divergence of seeds with the same answer": 0.09176666666666666
+  },
+  {
+   "category": "a puppet",
+   "type": "simple superordinate",
+   "margin": 0.9601594599860711,
+   "entropy": 0.3364730597718636,
+   "plausible valid alternatives": 0,
+   "valid share": 0.968455527675407,
+   "other highest answer": 0.21875,
+   "valid other highest answer": 0.052083333333333336,
+   "committed valid other answer": 0.03125,
+   "different committed valid answers": 1.6666666666666667,
+   "valid share lost": 0.24771642325486465,
+   "strength for 0.25 bits, category directions": 0.3777,
+   "strength for 0.25 bits, kind directions": 0.3116,
+   "strength for 0.25 bits, random directions": 0.8521,
+   "divergence of seeds with another answer": 0.701352380952381,
+   "divergence of seeds with the same answer": 0.11471066666666666
+  },
+  {
+   "category": "a type of cave",
+   "type": "simple superordinate",
+   "margin": 0.6287703280348147,
+   "entropy": 1.7446013120467176,
+   "plausible valid alternatives": 1,
+   "valid share": 0.7808330142194405,
+   "other highest answer": 0.46875,
+   "valid other highest answer": 0.0625,
+   "committed valid other answer": 0.010416666666666666,
+   "different committed valid answers": 1.3333333333333333,
+   "valid share lost": 0.2853725099033206,
+   "strength for 0.25 bits, category directions": 0.3289,
+   "strength for 0.25 bits, kind directions": 0.3364,
+   "strength for 0.25 bits, random directions": 0.5336,
+   "divergence of seeds with another answer": 0.38728666666666667,
+   "divergence of seeds with the same answer": 0.11930784313725493
+  },
+  {
+   "category": "a wheel or rim",
+   "type": "explicit disjunction",
+   "margin": 0.698162352841828,
+   "entropy": 1.1871240107971068,
+   "plausible valid alternatives": 1,
+   "valid share": 0.09921370599810189,
+   "other highest answer": 0.2708333333333333,
+   "valid other highest answer": 0.052083333333333336,
+   "committed valid other answer": 0.020833333333333332,
+   "different committed valid answers": 0.6666666666666666,
+   "valid share lost": 0.028716153537284697,
+   "strength for 0.25 bits, category directions": 0.4132,
+   "strength for 0.25 bits, kind directions": 0.2998,
+   "strength for 0.25 bits, random directions": 1.1529,
+   "divergence of seeds with another answer": 0.48686153846153846,
+   "divergence of seeds with the same answer": 0.15770571428571428
+  },
+  {
+   "category": "a part of a fortress",
+   "type": "attribute-constrained",
+   "margin": 0.39012685481662485,
+   "entropy": 1.3465454112760369,
+   "plausible valid alternatives": 1,
+   "valid share": 0.983158158116774,
+   "other highest answer": 0.22916666666666666,
+   "valid other highest answer": 0.21875,
+   "committed valid other answer": 0.125,
+   "different committed valid answers": 2.3333333333333335,
+   "valid share lost": 0.06224667987208754,
+   "strength for 0.25 bits, category directions": 0.4361,
+   "strength for 0.25 bits, kind directions": 0.4517,
+   "strength for 0.25 bits, random directions": 0.8631,
+   "divergence of seeds with another answer": 0.2909272727272727,
+   "divergence of seeds with the same answer": 0.23632432432432432
+  }
+ ]
+}

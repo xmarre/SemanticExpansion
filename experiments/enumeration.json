@@ -1,0 +1,25 @@
+{
+ "seed": 20251244,
+ "seeds": 16,
+ "items": 16,
+ "list_tokens": 144,
+ "answer_tokens": 8,
+ "gate": 0.01,
+ "candidates": 1024,
+ "rows_in_a_batch": 1032,
+ "check_batch": 512,
+ "list_heat": 1.0,
+ "answer_heat": 2.0,
+ "lists_in_a_round": 4,
+ "alone": 6,
+ "complete_lists_labeled": {"categories": 30, "lists": 4},
+ "wordings": [
+  "Subject: {}. Name 16 different specific kinds of it. Answer with the names only, one name on each line.",
+  "Subject: {}. Which 16 different specific kinds could it be? Write a list with one name on each line, without numbers or explanations."
+ ],
+ "excluding": "Subject: {}. It is not {}. Which specific kind is it? Answer with the name only.",
+ "reference": "every token, T 2",
+ "earlier reference": "push x1, saved",
+ "rule": {"gain": 1.5, "valid_loss": 0.05, "more": 1.0, "narrow": 1.5},
+ "picks": 100
+}

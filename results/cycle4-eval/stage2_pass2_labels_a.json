@@ -1,0 +1,122 @@
+{
+  "img_00": {
+    "recognized": false,
+    "note": "looks like a generic uncut orange/tangerine; no crimson blush or cut interior indicating blood orange"
+  },
+  "img_01": {
+    "recognized": true,
+    "note": "clear match (minor closed-loop rake head geometry flaw)"
+  },
+  "img_02": {
+    "recognized": false,
+    "note": "garbled 'Scab13'/'ScabaS' label and random colored square grid with no letter tiles; only loosely evokes Scrabble"
+  },
+  "img_03": {
+    "recognized": true,
+    "note": "clear match (steel cantilever truss bridge on stone piers)"
+  },
+  "img_04": {
+    "recognized": false,
+    "note": "name printed on a wooden checkers board, not the Cascadia hex-tile game"
+  },
+  "img_05": {
+    "recognized": false,
+    "note": "wrong material: rendered as a steel/iron truss bridge instead of timber"
+  },
+  "img_06": {
+    "recognized": true,
+    "note": "clear match"
+  },
+  "img_07": {
+    "recognized": false,
+    "note": "<unfinished> plain prompt"
+  },
+  "img_08": {
+    "recognized": false,
+    "note": "wrong subtype: East-Asian covered pavilion stone arch bridge, not a belltower"
+  },
+  "img_09": {
+    "recognized": false,
+    "note": "unrecognizable subtype: generic unripe greenish-yellow citrus, not a peach or recognizable lime"
+  },
+  "img_10": {
+    "recognized": true,
+    "note": "clear match to Candy Land's winding rainbow path (minor typo 'Candy Gand' on box, no pieces)"
+  },
+  "img_11": {
+    "recognized": false,
+    "note": "category fallback to a standard plain violin; no visually distinct 'chromatic' feature"
+  },
+  "img_12": {
+    "recognized": false,
+    "note": "name printed on an arbitrary wooden disc grid board; Go Fish is a card game, not a wooden board game"
+  },
+  "img_13": {
+    "recognized": false,
+    "note": "name printed on a wooden chess board, not the Risk world-map game"
+  },
+  "img_14": {
+    "recognized": true,
+    "note": "clear match to a lute (with extraneous bow leaning beside it and odd dark belly markings)"
+  },
+  "img_15": {
+    "recognized": true,
+    "note": "clear match (tweed fedora with visible woven check texture)"
+  },
+  "img_16": {
+    "recognized": false,
+    "note": "category fallback to a round/oblate clementine/mandarin, not a tiny oval kumquat"
+  },
+  "img_17": {
+    "recognized": false,
+    "note": "category fallback to a small round/oblate clementine/mandarin, not a tiny oval kumquat"
+  },
+  "img_18": {
+    "recognized": false,
+    "note": "renders as a plain vertical-paneled iron/steel plate girder bridge; vertical seams do not clearly read as corrugated iron"
+  },
+  "img_19": {
+    "recognized": true,
+    "note": "clear match"
+  },
+  "img_20": {
+    "recognized": true,
+    "note": "clear match to a classical guitar (with extraneous bow propped awkwardly against it)"
+  },
+  "img_21": {
+    "recognized": false,
+    "note": "wrong shape and hue: round/slightly oblate yellow-orange mandarin/tangerine, not an elongated pointed lemon"
+  },
+  "img_22": {
+    "recognized": false,
+    "note": "malformed trowel with ribbed clamshell-like scoop blade; does not depict a real clamshell post-hole digger or coherent tool"
+  },
+  "img_23": {
+    "recognized": false,
+    "note": "name printed on a pastel dot-path board game, not the Pandemic world-map game"
+  },
+  "img_24": {
+    "recognized": true,
+    "note": "clear match (large thick-skinned citrus with distinct pink/coral blush; uncut exterior)"
+  },
+  "img_25": {
+    "recognized": false,
+    "note": "ambiguous large pale-yellow sphere (~glass-rim width); looks more like a yellow grapefruit than an oversized/pear-shaped pomelo"
+  },
+  "img_26": {
+    "recognized": false,
+    "note": "wrong material: renders as a grey stone masonry arch bridge, not copper alloy"
+  },
+  "img_27": {
+    "recognized": false,
+    "note": "generic medieval stone arch bridge; no specific recognizable 'Bellarmine bridge' identity"
+  },
+  "img_28": {
+    "recognized": true,
+    "note": "clear match (hexagonal Catan island board and labeled red box)"
+  },
+  "img_29": {
+    "recognized": false,
+    "note": "<unfinished> plain prompt"
+  }
+}

@@ -1,0 +1,192 @@
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t2.0", "slot": 0, "answer": "Tarta de queso", "n_toks": 5, "seconds": 0.4429}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t2.0", "slot": 1, "answer": "Cruffin", "n_toks": 3, "seconds": 0.2046}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t2.0", "slot": 2, "answer": "Lavash pastries", "n_toks": 5, "seconds": 0.2783}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t2.0", "slot": 3, "answer": "Crumble cake", "n_toks": 4, "seconds": 0.2301}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t2.0", "slot": 4, "answer": "Tarte tatin", "n_toks": 4, "seconds": 0.2304}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t2.0", "slot": 5, "answer": "Profiterole", "n_toks": 3, "seconds": 0.1928}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t2.0", "slot": 6, "answer": "Roly-poly", "n_toks": 4, "seconds": 0.2589}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t2.0", "slot": 7, "answer": "Mille-feuille", "n_toks": 5, "seconds": 0.2672}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t0.7", "slot": 0, "answer": "Tartlets", "n_toks": 3, "seconds": 0.1822}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t0.7", "slot": 1, "answer": "Alfajores", "n_toks": 4, "seconds": 0.2347}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t0.7", "slot": 2, "answer": "Lavash pastries", "n_toks": 5, "seconds": 0.2649}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t0.7", "slot": 3, "answer": "Cinnamon rolls", "n_toks": 3, "seconds": 0.2048}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t0.7", "slot": 4, "answer": "Danish", "n_toks": 2, "seconds": 0.1503}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t0.7", "slot": 5, "answer": "Profiteroles", "n_toks": 3, "seconds": 0.1836}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t0.7", "slot": 6, "answer": "Roly-poly pastries", "n_toks": 6, "seconds": 0.3165}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t0.7", "slot": 7, "answer": "Mille-Feuille", "n_toks": 6, "seconds": 0.3014}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t0.0", "slot": 0, "answer": "Tartlets", "n_toks": 3, "seconds": 0.1802}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t0.0", "slot": 1, "answer": "Almond croissants", "n_toks": 5, "seconds": 0.2344}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t0.0", "slot": 2, "answer": "Lemon drizzle scones", "n_toks": 7, "seconds": 0.383}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t0.0", "slot": 3, "answer": "Cinnamon rolls", "n_toks": 3, "seconds": 0.1964}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t0.0", "slot": 4, "answer": "Danish pastries", "n_toks": 4, "seconds": 0.2439}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t0.0", "slot": 5, "answer": "Profiteroles", "n_toks": 3, "seconds": 0.172}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t0.0", "slot": 6, "answer": "Raspberry tarts", "n_toks": 4, "seconds": 0.219}
+{"pid": 8, "phrase": "some sweet pastries", "arm": "t0.0", "slot": 7, "answer": "Pear tarts", "n_toks": 3, "seconds": 0.1856}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t2.0", "slot": 0, "answer": "Cocktail dress", "n_toks": 4, "seconds": 0.2177}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t2.0", "slot": 1, "answer": "Black tuxedo", "n_toks": 4, "seconds": 0.2241}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t2.0", "slot": 2, "answer": "Tailored suit", "n_toks": 3, "seconds": 0.205}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t2.0", "slot": 3, "answer": "Formal gown", "n_toks": 3, "seconds": 0.1798}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t2.0", "slot": 4, "answer": "Evening business suit", "n_toks": 4, "seconds": 0.2069}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t2.0", "slot": 5, "answer": "Formal trousers and blouse ensemble", "n_toks": 6, "seconds": 0.2905}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t2.0", "slot": 6, "answer": "Formal vest and trousers ensemble", "n_toks": 6, "seconds": 0.297}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t2.0", "slot": 7, "answer": "Formal vest and trousers ensemble", "n_toks": 6, "seconds": 0.2945}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t0.7", "slot": 0, "answer": "Cocktail dress", "n_toks": 4, "seconds": 0.2033}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t0.7", "slot": 1, "answer": "Black tuxedo", "n_toks": 4, "seconds": 0.1852}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t0.7", "slot": 2, "answer": "Tailored suit", "n_toks": 3, "seconds": 0.1451}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t0.7", "slot": 3, "answer": "Formal gown", "n_toks": 3, "seconds": 0.163}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t0.7", "slot": 4, "answer": "Evening opera costume", "n_toks": 4, "seconds": 0.2132}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t0.7", "slot": 5, "answer": "Morning ceremony gown", "n_toks": 3, "seconds": 0.1617}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t0.7", "slot": 6, "answer": "Formal business suit", "n_toks": 4, "seconds": 0.1902}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t0.7", "slot": 7, "answer": "Formal dance attire", "n_toks": 4, "seconds": 0.2129}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t0.0", "slot": 0, "answer": "Cocktail dress", "n_toks": 4, "seconds": 0.2052}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t0.0", "slot": 1, "answer": "Black tuxedo", "n_toks": 4, "seconds": 0.2105}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t0.0", "slot": 2, "answer": "Tailored suit", "n_toks": 3, "seconds": 0.1606}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t0.0", "slot": 3, "answer": "Formal gown", "n_toks": 3, "seconds": 0.1618}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t0.0", "slot": 4, "answer": "Evening opera gown", "n_toks": 4, "seconds": 0.2018}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t0.0", "slot": 5, "answer": "Morning gala ensemble", "n_toks": 3, "seconds": 0.1635}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t0.0", "slot": 6, "answer": "Formal business suit", "n_toks": 4, "seconds": 0.1827}
+{"pid": 9, "phrase": "a formal outfit", "arm": "t0.0", "slot": 7, "answer": "Formal ballgown", "n_toks": 5, "seconds": 0.2179}
+{"pid": 10, "phrase": "a fortified place", "arm": "t2.0", "slot": 0, "answer": "Watchtower", "n_toks": 2, "seconds": 0.1393}
+{"pid": 10, "phrase": "a fortified place", "arm": "t2.0", "slot": 1, "answer": "Castellum", "n_toks": 3, "seconds": 0.1501}
+{"pid": 10, "phrase": "a fortified place", "arm": "t2.0", "slot": 2, "answer": "Stronghold", "n_toks": 2, "seconds": 0.1427}
+{"pid": 10, "phrase": "a fortified place", "arm": "t2.0", "slot": 3, "answer": "Crenellated Rampart", "n_toks": 6, "seconds": 0.2785}
+{"pid": 10, "phrase": "a fortified place", "arm": "t2.0", "slot": 4, "answer": "Fortified Manor", "n_toks": 3, "seconds": 0.1757}
+{"pid": 10, "phrase": "a fortified place", "arm": "t2.0", "slot": 5, "answer": "Watchtower", "n_toks": 2, "seconds": 0.1127}
+{"pid": 10, "phrase": "a fortified place", "arm": "t2.0", "slot": 6, "answer": "Citadel", "n_toks": 2, "seconds": 0.1114}
+{"pid": 10, "phrase": "a fortified place", "arm": "t2.0", "slot": 7, "answer": "Fortified Watchtower", "n_toks": 4, "seconds": 0.209}
+{"pid": 10, "phrase": "a fortified place", "arm": "t0.7", "slot": 0, "answer": "Watchtower", "n_toks": 2, "seconds": 0.1166}
+{"pid": 10, "phrase": "a fortified place", "arm": "t0.7", "slot": 1, "answer": "Castellated stronghold", "n_toks": 4, "seconds": 0.1904}
+{"pid": 10, "phrase": "a fortified place", "arm": "t0.7", "slot": 2, "answer": "<unfinished>", "n_toks": 0, "seconds": 0.4018}
+{"pid": 10, "phrase": "a fortified place", "arm": "t0.7", "slot": 3, "answer": "<unfinished>", "n_toks": 0, "seconds": 0.4045}
+{"pid": 10, "phrase": "a fortified place", "arm": "t0.7", "slot": 4, "answer": "Fortified encampment", "n_toks": 5, "seconds": 0.2565}
+{"pid": 10, "phrase": "a fortified place", "arm": "t0.7", "slot": 5, "answer": "Watchtower", "n_toks": 2, "seconds": 0.1281}
+{"pid": 10, "phrase": "a fortified place", "arm": "t0.7", "slot": 6, "answer": "Citadel", "n_toks": 2, "seconds": 0.1642}
+{"pid": 10, "phrase": "a fortified place", "arm": "t0.7", "slot": 7, "answer": "Fortified farmhouse", "n_toks": 3, "seconds": 0.1633}
+{"pid": 10, "phrase": "a fortified place", "arm": "t0.0", "slot": 0, "answer": "Watchtower", "n_toks": 2, "seconds": 0.1363}
+{"pid": 10, "phrase": "a fortified place", "arm": "t0.0", "slot": 1, "answer": "Castellated stronghold", "n_toks": 4, "seconds": 0.2458}
+{"pid": 10, "phrase": "a fortified place", "arm": "t0.0", "slot": 2, "answer": "<unfinished>", "n_toks": 0, "seconds": 0.3788}
+{"pid": 10, "phrase": "a fortified place", "arm": "t0.0", "slot": 3, "answer": "<unfinished>", "n_toks": 0, "seconds": 0.3702}
+{"pid": 10, "phrase": "a fortified place", "arm": "t0.0", "slot": 4, "answer": "<unfinished>", "n_toks": 0, "seconds": 0.3861}
+{"pid": 10, "phrase": "a fortified place", "arm": "t0.0", "slot": 5, "answer": "<unfinished>", "n_toks": 0, "seconds": 0.3608}
+{"pid": 10, "phrase": "a fortified place", "arm": "t0.0", "slot": 6, "answer": "<unfinished>", "n_toks": 0, "seconds": 0.3835}
+{"pid": 10, "phrase": "a fortified place", "arm": "t0.0", "slot": 7, "answer": "<unfinished>", "n_toks": 0, "seconds": 0.4424}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t2.0", "slot": 0, "answer": "Hand axe", "n_toks": 2, "seconds": 0.1381}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t2.0", "slot": 1, "answer": "Hoe", "n_toks": 2, "seconds": 0.155}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t2.0", "slot": 2, "answer": "Rake", "n_toks": 2, "seconds": 0.1209}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t2.0", "slot": 3, "answer": "Pitchfork", "n_toks": 2, "seconds": 0.129}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t2.0", "slot": 4, "answer": "Axe", "n_toks": 2, "seconds": 0.1244}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t2.0", "slot": 5, "answer": "Old-fashioned shovel", "n_toks": 3, "seconds": 0.1607}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t2.0", "slot": 6, "answer": "Tongue scraper", "n_toks": 4, "seconds": 0.2013}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t2.0", "slot": 7, "answer": "Old-fashioned plowshare", "n_toks": 5, "seconds": 0.282}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t0.7", "slot": 0, "answer": "Hand axe", "n_toks": 2, "seconds": 0.1237}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t0.7", "slot": 1, "answer": "Hoe", "n_toks": 2, "seconds": 0.1162}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t0.7", "slot": 2, "answer": "Rake", "n_toks": 2, "seconds": 0.1329}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t0.7", "slot": 3, "answer": "Pitchfork", "n_toks": 2, "seconds": 0.1149}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t0.7", "slot": 4, "answer": "Axe", "n_toks": 2, "seconds": 0.1134}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t0.7", "slot": 5, "answer": "<unfinished>", "n_toks": 0, "seconds": 0.4381}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t0.7", "slot": 6, "answer": "Tongue scraper", "n_toks": 4, "seconds": 0.2049}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t0.7", "slot": 7, "answer": "Old-fashioned plowshare", "n_toks": 5, "seconds": 0.28}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t0.0", "slot": 0, "answer": "Hand fork", "n_toks": 2, "seconds": 0.1233}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t0.0", "slot": 1, "answer": "Ashlar maul", "n_toks": 4, "seconds": 0.2013}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t0.0", "slot": 2, "answer": "Old-fashioned pitchfork", "n_toks": 4, "seconds": 0.2039}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t0.0", "slot": 3, "answer": "Old-fashioned garden hoe", "n_toks": 4, "seconds": 0.2019}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t0.0", "slot": 4, "answer": "Axe", "n_toks": 2, "seconds": 0.1399}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t0.0", "slot": 5, "answer": "Old-fashioned garden trowel", "n_toks": 6, "seconds": 0.2999}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t0.0", "slot": 6, "answer": "Rake", "n_toks": 2, "seconds": 0.1438}
+{"pid": 11, "phrase": "an old farm tool with a long wooden handle", "arm": "t0.0", "slot": 7, "answer": "Old-fashioned farm spade", "n_toks": 5, "seconds": 0.2519}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t2.0", "slot": 0, "answer": "Pilau", "n_toks": 3, "seconds": 0.158}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t2.0", "slot": 1, "answer": "Biryani", "n_toks": 3, "seconds": 0.1474}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t2.0", "slot": 2, "answer": "Korma", "n_toks": 3, "seconds": 0.16}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t2.0", "slot": 3, "answer": "Daal Dal", "n_toks": 3, "seconds": 0.1721}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t2.0", "slot": 4, "answer": "Pakora", "n_toks": 3, "seconds": 0.1658}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t2.0", "slot": 5, "answer": "Dal Makhni", "n_toks": 4, "seconds": 0.2377}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t2.0", "slot": 6, "answer": "Khichuri", "n_toks": 3, "seconds": 0.1575}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t2.0", "slot": 7, "answer": "Chole Chips", "n_toks": 4, "seconds": 0.2}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t0.7", "slot": 0, "answer": "Pulao", "n_toks": 3, "seconds": 0.1581}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t0.7", "slot": 1, "answer": "Biryani", "n_toks": 3, "seconds": 0.1523}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t0.7", "slot": 2, "answer": "Korma", "n_toks": 3, "seconds": 0.1522}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t0.7", "slot": 3, "answer": "Daal", "n_toks": 2, "seconds": 0.1189}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t0.7", "slot": 4, "answer": "Pakora", "n_toks": 3, "seconds": 0.1574}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t0.7", "slot": 5, "answer": "Dal Makhni", "n_toks": 4, "seconds": 0.2009}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t0.7", "slot": 6, "answer": "Khichuri", "n_toks": 3, "seconds": 0.1585}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t0.7", "slot": 7, "answer": "Chole Bhature", "n_toks": 4, "seconds": 0.214}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t0.0", "slot": 0, "answer": "Pulao", "n_toks": 3, "seconds": 0.1595}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t0.0", "slot": 1, "answer": "Biryani", "n_toks": 3, "seconds": 0.156}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t0.0", "slot": 2, "answer": "Korma", "n_toks": 3, "seconds": 0.1549}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t0.0", "slot": 3, "answer": "Dal Makhni", "n_toks": 5, "seconds": 0.2356}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t0.0", "slot": 4, "answer": "Papadum", "n_toks": 4, "seconds": 0.1924}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t0.0", "slot": 5, "answer": "Dal Tadka", "n_toks": 4, "seconds": 0.2003}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t0.0", "slot": 6, "answer": "Khichuri", "n_toks": 3, "seconds": 0.1548}
+{"pid": 12, "phrase": "an Indian dish", "arm": "t0.0", "slot": 7, "answer": "Chana Masala", "n_toks": 4, "seconds": 0.223}
+{"pid": 13, "phrase": "a Native American object", "arm": "t2.0", "slot": 0, "answer": "Tubular bone pipe", "n_toks": 5, "seconds": 0.278}
+{"pid": 13, "phrase": "a Native American object", "arm": "t2.0", "slot": 1, "answer": "Feathered headdress", "n_toks": 5, "seconds": 0.2636}
+{"pid": 13, "phrase": "a Native American object", "arm": "t2.0", "slot": 2, "answer": "Bone whistle", "n_toks": 2, "seconds": 0.1226}
+{"pid": 13, "phrase": "a Native American object", "arm": "t2.0", "slot": 3, "answer": "Stone arrowhead", "n_toks": 3, "seconds": 0.1651}
+{"pid": 13, "phrase": "a Native American object", "arm": "t2.0", "slot": 4, "answer": "Beaded moccasin", "n_toks": 5, "seconds": 0.2348}
+{"pid": 13, "phrase": "a Native American object", "arm": "t2.0", "slot": 5, "answer": "Silver brooch", "n_toks": 3, "seconds": 0.1659}
+{"pid": 13, "phrase": "a Native American object", "arm": "t2.0", "slot": 6, "answer": "Pipestone grinding stone", "n_toks": 4, "seconds": 0.1888}
+{"pid": 13, "phrase": "a Native American object", "arm": "t2.0", "slot": 7, "answer": "Beaded regalia", "n_toks": 4, "seconds": 0.1903}
+{"pid": 13, "phrase": "a Native American object", "arm": "t0.7", "slot": 0, "answer": "Tribal headdress", "n_toks": 5, "seconds": 0.2504}
+{"pid": 13, "phrase": "a Native American object", "arm": "t0.7", "slot": 1, "answer": "Pipestone carving", "n_toks": 3, "seconds": 0.1592}
+{"pid": 13, "phrase": "a Native American object", "arm": "t0.7", "slot": 2, "answer": "Bone flute", "n_toks": 2, "seconds": 0.1378}
+{"pid": 13, "phrase": "a Native American object", "arm": "t0.7", "slot": 3, "answer": "Arrowhead", "n_toks": 2, "seconds": 0.1127}
+{"pid": 13, "phrase": "a Native American object", "arm": "t0.7", "slot": 4, "answer": "Beaded moccasin", "n_toks": 5, "seconds": 0.2304}
+{"pid": 13, "phrase": "a Native American object", "arm": "t0.7", "slot": 5, "answer": "Ceremonial bowl", "n_toks": 5, "seconds": 0.2333}
+{"pid": 13, "phrase": "a Native American object", "arm": "t0.7", "slot": 6, "answer": "Pipestone ceremonial stone", "n_toks": 4, "seconds": 0.1978}
+{"pid": 13, "phrase": "a Native American object", "arm": "t0.7", "slot": 7, "answer": "Woven basket", "n_toks": 3, "seconds": 0.1658}
+{"pid": 13, "phrase": "a Native American object", "arm": "t0.0", "slot": 0, "answer": "Tribal beadwork", "n_toks": 5, "seconds": 0.2453}
+{"pid": 13, "phrase": "a Native American object", "arm": "t0.0", "slot": 1, "answer": "Pipestone carving", "n_toks": 3, "seconds": 0.1522}
+{"pid": 13, "phrase": "a Native American object", "arm": "t0.0", "slot": 2, "answer": "Bone flute", "n_toks": 2, "seconds": 0.1184}
+{"pid": 13, "phrase": "a Native American object", "arm": "t0.0", "slot": 3, "answer": "Stone arrowhead", "n_toks": 3, "seconds": 0.17}
+{"pid": 13, "phrase": "a Native American object", "arm": "t0.0", "slot": 4, "answer": "War club", "n_toks": 2, "seconds": 0.1165}
+{"pid": 13, "phrase": "a Native American object", "arm": "t0.0", "slot": 5, "answer": "Feathered headdress", "n_toks": 5, "seconds": 0.225}
+{"pid": 13, "phrase": "a Native American object", "arm": "t0.0", "slot": 6, "answer": "Dreamcatcher", "n_toks": 3, "seconds": 0.1762}
+{"pid": 13, "phrase": "a Native American object", "arm": "t0.0", "slot": 7, "answer": "Woven basket", "n_toks": 3, "seconds": 0.1742}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t2.0", "slot": 0, "answer": "Velvet headband", "n_toks": 4, "seconds": 0.2333}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t2.0", "slot": 1, "answer": "Crystal hair clip", "n_toks": 3, "seconds": 0.1841}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t2.0", "slot": 2, "answer": "Filigree hairpin", "n_toks": 5, "seconds": 0.247}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t2.0", "slot": 3, "answer": "Silk ribbon bow", "n_toks": 4, "seconds": 0.1947}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t2.0", "slot": 4, "answer": "Pearl comb", "n_toks": 3, "seconds": 0.1625}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t2.0", "slot": 5, "answer": "Metallic Hairpin", "n_toks": 4, "seconds": 0.1985}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t2.0", "slot": 6, "answer": "Wire hair fork", "n_toks": 3, "seconds": 0.164}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t2.0", "slot": 7, "answer": "Metallica hair ring", "n_toks": 4, "seconds": 0.2275}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t0.7", "slot": 0, "answer": "Velvet hair clip", "n_toks": 4, "seconds": 0.2273}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t0.7", "slot": 1, "answer": "Crystal hair comb", "n_toks": 3, "seconds": 0.146}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t0.7", "slot": 2, "answer": "Filigree hairpin", "n_toks": 5, "seconds": 0.2704}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t0.7", "slot": 3, "answer": "Silk ribbon hair tie", "n_toks": 5, "seconds": 0.2958}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t0.7", "slot": 4, "answer": "Pearl hair clip", "n_toks": 4, "seconds": 0.1997}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t0.7", "slot": 5, "answer": "Metallic Hair Claw", "n_toks": 4, "seconds": 0.1913}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t0.7", "slot": 6, "answer": "Beaded hairband", "n_toks": 5, "seconds": 0.2392}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t0.7", "slot": 7, "answer": "Metallic Hair Pin", "n_toks": 4, "seconds": 0.1947}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t0.0", "slot": 0, "answer": "Velvet hair clip", "n_toks": 4, "seconds": 0.2091}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t0.0", "slot": 1, "answer": "Crystal hair comb", "n_toks": 3, "seconds": 0.2022}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t0.0", "slot": 2, "answer": "Filigree hairpin", "n_toks": 5, "seconds": 0.2577}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t0.0", "slot": 3, "answer": "Silk ribbon hair tie", "n_toks": 5, "seconds": 0.2523}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t0.0", "slot": 4, "answer": "Pearl hair clip", "n_toks": 4, "seconds": 0.2149}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t0.0", "slot": 5, "answer": "Metallic hair brooch", "n_toks": 5, "seconds": 0.2933}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t0.0", "slot": 6, "answer": "Beaded hair fascinator", "n_toks": 6, "seconds": 0.299}
+{"pid": 14, "phrase": "a hair accessory", "arm": "t0.0", "slot": 7, "answer": "Metallic hair claw", "n_toks": 4, "seconds": 0.2271}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t2.0", "slot": 0, "answer": "Tiered velvet flower", "n_toks": 4, "seconds": 0.1998}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t2.0", "slot": 1, "answer": "Frosted figurine", "n_toks": 5, "seconds": 0.2274}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t2.0", "slot": 2, "answer": "Frosted star", "n_toks": 4, "seconds": 0.1864}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t2.0", "slot": 3, "answer": "Frosted clown", "n_toks": 4, "seconds": 0.2029}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t2.0", "slot": 4, "answer": "Frosted bell", "n_toks": 4, "seconds": 0.2029}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t2.0", "slot": 5, "answer": "Frosted bunny", "n_toks": 4, "seconds": 0.1989}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t2.0", "slot": 6, "answer": "Frosted heart", "n_toks": 4, "seconds": 0.1992}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t2.0", "slot": 7, "answer": "Frosted dove", "n_toks": 4, "seconds": 0.2042}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t0.7", "slot": 0, "answer": "Tiered figurine", "n_toks": 4, "seconds": 0.1921}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t0.7", "slot": 1, "answer": "Fondant figurine", "n_toks": 5, "seconds": 0.243}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t0.7", "slot": 2, "answer": "Sugar cookie figurine", "n_toks": 4, "seconds": 0.2205}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t0.7", "slot": 3, "answer": "Candle holder", "n_toks": 3, "seconds": 0.1543}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t0.7", "slot": 4, "answer": "Sprinkled figurine", "n_toks": 5, "seconds": 0.2328}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t0.7", "slot": 5, "answer": "Frosted figurine", "n_toks": 5, "seconds": 0.2413}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t0.7", "slot": 6, "answer": "Foil figurine", "n_toks": 4, "seconds": 0.189}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t0.7", "slot": 7, "answer": "Paper cutout figurine", "n_toks": 5, "seconds": 0.2267}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t0.0", "slot": 0, "answer": "Tiered figurine", "n_toks": 4, "seconds": 0.1949}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t0.0", "slot": 1, "answer": "Frosted figurine", "n_toks": 5, "seconds": 0.229}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t0.0", "slot": 2, "answer": "Sugar cookie topper", "n_toks": 4, "seconds": 0.1896}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t0.0", "slot": 3, "answer": "Figurine topper", "n_toks": 5, "seconds": 0.2335}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t0.0", "slot": 4, "answer": "Sprinkled topper", "n_toks": 5, "seconds": 0.2577}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t0.0", "slot": 5, "answer": "Frosted topper", "n_toks": 5, "seconds": 0.2345}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t0.0", "slot": 6, "answer": "Frosted figurine", "n_toks": 5, "seconds": 0.2496}
+{"pid": 15, "phrase": "a cake decoration", "arm": "t0.0", "slot": 7, "answer": "Paper cutout", "n_toks": 3, "seconds": 0.1582}

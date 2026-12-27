@@ -1,0 +1,180 @@
+{
+ "general": {
+  "keep": 0.7,
+  "attenuation within its limit": true,
+  "cosine of the spatial means between categories": {
+   "plants, hat": 0.94,
+   "plants, glassware": 0.9268,
+   "hat, glassware": 0.9624
+  },
+  "cosine of the spatial means between two diffusion seeds": {
+   "plants": 0.9849,
+   "hat": 0.9965,
+   "glassware": 0.9971
+  }
+ },
+ "categories": {
+  "plants": {
+   "zero strength, largest difference of the velocity": 0.0,
+   "attenuation, velocity change": {
+    "0.2": 0.5972,
+    "0.5": 0.3225,
+    "0.7": 0.1813,
+    "0.85": 0.1079
+   },
+   "spatial mean, share of the squared norm": 0.2313,
+   "components": 1024,
+   "orthogonality error": 7.152557373046875e-07,
+   "share of the centred variance": 0.9988,
+   "effective components": 65.08,
+   "uniform share of the change": {
+    "1": 0.261,
+    "2": 0.349,
+    "3": 0.298,
+    "4": 0.307
+   },
+   "random basis, overlap with the own one": 0.1665,
+   "scale, readings of the first seed": [
+    [
+     0.3,
+     0.34358254075050354
+    ],
+    [
+     0.2182881581705926,
+     0.2642786502838135
+    ],
+    [
+     0.20408099178507522,
+     0.25044676661491394
+    ]
+   ],
+   "scale, the other seeds": {
+    "2": 0.2729080021381378,
+    "3": 0.24753981828689575,
+    "4": 0.2582341432571411
+   },
+   "scale": 0.19794780203767104,
+   "effect of the change behind the attenuation": 0.24345476925373077,
+   "random directions, readings": [
+    [
+     1.0,
+     0.2906230390071869
+    ],
+    [
+     0.837699482069315,
+     0.2872060537338257
+    ]
+   ],
+   "random directions, first factor": 0.6019184298211364,
+   "random directions, factor": 0.9811872356893749
+  },
+  "hat": {
+   "zero strength, largest difference of the velocity": 0.0,
+   "attenuation, velocity change": {
+    "0.2": 0.417,
+    "0.5": 0.2694,
+    "0.7": 0.1655,
+    "0.85": 0.1037
+   },
+   "spatial mean, share of the squared norm": 0.217,
+   "components": 1024,
+   "orthogonality error": 5.960464477539062e-07,
+   "share of the centred variance": 0.9988,
+   "effective components": 62.45,
+   "uniform share of the change": {
+    "1": 0.262,
+    "2": 0.348,
+    "3": 0.303,
+    "4": 0.306
+   },
+   "random basis, overlap with the own one": 0.1667,
+   "scale, readings of the first seed": [
+    [
+     0.3,
+     0.3150123059749603
+    ],
+    [
+     0.23808593689022928,
+     0.25362542271614075
+    ],
+    [
+     0.23445831312475035,
+     0.24963586032390594
+    ]
+   ],
+   "scale, the other seeds": {
+    "2": 0.24786637723445892,
+    "3": 0.2627521753311157,
+    "4": 0.25451940298080444
+   },
+   "scale": 0.2312882617026002,
+   "effect of the change behind the attenuation": 0.27770379185676575,
+   "random directions, readings": [
+    [
+     1.0,
+     0.38343319296836853
+    ],
+    [
+     0.7242560032607167,
+     0.2667487859725952
+    ]
+   ],
+   "random directions, first factor": 0.7506416810861826,
+   "random directions, factor": 1.4354347686031725
+  },
+  "glassware": {
+   "zero strength, largest difference of the velocity": 0.0,
+   "attenuation, velocity change": {
+    "0.2": 0.4801,
+    "0.5": 0.3335,
+    "0.7": 0.1224,
+    "0.85": 0.0527
+   },
+   "spatial mean, share of the squared norm": 0.2185,
+   "components": 1024,
+   "orthogonality error": 7.152557373046875e-07,
+   "share of the centred variance": 0.9987,
+   "effective components": 64.15,
+   "uniform share of the change": {
+    "1": 0.266,
+    "2": 0.347,
+    "3": 0.298,
+    "4": 0.307
+   },
+   "random basis, overlap with the own one": 0.1668,
+   "scale, readings of the first seed": [
+    [
+     0.3,
+     0.2803760766983032
+    ],
+    [
+     0.26749785817390986,
+     0.2518332004547119
+    ],
+    [
+     0.2654186376978417,
+     0.2495359182357788
+    ]
+   ],
+   "scale, the other seeds": {
+    "2": 0.2552522122859955,
+    "3": 0.26418793201446533,
+    "4": 0.2827643156051636
+   },
+   "scale": 0.2526494673879051,
+   "effect of the change behind the attenuation": 0.2659941017627716,
+   "random directions, readings": [
+    [
+     1.0,
+     0.19241292774677277
+    ],
+    [
+     1.3824128392913193,
+     0.27332204580307007
+    ]
+   ],
+   "random directions, first factor": 1.3481832274827354,
+   "random directions, factor": 1.5251708453125934
+  }
+ }
+}

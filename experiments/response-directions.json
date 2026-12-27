@@ -1,0 +1,23 @@
+{
+ "evaluation": {"contract": "2.7", "experiment": "krea2-semantic-slots", "purpose": "development", "hierarchies": [], "image_seeds": [2111]},
+ "categories": {
+  "plants": {
+   "prompt": "tropical plants", "seed": 16, "several": true,
+   "references": {"source": "krea2-gap-check", "prompt_id": "tropical-plants.generic", "seeds": [16, 17, 18, 19]},
+   "names": ["alocasia", "anthurium", "banana plant", "bird of paradise", "bird's nest fern", "bougainvillea", "bromeliad", "cacao tree", "calathea", "coconut palm", "croton", "fan palm", "heliconia", "hibiscus", "lantana", "monstera", "moth orchid", "papaya tree", "philodendron", "traveller's palm", "tree fern"]
+  },
+  "hat": {
+   "prompt": "a military hat", "seed": 2111, "several": false,
+   "references": {"source": "krea2-clean-images", "prompt_id": "797.generic", "seeds": [2111, 2112, 2113]},
+   "names": ["beret", "kepi", "garrison cap", "bearskin", "bicorne", "tricorne hat", "slouch hat", "forage cap", "pickelhaube", "peaked cap", "shako", "busby", "pith helmet", "boonie hat", "patrol cap", "combat helmet"]
+  }
+ },
+ "unrelated": ["beaker", "erlenmeyer flask", "test tube", "graduated cylinder", "petri dish", "burette", "volumetric flask", "pipette", "condenser", "separatory funnel", "retort", "watch glass", "lug wrench", "monkey wrench", "juggling ball", "screwdriver"],
+ "category_words": 64,
+ "semantic_seeds": [1, 2, 3, 4],
+ "first_step": 2,
+ "sketch": {"probes": 12, "keep": 8, "step": 0.3},
+ "strength": {"velocity": 0.25, "common": 0.15, "least": 0.05, "largest": 4.0, "close": 0.1},
+ "zero": {"velocity": 0.02},
+ "subspace_limits": {"random": 3.0, "high_variance": 1.0, "unrelated": 1.25}
+}

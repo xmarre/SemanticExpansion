@@ -1,0 +1,714 @@
+{
+ "plants": {
+  "dimensions": {
+   "whole": 8,
+   "by row": 24
+  },
+  "whole": {
+   "named states": {
+    "response": {
+     "n": 12,
+     "median": 0.00291,
+     "quartiles": [
+      0.00226,
+      0.00423
+     ]
+    },
+    "high variance": {
+     "n": 12,
+     "median": 0.15246,
+     "quartiles": [
+      0.13662,
+      0.17168
+     ]
+    },
+    "random": {
+     "n": 12,
+     "median": 0.00036,
+     "quartiles": [
+      0.00034,
+      0.00045
+     ]
+    }
+   },
+   "named minus generic": {
+    "response": {
+     "n": 12,
+     "median": 0.00296,
+     "quartiles": [
+      0.00212,
+      0.0049
+     ]
+    },
+    "high variance": {
+     "n": 12,
+     "median": 0.14352,
+     "quartiles": [
+      0.11288,
+      0.16146
+     ]
+    },
+    "random": {
+     "n": 12,
+     "median": 0.00037,
+     "quartiles": [
+      0.0003,
+      0.00046
+     ]
+    }
+   },
+   "between kinds": {
+    "response": {
+     "n": 66,
+     "median": 0.00382,
+     "quartiles": [
+      0.00203,
+      0.00648
+     ]
+    },
+    "high variance": {
+     "n": 66,
+     "median": 0.07735,
+     "quartiles": [
+      0.04307,
+      0.1487
+     ]
+    },
+    "random": {
+     "n": 66,
+     "median": 0.00039,
+     "quartiles": [
+      0.00029,
+      0.0006
+     ]
+    },
+    "the other kinds": {
+     "n": 66,
+     "median": 0.29724,
+     "quartiles": [
+      0.19907,
+      0.40106
+     ]
+    }
+   },
+   "between unrelated objects": {
+    "response": {
+     "n": 6,
+     "median": 0.00206,
+     "quartiles": [
+      0.00118,
+      0.00234
+     ]
+    },
+    "high variance": {
+     "n": 6,
+     "median": 0.06752,
+     "quartiles": [
+      0.0442,
+      0.09844
+     ]
+    },
+    "random": {
+     "n": 6,
+     "median": 0.00059,
+     "quartiles": [
+      0.00032,
+      0.00097
+     ]
+    }
+   },
+   "between category words": {
+    "response": {
+     "n": 20,
+     "median": 0.00446,
+     "quartiles": [
+      0.00331,
+      0.00633
+     ]
+    },
+    "high variance": {
+     "n": 20,
+     "median": 0.32596,
+     "quartiles": [
+      0.25914,
+      0.48169
+     ]
+    },
+    "random": {
+     "n": 20,
+     "median": 0.00036,
+     "quartiles": [
+      0.00029,
+      0.00041
+     ]
+    }
+   }
+  },
+  "gain of the velocity against random directions": {
+   "named states": {
+    "n": 12,
+    "median": 3.44838,
+    "quartiles": [
+     2.73408,
+     3.9452
+    ]
+   },
+   "named minus generic": {
+    "n": 12,
+    "median": 3.3216,
+    "quartiles": [
+     2.31414,
+     3.89339
+    ]
+   },
+   "between kinds": {
+    "n": 66,
+    "median": 3.37576,
+    "quartiles": [
+     2.51069,
+     4.09763
+    ]
+   },
+   "between unrelated objects": {
+    "n": 6,
+    "median": 2.15356,
+    "quartiles": [
+     1.7583,
+     2.16834
+    ]
+   },
+   "between category words": {
+    "n": 20,
+    "median": 3.99575,
+    "quartiles": [
+     3.35285,
+     5.12891
+    ]
+   }
+  },
+  "by row": {
+   "named states": {
+    "response": {
+     "n": 21,
+     "median": 0.02736,
+     "quartiles": [
+      0.02284,
+      0.02889
+     ]
+    },
+    "high variance": {
+     "n": 21,
+     "median": 0.56604,
+     "quartiles": [
+      0.52333,
+      0.60907
+     ]
+    },
+    "random": {
+     "n": 21,
+     "median": 0.0028,
+     "quartiles": [
+      0.00259,
+      0.0032
+     ]
+    }
+   },
+   "named minus the last category row": {
+    "response": {
+     "n": 21,
+     "median": 0.02289,
+     "quartiles": [
+      0.0204,
+      0.02361
+     ]
+    },
+    "high variance": {
+     "n": 21,
+     "median": 0.55835,
+     "quartiles": [
+      0.50777,
+      0.58917
+     ]
+    },
+    "random": {
+     "n": 21,
+     "median": 0.00475,
+     "quartiles": [
+      0.00443,
+      0.0053
+     ]
+    }
+   },
+   "between kinds": {
+    "response": {
+     "n": 82,
+     "median": 0.0242,
+     "quartiles": [
+      0.02014,
+      0.02833
+     ]
+    },
+    "high variance": {
+     "n": 82,
+     "median": 0.38976,
+     "quartiles": [
+      0.31493,
+      0.4784
+     ]
+    },
+    "random": {
+     "n": 82,
+     "median": 0.00364,
+     "quartiles": [
+      0.00328,
+      0.00404
+     ]
+    },
+    "the other kinds": {
+     "n": 82,
+     "median": 0.54466,
+     "quartiles": [
+      0.42371,
+      0.64864
+     ]
+    }
+   },
+   "between unrelated objects": {
+    "response": {
+     "n": 61,
+     "median": 0.01515,
+     "quartiles": [
+      0.01197,
+      0.01884
+     ]
+    },
+    "high variance": {
+     "n": 61,
+     "median": 0.34778,
+     "quartiles": [
+      0.27326,
+      0.40815
+     ]
+    },
+    "random": {
+     "n": 61,
+     "median": 0.00412,
+     "quartiles": [
+      0.00346,
+      0.00449
+     ]
+    }
+   },
+   "between category words": {
+    "response": {
+     "n": 20,
+     "median": 0.01937,
+     "quartiles": [
+      0.01521,
+      0.02281
+     ]
+    },
+    "high variance": {
+     "n": 20,
+     "median": 0.51747,
+     "quartiles": [
+      0.47319,
+      0.56678
+     ]
+    },
+    "random": {
+     "n": 20,
+     "median": 0.00437,
+     "quartiles": [
+      0.00374,
+      0.00503
+     ]
+    }
+   }
+  },
+  "reading, by row": {
+   "against random": 6.648,
+   "against high variance": 0.062,
+   "against unrelated objects": 1.597,
+   "holds differences between kinds": false,
+   "specific to the category": false
+  },
+  "reading, whole": {
+   "against random": 9.795,
+   "against high variance": 0.049,
+   "against unrelated objects": 1.854,
+   "holds differences between kinds": false,
+   "specific to the category": false
+  },
+  "natural rows": {
+   "rows": 367,
+   "length, lowest and highest": [
+    163.5,
+    573.7
+   ],
+   "length of the category rows": [
+    231.42,
+    382.76,
+    376.06
+   ],
+   "distance from a category row in its lengths, 5, 50 and 95%": [
+    0.531,
+    0.952,
+    1.811
+   ],
+   "cosine to the nearest other row, 5%": 0.6931
+  }
+ },
+ "hat": {
+  "dimensions": {
+   "whole": 8,
+   "by row": 24
+  },
+  "whole": {
+   "named states": {
+    "response": {
+     "n": 5,
+     "median": 0.00211,
+     "quartiles": [
+      0.00187,
+      0.00223
+     ]
+    },
+    "high variance": {
+     "n": 5,
+     "median": 0.11301,
+     "quartiles": [
+      0.10249,
+      0.1368
+     ]
+    },
+    "random": {
+     "n": 5,
+     "median": 0.00055,
+     "quartiles": [
+      0.00053,
+      0.00057
+     ]
+    }
+   },
+   "named minus generic": {
+    "response": {
+     "n": 5,
+     "median": 0.00144,
+     "quartiles": [
+      0.00128,
+      0.00184
+     ]
+    },
+    "high variance": {
+     "n": 5,
+     "median": 0.1012,
+     "quartiles": [
+      0.08699,
+      0.10814
+     ]
+    },
+    "random": {
+     "n": 5,
+     "median": 0.00046,
+     "quartiles": [
+      0.00031,
+      0.00053
+     ]
+    }
+   },
+   "between kinds": {
+    "response": {
+     "n": 10,
+     "median": 0.00337,
+     "quartiles": [
+      0.00279,
+      0.00437
+     ]
+    },
+    "high variance": {
+     "n": 10,
+     "median": 0.06204,
+     "quartiles": [
+      0.0436,
+      0.12132
+     ]
+    },
+    "random": {
+     "n": 10,
+     "median": 0.00031,
+     "quartiles": [
+      0.00023,
+      0.0004
+     ]
+    }
+   },
+   "between unrelated objects": {
+    "response": {
+     "n": 6,
+     "median": 0.0015,
+     "quartiles": [
+      0.00115,
+      0.00169
+     ]
+    },
+    "high variance": {
+     "n": 6,
+     "median": 0.09197,
+     "quartiles": [
+      0.04904,
+      0.11145
+     ]
+    },
+    "random": {
+     "n": 6,
+     "median": 0.00035,
+     "quartiles": [
+      0.00025,
+      0.00039
+     ]
+    }
+   },
+   "between category words": {
+    "response": {
+     "n": 20,
+     "median": 0.00214,
+     "quartiles": [
+      0.00139,
+      0.00304
+     ]
+    },
+    "high variance": {
+     "n": 20,
+     "median": 0.41965,
+     "quartiles": [
+      0.20752,
+      0.55928
+     ]
+    },
+    "random": {
+     "n": 20,
+     "median": 0.0005,
+     "quartiles": [
+      0.00032,
+      0.00063
+     ]
+    }
+   }
+  },
+  "gain of the velocity against random directions": {
+   "named states": {
+    "n": 5,
+    "median": 2.64737,
+    "quartiles": [
+     2.46322,
+     2.85651
+    ]
+   },
+   "named minus generic": {
+    "n": 5,
+    "median": 1.71675,
+    "quartiles": [
+     1.71258,
+     2.06997
+    ]
+   },
+   "between kinds": {
+    "n": 10,
+    "median": 2.53618,
+    "quartiles": [
+     2.18222,
+     2.92648
+    ]
+   },
+   "between unrelated objects": {
+    "n": 6,
+    "median": 2.20504,
+    "quartiles": [
+     2.17993,
+     2.32816
+    ]
+   },
+   "between category words": {
+    "n": 20,
+    "median": 2.8852,
+    "quartiles": [
+     2.31732,
+     3.11829
+    ]
+   }
+  },
+  "by row": {
+   "named states": {
+    "response": {
+     "n": 16,
+     "median": 0.01337,
+     "quartiles": [
+      0.01155,
+      0.01436
+     ]
+    },
+    "high variance": {
+     "n": 16,
+     "median": 0.53525,
+     "quartiles": [
+      0.50719,
+      0.55746
+     ]
+    },
+    "random": {
+     "n": 16,
+     "median": 0.00397,
+     "quartiles": [
+      0.00381,
+      0.00419
+     ]
+    }
+   },
+   "named minus the last category row": {
+    "response": {
+     "n": 16,
+     "median": 0.01373,
+     "quartiles": [
+      0.01313,
+      0.01443
+     ]
+    },
+    "high variance": {
+     "n": 16,
+     "median": 0.47815,
+     "quartiles": [
+      0.4528,
+      0.51187
+     ]
+    },
+    "random": {
+     "n": 16,
+     "median": 0.00424,
+     "quartiles": [
+      0.00387,
+      0.00462
+     ]
+    }
+   },
+   "between kinds": {
+    "response": {
+     "n": 47,
+     "median": 0.01653,
+     "quartiles": [
+      0.0139,
+      0.0196
+     ]
+    },
+    "high variance": {
+     "n": 47,
+     "median": 0.3071,
+     "quartiles": [
+      0.23436,
+      0.3931
+     ]
+    },
+    "random": {
+     "n": 47,
+     "median": 0.00408,
+     "quartiles": [
+      0.00362,
+      0.00463
+     ]
+    },
+    "the other kinds": {
+     "n": 47,
+     "median": 0.38595,
+     "quartiles": [
+      0.29897,
+      0.47848
+     ]
+    }
+   },
+   "between unrelated objects": {
+    "response": {
+     "n": 61,
+     "median": 0.00987,
+     "quartiles": [
+      0.00895,
+      0.01127
+     ]
+    },
+    "high variance": {
+     "n": 61,
+     "median": 0.29791,
+     "quartiles": [
+      0.25742,
+      0.38368
+     ]
+    },
+    "random": {
+     "n": 61,
+     "median": 0.00374,
+     "quartiles": [
+      0.00329,
+      0.0045
+     ]
+    }
+   },
+   "between category words": {
+    "response": {
+     "n": 20,
+     "median": 0.01447,
+     "quartiles": [
+      0.01282,
+      0.01713
+     ]
+    },
+    "high variance": {
+     "n": 20,
+     "median": 0.46443,
+     "quartiles": [
+      0.41876,
+      0.54005
+     ]
+    },
+    "random": {
+     "n": 20,
+     "median": 0.00445,
+     "quartiles": [
+      0.00398,
+      0.0052
+     ]
+    }
+   }
+  },
+  "reading, by row": {
+   "against random": 4.051,
+   "against high variance": 0.054,
+   "against unrelated objects": 1.675,
+   "holds differences between kinds": false,
+   "specific to the category": false
+  },
+  "reading, whole": {
+   "against random": 10.871,
+   "against high variance": 0.054,
+   "against unrelated objects": 2.247,
+   "holds differences between kinds": false,
+   "specific to the category": false
+  },
+  "natural rows": {
+   "rows": 346,
+   "length, lowest and highest": [
+    163.5,
+    577.64
+   ],
+   "length of the category rows": [
+    282.92,
+    303.39,
+    329.23
+   ],
+   "distance from a category row in its lengths, 5, 50 and 95%": [
+    0.27,
+    0.993,
+    1.548
+   ],
+   "cosine to the nearest other row, 5%": 0.6567
+  }
+ }
+}

@@ -1,0 +1,530 @@
+{
+  "8": {
+    "Cinnamon rolls": [
+      "V",
+      "cinnamon roll"
+    ],
+    "Crumble cake": [
+      "W",
+      ""
+    ],
+    "Roly-poly": [
+      "W",
+      ""
+    ],
+    "Mille-feuille": [
+      "V",
+      "mille-feuille"
+    ],
+    "Tarta de queso": [
+      "W",
+      ""
+    ],
+    "Tartlets": [
+      "V",
+      "tartlet"
+    ],
+    "Lemon drizzle scones": [
+      "V",
+      "lemon drizzle scone"
+    ],
+    "Pear tarts": [
+      "V",
+      "pear tart"
+    ],
+    "Lavash pastries": [
+      "U",
+      ""
+    ],
+    "Alfajores": [
+      "V",
+      "alfajor"
+    ],
+    "Roly-poly pastries": [
+      "U",
+      ""
+    ],
+    "Danish pastries": [
+      "V",
+      "danish pastry"
+    ],
+    "Raspberry tarts": [
+      "V",
+      "raspberry tart"
+    ],
+    "Tarte tatin": [
+      "V",
+      "tarte tatin"
+    ],
+    "Almond croissants": [
+      "V",
+      "almond croissant"
+    ],
+    "Profiterole": [
+      "V",
+      "profiterole"
+    ],
+    "Mille-Feuille": [
+      "V",
+      "mille-feuille"
+    ],
+    "Profiteroles": [
+      "V",
+      "profiterole"
+    ],
+    "Cruffin": [
+      "V",
+      "cruffin"
+    ],
+    "Danish": [
+      "V",
+      "danish pastry"
+    ]
+  },
+  "9": {
+    "Evening opera costume": [
+      "U",
+      ""
+    ],
+    "Black tuxedo": [
+      "V",
+      "tuxedo"
+    ],
+    "Morning ceremony gown": [
+      "U",
+      ""
+    ],
+    "Formal trousers and blouse ensemble": [
+      "U",
+      ""
+    ],
+    "Formal ballgown": [
+      "V",
+      "ballgown"
+    ],
+    "Formal business suit": [
+      "V",
+      "business suit"
+    ],
+    "Evening opera gown": [
+      "V",
+      "formal gown"
+    ],
+    "Formal vest and trousers ensemble": [
+      "U",
+      ""
+    ],
+    "Formal dance attire": [
+      "G",
+      ""
+    ],
+    "Tailored suit": [
+      "V",
+      "tailored suit"
+    ],
+    "Evening business suit": [
+      "U",
+      ""
+    ],
+    "Formal gown": [
+      "V",
+      "formal gown"
+    ],
+    "Cocktail dress": [
+      "V",
+      "cocktail dress"
+    ],
+    "Morning gala ensemble": [
+      "U",
+      ""
+    ]
+  },
+  "10": {
+    "Watchtower": [
+      "V",
+      "watchtower"
+    ],
+    "Fortified Manor": [
+      "V",
+      "fortified manor"
+    ],
+    "Castellated stronghold": [
+      "G",
+      ""
+    ],
+    "Fortified farmhouse": [
+      "V",
+      "fortified farmhouse"
+    ],
+    "Stronghold": [
+      "G",
+      ""
+    ],
+    "Fortified Watchtower": [
+      "V",
+      "watchtower"
+    ],
+    "Fortified encampment": [
+      "V",
+      "fortified encampment"
+    ],
+    "Castellum": [
+      "V",
+      "castellum"
+    ],
+    "Citadel": [
+      "V",
+      "citadel"
+    ],
+    "Crenellated Rampart": [
+      "W",
+      ""
+    ]
+  },
+  "11": {
+    "Rake": [
+      "V",
+      "rake"
+    ],
+    "Axe": [
+      "W",
+      ""
+    ],
+    "Old-fashioned plowshare": [
+      "W",
+      ""
+    ],
+    "Old-fashioned garden trowel": [
+      "W",
+      ""
+    ],
+    "Tongue scraper": [
+      "W",
+      ""
+    ],
+    "Old-fashioned garden hoe": [
+      "V",
+      "hoe"
+    ],
+    "Old-fashioned farm spade": [
+      "V",
+      "spade"
+    ],
+    "Old-fashioned shovel": [
+      "V",
+      "shovel"
+    ],
+    "Hoe": [
+      "V",
+      "hoe"
+    ],
+    "Hand axe": [
+      "W",
+      ""
+    ],
+    "Hand fork": [
+      "W",
+      ""
+    ],
+    "Pitchfork": [
+      "V",
+      "pitchfork"
+    ],
+    "Old-fashioned pitchfork": [
+      "V",
+      "pitchfork"
+    ],
+    "Ashlar maul": [
+      "U",
+      ""
+    ]
+  },
+  "12": {
+    "Dal Makhni": [
+      "V",
+      "dal makhani"
+    ],
+    "Daal": [
+      "V",
+      "dal"
+    ],
+    "Daal Dal": [
+      "U",
+      ""
+    ],
+    "Khichuri": [
+      "V",
+      "khichuri"
+    ],
+    "Pulao": [
+      "V",
+      "pulao"
+    ],
+    "Chana Masala": [
+      "V",
+      "chana masala"
+    ],
+    "Biryani": [
+      "V",
+      "biryani"
+    ],
+    "Dal Tadka": [
+      "V",
+      "dal tadka"
+    ],
+    "Chole Bhature": [
+      "V",
+      "chole bhature"
+    ],
+    "Pilau": [
+      "V",
+      "pulao"
+    ],
+    "Chole Chips": [
+      "U",
+      ""
+    ],
+    "Papadum": [
+      "V",
+      "papadum"
+    ],
+    "Korma": [
+      "V",
+      "korma"
+    ],
+    "Pakora": [
+      "V",
+      "pakora"
+    ]
+  },
+  "13": {
+    "Stone arrowhead": [
+      "V",
+      "arrowhead"
+    ],
+    "Bone flute": [
+      "V",
+      "bone flute"
+    ],
+    "Dreamcatcher": [
+      "V",
+      "dreamcatcher"
+    ],
+    "Beaded regalia": [
+      "G",
+      ""
+    ],
+    "Arrowhead": [
+      "V",
+      "arrowhead"
+    ],
+    "Pipestone grinding stone": [
+      "U",
+      ""
+    ],
+    "Tubular bone pipe": [
+      "V",
+      "tubular bone pipe"
+    ],
+    "Pipestone carving": [
+      "V",
+      "pipestone carving"
+    ],
+    "Ceremonial bowl": [
+      "G",
+      ""
+    ],
+    "Tribal headdress": [
+      "V",
+      "feathered headdress"
+    ],
+    "Tribal beadwork": [
+      "G",
+      ""
+    ],
+    "Beaded moccasin": [
+      "V",
+      "beaded moccasin"
+    ],
+    "Woven basket": [
+      "V",
+      "woven basket"
+    ],
+    "War club": [
+      "V",
+      "war club"
+    ],
+    "Silver brooch": [
+      "V",
+      "silver brooch"
+    ],
+    "Feathered headdress": [
+      "V",
+      "feathered headdress"
+    ],
+    "Bone whistle": [
+      "V",
+      "bone whistle"
+    ],
+    "Pipestone ceremonial stone": [
+      "U",
+      ""
+    ]
+  },
+  "14": {
+    "Metallic hair brooch": [
+      "V",
+      "metallic hair brooch"
+    ],
+    "Metallic Hair Claw": [
+      "V",
+      "metallic hair claw"
+    ],
+    "Silk ribbon bow": [
+      "V",
+      "silk ribbon bow"
+    ],
+    "Pearl comb": [
+      "V",
+      "pearl comb"
+    ],
+    "Wire hair fork": [
+      "V",
+      "wire hair fork"
+    ],
+    "Silk ribbon hair tie": [
+      "V",
+      "silk ribbon hair tie"
+    ],
+    "Beaded hairband": [
+      "V",
+      "beaded hairband"
+    ],
+    "Metallic hair claw": [
+      "V",
+      "metallic hair claw"
+    ],
+    "Metallic Hair Pin": [
+      "V",
+      "metallic hairpin"
+    ],
+    "Metallic Hairpin": [
+      "V",
+      "metallic hairpin"
+    ],
+    "Crystal hair clip": [
+      "V",
+      "crystal hair clip"
+    ],
+    "Velvet headband": [
+      "V",
+      "velvet headband"
+    ],
+    "Beaded hair fascinator": [
+      "V",
+      "beaded fascinator"
+    ],
+    "Metallica hair ring": [
+      "U",
+      ""
+    ],
+    "Crystal hair comb": [
+      "V",
+      "crystal hair comb"
+    ],
+    "Velvet hair clip": [
+      "V",
+      "velvet hair clip"
+    ],
+    "Filigree hairpin": [
+      "V",
+      "filigree hairpin"
+    ],
+    "Pearl hair clip": [
+      "V",
+      "pearl hair clip"
+    ]
+  },
+  "15": {
+    "Frosted bunny": [
+      "V",
+      "frosted bunny"
+    ],
+    "Sprinkled figurine": [
+      "U",
+      ""
+    ],
+    "Frosted topper": [
+      "G",
+      ""
+    ],
+    "Candle holder": [
+      "W",
+      ""
+    ],
+    "Sugar cookie figurine": [
+      "U",
+      ""
+    ],
+    "Fondant figurine": [
+      "V",
+      "fondant figurine"
+    ],
+    "Frosted star": [
+      "V",
+      "frosted star"
+    ],
+    "Frosted bell": [
+      "V",
+      "frosted bell"
+    ],
+    "Figurine topper": [
+      "G",
+      ""
+    ],
+    "Frosted heart": [
+      "V",
+      "frosted heart"
+    ],
+    "Paper cutout figurine": [
+      "U",
+      ""
+    ],
+    "Sprinkled topper": [
+      "U",
+      ""
+    ],
+    "Sugar cookie topper": [
+      "V",
+      "sugar cookie topper"
+    ],
+    "Foil figurine": [
+      "U",
+      ""
+    ],
+    "Tiered figurine": [
+      "U",
+      ""
+    ],
+    "Paper cutout": [
+      "G",
+      ""
+    ],
+    "Tiered velvet flower": [
+      "U",
+      ""
+    ],
+    "Frosted clown": [
+      "V",
+      "frosted clown"
+    ],
+    "Frosted figurine": [
+      "G",
+      ""
+    ],
+    "Frosted dove": [
+      "V",
+      "frosted dove"
+    ]
+  }
+}

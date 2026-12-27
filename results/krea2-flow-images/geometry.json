@@ -1,0 +1,250 @@
+{
+ "code": [
+  "379223eed131ac0d3729923b13bc24e15e49d5f4",
+  false
+ ],
+ "states": {
+  "39.flow-0": {
+   "kind": "common krait",
+   "ratio": 0.9915,
+   "lean": 0.522,
+   "listed": false,
+   "trained": true,
+   "clean kind": "common krait",
+   "clean ratio": 0.9915,
+   "clean listed": false,
+   "code kind": "death adder",
+   "code ratio": 0.9964,
+   "code listed": false
+  },
+  "39.flow-1": {
+   "kind": "common krait",
+   "ratio": 0.9218,
+   "lean": 0.476,
+   "listed": false,
+   "trained": true,
+   "clean kind": "common krait",
+   "clean ratio": 0.9218,
+   "clean listed": false,
+   "code kind": "common european adder",
+   "code ratio": 0.9853,
+   "code listed": false
+  },
+  "39.flow-2": {
+   "kind": "green mamba",
+   "ratio": 0.9983,
+   "lean": 0.474,
+   "listed": false,
+   "trained": true,
+   "clean kind": "green mamba",
+   "clean ratio": 0.9983,
+   "clean listed": false,
+   "code kind": "common european adder",
+   "code ratio": 0.9816,
+   "code listed": false
+  },
+  "39.linear": {
+   "kind": "king cobra",
+   "ratio": 0.9769,
+   "lean": 0.532,
+   "listed": false,
+   "trained": true,
+   "clean kind": "king cobra",
+   "clean ratio": 0.9769,
+   "clean listed": false,
+   "code kind": "king cobra",
+   "code ratio": 0.9854,
+   "code listed": false
+  },
+  "1058.flow-0": {
+   "kind": "hay rake",
+   "ratio": 0.9664,
+   "lean": 0.531,
+   "listed": false,
+   "trained": true,
+   "clean kind": "hay rake",
+   "clean ratio": 0.9664,
+   "clean listed": false,
+   "code kind": "disc harrow",
+   "code ratio": 0.9896,
+   "code listed": false
+  },
+  "1058.flow-1": {
+   "kind": "seed drill",
+   "ratio": 0.9938,
+   "lean": 0.508,
+   "listed": false,
+   "trained": true,
+   "clean kind": "seed drill",
+   "clean ratio": 0.9938,
+   "clean listed": false,
+   "code kind": "motor grader",
+   "code ratio": 0.9939,
+   "code listed": false
+  },
+  "1058.flow-2": {
+   "kind": "disc harrow",
+   "ratio": 0.9756,
+   "lean": 0.533,
+   "listed": false,
+   "trained": true,
+   "clean kind": "disc harrow",
+   "clean ratio": 0.9756,
+   "clean listed": false,
+   "code kind": "moldboard plow",
+   "code ratio": 0.9886,
+   "code listed": false
+  },
+  "1058.linear": {
+   "kind": "tractor",
+   "ratio": 0.977,
+   "lean": 0.503,
+   "listed": false,
+   "trained": true,
+   "clean kind": "tractor",
+   "clean ratio": 0.9591,
+   "clean listed": false,
+   "code kind": "forage harvester",
+   "code ratio": 0.9944,
+   "code listed": false
+  },
+  "542.flow-0": {
+   "kind": "paper doll",
+   "ratio": 0.9836,
+   "lean": 0.536,
+   "listed": false,
+   "trained": true,
+   "clean kind": "paper doll",
+   "clean ratio": 0.9836,
+   "clean listed": false,
+   "code kind": "paper doll",
+   "code ratio": 0.9737,
+   "code listed": false
+  },
+  "542.flow-1": {
+   "kind": "porcelain doll",
+   "ratio": 0.8858,
+   "lean": 0.594,
+   "listed": false,
+   "trained": true,
+   "clean kind": "porcelain doll",
+   "clean ratio": 0.8858,
+   "clean listed": false,
+   "code kind": "porcelain doll",
+   "code ratio": 0.9279,
+   "code listed": false
+  },
+  "542.flow-2": {
+   "kind": "porcelain doll",
+   "ratio": 0.9479,
+   "lean": 0.565,
+   "listed": false,
+   "trained": true,
+   "clean kind": "porcelain doll",
+   "clean ratio": 0.9479,
+   "clean listed": false,
+   "code kind": "porcelain doll",
+   "code ratio": 0.9971,
+   "code listed": false
+  },
+  "542.linear": {
+   "kind": "rag doll",
+   "ratio": 0.9159,
+   "lean": 0.508,
+   "listed": false,
+   "trained": true,
+   "clean kind": "rag doll",
+   "clean ratio": 0.9159,
+   "clean listed": false,
+   "code kind": "rag doll",
+   "code ratio": 0.966,
+   "code listed": false
+  },
+  "565.flow-0": {
+   "kind": "wool carder bee",
+   "ratio": 0.9863,
+   "lean": 0.508,
+   "listed": false,
+   "trained": true,
+   "clean kind": "wool carder bee",
+   "clean ratio": 0.9863,
+   "clean listed": false,
+   "code kind": "wool carder bee",
+   "code ratio": 0.9935,
+   "code listed": false
+  },
+  "565.flow-1": {
+   "kind": "western honey bee",
+   "ratio": 0.9952,
+   "lean": 0.657,
+   "listed": false,
+   "trained": true,
+   "clean kind": "western honey bee",
+   "clean ratio": 0.9952,
+   "clean listed": false,
+   "code kind": "western honey bee",
+   "code ratio": 0.9881,
+   "code listed": false
+  },
+  "565.flow-2": {
+   "kind": "common carder bee",
+   "ratio": 0.9719,
+   "lean": 0.457,
+   "listed": false,
+   "trained": true,
+   "clean kind": "common carder bee",
+   "clean ratio": 0.9719,
+   "clean listed": false,
+   "code kind": "wool carder bee",
+   "code ratio": 0.9862,
+   "code listed": false
+  },
+  "565.linear": {
+   "kind": "paper wasp",
+   "ratio": 0.944,
+   "lean": 0.591,
+   "listed": false,
+   "trained": true,
+   "clean kind": "paper wasp",
+   "clean ratio": 0.909,
+   "clean listed": false,
+   "code kind": "wool carder bee",
+   "code ratio": 0.9945,
+   "code listed": false
+  }
+ },
+ "cosine between the placed rows of a category": {
+  "39": {
+   "flow-0-flow-1": 0.965,
+   "flow-0-flow-2": 0.955,
+   "flow-0-linear": 0.967,
+   "flow-1-flow-2": 0.965,
+   "flow-1-linear": 0.974,
+   "flow-2-linear": 0.958
+  },
+  "1058": {
+   "flow-0-flow-1": 0.969,
+   "flow-0-flow-2": 0.96,
+   "flow-0-linear": 0.964,
+   "flow-1-flow-2": 0.97,
+   "flow-1-linear": 0.976,
+   "flow-2-linear": 0.973
+  },
+  "542": {
+   "flow-0-flow-1": 0.958,
+   "flow-0-flow-2": 0.956,
+   "flow-0-linear": 0.96,
+   "flow-1-flow-2": 0.967,
+   "flow-1-linear": 0.967,
+   "flow-2-linear": 0.973
+  },
+  "565": {
+   "flow-0-flow-1": 0.973,
+   "flow-0-flow-2": 0.97,
+   "flow-0-linear": 0.974,
+   "flow-1-flow-2": 0.974,
+   "flow-1-linear": 0.97,
+   "flow-2-linear": 0.973
+  }
+ }
+}

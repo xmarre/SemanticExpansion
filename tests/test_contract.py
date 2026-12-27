@@ -46,13 +46,13 @@ def test_reserved_seeds_may_appear_in_the_plan_of_their_experiment_only(tmp_path
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(content), "utf-8")
 
-    block = plan(experiment="krea2-semantic-slots", purpose="development", image_seeds=[2104])
+    block = plan(experiment="krea2-semantic-slots", purpose="development", image_seeds=[2119])
     write("experiments/slots.json", {"evaluation": block})
     assert c.unregistered_seeds(tmp_path) == {}
     write("experiments/other.json", {"evaluation": {**block, "experiment": "krea2-other"}})
-    write("experiments/old.json", {"image_seeds": [2104, 2500]})
+    write("experiments/old.json", {"image_seeds": [2119, 2500]})
     write("results/slots/run.json", {"evaluation": block})
-    assert c.unregistered_seeds(tmp_path) == {2104: ["experiments/old.json", "experiments/other.json", "results/slots/run.json"], 2500: ["experiments/old.json"]}
+    assert c.unregistered_seeds(tmp_path) == {2119: ["experiments/old.json", "experiments/other.json", "results/slots/run.json"], 2500: ["experiments/old.json"]}
 
 
 @pytest.mark.parametrize("donor, seen, name", [("pineapple", "bromeliad", "Ananas"), ("tropical-plants.monstera", "philodendron", "Philodendron")])
@@ -98,7 +98,7 @@ def test_frozen_stage_0_plan_passes():
     ({"image_seeds": [40]}, "seed 40"),
     ({"image_seeds": [16], "paired_with": ["krea2-gap-check"]}, "seed 16"),
     ({"image_seeds": [2100]}, "reserved for calibration"),
-    ({"image_seeds": [5000]}, "not in the registry"),
+    ({"image_seeds": [9000]}, "not in the registry"),
     ({"experiment": "another"}, "reserved for confirmatory"),
     ({"image_seeds": [2000, 2000]}, "distinct"),
     ({"purpose": "development", "experiment": "new-test", "image_seeds": [16]}, "seed 16"),
@@ -119,4 +119,30 @@ def test_minor_versions_add_and_slots_have_their_seeds():
     slots = plan(contract="2.1", experiment="krea2-semantic-slots", purpose="development", image_seeds=list(range(2104, 2120)))
     c.check_plan(slots)
     with pytest.raises(c.ContractError, match="no experiment yet"):
-        c.check_plan({**slots, "image_seeds": [2120]})
+        c.check_plan({**slots, "image_seeds": [2125]})
+
+
+def test_draw_seeds_are_no_image_seeds_and_hide_none(tmp_path):
+    def write(where, content):
+        path = tmp_path / where
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(content), "utf-8")
+
+    plan_file, run_file = "experiments/encoder-competition.json", "results/krea2-encoder-competition/run.json"
+    write(plan_file, {"seed": 20251238, "steps": 10})
+    write(run_file, {"trainings": [{"arm": "a", "seed": 20251238}]})
+    write("experiments/new.json", {"draw_seed": 7000, "draw_seeds": [7001, 7002]})
+    assert c.used_seeds(tmp_path) == {}
+    write("results/node/key.json", [{"diff_seed": 7003}, {"diffusion_seed": 7004, "semantic_seed": 7005}])
+    assert c.unregistered_seeds(tmp_path) == {7003: ["results/node/key.json"], 7004: ["results/node/key.json"]}
+    (tmp_path / "results/node/key.json").unlink()
+    # The exception holds for one value in one file, and not for image records or other fields.
+    write(plan_file, {"seed": 20251238, "image_seeds": [2500], "prompts": {"a": {"seed": 2501}}})
+    write(run_file, {"trainings": [{"seed": 2502}], "images": [{"prompt_id": "a", "seed": 20251238}]})
+    write("experiments/other.json", {"seed": 20251238})
+    assert c.unregistered_seeds(tmp_path) == {2500: [plan_file], 2501: [plan_file], 2502: [run_file], 20251238: ["experiments/other.json", run_file]}
+
+
+def test_draw_seeds_lie_outside_the_image_ranges():
+    draws = c._read(c.DATA / "seeds.json")["draw_seeds"]
+    assert len({d["seed"] for d in draws}) == len(draws) and not [d for d in draws if c.allocation(d["seed"])]

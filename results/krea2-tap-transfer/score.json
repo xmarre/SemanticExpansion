@@ -1,0 +1,106 @@
+{
+ "scored": {
+  "pairs": 8,
+  "levels": {
+   "cacao": {
+    "early": {
+     "2104": "-",
+     "2105": "-",
+     "2106": "-",
+     "2107": "-"
+    },
+    "late": {
+     "2104": "A",
+     "2105": "A",
+     "2106": "-",
+     "2107": "-"
+    },
+    "neutral": {
+     "2104": "-",
+     "2105": "-",
+     "2106": "-",
+     "2107": "-"
+    },
+    "name": {
+     "2104": "C",
+     "2105": "C",
+     "2106": "C",
+     "2107": "-"
+    }
+   },
+   "lantana": {
+    "late": {
+     "2104": "C",
+     "2105": "-",
+     "2106": "-",
+     "2107": "C"
+    },
+    "early": {
+     "2104": "-",
+     "2105": "-",
+     "2106": "-",
+     "2107": "-"
+    },
+    "name": {
+     "2104": "C",
+     "2105": "C",
+     "2106": "C",
+     "2107": "C"
+    },
+    "neutral": {
+     "2104": "-",
+     "2105": "-",
+     "2106": "-",
+     "2107": "-"
+    }
+   }
+  },
+  "confirmed": {
+   "counts": {
+    "name": 7,
+    "late": 2,
+    "early": 0,
+    "neutral": 0
+   },
+   "verdict": {
+    "control": "valid",
+    "late": "partial",
+    "early": "no transfer shown"
+   }
+  },
+  "with_probable": {
+   "counts": {
+    "name": 7,
+    "late": 2,
+    "early": 0,
+    "neutral": 0
+   },
+   "verdict": {
+    "control": "valid",
+    "late": "partial",
+    "early": "no transfer shown"
+   }
+  }
+ },
+ "after_the_key": {
+  "note": "Counts not planned before the key was opened.",
+  "target_pods_or_flowers_visible_on_any_plant": {
+   "name": 7,
+   "late": 4,
+   "early": 0,
+   "neutral": 0
+  },
+  "croton_or_ti_plant_or_calathea_confirmed": {
+   "name": 4,
+   "late": 4,
+   "early": 3,
+   "neutral": 0
+  },
+  "tall_default_plant": {
+   "name": 6,
+   "late": 5,
+   "early": 8,
+   "neutral": 8
+  }
+ }
+}

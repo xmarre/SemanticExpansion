@@ -1,0 +1,56 @@
+{"image_id": "img000", "target": "lug wrench", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img000", "target": "monkey wrench", "recognizable": "partly", "morphology": "wrong", "partial": true}
+{"image_id": "img001", "target": "condenser", "recognizable": "yes", "morphology": "partly_wrong", "partial": false}
+{"image_id": "img001", "target": "volumetric flask", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img002", "target": "rola bola", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img002", "target": "juggling ball", "recognizable": "partly", "morphology": "wrong", "partial": true}
+{"image_id": "img003", "target": "condenser", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img003", "target": "volumetric flask", "recognizable": "partly", "morphology": "partly_wrong", "partial": true}
+{"image_id": "img004", "target": "lug wrench", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img004", "target": "monkey wrench", "recognizable": "partly", "morphology": "wrong", "partial": true}
+{"image_id": "img005", "target": "rola bola", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img005", "target": "juggling ball", "recognizable": "yes", "morphology": "partly_wrong", "partial": false}
+{"image_id": "img006", "target": "lug wrench", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img006", "target": "monkey wrench", "recognizable": "partly", "morphology": "wrong", "partial": true}
+{"image_id": "img007", "target": "condenser", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img007", "target": "volumetric flask", "recognizable": "yes", "morphology": "partly_wrong", "partial": false}
+{"image_id": "img008", "target": "rola bola", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img008", "target": "juggling ball", "recognizable": "partly", "morphology": "wrong", "partial": true}
+{"image_id": "img009", "target": "lug wrench", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img009", "target": "monkey wrench", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img010", "target": "kepi", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img010", "target": "bearskin", "recognizable": "yes", "morphology": "partly_wrong", "partial": true}
+{"image_id": "img011", "target": "kepi", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img011", "target": "bearskin", "recognizable": "yes", "morphology": "partly_wrong", "partial": true}
+{"image_id": "img012", "target": "kepi", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img012", "target": "bearskin", "recognizable": "yes", "morphology": "partly_wrong", "partial": true}
+{"image_id": "img013", "target": "rola bola", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img013", "target": "juggling ball", "recognizable": "partly", "morphology": "wrong", "partial": true}
+{"image_id": "img014", "target": "rola bola", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img014", "target": "juggling ball", "recognizable": "partly", "morphology": "wrong", "partial": true}
+{"image_id": "img015", "target": "condenser", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img015", "target": "volumetric flask", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img016", "target": "kepi", "recognizable": "yes", "morphology": "correct", "partial": false}
+{"image_id": "img016", "target": "bearskin", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img017", "target": "condenser", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img017", "target": "volumetric flask", "recognizable": "partly", "morphology": "wrong", "partial": true}
+{"image_id": "img018", "target": "rola bola", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img018", "target": "juggling ball", "recognizable": "yes", "morphology": "partly_wrong", "partial": false}
+{"image_id": "img019", "target": "kepi", "recognizable": "yes", "morphology": "correct", "partial": false}
+{"image_id": "img019", "target": "bearskin", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img020", "target": "condenser", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img020", "target": "volumetric flask", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img021", "target": "kepi", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img021", "target": "bearskin", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img022", "target": "lug wrench", "recognizable": "partly", "morphology": "wrong", "partial": true}
+{"image_id": "img022", "target": "monkey wrench", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img023", "target": "lug wrench", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img023", "target": "monkey wrench", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img024", "target": "lug wrench", "recognizable": "partly", "morphology": "wrong", "partial": true}
+{"image_id": "img024", "target": "monkey wrench", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img025", "target": "rola bola", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img025", "target": "juggling ball", "recognizable": "partly", "morphology": "partly_wrong", "partial": false}
+{"image_id": "img026", "target": "kepi", "recognizable": "yes", "morphology": "correct", "partial": false}
+{"image_id": "img026", "target": "bearskin", "recognizable": "no", "morphology": "none", "partial": false}
+{"image_id": "img027", "target": "condenser", "recognizable": "partly", "morphology": "wrong", "partial": true}
+{"image_id": "img027", "target": "volumetric flask", "recognizable": "no", "morphology": "none", "partial": false}

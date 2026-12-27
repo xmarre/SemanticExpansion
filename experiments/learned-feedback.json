@@ -1,0 +1,41 @@
+{
+  "evaluation": {
+    "contract": "2.4",
+    "experiment": "krea2-semantic-slots",
+    "purpose": "development",
+    "hierarchies": [
+      "tropical-plants"
+    ],
+    "image_seeds": [
+      2108,
+      2109,
+      2110,
+      2111,
+      2112,
+      2113,
+      2114,
+      2115
+    ]
+  },
+  "settings": {
+    "form": "joint",
+    "rows": 4,
+    "steps": 2000,
+    "categories": 8,
+    "names": 8,
+    "requests": 12,
+    "answers": 8,
+    "sizes": [
+      512
+    ],
+    "select_steps": 12000,
+    "seeds": 32,
+    "judged": 48,
+    "levels": [
+      6,
+      12,
+      24
+    ],
+    "select_minutes": 7.0
+  }
+}

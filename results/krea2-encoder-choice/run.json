@@ -1,0 +1,107 @@
+{
+ "code": [
+  "fbc2177ddfb7da805b8bca5316630f8a2a80f02c",
+  false
+ ],
+ "limit in seconds, from the start of the process": 108,
+ "stopped": "the time limit",
+ "seconds": {
+  "started": 0.9,
+  "encoder loaded": 7.1,
+  "layer chosen": 13.3,
+  "directions made": 21.2,
+  "checked": 21.5,
+  "first category at strength 0.25": 23.7,
+  "24 categories at strength 0.25": 96.0,
+  "first category at strength 0.5": 98.8,
+  "1 categories at strength 0.5": 98.8,
+  "end": 98.9
+ },
+ "peak allocated gb": 30.39,
+ "layer": {
+  "layers": {
+   "13": {
+    "names whose own probability is at least one half": 0.0,
+    "mean probability": 0.0178
+   },
+   "17": {
+    "names whose own probability is at least one half": 0.0,
+    "mean probability": 0.0193
+   },
+   "21": {
+    "names whose own probability is at least one half": 0.020833333333333332,
+    "mean probability": 0.0308
+   },
+   "25": {
+    "names whose own probability is at least one half": 0.08333333333333333,
+    "mean probability": 0.1022
+   }
+  },
+  "chosen": 25,
+  "passed": false,
+  "categories": [
+   680,
+   3,
+   951,
+   704,
+   1093,
+   382,
+   918,
+   845,
+   258,
+   1024,
+   858,
+   1068,
+   1048,
+   802,
+   1208,
+   255
+  ]
+ },
+ "directions": {
+  "norm": 119.14994812011719,
+  "shared by category and kind directions": 0.46184343099594116,
+  "names": 1600
+ },
+ "subspace": {
+  "share held": {
+   "kinds of one category": {
+    "category directions": 0.2563,
+    "kind directions": 0.3742,
+    "random directions": 0.0121
+   },
+   "categories, plain request": {
+    "category directions": 0.5882,
+    "kind directions": 0.4086,
+    "random directions": 0.0127
+   },
+   "categories, mean of named requests": {
+    "category directions": 0.5388,
+    "kind directions": 0.5028,
+    "random directions": 0.0119
+   },
+   "unrelated objects": {
+    "category directions": 0.4316,
+    "kind directions": 0.4566,
+    "random directions": 0.0115
+   },
+   "two wordings of one request": {
+    "category directions": 0.3378,
+    "kind directions": 0.3104,
+    "random directions": 0.014
+   }
+  },
+  "mean length": {
+   "kinds of one category": 24.07,
+   "categories, plain request": 45.45,
+   "categories, mean of named requests": 37.04,
+   "unrelated objects": 59.66,
+   "two wordings of one request": 24.3
+  }
+ },
+ "check against the plain way": {
+  "largest difference of an answer": 0.1556,
+  "passed": true
+ },
+ "longest step": 5.64
+}

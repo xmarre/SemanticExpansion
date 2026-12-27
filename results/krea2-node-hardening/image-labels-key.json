@@ -1,0 +1,262 @@
+[
+ {
+  "image": "p01.png",
+  "scene": 1,
+  "file": "s1-d3-expanded.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "ee5b5fe4177e65cfba4836a731d6ca8e5dc4b25104c5dc6b1fdc89e5b690115f"
+ },
+ {
+  "image": "p02.png",
+  "scene": 2,
+  "file": "s2-d3-expanded.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "68cf73e3f2688d51b129ca8efa2b12f4b129f0fc32580203bd83b6c647d4ecd6"
+ },
+ {
+  "image": "p03.png",
+  "scene": 2,
+  "file": "s2-d2-expanded.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "24db565a3e1edf8dc6226937676e56bb61a3960b1a2312ecce09e5d5f7d986f7"
+ },
+ {
+  "image": "p04.png",
+  "scene": 2,
+  "file": "s2-d3-plain.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "d88e9ae1610176b7c4f77fc85f267b5877058c81489b48d3a3e19cad720cfd5e"
+ },
+ {
+  "image": "p05.png",
+  "scene": 2,
+  "file": "s2-d1-expanded.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "fd5e3bca02cd828277fbdb46d442abb385dcc1df0384b34bf8c39894d74a8ebe"
+ },
+ {
+  "image": "p06.png",
+  "scene": 1,
+  "file": "s1-d0-plain.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "3e42ae04f722dd7052c21cbd8670a13b0bbbc08a69efd6ff4118fb5392dac12a"
+ },
+ {
+  "image": "p07.png",
+  "scene": 1,
+  "file": "s1-d0-expanded.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "5990db852942504a642ce974775e32c14678e11cca065cf397d10726e737e15b"
+ },
+ {
+  "image": "p08.png",
+  "scene": 0,
+  "file": "s0-d3-expanded.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "1aa083a8264e993a0e3964993fd418057d18bc1a521807c978c7655430a43e75"
+ },
+ {
+  "image": "p09.png",
+  "scene": 1,
+  "file": "s1-d2-expanded.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "0914905765ad5d4b5de9a2b4dae666ec1283750ed675edea7d2ad8121b3c8cf0"
+ },
+ {
+  "image": "p10.png",
+  "scene": 2,
+  "file": "s2-d1-expanded-2048.png",
+  "size": [
+   2048,
+   2048
+  ],
+  "sha256": "6edcd7c0802246f3338d9093e0a0e96200a8c350af34add5c5ca3a83007a7525"
+ },
+ {
+  "image": "p11.png",
+  "scene": 0,
+  "file": "s0-d0-plain.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "94a2ff088492a40eb25b8c2f953daa76f666c78e3d10cd47abc3b044a186ce4f"
+ },
+ {
+  "image": "p12.png",
+  "scene": 0,
+  "file": "s0-d2-expanded.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "b024adf52cf566f14036993a271ae5d85e1fd25161cb3a3ca66f9ff671e9e465"
+ },
+ {
+  "image": "p13.png",
+  "scene": 0,
+  "file": "s0-d2-plain.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "d38dae050d10c5167c4937345adec61d09c02bb2fc6b7d3a77aede49ea8c0a32"
+ },
+ {
+  "image": "p14.png",
+  "scene": 0,
+  "file": "s0-d3-plain.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "abda7a81024315b9a52f6c159144c61c1e13b99d3ecd5ffdc67cfd358f38a2be"
+ },
+ {
+  "image": "p15.png",
+  "scene": 0,
+  "file": "s0-d0-expanded.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "86bedb782d63d78d55ffb06ffe82e5054972d6a800bf7369cadc359626fc49f8"
+ },
+ {
+  "image": "p16.png",
+  "scene": 2,
+  "file": "s2-d0-plain.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "dfaeeea1fcba3c5ef4fc89e5e5df8b5052d53b6489896db3159857edea6f77f8"
+ },
+ {
+  "image": "p17.png",
+  "scene": 2,
+  "file": "s2-d0-expanded.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "9a2c19db8e86a9005d62a234aed2356af4b2cf3d808ecefe1b428da00f404c87"
+ },
+ {
+  "image": "p18.png",
+  "scene": 1,
+  "file": "s1-d3-plain.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "2ba00ccef81c3ee3661c80aeb6eaf4d89eeba067932f7c34efc7819e3a0f1e99"
+ },
+ {
+  "image": "p19.png",
+  "scene": 1,
+  "file": "s1-d1-expanded.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "6c7597af039ac9db4f7539bdf55306a01c4db2818d5306dd9103df8cb966e4e3"
+ },
+ {
+  "image": "p20.png",
+  "scene": 1,
+  "file": "s1-d2-plain.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "343be243c405b5dda6d8b041b35db5e291caf9203e39aa6ea6a3a29b89053203"
+ },
+ {
+  "image": "p21.png",
+  "scene": 0,
+  "file": "s0-d1-expanded-2048.png",
+  "size": [
+   2048,
+   2048
+  ],
+  "sha256": "7aa092d31df6b0d68458d9ad7a46b75a92787dab0a3c69ba242b24e6e03770a0"
+ },
+ {
+  "image": "p22.png",
+  "scene": 1,
+  "file": "s1-d1-plain.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "a9a4028978ca201a1c9f2e72438227b5f99cd3e78e2d3c45a848b5ed3823a53b"
+ },
+ {
+  "image": "p23.png",
+  "scene": 2,
+  "file": "s2-d2-plain.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "38fcc6fb2f4638f581dfba4c800a0d1ceeb13d020abed77ef3d42841e433943c"
+ },
+ {
+  "image": "p24.png",
+  "scene": 0,
+  "file": "s0-d1-plain.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "c61166d47e5030a793d5fa2d839d008f3fea021384bad1cb021818c04b75c385"
+ },
+ {
+  "image": "p25.png",
+  "scene": 2,
+  "file": "s2-d1-plain.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "ab9a09a5efb0a86f743542e40d6e949f2f513ff7b494b65db021802b5ba08a1a"
+ },
+ {
+  "image": "p26.png",
+  "scene": 0,
+  "file": "s0-d1-expanded.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "174733886133ae98628fcf744e664cbf3b9d80a5de926ff6f738db24dd38693e"
+ }
+]

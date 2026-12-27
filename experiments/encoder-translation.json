@@ -1,0 +1,21 @@
+{
+ "seed": 20251235,
+ "wording": 2,
+ "points": [32, 35],
+ "site": 11,
+ "seeds": 32,
+ "calibration_seeds": 8,
+ "factors": [0.05, 0.1, 0.2, 0.35, 0.6, 1.0],
+ "divergence": 0.25,
+ "answer_tokens": 12,
+ "committed": 0.5,
+ "clear": 0.75,
+ "held_out_categories": 100,
+ "seeded_training_categories": 64,
+ "folds": 3,
+ "ridges": [0.001, 0.01, 0.1, 1.0, 10.0],
+ "features": 8192,
+ "widths": [0.6, 1.2],
+ "main_input": "layers 32 and 35",
+ "rule": {"exact_codes": 0.8, "categories": 15, "pairs": 0.7, "exact": 0.5}
+}

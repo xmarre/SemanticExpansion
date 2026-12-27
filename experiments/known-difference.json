@@ -1,0 +1,24 @@
+{
+ "evaluation": {"contract": "2.7", "experiment": "krea2-semantic-slots", "purpose": "development", "hierarchies": [], "image_seeds": [2111]},
+ "categories": {
+  "plants": {"prompt": "tropical plants", "seed": 16, "generic": ["krea2-gap-check", "tropical-plants.generic"]},
+  "hat": {"prompt": "a military hat", "seed": 2111, "generic": ["krea2-clean-images", "797.generic"]},
+  "landform": {"prompt": "a natural landform", "seed": 16, "generic": ["krea2-second-gap-check", "landforms.generic"]}
+ },
+ "kinds": {
+  "cacao": {"category": "plants", "text": "tropical plants, a cacao tree", "target": "cacao tree", "named": ["krea2-gap-check", "tropical-plants.incategory.cacao"], "late text": ["krea2-place/krea2-place.turbo.tropical-plants.cacao.taps.generic-from-name-all-steps2-7", "tropical-plants.cacao.generic"]},
+  "kepi": {"category": "hat", "text": "a military hat, kepi", "target": "kepi", "named": ["krea2-control-images", "797.named-0"]},
+  "canyon": {"category": "landform", "text": "a natural landform, a canyon", "target": "canyon", "named": ["krea2-second-gap-check", "landforms.incategory.canyon"]},
+  "papaya": {"category": "plants", "text": "tropical plants, a papaya tree", "target": "papaya tree", "named": ["krea2-gap-check", "tropical-plants.incategory.papaya"], "late text": ["krea2-place/krea2-place.turbo.tropical-plants.papaya.taps.generic-from-name-all-steps2-7", "tropical-plants.papaya.generic"]},
+  "bearskin": {"category": "hat", "text": "a military hat, bearskin", "target": "bearskin", "named": ["krea2-control-images", "797.named-1"]},
+  "sand-dunes": {"category": "landform", "text": "a natural landform, sand dunes", "target": "sand dunes", "named": ["krea2-second-gap-check", "landforms.incategory.sand-dunes"]},
+  "moth-orchid": {"category": "plants", "text": "tropical plants, a moth orchid", "target": "moth orchid", "named": ["krea2-gap-check", "tropical-plants.incategory.moth-orchid"], "late text": ["krea2-place/krea2-place.turbo.tropical-plants.moth-orchid.taps.generic-from-name-all-steps2-7", "tropical-plants.moth-orchid.generic"]},
+  "lantana": {"category": "plants", "text": "tropical plants, a lantana plant", "target": "lantana", "named": ["krea2-gap-check", "tropical-plants.incategory.lantana"], "late text": ["krea2-place/krea2-place.turbo.tropical-plants.lantana.taps.generic-from-name-all-steps2-7", "tropical-plants.lantana.generic"]}
+ },
+ "first_step": 2,
+ "sites": {"a": 7, "b": 10},
+ "fixed_site": {"earlier": 7, "later": 10, "least_share": 0.5},
+ "blocks": [7, 10, 13, 17, 21, 27],
+ "subspace": {"components": 1024, "sizes": [1, 4, 16, 64, 256, 1024]},
+ "limits": {"works": 0.6, "fails": 0.25}
+}

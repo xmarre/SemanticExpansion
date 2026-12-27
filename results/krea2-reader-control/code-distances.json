@@ -1,0 +1,142 @@
+{
+ "measure": "1 - cosine of unit codes (512 values) to the nearest code of a trained row. Rows of the same name are left out, except for the flow codes, which have no name",
+ "trained rows": 11843,
+ "flow codes": {
+  "39.flow-0": {
+   "distance": 0.5245,
+   "nearest trained kind": "death adder"
+  },
+  "39.flow-1": {
+   "distance": 0.4128,
+   "nearest trained kind": "common european adder"
+  },
+  "39.flow-2": {
+   "distance": 0.5293,
+   "nearest trained kind": "common european adder"
+  },
+  "1058.flow-0": {
+   "distance": 0.4684,
+   "nearest trained kind": "disc harrow"
+  },
+  "1058.flow-1": {
+   "distance": 0.4535,
+   "nearest trained kind": "motor grader"
+  },
+  "1058.flow-2": {
+   "distance": 0.4898,
+   "nearest trained kind": "moldboard plow"
+  },
+  "542.flow-0": {
+   "distance": 0.6409,
+   "nearest trained kind": "paper doll"
+  },
+  "542.flow-1": {
+   "distance": 0.4999,
+   "nearest trained kind": "porcelain doll"
+  },
+  "542.flow-2": {
+   "distance": 0.532,
+   "nearest trained kind": "porcelain doll"
+  },
+  "565.flow-0": {
+   "distance": 0.3553,
+   "nearest trained kind": "wool carder bee"
+  },
+  "565.flow-1": {
+   "distance": 0.2937,
+   "nearest trained kind": "western honey bee"
+  },
+  "565.flow-2": {
+   "distance": 0.3132,
+   "nearest trained kind": "wool carder bee"
+  }
+ },
+ "exact codes": {
+  "39.exact-0": {
+   "name": "corn snake",
+   "distance": 0.3598,
+   "nearest other trained kind": "leopard gecko",
+   "its own name is trained": false
+  },
+  "39.exact-1": {
+   "name": "milk snake",
+   "distance": 0.3987,
+   "nearest other trained kind": "coral snake",
+   "its own name is trained": false
+  },
+  "1058.exact-0": {
+   "name": "hay loader",
+   "distance": 0.4089,
+   "nearest other trained kind": "hay rake",
+   "its own name is trained": false
+  },
+  "1058.exact-1": {
+   "name": "grain truck",
+   "distance": 0.3168,
+   "nearest other trained kind": "fuel truck",
+   "its own name is trained": false
+  },
+  "542.exact-0": {
+   "name": "muppet",
+   "distance": 0.6152,
+   "nearest other trained kind": "goblin",
+   "its own name is trained": false
+  },
+  "542.exact-1": {
+   "name": "bunraku doll",
+   "distance": 0.4338,
+   "nearest other trained kind": "ball jointed doll",
+   "its own name is trained": false
+  },
+  "565.exact-0": {
+   "name": "flow hive",
+   "distance": 0.6084,
+   "nearest other trained kind": "eastern honey bee",
+   "its own name is trained": false
+  },
+  "565.exact-1": {
+   "name": "bumblebee box",
+   "distance": 0.5242,
+   "nearest other trained kind": "breeder box",
+   "its own name is trained": false
+  }
+ },
+ "comparison": {
+  "near": {
+   "names": 938,
+   "median": 0.4646,
+   "5%": 0.2369,
+   "95%": 0.6077
+  },
+  "near, names that no trained row holds": {
+   "names": 799,
+   "median": 0.4775,
+   "5%": 0.2394,
+   "95%": 0.6085
+  },
+  "far": {
+   "names": 1201,
+   "median": 0.5167,
+   "5%": 0.2569,
+   "95%": 0.6518
+  },
+  "far, names that no trained row holds": {
+   "names": 1070,
+   "median": 0.5191,
+   "5%": 0.2599,
+   "95%": 0.6544
+  },
+  "trained names, sample": {
+   "names": 4000,
+   "median": 0.3654,
+   "5%": 0.1245,
+   "95%": 0.5598
+  },
+  "all saved flow codes of near and far categories": {
+   "median": 0.6178,
+   "5%": 0.4178,
+   "95%": 0.7529,
+   "codes": 5024
+  }
+ }
+}

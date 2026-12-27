@@ -1,0 +1,229 @@
+{
+ "code": [
+  "ebe2b5f09620815c6703273f6832fa4d2d4d0a0e",
+  false
+ ],
+ "names": {
+  "twisted-column": {
+   "nearest": "twisted column",
+   "nearest is right": true,
+   "ratio": 0.4674,
+   "distance": 0.2764,
+   "relative error": 0.1708,
+   "error in main directions": 0.5571,
+   "tokens": 2
+  },
+  "caryatid": {
+   "nearest": "caryatid",
+   "nearest is right": true,
+   "ratio": 0.6833,
+   "distance": 0.4955,
+   "relative error": 0.2744,
+   "error in main directions": 0.8683,
+   "tokens": 4
+  },
+  "corinthian-column": {
+   "nearest": "corinthian column",
+   "nearest is right": true,
+   "ratio": 0.8133,
+   "distance": 0.5046,
+   "relative error": 0.2884,
+   "error in main directions": 0.9095,
+   "tokens": 4
+  },
+  "ionic-column": {
+   "nearest": "ionic column",
+   "nearest is right": true,
+   "ratio": 0.9275,
+   "distance": 0.4685,
+   "relative error": 0.2127,
+   "error in main directions": 0.7373,
+   "tokens": 3
+  },
+  "leotard": {
+   "nearest": "leotard",
+   "nearest is right": true,
+   "ratio": 0.4061,
+   "distance": 0.2667,
+   "relative error": 0.1813,
+   "error in main directions": 0.5893,
+   "tokens": 3
+  },
+  "pointe-shoe": {
+   "nearest": "pointe shoe",
+   "nearest is right": true,
+   "ratio": 0.7026,
+   "distance": 0.4044,
+   "relative error": 0.2402,
+   "error in main directions": 0.6938,
+   "tokens": 3
+  },
+  "ballet-slipper": {
+   "nearest": "ballet slipper",
+   "nearest is right": true,
+   "ratio": 0.7678,
+   "distance": 0.4244,
+   "relative error": 0.1997,
+   "error in main directions": 0.7567,
+   "tokens": 3
+  },
+  "dance-sneaker": {
+   "nearest": "dance sneaker",
+   "nearest is right": true,
+   "ratio": 0.8648,
+   "distance": 0.4011,
+   "relative error": 0.193,
+   "error in main directions": 0.715,
+   "tokens": 3
+  },
+  "leather-coral": {
+   "nearest": "leather coral",
+   "nearest is right": true,
+   "ratio": 0.532,
+   "distance": 0.2912,
+   "relative error": 0.1996,
+   "error in main directions": 0.5733,
+   "tokens": 2
+  },
+  "sea-whip": {
+   "nearest": "sea whip",
+   "nearest is right": true,
+   "ratio": 0.5823,
+   "distance": 0.1968,
+   "relative error": 0.164,
+   "error in main directions": 0.4798,
+   "tokens": 2
+  },
+  "organ-pipe-coral": {
+   "nearest": "organ pipe coral",
+   "nearest is right": true,
+   "ratio": 0.7903,
+   "distance": 0.4488,
+   "relative error": 0.2234,
+   "error in main directions": 0.7481,
+   "tokens": 3
+  },
+  "elkhorn-coral": {
+   "nearest": "elkhorn coral",
+   "nearest is right": true,
+   "ratio": 0.8734,
+   "distance": 0.5338,
+   "relative error": 0.2631,
+   "error in main directions": 0.8802,
+   "tokens": 4
+  },
+  "pull-station": {
+   "nearest": "pull station",
+   "nearest is right": true,
+   "ratio": 0.5407,
+   "distance": 0.3017,
+   "relative error": 0.1946,
+   "error in main directions": 0.5575,
+   "tokens": 2
+  },
+  "strobe-light": {
+   "nearest": "strobe light",
+   "nearest is right": true,
+   "ratio": 0.5663,
+   "distance": 0.4089,
+   "relative error": 0.2034,
+   "error in main directions": 0.7414,
+   "tokens": 3
+  },
+  "sprinkler-system": {
+   "nearest": "sprinkler system",
+   "nearest is right": true,
+   "ratio": 0.7672,
+   "distance": 0.4271,
+   "relative error": 0.2166,
+   "error in main directions": 0.7656,
+   "tokens": 3
+  },
+  "foam-extinguisher": {
+   "nearest": "foam extinguisher",
+   "nearest is right": true,
+   "ratio": 0.9521,
+   "distance": 0.4378,
+   "relative error": 0.2336,
+   "error in main directions": 0.7103,
+   "tokens": 3
+  },
+  "milk-jug": {
+   "nearest": "milk jug",
+   "nearest is right": true,
+   "ratio": 0.4859,
+   "distance": 0.1893,
+   "relative error": 0.1395,
+   "error in main directions": 0.4965,
+   "tokens": 2
+  },
+  "ketchup-bottle": {
+   "nearest": "ketchup bottle",
+   "nearest is right": true,
+   "ratio": 0.6249,
+   "distance": 0.3028,
+   "relative error": 0.1735,
+   "error in main directions": 0.6696,
+   "tokens": 3
+  },
+  "sardine-tin": {
+   "nearest": "sardine tin",
+   "nearest is right": true,
+   "ratio": 0.837,
+   "distance": 0.5522,
+   "relative error": 0.2623,
+   "error in main directions": 0.986,
+   "tokens": 4
+  },
+  "butter-crock": {
+   "nearest": "butter crock",
+   "nearest is right": true,
+   "ratio": 0.8804,
+   "distance": 0.4174,
+   "relative error": 0.2299,
+   "error in main directions": 0.7455,
+   "tokens": 3
+  }
+ },
+ "token count from 512 values": {
+  "near": {
+   "names": 799,
+   "right": 0.7209,
+   "off by one at most": 0.9712,
+   "right with the most frequent count": 0.4844
+  },
+  "far": {
+   "names": 1070,
+   "right": 0.7664,
+   "off by one at most": 0.971,
+   "right with the most frequent count": 0.5112
+  },
+  "names": {
+   "twisted-column": 2,
+   "caryatid": 3,
+   "corinthian-column": 3,
+   "ionic-column": 2,
+   "leotard": 3,
+   "pointe-shoe": 2,
+   "ballet-slipper": 2,
+   "dance-sneaker": 3,
+   "leather-coral": 2,
+   "sea-whip": 2,
+   "organ-pipe-coral": 2,
+   "elkhorn-coral": 3,
+   "pull-station": 2,
+   "strobe-light": 3,
+   "sprinkler-system": 2,
+   "foam-extinguisher": 3,
+   "milk-jug": 2,
+   "ketchup-bottle": 3,
+   "sardine-tin": 3,
+   "butter-crock": 2
+  }
+ },
+ "sha256": {
+  "weights": "78bbf8f4165eda19cea3cb06c78089221932a39e2eed8af9da741f942c47ffb3",
+  "text_encoder": "54bd5144df0bbc25dd6ccadfcb826b521445a1b06ae5a42570bdd2974ca87094",
+  "vae": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f"
+ }
+}
